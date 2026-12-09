@@ -217,11 +217,9 @@ aside nav,
 .drawer nav {
   padding: 33px 17px;
 }
-aside nav {
+aside[data-sticky] > nav {
   position: sticky;
   top: 75px;
-  max-height: calc(100dvh - 75px);
-  overflow: auto;
 }
 :is(aside, .drawer) h2 {
   font-size: 11px;

@@ -166,6 +166,31 @@ export function Shell({
   children
 }: Navigation & { searchForm?: React.ReactNode; children: React.ReactNode }) {
   const sidebar = <Sidebar collection={c} sections={sections} total={total} />
+  const headerRef = useRef<HTMLElement>(null)
+  const sidebarRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const header = headerRef.current
+    const aside = sidebarRef.current
+    const nav = aside?.querySelector('nav')
+    if (!header || !aside || !nav) return
+
+    // Keep the navigation sticky only while all its controls fit below the header.
+    const updateSticky = () => {
+      const available = document.documentElement.clientHeight - header.offsetHeight
+      aside.toggleAttribute('data-sticky', nav.offsetHeight > 0 && nav.offsetHeight <= available)
+    }
+
+    updateSticky()
+    const observer = new ResizeObserver(updateSticky)
+    observer.observe(nav)
+    observer.observe(header)
+    window.addEventListener('resize', updateSticky)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', updateSticky)
+    }
+  }, [])
   useEffect(() => {
     usePreferences.persist?.rehydrate()
   }, [])
@@ -174,7 +199,7 @@ export function Shell({
       <a className="skip" href="#main">
         Skip to resources
       </a>
-      <header>
+      <header ref={headerRef}>
         <div className="top">
           <Dialog.Root>
             <Dialog.Trigger className="mobile" aria-label="Open navigation">
@@ -214,7 +239,7 @@ export function Shell({
         </div>
       </header>
       <div className="shell">
-        <aside>{sidebar}</aside>
+        <aside ref={sidebarRef}>{sidebar}</aside>
         <main id="main">{children}</main>
       </div>
     </>
