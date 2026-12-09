@@ -24,6 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -35,11 +39,24 @@ jobs:
       - name: Validate JSON schema
         run: bun run validate
 
+      - name: Verify resource search
+        run: bun run check:search
+
       - name: Build site
         run: bun run build
+
+      - name: Verify site previews and favicon files
+        run: bun run check:previews
+
+      - name: Verify sitemap, legacy routes and agent access
+        run: |
+          bun run start &
+          curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3000/
+          bun run check:site
+          bun run check:agents
 
       - name: Check formatting
         run: bun run format:check
 
-      - name: Lint Markdown
+      - name: Check TypeScript and Markdown
         run: bun run lint

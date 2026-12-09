@@ -1,0 +1,32 @@
+name: Report a site bug
+description: Report a problem with search, navigation, bookmarks, detail pages or agent access.
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: For catalog errors, [correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). For security vulnerabilities, use a [private report](https://github.com/sametcn99/computer-science-resources/security/advisories/new). Remove personal data and credentials from examples.
+  - type: input
+    id: page
+    attributes:
+      label: Page or feature
+      placeholder: Search on the SQL practice page
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include relevant keywords, filters or an example public endpoint. Omit private conversations and tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Linux

@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 30,
+  "name": "SQL & Database Practice",
+  "resources": [
+    {
+      "name": "SQL Zoo",
+      "url": "https://sqlzoo.net/",
+      "description": "Interactive SQL tutorials and exercises.",
+      "summary": "SQLZoo’s tutorial starts with simple SELECT questions, then uses tables such as World and movie data to introduce filtering, joins, and aggregation. Type a query, compare its result with the exercise target, and move on when it works. The sequence gives SQL beginners a hands-on path through common query patterns.",
+      "price": "free"
+    },
+    {
+      "name": "Select Star SQL",
+      "url": "https://selectstarsql.com/",
+      "description": "Free SQL tutorial based on real datasets.",
+      "summary": "Select Star SQL teaches analysis through an interactive book built around real datasets. Each project starts with a question readers investigate by writing queries. Beginners can see how changing a filter or grouping the results differently changes the conclusion they draw from the data.",
+      "price": "free"
+    },
+    {
+      "name": "HackerRank - SQL",
+      "url": "https://www.hackerrank.com/domains/sql",
+      "description": "SQL practice problems from basic to advanced.",
+      "summary": "HackerRank’s SQL domain offers graded challenges from basic SELECT statements to more advanced query topics. Submit a query and the platform checks it against test cases, making it easy to practice precision and edge cases. The exercises work well for learners strengthening SQL or preparing for technical screens.",
+      "price": "freemium"
+    },
+    {
+      "name": "LeetCode - SQL",
+      "url": "https://leetcode.com/problemset/?topicSlugs=sql",
+      "description": "SQL interview problems and solutions.",
+      "summary": "LeetCode’s SQL problems supply table schemas, example rows and an expected result. Write a query to produce that result and submit it for checking against additional cases. The exercises give interview candidates practice with joins, grouping, ranking and the handling of missing or repeated values.",
+      "price": "freemium"
+    },
+    {
+      "name": "SQLbolt",
+      "url": "https://sqlbolt.com/",
+      "description": "Interactive SQL lessons and exercises.",
+      "summary": "SQLBolt pairs concise explanations with an editor where each lesson’s query can be tried immediately. Early exercises cover SELECT, conditions, and sorting before moving into joins and other operations. This short-step format helps a first-time SQL learner connect a new clause with the rows it returns.",
+      "price": "free"
+    },
+    {
+      "name": "Mode SQL Tutorial",
+      "url": "https://mode.com/sql-tutorial/",
+      "description": "SQL analytics tutorial for data analysis.",
+      "summary": "The Mode SQL tutorial now lives on ThoughtSpot. It introduces SQL through data analysis questions, moving from selecting and filtering records to aggregations and joins. Later lessons show how to use more advanced queries to investigate patterns in a dataset and explain a result.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools SQL",
+      "url": "https://www.w3schools.com/sql/",
+      "description": "SQL tutorial with interactive exercises.",
+      "summary": "W3Schools breaks SQL into short lessons on statements, clauses and database operations. Open an example in the interactive editor, change the query and see how the returned rows change. Exercises let beginners check their understanding of filtering, sorting, joins and aggregate functions.",
+      "price": "free"
+    },
+    {
+      "name": "Schemaverse",
+      "url": "https://schemaverse.com/",
+      "description": "SQL-based space strategy game.",
+      "summary": "Schemaverse uses a PostgreSQL database as the interface for a strategy game. Players query the game state, manage resources and coordinate a fleet through SQL statements. Those comfortable with basic queries can experiment with PL/pgSQL scripts to automate recurring decisions as the game progresses.",
+      "price": "free"
+    },
+    {
+      "name": "SQLBolt Interactive",
+      "url": "https://sqlbolt.com/",
+      "description": "Interactive SQL tutorial with exercises built into the browser.",
+      "summary": "SQLBolt pairs concise explanations with an editor where each lesson’s query can be tried immediately. Early exercises cover SELECT, conditions, and sorting before moving into joins and other operations. This short-step format helps a first-time SQL learner connect a new clause with the rows it returns.",
+      "price": "free"
+    },
+    {
+      "name": "pgExercises",
+      "url": "https://pgexercises.com/",
+      "description": "PostgreSQL exercises from basic to advanced with a real database schema.",
+      "summary": "pgExercises organizes practice around a sample PostgreSQL database, beginning with simple queries and extending through joins, subqueries, updates, aggregates, date functions, and recursion. Each task asks for a concrete result, so learners can test a technique as soon as they read about it. It suits anyone building practical PostgreSQL fluency.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice",
+      "url": "https://sql-practice.com/",
+      "description": "Browser-based SQL practice with instant query execution and results.",
+      "summary": "SQL Practice provides an online terminal and a practice database for solving query questions. Learners write statements, run them, and inspect results while working through common SQL patterns. Its direct, browser-based format is appropriate for beginners who want to experiment without installing a database locally.",
+      "price": "free"
+    },
+    {
+      "name": "DataLemur",
+      "url": "https://datalemur.com/",
+      "description": "SQL interview questions from top tech companies with solutions.",
+      "summary": "DataLemur centers its practice on SQL and data science interview prompts, with company-themed questions and difficulty labels. Candidates write a query for each scenario, then use explanations to compare their reasoning. The problem format is most useful after learning SQL basics, when preparing for analytics or data roles.",
+      "price": "freemium"
+    },
+    {
+      "name": "StrataScratch",
+      "url": "https://www.stratascratch.com/",
+      "description": "Real SQL and Python interview questions from FAANG companies.",
+      "summary": "StrataScratch combines SQL and Python interview questions with mock interviews, notebooks, and topic areas such as statistics and visualization. A learner can solve a practical prompt, then broaden the preparation into a simulated interview. The collection targets candidates for data analyst, data science, and machine learning positions.",
+      "price": "freemium"
+    },
+    {
+      "name": "Learn SQL Online",
+      "url": "https://www.learnsqlonline.org/",
+      "description": "Interactive SQL tutorials for beginners with hands-on exercises.",
+      "summary": "LearnSQLOnline.org is an interactive, browser-based SQL tutorial within a broader set of programming lessons. Learners follow short explanations and complete code exercises to practice query syntax, with no local setup required. The straightforward lesson format suits beginners who want an accessible first encounter with SQL.",
+      "price": "free"
+    },
+    {
+      "name": "SQLTeaching",
+      "url": "https://www.sqlteaching.com/",
+      "description": "Interactive SQL lessons with real-time query execution in the browser.",
+      "summary": "SQLTeaching presents one lesson at a time in an embedded editor, with current and expected results visible beside the query. Change a statement, run it, and compare the returned table before advancing. This immediate feedback makes the site approachable for beginners learning how SQL syntax affects output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Drills",
+      "url": "https://sqldrills.com/",
+      "description": "300+ free SQL exercises organized by difficulty covering SELECT, JOINs, GROUP BY, and subqueries.",
+      "summary": "SQL Drills is a browser practice site with a large set of query exercises organized by skill and difficulty. Tasks cover SELECT, filtering, joins, grouping, and subqueries, allowing learners to build fluency through repeated problem solving. It is useful for learners who know basic syntax and want structured repetition without database setup.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Academy",
+      "url": "https://sql-academy.org/en",
+      "description": "Learn SQL with interactive lessons and 130+ practice tasks with MySQL and PostgreSQL.",
+      "summary": "SQL Academy combines explanatory lessons with a browser simulator for writing MySQL and PostgreSQL queries. The course moves from basic statements toward joins and practical tasks, letting learners apply each topic before continuing. It is a useful option for beginners who want both a guided sequence and active practice.",
+      "price": "freemium"
+    },
+    {
+      "name": "Practice-SQL",
+      "url": "https://www.practice-sql.com/",
+      "description": "Free SQL practice platform with online terminal offering easy, medium, and hard query challenges.",
+      "summary": "Practice-SQL was intended to offer a browser-based terminal with query challenges at several difficulty levels. The address now redirects to an unrelated site. The original SQL exercises are unavailable through this link.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online",
+      "url": "https://www.sql-practice.online/",
+      "description": "SQL playground supporting PostgreSQL, MySQL, SQL Server with FAANG-style interview questions.",
+      "summary": "SQL Practice Online places a query editor beside guided lessons and practice questions, with separate learning, practice, and interview modes. Learners run real queries and use feedback to refine them, while the site also covers database dialects. The mix works for people who want one browser workspace for instruction and drills.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Query Lab",
+      "url": "https://learn-sql-practice.vercel.app/",
+      "description": "Practice SQL queries against in-browser SQLite databases with 74 exercises across real schemas.",
+      "summary": "SQL Query Lab pairs a browser-based SQLite environment with exercises built around sample database schemas. Run a query and compare the returned rows and columns with the expected output. A mismatch gives you a concrete place to investigate a join, filter or aggregation.",
+      "price": "free"
+    },
+    {
+      "name": "CodeChef SQL Practice",
+      "url": "https://www.codechef.com/practice/sql-case-studies-topic-wise",
+      "description": "Interactive SQL course with topic-wise case studies covering JOINs, subqueries, and aggregate functions.",
+      "summary": "CodeChef’s SQL practice is organized as case studies, taking learners through SELECT, filtering, ordering, aggregates, grouping, joins, subqueries, and CASE expressions. The applied prompts ask you to use each construct in context instead of only recalling definitions. It offers a structured route for building SQL problem-solving habits.",
+      "price": "free"
+    },
+    {
+      "name": "GUVI SQLKata",
+      "url": "https://www.guvi.in/sqlkata/",
+      "description": "Structured SQL coding challenges based on real company scenarios with auto-grading and rewards.",
+      "summary": "GUVI SQLKata presents curated SQL problems framed around company and workplace scenarios, with online query practice and progress features. Learners solve database tasks and use automated evaluation to check answers. It is aimed at students and job candidates who want applied SQL practice in a structured challenge format.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Habit",
+      "url": "https://www.sqlhabit.com/",
+      "description": "Story-driven SQL and data analysis course with mock interviews simulating real product challenges.",
+      "summary": "SQL Habit frames query practice as the analysis work of a growing internet company. Learners follow business questions through a narrative, using SQL to explore product and user data and applying the results to decisions. This context is especially relevant to product managers, marketers, and analysts learning to work with data.",
+      "price": "paid"
+    },
+    {
+      "name": "LearnSQL.com",
+      "url": "https://learnsql.com/",
+      "description": "Interactive SQL learning platform with step-by-step courses and real-time feedback across databases.",
+      "summary": "LearnSQL.com offers interactive courses organized by skill level and topic, including SQL fundamentals, joins, advanced querying, reporting, and window functions. Learners follow lessons and receive feedback while practicing in an online environment. The course catalog is suited to beginners through experienced users seeking systematic SQL upskilling.",
+      "price": "freemium"
+    },
+    {
+      "name": "SQLPractice.in",
+      "url": "https://www.sqlpractice.in/",
+      "description": "Free online SQL compiler with real-world interview questions from top tech companies.",
+      "summary": "SQLPractice.in combines an online compiler with sample databases such as employee and hospital records. Learners choose a question, run a query, and work through a growing set of practice prompts in the browser. The real-world table themes make it useful for students rehearsing interview and placement-style SQL questions.",
+      "price": "free"
+    },
+    {
+      "name": "Scaler SQL Topics",
+      "url": "https://www.scaler.com/topics/sql/",
+      "description": "Curated interactive learning space for mastering SQL skills with basic and advanced concepts.",
+      "summary": "Scaler Topics’ SQL tutorial explains foundational and advanced database concepts with examples, including query syntax and its applications. The site sits within a wider programming education hub with courses and skill tests. It suits learners looking for written explanations and examples before moving into hands-on query practice.",
+      "price": "free"
+    },
+    {
+      "name": "Hackr.io SQL Tutorials",
+      "url": "https://hackr.io/tutorials/learn-sql",
+      "description": "Community-curated directory of the best SQL tutorials and courses for learning SQL.",
+      "summary": "Hackr.io is a community-curated directory that gathers recommended SQL courses and tutorials rather than teaching SQL in a single environment. Learners can compare resources by format and level, including video and written instruction, then choose a course. It is useful for people who want help finding a learning path.",
+      "price": "free"
+    },
+    {
+      "name": "Software Carpentry – Databases and SQL",
+      "url": "https://swcarpentry.github.io/sql-novice-survey/",
+      "description": "Query historical expedition records in a guided SQLite workshop for beginners.",
+      "summary": "Start with a collection of Antarctic survey records and use SQL to answer questions about the expeditions. The lessons show how to select measurements, handle missing values and connect observations with the people and sites they describe. Download the sample database to follow along locally.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Murder Mystery",
+      "url": "https://mystery.knightlab.com/",
+      "description": "Use SQL to investigate a fictional crime in a browser-based database puzzle.",
+      "summary": "Start with the date and location of a crime and search the police reports for the matching record. Use each clue to decide which table to query next and how to join records from different sources. A guided walkthrough is available for learners who are still new to SQL.",
+      "price": "free"
+    },
+    {
+      "name": "SpeedQL",
+      "url": "https://speedql.app/",
+      "description": "Practice SQL through short query challenges in English, French or German.",
+      "summary": "Choose English on the opening screen and use the requested result to work out a query. SpeedQL runs statements against SQLite or PostgreSQL, so you can test which rows a filter includes and revise the statement immediately. The game is free and requires no registration.",
+      "price": "free"
+    },
+    {
+      "name": "SQLMaxx",
+      "url": "https://sqlmaxx.com/",
+      "description": "Work through a free SQL curriculum and reinforce each topic with interactive games.",
+      "summary": "Start with basic queries and progress through filtering, joining and summarizing data. SQLMaxx pairs its lesson library with games where you can apply the same concepts in a different setting. The lessons are available without an account, so you can try a topic before saving progress.",
+      "price": "free"
+    },
+    {
+      "name": "SQLClash",
+      "url": "https://sqlclash.com/",
+      "description": "Solve PostgreSQL challenges against hidden datasets and race other players.",
+      "summary": "SQLClash runs a PostgreSQL engine directly in the browser. Work through the arcade chapters or compete to solve a query first. Hidden test datasets check whether a statement handles more than the visible sample, encouraging you to think about ties, missing rows and other edge cases.",
+      "price": "free"
+    },
+    {
+      "name": "Query Dojo",
+      "url": "https://querydojo.com/",
+      "description": "Write SQL against practice databases and get specific feedback on incorrect results.",
+      "summary": "Read a question, explore the tables, and run a query in the browser. Query Dojo explains how your output differs from the expected result, so you can revise the query and try again. A selection of challenges is free, with additional material available through Premium.",
+      "price": "freemium"
+    },
+    {
+      "name": "SiteQL",
+      "url": "https://site-ql.com/en",
+      "description": "Solve automatically graded PostgreSQL exercises covering joins, window functions and normalization.",
+      "summary": "Run a sample SELECT query on the homepage, then sign in to work through the full exercise library. PostgreSQL runs in the browser and the grader checks the results. A saved notebook of mistakes helps learners revisit difficult questions after studying a new topic.",
+      "price": "free"
+    }
+  ]
+}

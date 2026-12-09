@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resource topic",
+  "type": "object",
+  "required": ["name", "resources"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resources": {
+      "type": "array",
+      "description": "List of resources in this subcategory",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "url", "description", "summary", "price"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the resource",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "description": "URL to the resource",
+            "format": "uri"
+          },
+          "description": {
+            "type": "string",
+            "description": "Brief description of the resource",
+            "minLength": 10,
+            "maxLength": 200
+          },
+          "summary": {
+            "type": "string",
+            "description": "Original English overview of the material and how learners use it.",
+            "minLength": 100,
+            "maxLength": 800,
+            "pattern": "\\S"
+          },
+          "price": {
+            "type": "string",
+            "description": "Pricing model",
+            "enum": ["free", "freemium", "paid"]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

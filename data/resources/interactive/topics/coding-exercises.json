@@ -1,0 +1,441 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Coding Exercises & Practice",
+  "resources": [
+    {
+      "name": "LeetCode",
+      "url": "https://leetcode.com/",
+      "description": "Technical interview preparation with 3000+ coding problems and mock interviews.",
+      "summary": "LeetCode pairs programming problems with an online editor, example inputs and an automated judge. Choose a topic such as arrays, trees or dynamic programming, test an implementation against edge cases, then compare its running time and memory use with alternative solutions. Study plans and mock interviews give that practice a structure.",
+      "price": "freemium"
+    },
+    {
+      "name": "HackerRank",
+      "url": "https://www.hackerrank.com/",
+      "description": "Coding challenges, algorithms, data structures, and interview preparation.",
+      "summary": "HackerRank groups practice problems by skill, from language syntax and SQL to algorithms and data structures. A submission runs against test cases, so a solution that works on the examples can still reveal a missed boundary condition. Interview preparation kits group challenges into a study sequence.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exercism",
+      "url": "https://exercism.org/",
+      "description": "Free code mentorship and practice in 70+ programming languages with mentor feedback.",
+      "summary": "Exercism’s language tracks pair bite-sized exercises with test suites and optional mentor feedback. A learner might implement a small string utility, run the tests, then revise the code after a mentor points out an idiom specific to the language. The format works for both first-time learners and programmers trying a new language.",
+      "price": "free"
+    },
+    {
+      "name": "Codewars",
+      "url": "https://www.codewars.com/",
+      "description": "Community-driven coding challenges (katas) in multiple programming languages.",
+      "summary": "Codewars organizes short programming problems into kata. Solve a kata, pass its tests and compare your approach with solutions from the community. A JavaScript learner might practice array transformations, while an experienced developer can study how other programmers solve the same problem in fewer steps.",
+      "price": "free"
+    },
+    {
+      "name": "CodinGame",
+      "url": "https://www.codingame.com/",
+      "description": "Gamified coding challenges and programming puzzles with multiplayer.",
+      "summary": "CodinGame lets participants program agents for actual games and judge progress by their performance. A learner can change a bot’s strategy, run it against a scenario, and iterate based on the score. This game centered format suits people who want algorithm practice with visible outcomes, including programmers exploring agent behavior.",
+      "price": "free"
+    },
+    {
+      "name": "AtCoder",
+      "url": "https://atcoder.jp/",
+      "description": "Japanese competitive programming contests and practice problems.",
+      "summary": "AtCoder’s contest archive and practice contests let learners solve problems under the same constraints used in competitive programming events. Beginners can start with the practice contest or a beginner round, while experienced contestants can revisit harder tasks and compare their implementations against the online judge.",
+      "price": "free"
+    },
+    {
+      "name": "CodeChef",
+      "url": "https://www.codechef.com/",
+      "description": "Competitive programming platform with monthly contests and practice problems.",
+      "summary": "CodeChef combines guided programming and data structures courses with a practice catalog and contests. Learners can study a concept such as sorting, solve related judged problems, then apply it in a timed competition. The mix is useful for newcomers who want a path and for contest participants maintaining algorithm fluency.",
+      "price": "free"
+    },
+    {
+      "name": "Codeforces",
+      "url": "https://codeforces.com/",
+      "description": "Competitive programming contests with real-time rating system.",
+      "summary": "Codeforces centers on timed rounds, a rated contest ladder, and an extensive problemset. After a round, participants can revisit tasks, read editorials, and identify where their approach failed or ran too slowly. The format suits programmers who want regular competitive practice, from early Div. 3 contests to advanced challenges.",
+      "price": "free"
+    },
+    {
+      "name": "TopCoder",
+      "url": "https://www.topcoder.com/",
+      "description": "Competitive programming arena and software development challenges.",
+      "summary": "Topcoder’s programming competitions ask participants to turn a problem statement into a working solution under time constraints. Past problems offer a way to practice choosing algorithms, estimating complexity and testing edge cases between events. Look for the competitive programming area within the broader project marketplace.",
+      "price": "free"
+    },
+    {
+      "name": "Codelab",
+      "url": "https://codelab.interviewbit.com/",
+      "description": "Interview preparation platform with coding problems and company tests.",
+      "summary": "InterviewBit’s Codelab was designed for technical interview practice with programming problems and company-style assessments. Its focus was on turning a written prompt into a working solution under test conditions. The original Codelab address may no longer be available.",
+      "price": "freemium"
+    },
+    {
+      "name": "GreatFrontEnd",
+      "url": "https://www.greatfrontend.com/",
+      "description": "Frontend-focused coding exercises, UI challenges, and interview prep.",
+      "summary": "GreatFrontEnd brings together JavaScript questions, UI implementation exercises and front-end system design prompts. Candidates can practice building a component and explaining how it handles state, interaction and accessibility. The material is particularly useful for interviews that combine hands-on coding with design discussion.",
+      "price": "freemium"
+    },
+    {
+      "name": "Codemia",
+      "url": "https://codemia.io/",
+      "description": "Real-world software engineering exercises and system design practice.",
+      "summary": "Codemia pairs system design interview prompts with worked explanations. For a question about designing a storage service, candidates can sketch the components, explain how data moves between them and compare their trade-offs with the suggested design. Feedback helps them refine the next attempt.",
+      "price": "freemium"
+    },
+    {
+      "name": "Interview Cake",
+      "url": "https://www.interviewcake.com/",
+      "description": "Interview preparation with guided practice problems and solutions.",
+      "summary": "Interview Cake presents interview questions with guided explanations that unpack the reasoning behind a solution. A candidate can attempt a problem, then study how to simplify the approach and account for edge cases before reviewing related questions. It suits software engineers who want coached practice in algorithms and interview communication.",
+      "price": "paid"
+    },
+    {
+      "name": "AlgoExpert",
+      "url": "https://www.algoexpert.io/",
+      "description": "Interview prep platform with curated algorithm problems and video solutions.",
+      "summary": "AlgoExpert pairs a curated set of coding interview problems with video walkthroughs of data structures and algorithms. Work through a prompt in the editor, then use the explanation to understand the intended technique and implementation details. Its guided format suits candidates who want a defined study sequence before technical interviews.",
+      "price": "paid"
+    },
+    {
+      "name": "Sanfoundry",
+      "url": "https://www.sanfoundry.com/",
+      "description": "Thousands of MCQs, programming questions, and technical interview resources.",
+      "summary": "Sanfoundry’s question banks span computer science, IT, programming, engineering, and other subjects. A student can choose a topic such as operating systems or programming and test recall with multiple-choice questions and practice tests. It is especially useful for exam revision and quick knowledge checks across a broad technical syllabus.",
+      "price": "free"
+    },
+    {
+      "name": "HackerEarth",
+      "url": "https://www.hackerearth.com/",
+      "description": "Coding challenges, hackathons, and interview preparation platform.",
+      "summary": "HackerEarth hosts programming contests and hackathons alongside its hiring platform. Individual participants can choose algorithm problems, submit code for automated judging and compare their results with other contestants. Hackathons offer a different format in which teams build a project around a specified challenge.",
+      "price": "freemium"
+    },
+    {
+      "name": "Interview Pro",
+      "url": "https://www.interviewproxy.com/",
+      "description": "Mock interviews with engineers from FAANG companies.",
+      "summary": "This entry originally pointed to mock technical interviews where candidates could practice explaining solutions to an interviewer. The linked site now advertises interview proxy and job support services. It does not match the interview practice resource described here.",
+      "price": "paid"
+    },
+    {
+      "name": "Kickstart",
+      "url": "https://kickstart.io/",
+      "description": "Free coding interview practice with Google engineers.",
+      "summary": "Kickstart was listed as a way for software engineering candidates to rehearse coding interviews with an interviewer. The practice format focused on talking through a problem and writing a solution under interview conditions. The original service could not be reached at this address.",
+      "price": "free"
+    },
+    {
+      "name": "Daily Coding Problem",
+      "url": "https://dailycodingproblem.com/",
+      "description": "Daily coding interview problems sent to your inbox.",
+      "summary": "Daily Coding Problem delivers interview-style programming prompts by email, encouraging a short, regular practice habit. Try to derive an algorithm and test it independently before comparing with the provided solution. The format works for candidates who want recurring challenges and can study without an interactive course or live instructor.",
+      "price": "freemium"
+    },
+    {
+      "name": "Interview Camp",
+      "url": "https://interviewcamp.io/",
+      "description": "System design and coding interview preparation course.",
+      "summary": "Interview Camp organizes coding and system design preparation into a self-paced course with mentor led material. Learners work through algorithm problems, review techniques, and practice explaining designs in a planned sequence. It suits engineers who want a structured preparation program and a clearer study route than a standalone challenge archive.",
+      "price": "paid"
+    },
+    {
+      "name": "Interviewing.io",
+      "url": "https://interviewing.io/",
+      "description": "Free anonymous technical interview practice with real engineers.",
+      "summary": "Interviewing.io offers anonymous mock technical interviews with engineers. Candidates explain their approach, write code and respond to follow-up questions in a live session. The interviewer’s feedback helps candidates identify where their reasoning became hard to follow or their implementation fell short.",
+      "price": "free"
+    },
+    {
+      "name": "Pramp",
+      "url": "https://www.pramp.com/",
+      "description": "Free peer-to-peer mock interviews for technical and behavioral questions.",
+      "summary": "Pramp pairs candidates for practice interviews in algorithms, system design, frontend, product, data science, and behavioral topics. Participants alternate between interviewer and candidate, working through a prompt in a shared video session. This peer format is a good fit for job seekers who want realistic practice and are willing to coach a partner in return.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism - Mentoring",
+      "url": "https://exercism.org/tracks",
+      "description": "Free one-on-one mentorship for code improvement in 70+ languages.",
+      "summary": "Exercism’s tracks page lists language-specific exercise sequences, with tests and optional mentoring to help learners improve their code. Choose a track, implement small tasks, and use feedback to refine both correctness and idiomatic style. It works for someone starting a language as well as a developer strengthening fluency in an unfamiliar one.",
+      "price": "free"
+    },
+    {
+      "name": "Codebasil",
+      "url": "https://codebasil.io/",
+      "description": "Mock coding interviews with real-time collaboration.",
+      "summary": "Codebasil was intended for collaborative mock interviews, with a candidate and an interviewer working through a programming problem together in real time. Its focus was the communication involved in explaining and revising a solution. The original service may no longer be available.",
+      "price": "freemium"
+    },
+    {
+      "name": "Edabit",
+      "url": "https://edabit.com/",
+      "description": "Beginner-friendly coding challenges with instant feedback in multiple languages.",
+      "summary": "Edabit breaks coding practice into small challenges with immediate answer checking and progression by difficulty. A beginner can start with a simple function or condition, inspect why an answer fails, and then move to more involved tasks. It is a friendly way to build repetition in programming fundamentals without committing to a long course.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodingBat",
+      "url": "https://codingbat.com/",
+      "description": "Free practice problems for Java and Python with instant testing.",
+      "summary": "CodingBat offers short Java and Python exercises that run directly in the browser. Each problem asks for a small function and shows which inputs produced the expected result. Practice a particular skill such as slicing strings, traversing arrays or combining Boolean conditions, then try a harder variation.",
+      "price": "free"
+    },
+    {
+      "name": "Sphere Online Judge",
+      "url": "https://www.spoj.com/",
+      "description": "Large collection of algorithmic problems with community solutions.",
+      "summary": "Sphere Online Judge (SPOJ) hosts programming problems with specified input and output formats, time limits and memory limits. Submit a program in a supported language and use the judge’s verdict to distinguish wrong answers from performance problems. The archive is useful for practicing contest-style implementation.",
+      "price": "free"
+    },
+    {
+      "name": "VetBoss",
+      "url": "https://www.vetboss.com/",
+      "description": "System design and coding interview simulation with real-world scenarios.",
+      "summary": "VetBoss offers IT training and career support for eligible veterans. Its site covers technical education, eligibility and routes into technology jobs. The linked program has a different purpose from the mock coding and system design interviews originally associated with this entry.",
+      "price": "paid"
+    },
+    {
+      "name": "AlgoExpert - Systems Expert",
+      "url": "https://www.algoexpert.io/products#systemsexpert",
+      "description": "System design interview course with real-world architecture problems.",
+      "summary": "SystemsExpert is AlgoExpert’s focused preparation course for system design interviews. Candidates work through architecture questions, study core design ideas, and consider how components fit together under realistic requirements. It is for software engineers who already know basic development and want practice explaining scalable system choices in interview settings.",
+      "price": "paid"
+    },
+    {
+      "name": "Timus Online Judge",
+      "url": "http://acm.timus.ru/",
+      "description": "Russia's largest archive of programming problems with automatic judging from Ural Federal University contests.",
+      "summary": "Timus Online Judge offers a substantial archive of programming problems and an automatic judge for submitted solutions. Each task gives a concrete input and output challenge, so learners practice selecting an algorithm, implementing it precisely, and debugging against the judge. It suits independent competitive programmers building experience across many problem types.",
+      "price": "free"
+    },
+    {
+      "name": "Aizu Online Judge",
+      "url": "https://onlinejudge.u-aizu.ac.jp/",
+      "description": "Contest platform and problem archive from the University of Aizu featuring programming contest problems.",
+      "summary": "Aizu Online Judge combines an academic problem archive with online contests and automated submissions. Students can select a task, implement a solution, and get judged results while practicing algorithms and implementation details. The platform is useful for learners who want structured computer science exercises and contest experience in one place.",
+      "price": "free"
+    },
+    {
+      "name": "CS Academy",
+      "url": "https://csacademy.com/",
+      "description": "Online judge hosting biweekly contests with live chat, interactive lessons, and an integrated online editor.",
+      "summary": "CS Academy brings together interactive computer science lessons, an online editor, and competitive programming problems. Learners can move from a concept explanation to writing code and then test their understanding in problems or contests. It suits students who want instruction alongside practice, rather than a judge with no learning material.",
+      "price": "free"
+    },
+    {
+      "name": "OmegaUp",
+      "url": "https://omegaup.com/",
+      "description": "Community-based competitive programming training platform that hosts the Mexican Olympiad in Informatics.",
+      "summary": "omegaUp supports competitive programming learning through a Spanish language community, training problems, and contest activity. Students can solve judged exercises and use the platform’s materials to prepare for informatics competitions. Its community and language context make it especially relevant to Spanish speaking learners and educators organizing programming practice.",
+      "price": "free"
+    },
+    {
+      "name": "Virtual Judge",
+      "url": "http://vjudge.net/",
+      "description": "Platform that lets users create virtual contests by aggregating problems from many notable online judges.",
+      "summary": "Virtual Judge lets users build virtual contests from problem archives across many online judges. Select a set of tasks, solve them within a timed session, and review standings after submitting solutions. It suits competitive programmers who want to recreate contest conditions or sample problems from multiple platforms without waiting for a live event.",
+      "price": "free"
+    },
+    {
+      "name": "CodeCrafters",
+      "url": "https://codecrafters.io/",
+      "description": "Recreate popular tools like Redis, Git, and HTTP servers from scratch by completing step-by-step coding tasks.",
+      "summary": "CodeCrafters breaks projects such as building a shell, an HTTP server or a Redis implementation into stages. Each stage adds a feature and tests it against the expected behavior. Developers who already know a programming language can use these projects to explore how familiar tools implement real protocols and interfaces.",
+      "price": "freemium"
+    },
+    {
+      "name": "DevChallenges",
+      "url": "https://devchallenges.io/",
+      "description": "Project-based coding challenges for front-end, full-stack, and responsive web development with design specs.",
+      "summary": "devChallenges supplies realistic web briefs and design specifications for projects such as responsive pages and full-stack applications. Learners translate a visual or written prompt into a working product, then use the result as portfolio evidence. It is aimed at aspiring frontend and full-stack developers who need practice applying skills across a complete project.",
+      "price": "free"
+    },
+    {
+      "name": "JSChallenger",
+      "url": "https://www.jschallenger.com/",
+      "description": "Focused JavaScript exercises covering arrays, dates, objects, and DOM manipulation with instant feedback.",
+      "summary": "JSChallenger offers topic based JavaScript exercises, from fundamentals and arrays to objects, dates, and DOM manipulation. Solve a short task in the browser and check the result immediately, then move to a more advanced challenge. The focused format helps beginners and intermediate learners isolate gaps in one part of the language.",
+      "price": "free"
+    },
+    {
+      "name": "AlgoDaily",
+      "url": "https://algodaily.com/",
+      "description": "Daily coding interview challenges with detailed explanations designed to help land software engineering jobs.",
+      "summary": "AlgoDaily mixes coding interview challenges with visual lessons, flashcards, video material, and curated courses. A candidate can solve an algorithm problem, then review a visual explanation or flashcards to reinforce the underlying pattern. It suits job seekers who want multiple study formats and a more organized routine for interview preparation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Sololearn",
+      "url": "https://www.sololearn.com/",
+      "description": "Mobile-friendly coding exercises and bite-sized challenges across many languages with community competitions.",
+      "summary": "Sololearn delivers short interactive courses and coding exercises across languages and technology subjects, with a mobile friendly interface and community discussion. Learners can study a small lesson, write code in the built in compiler, and continue in brief sessions. It is a practical entry point for beginners who prefer learning on a phone or desktop.",
+      "price": "freemium"
+    },
+    {
+      "name": "Rosetta Code",
+      "url": "https://rosettacode.org/",
+      "description": "Programming chrestomathy site with hundreds of tasks solved in many languages for comparative practice.",
+      "summary": "Rosetta Code presents common programming tasks with example solutions written in many languages. Compare how one task, such as sorting data or parsing input, is expressed in Python, C, or another language, then contribute an implementation. It is a useful reference for language learners and programmers curious about idioms across ecosystems.",
+      "price": "free"
+    },
+    {
+      "name": "CheckiO",
+      "url": "https://checkio.org/",
+      "description": "Coding game platform where players solve Python and TypeScript missions to progress through island levels.",
+      "summary": "CheckiO teaches Python and TypeScript through island themed missions and coding puzzles. Complete a task, receive feedback, and progress to more challenging problems while comparing approaches with other players. The game structure suits learners who want a clear sequence of small challenges and a more playful way to practice programming logic.",
+      "price": "freemium"
+    },
+    {
+      "name": "Python Principles",
+      "url": "https://pythonprinciples.com/",
+      "description": "Python-focused exercises with instant verification organized by topic to build core programming skills.",
+      "summary": "Python Principles organizes short Python exercises by topic. Beginners practice writing small pieces of code and checking the result immediately, which makes it easier to isolate mistakes in a single concept before combining several techniques. Availability of the original exercise site is uncertain.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Python Challenge",
+      "url": "http://www.pythonchallenge.com/",
+      "description": "Series of puzzles requiring Python code to advance to the next level blending math and programming.",
+      "summary": "The Python Challenge is a chain of riddles whose clues invite learners to write small Python programs to uncover each next level. Tasks encourage experimentation with text, files, images, and other data rather than following a standard lesson sequence. It is best for learners who know Python basics and enjoy solving open ended puzzles.",
+      "price": "free"
+    },
+    {
+      "name": "CodeKata",
+      "url": "http://codekata.com/",
+      "description": "Dave Thomas's collection of coding katas designed to build skill through deliberate practice and repetition.",
+      "summary": "CodeKata collects deliberate practice exercises for programmers who want to build fluency through repetition. Choose a kata, solve it, then revisit the same problem with a different design or implementation to notice what improves. The exercises suit developers at many levels and work particularly well in a group coding dojo.",
+      "price": "free"
+    },
+    {
+      "name": "Gophercises",
+      "url": "https://gophercises.com/",
+      "description": "Free Go programming course with hands-on mini-projects teaching the language through building small apps.",
+      "summary": "Gophercises teaches Go through small projects such as command-line tools and simple web applications. Each exercise asks learners to build something concrete, applying language features as they go and testing the result in context. It suits programmers who know basic coding and want practical experience with Go’s tools and conventions.",
+      "price": "free"
+    },
+    {
+      "name": "Codecademy",
+      "url": "https://www.codecademy.com/",
+      "description": "Interactive coding platform with exercises and projects across many languages and technologies.",
+      "summary": "Codecademy combines guided courses, interactive coding exercises, and projects in programming, web development, data, AI, and cybersecurity. Learners follow a topic path and write code in embedded environments instead of only watching demonstrations. Its breadth works for beginners exploring a first skill and for learners seeking a structured introduction to a new technology.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeHS",
+      "url": "https://codehs.com/",
+      "description": "Interactive coding exercises for students and teachers with autograding spanning K-12 to AP level.",
+      "summary": "CodeHS provides K–12 computer science curriculum, coding activities, and grading tools for schools. Students work through guided lessons and programming exercises, while teachers assign content and track progress across a class. It is designed for classroom use from early coding through advanced secondary courses, with educator resources built into the platform.",
+      "price": "freemium"
+    },
+    {
+      "name": "Codeasy",
+      "url": "https://codeasy.net/",
+      "description": "Story-driven C# coding course where you solve exercises to advance a military-themed narrative.",
+      "summary": "Codeasy introduces C# through a story in which solving a programming exercise advances the plot. Each stage gives new syntax a concrete purpose and asks beginners to use it before moving on. The original Codeasy address redirects to the CodeEasy site.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeStudio by Coding Ninjas",
+      "url": "https://www.codingninjas.com/codestudio",
+      "description": "Indian platform with coding problems, guided interview tracks, and mock tests curated by mentors.",
+      "summary": "Coding Ninjas’ CodeStudio collection combines standalone coding problems, guided interview tracks and mock tests. A candidate can study a topic, solve related questions and then practice switching between topics under time pressure. The original address redirects to the newer Code360 platform.",
+      "price": "freemium"
+    },
+    {
+      "name": "LearnCS.org",
+      "url": "https://www.learncs.org/",
+      "description": "Learn C# by running and editing short programs directly in a browser.",
+      "summary": "Start with variables and basic types, then work through arrays, loops and methods in a series of interactive chapters. Each lesson gives you a small program to change and run. The browser editor lets beginners try C# without setting up a local development environment.",
+      "price": "free"
+    },
+    {
+      "name": "Eloquent JavaScript",
+      "url": "https://eloquentjavascript.net/",
+      "description": "Practice JavaScript with chapter exercises and projects that run in an online sandbox.",
+      "summary": "Start with functions and data structures, then apply them in projects such as a delivery robot and a pixel art editor. The online book combines explanations with editable examples and chapter exercises. Later sections move from core language concepts to browser events and Node.js.",
+      "price": "free"
+    },
+    {
+      "name": "Rustlings",
+      "url": "https://rustlings.rust-lang.org/",
+      "description": "Learn Rust by repairing and running a sequence of small programs and tests on your machine.",
+      "summary": "Install Rustlings with Cargo and work through short files that fail to compile or pass their tests. Read the compiler feedback, make a change and run the exercise again. The sequence gives readers of the Rust book a way to practice ownership, pattern matching and error handling.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Go with Tests",
+      "url": "https://quii.gitbook.io/learn-go-with-tests",
+      "description": "Build Go programs one test at a time, from simple functions to concurrent code.",
+      "summary": "Write a failing test, implement enough Go to pass it and refactor the result. Early chapters use integers, slices and maps to teach the language. Later examples use the same workflow to explore dependency injection, mocking and concurrency.",
+      "price": "free"
+    },
+    {
+      "name": "Codédex",
+      "url": "https://www.codedex.io/",
+      "description": "Interactive programming courses that use quests and projects to teach coding.",
+      "summary": "Codédex uses short quests to introduce Python, JavaScript and other languages. Read a concept, write code in the browser and check the result before moving on to the next chapter. Project prompts ask you to combine the skills you have already practiced.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeGym",
+      "url": "https://codegym.cc/",
+      "description": "Java course with interactive coding tasks and project-based practice.",
+      "summary": "CodeGym teaches Java through a sequence of lessons paired with hundreds of coding tasks that are checked automatically. As learners advance, they practice object-oriented programming, collections, and other language features, then apply them in larger projects. The structured path is aimed at beginners who want frequent feedback while learning Java.",
+      "price": "freemium"
+    },
+    {
+      "name": "Boot.dev",
+      "url": "https://www.boot.dev/",
+      "description": "Interactive backend development courses built around coding challenges and projects.",
+      "summary": "Boot.dev combines a backend development curriculum with interactive code checks. Work through short exercises in languages such as Python and Go, then apply them in guided projects. Free access covers reading material and introductory practice, with further interactive work available by subscription.",
+      "price": "freemium"
+    },
+    {
+      "name": "Mimo",
+      "url": "https://mimo.org/",
+      "description": "Guided coding paths with bite-sized exercises and app-building projects.",
+      "summary": "Mimo offers guided paths in Python, JavaScript, HTML, CSS, and related skills, using short interactive lessons and projects to apply each concept. Learners write and run code as they progress, then combine topics into small applications. The mobile-friendly format suits beginners who prefer regular practice in short sessions.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeWorkout",
+      "url": "https://codeworkout.cs.vt.edu/",
+      "description": "Practice programming with short workouts, multiple-choice questions and automatically checked code.",
+      "summary": "Virginia Tech’s CodeWorkout groups small exercises into practice sessions. Choose a workout or browse individual questions to practice reading code and writing solutions in languages such as Java and Python. Automatic checks help you decide which concepts need another attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Computer Science Circles",
+      "url": "https://cscircles.cemc.uwaterloo.ca/",
+      "description": "Learn Python with short lessons, in-browser exercises and a program visualizer.",
+      "summary": "Computer Science Circles introduces Python through a sequence of short lessons from the University of Waterloo. Work through variables, functions and control flow, then use the visualizer to follow a program as it runs. A free account lets you keep track of completed exercises.",
+      "price": "free"
+    },
+    {
+      "name": "CS++ Intro to Python",
+      "url": "https://csplusplus.com/intropython",
+      "description": "Practice Python in the browser with auto-graded challenges and code ordering puzzles.",
+      "summary": "CS++ takes beginners from their first Python program to a practice final. Run code in the browser or arrange shuffled lines into a working program in a Parsons puzzle. All lessons and coding challenges are free with an account, with additional practice exams and feedback available for purchase.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Code Forge",
+      "url": "https://thecodeforge.io/practice/",
+      "description": "Solve Python and JavaScript challenges in the browser with visible and hidden tests.",
+      "summary": "The Code Forge places each programming problem alongside a lesson on the technique it uses. Write a solution in the browser, check the visible examples and submit it against hidden cases. This lets you move between a worked explanation and independent practice as you learn an algorithm.",
+      "price": "free"
+    },
+    {
+      "name": "PyBites Platform",
+      "url": "https://pybitesplatform.com/",
+      "description": "Improve Python fluency with small coding exercises, tests and community solutions.",
+      "summary": "Pick a Bite that matches your experience and implement the requested Python behavior. Run the tests, revise the function and compare your approach with other solutions. Free exercises provide a starting point before committing to a broader learning path.",
+      "price": "freemium"
+    }
+  ]
+}

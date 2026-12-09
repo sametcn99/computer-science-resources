@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Technical Interview",
+  "resources": [
+    {
+      "name": "Interviewing.io",
+      "url": "https://interviewing.io/",
+      "description": "Free anonymous technical interview practice with real engineers.",
+      "summary": "Interviewing.io offers anonymous mock technical interviews with engineers. Candidates explain their approach, write code and respond to follow-up questions in a live session. The interviewer’s feedback helps candidates identify where their reasoning became hard to follow or their implementation fell short.",
+      "price": "free"
+    },
+    {
+      "name": "Pramp",
+      "url": "https://www.pramp.com/",
+      "description": "Free peer-to-peer mock interviews for technical questions.",
+      "summary": "Pramp pairs candidates for practice interviews in algorithms, system design, frontend, product, data science, and behavioral topics. Participants alternate between interviewer and candidate, working through a prompt in a shared video session. This peer format is a good fit for job seekers who want realistic practice and are willing to coach a partner in return.",
+      "price": "free"
+    },
+    {
+      "name": "HackerRank Interview Prep",
+      "url": "https://www.hackerrank.com/interview/preparation-kit",
+      "description": "Structured preparation kit for coding interviews.",
+      "summary": "HackerRank’s Interview Preparation Kit groups coding challenges by technique, including arrays, hash tables, sorting and string manipulation. The goal is to recognize recurring problem patterns and implement solutions under interview conditions. The older address linked here returned a missing-page error.",
+      "price": "freemium"
+    },
+    {
+      "name": "Tech Interview Handbook",
+      "url": "https://techinterviewhandbook.org/",
+      "description": "Free curated resources for technical interviews.",
+      "summary": "Tech Interview Handbook gathers free preparation for coding, algorithms, front-end interviews, and related topics, with Grind 75 as a curated practice path. Busy candidates can read targeted guides and then apply them to selected problems. The handbook is particularly useful when planning a self-directed interview routine across more than just coding questions.",
+      "price": "free"
+    },
+    {
+      "name": "CareerCup",
+      "url": "https://www.careercup.com/",
+      "description": "Interview questions and mock interviews from practitioners.",
+      "summary": "CareerCup used to collect interview questions shared by candidates. The address now opens Gayle Laakmann McDowell’s consulting site, which focuses on improving hiring processes and training interviewers. Readers looking for the original question archive will find a different service here.",
+      "price": "freemium"
+    },
+    {
+      "name": "Interview Buddy",
+      "url": "https://www.interviewbuddy.co/",
+      "description": "Mock interviews with real engineers from top companies.",
+      "summary": "Interview Buddy is a mock interview service for candidates who want to rehearse a technical conversation with another person. The format emphasizes explaining decisions aloud and getting feedback on both the solution and how it was presented. The availability of specific interview formats is uncertain.",
+      "price": "paid"
+    },
+    {
+      "name": "Interview Cake",
+      "url": "https://www.interviewcake.com/",
+      "description": "Interview preparation with guided practice problems.",
+      "summary": "Interview Cake presents interview questions with guided explanations that unpack the reasoning behind a solution. A candidate can attempt a problem, then study how to simplify the approach and account for edge cases before reviewing related questions. It suits software engineers who want coached practice in algorithms and interview communication.",
+      "price": "paid"
+    },
+    {
+      "name": "AlgoExpert",
+      "url": "https://www.algoexpert.io/",
+      "description": "Curated algorithm problems for interview prep.",
+      "summary": "AlgoExpert pairs a curated set of coding interview problems with video walkthroughs of data structures and algorithms. Work through a prompt in the editor, then use the explanation to understand the intended technique and implementation details. Its guided format suits candidates who want a defined study sequence before technical interviews.",
+      "price": "paid"
+    },
+    {
+      "name": "Exercism - Mentoring",
+      "url": "https://exercism.org/tracks",
+      "description": "Free one-on-one mentorship for code improvement.",
+      "summary": "Exercism’s tracks page lists language-specific exercise sequences, with tests and optional mentoring to help learners improve their code. Choose a track, implement small tasks, and use feedback to refine both correctness and idiomatic style. It works for someone starting a language as well as a developer strengthening fluency in an unfamiliar one.",
+      "price": "free"
+    },
+    {
+      "name": "HackerRank - Interview Prep Kit",
+      "url": "https://www.hackerrank.com/interview/preparation-kit",
+      "description": "Curated problems for interview preparation.",
+      "summary": "HackerRank’s Interview Preparation Kit groups coding challenges by technique, including arrays, hash tables, sorting and string manipulation. The goal is to recognize recurring problem patterns and implement solutions under interview conditions. The older address linked here returned a missing-page error.",
+      "price": "free"
+    },
+    {
+      "name": "CodeSignal",
+      "url": "https://codesignal.com/",
+      "description": "General coding assessment and interview prep platform.",
+      "summary": "CodeSignal combines coding practice with assessments used in technical hiring. Candidates can explore programming questions, get familiar with the assessment environment and practice solving tasks under time constraints. The platform also offers separate learning paths for developing skills outside a hiring process.",
+      "price": "freemium"
+    },
+    {
+      "name": "Impossible Interviews",
+      "url": "https://impossible-interviews.com/",
+      "description": "Collection of real interview questions from tech companies.",
+      "summary": "Impossible Interviews was listed as a collection of technical questions asked in technology company interviews. Its intended use was to rehearse unfamiliar prompts and practice explaining a solution without hints. The original question collection could not be reached at this address.",
+      "price": "free"
+    },
+    {
+      "name": "Gainlo",
+      "url": "http://www.gainlo.co/",
+      "description": "Mock interviews with engineers from Google, Amazon, etc.",
+      "summary": "Gainlo previously connected software engineering candidates with experienced interviewers for mock interviews and feedback. The domain has since changed hands or purpose and now displays unrelated betting content. The interview service is no longer available at this address.",
+      "price": "paid"
+    },
+    {
+      "name": "Coderust",
+      "url": "https://coderust.com/",
+      "description": "Interactive coding interview preparation course.",
+      "summary": "Coderust was an interactive course for practicing algorithms and data structures before coding interviews. Learners worked through questions and solution explanations to compare approaches. The linked domain now leads to a domain marketplace and does not provide access to the course.",
+      "price": "paid"
+    },
+    {
+      "name": "Interview Kickstart",
+      "url": "https://interviewkickstart.com/",
+      "description": "Technical interview preparation program.",
+      "summary": "Interview Kickstart combines expert-led courses with coaching and mock interviews for technical and AI career paths. Learners can select a track, study with instructors, and rehearse interview situations with feedback. It is designed for professionals seeking intensive, guided preparation or a career transition, rather than casual access to a free question bank.",
+      "price": "paid"
+    },
+    {
+      "name": "Interview Ready",
+      "url": "https://www.interviewready.io/",
+      "description": "System design and coding interview prep platform.",
+      "summary": "InterviewReady offers courses spanning system design, AI engineering, low-level design, and behavioral interviews, with introductory videos available before enrollment. Learners can pair concept lessons with interview-focused practice across technical and communication topics. It fits working engineers who want a single course library for several parts of the interview process.",
+      "price": "paid"
+    },
+    {
+      "name": "Tech Interview Handbook",
+      "url": "https://www.techinterviewhandbook.org/",
+      "description": "Curated interview preparation guide covering algorithms, behavioral, and resume tips.",
+      "summary": "Tech Interview Handbook is a free guide for software interview preparation, covering coding and algorithms alongside broader interview topics and curated practice such as Grind 75. Learners can study explanations and follow selected problems at their own pace. It is useful for busy candidates who want an organized starting point and practical recommendations without committing to a multi-month course.",
+      "price": "free"
+    },
+    {
+      "name": "Blind 75",
+      "url": "https://www.teamblind.com/post/New-Year-Gift---A-List-of-75-LeetCode-Questions-to-Get-Your-Interview-Ready",
+      "description": "Curated list of 75 essential LeetCode problems for interview prep.",
+      "summary": "The Blind 75 list originated as a curated set of 75 LeetCode problems intended to cover important coding interview patterns. The linked TeamBlind post is a community discussion page, so learners may need to locate the list within the post and account for changes in platform access. It is useful for candidates wanting a compact practice plan rather than an exhaustive problem archive.",
+      "price": "free"
+    },
+    {
+      "name": "Grokking the Coding Interview",
+      "url": "https://www.educative.io/courses/grokking-the-coding-interview",
+      "description": "Pattern-based approach to solving coding interview problems.",
+      "summary": "Grokking the Coding Interview teaches reusable patterns through a structured course and hands-on coding exercises, with language choices including Python, Java, and C++. Learners study a pattern and apply it to representative interview questions, then transfer the idea to related problems. This approach suits candidates who need a guided alternative to solving random LeetCode tasks.",
+      "price": "paid"
+    },
+    {
+      "name": "Hello Interview",
+      "url": "https://www.hellointerview.com/",
+      "description": "AI-powered interview prep with mock interviews and problem walkthroughs.",
+      "summary": "Hello Interview combines free learning tracks and company guides with premium material and mock interviews from experienced engineers. Candidates can study system design or coding topics at their own pace, then schedule practice and receive feedback. The mix supports both early exploration and deeper interview preparation for software engineers.",
+      "price": "freemium"
+    },
+    {
+      "name": "ByteByteGo - System Design Interview",
+      "url": "https://bytebytego.com/",
+      "description": "System design interview preparation with visual architecture explanations.",
+      "summary": "ByteByteGo uses diagrams and concise explanations to teach system architecture and technical interview topics. Learners can trace how components such as services, caches, and databases fit into a larger design, then apply that vocabulary in interview practice. It is particularly suited to engineers who find visual overviews helpful when learning system design.",
+      "price": "freemium"
+    },
+    {
+      "name": "Grind 75",
+      "url": "https://www.techinterviewhandbook.org/grind75/",
+      "description": "Curated list of 75 LeetCode questions with a customizable study plan the evolution of Blind 75.",
+      "summary": "Grind 75 turns the Blind 75 interview question list into a customizable study plan. Candidates choose how many weeks and hours they have, then filter LeetCode problems by topic and difficulty. Changing the schedule shows how much practice will fit before an interview.",
+      "price": "free"
+    },
+    {
+      "name": "Coding Interview University",
+      "url": "https://github.com/jwasham/coding-interview-university",
+      "description": "Complete multi-month study plan to become a software engineer at a major tech company.",
+      "summary": "Coding Interview University is a long-form study checklist for aspiring software engineers, linking courses, readings, videos, exercises, and projects across computer science. Learners work through subjects such as data structures, algorithms, and systems over several months. It is best for self-directed candidates who want broad foundations and are ready to sustain a substantial plan.",
+      "price": "free"
+    },
+    {
+      "name": "Front End Interview Handbook",
+      "url": "https://www.frontendinterviewhandbook.com/",
+      "description": "Front end interview prep with HTML CSS and JavaScript questions and detailed answers.",
+      "summary": "Front End Interview Handbook covers JavaScript coding, quizzes, algorithms and front-end system design. Candidates can review what to expect in each round, pick questions for a weak area and practice explaining how they would implement a user interface.",
+      "price": "free"
+    },
+    {
+      "name": "AlgoMonster",
+      "url": "https://algo.monster/",
+      "description": "Learn coding interview patterns systematically with a flowchart by Google engineers.",
+      "summary": "AlgoMonster teaches interview problem solving through recurring patterns, curated company questions, and progress tools that highlight knowledge gaps. Learners decide what to study, practice a pattern, then revisit mistakes and pacing. The structure is useful for candidates who need help prioritizing preparation and following through on a targeted coding interview plan.",
+      "price": "paid"
+    },
+    {
+      "name": "Design Gurus Grokking Coding",
+      "url": "https://www.designgurus.io/course/grokking-the-coding-interview",
+      "description": "Pattern-based coding interview course with solutions in Java Python C++ and JavaScript.",
+      "summary": "Design Gurus’ Grokking the Coding Interview organizes hundreds of practice questions around patterns such as sliding windows and other reusable techniques. Learners study explanations and implement solutions in supported languages, building a repeatable way to approach interview prompts. It is aimed at intermediate candidates who want a structured, pattern-led course rather than rote memorization.",
+      "price": "paid"
+    },
+    {
+      "name": "The Daily Byte",
+      "url": "https://thedailybyte.dev/",
+      "description": "Daily coding interview questions delivered to your inbox with detailed solutions.",
+      "summary": "The Daily Byte delivers a programming question and a solution for regular interview practice. Try the prompt independently, then compare the underlying strategy with the explanation. The short format lets a programmer revisit algorithmic patterns over time without committing to a full course.",
+      "price": "free"
+    },
+    {
+      "name": "Big-O Cheat Sheet",
+      "url": "https://www.bigocheatsheet.com/",
+      "description": "Quick reference for time and space complexity of common data structures and algorithms.",
+      "summary": "Big-O Cheat Sheet compares time and space complexity for common algorithms and data structures, including search and sorting methods. Its tables let learners quickly compare best, average, and worst-case behavior while reviewing an implementation or preparing for interviews. Use it as a compact reference after learning how the underlying operations work.",
+      "price": "free"
+    },
+    {
+      "name": "NeetCode",
+      "url": "https://neetcode.io/",
+      "description": "Free LeetCode solutions NeetCode 150 list and a structured roadmap for interview prep.",
+      "summary": "NeetCode presents interview practice as curated problems, courses, assessments, and head-to-head challenges. Topic-based tracks help learners study patterns in sequence, while the wider question collection supports continued review. Software engineering applicants can use it to build a consistent routine instead of selecting unrelated questions one by one.",
+      "price": "freemium"
+    },
+    {
+      "name": "Structy",
+      "url": "https://www.structy.net/",
+      "description": "Structured coding interview prep focused on graph and tree problem patterns.",
+      "summary": "Structy presents data structures and algorithms as a progressive learning path for technical interviews. Learners move through lessons and practice problems in a deliberate order, building a stronger grasp of core topics before tackling more complex questions. The structure is useful for candidates who prefer a guided curriculum to assembling their own sequence from a large problem bank.",
+      "price": "freemium"
+    },
+    {
+      "name": "Byte by Byte",
+      "url": "http://www.byte-by-byte.com/",
+      "description": "Coding interview prep strategies and practice problems by a former Google engineer.",
+      "summary": "Byte by Byte provides coding interview preparation through courses, resources, articles, and coaching. Learners can study problem-solving strategies and practice interview questions, with additional support available for career preparation. It is intended for software engineers seeking guided help preparing for coding interviews, including candidates who value coaching. The site also promotes commercial services and career programs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Tushar Roy YouTube",
+      "url": "https://www.youtube.com/user/tusharroy2525",
+      "description": "Coding interview problem walkthroughs and dynamic programming video tutorials.",
+      "summary": "Tushar Roy’s Coding Made Simple channel walks through algorithms using diagrams, examples and code. Dynamic programming lessons identify a smaller subproblem, work out a recurrence and show how to fill a table. This progression helps interview candidates explain why an implementation works.",
+      "price": "free"
+    },
+    {
+      "name": "HiredInTech",
+      "url": "https://www.hiredintech.com/",
+      "description": "System design and algorithm interview prep courses with structured lessons and examples.",
+      "summary": "HiredInTech organizes interview preparation around algorithms, system design, and soft skills. Its system design material lays out a four-step process and uses examples of scalable services to illustrate the principles. Candidates can move between technical topics and communication practice, making the site useful for a broad overview of software engineering interviews.",
+      "price": "free"
+    },
+    {
+      "name": "Interactive Coding Challenges",
+      "url": "https://github.com/donnemartin/interactive-coding-challenges",
+      "description": "Interactive Python coding interview challenges with Anki flashcards for spaced repetition.",
+      "summary": "Interactive Coding Challenges is a GitHub project with more than 120 Python exercises in algorithms and data structures, plus Anki cards for review. Learners work through interactive notebooks and can reinforce key ideas with spaced repetition. It suits Python programmers who want hands-on interview practice and are comfortable using materials from a code repository.",
+      "price": "free"
+    },
+    {
+      "name": "FrontendAtlas Essential 60",
+      "url": "https://frontendatlas.com/interview-questions/essential",
+      "description": "Frontend interview practice with 60 essential questions, concise answers, and topic-based preparation for HTML, CSS, JavaScript, and modern frameworks.",
+      "summary": "FrontendAtlas Essential 60 groups 60 front-end interview questions, from JavaScript utilities and UI coding to system design and framework concepts. Candidates can use the shortlist for focused practice, while the accompanying roadmap and guides help organize preparation by week and topic. It is a practical resource for front-end applicants who need a manageable set of questions.",
+      "price": "freemium"
+    },
+    {
+      "name": "Grokking the Object Oriented Design Interview",
+      "url": "https://www.designgurus.io/course/grokking-the-object-oriented-design-interview",
+      "description": "Work through object-oriented design cases with runnable Python, Java and C++ implementations.",
+      "summary": "Each case study starts by narrowing the requirements, identifying classes and deciding how objects should interact. Compare your design with the implementation and use the chapter assessments to check your reasoning. The course suits programmers preparing for low-level design interviews.",
+      "price": "paid"
+    }
+  ]
+}

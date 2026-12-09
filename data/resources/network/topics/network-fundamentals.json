@@ -1,0 +1,168 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Network Fundamentals",
+  "resources": [
+    {
+      "name": "Subnetting Practice",
+      "url": "https://subnettingpractice.com/",
+      "description": "Free subnetting questions and practice tests for CCNA exam preparation.",
+      "summary": "Subnetting Practice provides generated IPv4 and IPv6 problems, binary conversion drills, and networking reference tools. Solve an address range or subnet mask question, check the result, and repeat until the arithmetic becomes fluent. It is especially useful for CCNA and Network+ students preparing for subnetting questions under exam time limits.",
+      "price": "free"
+    },
+    {
+      "name": "ProProfs Networking Quizs",
+      "url": "https://www.proprofs.com/quiz-school/topic/networking",
+      "description": "Free networking quizzes covering various networking topics.",
+      "summary": "ProProfs offers networking quizzes that test recall through short question sets. Learners can use a quiz to check understanding of basic networking terms and concepts, then revisit areas that need review. It works as a lightweight self assessment for students, though deeper study should pair quizzes with instruction and lab practice.",
+      "price": "free"
+    },
+    {
+      "name": "Subnetting.net",
+      "url": "https://www.subnetting.net/Subnetting.aspx?mode=practice",
+      "description": "Free subnetting practice questions and tutorials with multiple difficulty levels.",
+      "summary": "Subnetting.net offers practice questions and answer explanations for subnetting and IP addressing. Work through problems at different levels, calculate network and host ranges, and compare results to strengthen accuracy. It suits networking students preparing for CCNA or similar exams who need repeated drills with CIDR and subnet masks.",
+      "price": "free"
+    },
+    {
+      "name": "Learning About Electronics - Networking Quizzes",
+      "url": "https://www.learningaboutelectronics.com/Articles/Network-quiz.php",
+      "description": "Free networking quizzes covering TCP/IP, subnetting, and network fundamentals.",
+      "summary": "Learning About Electronics listed a networking quiz for reviewing TCP/IP, subnetting and related fundamentals. The exercise was designed as a short knowledge check after studying the underlying concepts. This particular quiz page is no longer available at the linked address.",
+      "price": "free"
+    },
+    {
+      "name": "PacketTrainer",
+      "url": "https://packet-trainer.com/en/index.html",
+      "description": "Free interactive Cisco IOS command exercises with simulated terminal and instant validation.",
+      "summary": "PacketTrainer simulates Cisco IOS commands in an interactive terminal and organizes practice into CCNA oriented modules. Learners configure routers and switches, test commands, and track progress without physical hardware. It suits newcomers preparing for Cisco exams who need repeated CLI practice before working in a real network lab.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkAcademy.io",
+      "url": "https://www.networkacademy.io/",
+      "description": "CCNA practice tests and quizzes covering OSI model, IP addressing, routing, and switching fundamentals.",
+      "summary": "NetworkAcademy.io uses illustrated tutorials, courses, and learning paths to teach traditional networking and network automation. Follow a visual explanation of a topic such as routing, then reinforce it with quizzes and structured lessons. It is useful for beginners and certification learners who need clear diagrams to understand how network components interact.",
+      "price": "freemium"
+    },
+    {
+      "name": "Connected Dots Online",
+      "url": "https://learncomputernetworking.com/",
+      "description": "Interactive browser-based network device simulators for subnetting, VLANs, routing, OSPF, and DHCP with hands-on labs.",
+      "summary": "Connected Dots Online offers browser based networking modules, labs, and device simulators for CCNA topics such as VLANs, routing, OSPF, and DHCP. Learners configure virtual devices and observe how network behavior changes as they build and test topologies. It suits aspiring network engineers seeking guided, practical lab experience without setting up physical equipment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Open Networking Lab",
+      "url": "https://onl.kmi.open.ac.uk/",
+      "description": "Free browser-based network simulator from the Open University for designing, configuring, and testing virtual networks.",
+      "summary": "The Open University’s Open Networking Lab was a browser simulation for building a virtual network, configuring devices and testing connectivity. Its archived page explains the educational project and the role of practical experiments in networking courses. The original interactive lab may no longer run.",
+      "price": "free"
+    },
+    {
+      "name": "OSI Model Simulator",
+      "url": "https://osi-model-simulator.roboticela.com/",
+      "description": "Interactive OSI layer simulator showing step-by-step data encapsulation through all seven layers with real protocols.",
+      "summary": "OSI Model Simulator animates how a message is encapsulated as it travels through the seven layers, letting learners choose protocols and media. Step through the flow to see where each header and function fits, then use the accompanying activities to reinforce the model. It is a visual introduction for networking students.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Learning OSI Model",
+      "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/",
+      "description": "Free illustrated guide explaining the 7 OSI model layers and how data flows through them.",
+      "summary": "Cloudflare Learning’s OSI guide explains the seven layers and how they organize network communication. Use its overview to connect familiar activities, such as opening a website, to the responsibilities of application, transport, network, and lower layers. It is a concise foundation for students before moving into packet captures or protocol details.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Learning Network Protocols",
+      "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-protocol/",
+      "description": "Free article defining network protocols and mapping them to OSI model layers.",
+      "summary": "Cloudflare Learning’s protocol article explains how rules let devices and applications exchange data and relates protocols to network layers. Examples help clarify why HTTP, TCP, and other protocols have different responsibilities. It suits beginners building networking fundamentals before studying architecture, troubleshooting, or security.",
+      "price": "free"
+    },
+    {
+      "name": "SubnetIPv4.com",
+      "url": "https://subnetipv4.com/",
+      "description": "Free interactive subnetting practice generator with random IP CIDR problems.",
+      "summary": "SubnetIPv4 combines randomized subnetting exercises with lessons on networking topics such as NAT, routing, and access control. Solve CIDR problems and use automatic checking, then continue into broader material when ready. It serves certification candidates who need address calculation practice and a path into practical network fundamentals.",
+      "price": "free"
+    },
+    {
+      "name": "Practical Networking",
+      "url": "https://www.practicalnetworking.net/",
+      "description": "Cisco-award-winning blog with articles on subnetting OSPF NAT ACLs and TLS.",
+      "summary": "Practical Networking explains subnetting, OSPF, NAT, ACLs, and TLS through written lessons, diagrams, and courses. A reader can follow a protocol series or look up a specific networking concept, then connect the explanation to configuration and troubleshooting. It suits students and practitioners who want practical clarity rather than abstract definitions alone.",
+      "price": "freemium"
+    },
+    {
+      "name": "OmniSecu Basic Networking",
+      "url": "https://www.omnisecu.com/basic-networking/index.php",
+      "description": "Free structured lessons on network topologies devices cabling and Ethernet.",
+      "summary": "OmniSecu’s basic networking lessons introduce topologies, devices, cabling, and Ethernet through a sequence of written tutorials. Begin with how network components connect, then move toward related topics such as TCP/IP and security. It is a useful text based starting point for beginners building networking vocabulary before attempting labs.",
+      "price": "free"
+    },
+    {
+      "name": "OmniSecu TCP IP Tutorials",
+      "url": "https://www.omnisecu.com/tcpip/index.php",
+      "description": "Free 200+ lesson TCP IP course covering IP addressing subnetting and protocols.",
+      "summary": "OmniSecu’s TCP/IP tutorials cover addressing, subnetting, protocols, and other Internet networking fundamentals in a broad written collection. Learners can follow the material as a course or consult a topic while studying for a networking exam. It suits readers who prefer detailed text references for foundational protocol concepts.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkChuck",
+      "url": "https://www.networkchuck.com/",
+      "description": "Engaging YouTube tutorials and courses on CCNA networking and IT careers.",
+      "summary": "NetworkChuck publishes videos, courses, and career guidance on networking, cybersecurity, cloud, and IT careers. Beginners can explore an introductory topic or watch a practical demonstration, then follow a more structured course through the academy. Its energetic video style suits learners looking for an engaging entry point into IT.",
+      "price": "freemium"
+    },
+    {
+      "name": "David Bombal YouTube",
+      "url": "https://www.youtube.com/@davidbombal",
+      "description": "Free video tutorials on networking CCNA Wireshark Python and cybersecurity.",
+      "summary": "David Bombal’s YouTube channel covers networking, Cisco certification topics, Wireshark, Python, and cybersecurity through demonstrations and interviews. Learners can watch a configuration or packet analysis walkthrough and reproduce it in a lab. It is useful as supplemental visual instruction for aspiring network engineers and IT practitioners.",
+      "price": "free"
+    },
+    {
+      "name": "Jeremy's IT Lab YouTube",
+      "url": "https://www.youtube.com/@JeremysITLab",
+      "description": "Free CCNA video course with hands-on Packet Tracer labs and networking practice.",
+      "summary": "Jeremy’s IT Lab provides a structured CCNA video course with Packet Tracer labs and practice materials. Work through a networking topic, configure a simulated topology, and use review activities to reinforce exam knowledge. It suits candidates preparing for CCNA who want a free, organized alternative to piecing together unrelated tutorials.",
+      "price": "free"
+    },
+    {
+      "name": "Computer Networking GitHub",
+      "url": "https://github.com/bregman-arie/computer-networking",
+      "description": "Free curated GitHub repo of networking videos articles books and exercises.",
+      "summary": "This GitHub repository curates books, videos, articles, and exercises for learning computer networking independently. Use its categorized links to assemble a sequence from fundamentals to specialized subjects, selecting formats that fit your background. It is useful for self taught learners who want a broad starting library rather than one prescribed course.",
+      "price": "free"
+    },
+    {
+      "name": "FlackBox CCNA",
+      "url": "https://www.flackbox.com/cisco-ccna-course",
+      "description": "Top-rated CCNA course with 35+ hours of video labs quizzes and flashcards.",
+      "summary": "FlackBox’s CCNA course combines video lessons with configuration labs, quizzes, and flashcards aligned to the Cisco exam. Candidates can study a concept, practice it on a network topology, and then review it with targeted recall activities. It is designed for learners seeking a single structured preparation path with practical repetition.",
+      "price": "paid"
+    },
+    {
+      "name": "CBT Nuggets Networking",
+      "url": "https://www.cbtnuggets.com/it-training/networking",
+      "description": "Expert-led networking courses for CCNA Network+ CCNP and Wireshark.",
+      "summary": "CBT Nuggets provides instructor led networking courses and learning paths for certifications and technologies such as CCNA, Network+, Juniper, and network automation. Learners can follow a track of video instruction, while organizations monitor progress across teams. It suits IT professionals who want broad technical training with a guided course structure.",
+      "price": "paid"
+    },
+    {
+      "name": "Subnetting.org",
+      "url": "https://subnetting.org/",
+      "description": "Practice IPv4 subnet calculations with randomly generated questions and revealable answers.",
+      "summary": "Given an IPv4 address and a prefix length, work out the range of valid host addresses before revealing the answer. Generate a new question to repeat the calculation on a different network. The short format suits learners who know CIDR notation and want more practice with subnet boundaries.",
+      "price": "free"
+    },
+    {
+      "name": "Subnetting Mastery",
+      "url": "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/",
+      "description": "Follow a video course on calculating IPv4 subnet boundaries, masks and usable host ranges.",
+      "summary": "The series introduces the values that define a subnet and shows how to construct a reference table by hand. Worked problems demonstrate how to use it to find the network, broadcast address and host range. Beginners can pause before each solution and check their own arithmetic.",
+      "price": "free"
+    }
+  ]
+}

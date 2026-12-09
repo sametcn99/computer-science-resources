@@ -1,0 +1,231 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Linux & Terminal",
+  "resources": [
+    {
+      "name": "LabEx",
+      "url": "https://labex.io/",
+      "description": "Interactive Linux labs and hands-on terminal exercises.",
+      "summary": "LabEx combines guided courses with browser-based labs across Linux, DevOps, cybersecurity, programming, and data science. Learners practice commands and workflows in interactive environments, with projects and challenges providing concrete tasks. It is a convenient way for newcomers to build practical familiarity before setting up their own lab.",
+      "price": "freemium"
+    },
+    {
+      "name": "OverTheWire",
+      "url": "https://overthewire.org/wargames/",
+      "description": "Wargames for learning Linux and security concepts.",
+      "summary": "OverTheWire hosts a series of security wargames, each built from staged challenges that teach concepts through problem solving. Bandit introduces command-line fundamentals, while other games explore different areas and assume more experience. Learners can choose a starting point that matches their background and practice in the game environment.",
+      "price": "free"
+    },
+    {
+      "name": "Bandit",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "description": "Level-by-level security challenges on OverTheWire.",
+      "summary": "Bandit is the entry-level OverTheWire wargame. Its sequence of levels uses everyday Linux command-line work to teach the skills needed for later security games. New users learn by exploring files and interpreting clues, building comfort with the terminal one challenge at a time.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Journey",
+      "url": "https://linuxjourney.com/",
+      "description": "Free interactive Linux learning platform.",
+      "summary": "Linux Journey now redirects to LabEx’s Linux Journey learning area. It presents free Linux lessons and practice resources within LabEx, including guided learning and challenges. The original standalone site has moved, so learners should expect the LabEx platform. Its material is aimed at beginners learning Linux fundamentals.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Survival",
+      "url": "https://linuxsurvival.com/",
+      "description": "Simple interactive Linux tutorials.",
+      "summary": "Linux Survival pairs brief lessons with a simulated console where learners enter commands and see the results. The exercises introduce basic navigation and common Linux operations without requiring a machine or virtual environment. It gives newcomers a low-friction first experience before they work in a real shell.",
+      "price": "free"
+    },
+    {
+      "name": "RegexOne",
+      "url": "https://regexone.com/",
+      "description": "Interactive regex lessons and practice.",
+      "summary": "RegexOne teaches regular expressions through interactive lessons that start with literal characters and gradually add pattern features. Learners write an expression, test it against sample text, and use each exercise to understand why a match succeeds. The progression is approachable for programmers and analysts new to regex.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Linux Online",
+      "url": "https://linuxsurvival.com/",
+      "description": "Free Linux tutorials for beginners.",
+      "summary": "Linux Survival pairs brief lessons with a simulated console where learners enter commands and see the results. The exercises introduce basic navigation and common Linux operations without requiring a machine or virtual environment. It gives newcomers a low-friction first experience before they work in a real shell.",
+      "price": "free"
+    },
+    {
+      "name": "Root Me",
+      "url": "https://www.root-me.org/?lang=en",
+      "description": "Linux system challenges and exercises.",
+      "summary": "Root Me groups security challenges into subjects such as cryptography, web applications, networks and systems. Participants choose a difficulty and solve a task in an authorized practice environment. The topic structure makes it possible to concentrate on one area or sample different specialties before committing to a longer course.",
+      "price": "free"
+    },
+    {
+      "name": "OverTheWire - Bandit",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "description": "Wargame that teaches Linux command line basics through progressive challenges.",
+      "summary": "Bandit is the entry-level OverTheWire wargame. Its sequence of levels uses everyday Linux command-line work to teach the skills needed for later security games. New users learn by exploring files and interpreting clues, building comfort with the terminal one challenge at a time.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Journey",
+      "url": "https://linuxjourney.com/",
+      "description": "Free interactive guide covering Linux fundamentals from beginner to advanced.",
+      "summary": "Linux Journey now redirects to LabEx’s Linux Journey learning area. It presents free Linux lessons and practice resources within LabEx, including guided learning and challenges. The original standalone site has moved, so learners should expect the LabEx platform. Its material is aimed at beginners learning Linux fundamentals.",
+      "price": "free"
+    },
+    {
+      "name": "Command Line Challenge",
+      "url": "https://cmdchallenge.com/",
+      "description": "Browser-based bash command line challenges with instant feedback.",
+      "summary": "Command-Line Challenge presents small Bash tasks in an in-browser command field with history and immediate execution. Learners try a command, inspect its output, and can consult solutions when stuck. The short exercises make it a practical way to rehearse shell operations and text processing in a contained setting.",
+      "price": "free"
+    },
+    {
+      "name": "SadServers",
+      "url": "https://sadservers.com/",
+      "description": "Linux troubleshooting scenarios in real browser-based terminal environments.",
+      "summary": "SadServers turns system administration into troubleshooting scenarios. A learner enters a terminal environment, investigates a Linux, database, web server, or Kubernetes issue, and works toward restoring the service. The scenarios are valuable practice for SREs and operators who want to sharpen diagnostic habits.",
+      "price": "freemium"
+    },
+    {
+      "name": "Terminus Game",
+      "url": "https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html",
+      "description": "Interactive game teaching terminal commands through puzzle-solving.",
+      "summary": "Terminus is a browser game that teaches shell navigation through a text adventure. Players explore locations, inspect their surroundings and manipulate objects by entering commands. The game gives beginners a reason to practice moving between directories and working with files before using a real terminal.",
+      "price": "free"
+    },
+    {
+      "name": "The Linux Command Line Book",
+      "url": "https://linuxcommand.org/tlcl.php",
+      "description": "Free comprehensive book teaching the Linux command line from basics to scripting.",
+      "summary": "William Shotts’s free book, The Linux Command Line, takes readers from shell basics into command use and scripting. Chapters explain commands with examples that can be tried on a Linux system, making the book useful both as a course and a later reference. Its detailed treatment suits learners building durable command-line skills.",
+      "price": "free"
+    },
+    {
+      "name": "Bash Shell Scripting Wikibook",
+      "url": "https://en.wikibooks.org/wiki/Bash_Shell_Scripting",
+      "description": "Free open-source introduction to Bash shell scripting with practical examples.",
+      "summary": "The Bash Shell Scripting Wikibook is a collaboratively maintained guide to writing Bash scripts, organized into chapters with explanations and examples. Learners study shell syntax and scripting techniques, then apply them in their own environment. It is a free reference for beginners and intermediate shell users who prefer a structured text resource.",
+      "price": "free"
+    },
+    {
+      "name": "Advanced Bash-Scripting Guide",
+      "url": "https://tldp.org/LDP/abs/html/",
+      "description": "In-depth guide to Bash scripting covering advanced techniques and edge cases.",
+      "summary": "The Advanced Bash-Scripting Guide is a detailed reference exploring shell scripting techniques, examples, and edge cases. Learners can study scripts and explanations covering control flow, variables, command substitution, and system tasks. The edition is dated, so readers should verify behavior against current Bash documentation. It serves experienced shell learners best.",
+      "price": "free"
+    },
+    {
+      "name": "Google Shell Style Guide",
+      "url": "https://google.github.io/styleguide/shellguide.html",
+      "description": "Google's official style guide for writing clean maintainable shell scripts.",
+      "summary": "Google’s Shell Style Guide sets out conventions for shell choice, script structure, comments, naming, and handling output. Developers can consult its sections while writing or reviewing scripts to make behavior clearer for teammates. It is a concise reference for people who already write shell code and want consistent practices.",
+      "price": "free"
+    },
+    {
+      "name": "LearnShell",
+      "url": "https://www.learnshell.org/",
+      "description": "Interactive online tutorials for learning shell scripting step by step in your browser.",
+      "summary": "LearnShell.org offers interactive lessons for shell programming, with code examples and browser exercises that introduce concepts in sequence. Learners can type snippets and test their understanding without first configuring a machine. It is a gentle entry point for beginners who want to explore shell scripting hands-on.",
+      "price": "free"
+    },
+    {
+      "name": "LinuxCommand.org",
+      "url": "https://linuxcommand.org/",
+      "description": "Tutorials and resources for learning the Linux command line and shell scripting.",
+      "summary": "LinuxCommand.org introduces the Linux command line and shell scripting through learning sections, articles, and book recommendations. Learners can start with command basics and progress toward writing scripts, using explanations and examples at their own pace. It is intended for desktop users and administrators who want a free, text-based learning path.",
+      "price": "free"
+    },
+    {
+      "name": "The Linux Documentation Project",
+      "url": "https://tldp.org/",
+      "description": "Community-driven repository of Linux guides how-tos and FAQs for all skill levels.",
+      "summary": "The Linux Documentation Project is a community-maintained collection of Linux guides, HOWTOs, FAQs, and books. Learners and administrators can browse documentation by subject, from system setup to networking and command-line tasks. Its materials vary in age and scope, making it a broad reference library rather than a single guided course.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Upskill Challenge",
+      "url": "https://linuxupskillchallenge.org/",
+      "description": "Free month-long course teaching Linux server administration skills one day at a time.",
+      "summary": "Linux Upskill Challenge spreads server administration practice across daily lessons over a month. Early tasks introduce the server and navigation, then move into software installation, editing, services, and other operational work. The course is aimed at people preparing for junior Linux administration or DevOps roles.",
+      "price": "free"
+    },
+    {
+      "name": "The Art of Command Line",
+      "url": "https://github.com/jlevy/the-art-of-command-line",
+      "description": "Curated guide to mastering the command line with practical tips and tricks.",
+      "summary": "The Art of Command Line is a concise, community-maintained guide to practical terminal skills, hosted on GitHub. It collects useful commands, workflows, and tips for working efficiently with Unix-like systems. Readers can use it as a quick reference or learning checklist. It suits users with basic terminal familiarity who want to broaden their toolkit.",
+      "price": "free"
+    },
+    {
+      "name": "nixCraft",
+      "url": "https://www.cyberciti.biz/",
+      "description": "Linux and Unix tutorials tips and how-tos for sysadmins and developers.",
+      "summary": "nixCraft publishes Linux and Unix tutorials, command guides, and system administration articles. Learners browse practical explanations on distributions, command-line tasks, and software configuration, rather than following a fixed course. It is useful to Linux users and administrators looking for topic-specific how-tos, with articles varying in depth and date.",
+      "price": "free"
+    },
+    {
+      "name": "TecMint",
+      "url": "https://www.tecmint.com/",
+      "description": "Linux how-tos tutorials and guides covering commands sysadmin and shell scripting.",
+      "summary": "TecMint provides Linux tutorials, command references, and administration guides for beginners, sysadmins, and DevOps practitioners. Learners can explore articles on system tools, distributions, server management, and scripting to solve practical tasks. Its broad editorial library works best as a reference for specific questions rather than a sequential curriculum.",
+      "price": "freemium"
+    },
+    {
+      "name": "Linux Handbook",
+      "url": "https://linuxhandbook.com/",
+      "description": "Practical Linux tutorials and guides covering command line sysadmin and desktop topics.",
+      "summary": "Linux Handbook is a publication focused on Linux command-line use, servers, self-hosting, DevOps, and cloud learning. Learners follow practical tutorials and guides that explain tools and workflows through examples. It suits Linux users and operators seeking approachable, task-oriented instruction across desktop and infrastructure topics.",
+      "price": "free"
+    },
+    {
+      "name": "Tutorialspoint Unix",
+      "url": "https://www.tutorialspoint.com/unix/index.htm",
+      "description": "Beginner-friendly Unix tutorial covering commands shell scripting and utilities.",
+      "summary": "TutorialsPoint’s Unix tutorial introduces Unix and Linux concepts, commands, utilities, and shell scripting through topic-based lessons. Learners can browse explanations and examples from basic usage toward administration and scripting. It is suitable for beginners and system learners, though the site labels and content span both Unix and Linux.",
+      "price": "free"
+    },
+    {
+      "name": "LinuxConfig",
+      "url": "https://linuxconfig.org/",
+      "description": "Linux tutorials command examples and configuration guides for all skill levels.",
+      "summary": "LinuxConfig is a library of Linux tutorials, command examples, configuration instructions, and administration guides. Learners search or browse recent topics to complete concrete tasks and understand system behavior. It serves beginners through administrators looking for practical reference material rather than a single linear course.",
+      "price": "free"
+    },
+    {
+      "name": "HowToForge",
+      "url": "https://www.howtoforge.com/",
+      "description": "Linux tutorials and how-tos for server setup configuration and administration.",
+      "summary": "HowtoForge publishes Linux tutorials and how-tos, particularly around server setup, services, and system administration, with forums for discussion. Learners follow procedural guides to configure software and troubleshoot common deployments. It is aimed at Linux users and administrators who want detailed walkthroughs, though guide relevance depends on the system version.",
+      "price": "freemium"
+    },
+    {
+      "name": "SS64 Bash Reference",
+      "url": "https://ss64.com/bash/",
+      "description": "Quick reference of Bash commands with syntax and usage examples.",
+      "summary": "SS64’s Bash index is organized alphabetically, making it easy to look up a command such as alias, apt, or awk while working at a terminal. Entries provide a concise description and usage context. Keep it nearby as a quick reference when learning command options or recalling syntax.",
+      "price": "free"
+    },
+    {
+      "name": "GNU Bash Manual",
+      "url": "https://www.gnu.org/software/bash/manual/",
+      "description": "Official reference documentation for the GNU Bash shell.",
+      "summary": "The GNU Bash Manual is the primary reference for shell syntax and behavior, including expansions, built-in commands, variables, and script execution. Readers can consult a specific section when a command behaves unexpectedly or study the manual systematically to deepen their shell knowledge. It is especially valuable beyond beginner level.",
+      "price": "free"
+    },
+    {
+      "name": "Software Carpentry – The Unix Shell",
+      "url": "https://swcarpentry.github.io/shell-novice/",
+      "description": "Use a sample directory of files to practice shell navigation, pipelines, loops and scripts.",
+      "summary": "Work through a set of files from the command line, starting with finding directories and inspecting their contents. Combine small commands into pipelines and use loops to repeat an operation across files. The workshop assumes basic familiarity with files and folders.",
+      "price": "free"
+    },
+    {
+      "name": "HPC Carpentry – Using High-Performance Computing Systems",
+      "url": "https://hpc-carpentry.github.io/hpc-intro/",
+      "description": "Learn to work on a computing cluster, submit batch jobs and manage remote files.",
+      "summary": "This workshop introduces shared computing environments from the perspective of a new cluster user. Practice logging in remotely, transferring files and asking a scheduler to run a job with an appropriate allocation of resources. Access to a cluster is needed for the hands-on work.",
+      "price": "free"
+    }
+  ]
+}

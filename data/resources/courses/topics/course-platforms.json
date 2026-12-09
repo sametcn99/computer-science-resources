@@ -1,0 +1,469 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Courses & Certifications",
+  "resources": [
+    {
+      "name": "Coursera",
+      "url": "https://www.coursera.org/",
+      "description": "University-level courses, certifications, and guided projects from top institutions.",
+      "summary": "Coursera aggregates online courses, guided projects, specializations, certificates, and degrees from universities and companies. Learners follow a defined syllabus, watch lessons, complete assignments, and earn credentials where offered. It serves independent learners seeking structured study from introductory topics through career development, as well as students supplementing formal education.",
+      "price": "freemium"
+    },
+    {
+      "name": "edX",
+      "url": "https://www.edx.org/",
+      "description": "Academic courses from universities and institutions worldwide.",
+      "summary": "edX offers university and institution led online courses, certificates, and degree programs. Learners can study a single subject through lectures and assessments or follow a longer credential path, with course formats varying by provider. It suits people seeking academically grounded instruction and formal study options in computing and many other fields.",
+      "price": "freemium"
+    },
+    {
+      "name": "FreeCodeCamp",
+      "url": "https://www.freecodecamp.org/",
+      "description": "Free interactive coding curriculum with certifications in web development and Python.",
+      "summary": "freeCodeCamp’s free curriculum takes learners through programming and web development lessons, then asks them to build projects for certifications. A student can practice a concept in an interactive exercise and apply it in a larger portfolio piece. It suits self directed beginners and career changers who want substantial hands on work and community support.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project",
+      "url": "https://www.theodinproject.com/",
+      "description": "Free open-source curriculum for full-stack web development.",
+      "summary": "The Odin Project guides learners through full-stack web development using written lessons, external references, and practical projects. Its path moves from web foundations into JavaScript based frontend and backend work, with projects that require independent problem solving. It suits motivated beginners comfortable learning from documentation and building a portfolio as they progress.",
+      "price": "free"
+    },
+    {
+      "name": "Khan Academy",
+      "url": "https://www.khanacademy.org/",
+      "description": "Free beginner-friendly education platform covering programming and CS fundamentals.",
+      "summary": "Khan Academy uses short lessons and interactive exercises to teach foundational subjects, including introductory programming and computing. Learners watch an explanation, try a problem, and receive feedback immediately, which makes it easy to review a single concept. The accessible format works for school students and adults who want a gentle start or refresher.",
+      "price": "free"
+    },
+    {
+      "name": "Codecademy",
+      "url": "https://www.codecademy.com/",
+      "description": "Interactive coding lessons in various programming languages.",
+      "summary": "Codecademy combines guided courses, interactive coding exercises, and projects in programming, web development, data, AI, and cybersecurity. Learners follow a topic path and write code in embedded environments instead of only watching demonstrations. Its breadth works for beginners exploring a first skill and for learners seeking a structured introduction to a new technology.",
+      "price": "freemium"
+    },
+    {
+      "name": "Udemy",
+      "url": "https://www.udemy.com/",
+      "description": "Large marketplace of programming and technology courses.",
+      "summary": "Udemy is a marketplace of instructor made courses, so learners can find focused classes on a language, framework, or development tool. A course may combine recorded demonstrations, quizzes, and assignments, with depth varying by instructor. It suits people seeking a specific skill and willing to compare outlines, prerequisites, and sample lessons first.",
+      "price": "freemium"
+    },
+    {
+      "name": "Udacity",
+      "url": "https://www.udacity.com/",
+      "description": "Nanodegree programs focused on software engineering, AI, cloud, and data.",
+      "summary": "Udacity’s technical programs use courses and projects to build skills in software, data, cloud, and AI. Learners apply lessons in project work, with feedback and career support depending on the program. It is geared toward adults seeking job related upskilling who want a structured curriculum and portfolio oriented practice.",
+      "price": "paid"
+    },
+    {
+      "name": "Pluralsight",
+      "url": "https://www.pluralsight.com/",
+      "description": "Advanced developer, cloud, DevOps, and security learning paths.",
+      "summary": "Pluralsight organizes expert led technology courses into learning paths and skills assessments across software, cloud, data, and security. A developer can follow a sequence on a tool, practice through labs, then use an assessment to identify gaps. The service is useful for working professionals and teams planning targeted technical upskilling.",
+      "price": "paid"
+    },
+    {
+      "name": "LinkedIn Learning",
+      "url": "https://www.linkedin.com/learning",
+      "description": "Professional development and software engineering video courses.",
+      "summary": "LinkedIn Learning offers video courses that demonstrate software tools, programming concepts, and professional skills. Learners can search for a specific subject, follow a course or learning path, and practice techniques in their own development environment. It suits professionals who want concise instruction for a current task or broader career development.",
+      "price": "paid"
+    },
+    {
+      "name": "Skillshare",
+      "url": "https://www.skillshare.com/",
+      "description": "Creative and technical skill-based video learning platform.",
+      "summary": "Skillshare classes emphasize creative work through instructor led video lessons and projects in areas such as illustration, animation, video, and design. Learners follow a demonstration, make their own piece, and can share it for community feedback. It fits creators who learn by building projects and want technical tool skills alongside visual craft.",
+      "price": "paid"
+    },
+    {
+      "name": "Treehouse",
+      "url": "https://teamtreehouse.com/",
+      "description": "Video courses for web development, coding, and design.",
+      "summary": "Treehouse organizes web development courses into tracks that combine short lessons with code practice and projects. Beginners can start with the structure and styling of a web page, then add JavaScript behavior. Separate courses let returning developers focus on a single skill or language.",
+      "price": "paid"
+    },
+    {
+      "name": "Educative",
+      "url": "https://www.educative.io/",
+      "description": "Interactive courses for coding interviews and software development.",
+      "summary": "Educative uses interactive text lessons and embedded exercises for coding interviews, system design, and software development. Instead of switching between a book and editor, learners can read an explanation and try code within the same course. It suits engineers preparing for interview loops or studying a technical subject in a self-paced format.",
+      "price": "freemium"
+    },
+    {
+      "name": "Frontend Masters",
+      "url": "https://frontendmasters.com/",
+      "description": "Advanced frontend development courses from industry experts.",
+      "summary": "Frontend Masters now opens under the Master.dev name. Its workshop-style courses and learning paths cover front-end engineering, full-stack development and AI. Developers can follow a sequence on a subject such as JavaScript or choose a focused workshop to explore a technique in depth.",
+      "price": "paid"
+    },
+    {
+      "name": "egghead.io",
+      "url": "https://egghead.io/",
+      "description": "Short, focused video lessons for web development.",
+      "summary": "egghead’s short screencasts show web development techniques in focused demonstrations, with courses on tools such as React, TypeScript, and Next.js. Pause a lesson to reproduce a pattern in a local project, then continue to the next concept. It is well suited to developers who prefer concise, practical videos to long lectures.",
+      "price": "freemium"
+    },
+    {
+      "name": "Coursera Plus",
+      "url": "https://www.coursera.org/coursera-plus",
+      "description": "Unlimited access to Coursera courses and certifications.",
+      "summary": "Coursera Plus is a subscription for taking multiple eligible courses and professional certificate programs through Coursera. It can help learners plan a sequence of courses across subjects and providers. The linked product page was unavailable, and inclusion in the subscription varies by program.",
+      "price": "paid"
+    },
+    {
+      "name": "DataCamp",
+      "url": "https://www.datacamp.com/",
+      "description": "Interactive courses for data science and Python.",
+      "summary": "DataCamp teaches Python, SQL, R, analytics, and data science through interactive lessons where learners write code in the browser. Short exercises provide immediate feedback, while tracks and projects extend practice into applied work. It suits beginners entering data roles and professionals who need to learn a particular analysis tool efficiently.",
+      "price": "freemium"
+    },
+    {
+      "name": "Dataquest",
+      "url": "https://www.dataquest.io/",
+      "description": "Learn data science with interactive coding challenges.",
+      "summary": "Dataquest builds data skills through interactive paths in Python, SQL, R, analytics, and data engineering. Learners write code against datasets and progress from short exercises to projects that apply techniques in context. The practice centered format is a good fit for aspiring analysts and data scientists who want to learn by doing.",
+      "price": "freemium"
+    },
+    {
+      "name": "Codecombat",
+      "url": "https://codecombat.com/",
+      "description": "Learn Python and JavaScript through game-based courses.",
+      "summary": "CodeCombat teaches programming through game missions where students write code to move characters and solve puzzles. Its courses introduce Python, JavaScript, and web concepts while letting learners see the result of each instruction in the game world. It is especially suited to younger beginners and classrooms seeking an engaging way to practice coding.",
+      "price": "freemium"
+    },
+    {
+      "name": "Scrimba",
+      "url": "https://scrimba.com/",
+      "description": "Interactive coding courses with editable code examples.",
+      "summary": "Scrimba makes lessons interactive by letting learners pause a screencast, edit the code shown, and test changes in place. Courses and projects cover frontend, full stack, and AI development, with career paths for a longer progression. It suits learners who absorb concepts by experimenting directly rather than only watching a video.",
+      "price": "freemium"
+    },
+    {
+      "name": "Awesome UI",
+      "url": "https://classroom.udacity.com/",
+      "description": "Free courses from Google, IBM, and other tech leaders.",
+      "summary": "The original listing describes a collection of technology courses. This address opens the Udacity classroom sign-in screen, where enrolled students access their coursework. It does not lead to a public course called Awesome UI or show a syllabus for one.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/",
+      "description": "Free Microsoft technology courses and certifications.",
+      "summary": "Microsoft Learn is the official source for Microsoft product documentation, training modules, and role based learning paths. An Azure learner can work through a module, complete a knowledge check, and use linked guidance while trying a service. It serves students, developers, and IT professionals who need authoritative material for Microsoft technologies.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Training",
+      "url": "https://aws.amazon.com/training/",
+      "description": "Free cloud computing courses from Amazon.",
+      "summary": "AWS Training provides online courses, learning plans, and practice resources for Amazon Web Services. Learners can begin with cloud fundamentals, then study services and architectures through material created by AWS experts, with labs available through the training ecosystem. It is useful for developers and IT staff learning AWS or preparing for its certifications.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Training",
+      "url": "https://cloud.google.com/training",
+      "description": "Free cloud computing courses from Google.",
+      "summary": "Google Cloud Training points learners to Google Skills for courses and hands on activities across cloud services. Follow a guided task to configure a resource or explore an AI and data workflow, then continue into a learning path. It suits developers and administrators who want practical, vendor specific experience with Google Cloud.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Academy",
+      "url": "https://linuxacademy.com/",
+      "description": "Cloud and Linux training courses.",
+      "summary": "Linux Academy offered Linux administration and cloud certification training through video lessons and practice environments. Its original learning platform was folded into A Cloud Guru. Learners looking for a particular course may find it under a different name or provider.",
+      "price": "paid"
+    },
+    {
+      "name": "O'Reilly Learning",
+      "url": "https://www.oreilly.com/",
+      "description": "Technical books, videos, and courses platform.",
+      "summary": "O’Reilly Learning brings technical books, videos, courses, and live learning together in a searchable library. A developer can read a reference chapter, watch a tool demonstration, or move between formats while studying cloud, data, or software engineering. It suits technical professionals who need depth across many subjects rather than one fixed curriculum.",
+      "price": "paid"
+    },
+    {
+      "name": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/",
+      "description": "Free MIT course materials including lectures, notes, and assignments.",
+      "summary": "MIT OpenCourseWare publishes course materials such as lecture notes, assignments, exams, and videos from MIT classes. Learners can follow a computer science syllabus, attempt problem sets, and review lectures without enrolling in the university. It suits independent students looking for rigorous academic foundations and comfortable setting their own pace.",
+      "price": "free"
+    },
+    {
+      "name": "Full Stack Open",
+      "url": "https://fullstackopen.com/",
+      "description": "University of Helsinki's free full-stack web development course.",
+      "summary": "Full Stack Open is a free, demanding course in modern JavaScript web application development from the University of Helsinki. Projects lead learners through React, Node.js, databases, GraphQL, and TypeScript while requiring substantial coding outside the lessons. It suits programmers with prior experience who want to build and understand a complete web stack.",
+      "price": "free"
+    },
+    {
+      "name": "CS50",
+      "url": "https://cs50.harvard.edu/",
+      "description": "Harvard's introduction to computer science, available free online.",
+      "summary": "Harvard’s CS50 series introduces computer science through lectures, problem sets and a final project. The introductory course moves from visual programming to C, Python, SQL and web development. Early assignments make memory and algorithm design concrete before students put several languages together in an application.",
+      "price": "free"
+    },
+    {
+      "name": "Pathrise",
+      "url": "https://www.pathrise.com/",
+      "description": "Career accelerator with mentorship for tech job seekers.",
+      "summary": "Pathrise focuses on the job search for people pursuing technical roles. Its mentoring model covers how to present previous work, prepare for interviews and organize applications. It is most relevant to candidates who already have technical experience and want feedback on how they communicate it.",
+      "price": "paid"
+    },
+    {
+      "name": "Maven",
+      "url": "https://maven.com/",
+      "description": "Cohort-based courses taught by industry experts on specialized topics.",
+      "summary": "Maven hosts instructor led cohort courses in subjects including AI, engineering, product, design, and data. Participants join a scheduled class, complete practical assignments, and learn alongside peers and an industry practitioner. It is a good fit for professionals who want a focused course with live interaction and accountability rather than purely self-paced videos.",
+      "price": "paid"
+    },
+    {
+      "name": "Analytics Vidhya",
+      "url": "https://www.analyticsvidhya.com/",
+      "description": "Data science and machine learning community with courses, competitions, and resources.",
+      "summary": "Analytics Vidhya combines data science and AI articles, courses, community activity, and hackathons. Learners can read an explanation, study a focused course, then test ideas in a competition or project. It suits aspiring data practitioners who want a blend of reference material and community learning across analytics, machine learning, and AI.",
+      "price": "freemium"
+    },
+    {
+      "name": "Class Central",
+      "url": "https://www.classcentral.com/",
+      "description": "Search engine and aggregator for MOOCs from Coursera, edX, Udacity, and other providers worldwide.",
+      "summary": "Class Central helps learners discover MOOCs by subject, provider, and course rating. Search for a computer science topic, compare options from universities and platforms, and follow the link to enroll with the original provider. It is a course discovery service rather than a teaching platform, useful when choosing among a crowded set of online classes.",
+      "price": "freemium"
+    },
+    {
+      "name": "Brilliant",
+      "url": "https://brilliant.org/",
+      "description": "Interactive courses in math, computer science, and data with hands-on problem solving approach.",
+      "summary": "Brilliant teaches math, computer science, and data concepts with visual explanations and interactive problems. Learners test an idea by solving a challenge, then use feedback to build understanding step by step. It suits students and curious adults who prefer active reasoning and diagrams to passive lectures, across introductory and more advanced topics.",
+      "price": "freemium"
+    },
+    {
+      "name": "Codewars",
+      "url": "https://www.codewars.com/",
+      "description": "Improve coding skills by solving community-created katas ranked by difficulty in many languages.",
+      "summary": "Codewars organizes short programming problems into kata. Solve a kata, pass its tests and compare your approach with solutions from the community. A JavaScript learner might practice array transformations, while an experienced developer can study how other programmers solve the same problem in fewer steps.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeSignal",
+      "url": "https://codesignal.com/",
+      "description": "Coding assessments and interview practice with an arcade of programming tasks and challenges.",
+      "summary": "CodeSignal combines coding practice with assessments used in technical hiring. Candidates can explore programming questions, get familiar with the assessment environment and practice solving tasks under time constraints. The platform also offers separate learning paths for developing skills outside a hiring process.",
+      "price": "freemium"
+    },
+    {
+      "name": "Coderbyte",
+      "url": "https://coderbyte.com/",
+      "description": "Coding challenges and interview prep kits for developers with 400+ problems and video solutions.",
+      "summary": "Coderbyte offers coding challenges and interview preparation alongside tools for hiring teams. The practice material asks developers to implement solutions and test them against examples. Interview kits group related questions so candidates can focus on a particular skill before taking a timed assessment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hyperskill",
+      "url": "https://hyperskill.org/",
+      "description": "Project-based learning covering Python, Java, Kotlin, and web development with JetBrains tools.",
+      "summary": "Hyperskill teaches programming through guided projects in Python, Java, Kotlin, databases, and web development. Learners complete short concept lessons and apply them while building an application that grows over time. The project centered format suits beginners and career changers who want to connect programming concepts with working software.",
+      "price": "freemium"
+    },
+    {
+      "name": "AlgoCademy",
+      "url": "https://algocademy.com/",
+      "description": "Algorithm tutorials and interview prep with in-browser coding environments and step-by-step help.",
+      "summary": "AlgoCademy breaks algorithm and interview problems into guided steps, with coding exercises, tests, and explanations that show how to reason toward a solution. A learner can make progress one decision at a time, then check the implementation against real cases. It suits interview candidates who want structured practice in problem solving.",
+      "price": "freemium"
+    },
+    {
+      "name": "Launch School",
+      "url": "https://launchschool.com/",
+      "description": "Mastery-based curriculum focused on software engineering fundamentals with deep learning approach.",
+      "summary": "Launch School organizes software engineering study around mastery of one set of fundamentals before moving to the next. Its preparatory material, books and core curriculum cover programming, databases and web applications. The pace depends on demonstrating understanding through assessments, which suits learners who want sustained practice.",
+      "price": "paid"
+    },
+    {
+      "name": "Springboard",
+      "url": "https://www.springboard.com/",
+      "description": "Career-track bootcamps in software engineering, data, and cybersecurity with job guarantee.",
+      "summary": "Springboard combines online career programs with mentorship, projects, and career coaching in software engineering, data, AI, and cybersecurity. Learners follow a structured curriculum and apply lessons to portfolio work while receiving guidance. It is intended for adults changing careers or advancing professionally who want more support than a self-paced course provides.",
+      "price": "paid"
+    },
+    {
+      "name": "Flatiron School",
+      "url": "https://flatironschool.com/",
+      "description": "Immersive bootcamps in software engineering, data science, and cybersecurity with career support.",
+      "summary": "Flatiron School offers career training in software engineering, artificial intelligence and cybersecurity. Its programs combine structured instruction with applied exercises and projects. Prospective students can compare the subjects and expected work in each track to decide which technical role they want to pursue.",
+      "price": "paid"
+    },
+    {
+      "name": "General Assembly",
+      "url": "https://ga.co/",
+      "description": "Bootcamps and short courses in software engineering, UX, and data with global campus locations.",
+      "summary": "General Assembly offers training in coding, AI, data, and UX through courses and programs for individuals and organizations. Learners practice through structured instruction and applied work, with options varying by subject and delivery format. It serves career changers and professionals building technical skills, though its current consumer course offering is evolving.",
+      "price": "paid"
+    },
+    {
+      "name": "FutureLearn",
+      "url": "https://www.futurelearn.com/",
+      "description": "MOOCs from universities and organizations with digital certificates and flexible learning.",
+      "summary": "FutureLearn hosts online courses and degrees from universities and other organizations. Learners follow a course schedule or self-paced lessons, join discussions, and may earn a certificate depending on the program. Its broad catalog suits adults exploring academic or professional subjects, including computing, in a flexible online format.",
+      "price": "freemium"
+    },
+    {
+      "name": "Saylor Academy",
+      "url": "https://learn.saylor.org/",
+      "description": "Free online college-level courses with certificates across CS, IT, and other subjects.",
+      "summary": "Saylor Academy provides free self-paced courses in computer science, IT, and other college level subjects. Learners study course material independently, complete assessments, and can pursue verified certificates or broader programs. It is a useful option for students who want structured academic content without fixed class times and can manage their own study routine.",
+      "price": "free"
+    },
+    {
+      "name": "Cognitive Class",
+      "url": "https://cognitiveclass.ai/",
+      "description": "Free IBM-sponsored courses on data science, AI, and cloud technologies with badges.",
+      "summary": "Cognitive Class offers courses, learning paths, guided projects, and badges in data science, AI, cloud, and software topics. Learners combine instruction with activities that introduce tools and techniques in practice. It suits people exploring data and AI skills or building familiarity with technical workflows through a mix of short courses and projects.",
+      "price": "free"
+    },
+    {
+      "name": "Kaggle Learn",
+      "url": "https://www.kaggle.com/learn",
+      "description": "Free bite-sized practical courses on machine learning, deep learning, and Python.",
+      "summary": "Kaggle Learn offers compact lessons in Python, pandas, data visualization, and machine learning, with exercises completed in the browser. A learner can study a concept, write code against a small dataset, and then apply it in Kaggle notebooks or competitions. It is particularly useful for beginners building practical data skills quickly.",
+      "price": "free"
+    },
+    {
+      "name": "MongoDB University",
+      "url": "https://learn.mongodb.com/",
+      "description": "Free official courses and certifications for MongoDB developers and database administrators.",
+      "summary": "MongoDB University provides official training in MongoDB database development and administration, with courses and learning paths for different roles. Learners study database concepts and practice using MongoDB tools, then can pursue certificates to document completion. It suits developers and administrators who need product specific knowledge from an authoritative source.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs",
+      "url": "https://codelabs.developers.google.com/",
+      "description": "Guided hands-on coding tutorials from Google across many technologies and platforms.",
+      "summary": "Google Codelabs are guided tutorials that walk through building a small app or adding a feature using Google developer tools. Follow the steps, write or adapt code, and see a working result by the end of the lab. They suit developers seeking a practical introduction to an API, platform feature, or framework.",
+      "price": "free"
+    },
+    {
+      "name": "Android Developers Training",
+      "url": "https://developer.android.com/courses",
+      "description": "Free official courses and learning pathways for Android development from Google.",
+      "summary": "Android Developers Training provides official tutorials and learning paths for building Android apps, including Jetpack Compose and adaptive interfaces. Learners follow a sequence from creating a first app to handling modern platform features, applying ideas in code along the way. It serves beginners and experienced Android developers updating their skills.",
+      "price": "free"
+    },
+    {
+      "name": "Kodeco",
+      "url": "https://www.kodeco.com/",
+      "description": "Tutorials, video courses, and books on iOS, Android, and Flutter development for developers.",
+      "summary": "Kodeco provides tutorials, books, and video courses for iOS, Android, and Flutter development. Learners can study Swift, Kotlin, or Dart through practical app building guidance and focused lessons on mobile frameworks. It suits aspiring mobile developers and working practitioners who want examples and instruction specific to their platform.",
+      "price": "freemium"
+    },
+    {
+      "name": "INE",
+      "url": "https://ine.com/",
+      "description": "Networking, cybersecurity, and data science training with certification paths and hands-on labs.",
+      "summary": "INE delivers training and hands-on labs in networking, cybersecurity, cloud, and data science, with paths aligned to professional certifications. Learners can study course material and practice technical procedures in lab environments. It is aimed at IT practitioners and certification candidates building specialized skills in infrastructure and security.",
+      "price": "paid"
+    },
+    {
+      "name": "Linux Foundation Training",
+      "url": "https://training.linuxfoundation.org/",
+      "description": "Open source and cloud training with LF certifications like CKA, CKAD, and more.",
+      "summary": "Linux Foundation Training offers courses and certifications in Linux, Kubernetes, cloud native development, networking, security, and open source technologies. Learners combine instruction with practical labs and can prepare for credentials such as CKA or CKAD. It suits developers and system administrators working with Linux and modern infrastructure.",
+      "price": "paid"
+    },
+    {
+      "name": "365 Data Science",
+      "url": "https://365datascience.com/",
+      "description": "Structured data science career track with courses and industry certificates for learners.",
+      "summary": "365 Data Science organizes courses and career paths around analytics, data science, AI, and tools such as Python, SQL, and visualization. Learners progress through lessons and applied work toward role specific skills and certificates. It suits aspiring analysts and data professionals who want a guided, self paced study plan.",
+      "price": "paid"
+    },
+    {
+      "name": "web.dev – Learn Accessibility",
+      "url": "https://web.dev/learn/accessibility/",
+      "description": "Study semantic HTML, keyboard navigation and accessible interaction patterns in a modular web course.",
+      "summary": "Work through the structure of an accessible page, from headings and landmarks to focus order and form controls. Lessons pair browser behavior with examples of markup and testing techniques. Front-end developers can use the modules to review a page they are already building.",
+      "price": "free"
+    },
+    {
+      "name": "web.dev – Learn Performance",
+      "url": "https://web.dev/learn/performance/",
+      "description": "Trace how browsers load and render pages, then explore ways to improve perceived speed.",
+      "summary": "Follow a page request through HTML parsing, resource discovery and rendering. The course explains why a stylesheet or script can delay the first visible content and explores ways to prioritize images and fonts. It assumes familiarity with basic web development.",
+      "price": "free"
+    },
+    {
+      "name": "App Academy Open",
+      "url": "https://www.appacademy.io/course/app-academy-open",
+      "description": "Self-paced software engineering curriculum with coding assignments and projects.",
+      "summary": "App Academy Open provides a self-paced software engineering curriculum with lessons and coding work across web development topics. Learners practice concepts in sequence and build applications that bring the material together, with a structure drawn from the provider’s bootcamp training. It is intended for motivated beginners comfortable studying independently.",
+      "price": "free"
+    },
+    {
+      "name": "Code First Girls Courses",
+      "url": "https://codefirstgirls.com/courses/",
+      "description": "Beginner coding courses with collaborative exercises and practical software projects.",
+      "summary": "Choose a short introductory class or a longer course in a subject such as Python, SQL or web development. Code First Girls combines coding exercises with opportunities to learn alongside a group. Check the eligibility criteria and application dates for each program before choosing a cohort.",
+      "price": "free"
+    },
+    {
+      "name": "Machine Learning Zoomcamp",
+      "url": "https://github.com/DataTalksClub/machine-learning-zoomcamp",
+      "description": "Free hands-on course in machine learning engineering with a capstone project.",
+      "summary": "DataTalksClub’s Machine Learning Zoomcamp is a structured course that moves from regression and classification into deployment and practical ML engineering. Learners complete homework, build models, and finish with a project that applies the workflow end to end. It is suited to programmers with basic Python who want applied machine learning experience.",
+      "price": "free"
+    },
+    {
+      "name": "Data Engineering Zoomcamp",
+      "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+      "description": "Free practical course on building data pipelines and cloud data systems.",
+      "summary": "Build a pipeline that collects data, loads it into a warehouse and transforms it for analysis. The DataTalksClub modules cover orchestration, batch processing and streaming. A final project asks you to choose a dataset and bring the stages together in a reproducible workflow.",
+      "price": "free"
+    },
+    {
+      "name": "MLOps Zoomcamp",
+      "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+      "description": "Free project-driven course on deploying and maintaining machine learning systems.",
+      "summary": "MLOps Zoomcamp teaches the lifecycle around machine learning models, including experiment tracking, deployment, monitoring, and orchestration. Learners work through hands-on modules and assignments that assemble an operational ML project. It is designed for people with Python and basic machine learning familiarity who want to extend models into maintainable services.",
+      "price": "free"
+    },
+    {
+      "name": "Practical Deep Learning for Coders",
+      "url": "https://course.fast.ai/",
+      "description": "Free deep learning course that teaches through building and improving models.",
+      "summary": "fast.ai’s course introduces deep learning by having learners train useful models early, then unpack the methods behind them. Lessons include computer vision, natural language processing, and deployment, with practical notebooks that can be adapted to projects. It is aimed at coders with some Python experience who prefer implementation before theory.",
+      "price": "free"
+    },
+    {
+      "name": "Hugging Face Learn",
+      "url": "https://huggingface.co/learn",
+      "description": "Practical courses for building with machine learning models and open-source tools.",
+      "summary": "Hugging Face Learn offers courses on topics such as transformers, NLP, agents, and machine learning workflows using the Hugging Face ecosystem. Lessons pair explanations with notebooks and exercises that let learners load, adapt, and evaluate models. It serves Python developers who want hands-on practice with modern open-source ML tools.",
+      "price": "free"
+    },
+    {
+      "name": "Made With ML",
+      "url": "https://madewithml.com/",
+      "description": "Applied machine learning curriculum covering data, modeling, deployment, and operations.",
+      "summary": "Follow a machine learning project through preparing data, training a model, testing it and deploying it as a service. The code examples show where to add checks for changes in the data and how to reproduce an experiment. The course assumes basic Python and machine learning experience.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft ML for Beginners",
+      "url": "https://github.com/microsoft/ML-For-Beginners",
+      "description": "Beginner machine learning curriculum with lessons, quizzes, and coding assignments.",
+      "summary": "Microsoft’s ML for Beginners is a 12-week curriculum with lessons, quizzes, and Python exercises introducing classic machine learning. Learners work through topics such as regression, classification, and clustering with notebooks and practical examples. The sequence is designed for beginners who can write basic code and want a guided first course in ML.",
+      "price": "free"
+    },
+    {
+      "name": "Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "description": "Interactive ML course with exercises, visualizations, and model-building practice.",
+      "summary": "Google’s Machine Learning Crash Course combines concise lessons with interactive visualizations and coding exercises on core ML ideas. Learners practice preparing data, training models, and evaluating results while studying topics such as classification and neural networks. It is a self-paced introduction for people with basic programming and algebra knowledge.",
+      "price": "free"
+    }
+  ]
+}

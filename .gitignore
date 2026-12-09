@@ -98,14 +98,7 @@ dist
 # Sveltekit cache directory
 .svelte-kit/
 
-# vitepress build output
-**/.vitepress/dist
-
-# vitepress cache directory
-**/.vitepress/cache
-
-# Generated resource pages and Vercel project metadata
-resources/
+# Vercel project metadata
 .vercel/
 
 # Docusaurus cache and generated files
@@ -145,3 +138,8 @@ resources/
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+next-env.d.ts
+
+# Local audit results
+.lighthouse/

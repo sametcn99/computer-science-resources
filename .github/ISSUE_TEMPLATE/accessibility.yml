@@ -1,0 +1,26 @@
+name: Report an accessibility barrier
+description: Tell us what made a task difficult or impossible.
+title: '[Accessibility] '
+body:
+  - type: markdown
+    attributes:
+      value: A text description is enough. Please leave out personal or medical details. See our [accessibility statement](https://github.com/sametcn99/computer-science-resources/blob/main/ACCESSIBILITY.md).
+  - type: input
+    id: location
+    attributes:
+      label: Page or feature
+      placeholder: Opening a sidebar topic with the keyboard
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What were you trying to do and what got in the way?
+      description: If possible, include the page URL and the label of the control involved.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or assistive technology (optional)
+      placeholder: Keyboard and browser zoom at 200%

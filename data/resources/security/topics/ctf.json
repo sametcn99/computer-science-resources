@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Capture The Flag (CTF)",
+  "resources": [
+    {
+      "name": "picoCTF",
+      "url": "https://picoctf.org/",
+      "description": "Free beginner-friendly cybersecurity competition.",
+      "summary": "picoCTF has moved into Carnegie Mellon University’s CyLab Security Academy, which offers free cybersecurity learning and competition activities. Learners work through security concepts and challenges, progressing from foundations toward topics such as AI security and blockchain integrity. It is designed for students and newcomers who want a guided, hands-on introduction in an educational environment.",
+      "price": "free"
+    },
+    {
+      "name": "Hack The Box",
+      "url": "https://www.hackthebox.com/",
+      "description": "Realistic penetration testing labs and CTF challenges.",
+      "summary": "Hack The Box provides cybersecurity training through realistic lab environments and Capture the Flag challenges, alongside workforce and organizational training. Learners practice identifying and understanding security weaknesses in isolated systems and can progress through structured learning paths. It is aimed at aspiring and practicing security professionals, from individuals building skills to teams assessing cyber readiness.",
+      "price": "freemium"
+    },
+    {
+      "name": "TryHackMe",
+      "url": "https://tryhackme.com/",
+      "description": "Guided cybersecurity labs from beginner to advanced.",
+      "summary": "TryHackMe teaches cybersecurity through browser-based rooms, guided scenarios, and hands-on labs covering beginner through advanced material. Learners follow walkthroughs, complete exercises, and practice security concepts in controlled environments without needing to build a lab first. It suits newcomers as well as practitioners who want structured learning paths, challenges, and topic-specific training.",
+      "price": "freemium"
+    },
+    {
+      "name": "Root Me",
+      "url": "https://www.root-me.org/",
+      "description": "Free CTF platform with web, network, and system challenges.",
+      "summary": "Root-Me organizes cybersecurity challenges by subject, including web applications, networks and cryptography. Choose a practice environment and work through a puzzle at an appropriate difficulty. The exercises are designed for authorized training, with progression across multiple specialties as your background grows.",
+      "price": "free"
+    },
+    {
+      "name": "CyberSecLabs",
+      "url": "https://www.cyberseclabs.co.uk/",
+      "description": "Hands-on penetration testing labs.",
+      "summary": "CyberSecLabs was designed around hands-on security assessments in dedicated lab environments. Its intended audience was students moving from classroom concepts to practical exercises on systems set up for training. The linked site currently provides little information about which labs remain available.",
+      "price": "freemium"
+    },
+    {
+      "name": "CTFtime",
+      "url": "https://ctftime.org/",
+      "description": "Calendar and archive of CTF competitions worldwide.",
+      "summary": "CTFtime tracks Capture the Flag competitions worldwide, with upcoming events, archives, tasks, writeups, team listings, and rankings. Learners can find competitions, review past challenges and community solutions, or follow team activity to plan practice. It is useful for CTF participants and organizers who need a central event calendar and archive, from newcomers looking for events to experienced teams tracking contests.",
+      "price": "free"
+    },
+    {
+      "name": "VulnHub",
+      "url": "https://www.vulnhub.com/",
+      "description": "Vulnerable machines for penetration testing practice.",
+      "summary": "VulnHub distributes intentionally vulnerable virtual machines that learners can download and run in a personal lab to practice digital security and system administration. Each machine presents a contained investigation with a defined scenario and difficulty. It suits learners who are ready to configure a local environment and want hands-on practice with security concepts in systems designed for education.",
+      "price": "free"
+    },
+    {
+      "name": "PentesterLab",
+      "url": "https://pentesterlab.com/",
+      "description": "Web application security exercises.",
+      "summary": "PentesterLab teaches web application security and code review through hands-on exercises based on real vulnerabilities, vulnerable code, and CVEs. Learners study a weakness, examine relevant implementation details, and practice understanding its security impact in a controlled lab. It is aimed at developers and security practitioners who want deeper web security skills, including advanced vulnerability analysis and remediation.",
+      "price": "free"
+    },
+    {
+      "name": "CTF365",
+      "url": "https://ctf365.com/",
+      "description": "Year-round CTF training platform.",
+      "summary": "CTF365 was designed as a persistent capture-the-flag environment for practicing cybersecurity between scheduled competitions. The format let teams work on challenges over time and develop a shared approach to problem solving. Access to the original training platform is uncertain.",
+      "price": "freemium"
+    },
+    {
+      "name": "SmashTheStack",
+      "url": "http://smashthestack.org/",
+      "description": "Wargaming network and system challenges.",
+      "summary": "SmashTheStack is a network of security wargames organized into levels. Each game presents a controlled environment with a specific learning objective, giving students a way to practice reasoning about software behavior and system permissions. Availability varies across the individual games.",
+      "price": "free"
+    },
+    {
+      "name": "IO",
+      "url": "https://io.netgarage.org/",
+      "description": "Security challenges and wargames.",
+      "summary": "IO is a level-based security wargame associated with Netgarage. The challenges ask participants to reason about the behavior of small programs in a dedicated training environment. It was intended for people comfortable with a Unix shell, although the original service may be unavailable.",
+      "price": "free"
+    },
+    {
+      "name": "Microcorruption",
+      "url": "https://microcorruption.com/",
+      "description": "Embedded security challenges.",
+      "summary": "Microcorruption is an interactive embedded security challenge in which learners analyze a simulated device and solve progressively presented problems. The exercises introduce concepts related to low-level code and embedded systems in a contained environment. It is suited to programmers curious about firmware and hardware-adjacent security who want a guided challenge format rather than a broad cybersecurity course.",
+      "price": "free"
+    },
+    {
+      "name": "OverTheWire - Challenges",
+      "url": "https://overthewire.org/wargames/",
+      "description": "Security wargames for learning.",
+      "summary": "OverTheWire hosts a series of security wargames, each built from staged challenges that teach concepts through problem solving. Bandit introduces command-line fundamentals, while other games explore different areas and assume more experience. Learners can choose a starting point that matches their background and practice in the game environment.",
+      "price": "free"
+    },
+    {
+      "name": "PicoCTF",
+      "url": "https://picoctf.org/",
+      "description": "Beginner-friendly CTF competition designed for high school students.",
+      "summary": "picoCTF has moved into Carnegie Mellon University’s CyLab Security Academy, which offers free cybersecurity learning and competition activities. Learners work through security concepts and challenges, progressing from foundations toward topics such as AI security and blockchain integrity. It is designed for students and newcomers who want a guided, hands-on introduction in an educational environment.",
+      "price": "free"
+    },
+    {
+      "name": "CTFlearn",
+      "url": "https://ctflearn.com/",
+      "description": "Community-driven CTF platform with challenges across multiple categories.",
+      "summary": "CTFlearn collects community-created security puzzles in categories such as cryptography, forensics and web security. Participants can choose a category, work on a self-contained challenge and submit a flag to confirm the answer. The variety helps newcomers sample specialties before joining a timed competition.",
+      "price": "free"
+    },
+    {
+      "name": "Root Me",
+      "url": "https://www.root-me.org/",
+      "description": "French-origin hacking challenges platform with real-world scenarios.",
+      "summary": "Root-Me organizes cybersecurity challenges by subject, including web applications, networks and cryptography. Choose a practice environment and work through a puzzle at an appropriate difficulty. The exercises are designed for authorized training, with progression across multiple specialties as your background grows.",
+      "price": "free"
+    },
+    {
+      "name": "CryptoHack",
+      "url": "https://cryptohack.org/",
+      "description": "Interactive cryptography challenges from basics to advanced ciphers.",
+      "summary": "CryptoHack is a free interactive platform for learning modern cryptography through puzzles and challenges. Learners solve exercises on ciphers and protocols, earning progress as they complete topic categories. It is useful for programmers and security learners who want to understand cryptographic ideas by working through examples, from foundational concepts toward more advanced cryptanalysis and protocol topics.",
+      "price": "free"
+    },
+    {
+      "name": "ImaginaryCTF",
+      "url": "https://imaginaryctf.org/",
+      "description": "Regular CTF competitions with beginner-friendly challenges and writeups.",
+      "summary": "ImaginaryCTF combines recurring security puzzles with capture-the-flag competitions. Challenges give participants a chance to practice independently, while published write-ups let them compare their reasoning with another solver’s approach. The format can help beginners move from individual exercises to team competitions.",
+      "price": "free"
+    },
+    {
+      "name": "Backdoor SDSLabs",
+      "url": "https://backdoor.sdslabs.co/",
+      "description": "Security platform by SDSLabs with various hacking challenges across multiple categories.",
+      "summary": "Backdoor is a security challenge platform associated with SDSLabs. Its capture-the-flag format was designed for practicing individual puzzles across several areas of computer security outside a scheduled contest. The original challenge server may no longer be available.",
+      "price": "free"
+    },
+    {
+      "name": "Crackmes",
+      "url": "https://crackmes.one/",
+      "description": "Community-driven reverse engineering challenges for sharpening binary analysis skills.",
+      "summary": "Crackmes.one hosts community-submitted programs designed for reverse engineering practice, along with search, rankings, and user-submitted solutions. Learners download a challenge binary and analyze how it behaves, strengthening debugging and binary analysis skills. It is suited to people with basic programming knowledge who want to explore reverse engineering through small, purpose-built exercises and community discussion.",
+      "price": "free"
+    },
+    {
+      "name": "echoCTF",
+      "url": "https://echoctf.red/",
+      "description": "Online CTF platform with a variety of targets to attack and learn practical security skills.",
+      "summary": "echoCTF.RED offers online cybersecurity laboratories, targets, challenges, and learning resources, including exercises based on real systems and CVEs. Learners investigate simulated environments, solve challenges, and consult tutorials or writeups to build practical security knowledge. It is aimed at people seeking hands-on practice in a hosted platform, from learners exploring security to practitioners developing assessment skills.",
+      "price": "free"
+    },
+    {
+      "name": "Exploit Education",
+      "url": "https://exploit.education/",
+      "description": "Variety of VMs for learning computer security issues through hands-on exploitation.",
+      "summary": "Exploit Education provides intentionally vulnerable training environments such as Phoenix and Nebula, with levels covering topics including stacks, formats, heaps, and networking. Learners run the supplied virtual machines and work through challenges to understand low-level security flaws. It suits programmers with command-line and systems basics who want structured, lab-based study of software exploitation concepts in an educational setting.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker101 CTF",
+      "url": "https://ctf.hacker101.com/",
+      "description": "Free CTF platform from HackerOne with real-world web security challenges.",
+      "summary": "Hacker101 CTF is a free educational challenge game from HackerOne, designed for learning web security in a safe environment. Learners explore web application scenarios and solve challenges, with introductory guidance for those new to CTFs. It is suitable for beginners as well as people looking to practice web security concepts through contained exercises rather than testing real services.",
+      "price": "free"
+    },
+    {
+      "name": "Hacking-Lab",
+      "url": "https://hacking-lab.com/",
+      "description": "Ethical hacking computer network and security challenge platform with competitions.",
+      "summary": "Hacking-Lab combines free cybersecurity challenges, personal labs, CTF events, learning resources, and a global leaderboard. Learners investigate files, solve puzzles, and practice security skills through guided challenges, then track progress over time. It is suitable for learners who want a mix of individual practice and competition, with activities spanning introductory exercises through more focused security topics.",
+      "price": "freemium"
+    },
+    {
+      "name": "Pwnable.kr",
+      "url": "http://pwnable.kr/",
+      "description": "Wargame providing various pwn challenges regarding system security and binary exploitation.",
+      "summary": "Pwnable.kr is a wargame site offering system security and binary exploitation challenges for learners to solve. Participants work through contained problems that develop understanding of low-level programming and software behavior. It is best for programmers with foundational command-line and C knowledge who want challenging, hands-on study of binary security concepts in a dedicated practice environment.",
+      "price": "free"
+    },
+    {
+      "name": "Pwnable.tw",
+      "url": "https://pwnable.tw/",
+      "description": "Binary exploitation wargame with challenging pwn problems for advanced players.",
+      "summary": "Pwnable.tw is a binary exploitation wargame where participants solve pwn challenges and can consult rankings and community writeups. The exercises are designed to test and extend low-level security skills, so learners benefit from understanding programming, operating systems, and debugging first. It is aimed mainly at intermediate and advanced players practicing binary analysis in a challenge environment.",
+      "price": "free"
+    },
+    {
+      "name": "Pwnable.xyz",
+      "url": "https://pwnable.xyz/",
+      "description": "Binary exploitation wargame focusing on modern pwn techniques and vulnerability types.",
+      "summary": "Pwnable.xyz provides beginner-oriented binary exploitation challenges, with multiple variations that can increase difficulty, alongside leaderboards and writeups. Learners analyze small programs and practice understanding their behavior in an isolated challenge setting. It is a useful entry point for programmers starting to explore binary security, while the progressive problems also offer continued practice for more experienced learners.",
+      "price": "free"
+    },
+    {
+      "name": "Reversing.kr",
+      "url": "http://reversing.kr/",
+      "description": "Reverse engineering challenges testing cracking and reverse code engineering abilities.",
+      "summary": "Reversing.kr hosts reverse engineering challenges that test skills across environments including Windows, Linux, .NET, Java, Python, and mobile. Learners analyze programs and work out how they operate, practicing code inspection and debugging. It is suited to programmers interested in software analysis and reverse engineering, with a range of challenge formats that can expose learners to different platforms.",
+      "price": "free"
+    },
+    {
+      "name": "Ringzer0Team",
+      "url": "https://ringzer0team.com/",
+      "description": "Online CTF platform with challenges across cryptography web forensics and more.",
+      "summary": "The Ringzer0Team address now opens TrueCyber, a provider of security training, software and articles. Readers can explore its current training offerings, but the link no longer opens the original collection of capture-the-flag puzzles and challenge categories.",
+      "price": "free"
+    },
+    {
+      "name": "SANS Holiday Hack",
+      "url": "https://holidayhackchallenge.com/past-challenges/",
+      "description": "Annual holiday-themed security challenges maintained by SANS with rich storylines.",
+      "summary": "The SANS Holiday Hack Challenge archive links to past annual security competitions, answer materials, and winning entries. Learners can revisit story-driven challenges and study solutions after attempting them, making the archive useful beyond the live event. It suits cybersecurity learners who enjoy narrative CTFs and want varied practice in a seasonal format, with recent years offering both playable and archived content.",
+      "price": "free"
+    },
+    {
+      "name": "WebHacking.kr",
+      "url": "http://webhacking.kr",
+      "description": "Web-focused hacking challenges with levels ranging from basic to advanced techniques.",
+      "summary": "Webhacking.kr offers web-focused security challenges with a challenge list, rankings, and a history of solved tasks. Learners practice identifying weaknesses in web applications through staged exercises and can track progress through the site. It is intended for people interested in web security, from learners building practical familiarity to experienced participants seeking additional challenge problems in a dedicated environment.",
+      "price": "free"
+    },
+    {
+      "name": "XSS Game",
+      "url": "https://xss-game.appspot.com/",
+      "description": "Google's XSS challenge teaching how to find and exploit cross-site scripting vulnerabilities.",
+      "summary": "Google’s XSS Game teaches cross-site scripting through a sequence of interactive web challenges. Learners inspect small applications, identify unsafe behavior, and understand how input handling can create security problems, all within a training game. It is designed for web developers and security beginners who want a focused introduction to XSS and the importance of safe application design.",
+      "price": "free"
+    },
+    {
+      "name": "Hackxor",
+      "url": "http://hackxor.net/",
+      "description": "Realistic web application hacking game designed by a PortSwigger researcher for training.",
+      "summary": "Hackxor is a realistic web application security game with missions, a scoreboard, and scenarios of varying experience levels. Learners investigate simulated web applications and solve security challenges in a purpose-built environment. It is intended for people developing web security skills, from basic practice to more demanding exercises, and offers a game format for exploring vulnerability concepts safely.",
+      "price": "free"
+    },
+    {
+      "name": "FLAWS AWS CTF",
+      "url": "http://flaws.cloud/",
+      "description": "Amazon AWS CTF challenge teaching cloud security mistakes through a series of levels.",
+      "summary": "flAWS is an AWS security challenge that teaches common cloud configuration mistakes through a sequence of levels. Learners inspect a deliberately designed cloud environment and reason about how permissions and exposed resources can create risk. It suits developers and security practitioners learning cloud security fundamentals, especially those who want a focused, practical introduction to mistakes specific to Amazon Web Services.",
+      "price": "free"
+    },
+    {
+      "name": "CTF Field Guide",
+      "url": "https://trailofbits.github.io/ctf/",
+      "description": "Comprehensive CTF field guide by Trail of Bits covering tools techniques and strategies.",
+      "summary": "Trail of Bits’ CTF Field Guide organizes material on finding and solving Capture the Flag challenges, including source and binary auditing, web application review, exploit concepts, forensics, and toolkit creation. Learners can use it as a reference while developing a CTF workflow. It is suited to technically prepared participants who want a broad guide to competition categories and supporting techniques.",
+      "price": "free"
+    },
+    {
+      "name": "Roppers CTF Fundamentals",
+      "url": "https://www.roppers.org/courses/ctf",
+      "description": "Free course designed to get students crushing CTFs with crypto forensics and more.",
+      "summary": "Roppers Academy’s Capture the Flag Bootcamp is a free course for beginners preparing to participate in their first CTF. Learners explore foundational topics and practical preparation through a guided set of materials, building confidence to tackle challenges across common categories. It is aimed at newcomers who want an accessible starting point and context for learning through CTF competitions.",
+      "price": "free"
+    },
+    {
+      "name": "bi0s Wiki",
+      "url": "https://teambi0s.gitlab.io/bi0s-wiki/",
+      "description": "Wiki from team bi0s covering CTF topics including reverse engineering pwn and crypto.",
+      "summary": "The bi0s Wiki is a community knowledge base covering CTF foundations and categories such as reversing, pwn, forensics, steganography, cryptography, web, and hardware. Learners can follow introductory material or consult focused topic pages while preparing for challenges. It is suited to CTF participants who want a broad reference, particularly readers comfortable with the wiki’s technical terminology and examples.",
+      "price": "free"
+    },
+    {
+      "name": "Gin and Juice Shop",
+      "url": "https://ginandjuice.shop/",
+      "description": "Modern vulnerable web application for practicing web security attacks in a safe environment.",
+      "summary": "Gin and Juice Shop is a deliberately vulnerable web application designed for testing web vulnerability scanners and practicing security assessment in a controlled setting. Learners can explore the sample storefront and evaluate how tools identify weaknesses, using findings to understand application security. It is useful for security testers and developers learning scanner evaluation. Keep experiments within this purpose-built environment.",
+      "price": "free"
+    },
+    {
+      "name": "Pentest Ground",
+      "url": "https://pentest-ground.com/",
+      "description": "Online penetration testing practice environment with various vulnerable scenarios.",
+      "summary": "Pentest Ground provides a free playground of deliberately vulnerable web applications and network services for education and scanner benchmarking. Learners can select an environment, examine its technologies and listed weaknesses, and compare how tools detect issues. It is intended for security students and practitioners practicing assessment methods in contained systems, as well as teams evaluating vulnerability scanners.",
+      "price": "free"
+    }
+  ]
+}

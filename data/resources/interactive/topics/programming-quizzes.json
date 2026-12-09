@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 40,
+  "name": "Programming Quizzes & MCQs",
+  "resources": [
+    {
+      "name": "W3Schools Quizzes",
+      "url": "https://www.w3schools.com/quiztest/",
+      "description": "Multiple choice quizzes for many programming languages and web technologies to test your knowledge.",
+      "summary": "W3Schools offers short quizzes on programming languages, databases and web technologies. Select a subject such as Python, SQL or JavaScript and answer multiple-choice questions to check your understanding of its syntax and behavior. The related tutorials provide examples for topics you want to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "DeveloperQuiz",
+      "url": "https://developerquiz.org",
+      "description": "Learn to Code RPG Quiz Practice with 1200+ Questions",
+      "summary": "DeveloperQuiz is the question bank associated with freeCodeCamp’s Learn to Code RPG. It lets you practice programming and computer science questions outside the game. Short question-and-answer sessions make it useful for revisiting terminology and checking concepts between longer coding exercises.",
+      "price": "free"
+    },
+    {
+      "name": "GeeksforGeeks Quiz Hub",
+      "url": "https://www.geeksforgeeks.org/quizzes/",
+      "description": "Topic-wise MCQs and mock tests covering C, algorithms, data structures, networks, and aptitude.",
+      "summary": "GeeksforGeeks’ Quiz Hub lets learners pick a subject such as DBMS, operating systems, networks, Java, or computer organization and test recall with MCQs. It sits alongside the site’s tutorials and coding practice, so a missed concept can lead to further study. The breadth suits coursework and interview revision.",
+      "price": "free"
+    },
+    {
+      "name": "Solviyo Programming Quizzes",
+      "url": "https://www.solviyo.com/quizzes/",
+      "description": "Interactive programming quizzes in Python, JavaScript, Java, C++, Go, Kotlin, and HTML.",
+      "summary": "Solviyo’s quiz section offers interactive programming knowledge checks across languages and topics including Python, JavaScript, Java, C++, Go, Kotlin, and HTML. Learners answer questions through a quiz interface and can explore related exercises and learning tools. It suits beginners seeking quick topic-specific practice and review.",
+      "price": "free"
+    },
+    {
+      "name": "ProgQuiz",
+      "url": "https://www.progquiz.com/",
+      "description": "Daily programming quizzes and challenges for Python, JavaScript, Java, and more languages.",
+      "summary": "ProgQuiz offers short programming and computer science quizzes with a daily challenge format. Choose a category, answer a set of questions, and return for another round of practice. Its bite-sized sessions are useful for keeping concepts fresh between longer lessons or coding projects.",
+      "price": "free"
+    },
+    {
+      "name": "CoderMantra Coding Quiz",
+      "url": "https://www.codermantra.com/quiz/",
+      "description": "Free MCQ coding quizzes for Python, Java, C, SQL, and more for interview preparation.",
+      "summary": "CoderMantra’s quiz page complements its programming tutorials with multiple-choice coding questions, including Python, Java, C, and SQL topics. Learners can test concepts and use the surrounding examples and lessons to review gaps. It is intended for students and interview candidates looking for accessible practice questions.",
+      "price": "free"
+    },
+    {
+      "name": "MyCodeSkills",
+      "url": "https://www.mycodeskills.com/",
+      "description": "10,000+ free coding MCQs with answers and explanations for Java, Python, SQL, and React.",
+      "summary": "MyCodeSkills is a broad catalog of programming and technology multiple-choice tests, spanning languages, databases, web development, and computer science topics. Learners select a subject and use quizzes to assess their knowledge. The site is suited to self-study and interview review, though the catalog is broad rather than a guided curriculum.",
+      "price": "free"
+    },
+    {
+      "name": "MCQs.dev",
+      "url": "https://mcqs.dev/",
+      "description": "Free and open-source programming and computer science MCQs across 55+ languages.",
+      "summary": "MCQs.dev is an open-source question bank for programming and computer science topics, including Python, Java, C++, and JavaScript. Learners use the multiple-choice prompts to check language behavior and core concepts. The straightforward format works well for quick revision or a short knowledge check between coding sessions.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Programming Quiz",
+      "url": "https://learnprogrammingquiz.com/",
+      "description": "Interactive coding quizzes in Python, JavaScript, Java, and C++ with progress tracking.",
+      "summary": "Learn Programming Quiz was designed for short knowledge checks in Python, JavaScript, Java and C++. The quizzes focused on recognizing language behavior and tracking progress across topics. Access to the original quiz collection could not be confirmed.",
+      "price": "free"
+    },
+    {
+      "name": "TechieLearn Quiz",
+      "url": "https://techielearn.com/quiz",
+      "description": "Free interactive programming quizzes across 60+ subjects including JS, Python, React, SQL, and DevOps.",
+      "summary": "TechieLearn’s quiz section is part of a wider learning platform with tutorials, practice, flashcards, and quizzes across many technical subjects. Learners take interactive topic quizzes and receive feedback or track their learning through the platform. It is aimed at students and developers seeking structured revision across programming and adjacent topics.",
+      "price": "free"
+    },
+    {
+      "name": "CoderStar Coding Quizzes",
+      "url": "https://coderstar.in/coding-quizzes/",
+      "description": "Interactive real-world coding quizzes across multiple languages and topic-based problem sets.",
+      "summary": "CoderStar offers interactive quizzes across HTML, CSS, JavaScript, Python, React, data structures, SQL, and MongoDB. Learners answer topic-based questions and can use the results and related learning material to identify areas for review. The range suits beginners through intermediate web developers practicing practical concepts.",
+      "price": "free"
+    },
+    {
+      "name": "CodingTests.online",
+      "url": "https://codingtests.online/",
+      "description": "Free coding tests for Python, Java, C#, and JavaScript to prepare for developer interviews.",
+      "summary": "CodingTests.online focuses on interview-style coding assessments for Python, Java and Spring, C# and .NET, and JavaScript with Node.js. Candidates work through realistic tasks that test implementation and problem-solving in a chosen stack. It is useful for developers who want practice closer to a technical screen than a syntax quiz.",
+      "price": "free"
+    },
+    {
+      "name": "Code Conquest Coding Quizzes",
+      "url": "https://www.codeconquest.com/coding-quizzes/",
+      "description": "Free multiple-choice coding quizzes with 10 random questions per quiz across languages.",
+      "summary": "Code Conquest builds each coding quiz from a random set of ten questions drawn from a larger pool. Pick a language or topic, answer the questions, and use the result to spot areas for further study. The short multiple-choice format makes this a quick supplement to tutorials for beginners.",
+      "price": "free"
+    },
+    {
+      "name": "PSkills",
+      "url": "https://www.pskills.org/",
+      "description": "Online programming tests in C, Java, .NET, PHP, and HTML with explanations and interview Q&A.",
+      "summary": "PSkills provides online tests across programming languages and technologies such as C, Java, .NET, PHP, HTML, and JavaScript, along with aptitude material and interview questions. Learners answer tests and review explanations to reinforce concepts. It is oriented toward students and job applicants preparing for technical assessments.",
+      "price": "free"
+    },
+    {
+      "name": "IndiaBIX Programming MCQs",
+      "url": "https://www.indiabix.com/java-programming/questions-and-answers/",
+      "description": "Programming MCQs and interview questions with detailed answers and explanations for many languages.",
+      "summary": "IndiaBIX’s Java programming section contains question-and-answer material with explanations for competitive exams, placement tests, and interviews. Learners review individual MCQs or use the broader site’s practice tests across programming and other subjects. It is useful for exam-focused revision and checking core Java knowledge.",
+      "price": "free"
+    },
+    {
+      "name": "Placement Preparation MCQs",
+      "url": "https://www.placementpreparation.io/mcq/",
+      "description": "Extensive technical MCQs covering programming and computer science topics for placement and interview prep.",
+      "summary": "Placement Preparation’s MCQ collection covers technical programming and computer science subjects for placement and interview revision. Learners choose a topic and answer multiple-choice questions, with the surrounding platform also offering preparation resources. It is aimed primarily at students preparing for campus recruitment and technical screening.",
+      "price": "free"
+    },
+    {
+      "name": "W3resource Quizzes",
+      "url": "https://www.w3resource.com/quizzes/",
+      "description": "Free online quizzes for Python, JavaScript, Java, C, C++, SQL, and many more programming languages and technologies.",
+      "summary": "W3resource’s quiz directory spans languages, frameworks, databases, and web technologies. Learners can move from its tutorials into questions on subjects such as Python, JavaScript, CSS, or SQL, using quizzes to check recall after studying. It is a broad self-study library for people who want topic-specific review.",
+      "price": "free"
+    },
+    {
+      "name": "ExamVeda Programming MCQs",
+      "url": "https://www.examveda.com/",
+      "description": "Programming MCQs for C, C++, Java, Python, JavaScript, PHP, and more with answers for competitive exams and interviews.",
+      "summary": "ExamVeda is a broad competitive-exam preparation site whose programming materials include MCQs for languages such as C, C++, Java, and Python. Learners answer questions with solutions while the site also covers aptitude and general subjects. It is mainly useful to students preparing for exams and placement interviews.",
+      "price": "free"
+    },
+    {
+      "name": "ProProfs Programming Quizzes",
+      "url": "https://www.proprofs.com/quiz-school/topic/programming",
+      "description": "Community-created programming quizzes covering Java, Python, PHP, Ruby, and general computer programming concepts.",
+      "summary": "ProProfs hosts community-created programming quizzes on subjects including Java, Python, PHP, Ruby, and general programming concepts. Learners choose quizzes made by contributors and answer questions for informal knowledge checks. Content varies by quiz, so it is best suited to exploratory review rather than a consistent, sequenced course.",
+      "price": "free"
+    },
+    {
+      "name": "Real Python Quizzes",
+      "url": "https://realpython.com/quizzes/",
+      "description": "Interactive Python quizzes with scored questions covering basics to advanced topics including web dev and data science.",
+      "summary": "Real Python’s quizzes include scored questions, hints, and explanations across Python topics, from language basics to web development and data work. Try a question before revealing help, then use the explanation to decide what to revisit. The quizzes pair naturally with the site’s in-depth Python tutorials.",
+      "price": "freemium"
+    },
+    {
+      "name": "TechBeamers Python Quizzes",
+      "url": "https://www.techbeamers.com/python-quiz/",
+      "description": "Python quizzes and MCQs covering basics, data structures, OOP, multithreading, and DSA for interview preparation.",
+      "summary": "TechBeamers’ Python quiz series covers fundamentals, functions, classes, file handling, and other topics that appear in programming interviews. Learners answer questions and can turn to the site’s Python tutorials, exercises, and compiler for more practice. It works as a topic-by-topic review for beginners and job candidates.",
+      "price": "free"
+    },
+    {
+      "name": "Java2s Tutorials & Quizzes",
+      "url": "https://www.java2s.com/",
+      "description": "Programming tutorials with quiz sections for Java, C, C++, C#, JavaScript, Python, PHP, and SQL with mock exams.",
+      "summary": "Java2s combines programming tutorials and source examples with quiz and mock exam material across Java, C/C++, JavaScript, Python, PHP, SQL, and other technologies. Learners can study a topic and then use questions to check understanding. Its broad reference library suits self-directed programmers seeking both explanations and review.",
+      "price": "free"
+    },
+    {
+      "name": "TutorialsTeacher Online Tests",
+      "url": "https://www.tutorialsteacher.com/",
+      "description": "Online tests and MCQs for Python, JavaScript, C#, SQL, LINQ, Angular, Node.js, and other web technologies.",
+      "summary": "TutorialsTeacher provides technology tutorials and online tests across areas such as C#, ASP.NET, JavaScript, Angular, Node.js, Python, and databases. Learners use articles to study a concept and take tests or MCQs to check understanding. It is suited to web developers and students reviewing Microsoft and web technologies.",
+      "price": "free"
+    },
+    {
+      "name": "PYnative Python Quizzes",
+      "url": "https://pynative.com/python/quizzes/",
+      "description": "16 topic-wise Python MCQ quizzes with 540+ questions and detailed explanations for each answer.",
+      "summary": "PYnative’s Python quiz collection organizes multiple-choice questions by topic, including basics, loops, functions, object-oriented programming, and data structures. Learners answer questions and consult detailed explanations to understand mistakes. It suits Python beginners and interview candidates looking for focused, explanatory revision.",
+      "price": "free"
+    },
+    {
+      "name": "LearnCpp Quizzes",
+      "url": "https://www.learncpp.com/",
+      "description": "Free C++ tutorial with chapter-wise quizzes at the end of each chapter to test your understanding of concepts.",
+      "summary": "LearnCpp divides its free C++ instruction into chapters and places quizzes alongside the lessons. Read an explanation, inspect its examples, then use the chapter questions to check whether the underlying language rule is clear. The organization supports a systematic path for newcomers and programmers returning to C++.",
+      "price": "free"
+    },
+    {
+      "name": "CppQuiz",
+      "url": "https://cppquiz.org/",
+      "description": "Free interactive C++ quiz with 189+ questions based on the C++ standard to test deep language knowledge.",
+      "summary": "CppQuiz asks learners to predict what C++ programs do, including tricky behavior defined by the language standard. Answer a question, check the result, and keep a record of progress across the set. The puzzles reward careful reading and are most engaging for developers already comfortable with C++.",
+      "price": "free"
+    },
+    {
+      "name": "Scaler Topics Challenges",
+      "url": "https://www.scaler.com/topics/",
+      "description": "Programming tutorials with challenges and MCQs for Python, Java, C++, JavaScript, SQL, DSA, and DBMS.",
+      "summary": "Scaler Topics is a broad programming learning hub with tutorials, courses, and skill assessments across languages, data structures, algorithms, and databases. Learners study topic guides and can practice through challenges or MCQs. It is aimed at students and developers building foundational knowledge or preparing for technical interviews.",
+      "price": "freemium"
+    },
+    {
+      "name": "InterviewBit MCQs",
+      "url": "https://www.interviewbit.com/technical-interview-questions/",
+      "description": "Technical interview MCQs for Java, Python, C, C++, JavaScript, DBMS, and data structures with answers.",
+      "summary": "InterviewBit’s technical interview question area groups practice across programming, scripting, databases, system design, and puzzles, with language-specific material including Java, Python, C, and JavaScript. Learners review questions and answers to prepare for technical screens. It suits job candidates looking for broad interview-oriented revision.",
+      "price": "free"
+    },
+    {
+      "name": "Programiz",
+      "url": "https://www.programiz.com/",
+      "description": "Programming tutorials with challenges and quizzes for Python, JavaScript, Java, C, C++, SQL, and DSA.",
+      "summary": "Programiz combines tutorials with browser-based compilers for languages such as Python, JavaScript, SQL, C, and C++. Read a concept, open the matching editor, and experiment with code without installing a toolchain. This pairing makes it convenient for beginners who want examples they can immediately modify.",
+      "price": "freemium"
+    },
+    {
+      "name": "TutorialsPoint Java Quiz",
+      "url": "https://www.tutorialspoint.com/java/java_online_quiz.htm",
+      "description": "Free Core Java MCQ quiz with multiple choice questions and instant answers to test your Java knowledge.",
+      "summary": "TutorialsPoint’s Core Java quiz asks multiple-choice questions that learners can answer to test their understanding of Java fundamentals. It is part of a larger Java learning area with tutorials and online tools, so users can review a topic after a quiz exposes a gap. The format suits students and interview preparation.",
+      "price": "free"
+    },
+    {
+      "name": "IncludeHelp MCQs",
+      "url": "https://www.includehelp.com/",
+      "description": "Programming MCQs and aptitude questions for C, C++, Java, Python, JavaScript, PHP, and CS subjects with answers.",
+      "summary": "IncludeHelp publishes programming tutorials, solved examples, and question material across languages such as C, C++, Java, Python, PHP, and Android, as well as computer science topics. Learners can read explanations and use MCQs or aptitude questions for review. It serves students seeking examples and interview or exam preparation.",
+      "price": "free"
+    },
+    {
+      "name": "TutorialRide Online Tests",
+      "url": "https://www.tutorialride.com/",
+      "description": "Online MCQ tests for Java, C, C++, HTML, CSS, JavaScript, SQL, OOP, data structures, and operating systems.",
+      "summary": "TutorialRide is a broad tutorial and test portal with online MCQs, interview questions, programming examples, aptitude, and reasoning across many technologies. Learners can select areas such as Java, C++, SQL, web development, or operating systems for practice. Its breadth is aimed at IT students and professionals preparing for tests.",
+      "price": "free"
+    },
+    {
+      "name": "Practice Python",
+      "url": "https://www.practicepython.org/",
+      "description": "40+ beginner Python exercises with solutions to practice and test your Python programming skills.",
+      "summary": "Practice Python offers a collection of more than forty beginner exercises, each paired with a short discussion and a solution post. Work through a small problem, such as manipulating strings or using basic control flow, then compare your approach. It gives new programmers manageable steps for learning Python by doing.",
+      "price": "free"
+    },
+    {
+      "name": "Java-Success",
+      "url": "https://www.java-success.com/",
+      "description": "800+ Java and Big Data interview Q&As with code, diagrams, and scenarios for developers and engineers.",
+      "summary": "Java-Success collects Java and Big Data engineering interview questions with answers, code, diagrams, and scenario-based explanations. Learners can browse categories such as architecture and Java technologies to review concepts relevant to engineering roles. It is aimed at developers preparing for interviews or strengthening applied Java knowledge.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodingBison",
+      "url": "https://codingbison.com/",
+      "description": "Programming tutorials with coding problems and exercises for Python, Java, C, JavaScript, and data structures.",
+      "summary": "CodingBison is a technology tutorial site with reference-style lessons across HTML, CSS, Java, Python, C/C++, JavaScript, and data structures. Learners browse topic outlines and examples to study concepts at their own pace. It suits self-directed beginners seeking organized written notes and coding fundamentals.",
+      "price": "free"
+    },
+    {
+      "name": "Learneroo",
+      "url": "https://www.learneroo.com/",
+      "description": "Learn programming by solving challenges in Java, Python, algorithms, and web development in the browser.",
+      "summary": "Learneroo’s browser-based modules teach Java, algorithms, and web development through short instruction followed by programming challenges. Pick a topic, read the lesson, then solve tasks in the browser to apply it. The learn-by-doing structure helps beginners build confidence through repeated, guided practice.",
+      "price": "freemium"
+    },
+    {
+      "name": "Guru99 Quizzes",
+      "url": "https://www.guru99.com/",
+      "description": "Programming tutorials with interview questions and quizzes for Java, Python, SQL, Selenium, and testing.",
+      "summary": "Guru99 is a broad tutorial and interview-preparation site covering software testing, databases, programming, and enterprise technologies. Learners use its articles, questions, and quizzes to review topics such as Java, Python, SQL, and Selenium. It serves beginners and practitioners looking for reference material and test preparation.",
+      "price": "free"
+    },
+    {
+      "name": "Wizard Zines Questions",
+      "url": "https://questions.wizardzines.com/",
+      "description": "Short self-assessment quizzes on Git, networking, operating systems and the shell.",
+      "summary": "Pick a focused set of questions on topics such as DNS records, Git branches or shell redirection. Try to predict how each feature behaves and use the explanations to identify gaps in your understanding. The sets work well as a quick review for developers who already use these systems.",
+      "price": "free"
+    },
+    {
+      "name": "CodeUtility Quizzes",
+      "url": "https://codeutility.io/quizzes",
+      "description": "Test programming knowledge with topic quizzes in Python, Java, JavaScript and SQL.",
+      "summary": "Choose a language and focus on a particular concept, from Python expressions to SQL queries. Short quizzes give you a way to predict what a fragment of code does before checking the answer. The collection can be used for independent review without signing in.",
+      "price": "free"
+    },
+    {
+      "name": "ExceptionHunters",
+      "url": "https://www.exceptionhunters.com/",
+      "description": "Review programming concepts through free coding quizzes and language-specific tests.",
+      "summary": "ExceptionHunters groups programming questions by subject so you can concentrate on one language or concept at a time. Work through a short test, review the questions that caused trouble and use the topic roadmaps to decide what to study next.",
+      "price": "free"
+    }
+  ]
+}

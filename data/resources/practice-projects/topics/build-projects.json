@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Build Projects",
+  "resources": [
+    {
+      "name": "FreeCodeCamp - Projects",
+      "url": "https://www.freecodecamp.org/learn/",
+      "description": "Coding projects for web development certification.",
+      "summary": "freeCodeCamp’s learning platform combines web development lessons with certification paths and projects. Learners study HTML, CSS, JavaScript, and related subjects, then build applications that demonstrate what they have learned. Its self-paced curriculum is designed for beginners and career changers who want substantial practice through a browser-based program.",
+      "price": "free"
+    },
+    {
+      "name": "Frontend Mentor",
+      "url": "https://www.frontendmentor.io/",
+      "description": "Real-world frontend challenges with designs.",
+      "summary": "Frontend Mentor offers real-world frontend and full-stack challenges based on design files and product specifications. Learners implement responsive interfaces, submit projects for feedback, and can compare approaches with a developer community. It is useful for people who know basic web technologies and want portfolio-ready practice that resembles client work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project - Projects",
+      "url": "https://www.theodinproject.com/paths/full-stack-javascript",
+      "description": "Full-stack web development projects.",
+      "summary": "The Odin Project’s Full Stack JavaScript path teaches web development through a free curriculum and substantial projects. Learners work through JavaScript, frontend, backend, and tooling topics while building applications and collaborating with a learning community. It suits motivated beginners who can study independently and want a structured path toward full-stack skills.",
+      "price": "free"
+    },
+    {
+      "name": "JavaScript 30",
+      "url": "https://javascript30.com/",
+      "description": "30-day JavaScript coding challenge.",
+      "summary": "JavaScript30 is a free 30-day challenge built around creating 30 small projects with vanilla JavaScript. Learners follow tutorials and build interactive browser features without relying on frameworks or build tools. It is aimed at people who know basic HTML and CSS and want practical experience writing everyday JavaScript.",
+      "price": "free"
+    },
+    {
+      "name": "App Ideas",
+      "url": "https://github.com/florinpop17/app-ideas",
+      "description": "Collection of application ideas for practice.",
+      "summary": "App Ideas is a GitHub collection of project prompts organized by difficulty, with suggestions spanning simple apps to more involved builds. Learners choose an idea and implement it using their preferred language and tools, turning practice into independent projects. It suits developers who want inspiration for portfolio work or coding exercises.",
+      "price": "free"
+    },
+    {
+      "name": "Full Stack Open",
+      "url": "https://fullstackopen.com/",
+      "description": "Full-stack web development course with projects.",
+      "summary": "Full Stack Open is a free, demanding course in modern JavaScript web application development from the University of Helsinki. Projects lead learners through React, Node.js, databases, GraphQL, and TypeScript while requiring substantial coding outside the lessons. It suits programmers with prior experience who want to build and understand a complete web stack.",
+      "price": "free"
+    },
+    {
+      "name": "CSS Battle",
+      "url": "https://cssbattle.dev/",
+      "description": "CSS coding challenges to recreate targets.",
+      "summary": "CSSBattle turns CSS practice into visual challenges where players recreate target images using compact CSS. Learners iterate on markup and styles, compare results, and can join daily challenges, battles, or other game modes. It is a playful way for frontend developers to sharpen layout and CSS knowledge through experimentation.",
+      "price": "free"
+    },
+    {
+      "name": "Dribbble",
+      "url": "https://dribbble.com/",
+      "description": "Design inspiration and UI challenges.",
+      "summary": "Dribbble is a gallery of design work that includes interface mockups, dashboards and mobile screens. Front-end developers can use a design as a visual reference for an independent exercise, breaking it into components and considering how the layout would adapt to smaller screens.",
+      "price": "free"
+    },
+    {
+      "name": "Behance",
+      "url": "https://www.behance.net/",
+      "description": "Design portfolios and project inspiration.",
+      "summary": "Behance presents creative projects as portfolios and case studies, often showing several screens or stages of a design. Browse web and product design work to see how designers explain a problem, develop a visual system and present an outcome. The examples can inform the presentation of a programming project.",
+      "price": "free"
+    },
+    {
+      "name": "Dev.to",
+      "url": "https://dev.to/",
+      "description": "Developer community to share projects.",
+      "summary": "DEV Community is a software development community for publishing projects, articles, questions, and career discussions. Learners and developers share work, follow technical topics, and exchange feedback with peers. It is useful for discovering project examples and community conversations, though it is a social learning resource rather than a structured curriculum.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own X",
+      "url": "https://github.com/codecrafters-io/build-your-own-x",
+      "description": "Curated list of tutorials to build databases, compilers, Docker, and more from scratch.",
+      "summary": "Build Your Own X is a curated collection of tutorials for recreating technologies such as databases, compilers, operating systems, and Docker from scratch. Learners follow linked guides and build simplified versions to understand how software systems work. It is intended for programmers with foundational skills who want deeper project-based learning.",
+      "price": "free"
+    },
+    {
+      "name": "App Ideas Collection",
+      "url": "https://github.com/florinpop17/app-ideas",
+      "description": "Progressive project ideas from beginner to advanced for portfolio building.",
+      "summary": "App Ideas is a GitHub collection of project prompts organized by difficulty, with suggestions spanning simple apps to more involved builds. Learners choose an idea and implement it using their preferred language and tools, turning practice into independent projects. It suits developers who want inspiration for portfolio work or coding exercises.",
+      "price": "free"
+    },
+    {
+      "name": "100Devs Projects",
+      "url": "https://www.100devs.org/",
+      "description": "Free full-stack development projects from Leon Noel's bootcamp.",
+      "summary": "100Devs is a free learning community and academy focused on training software engineers through instruction and practical work. Learners can explore its coding curriculum, community resources, and project-based activities while developing career skills. It is aimed at people entering software development who value cohort-style learning and peer support.",
+      "price": "free"
+    },
+    {
+      "name": "Frontend Mentor",
+      "url": "https://www.frontendmentor.io/",
+      "description": "Real-world frontend challenges with designs and starter files.",
+      "summary": "Frontend Mentor offers real-world frontend and full-stack challenges based on design files and product specifications. Learners implement responsive interfaces, submit projects for feedback, and can compare approaches with a developer community. It is useful for people who know basic web technologies and want portfolio-ready practice that resembles client work.",
+      "price": "freemium"
+    },
+    {
+      "name": "JavaScript 30",
+      "url": "https://javascript30.com/",
+      "description": "30-day vanilla JavaScript coding challenge building real projects.",
+      "summary": "JavaScript30 is a free 30-day challenge built around creating 30 small projects with vanilla JavaScript. Learners follow tutorials and build interactive browser features without relying on frameworks or build tools. It is aimed at people who know basic HTML and CSS and want practical experience writing everyday JavaScript.",
+      "price": "free"
+    },
+    {
+      "name": "Project-Based Learning",
+      "url": "https://github.com/practical-tutorials/project-based-learning",
+      "description": "Curated list of programming tutorials to build applications from scratch in many languages.",
+      "summary": "Project-Based Learning is a GitHub list of tutorials that teach programming through building applications from scratch. It links to resources across languages and project types, helping learners choose a hands-on path suited to their interests. It is useful for self-directed developers who want concrete projects instead of abstract exercises.",
+      "price": "free"
+    },
+    {
+      "name": "RealWorld",
+      "url": "https://realworld.io/",
+      "description": "Fullstack Medium.com clone implemented in 100+ frameworks for learning real architecture.",
+      "summary": "RealWorld specifies a single full-stack application and collects implementations in different frameworks. Following the same feature, such as publishing an article or signing in, across several codebases makes differences in routing, data access and state management easier to see. It is most useful after building a basic web app.",
+      "price": "free"
+    },
+    {
+      "name": "Chingu",
+      "url": "https://www.chingu.io/",
+      "description": "Collaborative remote team projects building real web apps to gain work experience.",
+      "summary": "Chingu organizes remote team projects in multiweek sprints, bringing together developers, designers, and agile leaders to build products. Learners collaborate using industry workflows and gain experience planning and delivering a shared application. It is suited to people with some foundational skills who want teamwork and project practice.",
+      "price": "free"
+    },
+    {
+      "name": "ProjectLearn",
+      "url": "https://github.com/Xtremilicious/ProjectLearn",
+      "description": "Curated list of project-based tutorials for web mobile ML and game development.",
+      "summary": "ProjectLearn is a curated GitHub directory of project tutorials covering areas such as web and mobile development, machine learning, and games. Learners select a tutorial and build along to apply concepts in a concrete project. It suits self-directed programmers looking for guided practice across different stacks and interests.",
+      "price": "free"
+    },
+    {
+      "name": "The Coding Train",
+      "url": "https://thecodingtrain.com/",
+      "description": "Daniel Shiffman's coding challenges and project tutorials using p5.js and Processing.",
+      "summary": "The Coding Train offers beginner-friendly creative coding tutorials, challenges, and community projects, often using p5.js and Processing. Learners explore animation, visualization, simulations, and interactive sketches by following demonstrations and experimenting with code. It is suited to curious beginners and programmers who want a visual, playful introduction to coding.",
+      "price": "free"
+    },
+    {
+      "name": "CS50W Web Programming",
+      "url": "https://cs50.harvard.edu/web/",
+      "description": "Harvard's web programming course building real projects with Django and JavaScript.",
+      "summary": "CS50’s Web Programming course extends introductory computer science into web application design and implementation with Python, JavaScript, and SQL. Learners study concepts through lectures and build projects involving frameworks, APIs, databases, and user interfaces. It is designed for students with prior programming experience who want a rigorous university-style course.",
+      "price": "free"
+    },
+    {
+      "name": "Advent of Code",
+      "url": "https://adventofcode.com/",
+      "description": "Annual advent calendar of programming puzzles for learning problem solving.",
+      "summary": "Advent of Code publishes a seasonal calendar of programming puzzles that learners solve using a language of their choice. Problems build on parsing, algorithms, and logical reasoning, with each puzzle offering testable inputs and a community discussion around approaches. It suits programmers who enjoy independent challenges and progressive problem solving.",
+      "price": "free"
+    },
+    {
+      "name": "Hacktoberfest",
+      "url": "https://hacktoberfest.com/",
+      "description": "Month-long celebration of open source with beginner-friendly contribution challenges.",
+      "summary": "Hacktoberfest is an annual community event encouraging people to participate in open source through contributions and related activities. Learners explore projects, make contributions, and connect with maintainers and other participants. It is intended for developers at different experience levels who want a time-bound introduction to open-source collaboration.",
+      "price": "free"
+    },
+    {
+      "name": "Up For Grabs",
+      "url": "https://up-for-grabs.net/",
+      "description": "Curated list of open source projects with beginner-friendly issues for contribution.",
+      "summary": "Up For Grabs curates open-source projects with tasks selected as accessible starting points for new contributors. Learners browse projects, find an issue that matches their interests, and contribute in the project’s normal workflow. It is useful for developers who want to practice collaboration and make an initial open-source contribution.",
+      "price": "free"
+    },
+    {
+      "name": "CodeTriage",
+      "url": "https://www.codetriage.com/",
+      "description": "Service helping you contribute to open source with curated issue emails.",
+      "summary": "CodeTriage helps developers contribute to open-source projects by sending them open issues from repositories they choose. Learners select projects, review a suggested issue, and work with maintainers to understand and improve real code. It suits developers seeking a manageable, recurring way to learn through community contributions.",
+      "price": "free"
+    },
+    {
+      "name": "Fireship",
+      "url": "https://fireship.io/",
+      "description": "High-intensity project tutorials and courses covering modern web and mobile frameworks.",
+      "summary": "Fireship publishes concise courses and tutorials covering modern JavaScript, web, and mobile development. Learners use fast-paced explanations and project examples to get oriented to frameworks and tools, then apply the ideas in their own code. It suits developers who want focused introductions, with depth varying by course.",
+      "price": "freemium"
+    },
+    {
+      "name": "devChallenges",
+      "url": "https://devchallenges.io/",
+      "description": "Real-life coding projects with designs to build your portfolio and get peer feedback.",
+      "summary": "devChallenges supplies realistic web briefs and design specifications for projects such as responsive pages and full-stack applications. Learners translate a visual or written prompt into a working product, then use the result as portfolio evidence. It is aimed at aspiring frontend and full-stack developers who need practice applying skills across a complete project.",
+      "price": "freemium"
+    },
+    {
+      "name": "Traversy Media",
+      "url": "https://www.traversymedia.com/",
+      "description": "Brad Traversy's YouTube crash courses and build-from-scratch project tutorials.",
+      "summary": "Traversy Media provides project-based web development courses and tutorials in technologies such as HTML, CSS, JavaScript, React, Node.js, and Python. Learners build complete examples while following instruction, gaining familiarity with practical application structure and tooling. It serves beginners and intermediate developers who prefer learning by making projects.",
+      "price": "free"
+    },
+    {
+      "name": "Smashing Magazine",
+      "url": "https://www.smashingmagazine.com/",
+      "description": "Web development and design articles with project walkthroughs and tutorials.",
+      "summary": "Smashing Magazine publishes articles, guides, books, and events on frontend development, CSS, JavaScript, accessibility, UX, and design. Learners can read practical walkthroughs and expert perspectives to deepen their understanding of web work. It is a reference and professional learning publication for developers and designers, not a sequential course.",
+      "price": "freemium"
+    },
+    {
+      "name": "CSS-Tricks",
+      "url": "https://css-tricks.com/",
+      "description": "Articles guides and code snippets for building modern web projects with examples.",
+      "summary": "CSS-Tricks is a front-end learning publication with articles, guides, code examples, and reference material covering CSS, HTML, JavaScript, and related tools. Learners consult the Almanac and tutorials to understand techniques and solve implementation questions. It is useful to web designers and developers at varied levels seeking practical references.",
+      "price": "free"
+    },
+    {
+      "name": "SitePoint",
+      "url": "https://www.sitepoint.com/",
+      "description": "Tutorials books and courses with project-based learning for web developers.",
+      "summary": "SitePoint offers web development tutorials, books, courses, and community resources across technologies such as HTML, CSS, JavaScript, and PHP. Learners can follow structured material or use articles and references to address specific project needs. It serves web developers from beginner to experienced, with some learning content behind membership access.",
+      "price": "freemium"
+    },
+    {
+      "name": "Thinkful",
+      "url": "https://www.thinkful.com/",
+      "description": "Mentor-driven bootcamp with project portfolio building and career-focused curriculum.",
+      "summary": "Thinkful offered mentor-led technology bootcamps with project work and career preparation. Its former address now redirects to Chegg Skills, which focuses on workforce training. The page does not directly provide the original Thinkful project curriculum or bootcamp enrollment.",
+      "price": "paid"
+    },
+    {
+      "name": "HyperionDev",
+      "url": "https://www.hyperiondev.com/",
+      "description": "Coding bootcamp with project-based portfolio building and mentor code reviews.",
+      "summary": "HyperionDev offers online coding bootcamps with mentor support and project-based learning across areas including software development, data science, and cybersecurity. Learners complete structured coursework and build practical skills with feedback. It is aimed at people seeking a guided career transition or professional upskilling, with enrollment and course terms varying by program.",
+      "price": "paid"
+    },
+    {
+      "name": "Vulkan Tutorial",
+      "url": "https://vulkan-tutorial.com/",
+      "description": "Build a graphics application from a first triangle to a textured 3D model in C++.",
+      "summary": "Create a window, select a graphics device and assemble the rendering pipeline needed to draw a triangle. Later chapters introduce vertex buffers, textures and depth testing as the program grows into a model viewer. The project assumes C++ experience.",
+      "price": "free"
+    },
+    {
+      "name": "Ray Tracing in One Weekend",
+      "url": "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+      "description": "Write a small C++ ray tracer that renders scenes with different materials and lighting.",
+      "summary": "Begin by writing pixels to an image file, then trace rays from a camera to spheres in a scene. Each chapter adds a visible effect, such as soft edges, reflections or refraction through glass. Comparing successive renders helps programmers connect the vector math to the image it produces.",
+      "price": "free"
+    },
+    {
+      "name": "The Nature of Code",
+      "url": "https://natureofcode.com/",
+      "description": "Create interactive simulations of motion, forces and autonomous agents with JavaScript and p5.js.",
+      "summary": "Daniel Shiffman develops visual simulations from small sketches, beginning with random walks and vectors. Change a force, add a particle or adjust the steering rules for a group of agents to see how the system responds. The examples suit readers who know the basics of programming.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Lisp",
+      "url": "https://buildyourownlisp.com/",
+      "description": "Learn C by implementing a small Lisp interpreter through a sequence of coding exercises.",
+      "summary": "Build a prompt that reads expressions, add a parser and teach the interpreter to evaluate the resulting values. Later chapters add variables, functions and conditional logic. The project introduces memory management as you decide how the interpreter owns and releases data.",
+      "price": "free"
+    },
+    {
+      "name": "Frontend Practice",
+      "url": "https://www.frontendpractice.com/projects",
+      "description": "Frontend interface recreation projects based on real websites.",
+      "summary": "Frontend Practice gives developers website recreations to build from visual references, with project pages describing the target and the technologies to practice. Work through layouts, responsive styling, and interface details in your own codebase. The tasks are well suited to learners who know basic HTML and CSS and want portfolio work.",
+      "price": "free"
+    },
+    {
+      "name": "DevProjects",
+      "url": "https://www.codementor.io/projects",
+      "description": "Guided programming project prompts with optional community feedback.",
+      "summary": "DevProjects presents app ideas as buildable project briefs, with suggested features and steps that turn a broad idea into a coding task. Learners implement the project in their chosen stack and can use community feedback to refine it. It suits developers who want practical work beyond isolated algorithm exercises.",
+      "price": "free"
+    },
+    {
+      "name": "DrivenData Competitions",
+      "url": "https://www.drivendata.org/competitions/",
+      "description": "Real-world data science challenges with datasets, objectives, and submission scoring.",
+      "summary": "DrivenData hosts data science competitions based on real-world problems from nonprofits and public-interest organizations. Participants explore provided datasets, build predictive models, and submit results for evaluation against a leaderboard. The challenges suit learners with Python or R experience who want project practice tied to concrete impact areas.",
+      "price": "free"
+    }
+  ]
+}

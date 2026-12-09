@@ -1,0 +1,2701 @@
+{
+  "icons": {
+    "12factor.net": "5ebc907f53fb63ff5250",
+    "15445.courses.cs.cmu.edu": "04c74d4ddf28494f21c2",
+    "365datascience.com": "5db4d0f820f4f0035704",
+    "acloudguru.com": "bbb915c0b37011823bd2",
+    "acm.timus.ru": "09632e910720deb1d143",
+    "adventofcode.com": "4353f3f0d1a669d017b1",
+    "algo.monster": "0b2b401f6b750bab05c8",
+    "algocademy.com": "296b88d1f71f6696844e",
+    "algodaily.com": "fd5a8ec357c000510243",
+    "algorithmvision.com": "adc830da0856be139a0b",
+    "algs4.cs.princeton.edu": "b3ba8ac7801bdccb2d4c",
+    "arcade.makecode.com": "cf632f44420a03c02dc3",
+    "atcoder.jp": "a24c9996cf8c51555860",
+    "aws.amazon.com": "487e0bf4b0a75b63d12c",
+    "azure.microsoft.com": "ebe35566c2bb0b9b5d35",
+    "backdoor.sdslabs.co": "3b43f2edd78f5ae85b5d",
+    "bgplabs.net": "19d9dc1e6fc80586aac5",
+    "blockly.games": "6c203feec6d9f9c19726",
+    "blog.pragmaticengineer.com": "8decc15e2437aec4499c",
+    "brilliant.org": "fa022284e0a03b37e9ad",
+    "buildyourownlisp.com": "d0c73d8778921215bbcc",
+    "bytebytego.com": "71239f10a371527adef0",
+    "carpentries-incubator.github.io": "9ea36a0da408d6d163c7",
+    "checkio.org": "a682144362a289fe56c1",
+    "classroom.udacity.com": "2baf2fc9fe06952b0179",
+    "cloud.google.com": "544961d3012d5d0c89cc",
+    "cmdchallenge.com": "b09a64b255c5d7cd0266",
+    "code.org": "82a173d5e03043827fc6",
+    "codecombat.com": "44e5e9da33f5abc7a015",
+    "codefirstgirls.com": "425da11bd08e4da502ea",
+    "codegym.cc": "774866df7b4dbcd66e94",
+    "codehs.com": "82a891f58f627cd047fe",
+    "codekata.com": "991072728ea1d0425637",
+    "codelab.interviewbit.com": "4e684991d2b0d14d5c66",
+    "codelabs.developers.google.com": "fe2498bbe7669495dfa3",
+    "codemia.io": "b56d4612e239577eb0f8",
+    "codemonkey.com": "c5d923213c0d84fa6e72",
+    "codepip.com": "dc9d6893d622b5829bea",
+    "coderbyte.com": "f7bd3a93d5e7d24db68c",
+    "coderstar.in": "344ce2746d4fa0556ef3",
+    "coderust.com": "ffb2e09d80f6d434e413",
+    "codespells.org": "64f5ffdc906b4ed95b80",
+    "codeutility.io": "4084d2180618bd59edab",
+    "codeworkout.cs.vt.edu": "a41235871f065810ef52",
+    "codingtests.online": "fbe8bae98ece04ccbca2",
+    "cognitiveclass.ai": "0fd537c2772fc1345393",
+    "collabnix.com": "d153eafd4ef4e72ecd3b",
+    "colobot.info": "20fc6668c573da2fac19",
+    "composingprograms.com": "ec5e3251616d7fa553b5",
+    "courses.cs.washington.edu": "2e72566cf308aa374b89",
+    "cp-algorithms.com": "792146ce27cb65c55b52",
+    "cppquiz.org": "2e2d188825e04a1c7d70",
+    "crackmes.one": "fab47efacc6122246673",
+    "craftinginterpreters.com": "675841a0db6dddc67513",
+    "cryptohack.org": "e8cce1cef5e9412dacbb",
+    "cs170.org": "1b0e936d36254bdaac0a",
+    "cs186berkeley.net": "695ef1e27f8d1ce2bc75",
+    "cs2110.gatech.edu": "f518852303b331c13d90",
+    "cs50.harvard.edu": "6ec721700563dfc7b026",
+    "cs50.ly": "f01a7c21e0d5ca2326f4",
+    "cs61a.org": "00771af7da323a0eae71",
+    "cs61c.org": "4df7834bf313335cb4fe",
+    "csacademy.com": "bc638d3e03003a6e7374",
+    "cscircles.cemc.uwaterloo.ca": "e475d992b5f261e78cb4",
+    "csplusplus.com": "b05e455a24d5d1305b3b",
+    "css-tricks.com": "d210d79e79ca22354707",
+    "cssbattle.dev": "63789030c511c4849956",
+    "cssgridgarden.com": "7d4a21f816aa52c8a754",
+    "ctf.hacker101.com": "d4856f61417868d9d3d5",
+    "ctfacademy.github.io": "9a7014ff31ddf52adf8e",
+    "ctflearn.com": "b759e3db249533624ffc",
+    "ctftime.org": "06524d6f236b82ee532d",
+    "cyberdefenders.org": "06fb1e4b596a540edb92",
+    "dailycodingproblem.com": "c746f7593528a9287ba6",
+    "danielyxie.github.io": "7f8d3133de428ec54ef4",
+    "dataintensive.net": "bfef70fa49a9ec0d9c76",
+    "datalemur.com": "0879bc5e6b90bef12a04",
+    "dcos.io": "4836081e850b4e0f108a",
+    "dev.to": "c724ddc221e74c8cc7e2",
+    "devchallenges.io": "648a1ced1e340ce9ba60",
+    "developer.android.com": "cc57c590ca0cc458b464",
+    "developer.cisco.com": "fbd47fb01cbaa8864b1c",
+    "developerquiz.org": "4778cb5f8250697118ee",
+    "developers.google.com": "a4575eafabd2d7870061",
+    "docker-curriculum.com": "d5759a5d59ef7aac4b62",
+    "dockerlabs.collabnix.com": "624c25c24bc144185fd3",
+    "docs.docker.com": "e1cf7642e75e390d8b36",
+    "dribbble.com": "de1003900c83b8606b8a",
+    "e-maxx.ru": "792146ce27cb65c55b52",
+    "echoctf.red": "03a7aa2fe1f462fef4b1",
+    "edabit.com": "3804e465b47174fe5a26",
+    "education.minecraft.net": "c30b65a5dc6e82426d74",
+    "eecs280.org": "53d45596c9486f83b395",
+    "egghead.io": "b4fa6c0abd781a40131a",
+    "eksworkshop.com": "f4c9327d63a7ce1f22e0",
+    "eloquentjavascript.net": "2e0191fdbd93e3aaccab",
+    "en.wikibooks.org": "9d1c276321edc3c86aa3",
+    "entcs.org": "8e7d7fc6f10a52f7ea1b",
+    "exploit.education": "a7a51bcd244625211e4e",
+    "explore.skillbuilder.aws": "63231e271f26ac228987",
+    "fireship.io": "e6d3775898d5cb9efcad",
+    "flatironschool.com": "40a12bd0ab3b791d967f",
+    "flexboxfroggy.com": "56063387379cf8587936",
+    "flukeout.github.io": "59c59fdd81377256e4a9",
+    "fly.io": "b79a6b3f14d88a8d2d67",
+    "frontendatlas.com": "3474fff18402b7040ad8",
+    "frontendmasters.com": "0ffcd4c71d5b1d4c2346",
+    "fullstackopen.com": "26c9fbb65a4d2bf5b7e2",
+    "ga.co": "168209c69e2abae9f56d",
+    "gaia.cs.umass.edu": "9505bda2fa555249db1d",
+    "ginandjuice.shop": "d14891a8462f05350ff8",
+    "google-gruyere.appspot.com": "261b5ad8f88002107acf",
+    "google.github.io": "11507974e27909997294",
+    "gophercises.com": "c05fede647dee97981e8",
+    "guyinatuxedo.github.io": "6fd4273938001f4899a4",
+    "hacking-lab.com": "9ff434390246dbba5e4b",
+    "hackr.io": "d49364489bb223fd0f28",
+    "hacktoberfest.com": "121bf5eb8fc56ff6b1bf",
+    "hackxor.net": "62e19b26ca85a2b2db19",
+    "hci.stanford.edu": "6e94c949f34fca904849",
+    "highscalability.com": "5392e8e00f7b717f98ea",
+    "hpc-carpentry.github.io": "d01472dcf42a31b072b6",
+    "huggingface.co": "dfb7567fa7f2d48b644a",
+    "hyperskill.org": "efe51de7a9f28420d7de",
+    "imaginaryctf.org": "3794f72912f262bac019",
+    "ine.com": "cfb1095d6a7f050340e4",
+    "inst.eecs.berkeley.edu": "0b678ad2eb9a4e384d29",
+    "interviewcamp.io": "32cf8664941b66233663",
+    "interviewing.io": "103a368df3650eaebf6f",
+    "interviewkickstart.com": "3b6297075980897fbb4a",
+    "inventory.raw.pm": "26b1b2ac2a2bc35c37c3",
+    "io.netgarage.org": "766741f2b570b0498f6f",
+    "javascript30.com": "168d65dc3456ad206fb3",
+    "killer.sh": "09d71896ff15035d12e2",
+    "killercoda.com": "19de4df768a267b15c71",
+    "kodekloud.com": "74d9321db82a0e1043e2",
+    "kube.academy": "e10744142e61bd93c115",
+    "kubernetesbyexample.com": "b34ca91184c9a95a4015",
+    "labex.io": "d85d67d5d3b20eefbc39",
+    "landscape.cncf.io": "4d93f57ff1df3c5296e7",
+    "launchschool.com": "402f8d6afc1a6a8acffe",
+    "learn-sql-practice.vercel.app": "74002d08318415f8ccde",
+    "learn.microsoft.com": "ebe35566c2bb0b9b5d35",
+    "learn.mongodb.com": "c020f076f67fe99a6378",
+    "learn.saylor.org": "c7a19673d20c4f1e58a6",
+    "learnkube.com": "0dc7ea7bc3da7862731b",
+    "learnprogrammingquiz.com": "0d6a1d95adf83b4583f5",
+    "learnsql.com": "d36d57065b46ccb42cdd",
+    "learnsystemdesign.com": "4a14d34983d0f73c8bcd",
+    "linuxcommand.org": "96146664f70c50b4a66c",
+    "linuxconfig.org": "d004752a60aedb416e19",
+    "linuxhandbook.com": "0df2a4813971737bc488",
+    "linuxjourney.com": "d85d67d5d3b20eefbc39",
+    "linuxsurvival.com": "161b0255c0b12730ba61",
+    "linuxupskillchallenge.org": "0247b2df8a210ddd3cd3",
+    "madewithml.com": "59d9c6bb168d2b82ea87",
+    "malwareunicorn.org": "c96644a5332ac34ab2c8",
+    "martinfowler.com": "4327d143a9b6eaac3dd7",
+    "maven.com": "e5e911528f0d61ade31c",
+    "mcqs.dev": "0730aa45a26daab89714",
+    "medium.com": "822fd70c679ae6d1abcd",
+    "microcorruption.com": "8f25f28ad6fe4670c72c",
+    "mimo.org": "f44a910074ddf41e22da",
+    "missing.csail.mit.edu": "d963916d5da78ac26dbb",
+    "mode.com": "223fc4a1520a5292c4d2",
+    "mystery.knightlab.com": "8171729c2b85883a50c1",
+    "natureofcode.com": "e6122c3896dde048f697",
+    "neetcode.io": "4366f7bb79c0f4d428b5",
+    "networkdirection.net": "43d3c666b89443b4ff32",
+    "nil.csail.mit.edu": "2f1ef76c60627931d1c8",
+    "nptel.ac.in": "5c1623794187c16f2ae3",
+    "ocw.mit.edu": "e9a646a1627553e865af",
+    "ohmygit.org": "1ad55c6b4833778a88ba",
+    "oi-wiki.org": "44ef49ad1ad9f80e99f6",
+    "oli.cmu.edu": "61cd726386285f30e102",
+    "omegaup.com": "4a18a37174891eb66460",
+    "onl.kmi.open.ac.uk": "d10b69c03ec14f62100a",
+    "online.stanford.edu": "378c9cc6b3de1563492c",
+    "onlinejudge.org": "de4d88521051b647801b",
+    "onlinejudge.u-aizu.ac.jp": "c355dd990511e063dc3c",
+    "open.kattis.com": "0ae041d186b769316013",
+    "open.umn.edu": "899a77fe85e2e32f6279",
+    "opendsa-server.cs.vt.edu": "a41235871f065810ef52",
+    "openlearninglibrary.mit.edu": "2d6cb0e1400962c91e6a",
+    "openstax.org": "37f535e6fea66d09036a",
+    "osi-model-simulator.roboticela.com": "0f0f1c6b9fb1f431504b",
+    "overthewire.org": "782eb6708016c88d3079",
+    "oyc.yale.edu": "d4e6646cc3361a80e3c7",
+    "packet-trainer.com": "89547367a2f816b7ce6a",
+    "packetpioneer.com": "7911ce95eed56ea69b05",
+    "pages.cs.wisc.edu": "4a71de525ba37d60b859",
+    "pdos.csail.mit.edu": "890eb2d664a0ceb8c391",
+    "pentest-ground.com": "6136d2fff6610a709765",
+    "pentesterlab.com": "68f18e7a2ab53947e276",
+    "pgexercises.com": "ea5724a56fe27d37d26b",
+    "portswigger.net": "920491f7810661a01290",
+    "practice.geeksforgeeks.org": "9204a6acde613b86cf6b",
+    "programming-26.mooc.fi": "248d53df3155f6db2228",
+    "projecteuler.net": "8f8b78e0da125fe09a7c",
+    "protohackers.com": "97b5482db8b2f1177b55",
+    "pwnable.kr": "474fb4d012478e93c667",
+    "pwnable.tw": "5f6579c3200cad65e09d",
+    "pwnable.xyz": "88dfb993bad1817b2338",
+    "pybitesplatform.com": "6d7db70c9bb4dc702fc9",
+    "pynative.com": "16dafb8afa80819f1a86",
+    "pythonprinciples.com": "d56b0ce6da679c0a7726",
+    "querydojo.com": "5d55f46373d37b71e372",
+    "questions.wizardzines.com": "56a13e606408aa3a9416",
+    "quii.gitbook.io": "ab7c477b68173915d2dc",
+    "raytracing.github.io": "80068db9ea33273aff48",
+    "realpython.com": "89b0d8100c4d9a5a785d",
+    "realworld.io": "81b9a7b34e84b5b820b6",
+    "reeborg.ca": "cf2f6c2f9534fb062d0a",
+    "regexone.com": "1ebd0e290ede3670583a",
+    "repost.aws": "5f67c7189e3c9ece2bf3",
+    "reversing.kr": "64d99c552b418248498f",
+    "ringzer0team.com": "6f8f73151e21cc8dc4ac",
+    "robocode.sourceforge.net": "799cd0f2f94324e49c9b",
+    "rosettacode.org": "47d89336d6b2b1089e1f",
+    "rustlings.rust-lang.org": "f2bd7976a6fc7c44ba60",
+    "sadservers.com": "543d7831cbc8df3ea7d3",
+    "schemaverse.com": "84dc370013efef16fa01",
+    "scratch.mit.edu": "fead1df3a345246e8d9d",
+    "screeps.com": "ce79e2c89b2b7dec8738",
+    "see-algorithms.com": "955920201bbe51b12d11",
+    "selectstarsql.com": "3283a22f62226ded342d",
+    "site-ql.com": "9c748981c4f43ae106db",
+    "sourceforge.net": "eb7fe530cb7fe89a3406",
+    "sp26.datastructur.es": "1b13efc8e847a477b60a",
+    "speedql.app": "b10544d8c3bd1e57c4b6",
+    "sql-academy.org": "234b6cfea87566c82508",
+    "sql-practice.com": "25304b004cd4151792ab",
+    "sqlbolt.com": "14930f7e0cbed2e45a99",
+    "sqlclash.com": "8117fcfdc427b1ef14cf",
+    "sqldrills.com": "15deca21194e3239493e",
+    "sqlmaxx.com": "0512f218e23b33636c21",
+    "sqlsip.com": "c2988c13bc4ecd46f06f",
+    "sqlzoo.net": "8418e4592637b3892bbf",
+    "sre.google": "14733b3e42779669ac83",
+    "ss64.com": "ec914c9d630e20d84c63",
+    "stat110.hsites.harvard.edu": "0c58cced6a4c8dd3b587",
+    "store.steampowered.com": "e4ea628bd4922e8e8822",
+    "subnettingpractice.com": "638dcc08e79c79905d52",
+    "swcarpentry.github.io": "b59cd5e9a04388106364",
+    "systemdesign.one": "3378de6baac0a08557ce",
+    "teachyourselfcs.com": "ea9c0e14e5fdf7d4f30a",
+    "teambi0s.gitlab.io": "c8ed9f7f4a7d193e3aef",
+    "teamtreehouse.com": "a41778aeccd1d7afeded",
+    "techielearn.com": "157654c648a61521609d",
+    "techinterviewhandbook.org": "db6a7cbdac7e59bac894",
+    "thecodeforge.io": "7cc66464654d249b721d",
+    "thecodingtrain.com": "c90c190ff4bd7edeffae",
+    "thedailybyte.dev": "4e8c174e519aa6956d98",
+    "tira.mooc.fi": "248d53df3155f6db2228",
+    "tldp.org": "23dec40740a297421988",
+    "tomorrowcorporation.com": "1e96c3075e04a7613a53",
+    "trailofbits.github.io": "1f96a8fc4d86f628b10f",
+    "training.linuxfoundation.org": "7e7240e2c451b80a090d",
+    "training.play-with-docker.com": "dabbd7e2c35f6089f5c4",
+    "up-for-grabs.net": "92ebdf911cccd1864fd8",
+    "usaco.guide": "6de486836d71d52be428",
+    "visualgo.net": "535d3637664d99cf77b1",
+    "vjudge.net": "a67dd3ee46fbe9b3f9f3",
+    "vulkan-tutorial.com": "98e8bca7a696dd47241a",
+    "web.cs.ucla.edu": "7878a83db15444fe6da9",
+    "web.dev": "1cfc289d58d1b53e2d8a",
+    "web.mit.edu": "e1e9e6d663a883b89996",
+    "web.stanford.edu": "6d907d5aad210b7273c6",
+    "webcast.berkeley.edu": "fe005f70fd36a977c3f7",
+    "webhacking.kr": "2e493e5f5204dcfd54bf",
+    "wiresharklabs.org": "790a6cfa926d617224f5",
+    "www.100devs.org": "8484d3f62fceb4696d9f",
+    "www.algoexpert.io": "dbb47941633b4543d2a9",
+    "www.algorithmsilluminated.org": "ad2b2f19cfb18c4f63ed",
+    "www.analyticsvidhya.com": "b6004032550f14c767fe",
+    "www.aosabook.org": "ca94f7fbb7281c615e40",
+    "www.appacademy.io": "ca68c44f3e272bb15ac7",
+    "www.apple.com": "a260f27580474277bba1",
+    "www.behance.net": "b65cf02890fc7e39fea0",
+    "www.boot.dev": "2ca0ee4cc5c8de621a27",
+    "www.boson.com": "cfeafaf9986f61c68b3b",
+    "www.bugcrowd.com": "39d019cde7af9d3d1fd6",
+    "www.byte-by-byte.com": "0d8516cdfae5b3c400ab",
+    "www.careercup.com": "12257003ad8c3d773e90",
+    "www.cbtnuggets.com": "ef766fae0d0824441da4",
+    "www.chingu.io": "650a50d4518926fba621",
+    "www.cis.upenn.edu": "1301094b51bd981761dd",
+    "www.civo.com": "8cf40dcae3075dbf3a54",
+    "www.classcentral.com": "154d48bf5a4043ba9944",
+    "www.cloudflare.com": "2743ffca37826ae6d450",
+    "www.cloudskillsboost.google": "4aeeedcf0a1d9d7e18d1",
+    "www.cmu.edu": "dd892d2666e815334f83",
+    "www.codeabbey.com": "46a153719bc237c9b68e",
+    "www.codeavengers.com": "404de72b6d2cfd3d8f14",
+    "www.codeconquest.com": "61eaa447fb3f1cf50f42",
+    "www.codedex.io": "67569522f827c56155fb",
+    "www.codeforlife.education": "2e4d062aeccd5816fcbc",
+    "www.codeground.org": "e1a4c46ecc61f362ae61",
+    "www.codementor.io": "46387e665b245bb91711",
+    "www.codermantra.com": "5d2b10949b05e3e94b88",
+    "www.codetriage.com": "3790771f68bf4275de70",
+    "www.codingninjas.com": "09fdfd45f135211a8ccc",
+    "www.corelan.be": "b0172d05f5d6d49a99d8",
+    "www.cs.cmu.edu": "a5fd2155f37fe69bb2d0",
+    "www.cs.usfca.edu": "b45478bdc866e8ca9d83",
+    "www.cyberciti.biz": "7ee735ec42749a30bc80",
+    "www.cybrary.it": "d1493dc9695c857f736e",
+    "www.dataquest.io": "62ef3a96b13387ab6bdd",
+    "www.designgurus.io": "166be5148cfdf52509cd",
+    "www.digitalocean.com": "a1e42ceb1f9a8c04d693",
+    "www.drivendata.org": "99e3160c14b2179d6daf",
+    "www.dsahero.com": "fbe1c28529a7587d1d98",
+    "www.dvwa.co.uk": "aead3284407bd19c238f",
+    "www.educative.io": "35c55c127329b13a0ad6",
+    "www.examveda.com": "7d1dc27b27971bc94aac",
+    "www.exceptionhunters.com": "23f28f06c8c5bcdf32f2",
+    "www.exploit-db.com": "265fcd83e75b2e5eb2bd",
+    "www.flackbox.com": "59b79e127b7ebce610a2",
+    "www.frontendinterviewhandbook.com": "9467d4d8d754effdab84",
+    "www.frontendpractice.com": "4a335bb4062e9a859b0a",
+    "www.futurelearn.com": "31c92f92c203e9c1da77",
+    "www.gnu.org": "4271db5638f5425a1460",
+    "www.greatfrontend.com": "ae23f7957a51654d4120",
+    "www.guru99.com": "84d8a9281e49b83ed8c5",
+    "www.guvi.in": "7af6dfe0922b93030200",
+    "www.hacker101.com": "07f03d3a406498e5e869",
+    "www.hackerone.com": "31627af75d6fcf135067",
+    "www.hackthissite.org": "f7da4bcae0bf67fc78a4",
+    "www.hellointerview.com": "7318d49753e0fae05ac0",
+    "www.hiredintech.com": "4aa76ff93ca4207d13d5",
+    "www.howtoforge.com": "b6d99ec6c3aef769b5b0",
+    "www.htdp.org": "72dbc6b24b2d36f78702",
+    "www.hyperiondev.com": "a2b178ab133fbff15a8d",
+    "www.ics.uci.edu": "cd2a7950cccf22a42481",
+    "www.includehelp.com": "800c8e944075c3e0f11a",
+    "www.indiabix.com": "0507dec2d96ba258cacc",
+    "www.infoq.com": "e173760f2ba33850bc8e",
+    "www.interviewbit.com": "4e684991d2b0d14d5c66",
+    "www.interviewcake.com": "9c89e33d36a8bab3eb8b",
+    "www.interviewproxy.com": "f626dd80aa242372d159",
+    "www.interviewready.io": "1d060f9788eb6d79b061",
+    "www.intigriti.com": "9d9e6abcb3e63bcac9ba",
+    "www.java-success.com": "c9022ba5a335289df9b6",
+    "www.java2s.com": "3ea86ccdc6a19de93c83",
+    "www.jschallenger.com": "b407227010079b57858d",
+    "www.katacoda.com": "8e5138d5254ca919c1a9",
+    "www.kodable.com": "23cd9a69ac873f771597",
+    "www.kodeco.com": "bf52810f84974a728e3e",
+    "www.learncpp.com": "cca4508dd08587348bf1",
+    "www.learncs.org": "0be79867e503471790dc",
+    "www.learneroo.com": "067863dbaf643221e194",
+    "www.learningaboutelectronics.com": "8080d03394f05b39a82f",
+    "www.learnshell.org": "b97323da5d8931b60904",
+    "www.learnsqlonline.org": "bf8f96064566d94b8608",
+    "www.linkedin.com": "80a5c90fc732b0110fad",
+    "www.malware-traffic-analysis.net": "0569985cbed63b7723ec",
+    "www.mycodeskills.com": "eff366330617f557f28e",
+    "www.netacad.com": "92e9413ae47862c2da00",
+    "www.netdevgroup.com": "de6448f786b49756e0c8",
+    "www.networkacademy.io": "964d674a01ae10d144f6",
+    "www.networkchuck.com": "4741992c7ac4064d3616",
+    "www.offensive-security.com": "d61115e56131d76f592e",
+    "www.omnisecu.com": "3557bf64887e8094758a",
+    "www.open.edu": "e512e5eff8042df7a1c3",
+    "www.oreilly.com": "a81267716958405cf5f7",
+    "www.phrack.org": "d7b4c0b9d66a3fe4057d",
+    "www.placementpreparation.io": "7cac8f5ec4afa18d4471",
+    "www.practicalnetworking.net": "048d695d1df0cd84a43e",
+    "www.practice-sql.com": "f76558ff3e8934697cbd",
+    "www.pramp.com": "225b572c4a84e5a37ae7",
+    "www.progquiz.com": "319c909f6204a3adcdc3",
+    "www.programiz.com": "aed068a4b02ef13e7123",
+    "www.proprofs.com": "aa6d1918f812d59f7ac5",
+    "www.pskills.org": "53cbb3bcc233051b19f7",
+    "www.pulumi.com": "af106842ba0f0f5d8b1b",
+    "www.pythonchallenge.com": "65c8766ce9ac5e525ac4",
+    "www.qwiklabs.com": "4aeeedcf0a1d9d7e18d1",
+    "www.rangeforce.com": "598ea763134e8d429626",
+    "www.redblobgames.com": "956876d4ab5ca6ec452d",
+    "www.root-me.org": "f2bb12a0840ca189f506",
+    "www.roppers.org": "5ce1e920239a925ae105",
+    "www.sanfoundry.com": "cefd08df4d68d1b09053",
+    "www.sans.org": "17811d71ff1c05fd5115",
+    "www.scaler.com": "086388c38f0074134409",
+    "www.simplilearn.com": "11874ac349af1bd6d27d",
+    "www.sitepoint.com": "65cdac5ebd35abe1d09c",
+    "www.skillshare.com": "87292a5903206ffa7866",
+    "www.smashingmagazine.com": "1b2193a3a2a008644bae",
+    "www.solviyo.com": "01ba5620446667e5ca20",
+    "www.springboard.com": "03db0b775a8bd5379bfb",
+    "www.sql-practice.online": "dc24229c7f34c134e322",
+    "www.sqlhabit.com": "a694e95ecf9ec0ed623e",
+    "www.sqlnoir.com": "591b3dea75314c2fb5fe",
+    "www.sqlpractice.in": "c86011b7e29d8423a4ea",
+    "www.sqlteaching.com": "600aa74af01d26125a7b",
+    "www.stratascratch.com": "fa2f87eba7a357f76dfd",
+    "www.structy.net": "8b471614fe54239732d8",
+    "www.subnetting.net": "6c3a2dda3508b91fc1a3",
+    "www.teamblind.com": "d35262c6da58ecb8a063",
+    "www.techbeamers.com": "ad91845e5ee9fbbb5528",
+    "www.techinterviewhandbook.org": "db6a7cbdac7e59bac894",
+    "www.tecmint.com": "6f0b65fcafa753cc9e6a",
+    "www.thinkful.com": "b48f9b013b8f1e2c8f2b",
+    "www.traversymedia.com": "c249bce5ed43c26f7840",
+    "www.tutorialride.com": "7649be28bc1fa87aecd8",
+    "www.tutorialspoint.com": "aefb4f1a774b5a9415de",
+    "www.tutorialsteacher.com": "ead0159032bbc55b7ce3",
+    "www.twilio.com": "dee42f0368f481f25a70",
+    "www.tynker.com": "8521dcd152317d49841c",
+    "www.vetboss.com": "1b22ad2b07cbe0a9ab95",
+    "www.vulnhub.com": "6e076fe9546be37b9b4f",
+    "www.w3resource.com": "feef5ccf6e79696dc848",
+    "www.wechall.net": "adf1113fb14e3f710053",
+    "www.whizlabs.com": "0e5e8b55dcad2b8c7e9d",
+    "www.wireshark.org": "8c2a671996f2f0bf92bf",
+    "www.youtube.com": "69d8ca47dddc835d9ec3",
+    "www.zachtronics.com": "912f01a14fbdc36203e4",
+    "www3.cs.stonybrook.edu": "f8185192885f05ed4736"
+  },
+  "pages": {
+    "http://acm.timus.ru/": {
+      "title": "Timus Online Judge"
+    },
+    "http://book.mixu.net/distsys/": {
+      "title": "Distributed systems for fun and profit"
+    },
+    "http://codekata.com/": null,
+    "http://codespells.org/": {
+      "title": "CodeSpells",
+      "description": "Coding is magic!"
+    },
+    "http://e-maxx.ru/algo/": null,
+    "http://flaws.cloud/": null,
+    "http://hackxor.net/": {
+      "title": "hackxor",
+      "description": "Realistic webapp hacking game"
+    },
+    "http://highscalability.com/": {
+      "title": "High Scalability",
+      "description": "Building bigger, faster, more reliable websites.",
+      "site": "High Scalability"
+    },
+    "http://nil.csail.mit.edu/6.824/": null,
+    "http://pages.cs.wisc.edu/~remzi/OSTEP/": {
+      "title": "Operating Systems: Three Easy Pieces"
+    },
+    "http://pwnable.kr/": {
+      "title": "pwnable.kr"
+    },
+    "http://reversing.kr/": {
+      "title": "Reversing.Kr"
+    },
+    "http://smashthestack.org/": {
+      "title": "SmashTheStack Wargaming Network"
+    },
+    "http://vjudge.net/": {
+      "title": "Virtual Judge",
+      "description": "Virtual-Judge vjudge ICPC OnlineJudge JudgeOnline OJ Coding Algorithm Competitive-Programming 竞赛 算法"
+    },
+    "http://web.stanford.edu/class/cs97si/": {
+      "title": "CS 97SI: Introduction to Programming Contests"
+    },
+    "http://webhacking.kr": {
+      "title": "Webhacking.kr"
+    },
+    "http://www.aosabook.org/en/distsys.html": null,
+    "http://www.byte-by-byte.com/": {
+      "title": "Home - Byte by Byte",
+      "description": "Ready to take your SWE Career to the next level? Byte by Byte helps you ace the coding interview, land the job, and build your dream career.",
+      "site": "Byte by Byte"
+    },
+    "http://www.dvwa.co.uk/": null,
+    "http://www.gainlo.co/": null,
+    "http://www.htdp.org/": {
+      "title": "How to Design Programs"
+    },
+    "http://www.phrack.org/": {
+      "title": "Phrack Magazine",
+      "description": "Phrack is both a technical journal and a cultural document. Like all zines, it represents a snapshot of the scene at the time."
+    },
+    "http://www.pythonchallenge.com/": {
+      "title": "The Python Challenge",
+      "description": "Python Challenge home page, The most entertaining way to explore Python. Every puzzle can be solved by a bit of (python) programming."
+    },
+    "http://www.usaco.org/": {
+      "title": "USACO"
+    },
+    "https://12factor.net/": {
+      "title": "The Twelve-Factor App",
+      "description": "A methodology for building modern, scalable, maintainable software-as-a-service apps."
+    },
+    "https://15445.courses.cs.cmu.edu/": {
+      "title": "CMU 15-445/645 :: Intro to Database Systems (Fall 2026)",
+      "description": "This is Carnegie Mellon University's best course on the design and implementation of database management systems. We will go through through data models (relational, document, key/value), storage…",
+      "site": "CMU 15-445/645"
+    },
+    "https://365datascience.com/": {
+      "title": "Online AI and Data Courses for Career Growth. Learn AI and Data with Certification. – 365 Data Science",
+      "description": "Change careers in 12 months with our online AI training. Get top AI and data science courses for self-prep. Start now.",
+      "site": "365 Data Science"
+    },
+    "https://a2oj.com/": null,
+    "https://acloudguru.com/": null,
+    "https://adventofcode.com/": {
+      "title": "Advent of Code 2026"
+    },
+    "https://alexnisnevich.github.io/untrusted/": null,
+    "https://algo.monster/": {
+      "title": "AlgoMonster: The Most Structured, Targeted Way to Prepare for Coding Interviews",
+      "description": "Structured, targeted prep for coding, tech, and quant SWE interviews. Master patterns with real company question banks and stateful learning on AlgoMonster.",
+      "site": "AlgoMonster"
+    },
+    "https://algocademy.com/": {
+      "title": "AlgoCademy — Think like a software engineer",
+      "description": "1,600+ step-by-step lessons: think the idea through, write one step at a time, check it against real tests, and see exactly what to fix."
+    },
+    "https://algodaily.com/": {
+      "title": "AlgoDaily - Daily coding interview questions. Full programming interview prep course and software career…",
+      "description": "Programming interview prep bootcamp with coding challenges and practice. Daily coding interview questions. Software interview prep made easy."
+    },
+    "https://algorithmvision.com/en": {
+      "title": "Algorithm Vision - Algorithm Vision",
+      "description": "Interactive Algorithm Visualization Platform",
+      "site": "Algorithm Vision"
+    },
+    "https://algs4.cs.princeton.edu/home/": {
+      "title": "Algorithms, 4th Edition by Robert Sedgewick and Kevin Wayne",
+      "description": "The textbook Algorithms, 4th Edition by Robert Sedgewick and Kevin Wayne surveys the most important algorithms and data structures in use today. The broad perspective taken makes it an appropriate…"
+    },
+    "https://arcade.makecode.com/": null,
+    "https://atcoder.jp/": {
+      "title": "AtCoder",
+      "description": "AtCoder is a programming contest site for anyone from beginners to experts. We hold weekly programming contests online.",
+      "site": "AtCoder"
+    },
+    "https://atcoder.jp/problems": null,
+    "https://aws.amazon.com/architecture/": {
+      "title": "AWS Architecture Center",
+      "description": "Learn how to architect more efficiently and effectively on AWS with our expert guidance and best practices.",
+      "site": "Amazon Web Services, Inc."
+    },
+    "https://aws.amazon.com/architecture/well-architected/": {
+      "title": "AWS Well-Architected",
+      "description": "The AWS Well-Architected Framework provides guidance to help developers build and deploy applications faster, lower risk, and make informed decisions following AWS best practices.",
+      "site": "Amazon Web Services, Inc."
+    },
+    "https://aws.amazon.com/education/awseducate/": {
+      "title": "AWS Educate - Cloud Skills for Education- AWS",
+      "description": "AWS Educate provides students and educators with no-cost access to cloud computing skills training developed by AWS experts, plus career pathways for students.",
+      "site": "Amazon Web Services, Inc."
+    },
+    "https://aws.amazon.com/free/": {
+      "title": "Free Cloud Computing Services - AWS Free Tier",
+      "description": "Gain hands-on experience with the AWS platform, products, and services for free with the AWS Free Tier offerings. Browse 100 offerings for AWS free tier services.",
+      "site": "Amazon Web Services, Inc."
+    },
+    "https://aws.amazon.com/getting-started/": {
+      "title": "Getting Started with Amazon Web Services",
+      "description": "Learn the fundamentals and start building on AWS now · Get to Know the AWS Cloud · Launch Your First Application · Visit the technical resource centers.",
+      "site": "Amazon Web Services, Inc."
+    },
+    "https://aws.amazon.com/training/": {
+      "title": "training",
+      "description": "Begin learning by accessing 600+ free digital courses, curated by the experts at AWS. Unlock diverse lab experiences and more by becoming an AWS Skill Builder subscriber.",
+      "site": "Amazon Web Services, Inc."
+    },
+    "https://awsworkshops.com/": null,
+    "https://azure.microsoft.com/en-us/free/": {
+      "title": "Create Your Azure Free Account Or Pay As You Go | Microsoft Azure",
+      "description": "Create an Azure account to get started with scalable and cost-efficient services for creating, deploying, and managing applications."
+    },
+    "https://azure.microsoft.com/en-us/resources/samples/": {
+      "title": "Sample Code from Microsoft Developer Tools",
+      "description": "See code samples for Microsoft developer tools and technologies. Explore and discover the things you can build with products like .NET, Azure, or C++."
+    },
+    "https://backdoor.sdslabs.co/": null,
+    "https://bgplabs.net/": {
+      "title": "Labs Overview « BGP Labs"
+    },
+    "https://binarysearch.io/": null,
+    "https://blockly.games/?lang=en": {
+      "title": "Blockly Games",
+      "description": "Games for tomorrow's programmers. Block-based programming lessons for beginners."
+    },
+    "https://blog.pragmaticengineer.com/": {
+      "title": "The Pragmatic Engineer",
+      "description": "Observations across the software engineering industry.",
+      "site": "The Pragmatic Engineer"
+    },
+    "https://brilliant.org/": {
+      "title": "Brilliant | Your Personal Tutor for Math and Coding",
+      "description": "Visual, interactive tutoring in math and coding, from 5th grade through college. Master concepts in algebra, calculus, Python, computer science, and more."
+    },
+    "https://brilliant.org/courses/computer-science/": {
+      "title": "Topics | Brilliant | Your Personal Tutor for Math & Coding",
+      "description": "Visual, interactive tutoring in math and coding, from 5th grade through college. Master concepts in algebra, calculus, Python, computer science, and more."
+    },
+    "https://buildyourownlisp.com/": {
+      "title": "Learn C • Build Your Own Lisp"
+    },
+    "https://bytebytego.com/": {
+      "title": "System Design · Coding · Behavioral · Machine Learning Interviews",
+      "description": "Ace Every Stage of Your Next Technical Interview",
+      "site": "ByteByteGo"
+    },
+    "https://carpentries-incubator.github.io/docker-introduction/": {
+      "title": "Reproducible Computational Environments Using Containers: Introduction to Podman or Docker: Summary and Setup"
+    },
+    "https://checkio.org/": {
+      "title": "CheckiO - coding games and programming challenges for beginner and advanced",
+      "description": "CheckiO - coding websites and programming games. Improve your coding skills by solving coding challenges and exercises online with your friends in a fun way. Exchanges experience with other users…"
+    },
+    "https://classroom.udacity.com/": null,
+    "https://cloud.google.com/architecture": {
+      "title": "Cloud Architecture Guidance and Topologies | Cloud Architecture Center | Google Cloud Documentation",
+      "description": "Google Cloud reference architectures and design guides.",
+      "site": "Google Cloud Documentation"
+    },
+    "https://cloud.google.com/docs": {
+      "title": "Google Cloud Documentation",
+      "description": "Comprehensive documentation, guides, and resources for Google Cloud products and services.",
+      "site": "Google Cloud Documentation"
+    },
+    "https://cloud.google.com/free": {
+      "title": "Free Trial and Free Tier Services and Products",
+      "description": "Start building on Google Cloud with $300 in free credits and free usage of 20+ products like Compute Engine and Cloud Storage, up to monthly limits.",
+      "site": "Google Cloud"
+    },
+    "https://cloud.google.com/training": {
+      "title": "Training resources",
+      "description": "Grow your Google Cloud skills with hands-on training on Google Skills.",
+      "site": "Google Cloud"
+    },
+    "https://cloudacademy.com/": null,
+    "https://cmdchallenge.com/": null,
+    "https://code.org/": {
+      "title": "Free K–12 Curriculum for Digital Fluency | CodeAI",
+      "description": "Bring computer science and AI education to your classroom with CodeAI’s free K–12 curriculum, hands-on projects, and teacher professional development—no prior experience needed.",
+      "site": "CodeAI"
+    },
+    "https://codeasy.net/": null,
+    "https://codebasil.io/": null,
+    "https://codecombat.com/": {
+      "title": "CodeCombat - Coding games to learn Python and JavaScript",
+      "description": "Learn typed code through a programming game. Learn Python, JavaScript, and HTML as you solve puzzles and learn to make your own coding games and websites.",
+      "site": "CodeCombat"
+    },
+    "https://codecrafters.io/": {
+      "title": "CodeCrafters | Build Redis, Git & SQLite From Scratch",
+      "description": "Build Redis, Git, SQLite, and more from scratch. Advanced programming challenges used by engineers at Google, OpenAI, and Vercel.",
+      "site": "CodeCrafters"
+    },
+    "https://codefirstgirls.com/courses/": {
+      "title": "Code First Girls Coding Courses | Learn to Code for Free",
+      "description": "Looking to learn how to code? Explore Code First Girls' diverse range of coding courses - learn new tech skills & jumpstart your career in tech today!",
+      "site": "Code First Girls"
+    },
+    "https://codeforces.com/": {
+      "title": "Codeforces",
+      "description": "Codeforces. Programming competitions and contests, programming community",
+      "site": "Codeforces"
+    },
+    "https://codeforces.com/problemset": {
+      "title": "Problemset - Codeforces",
+      "description": "Codeforces. Programming competitions and contests, programming community",
+      "site": "Codeforces"
+    },
+    "https://codegym.cc/": {
+      "title": "Learn Java - Online Java Course",
+      "description": "CodeGym is an online course to learn Java. For beginners and for experienced programmers. Contains a Java tutorial and 1200 Java practice tasks!",
+      "site": "CodeGym"
+    },
+    "https://codehs.com/": {
+      "title": "The Top Coding and Computer Science Platform for K-12 Schools | CodeHS",
+      "description": "CodeHS is the comprehensive K-12 platform for computer science, AI, and digital literacy — free curriculum, IDE, grading tools, and professional development for schools and districts nationwide.",
+      "site": "CodeHS"
+    },
+    "https://codelab.interviewbit.com/": null,
+    "https://codelabs.developers.google.com/": {
+      "title": "Google Codelabs",
+      "description": "Google for Developers Codelabs provide a guided, tutorial, hands-on coding experience. Most codelabs will step you through the process of building a small application, or adding a new feature to an…",
+      "site": "Google Codelabs"
+    },
+    "https://codemia.io/": {
+      "title": "System Design Practice Platform with AI Feedback | Codemia",
+      "description": "Master system design interviews with 120+ practice problems, detailed solutions, and hands-on exercises."
+    },
+    "https://codemonkey.com/": null,
+    "https://codepip.com/": {
+      "title": "Codepip",
+      "description": "Learn to code by playing games",
+      "site": "Codepip"
+    },
+    "https://coderbyte.com/": {
+      "title": "Coderbyte | Screen, Assess, & Interview",
+      "description": "Evaluate any skill quickly, accurately, and affordably with unlimited candidates, admins, and AI."
+    },
+    "https://coderstar.in/coding-quizzes/": {
+      "title": "🪄 40+ Coding Quizzes: HTML CSS JS Python DSA React Node.js | CoderStar",
+      "description": "Sharpen skills with interactive coding quizzes across HTML, CSS, JavaScript, Python, React, DSA, SQL, MongoDB. Beginner to advanced levels with real-time stats.",
+      "site": "CoderStar"
+    },
+    "https://coderust.com/": null,
+    "https://codesignal.com/": {
+      "title": "CodeSignal | Agentic Skills Intelligence & Validation Platform",
+      "description": "Discover the agentic skills intelligence platform that helps teams see, measure, develop, and grow skills clearly with confidence.",
+      "site": "CodeSignal"
+    },
+    "https://codeutility.io/quizzes": {
+      "title": "Coding Quizzes: Python, Java, JavaScript, SQL & AI | CodeUtility",
+      "description": "Free coding quizzes with answers explained: Python, JavaScript, Java, C, SQL, HTML & CSS and AI. 2,000+ multiple-choice questions, beginner to advanced.",
+      "site": "CodeUtility"
+    },
+    "https://codeworkout.cs.vt.edu/": {
+      "title": "CodeWorkout"
+    },
+    "https://codingbat.com/": null,
+    "https://codingbison.com/": {
+      "title": "CodingBison - Quality Notes on Technology",
+      "description": "Quality Notes on Technology"
+    },
+    "https://codingtests.online/": {
+      "title": "Free Coding Tests for Technical Interviews | codingtests.online",
+      "description": "Practice with realistic technical interview coding challenges in Python, Java/Spring, C#/.NET, and JavaScript/Node.js. Improve your skills and land your developer job.",
+      "site": "codingtests.online"
+    },
+    "https://cognitiveclass.ai/": null,
+    "https://collabnix.com/": {
+      "title": "Collabnix",
+      "description": "Collabnix is a community of 17,000+ DevOps engineers learning Docker, Kubernetes, and AI infrastructure hands-on since 2015"
+    },
+    "https://colobot.info/": {
+      "title": "Official Colobot: Gold Edition website - International Colobot Community",
+      "description": "Colobot: Gold Edition is a real-time strategy game, where you can program your units (bots) in a language called CBOT, which is similar to C++ and Java. Your mission is to find a new planet to live…"
+    },
+    "https://composingprograms.com/": {
+      "title": "Composing Programs"
+    },
+    "https://course.fast.ai/": {
+      "title": "Practical Deep Learning for Coders - Practical Deep Learning",
+      "description": "A free course designed for people with some coding experience, who want to learn how to apply deep learning and machine learning to practical problems.",
+      "site": "Practical Deep Learning for Coders"
+    },
+    "https://courses.cs.washington.edu/courses/cse332/24su/": {
+      "title": "CSE332 - Home"
+    },
+    "https://courses.cs.washington.edu/courses/cse333/24sp/": {
+      "title": "CSE 333 24sp: Systems Programming"
+    },
+    "https://courses.cs.washington.edu/courses/cse351/24au/": {
+      "title": "CSE 351 24au"
+    },
+    "https://cp-algorithms.com/": {
+      "title": "Main Page - Algorithms for Competitive Programming",
+      "description": "The goal of this project is to translate the wonderful resource http://e-maxx.ru/algo which provides descriptions of many algorithms and data structures especially popular in field of competitive…"
+    },
+    "https://cppquiz.org/": {
+      "title": "CppQuiz.org - Question #291"
+    },
+    "https://cr0mll.github.io/cyberclopaedia/": {
+      "title": "index",
+      "description": "Cyberclopaedia - index",
+      "site": "Cyberclopaedia"
+    },
+    "https://crackmes.one/": {
+      "title": "Crackmes.one"
+    },
+    "https://craftinginterpreters.com/": {
+      "title": "Crafting Interpreters"
+    },
+    "https://cryptohack.org/": {
+      "title": "CryptoHack – Home",
+      "description": "A free, fun platform to learn about cryptography through solving challenges and cracking insecure code. Can you reach the top of the leaderboard?",
+      "site": "CryptoHack"
+    },
+    "https://cs144.github.io/": {
+      "title": "CS 144: Introduction to Computer Networking",
+      "description": "CS 144: Introduction to Computer Networking"
+    },
+    "https://cs170.org/": {
+      "title": "CS 170 Fall 2026"
+    },
+    "https://cs186berkeley.net/": null,
+    "https://cs2110.gatech.edu/": {
+      "title": "CS 2110",
+      "description": "Computer Organization & Programming",
+      "site": "CS 2110"
+    },
+    "https://cs50.harvard.edu/": null,
+    "https://cs50.harvard.edu/web/": {
+      "title": "CS50's Web Programming with Python and JavaScript",
+      "description": "This course picks up where CS50x leaves off, diving more deeply into the design and implementation of web apps with Python, JavaScript, and SQL using..."
+    },
+    "https://cs50.harvard.edu/x/": {
+      "title": "CS50x 2026",
+      "description": "This is CS50, Harvard University’s introduction to the intellectual enterprises of computer science and the art of programming, for concentrators and..."
+    },
+    "https://cs50.ly/": null,
+    "https://cs61a.org/": {
+      "title": "CS 61A"
+    },
+    "https://cs61c.org/": {
+      "title": "Home | CS61C Fall 2026"
+    },
+    "https://csacademy.com/": {
+      "title": "CS Academy",
+      "description": "CSAcademy is a next generation educational platform. Discover computer science with interactive lessons and a seamless online code editor."
+    },
+    "https://cscircles.cemc.uwaterloo.ca/": {
+      "title": "Computer Science Circles | 01000011 01010011 01000011"
+    },
+    "https://cses.fi/book/index.html": {
+      "title": "CSES - Competitive programming books"
+    },
+    "https://cses.fi/problemset/": {
+      "title": "CSES - CSES Problem Set - Tasks"
+    },
+    "https://csplusplus.com/intropython": {
+      "title": "Intro to Python — Free, No Experience Needed · CS++",
+      "description": "Learn Python 3 from zero with a free CS++ account: run code in your browser (great on Chromebooks), auto-graded challenges, Parsons puzzles, practice final 1.",
+      "site": "CS++"
+    },
+    "https://css-tricks.com/": {
+      "title": "CSS-Tricks - Learning for front-end designers and developers",
+      "description": "CSS-Tricks is where folks around the world come to learn about front-end code and everything related to it, including HTML, CSS, and yes, CSS.",
+      "site": "CSS-Tricks"
+    },
+    "https://cssbattle.dev/": {
+      "title": "CSS Battle — Daily CSS Challenges & Games",
+      "description": "Compete in fun CSS challenges and games. Recreate visual targets in the shortest CSS code possible. Free to play."
+    },
+    "https://cssgridgarden.com/": {
+      "title": "Grid Garden",
+      "description": "A game for learning CSS grid layout"
+    },
+    "https://ctf.hacker101.com/": {
+      "title": "Hacker101 CTF",
+      "description": "The Hacker101 CTF is a game designed to let you learn to hack in a safe, rewarding environment. Hacker101 is a free educational site for hackers, run by HackerOne."
+    },
+    "https://ctf365.com/": null,
+    "https://ctfacademy.github.io/network/index.htm": {
+      "title": "CTF Academy : Network Forensics",
+      "description": "Network forensics is the process of analyzing network data and artifacts to determine what occurred on a computer network. To fully understand network forensics, we must first learn about computer…"
+    },
+    "https://ctflearn.com/": null,
+    "https://ctftime.org/": {
+      "title": "CTFtime.org / All about CTF (Capture The Flag)",
+      "description": "Capture The Flag, CTF teams, CTF ratings, CTF archive, CTF writeups"
+    },
+    "https://cyberdefenders.org/": {
+      "title": "Blue Team Training for SOC Analysts & DFIR - CyberDefenders",
+      "description": "Upskill and benchmark SOC teams with real-world cyber range labs and hands-on blue team training."
+    },
+    "https://dailycodingproblem.com/": {
+      "title": "Daily Coding Problem",
+      "description": "Daily Coding Problem is a mailing list for coding interview problems. Get exceptionally good at coding interviews by solving one problem every day."
+    },
+    "https://danielyxie.github.io/bitburner/": {
+      "title": "Bitburner"
+    },
+    "https://dataintensive.net/": {
+      "title": "Designing Data-Intensive Applications (DDIA) — an O’Reilly book by Martin Kleppmann (The Wild Boar Book)"
+    },
+    "https://datalemur.com/": {
+      "title": "DataLemur - Ace the SQL & Data Science Interview",
+      "description": "Practice SQL Interview Questions & Data Science Interview Questions asked by FAANG. Made by Nick Singh, Best-Selling Author of Ace the Data Science Interview."
+    },
+    "https://dcos.io/learning/": {
+      "title": "Learning"
+    },
+    "https://dev.to/": {
+      "title": "DEV Community",
+      "description": "A space to discuss and keep up software development and manage your software career",
+      "site": "DEV Community"
+    },
+    "https://devchallenges.io/": {
+      "title": "devChallenges | Real-life Projects To Practice Your Skills And Land A Job",
+      "description": "devChallenges is the best online platform to practice to code and quickly land a job. Work on real-life projects, get a job as a front-end engineer, and build your portfolio!",
+      "site": "devChallenges"
+    },
+    "https://developer.android.com/courses": {
+      "title": "Training | Get started | Android Developers",
+      "site": "Android Developers"
+    },
+    "https://developer.cisco.com/": null,
+    "https://developerquiz.org": {
+      "title": "Learn to Code RPG Quiz",
+      "description": "A website with over 1000 questions to practice with."
+    },
+    "https://developers.google.com/machine-learning/crash-course": {
+      "title": "Machine Learning | Google for Developers",
+      "site": "Google for Developers"
+    },
+    "https://docker-curriculum.com/": {
+      "title": "Docker Curriculum",
+      "description": "A hands-on Docker tutorial covering containers, Dockerfiles, Compose, multi-container apps, and deployment to AWS.",
+      "site": "Docker Curriculum"
+    },
+    "https://dockerlabs.collabnix.com/": {
+      "title": "DockerLabs — 500+ hands-on Docker & Kubernetes labs | DockerLabs",
+      "description": "A $0 learning platform with 500+ hands-on Docker and Kubernetes labs — from your first container to AI agents, security, and Kubernetes. Runs on Docker Desktop and Docker Engine."
+    },
+    "https://docs.docker.com/get-started/": {
+      "title": "Docker Learn",
+      "description": "Guided learning paths, videos, and hands-on guides for Docker.",
+      "site": "Docker Learn"
+    },
+    "https://dribbble.com/": null,
+    "https://echoctf.red/": {
+      "title": "echoCTF.RED",
+      "description": "echoCTF.RED the best online hacking labs",
+      "site": "echoCTF.RED"
+    },
+    "https://edabit.com/": {
+      "title": "Edabit — Learn to Code with 10,000+ Interactive Challenges",
+      "description": "Learn to code with bite-sized challenges. Gain XP, unlock achievements and level up. -- like Duolingo for programming."
+    },
+    "https://education.minecraft.net/": null,
+    "https://eecs280.org/": {
+      "title": "EECS 280",
+      "description": "Programming and Introductory Data Structures"
+    },
+    "https://egghead.io/": {
+      "title": "egghead.io - Learn Web Development from Expert Developers",
+      "description": "Master modern web development with expert-led courses and tutorials on React, TypeScript, Next.js, and AI-powered development tools.",
+      "site": "egghead.io"
+    },
+    "https://eksworkshop.com/": {
+      "title": "Amazon EKS Workshop | Amazon EKS Workshop",
+      "description": "Amazon Web Services workshop for Elastic Kubernetes Service"
+    },
+    "https://eloquentjavascript.net/": {
+      "title": "Eloquent JavaScript"
+    },
+    "https://elseheartbreak.com/": null,
+    "https://en.wikibooks.org/wiki/Bash_Shell_Scripting": {
+      "title": "Bash Shell Scripting - Wikibooks, open books for an open world"
+    },
+    "https://entcs.org/": {
+      "title": "EntCS: Explore. Visualise. Understand. Interactive computer science",
+      "description": "Interactive, step-by-step explainers for algorithms, discrete maths, the theory of computation and the maths behind machine learning, plus a LaTeX corner for paper writing.",
+      "site": "EntCS"
+    },
+    "https://exercism.org/": {
+      "title": "Exercism",
+      "description": "Learn, practice and get world-class mentoring in over 50 languages. 100% free.",
+      "site": "Exercism"
+    },
+    "https://exercism.org/tracks": {
+      "title": "Exercism",
+      "description": "Learn, practice and get world-class mentoring in over 50 languages. 100% free.",
+      "site": "Exercism"
+    },
+    "https://exploit.education/": {
+      "title": "Exploit Education :: Andrew Griffiths' Exploit Education"
+    },
+    "https://explore.skillbuilder.aws/": {
+      "title": "Home - AWS Skill Builder",
+      "description": "AWS Skill Builder is an online learning center where you can learn from AWS experts and build cloud skills online. With access to 600+ free courses, certification exam prep, and training that allows…",
+      "site": "AWS Skill Builder"
+    },
+    "https://fireship.io/": null,
+    "https://flatironschool.com/": {
+      "title": "Flatiron School — Change Is the Skill",
+      "description": "Flatiron School trains adaptive people to build leverage in a world of accelerating systems. Programs in AI, Cybersecurity, and Software Engineering."
+    },
+    "https://flexboxfroggy.com/": {
+      "title": "Flexbox Froggy",
+      "description": "A game for learning CSS flexbox"
+    },
+    "https://flukeout.github.io/": null,
+    "https://fly.io/dist-sys/": {
+      "title": "Fly.io Distributed Systems Challenge",
+      "description": "Documentation and guides from the team at Fly.io.",
+      "site": "Fly"
+    },
+    "https://frontendatlas.com/interview-questions/essential": {
+      "title": "FrontendAtlas Essential 60 Interview Questions",
+      "description": "A curated, grouped shortlist of frontend interview questions in FrontendAtlas Essential 60, covering JavaScript utilities, UI coding, system design, frontend concepts…",
+      "site": "FrontendAtlas"
+    },
+    "https://frontendmasters.com/": null,
+    "https://fullstackopen.com/": {
+      "title": "Full stack open",
+      "description": "Helsingin yliopiston ja Houston Inc:n kaikille avoin ja ilmainen moderniin JavaScript-pohjaiseen web-sovelluskehitykseen keskittyvä kurssi. Osallistujilta edellytetään vahvaa ohjelmointirutiinia,…"
+    },
+    "https://ga.co/": null,
+    "https://gaia.cs.umass.edu/kurose_ross/wireshark.php": {
+      "title": "Computer Networking 9E"
+    },
+    "https://ginandjuice.shop/": {
+      "title": "Home - Gin & Juice Shop"
+    },
+    "https://github.com/bregman-arie/computer-networking": {
+      "title": "GitHub - bregman-arie/computer-networking: Free resources for a self-taught education in Computer Networking",
+      "description": "Free resources for a self-taught education in Computer Networking - bregman-arie/computer-networking",
+      "site": "GitHub"
+    },
+    "https://github.com/codecrafters-io/build-your-own-x": {
+      "title": "GitHub - codecrafters-io/build-your-own-x: Master programming by recreating your favorite technologies from…",
+      "description": "Master programming by recreating your favorite technologies from scratch. - codecrafters-io/build-your-own-x",
+      "site": "GitHub"
+    },
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp": {
+      "title": "GitHub - DataTalksClub/data-engineering-zoomcamp: Data Engineering Zoomcamp is a free 9-week course on…",
+      "description": "Data Engineering Zoomcamp is a free 9-week course on building production-ready data pipelines. Join the course here 👇🏼 - DataTalksClub/data-engineering-zoomcamp",
+      "site": "GitHub"
+    },
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp": {
+      "title": "GitHub - DataTalksClub/machine-learning-zoomcamp: Learn ML engineering for free in 4 months! Register here…",
+      "description": "Learn ML engineering for free in 4 months! Register here 👇🏼 - DataTalksClub/machine-learning-zoomcamp",
+      "site": "GitHub"
+    },
+    "https://github.com/DataTalksClub/mlops-zoomcamp": {
+      "title": "GitHub - DataTalksClub/mlops-zoomcamp: Free MLOps course from DataTalks.Club. Register here 👇🏼 to get…",
+      "description": "Free MLOps course from DataTalks.Club. Register here 👇🏼 to get notified about the next cohort - DataTalksClub/mlops-zoomcamp",
+      "site": "GitHub"
+    },
+    "https://github.com/dgkanatsios/CKAD-exercises": {
+      "title": "GitHub - dgkanatsios/CKAD-exercises: A set of exercises to prepare for Certified Kubernetes Application…",
+      "description": "A set of exercises to prepare for Certified Kubernetes Application Developer exam by Cloud Native Computing Foundation - dgkanatsios/CKAD-exercises",
+      "site": "GitHub"
+    },
+    "https://github.com/donnemartin/interactive-coding-challenges": {
+      "title": "GitHub - donnemartin/interactive-coding-challenges: 120+ interactive Python coding interview challenges…",
+      "description": "120+ interactive Python coding interview challenges (algorithms and data structures). Includes Anki flashcards. - donnemartin/interactive-coding-challenges",
+      "site": "GitHub"
+    },
+    "https://github.com/donnemartin/system-design-primer": {
+      "title": "GitHub - donnemartin/system-design-primer: Learn how to design large-scale systems. Prep for the system…",
+      "description": "Learn how to design large-scale systems. Prep for the system design interview. Includes Anki flashcards. - donnemartin/system-design-primer",
+      "site": "GitHub"
+    },
+    "https://github.com/EbookFoundation/free-programming-books": {
+      "title": "GitHub - EbookFoundation/free-programming-books: :books: Freely available programming books",
+      "description": ":books: Freely available programming books. Contribute to EbookFoundation/free-programming-books development by creating an account on GitHub.",
+      "site": "GitHub"
+    },
+    "https://github.com/eficode-academy/kubernetes-katas": {
+      "title": "GitHub - eficode-academy/kubernetes-katas: Deliberate exercises for Kubernetes",
+      "description": "Deliberate exercises for Kubernetes. Contribute to eficode-academy/kubernetes-katas development by creating an account on GitHub.",
+      "site": "GitHub"
+    },
+    "https://github.com/florinpop17/app-ideas": {
+      "title": "GitHub - florinpop17/app-ideas: A Collection of application ideas which can be used to improve your coding…",
+      "description": "A Collection of application ideas which can be used to improve your coding skills. - florinpop17/app-ideas",
+      "site": "GitHub"
+    },
+    "https://github.com/ForrestKnight/open-source-cs": {
+      "title": "GitHub - ForrestKnight/open-source-cs: Video discussing this curriculum:",
+      "description": "Video discussing this curriculum:. Contribute to ForrestKnight/open-source-cs development by creating an account on GitHub.",
+      "site": "GitHub"
+    },
+    "https://github.com/jlevy/the-art-of-command-line": {
+      "title": "GitHub - jlevy/the-art-of-command-line: Master the command line, in one page",
+      "description": "Master the command line, in one page. Contribute to jlevy/the-art-of-command-line development by creating an account on GitHub.",
+      "site": "GitHub"
+    },
+    "https://github.com/jwasham/coding-interview-university": {
+      "title": "GitHub - jwasham/coding-interview-university: A complete computer science study plan to become a software…",
+      "description": "A complete computer science study plan to become a software engineer. - jwasham/coding-interview-university",
+      "site": "GitHub"
+    },
+    "https://github.com/kelseyhightower/kubernetes-the-hard-way": {
+      "title": "GitHub - kelseyhightower/kubernetes-the-hard-way: Bootstrap Kubernetes the hard way. No scripts.",
+      "description": "Bootstrap Kubernetes the hard way. No scripts. Contribute to kelseyhightower/kubernetes-the-hard-way development by creating an account on GitHub.",
+      "site": "GitHub"
+    },
+    "https://github.com/kth-competitive-programming/kactl": {
+      "title": "GitHub - kth-competitive-programming/kactl: KTH Algorithm Competition Template Library (... eller KTHs…",
+      "description": "KTH Algorithm Competition Template Library (... eller KTHs AC-tillverkande lapp) - kth-competitive-programming/kactl",
+      "site": "GitHub"
+    },
+    "https://github.com/madd86/awesome-system-design": {
+      "title": "GitHub - madd86/awesome-system-design: A curated list of awesome System Design (A.K.A. Distributed Systems)…",
+      "description": "A curated list of awesome System Design (A.K.A. Distributed Systems) resources. - madd86/awesome-system-design",
+      "site": "GitHub"
+    },
+    "https://github.com/madhuakula/kubernetes-goat": {
+      "title": "GitHub - madhuakula/kubernetes-goat: Kubernetes Goat is a \"Vulnerable by Design\" cluster environment to…",
+      "description": "Kubernetes Goat is a \"Vulnerable by Design\" cluster environment to learn and practice Kubernetes security using an interactive hands-on playground 🚀 - madhuakula/kubernetes-goat",
+      "site": "GitHub"
+    },
+    "https://github.com/microsoft/ML-For-Beginners": {
+      "title": "GitHub - microsoft/ML-For-Beginners: 12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all",
+      "description": "12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all - microsoft/ML-For-Beginners",
+      "site": "GitHub"
+    },
+    "https://github.com/ossu/computer-science": {
+      "title": "GitHub - ossu/computer-science: 🎓 Path to a free self-taught education in Computer Science!",
+      "description": "🎓 Path to a free self-taught education in Computer Science! - ossu/computer-science",
+      "site": "GitHub"
+    },
+    "https://github.com/owainlewis/awesome-courses": null,
+    "https://github.com/OWASP/crAPI": {
+      "title": "GitHub - OWASP/crAPI: completely ridiculous API (crAPI)",
+      "description": "completely ridiculous API (crAPI). Contribute to OWASP/crAPI development by creating an account on GitHub.",
+      "site": "GitHub"
+    },
+    "https://github.com/practical-tutorials/project-based-learning": {
+      "title": "GitHub - practical-tutorials/project-based-learning: Curated list of project-based tutorials",
+      "description": "Curated list of project-based tutorials. Contribute to practical-tutorials/project-based-learning development by creating an account on GitHub.",
+      "site": "GitHub"
+    },
+    "https://github.com/raesene/bWAPP": {
+      "title": "GitHub - raesene/bWAPP",
+      "description": "Contribute to raesene/bWAPP development by creating an account on GitHub.",
+      "site": "GitHub"
+    },
+    "https://github.com/rapid7/metasploitable3": {
+      "title": "GitHub - rapid7/metasploitable3: Metasploitable3 is a VM that is built from the ground up with a large…",
+      "description": "Metasploitable3 is a VM that is built from the ground up with a large amount of security vulnerabilities. - rapid7/metasploitable3",
+      "site": "GitHub"
+    },
+    "https://github.com/RhinoSecurityLabs/cloudgoat": {
+      "title": "GitHub - RhinoSecurityLabs/cloudgoat: CloudGoat is Rhino Security Labs' \"Vulnerable by Design\" AWS…",
+      "description": "CloudGoat is Rhino Security Labs' \"Vulnerable by Design\" AWS deployment tool - RhinoSecurityLabs/cloudgoat",
+      "site": "GitHub"
+    },
+    "https://github.com/teivah/algodeck": {
+      "title": "GitHub - teivah/algodeck: An Open-Source Collection of Flash Cards to Help You Preparing Your Algorithms &…",
+      "description": "An Open-Source Collection of Flash Cards to Help You Preparing Your Algorithms & Data Structures and System Design Interviews 💯 - teivah/algodeck",
+      "site": "GitHub"
+    },
+    "https://github.com/vulhub/vulhub": {
+      "title": "GitHub - vulhub/vulhub: Pre-Built Vulnerable Environments Based on Docker-Compose",
+      "description": "Pre-Built Vulnerable Environments Based on Docker-Compose - vulhub/vulhub",
+      "site": "GitHub"
+    },
+    "https://github.com/Xtremilicious/ProjectLearn": {
+      "title": "GitHub - Xtremilicious/projectlearn-project-based-learning: A curated list of project tutorials for…",
+      "description": "A curated list of project tutorials for project-based learning. - Xtremilicious/projectlearn-project-based-learning",
+      "site": "GitHub"
+    },
+    "https://google-gruyere.appspot.com/": {
+      "title": "Web Application Exploits and Defenses"
+    },
+    "https://google.github.io/styleguide/shellguide.html": {
+      "title": "Google Style Guides",
+      "description": "Style guides for Google-originated open-source projects",
+      "site": "Google Style Guides"
+    },
+    "https://gophercises.com/": {
+      "title": "Gophercises",
+      "description": "Coding exercises for budding gophers",
+      "site": "Gophercises"
+    },
+    "https://grasshopper.app/": null,
+    "https://guyinatuxedo.github.io/": {
+      "title": "Nightmare - Nightmare",
+      "description": "Nightmare: an intro to binary exploitation / reverse engineering course based around CTF challenges."
+    },
+    "https://hacking-lab.com/": {
+      "title": "Hacking-Lab · Practice. Compete. Keep learning.",
+      "description": "Build your cyber security skills with free hands-on challenges, personal labs and CTF events. Track your progress and climb the global leaderboard."
+    },
+    "https://hackr.io/tutorials/learn-sql": {
+      "title": "Learn SQL [2026] Most Recommended Tutorials",
+      "description": "Learning SQL? Check out these best online SQL courses and tutorials recommended by the programming community. Pick the tutorial as per your learning style: video tutorials or a book. Free course or…",
+      "site": "Hackr.io"
+    },
+    "https://hacktoberfest.com/": {
+      "title": "Hacktoberfest 2026 | AI belongs to everyone",
+      "description": "115,385 people took part in Hacktoberfest 2026, at 500+ in-person Fests in 70+ countries/territories and online, all building with open source AI. Thank you.",
+      "site": "Hacktoberfest"
+    },
+    "https://hci.stanford.edu/courses/cs147/2026/au/": {
+      "title": "CS 147 2026"
+    },
+    "https://highscalability.com/": {
+      "title": "High Scalability",
+      "description": "Building bigger, faster, more reliable websites.",
+      "site": "High Scalability"
+    },
+    "https://holidayhackchallenge.com/past-challenges/": {
+      "title": "The SANS Holiday Hack Challenge: Past Challenges"
+    },
+    "https://hpc-carpentry.github.io/hpc-intro/": {
+      "title": "Using High-Performance Computing Systems: Summary and Setup"
+    },
+    "https://huggingface.co/learn": {
+      "title": "Hugging Face - Learn",
+      "description": "We’re on a journey to advance and democratize artificial intelligence through open source and open science."
+    },
+    "https://hyperskill.org/": {
+      "title": "Hyperskill - Learn to code and break into tech",
+      "description": "Hyperskill is an educational platform for learning programming and software development through project-based courses, that helps you secure a job in tech. Master Python, Java, Kotlin, and more with…"
+    },
+    "https://imaginaryctf.org/": null,
+    "https://impossible-interviews.com/": null,
+    "https://ine.com/": {
+      "title": "Expert IT Training for Networking, Cyber Se…",
+      "description": "INE is the trusted global leader in online IT training for networking, cyber security, cloud management, and data science.",
+      "site": "INE"
+    },
+    "https://inst.eecs.berkeley.edu/~cs188/": {
+      "title": "CS188 Home Page"
+    },
+    "https://interviewcamp.io/": {
+      "title": "Interview Camp - Crash Course for Coding Interviews",
+      "description": "Mentor-led, Self Paced, Proven Material. Join 4000+ engineers. Algorithms and System Design Prep. Our engineers get offers from all top tech companies. Join the Top Online Crash Course for Coding…"
+    },
+    "https://interviewing.io/": {
+      "title": "Anonymous Coding & Technical Interview Prep for Software Engineers | interviewing.io",
+      "description": "Get actionable feedback, get awesome at technical interviews, and get fast-tracked at top companies."
+    },
+    "https://interviewkickstart.com/": {
+      "title": "Build AI, ML & Agentic AI Skills for FAANG and Big Tech Careers",
+      "description": "Land top tech roles and transition into AI/ML with expert-led programs, personalized coaching, and mock interviews. Learn from 700+ instructors from Tier-1 tech firms and boost your career now.",
+      "site": "Interview Kickstart"
+    },
+    "https://inventory.raw.pm/": {
+      "title": "Rawsec's CyberSecurity Inventory",
+      "description": "An inventory of tools and resources about CyberSecurity"
+    },
+    "https://io.netgarage.org/": null,
+    "https://javascript30.com/": {
+      "title": "JavaScript 30",
+      "description": "Build 30 things with vanilla JS in 30 days with 30 tutorials",
+      "site": "JavaScript 30"
+    },
+    "https://kickstart.io/": null,
+    "https://killer.sh/": {
+      "title": "Killer Shell - Exam Simulators: CKS CKA CKAD CKNE CNPE LFCS",
+      "description": "Simulators for the Linux Foundation CKS, CKA, CKAD, CNPE, CKNE and LFCS exams. Verify your knowledge and learn from detailed solutions."
+    },
+    "https://killercoda.com/": {
+      "title": "Killercoda Interactive Environments",
+      "description": "Learn DevOps Linux Kubernetes CKS CKA CKAD CNPE Git Linux Programming",
+      "site": "Killercoda"
+    },
+    "https://kodekloud.com/": {
+      "title": "Master DevOps, Cloud & AI with Hands-on Labs and Guided Videos",
+      "description": "KodeKloud is the #1 DevOps course provider and helps students learn trending technologies they need to thrive in their career. Learn more about KodeKloud!"
+    },
+    "https://kube.academy/": null,
+    "https://kubelearn.io/": null,
+    "https://kubernetes.io/docs/reference/kubectl/cheatsheet/": {
+      "title": "kubectl Quick Reference",
+      "site": "Kubernetes"
+    },
+    "https://kubernetes.io/docs/tutorials/": {
+      "title": "Tutorials",
+      "description": "This section of the Kubernetes documentation contains tutorials. A tutorial shows how to accomplish a goal that is larger than a single task. Typically a tutorial has several sections, each of which…",
+      "site": "Kubernetes"
+    },
+    "https://kubernetesbyexample.com/": null,
+    "https://labex.io/": {
+      "title": "Free Linux, DevOps & Cybersecurity Labs | LabEx",
+      "description": "LabEx offers free hands-on labs for Linux, DevOps, Cybersecurity, Programming, and Data Science. Master practical skills through real-world projects and interactive courses. Start learning today!",
+      "site": "LabEx"
+    },
+    "https://landscape.cncf.io/": {
+      "title": "CNCF Landscape",
+      "description": "The CNCF Cloud Native Landscape is intended as a map through the previously uncharted terrain of Cloud Native technologies. It attempts to categorize projects and products in the Cloud Native space.",
+      "site": "CNCF Landscape"
+    },
+    "https://launchschool.com/": {
+      "title": "Launch School - An Online School For Software Engineers",
+      "description": "The Slow Path for Studious Learners to a Career in Software Development. We launch careers in software engineering."
+    },
+    "https://learn-sql-practice.vercel.app/": {
+      "title": "SQL Practice Online: 74 Free Questions",
+      "description": "Write a query, run it, and see which row and column differ. In your browser, no signup."
+    },
+    "https://learn.microsoft.com/": {
+      "title": "Microsoft Learn: Build with answers in reach",
+      "description": "Find official documentation, practical know-how, and expert guidance for builders working and troubleshooting in Microsoft products."
+    },
+    "https://learn.microsoft.com/en-us/azure/architecture/": {
+      "title": "Azure Architecture Center",
+      "description": "The Azure Architecture Center provides guidance for designing and building solutions on Azure by using established patterns and practices."
+    },
+    "https://learn.microsoft.com/en-us/training/": {
+      "title": "Training - Courses, Learning Paths, Modules",
+      "description": "Develop practical skills through interactive modules and paths or register to learn from an instructor. Master core concepts at your speed and on your schedule."
+    },
+    "https://learn.microsoft.com/en-us/training/paths/github-actions/": {
+      "title": "Automate your workflow with GitHub Actions Part 1 of 2 - Training",
+      "description": "Learn how GitHub Actions enables you to automate your software development cycle."
+    },
+    "https://learn.mongodb.com/": {
+      "title": "MongoDB Courses and Trainings | MongoDB University",
+      "description": "Discover our MongoDB Database Management courses and begin improving your CV with MongoDB certificates. Start training with MongoDB University for free today."
+    },
+    "https://learn.saylor.org/": {
+      "title": "Home | Saylor University",
+      "description": "Build new skills or work towards a degree at your own pace with free Saylor University college courses."
+    },
+    "https://learncomputernetworking.com/": null,
+    "https://learnkube.com/training": {
+      "title": "Kubernetes Training — Instructor-Led Courses & Workshops | LearnKube",
+      "description": "Live Kubernetes training: two-day online fundamentals and four-day advanced courses online and in person.",
+      "site": "LearnKube"
+    },
+    "https://learnprogrammingquiz.com/": null,
+    "https://learnsql.com/": {
+      "title": "SQL online courses | LearnSQL.com",
+      "description": "Learn the SQL standard and other SQL dialects comprehensively or simply upskill yourself with our interactive online SQL courses.",
+      "site": "LearnSQL"
+    },
+    "https://learnsystemdesign.com/": {
+      "title": "System Design Academy - Interactive Learning Platform",
+      "description": "Master System Design through interactive video lessons, AI-powered guidance, and engaging quizzes. Learn complex concepts simply and visually."
+    },
+    "https://leetcode.com/": null,
+    "https://leetcode.com/explore/": null,
+    "https://leetcode.com/problemset/": null,
+    "https://leetcode.com/problemset/?topicSlugs=sql": null,
+    "https://lightbot.com/": {
+      "title": "LightBot",
+      "description": "Coding made Kid-Friendly"
+    },
+    "https://linuxacademy.com/": null,
+    "https://linuxcommand.org/": {
+      "title": "LinuxCommand.org: Learn The Linux Command Line. Write Shell Scripts.",
+      "description": "LinuxCommand.org is a web site that helps users discover the power of the Linux command line."
+    },
+    "https://linuxcommand.org/tlcl.php": {
+      "title": "Linux Command Line Books by William Shotts",
+      "description": "Linux Command Line Books by William Shotts"
+    },
+    "https://linuxconfig.org/": null,
+    "https://linuxhandbook.com/": {
+      "title": "Linux Handbook",
+      "description": "An independent, reader-supported publication focusing on Linux Command Line, Server, Self-hosting, DevOps and Cloud Learning",
+      "site": "Linux Handbook"
+    },
+    "https://linuxjourney.com/": null,
+    "https://linuxsurvival.com/": {
+      "title": "Linux Survival | Where learning Linux is easy",
+      "description": "Linux Survival is a free interactive online Linux tutorial. It includes a Linux console simulator where you can type commands and see the results. Learning Linux is easy when you get hands-on…"
+    },
+    "https://linuxupskillchallenge.org/": {
+      "title": "Linux Upskill Challenge",
+      "description": "A month-long course aimed at those who aspire to get Linux-related jobs in the industry - junior Linux sysadmin, DevOps-related work, and similar. Learn the skills required to sysadmin a remote…",
+      "site": "Linux Upskill Challenge"
+    },
+    "https://madewithml.com/": {
+      "title": "Home - Made With ML by Anyscale",
+      "description": "Learn how to responsibly design, develop, deploy and iterate on production ML applications."
+    },
+    "https://malwareunicorn.org/workshops/re101.html": {
+      "title": "Reverse Engineering 101",
+      "description": "This workshop provides the fundamentals of reversing engineering Windows malware using a hands-on experience with RE tools and techniques."
+    },
+    "https://martinfowler.com/": {
+      "title": "martinfowler.com",
+      "description": "A website on building software effectively",
+      "site": "martinfowler.com"
+    },
+    "https://maven.com/": {
+      "title": "Maven | Unlock your career growth",
+      "description": "Live courses with real-world experts in AI, Product, Leadership, Design, Data & engineering, Marketing & sales, and Business & finance."
+    },
+    "https://mcqs.dev/": {
+      "title": "Free Programming and Computer Science MCQs - MCQs.dev",
+      "description": "Practice curated MCQs in Python, Java, C++, JavaScript and 55+ Languages. Free & Open Source.",
+      "site": "MCQs.dev"
+    },
+    "https://medium.com/basecs": null,
+    "https://microcorruption.com/": null,
+    "https://microservices.io/": {
+      "title": "What are microservices?",
+      "description": "Microservices - also known as the microservice architecture - is an architectural style that structures an application as a collection of loosely coupled services, which implement business…",
+      "site": "microservices.io"
+    },
+    "https://mimo.org/": {
+      "title": "Mimo: The coding platform you need to learn Web Development, Python, and more.",
+      "description": "Mimo is a platform that teaches programming, HTML, CSS, JavaScript, and more through gamified and interactive lessons on the go.",
+      "site": "Mimo: The coding platform you need to learn Web…"
+    },
+    "https://missing.csail.mit.edu/": {
+      "title": "The Missing Semester of Your CS Education",
+      "description": "Master powerful tools that will make you a more productive computer scientist and programmer.",
+      "site": "Missing Semester"
+    },
+    "https://mode.com/sql-tutorial/": null,
+    "https://mystery.knightlab.com/": {
+      "title": "SQL Murder Mystery",
+      "description": "Use SQL queries to solve the murder mystery. Suitable for beginners or experienced SQL sleuths.",
+      "site": "Knight Lab's SQL Murder Mystery"
+    },
+    "https://natureofcode.com/": {
+      "title": "Nature of Code",
+      "description": "Simulating Natural Systems with JavaScript"
+    },
+    "https://neetcode.io/": {
+      "title": "NeetCode | Coding Interview Prep, Courses, Versus Mode",
+      "description": "Practice coding interviews with structured courses, AI-assisted assessments, head-to-head Versus mode, and 1,000+ problems.",
+      "site": "NeetCode"
+    },
+    "https://networkdirection.net/labsandquizzes/labs/": {
+      "title": "Network Labs | Test Your Skills With Pre-built Network Labs",
+      "description": "Network Labs are a good way to test yourself. Labs here are pre-built using VIRL, but also come with configuration files so you can use any simulator.",
+      "site": "Network Direction"
+    },
+    "https://nptel.ac.in/": {
+      "title": "NPTEL",
+      "description": "Courses from the IITs and IISc are open to anyone. Learn for free, then choose an optional proctored exam if you want a certificate.",
+      "site": "NPTEL"
+    },
+    "https://ocw.mit.edu/": {
+      "title": "MIT OpenCourseWare | Free Online Course Materials",
+      "description": "MIT OpenCourseWare is a web based publication of virtually all MIT course content. OCW is open and available to the world and is a permanent MIT activity",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/": {
+      "title": "Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "This course introduces architecture of digital systems, emphasizing structural principles common to a wide range of technologies. It covers the topics including multilevel implementation strategies,…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/": {
+      "title": "Introduction to Algorithms | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "This course provides an introduction to mathematical modeling of computational problems. It covers the common algorithms, algorithmic paradigms, and data structures used to solve these problems. The…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/": {
+      "title": "Computer System Engineering | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "This class covers topics on the engineering of computer software and hardware systems. Topics include techniques for controlling complexity; strong modularity using client-server design, operating…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/": {
+      "title": "Artificial Intelligence | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "This course introduces students to the basic knowledge representation, problem solving, and learning methods of artificial intelligence. Upon completion of 6.034, students should be able to develop…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/": {
+      "title": "Probabilistic Systems Analysis and Applied Probability | Electrical Engineering and Computer Science | MIT…",
+      "description": "This course introduces students to the modeling, quantification, and analysis of uncertainty. The tools of probability theory, and of the related field of statistical inference, are the keys for…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/": {
+      "title": "Mathematics for Computer Science | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "This course covers elementary discrete mathematics for computer science and engineering. It emphasizes mathematical definitions and proofs as well as applicable methods. Topics include formal logic…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/": {
+      "title": "Design and Analysis of Algorithms | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "This is an intermediate algorithms course with an emphasis on teaching techniques for the design and analysis of efficient algorithms, emphasizing methods of application. Topics include…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/": {
+      "title": "Performance Engineering of Software Systems | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "6.172 is an 18-unit class that provides a hands-on, project-based introduction to building scalable and high-performance software systems. Topics include performance analysis, algorithmic techniques…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/": {
+      "title": "Database Systems | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "This course relies on primary readings from the database community to introduce graduate students to the foundations of database systems, focusing on basics such as the relational algebra and data…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/": {
+      "title": "Computer Graphics | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "description": "This course provides introduction to computer graphics algorithms, software and hardware. Topics include: ray tracing, the graphics pipeline, transformations, texture mapping, shadows, sampling,…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/": {
+      "title": "Linear Algebra | Mathematics | MIT OpenCourseWare",
+      "description": "This course covers matrix theory and linear algebra, emphasizing topics useful in other disciplines such as physics, economics and social sciences, natural sciences, and engineering. It parallels…",
+      "site": "MIT OpenCourseWare"
+    },
+    "https://ohmygit.org/": {
+      "title": "Oh My Git!",
+      "description": "An open source game about learning Git"
+    },
+    "https://oi-wiki.org/": {
+      "title": "OI Wiki - OI Wiki",
+      "description": "OI Wiki 是一个编程竞赛知识整合站点，提供有趣又实用的编程竞赛知识以及其他有帮助的内容，帮助广大编程竞赛爱好者更快更深入地学习编程竞赛"
+    },
+    "https://oli.cmu.edu/": {
+      "title": "Open Learning Initiative | Smarter Learning by Design",
+      "description": "OLI at Carnegie Mellon creates research-based courses and tools that help students learn faster and support effective teaching.",
+      "site": "OLI"
+    },
+    "https://omegaup.com/": {
+      "title": "Bienvenido – omegaUp"
+    },
+    "https://onl.kmi.open.ac.uk/": {
+      "title": "Open Networking Lab at The Open University",
+      "description": "Empower beginners to engage deeply with musical activities. Provide new tools and capabilities for expert musicians and theorists. Cast new light on how music and music perception work."
+    },
+    "https://online.stanford.edu/": null,
+    "https://online.stanford.edu/free-courses": null,
+    "https://onlinejudge.org/": {
+      "title": "Online Judge - Home",
+      "description": "Online Judge"
+    },
+    "https://onlinejudge.u-aizu.ac.jp/": {
+      "title": "Aizu Online Judge"
+    },
+    "https://open.kattis.com/": {
+      "title": "Kattis, Kattis"
+    },
+    "https://open.umn.edu/opentextbooks": {
+      "title": "Open Textbook Library",
+      "description": "Open textbooks are licensed by authors and publishers to be freely used and adapted. Download, edit and distribute them at no cost.",
+      "site": "Open Textbook Library"
+    },
+    "https://opendsa-server.cs.vt.edu/": {
+      "title": "OpenDSA"
+    },
+    "https://openlearninglibrary.mit.edu/": {
+      "title": "MIT Open Learning Library | Open Learning"
+    },
+    "https://openstax.org/": {
+      "title": "OpenStax | Free Textbooks Online with No Catch",
+      "description": "OpenStax offers free college textbooks for all types of students, making education accessible & affordable for everyone. Browse our list of available subjects!"
+    },
+    "https://osi-model-simulator.roboticela.com/": {
+      "title": "OSI Model Simulator – Learn Network Protocols Interactively",
+      "description": "Free interactive simulator that visualizes how messages travel through all seven OSI model layers with real protocols and step-by-step animations.",
+      "site": "OSI Model Simulator"
+    },
+    "https://overthewire.org/wargames/": {
+      "title": "OverTheWire: Wargames"
+    },
+    "https://overthewire.org/wargames/bandit/": {
+      "title": "OverTheWire: Bandit"
+    },
+    "https://owasp.org/www-project-juice-shop/": {
+      "title": "OWASP Juice Shop - Insecure Web Application for Security Training | OWASP Foundation",
+      "description": "The most modern and sophisticated insecure web application for security training, awareness demos, CTFs and security tool testing. Contains OWASP Top 10 vulnerabilities.",
+      "site": "OWASP Foundation"
+    },
+    "https://owasp.org/www-project-security-shepherd/": {
+      "title": "OWASP Security Shepherd: AppSec Training and CTF Platform | OWASP Foundation",
+      "description": "Free, open-source platform for learning web application security through lessons and challenges based on the OWASP Top 10. Run it as a CTF or in class.",
+      "site": "OWASP Foundation"
+    },
+    "https://owasp.org/www-project-top-ten/": {
+      "title": "OWASP Top 10 | OWASP Foundation",
+      "description": "The OWASP Top 10 is the reference standard for the most critical web application security risks. Adopting the OWASP Top 10 is perhaps the most effective first step towards changing your software…",
+      "site": "OWASP Foundation"
+    },
+    "https://owasp.org/www-project-webgoat/": {
+      "title": "OWASP WebGoat | OWASP Foundation",
+      "description": "Web application security is difficult to learn and practice. Not many people have full blown web applications like online book stores or online banks that can be used to scan for vulnerabilities. In…",
+      "site": "OWASP Foundation"
+    },
+    "https://oyc.yale.edu/": {
+      "title": "Welcome | Open Yale Courses"
+    },
+    "https://packet-trainer.com/en/index.html": {
+      "title": "PacketTrainer - Cisco CCNA Network Exam Preparation",
+      "description": "Free Cisco CCNA network certification training. 107 interactive exercises, CLI simulator and progress tracking."
+    },
+    "https://packetpioneer.com/": {
+      "title": "packetpioneer.com",
+      "description": "FROM PACKETS TO SOLUTIONS",
+      "site": "packetpioneer.com"
+    },
+    "https://pdos.csail.mit.edu/6.824/": {
+      "title": "6.5840 Home Page: Spring 2026"
+    },
+    "https://pentest-ground.com/": {
+      "title": "Pentest-Ground",
+      "description": "Vulnerable apps to benchmark your scanners and your skills"
+    },
+    "https://pentesterlab.com/": {
+      "title": "Advanced Web Hacking and Security Code Review Training | PentesterLab",
+      "description": "Learn advanced web hacking and security code review through real-world CVEs, vulnerable code, hands-on exploitation, and detailed technical walkthroughs.",
+      "site": "Pentesterlab"
+    },
+    "https://pgexercises.com/": {
+      "title": "PostgreSQL Exercises"
+    },
+    "https://picoctf.org/": {
+      "title": "picoCTF.org is now CyLab Security Academy",
+      "description": "picoCTF has joined CyLab Security Academy, Carnegie Mellon University's free cybersecurity learning platform. Existing picoCTF credentials still work."
+    },
+    "https://play.elevatorsaga.com/": {
+      "title": "Elevator Saga - the elevator programming game"
+    },
+    "https://portswigger.net/web-security": {
+      "title": "Web Security Academy: Free Online Training from PortSwigger",
+      "description": "The Web Security Academy is a free online training center for web application security, brought to you by PortSwigger. Create an account to get started."
+    },
+    "https://practice.geeksforgeeks.org/courses/dsa-self-paced": null,
+    "https://programming-26.mooc.fi/": {
+      "title": "About this course - Python Programming MOOC 2026",
+      "description": "Learn the basics of programming with the Python programming language. The focus of the course is on programming, and you will learn how to write programs and understand how they work. For example,…"
+    },
+    "https://projecteuler.net/": {
+      "title": "About - Project Euler",
+      "description": "A website dedicated to the fascinating world of mathematics and programming"
+    },
+    "https://protohackers.com/": {
+      "title": "Protohackers"
+    },
+    "https://pwnable.tw/": {
+      "title": "Pwnable.tw",
+      "description": "Pwnable.tw is a wargame site for hackers to test and expand their exploiting skills."
+    },
+    "https://pwnable.xyz/": {
+      "title": "pwnable.xyz"
+    },
+    "https://pybitesplatform.com/": {
+      "title": "Pybites Platform | Master Python Through Hands-On Coding",
+      "description": "Overwhelmed by tutorials? Stop consuming books and courses! Confidence will come through a lot of deliberate practice. Our platform helps you master Python and grasp Pythonic best practices.",
+      "site": "Pybites Platform"
+    },
+    "https://pynative.com/python/quizzes/": {
+      "title": "Python Quizzes Archives",
+      "description": "Practice Python with 15 topic-wise MCQ quizzes. 540+ MCQs on basics, functions, loops, OOP, data structures & more. Test your knowledge with answers.",
+      "site": "PYnative"
+    },
+    "https://pythonprinciples.com/": null,
+    "https://querydojo.com/": {
+      "title": "Query Dojo: learn SQL by writing it",
+      "description": "Practice SQL in your browser with 100 challenges on real databases, instant feedback on every query, and belts from white to black. No signup.",
+      "site": "Query Dojo"
+    },
+    "https://questions.wizardzines.com/": {
+      "title": "questions"
+    },
+    "https://quii.gitbook.io/learn-go-with-tests": {
+      "title": "Learn Go with Tests | Learn Go with tests"
+    },
+    "https://raytracing.github.io/books/RayTracingInOneWeekend.html": null,
+    "https://realpython.com/quizzes/": {
+      "title": "Python and AI Quizzes: Test Your Skills and Make Learning Stick – Real Python",
+      "description": "Interactive Python quizzes with coding questions, hints, and explanations that show you what you know and what to review next.",
+      "site": "Real Python"
+    },
+    "https://realworld.io/": null,
+    "https://reeborg.ca/reeborg.html": {
+      "title": "Reeborg's World",
+      "description": "Free Interactive Programming Tutorials"
+    },
+    "https://regexone.com/": {
+      "title": "RegexOne - Learn Regular Expressions - Lesson 1: An Introduction, and the ABCs",
+      "description": "RegexOne provides a set of interactive lessons and exercises to help you learn regular expressions"
+    },
+    "https://repost.aws/": {
+      "title": "Access AWS Expert Solutions & Authoritative Knowledge - AWS re:Post",
+      "description": "Access expert-reviewed answers and authoritative AWS technical content. Find verified solutions, AWS Official knowledge, and trusted technical guidance for all AWS cloud services on AWS re:Post",
+      "site": "Amazon Web Services, Inc."
+    },
+    "https://ringzer0team.com/": null,
+    "https://robocode.sourceforge.net/": null,
+    "https://rosettacode.org/": {
+      "title": "Rosetta Code",
+      "description": "Rosetta Code is a programming chrestomathy site. The idea is to present solutions to the same task in as many different languages as possible, to demonstrate how…",
+      "site": "Rosetta Code"
+    },
+    "https://rustlings.rust-lang.org/": {
+      "title": "Rustlings",
+      "description": "Small exercises to get you used to reading and writing Rust code!"
+    },
+    "https://sadservers.com/": {
+      "title": "SadServers: Linux, DevOps & SRE Labs | Interview & Hiring Assessment",
+      "description": "Linux Troubleshooting Labs Interview DevOps SRE"
+    },
+    "https://sarabander.github.io/sicp/html/index.xhtml": {
+      "title": "Structure and Interpretation of Computer Programs, 2e: Top",
+      "description": "Structure and Interpretation of Computer Programs, 2e: Top"
+    },
+    "https://schemaverse.com/": {
+      "title": "Schemaverse · A space war played in SQL",
+      "description": "A space strategy game played entirely inside PostgreSQL. Buy ships with INSERT, steer them in SQL, and write PL/pgSQL scripts that fly your fleet. Free, in the browser or psql.",
+      "site": "Schemaverse"
+    },
+    "https://scratch.mit.edu/": {
+      "title": "Scratch - Imagine, Program, Share",
+      "description": "Scratch is a free programming language and online community where you can create your own interactive stories, games, and animations."
+    },
+    "https://screeps.com/": {
+      "title": "Screeps - online strategy game for programmers",
+      "description": "It's a game for programmers. You use real JavaScript to script behavior of your units, or creeps. The Screeps franchise is aimed at programming enthusiasts and consists of two games: World and Arena."
+    },
+    "https://scrimba.com/": {
+      "title": "Learn to code with Scrimba",
+      "description": "Scrimba is an interactive way to learn to code and become a hireable frontend, fullstack, or AI developer with hands-on courses, projects, and practice.",
+      "site": "Scrimba"
+    },
+    "https://see-algorithms.com/": {
+      "title": "See Algorithms - Interactive Algorithm Visualizations",
+      "description": "Learn algorithms through interactive visualizations. Step-by-step animations for sorting, searching, graph algorithms, and data structures.",
+      "site": "See Algorithms"
+    },
+    "https://selectstarsql.com/": {
+      "title": "Select Star SQL"
+    },
+    "https://site-ql.com/en": {
+      "title": "Free SQL Practice Online – 703 Interactive Exercises | siteql",
+      "description": "Practice SQL online for free with 703 interactive PostgreSQL exercises covering SELECT, JOIN, GROUP BY, window functions, and database normalization.",
+      "site": "siteql"
+    },
+    "https://sourceforge.net/projects/metasploitable/": {
+      "title": "Metasploitable",
+      "description": "Download Metasploitable for free. Metasploitable is an intentionally vulnerable Linux virtual machine. This is Metasploitable2 (Linux) Metasploitable is an intentionally vulnerable Linux virtual…",
+      "site": "SourceForge"
+    },
+    "https://sp26.datastructur.es/": {
+      "title": "CS 61B Spring 2026",
+      "description": "Data Structures at UC Berkeley",
+      "site": "CS 61B Spring 2026"
+    },
+    "https://speedql.app/": {
+      "title": "SpeedQL: Learn SQL and Practice — Choose Your Language",
+      "description": "SpeedQL: learn SQL in 20 guided levels and practice with timed SQL exercises, free in French, English and German. Real queries, no sign-up. Pick a language.",
+      "site": "SpeedQL"
+    },
+    "https://sql-academy.org/en": {
+      "title": "Learn SQL Online — Free Course with Practice | SQL Academy",
+      "description": "Learn SQL online for free with interactive exercises. Practice SQL tasks, write MySQL & PostgreSQL queries in your browser, and prep for tech interviews.",
+      "site": "SQL Academy"
+    },
+    "https://sql-practice.com/": {
+      "title": "Learn SQL - Online SQL Terminal - Practice SQL Querys",
+      "description": "Practice SQL querys with an online terminal. Solve SQL query questions using a practice database. Learn and improve your SQL skills."
+    },
+    "https://sqlbolt.com/": {
+      "title": "SQLBolt - Learn SQL - Introduction to SQL",
+      "description": "SQLBolt provides a set of interactive lessons and exercises to help you learn SQL"
+    },
+    "https://sqlclash.com/": {
+      "title": "SQLClash — competitive SQL challenges",
+      "description": "Sharpen your SQL with bite-sized challenges, right in your browser. Learn from zero, duel other players, and climb the leaderboard.",
+      "site": "SQLClash"
+    },
+    "https://sqldrills.com/": {
+      "title": "SQL Practice Exercises — 300+ Free SQL Exercises Online",
+      "description": "Practice SQL for free with 300+ exercises across beginner, intermediate, and advanced levels. Covers SELECT, WHERE, JOINs, GROUP BY, subqueries, and more. No setup required."
+    },
+    "https://sqlmaxx.com/": {
+      "title": "SQLMaxx | Learn SQL for free",
+      "description": "Learn SQL for free. The whole path, real practice, and SQL games.",
+      "site": "SQLMaxx"
+    },
+    "https://sqlsip.com/": {
+      "title": "Today's SQL Sip: Aggregates and grouping (MIN and MAX)",
+      "description": "A cozy daily SQL puzzle for your coffee break. Free to play — no timers, no pressure. Regular and Double Shot explore the same SQL idea.",
+      "site": "SQL Sip"
+    },
+    "https://sqlzoo.net/": {
+      "title": "SQLZoo"
+    },
+    "https://sre.google/sre-book/table-of-contents/": {
+      "title": "Google SRE - Site reliability engineering book Google index",
+      "description": "Go through the complete table of contents of sre Google book, outlined are the key topics and insights covered in this essential resource for SRE professionals."
+    },
+    "https://ss64.com/bash/": {
+      "title": "An A-Z Index of the Linux command line",
+      "description": "An A-Z Index of the bash command line for Linux"
+    },
+    "https://stat110.hsites.harvard.edu/": null,
+    "https://store.steampowered.com/app/1444480/Turing_Complete/": {
+      "title": "Turing Complete on Steam",
+      "description": "Learn CPU architecture with puzzles"
+    },
+    "https://store.steampowered.com/app/365450/Hacknet/": {
+      "title": "Hacknet on Steam",
+      "description": "Hacknet is an immersive, terminal-based hacking simulator for PC. Dive down a rabbit hoIe as you follow the instructions of a recently deceased hacker, whose death may not have been the accident the…"
+    },
+    "https://store.steampowered.com/app/550450/Hackmud/": null,
+    "https://store.steampowered.com/app/576630/MHRD/": null,
+    "https://store.steampowered.com/app/684480/Silicon_Zeroes/": null,
+    "https://subnetipv4.com/": {
+      "title": "Practice and Learn Subnetting",
+      "description": "Randomized subnetting practice problems with auto-fill, auto-check, and a full Subnetting Mastery video series.",
+      "site": "Practical Networking Tools"
+    },
+    "https://subnetting.org/": {
+      "title": "subnetting.org - Free Subnetting Questions and Answers Randomly Generated Online",
+      "description": "Constant subnetting practice is the only way to pass your CCNA! This site automatically generates questions on subnetting using a random number generator."
+    },
+    "https://subnettingpractice.com/": {
+      "title": "Subnetting Questions - subnettingpractice.com",
+      "description": "The most extensive subnetting practice site on the Internet. The best place to practice for your networking career and the CCNA and Network+.",
+      "site": "subnettingpractice.com"
+    },
+    "https://swcarpentry.github.io/shell-novice/": {
+      "title": "The Unix Shell: Summary and Setup"
+    },
+    "https://swcarpentry.github.io/sql-novice-survey/": {
+      "title": "Databases and SQL: Summary and Setup"
+    },
+    "https://systemdesign.one/": {
+      "title": "System Design",
+      "description": "Building the best system design resource in the world",
+      "site": "System Design"
+    },
+    "https://systemdesigncourse.com/": null,
+    "https://teachyourselfcs.com/": {
+      "title": "Teach Yourself Computer Science",
+      "description": "All the resources you need to give yourself a world class computer science education"
+    },
+    "https://teambi0s.gitlab.io/bi0s-wiki/": {
+      "title": "bi0s wiki"
+    },
+    "https://teamtreehouse.com/": {
+      "title": "Learn to Code or Build with AI | Online Courses | Treehouse",
+      "description": "Learn to code in HTML, CSS, JavaScript, and Python, or build apps with AI tools like Claude and ChatGPT, no coding required. Start free on Treehouse.",
+      "site": "Treehouse"
+    },
+    "https://techielearn.com/quiz": {
+      "title": "Free Programming Quizzes & Practice Tests | TechieLearn",
+      "description": "Interactive quizzes for 60+ programming topics with instant feedback and skill assessments.",
+      "site": "TechieLearn"
+    },
+    "https://techinterviewhandbook.org/": {
+      "title": "Technical Interview Guide for Busy Engineers | Tech Interview Handbook",
+      "description": "Free curated interview preparation materials for busy people"
+    },
+    "https://thecodeforge.io/practice/": {
+      "title": "Free LeetCode Alternative: 179 Coding Challenges in Your Browser",
+      "description": "A free LeetCode alternative: 179 original coding challenges you solve in the browser, in Python or JavaScript, with hidden tests, hints and solutions."
+    },
+    "https://thecodingtrain.com/": {
+      "title": "The Coding Train",
+      "description": "All aboard the Coding Train with Daniel Shiffman, a YouTube channel dedicated to beginner-friendly creative coding tutorials and challenges."
+    },
+    "https://thedailybyte.dev/": {
+      "title": "The Daily Byte"
+    },
+    "https://tira.mooc.fi/spring-2026/": {
+      "title": "Course description – Data Structures and Algorithms"
+    },
+    "https://tldp.org/": {
+      "title": "The Linux Documentation Project",
+      "description": "The Linux Documentation Project is working towards developing free, high quality documentation for the Linux operating system. The overall goal of the LDP is to collaborate in all of the issues of…"
+    },
+    "https://tldp.org/LDP/abs/html/": {
+      "title": "Advanced Bash-Scripting Guide"
+    },
+    "https://tomorrowcorporation.com/7billionhumans": {
+      "title": "Tomorrow Corporation : 7 Billion Humans",
+      "description": "Tomorrow Corporation is an independent game developer behind indie games Little Inferno and Human Resource Machine"
+    },
+    "https://tomorrowcorporation.com/humanresourcemachine": {
+      "title": "Tomorrow Corporation : Human Resource Machine",
+      "description": "Tomorrow Corporation is an independent game developer behind indie games Little Inferno and Human Resource Machine"
+    },
+    "https://trailofbits.github.io/ctf/": {
+      "title": "Introduction - CTF Field Guide",
+      "description": "Getting and Using Other People's Computers"
+    },
+    "https://training.linuxfoundation.org/": {
+      "title": "Homepage",
+      "description": "Gain marketable IT skills and grow your career with open source training and certifications from The Linux Foundation.",
+      "site": "Linux Foundation - Education"
+    },
+    "https://training.play-with-docker.com/": {
+      "title": "Play with Docker Classroom",
+      "description": "Learn docker through online trainings in training.play-with-docker.com"
+    },
+    "https://tryhackme.com/": {
+      "title": "Learn Cyber Security | TryHackMe Cyber Training",
+      "description": "TryHackMe is a free online platform to learn cyber security through hands-on labs and exercises, accessible entirely in your browser — perfect for all skill levels.",
+      "site": "TryHackMe"
+    },
+    "https://twostraws.name/": null,
+    "https://up-for-grabs.net/": {
+      "title": "Up For Grabs",
+      "description": "Want to contribute to open source, but not sure where to start?"
+    },
+    "https://usaco.guide/": {
+      "title": "USACO Guide",
+      "description": "A free collection of curated, high-quality competitive programming resources to take you from USACO Bronze to USACO Platinum and beyond. Written by top USACO Finalists, these tutorials will guide…"
+    },
+    "https://visualgo.net/": {
+      "title": "visualising data structures and algorithms through animation - VisuAlgo",
+      "description": "VisuAlgo was conceptualised in 2011 by Associate Professor Steven Halim (NUS School of Computing) as a tool to help his students better understand data structures and algorithms, by allowing them to…"
+    },
+    "https://vulkan-tutorial.com/": {
+      "title": "Introduction - Vulkan Tutorial",
+      "description": "A tutorial that teaches you everything it takes to render 3D graphics with the Vulkan API. It covers everything from Windows/Linux setup to rendering and debugging."
+    },
+    "https://web.cs.ucla.edu/classes/winter25/cs131/": {
+      "title": "UCLA Computer Science 131, winter 2025"
+    },
+    "https://web.dev/learn/accessibility/": {
+      "title": "Learn Accessibility | web.dev",
+      "description": "An evergreen accessibility course and reference to level up your web development.",
+      "site": "web.dev"
+    },
+    "https://web.dev/learn/performance/": {
+      "title": "Learn Performance | web.dev",
+      "description": "This course is designed for those new to web performance, a vital aspect of the user experience. It covers key web performance concepts and techniques for improving performance.",
+      "site": "web.dev"
+    },
+    "https://web.mit.edu/6.031/www/sp22/": {
+      "title": "6.031: Software Construction"
+    },
+    "https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html": {
+      "title": "Terminus"
+    },
+    "https://web.stanford.edu/class/cs103/": null,
+    "https://web.stanford.edu/class/cs106b/": {
+      "title": "CS106B Programming Abstractions",
+      "description": "Welcome! Posted by Cynthia on 09/23/26 Welcome to CS106B! This is the website for CS106B for Autumn 2026. We look forward to seeing you on Wednesday! If you're looking at this before Wednesday of…",
+      "site": "CS106B Programming Abstractions"
+    },
+    "https://web.stanford.edu/class/cs107/": {
+      "title": "CS107 Computer Organization & Systems"
+    },
+    "https://web.stanford.edu/class/cs110/": {
+      "title": "CS110: Principles of Computer Systems, Winter 2022"
+    },
+    "https://web.stanford.edu/class/cs143/": {
+      "title": "CS143: Compilers"
+    },
+    "https://webcast.berkeley.edu/": {
+      "title": "Course Capture | Research, Teaching, & Learning Commons"
+    },
+    "https://wiresharklabs.org/": {
+      "title": "Wireshark Labs – learn to troubleshoot with real packet captures",
+      "description": "Hands-on Wireshark labs built from real investigations: self-paced WCA Exam Prep and Ranger.",
+      "site": "Wireshark Labs"
+    },
+    "https://www.100devs.org/": {
+      "title": "#100Devs - The best engineers for your next big idea",
+      "description": "100Devs Agency, is radical new model for education. Our free academy trains elite engineers that work for the best tech companies in the world. They return to lead the next cohort of engineers who…",
+      "site": "100Devs"
+    },
+    "https://www.algoexpert.io/": {
+      "title": "AlgoExpert | Ace the Coding Interviews",
+      "description": "The leading platform to prepare for coding interviews. Master essential algorithms and data structures, and land your dream job with AlgoExpert."
+    },
+    "https://www.algoexpert.io/products#systemsexpert": {
+      "title": "AlgoExpert | Ace the Coding Interviews",
+      "description": "The leading platform to prepare for coding interviews. Master essential algorithms and data structures, and land your dream job with AlgoExpert."
+    },
+    "https://www.algorithmsilluminated.org/": {
+      "title": "The Algorithms Illuminated Book Series"
+    },
+    "https://www.analyticsvidhya.com/": {
+      "title": "Analytics Vidhya | The ultimate place for Generative AI, Data Science and Data Engineering",
+      "description": "Analytics Vidhya is the leading community of Analytics, Data Science and AI professionals. We are building the next generation of AI professionals. Get the latest data science, machine learning, and…",
+      "site": "Analytics Vidhya"
+    },
+    "https://www.appacademy.io/course/app-academy-open": {
+      "title": "Access App Academy Open: Login for Students Today",
+      "description": "Already have an account? Login here to continue your learning journey with App Academy Open and enhance your coding skills.",
+      "site": "App Academy"
+    },
+    "https://www.apple.com/swift/playgrounds/": {
+      "title": "Swift Playground App - App Store",
+      "description": "Download Swift Playground by Apple on the App Store. See screenshots, ratings and reviews, user tips, and more apps like Swift Playground.",
+      "site": "App Store"
+    },
+    "https://www.behance.net/": null,
+    "https://www.bigocheatsheet.com/": {
+      "title": "Big-O Algorithm Complexity Cheat Sheet (Know Thy Complexities!) @ericdrowell"
+    },
+    "https://www.boot.dev/": {
+      "title": "Learn to Code | Boot.dev",
+      "description": "Learn to code from scratch with hands-on lessons, a structured curriculum, and real projects. Stop watching tutorials, start writing code for free now.",
+      "site": "Boot.dev"
+    },
+    "https://www.boson.com/netsim-cisco-network-simulator/": {
+      "title": "NetSim Network Simulator",
+      "description": "Shop All Network Simulators Shop All Lab Packs NetSim is online, on any device. NetSim can be used on all modern web browsers and devices including Macs, Linux and Windows. Network Designer Build…"
+    },
+    "https://www.boson.com/online-practice-labs/": {
+      "title": "Online Practice Labs",
+      "description": "Shop All Practice Labs Gain Hands-On Experience Gaining hands-on experience is essential in today’s IT industry, for both for certifying and keeping up to date with new technologies. Theory is often…"
+    },
+    "https://www.bugcrowd.com/": {
+      "title": "#1 Crowdsourced Cybersecurity Platform | Bugcrowd",
+      "description": "Bugcrowd teams with elite security researchers to reduce risk & improve security ROI through our bug bounty, pen testing, & vulnerability disclosure programs.",
+      "site": "Bugcrowd"
+    },
+    "https://www.careercup.com/": null,
+    "https://www.cbtnuggets.com/it-training/networking": {
+      "title": "Networking Training for Network Engineering Teams | CBT Nuggets",
+      "description": "Networking training for IT teams: 68 courses covering CCNA, CCNP, Juniper, F5 BIG-IP, wireless, and automation, with completion reporting for managers.",
+      "site": "CBT Nuggets"
+    },
+    "https://www.chingu.io/": {
+      "title": "Chingu"
+    },
+    "https://www.cis.upenn.edu/~cis1210/current/": {
+      "title": "CIS 1210 Fall 2026— Programming Languages and Techniques II (Data Structures and Algorithms)"
+    },
+    "https://www.civo.com/academy": {
+      "title": "Learn Kubernetes Free: Courses, Guides and Demos | Civo Academy",
+      "description": "Free Kubernetes courses from beginner to advanced. Hands-on guides covering setup, pods, networking, storage, RBAC and more. Built by the Civo team.",
+      "site": "Civo"
+    },
+    "https://www.civo.com/learn": {
+      "title": "Civo Learn Cloud Native Tutorials | Civo",
+      "description": "Tutorials and how-to guides for Kubernetes, AI & innovation and cloud native, and Civo services.",
+      "site": "Civo"
+    },
+    "https://www.classcentral.com/": {
+      "title": "Class Central • Find the best courses, wherever they exist.",
+      "description": "Class Central helps learners find the best courses on almost any subject, wherever they exist.",
+      "site": "Class Central"
+    },
+    "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/": null,
+    "https://www.cloudflare.com/learning/network-layer/what-is-a-protocol/": null,
+    "https://www.cloudskillsboost.google/": null,
+    "https://www.cmu.edu/oli/": null,
+    "https://www.codeabbey.com/": {
+      "title": "CodeAbbey - programming problems"
+    },
+    "https://www.codeavengers.com/": null,
+    "https://www.codecademy.com/": {
+      "title": "Learn to Code - for Free | Codecademy",
+      "description": "Learn the technical skills to get the job you want. Join over 50 million people choosing Codecademy to start a new career (or advance in their current one).",
+      "site": "Codecademy"
+    },
+    "https://www.codechef.com/": {
+      "title": "CodeChef | CodeChef: Practical coding for everyone",
+      "description": "CodeChef | CodeChef: Practical coding for everyone"
+    },
+    "https://www.codechef.com/practice/sql-case-studies-topic-wise": {
+      "title": "SQL Practice Queries",
+      "description": "Practice queries on Select, Where, Limit, Order by, Aggregates, Group by, Joins, Sub-queries and Case expressions. Solve over 80 SQL exercises using real life case studies. Write queries in MySQL…"
+    },
+    "https://www.codeconquest.com/coding-quizzes/": {
+      "title": "Coding Quizzes - Code Conquest",
+      "description": "Want to test your knowledge of a specific language or topic? Give our free coding quizzes a try! Each quiz has 10 questions total picked at random from a larger group, and they’re all multiple…",
+      "site": "Code Conquest"
+    },
+    "https://www.codeconquest.com/game/": null,
+    "https://www.codedex.io/": {
+      "title": "Codédex | Start Your Coding Adventure ⋆˙⟡",
+      "description": "Codédex is a new way to learn to code for kids and adults alike. Journey through the fantasy land of Python, HTML, CSS, or JavaScript, earn experience points (XP) to unlock new regions, and collect…",
+      "site": "Codédex"
+    },
+    "https://www.codeforlife.education/rapidrouter/": {
+      "title": "Code for Life - Rapid Router"
+    },
+    "https://www.codeground.org/": {
+      "title": "codeground",
+      "description": "Codeground is a real-time coding website open to those interested in software development and algorithms.",
+      "site": "codeground"
+    },
+    "https://www.codementor.io/projects": {
+      "title": "DevProjects: Learn programming by building projects",
+      "description": "Work on real-world projects to improve your skills and add to your portfolio. Discuss projects, review code, and learn from peers and mentors.",
+      "site": "DevProjects"
+    },
+    "https://www.codermantra.com/quiz/": null,
+    "https://www.codetriage.com/": {
+      "title": "Get Started Contributing to Open Source Projects | CodeTriage",
+      "description": "Discover the easiest way to get started contributing to open source. Over 100,540 devs are helping 10,796 projects with our free, community developed tools"
+    },
+    "https://www.codewars.com/": {
+      "title": "Codewars - Achieve mastery through coding practice and developer mentorship",
+      "description": "A coding practice website for all programming levels – Join a community of over 3 million developers and improve your coding skills in over 55 programming languages!",
+      "site": "Codewars"
+    },
+    "https://www.codingame.com/": {
+      "title": "CodinGame: the arena for engineering agents",
+      "description": "Connect Codex, Claude Code, or your own agent to real CodinGame games. Run, evaluate, iterate, and compete on objective results.",
+      "site": "CodinGame"
+    },
+    "https://www.codingninjas.com/codestudio": null,
+    "https://www.corelan.be/index.php/2009/07/19/exploit-writing-tutorial-part-1-stack-based-overflows/": {
+      "title": "Exploit writing tutorial part 1 : Stack Based Overflows - Corelan | Exploit Development & Vulnerability…",
+      "description": "Last friday (july 17th 2009), somebody (nick)named ‘Crazy_Hacker’ has reported a vulnerability in Easy RM to MP3 Conversion Utility (on XP SP2 En), via packetstormsecurity.org. (see…",
+      "site": "Corelan | Exploit Development & Vulnerability Research"
+    },
+    "https://www.coursera.org/": {
+      "title": "Coursera | Online Courses, Certificates, & Degrees",
+      "description": "Learn job-ready skills with online courses, Professional Certificates, Specializations, and degrees from Google, Meta, Anthropic, DeepLearning.AI, Stanford, and more. Start learning today.",
+      "site": "Coursera"
+    },
+    "https://www.coursera.org/coursera-plus": null,
+    "https://www.coursera.org/specializations/aws-fundamentals": {
+      "title": "AWS Fundamentals",
+      "description": "Offered by Amazon Web Services. This specialization gives current or aspiring IT professionals an overview of the features, benefits, and ... Enroll for free.",
+      "site": "Coursera"
+    },
+    "https://www.cs.cmu.edu/~410/": {
+      "title": "15-410, Operating System Design and Implementation"
+    },
+    "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html": {
+      "title": "Data Structure Visualization"
+    },
+    "https://www.cyberciti.biz/": null,
+    "https://www.cyberseclabs.co.uk/": {
+      "title": "cyberseclabs.co.uk"
+    },
+    "https://www.cybrary.it/": {
+      "title": "Cybersecurity Courses & Cyber Security Training Online | Cybrary",
+      "description": "Online cybersecurity courses and cyber security training for individuals and teams. Cybersecurity classes, AI readiness, certification prep & IT exams to develop skills."
+    },
+    "https://www.cybrary.it/practice-lab/network-segmentation": {
+      "title": "Cybersecurity, IT Courses & Training Catalog - Cybrary",
+      "description": "Cybersecurity & IT courses & training catalog from Cybrary, with all certification preparation, courses & training helping educate individuals, businesses & organizations."
+    },
+    "https://www.datacamp.com/": null,
+    "https://www.dataquest.io/": {
+      "title": "Dataquest: Data Science Courses: Learn 10x Faster",
+      "description": "98% of learners recommend Dataquest for learning Python, R programming, SQL, data engineering, data science, and more.",
+      "site": "Dataquest"
+    },
+    "https://www.designgurus.io/course/grokking-the-coding-interview": {
+      "title": "Grokking the Coding Interview Patterns: 42 Patterns, 500+ Problems",
+      "description": "Stop memorizing LeetCode. Learn the 42 patterns behind most coding interview questions. 500+ problems, 4.6★ from 64K ratings. Start free.",
+      "site": "Design Gurus"
+    },
+    "https://www.designgurus.io/course/grokking-the-object-oriented-design-interview": {
+      "title": "Grokking the Object Oriented Design Interview - OOD & Low Level Design (LLD) Course",
+      "description": "Master object oriented design (OOD) and low level design (LLD) interviews with 22 case studies, 250+ UML diagrams, and working code in Python, Java, and C++.",
+      "site": "Design Gurus"
+    },
+    "https://www.designgurus.io/course/grokking-the-system-design-interview": {
+      "title": "Grokking the System Design Interview: The Original Course",
+      "description": "The original Grokking course by Arslan Ahmad, ex-Meta hiring manager. 188K learners, 4.7★ from 62K ratings. 15+ real design problems. Start free.",
+      "site": "Design Gurus"
+    },
+    "https://www.digitalocean.com/community/": {
+      "title": "Community | DigitalOcean",
+      "description": "Technical tutorials, Q&A, events — This is an inclusive place where developers can find or lend support and discover new ways to contribute to the community."
+    },
+    "https://www.digitalocean.com/community/tutorials": {
+      "title": "Tutorials | DigitalOcean",
+      "description": "Follow along with one of our 8,000+ development and sysadmin tutorials."
+    },
+    "https://www.drivendata.org/competitions/": {
+      "title": "Competitions",
+      "description": "DrivenData hosts data science competitions to build a better world, bringing cutting-edge predictive models to organizations tackling the world's toughest problems.",
+      "site": "DrivenData Competitions"
+    },
+    "https://www.dsahero.com/": {
+      "title": "DSAHero, Learn Data Structures & Algorithms Interactively, Free",
+      "description": "Master data structures and algorithms with 36 lessons, step-by-step visualizers, educational games, and practice challenges. Free, no account, no ads.",
+      "site": "DSAHero"
+    },
+    "https://www.educative.io/": {
+      "title": "Educative: The #1 Tech Interview Prep & Upskilling Platform",
+      "description": "Prep smarter for every interview loop. Practice coding, System Design, and AI mock interviews, and build the AI skills top companies hire for."
+    },
+    "https://www.educative.io/courses/grokking-the-coding-interview": {
+      "title": "Grokking the Coding Interview Patterns in 2027",
+      "description": "The #1 hack for Grokking the Coding Interview. Skip the grind with hands-on prep developed by MAANG engineers. Master 28 coding patterns; unlock thousands of LeetCode problems."
+    },
+    "https://www.educative.io/courses/grokking-the-system-design-interview": {
+      "title": "Grokking System Design Interview 2027: Modern Prep for AI Loops",
+      "description": "A modern approach to Grokking System Design. One course to master distributed systems and scalable architecture patterns. Practice with mock interviews."
+    },
+    "https://www.educative.io/scale-up": null,
+    "https://www.edx.org/": {
+      "title": "edX | Online Courses, Certificates & Degrees from Leading Institutions",
+      "description": "Find the online learning path for you, delivered by world-class institutions like Harvard, Google, Amazon, and more.",
+      "site": "edX"
+    },
+    "https://www.enigmagroup.org/": {
+      "title": "Enigma Group – SEO & Digital Marketing Agency in Amsterdam",
+      "description": "Enigma Group delivers data-driven SEO, PPC, content and digital marketing strategies in Amsterdam to increase visibility, leads and measurable ROI.",
+      "site": "enigmagroup.org"
+    },
+    "https://www.examveda.com/": {
+      "title": "MCQ Questions and Solutions for all Competitive Exams - ExamVeda",
+      "description": "examveda.com is a portal which provide MCQ Questions for all competitive examination such as GK mcq question, competitive english mcq question, arithmetic aptitude mcq question, Data Intpretation, C…"
+    },
+    "https://www.exceptionhunters.com/": {
+      "title": "Free Coding Quizzes and Online Programming Tests | ExceptionHunters",
+      "description": "Practice Python, Java, JavaScript, PHP, SQL, Linux, AWS, Git and Docker with free online tests. Ten questions per round and an explanation for every wrong answer.",
+      "site": "ExceptionHunters"
+    },
+    "https://www.exploit-db.com/": {
+      "title": "OffSec’s Exploit Database Archive",
+      "description": "The Exploit Database - Exploits, Shellcode, 0days, Remote Exploits, Local Exploits, Web Apps, Vulnerability Reports, Security Articles, Tutorials and more."
+    },
+    "https://www.flackbox.com/cisco-ccna-course": {
+      "title": "Cisco CCNA Gold Bootcamp training course - FlackBox",
+      "description": "The highest rated CCNA course online with a stellar 4.8 average from over 90,000 public student reviews. The one course you need to pass your CCNA exam.",
+      "site": "FlackBox"
+    },
+    "https://www.freecodecamp.org/": {
+      "title": "freeCodeCamp.org",
+      "description": "Learn to Code for Free"
+    },
+    "https://www.freecodecamp.org/learn/": {
+      "title": "freeCodeCamp.org",
+      "description": "Learn to Code for Free"
+    },
+    "https://www.freecodecamp.org/news/the-kubernetes-handbook/": {
+      "title": "The Kubernetes Handbook – Learn Kubernetes for Beginners",
+      "description": "Kubernetes is an open-source container orchestration platform that automates the deployment, management, scaling, and networking of containers. It was developed by Google using the Go Programming…",
+      "site": "freeCodeCamp.org"
+    },
+    "https://www.frontendinterviewhandbook.com/": {
+      "title": "Front end interview preparation for busy engineers | The Official Front End Interview Handbook 2026",
+      "description": "Front end interview preparation resources for busy engineers – quiz questions, JavaScript coding questions, algorithms questions, front end system design questions and more. Updated for 2026!"
+    },
+    "https://www.frontendmentor.io/": {
+      "title": "Front-end coding challenges using a real-life workflow | Frontend Mentor",
+      "description": "Build real frontend and full-stack projects from professional designs and product specs, and get feedback on your code. Free to start.",
+      "site": "Front-end coding challenges using a real-life…"
+    },
+    "https://www.frontendpractice.com/projects": {
+      "title": "Frontend Practice | Project Library",
+      "description": "View our collection of projects."
+    },
+    "https://www.futurelearn.com/": null,
+    "https://www.geeksforgeeks.org/": {
+      "title": "GeeksforGeeks",
+      "description": "Your All-in-One Learning Portal. It contains well written, well thought and well explained computer science and programming articles, quizzes and practice/competitive programming/company interview…",
+      "site": "GeeksforGeeks"
+    },
+    "https://www.geeksforgeeks.org/quizzes/": {
+      "title": "GeeksforGeeks | Quiz Hub: Test Your Knowledge",
+      "description": "Your All-in-One Learning Portal. It contains well written, well thought and well explained computer science and programming articles, quizzes and practice/competitive programming/company interview…",
+      "site": "GeeksforGeeks"
+    },
+    "https://www.gnu.org/software/bash/manual/": {
+      "title": "GNU Bash manual - GNU Project - Free Software Foundation"
+    },
+    "https://www.greatfrontend.com/": null,
+    "https://www.guru99.com/": {
+      "title": "Guru99: Free Online Tutorials and Business Software Reviews",
+      "description": "At Guru99, gain access to expertly crafted free tutorials and unbiased business software reviews to enhance your skills and boost your business efficiency.",
+      "site": "Guru99"
+    },
+    "https://www.guvi.in/sqlkata/": {
+      "title": "SQLKata | Practice SQL Problems and Queries Online",
+      "description": "Practice SQL with curated problems from top tech companies. Solve queries, track progress and improve your database skills with SQLKata online.",
+      "site": "HCL GUVI"
+    },
+    "https://www.hacker101.com/": null,
+    "https://www.hackerearth.com/": {
+      "title": "HackerEarth | AI Powered Interviews and Assessments",
+      "description": "Evaluate humans and AI. Assess real-world skills, run AI interviews, engage 10M+ developers, and benchmark AI models, with built-in proctoring."
+    },
+    "https://www.hackerearth.com/practice/codemonk/": {
+      "title": "Codemonk | HackerEarth",
+      "description": "Codemonk is a guided, hands-on learning path through programming and data structures. Clear each track to unlock the next, with optional bonus milestones along the way to earn badges."
+    },
+    "https://www.hackerone.com/start-hacking": null,
+    "https://www.hackerrank.com/": {
+      "title": "HackerRank - Online Coding Tests and Technical Interviews",
+      "description": "HackerRank is the market-leading coding test and interview solution for hiring developers. Start hiring at the pace of innovation!"
+    },
+    "https://www.hackerrank.com/domains/algorithms": {
+      "title": "Solve Algorithms Code Challenges",
+      "description": "The true test of problem solving: when one realizes that time and memory aren't infinite.",
+      "site": "HackerRank"
+    },
+    "https://www.hackerrank.com/domains/sql": {
+      "title": "Solve SQL Code Challenges",
+      "description": "A special-purpose language designed for managing data held in a relational database.",
+      "site": "HackerRank"
+    },
+    "https://www.hackerrank.com/interview/preparation-kit": null,
+    "https://www.hackthebox.com/": {
+      "title": "Cyber Mastery: Community Inspired. Enterprise Trusted. | Hack The Box",
+      "description": "Hack The Box is the leading cyber readiness platform for the agentic era, battle-testing and upskilling both humans & AI agents to enhance organizational cyber resilience."
+    },
+    "https://www.hackthissite.org/": {
+      "title": "HackThisSite",
+      "description": "HackThisSite.org is a free, safe and legal training ground for hackers to test and expand their ethical hacking skills with challenges, CTFs, and more."
+    },
+    "https://www.hellointerview.com/": {
+      "title": "Hello Interview",
+      "description": "Prepare for your software engineering interviews by scheduling a mock interview with a real FAANG interviewer. Get actionable feedback on your performance and improve your interview skills. Master…",
+      "site": "Hello Interview"
+    },
+    "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction": null,
+    "https://www.hiredintech.com/": {
+      "title": "HiredInTech",
+      "description": "A Docsy example site",
+      "site": "Goldydocs"
+    },
+    "https://www.howtoforge.com/": {
+      "title": "Howtoforge Linux Tutorials.",
+      "description": "HowtoForge - Linux Howtos and Tutorials.",
+      "site": "HowtoForge"
+    },
+    "https://www.hyperiondev.com/": {
+      "title": "Hyperion Development",
+      "description": "Accelerate your career with a online coding bootcamp. Learn to code in just 3 - 6 months."
+    },
+    "https://www.ics.uci.edu/~thornton/ics46/": {
+      "title": "ICS 46 Spring 2022"
+    },
+    "https://www.includehelp.com/": {
+      "title": "Includehelp.com - Learn Latest Computer Programming Languages with solved programs, tutorials, aptitude…",
+      "description": "Master programming with expert tutorials on C, C++, Java, Android, Linux, Data Structures, and more. Get interview prep, coding tips, and hands-on examples at IncludeHelp!"
+    },
+    "https://www.indiabix.com/java-programming/questions-and-answers/": {
+      "title": "Java Programming Questions and Answers",
+      "description": "Java Programming questions and answers with explanations are provided for your competitive exams, placement interviews, and entrance tests."
+    },
+    "https://www.infoq.com/": {
+      "title": "InfoQ: Software Development News, Trends & Best Practices - InfoQ",
+      "description": "Helping dev teams adopt new technologies and practices. Written by software engineers. Read by over 1.5 million developers worldwide.",
+      "site": "InfoQ"
+    },
+    "https://www.interviewbit.com/": {
+      "title": "InterviewBit: Coding Interview Questions",
+      "description": "Learn and Practice on almost all coding interview questions asked historically and get referred to the best tech companies",
+      "site": "InterviewBit"
+    },
+    "https://www.interviewbit.com/technical-interview-questions/": {
+      "title": "The Ultimate Guide to Acing Your Technical Interview - InterviewBit",
+      "site": "InterviewBit"
+    },
+    "https://www.interviewbuddy.co/": null,
+    "https://www.interviewcake.com/": {
+      "title": "Programming Interview Questions + Help Getting Job Offers | Interview Cake",
+      "description": "Free practice programming interview questions. Interview Cake helps you prep for interviews to land offers at companies like Google and Meta.",
+      "site": "Interview Cake: Programming Interview Questions and…"
+    },
+    "https://www.interviewproxy.com/": null,
+    "https://www.interviewready.io/": {
+      "title": "InterviewReady | System Design & AI Engineering Courses",
+      "description": "Courses on system design, AI engineering, low level design and behavioural interviews, in one subscription. The first four videos of each course are free.",
+      "site": "InterviewReady"
+    },
+    "https://www.intigriti.com/": {
+      "title": "Leading global bug bounty platform",
+      "description": "See your security through a hacker's eyes. Bug bounty, pentesting, & VDP solutions to defend with the best. Secure your assets with elite ethical hackers.",
+      "site": "Intigriti"
+    },
+    "https://www.java-success.com/": null,
+    "https://www.java2s.com/": {
+      "title": "Programming Tutorials and Source Code Examples",
+      "description": "Programming Tutorials and Source Code Examples"
+    },
+    "https://www.jschallenger.com/": {
+      "title": "JSchallenger",
+      "description": "Free Javascript challenges. Learn Javascript online by solving coding exercises. Javascript for all levels. Solve Javascript tasks from beginner to advanced levels.",
+      "site": "JSCHALLENGER"
+    },
+    "https://www.kaggle.com/learn": {
+      "title": "Learn Python, Data Viz, Pandas & More | Tutorials | Kaggle",
+      "description": "Practical data skills you can apply immediately: that's what you'll learn in these no-cost courses. They're the fastest (and most fun) way to become a data scientist or improve your current skills."
+    },
+    "https://www.katacoda.com/": {
+      "title": "Katacoda - Interactive Learning Platform for Software Engineers",
+      "description": "Learn the latest technologies with our hands-on labs"
+    },
+    "https://www.khanacademy.org/": {
+      "title": "Khan Academy"
+    },
+    "https://www.khanacademy.org/computing": {
+      "title": "Khan Academy"
+    },
+    "https://www.kodable.com/": {
+      "title": "K-5 Coding, Typing & STEM Games for School and Home | Kodable",
+      "description": "Kodable turns coding, typing and STEM into games kids ask to play, with digital citizenship built in. Trusted by over 50% of U.S. elementary schools!"
+    },
+    "https://www.kodeco.com/": {
+      "title": "Kodeco",
+      "description": "Learn iOS and Swift, Android and Kotlin & Dart and Flutter development with the largest and highest-quality catalog of video courses and books on the Internet."
+    },
+    "https://www.kodugamelab.com/": {
+      "title": "Kodu Game Lab",
+      "description": "KoduGameLab",
+      "site": "KoduGameLab"
+    },
+    "https://www.learncpp.com/": {
+      "title": "Learn C++ – Skill up with our free tutorials"
+    },
+    "https://www.learncs.org/": {
+      "title": "Learn C# - Free Interactive C# Tutorial",
+      "description": "learncs.org is a free interactive C# tutorial for people who want to learn C#, fast."
+    },
+    "https://www.learneroo.com/": {
+      "title": "Learn Programming Online - Learneroo",
+      "description": "Learn Java, Algorithms and Web Development through interactive content and challenges. Solve challenges in the browser and Learn by Doing!"
+    },
+    "https://www.learningaboutelectronics.com/Articles/Network-quiz.php": null,
+    "https://www.learnshell.org/": {
+      "title": "Learn Shell - Free Interactive Shell Tutorial",
+      "description": "learnshell.org is a free interactive Shell tutorial for people who want to learn Shell, fast."
+    },
+    "https://www.learnsqlonline.org/": {
+      "title": "Learn SQL - Free Interactive SQL Tutorial",
+      "description": "learnsqlonline.org is a free interactive SQL tutorial for people who want to learn SQL, fast."
+    },
+    "https://www.linkedin.com/learning": {
+      "title": "LinkedIn Learning: Online Training Courses & Skill Building",
+      "description": "Accelerate skills & career development for yourself or your team | Business, AI, tech, & creative skills | Find your LinkedIn Learning plan today.",
+      "site": "LinkedIn Learning: Online Training Courses & Skill…"
+    },
+    "https://www.lintcode.com/": {
+      "title": "LintCode 炼码 - 更高效的学习体验！",
+      "description": "Powerful coding training system. LintCode has the most interview problems covering Google, Facebook, Linkedin, Amazon, Microsoft and so on. We provide Chinese and English versions for coders around…"
+    },
+    "https://www.malware-traffic-analysis.net/training-exercises.html": {
+      "title": "Malware-Traffic-Analysis.net - training exercises"
+    },
+    "https://www.mycodeskills.com/": {
+      "title": "Latest Online Programing Language Test | Mycodeskills",
+      "description": "Mycodeskills is the best platform to test your skills level for the latest technology and programming languages. It includes all the latest programming language quizzes."
+    },
+    "https://www.nand2tetris.org/": null,
+    "https://www.netacad.com/learning-collections/cisco-packet-tracer": {
+      "title": "Cisco Packet Tracer",
+      "description": "Free simulation tool and virtual lab from Cisco Networking Academy. Practice networking, IoT, and cybersecurity, no hardware required. Try it today!"
+    },
+    "https://www.netdevgroup.com/online/courses/networking": {
+      "title": "Networking courses | Network Development Group",
+      "description": "Browse NDG Online networking courses. Hands-on labs for firewalls, network traffic analysis, and network security. Browser-based, no equipment required.",
+      "site": "Network Development Group"
+    },
+    "https://www.networkacademy.io/": {
+      "title": "| NetworkAcademy.IO",
+      "description": "Learn Traditional Networking and Network Automation with our beginner-friendly tutorials and lots of animated examples."
+    },
+    "https://www.networkchuck.com/": {
+      "title": "Network Chuck - Hack Your IT Career",
+      "description": "Whether you want to become a network engineer, a hacker, cloud engineer or just want to know how to get started in IT, you’ve come to the right place.",
+      "site": "Network Chuck"
+    },
+    "https://www.offensive-security.com/": null,
+    "https://www.omnisecu.com/basic-networking/index.php": {
+      "title": "Basic computer networking tutorial lessons, computer networking course, and computer networking concepts…",
+      "description": "Free basic Computer Networking Tutorial Lessons online, Computer Networking Training Course online, Guides and Study Materials"
+    },
+    "https://www.omnisecu.com/tcpip/index.php": {
+      "title": "Free TCP/IP online course, Tutorials, Study materials, Guides, documentation",
+      "description": "Free TCP/IP tutorials, Free TCP/IP online course, Free TCP/IP study materials, Free TCP/IP study guides and documentation"
+    },
+    "https://www.open.edu/openlearn/": null,
+    "https://www.oreilly.com/": {
+      "title": "O'Reilly Media - Technology and Business Training",
+      "description": "Build the skills your teams need. Give them the O'Reilly learning platform and equip them with the resources that drive business outcomes."
+    },
+    "https://www.pathrise.com/": null,
+    "https://www.placementpreparation.io/mcq/": {
+      "title": "Technical (Programming) Multiple Choice Questions (MCQs)",
+      "description": "Explore our extensive collection of multiple choice questions (MCQs) covering a wide range of technical topics in programming and computer science.",
+      "site": "Placement Preparation"
+    },
+    "https://www.pluralsight.com/": {
+      "title": "Tech & IT Learning Platform for Teams",
+      "description": "Trusted by 23,000+ organizations, Pluralsight is the online tech learning platform for building AI, cloud, data, and security skills with courses and labs."
+    },
+    "https://www.practicalnetworking.net/": {
+      "title": "Practical Networking .net",
+      "description": "Networking presented simply, practically, and applicably",
+      "site": "Practical Networking .net"
+    },
+    "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/": {
+      "title": "Subnetting Mastery – Learn to Subnet like a Pro! – Practical Networking .net",
+      "description": "One video series that will take you from knowing nothing about subnetting to being an expert. This is, by far, the greatest subnetting resource on the Internet.",
+      "site": "Practical Networking .net"
+    },
+    "https://www.practice-sql.com/": null,
+    "https://www.practicepython.org/": {
+      "title": "Practice Python"
+    },
+    "https://www.pramp.com/": {
+      "title": "Practice Live Job Interviews - For Free",
+      "description": "We match you the best practice peers and set your interviews together, including real-world interview questions, high-quality video chat, collaborative environment, and peer feedback.",
+      "site": "Pramp"
+    },
+    "https://www.progquiz.com/": {
+      "title": "ProgQuiz - Daily Programming Quizzes & Challenges",
+      "description": "Test your programming skills with daily quizzes in Python, JavaScript, Java, and more. Free interactive coding challenges for beginners and professionals."
+    },
+    "https://www.programiz.com/": {
+      "title": "Programiz: Free Online Compilers & Code Editors for Everyday Use",
+      "description": "Open your browser and start coding with Programiz's free online compilers and text editors. Learn to code including Python, JavaScript, SQL, C, C++ and more..."
+    },
+    "https://www.proprofs.com/quiz-school/topic/networking": {
+      "title": "27 Networking Quizzes with Question & Answers",
+      "description": "Explore our networking quiz to challenge your knowledge and skills in networking concepts. Perfect for enthusiasts looking to improve their understanding!",
+      "site": "ProProfs"
+    },
+    "https://www.proprofs.com/quiz-school/topic/programming": {
+      "title": "24 Programming Quizzes with Question & Answers",
+      "description": "Computer programming is the science and application of computer languages to create computer programs. A computer program could be a video game, complex math program",
+      "site": "ProProfs"
+    },
+    "https://www.pskills.org/": {
+      "title": "Online Test - Programming Skills",
+      "description": "Programming Skills Provide you to more than hundred online tests set in different programming language like (c, java, .net, php and html) and aptitude with Explanations. Here many FAQ,s and…"
+    },
+    "https://www.pulumi.com/dev/tutorials/": {
+      "title": "Pulumi Tutorials | Pulumi Tutorials",
+      "description": "Hands-on guides designed to help you get spun up on core concepts, learn best practices, and tackle real-world scenarios.",
+      "site": "Pulumi"
+    },
+    "https://www.qwiklabs.com/": null,
+    "https://www.rangeforce.com/": {
+      "title": "RangeForce Cloud-Based Cyber Range | Cybersecurity Training",
+      "description": "A cloud-based cyber range and solo labs to empower SOCs and threat hunters with soft and technical skills."
+    },
+    "https://www.redblobgames.com/pathfinding/a-star/introduction.html": {
+      "title": "Red Blob Games: Introduction to the A* Algorithm",
+      "description": "Interactive tutorial for A*, Dijkstra's Algorithm, and other pathfinding algorithms",
+      "site": "Red Blob Games"
+    },
+    "https://www.root-me.org/": null,
+    "https://www.root-me.org/?lang=en": null,
+    "https://www.roppers.org/courses/ctf": {
+      "title": "Capture the Flag Bootcamp",
+      "description": "Everything A Beginner Needs to Compete in and Enjoy CTFs",
+      "site": "Roppers Academy"
+    },
+    "https://www.roppers.org/courses/security": {
+      "title": "Security Fundamentals",
+      "description": "Our introduction to Cyber Security theory and practice for beginners. While some examples are technical, the only recommended prerequisite is our Computing Fundamentals course.",
+      "site": "Roppers Academy"
+    },
+    "https://www.sanfoundry.com/": {
+      "title": "MCQs, Practice Tests & Free Certifications - Sanfoundry",
+      "description": "Explore 1 million+ MCQs, free practice tests, certifications and learning resources across engineering, programming, science and school subjects.",
+      "site": "Sanfoundry"
+    },
+    "https://www.sans.org/cyber-ranges/": {
+      "title": "SANS Cyber Ranges",
+      "description": "SANS Cyber Ranges focus on the practical application and assessment of cybersecurity training. The ranges enable you and your team to apply skills you’ve learned in a curated and isolated…",
+      "site": "SANS Institute"
+    },
+    "https://www.scaler.com/topics/": {
+      "title": "Scaler Topics - Technopedia for Your Mastermind",
+      "description": "Scaler Topics offers free certificate courses for all programming languages like Java, Python, C, C++, DSA etc. Learn from top MAANG experts and level up your skills. Explore now",
+      "site": "Scaler Topics"
+    },
+    "https://www.scaler.com/topics/sql/": {
+      "title": "SQL Tutorial - Scaler Topics",
+      "description": "Basic to advanced SQL tutorial for programmers. Learn SQL with step-by-step guide along with applications and example programs by Scaler Topics.",
+      "site": "Scaler Topics"
+    },
+    "https://www.simplilearn.com/cloud-computing-training": null,
+    "https://www.sitepoint.com/": {
+      "title": "SitePoint — Learn HTML, CSS, JavaScript, PHP, Ruby & Responsive Design",
+      "description": "Learn Web Design & Development with SitePoint tutorials, courses and books - HTML5, CSS3, JavaScript, PHP, mobile app development, Responsive Web Design"
+    },
+    "https://www.skillshare.com/": null,
+    "https://www.smashingmagazine.com/": {
+      "title": "Smashing Magazine — For Web Designers And Developers",
+      "description": "Magazine on CSS, JavaScript, front-end, accessibility, UX and design. For developers, designers and front-end engineers.",
+      "site": "Smashing Magazine"
+    },
+    "https://www.sololearn.com/": null,
+    "https://www.solviyo.com/quizzes/": {
+      "title": "Programming Quizzes - Test Your Coding Skills - Solviyo",
+      "description": "Challenge yourself with interactive programming quizzes. Test your Python, JavaScript, Java, C++, Go, Kotlin, HTML and other coding skills at Solviyo.",
+      "site": "Solviyo"
+    },
+    "https://www.spoj.com/": null,
+    "https://www.springboard.com/": {
+      "title": "Springboard: Online Learning with Experts to Launch Your New Career",
+      "description": "Our flexible online programs with personalized mentorship and career coaching give you the confidence to build skills through real-world projects and get hired—guaranteed. Learn cybersecurity, data…"
+    },
+    "https://www.sql-practice.online/": {
+      "title": "SQL Practice Online — Free Interactive SQL Editor",
+      "description": "Practice SQL with native SQLite and PostgreSQL execution, MySQL and SQL Server compatibility labs, and guided Oracle exercises and instant feedback.",
+      "site": "SQL Practice Online"
+    },
+    "https://www.sqlhabit.com/": {
+      "title": "Practical SQL course for Marketers, Product Managers and Data Analysts",
+      "description": "Learn how to apply SQL and data to run a modern Internet company."
+    },
+    "https://www.sqlnoir.com/": null,
+    "https://www.sqlpractice.in/": {
+      "title": "Free Online SQL Compiler - SQL Practice Online Platform",
+      "description": "Solve SQL interview questions using our powerful Online SQL Compiler. The best Compiler SQL Online tool to SQL Practice query compiler tasks for TCS & Infosys prep."
+    },
+    "https://www.sqlteaching.com/": {
+      "title": "SQL Teaching",
+      "description": "The easiest way to learn SQL",
+      "site": "SQL Teaching"
+    },
+    "https://www.stratascratch.com/": {
+      "title": "Data Science & AI Interview Prep | StrataScratch",
+      "description": "Prepare for Data Scientist, ML Engineer, and AI Engineer interviews with 1000+ real questions, AI mock interviews, and take-home projects from Google, Meta, Amazon & more.",
+      "site": "StrataScratch"
+    },
+    "https://www.structy.net/": {
+      "title": "Structy - Learn data structures and algorithms, efficiently.",
+      "description": "Structy is the best platform for learning data structures and algorithms. Learn all the topics required for technical interviews through a strong sense of progression with Structy."
+    },
+    "https://www.subnetting.net/Subnetting.aspx?mode=practice": {
+      "title": "subnetting.net - Subnet Questions and Answers",
+      "description": "A wide range of subnetting practice questions designed to help you ace the subnetting portion of the CCNA or any other network exam."
+    },
+    "https://www.teamblind.com/post/New-Year-Gift---A-List-of-75-LeetCode-Questions-to-Get-Your-Interview-Ready": null,
+    "https://www.techbeamers.com/python-quiz/": {
+      "title": "Python Quiz Series for Beginners",
+      "description": "Python quizzes for freshers as well as beginners with basic, and advanced topics e.g. functions, classes & objects, file handling, data analysis…",
+      "site": "TechBeamers"
+    },
+    "https://www.techinterviewhandbook.org/": {
+      "title": "Technical Interview Guide for Busy Engineers | Tech Interview Handbook",
+      "description": "Free curated interview preparation materials for busy people"
+    },
+    "https://www.techinterviewhandbook.org/grind75/": {
+      "title": "Grind 75 - A better Blind 75 you can customize, by the author of Blind 75",
+      "description": "Grind 75 is a better version of Blind 75 which goes beyond 75 questions. You can customize the available time you have, difficulty, topics, etc. The possibilities are endless."
+    },
+    "https://www.tecmint.com/": {
+      "title": "TecMint: Linux Howtos, Tutorials & Guides",
+      "description": "TecMint is the largest free Linux resource on the web, covering tutorials, commands, tools, and guides for sysadmins, DevOps engineers, and Linux beginners.",
+      "site": "Home"
+    },
+    "https://www.theodinproject.com/": {
+      "title": "Your Career in Web Development Starts Here | The Odin Project",
+      "description": "The Odin Project empowers aspiring web developers to learn together for free"
+    },
+    "https://www.theodinproject.com/paths/full-stack-javascript": {
+      "title": "Full Stack JavaScript | The Odin Project",
+      "description": "The Odin Project empowers aspiring web developers to learn together for free"
+    },
+    "https://www.thinkful.com/": null,
+    "https://www.topcoder.com/": {
+      "title": "Home | Topcoder"
+    },
+    "https://www.topcoder.com/community/data-science/data-science-tutorials/": null,
+    "https://www.traversymedia.com/": {
+      "title": "Project-Based Web Development Courses | Traversy Media",
+      "description": "Learn web development by building real projects with Brad Traversy. Explore practical courses in HTML, CSS, JavaScript, React, Node.js, Python, PHP, and more."
+    },
+    "https://www.tutorialride.com/": {
+      "title": "TutorialRide — Tutorials, Interview Questions & Online Tests",
+      "description": "Tutorials, Interview questions, MCQs, aptitude, reasoning and online tests across 50+ technologies for IT students and professionals.",
+      "site": "TutorialRide"
+    },
+    "https://www.tutorialspoint.com/java/java_online_quiz.htm": {
+      "title": "Java Online Quiz",
+      "description": "Following quiz provides Multiple Choice Questions (MCQs) related to Core Java. You will have to read all the given answers and click over the correct answer. If you are not sure about the answer…"
+    },
+    "https://www.tutorialspoint.com/unix/index.htm": {
+      "title": "Linux/Unix Tutorial",
+      "description": "This Linux tutorial has been written to somplify the Linux learning for the beginners to advanced Linux Enthusiasts, Linux System Administrators, Bash Shell Script Programmers and other tech…"
+    },
+    "https://www.tutorialsteacher.com/": {
+      "title": "TutorialsTeacher - Learn, Practice and Master Technologies",
+      "description": "Learn, Practice and Master Technologies with step-by-step tutorials on tutorialsteacher.com. From programming languages to web development and beyond, our comprehensive guides cater to all skill…"
+    },
+    "https://www.twilio.com/quest": null,
+    "https://www.tynker.com/": {
+      "title": "Coding For Kids, Kids Online Coding Classes & Games | Tynker",
+      "description": "Tynker makes it fun and easy to learn computer programming. Get started today with Tynker's easy-to-learn, visual programming course designed for young learners in 4th through 8th grades.",
+      "site": "Tynker.com"
+    },
+    "https://www.udacity.com/": {
+      "title": "Learn the Latest Tech Skills; Advance Your Career | Udacity",
+      "description": "Learn online and advance your career with courses in programming, data science, artificial intelligence, digital marketing, and more. Gain in-demand technical skills. Join today!"
+    },
+    "https://www.udemy.com/": null,
+    "https://www.vetboss.com/": {
+      "title": "VetBoss | IT School For Eligible Veterans",
+      "description": "VetBoss empowers veterans with expert training, certification prep, and real-world opportunities to launch successful careers in the tech industry.",
+      "site": "VetBoss"
+    },
+    "https://www.vulnhub.com/": {
+      "title": "Vulnerable By Design ~ VulnHub",
+      "description": "VulnHub provides materials allowing anyone to gain practical hands-on experience with digital security, computer applications and network administration tasks."
+    },
+    "https://www.w3resource.com/quizzes/": {
+      "title": "Online Quizzes - w3resource",
+      "description": "Online Quizzes: Test your skills on Adobe, Android, Angular, Autocad, Autodesk, Aws, Bash , C#, C++, C programming-language, CSS, Cybersecurity, Django, Dotnet framework, Eclipse, Git ,Google,…",
+      "site": "w3resource"
+    },
+    "https://www.w3schools.com/quiztest/": null,
+    "https://www.w3schools.com/sql/": null,
+    "https://www.wechall.net/": {
+      "title": "[WeChall] About WeChall",
+      "description": "Overview of hacking challenge and problem solving sites. - wechall"
+    },
+    "https://www.whizlabs.com/": {
+      "title": "Whizlabs | Cloud Certification Training and Practice Tests",
+      "description": "Prepare for AWS, Azure, Google Cloud, DevOps and AI certifications with Whizlabs practice tests, video courses, hands-on labs and live cloud sandboxes.",
+      "site": "Whizlabs"
+    },
+    "https://www.wireshark.org/resources": {
+      "title": "Wireshark • Go Deep | Wireshark • Resources Page",
+      "description": "Wireshark: The world's most popular network protocol analyzer",
+      "site": "Wireshark"
+    },
+    "https://www.youtube.com/@ByteByteGo": null,
+    "https://www.youtube.com/@davidbombal": null,
+    "https://www.youtube.com/@hnasr": null,
+    "https://www.youtube.com/@JeremysITLab": null,
+    "https://www.youtube.com/@WireSharkFest": null,
+    "https://www.youtube.com/channel/UCHN1aYRP473xX6Z13H_mxMQ": null,
+    "https://www.youtube.com/channel/UCMNkvKnD3mo3Jj9eTwJllWw": null,
+    "https://www.youtube.com/playlist?list=PLMCXHnjXnTnvo6alSjVkgxV-VH6EPyvoX": null,
+    "https://www.youtube.com/user/mycodeschool": null,
+    "https://www.youtube.com/user/purpongie": null,
+    "https://www.youtube.com/user/tusharroy2525": null,
+    "https://www.zachtronics.com/exapunks/": {
+      "title": "Zachtronics | EXAPUNKS"
+    },
+    "https://www.zachtronics.com/opus-magnum/": {
+      "title": "Zachtronics | Opus Magnum"
+    },
+    "https://www.zachtronics.com/shenzhen-io/": {
+      "title": "Zachtronics | SHENZHEN I/O"
+    },
+    "https://www.zachtronics.com/spacechem/": {
+      "title": "Zachtronics | SpaceChem"
+    },
+    "https://www.zachtronics.com/tis-100/": {
+      "title": "Zachtronics | TIS-100"
+    },
+    "https://www3.cs.stonybrook.edu/~skiena/373/videos/": {
+      "title": "Skiena's Algorithms"
+    },
+    "https://xss-game.appspot.com/": {
+      "title": "XSS game"
+    }
+  }
+}

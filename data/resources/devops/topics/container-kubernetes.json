@@ -1,0 +1,182 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 20,
+  "name": "Container & Kubernetes",
+  "resources": [
+    {
+      "name": "KubeAcademy",
+      "url": "https://kube.academy/",
+      "description": "Free Kubernetes and cloud-native tutorials.",
+      "summary": "KubeAcademy offered courses on Kubernetes and the wider cloud-native ecosystem. Its material was aimed at developers and operators learning how containerized applications are organized and managed in clusters. The availability of the original lessons and labs could not be confirmed.",
+      "price": "free"
+    },
+    {
+      "name": "Katacoda",
+      "url": "https://www.katacoda.com/",
+      "description": "Interactive learning for DevOps, Kubernetes, and cloud.",
+      "summary": "Katacoda offered interactive DevOps scenarios in a browser terminal, with guided steps and temporary environments for exploring tools such as Docker and Kubernetes. The public platform has closed. Its original scenarios are no longer available at this address.",
+      "price": "free"
+    },
+    {
+      "name": "Docker Curriculum",
+      "url": "https://docker-curriculum.com/",
+      "description": "Step-by-step Docker tutorial for beginners.",
+      "summary": "Docker Curriculum guides beginners through building and running containerized applications. The tutorial covers images, Dockerfiles, Compose, multi-container projects, and deployment, giving each concept a concrete role in a working app. Follow the steps to understand how containers fit together, then adapt the project to your own experiments.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes by Example",
+      "url": "https://kubernetesbyexample.com/",
+      "description": "Hands-on Kubernetes tutorial with examples.",
+      "summary": "Kubernetes by Example originally taught cluster concepts through small, practical demonstrations. The link now opens the Red Hat Developer portal, where Kubernetes material appears alongside broader developer content. It no longer takes readers directly to the original sequence of examples.",
+      "price": "free"
+    },
+    {
+      "name": "Play with Docker Classroom",
+      "url": "https://training.play-with-docker.com/",
+      "description": "Official Docker training labs.",
+      "summary": "Play with Docker Classroom provides labs and tutorials in an online Docker environment. Sysadmins, IT professionals, and developers can follow exercises that build container skills through direct use of Docker. The hosted classroom is useful when you want guided practice without preparing a local environment first.",
+      "price": "free"
+    },
+    {
+      "name": "KubeLearn",
+      "url": "https://kubelearn.io/",
+      "description": "Free Kubernetes learning platform.",
+      "summary": "KubeLearn was intended as an introduction to Kubernetes for learners moving from containers to cluster management. Its focus was understanding the concepts behind deploying and operating containerized workloads. The original learning site could not be reached at this address.",
+      "price": "free"
+    },
+    {
+      "name": "Dcos Academy",
+      "url": "https://dcos.io/learning/",
+      "description": "Container orchestration training.",
+      "summary": "The DC/OS learning page collects documentation, community resources and support for people working with the distributed operating system. It provides background for exploring container orchestration and cluster management. The original academy course is no longer clearly identified on the linked page.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Docs - Tutorials",
+      "url": "https://kubernetes.io/docs/tutorials/",
+      "description": "Official Kubernetes interactive tutorials for beginners and advanced users.",
+      "summary": "The Kubernetes documentation’s Tutorials section organizes walkthroughs around goals, such as deploying applications and exploring cluster features. Each tutorial explains the steps and links to concepts needed along the way. It is a useful companion for learners who want authoritative instructions grounded in the Kubernetes project.",
+      "price": "free"
+    },
+    {
+      "name": "Killer.sh",
+      "url": "https://killer.sh/",
+      "description": "CKA/CKS exam simulator with realistic Kubernetes challenges.",
+      "summary": "Killer.sh provides practical simulators for Kubernetes certifications including CKA, CKAD, and CKS, followed by detailed solutions. Candidates work under exam-like conditions, practice kubectl workflows, and review where they lost time or made mistakes. It is designed for people who already know Kubernetes and are preparing for certification.",
+      "price": "paid"
+    },
+    {
+      "name": "KodeKloud",
+      "url": "https://kodekloud.com/",
+      "description": "Hands-on Kubernetes and DevOps courses with lab environments.",
+      "summary": "KodeKloud pairs guided video courses with interactive labs across DevOps, Kubernetes, cloud, and related technologies. Learners watch a concept, then apply it in a temporary environment instead of relying on passive study alone. The course catalog serves students and working engineers preparing for technical roles or certifications.",
+      "price": "freemium"
+    },
+    {
+      "name": "Docker Curriculum",
+      "url": "https://docker-curriculum.com/",
+      "description": "Step-by-step Docker tutorial from basics to production deployment.",
+      "summary": "Docker Curriculum guides beginners through building and running containerized applications. The tutorial covers images, Dockerfiles, Compose, multi-container projects, and deployment, giving each concept a concrete role in a working app. Follow the steps to understand how containers fit together, then adapt the project to your own experiments.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes The Hard Way",
+      "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way",
+      "description": "Tutorial that walks you through setting up Kubernetes manually to learn each component deeply.",
+      "summary": "Kubernetes The Hard Way is a GitHub-hosted tutorial that walks learners through bootstrapping a Kubernetes cluster manually, without setup scripts. By assembling components step by step, readers gain a deeper understanding of cluster architecture and dependencies. It is intended for technically experienced learners who already know Linux and want internals-level context.",
+      "price": "free"
+    },
+    {
+      "name": "Killercoda",
+      "url": "https://killercoda.com/",
+      "description": "Interactive browser-based environments for practicing Kubernetes Linux and DevOps scenarios.",
+      "summary": "Killercoda offers browser-based environments for practicing Linux, Kubernetes, and DevOps through guided scenarios. Learners follow instructions in a temporary terminal, try commands, and use the scenario outcome to check their understanding. It is a practical option for exploring tools without provisioning a full local lab.",
+      "price": "freemium"
+    },
+    {
+      "name": "Kubernetes Katas",
+      "url": "https://github.com/eficode-academy/kubernetes-katas",
+      "description": "Collection of hands-on Kubernetes exercises for learning by doing in a practical way.",
+      "summary": "Kubernetes Katas collects focused exercises that encourage deliberate practice with Kubernetes concepts. Developers and operators can work through a prompt in a cluster, make changes, and observe how resources behave. The repository format makes it easy to repeat an exercise or use the tasks in a team learning session.",
+      "price": "free"
+    },
+    {
+      "name": "CKAD Exercises",
+      "url": "https://github.com/dgkanatsios/CKAD-exercises",
+      "description": "Practice exercises for the Certified Kubernetes Application Developer exam.",
+      "summary": "CKAD Exercises is a repository of Kubernetes application development tasks aligned with the Certified Kubernetes Application Developer exam. Learners practice creating and managing common application resources, then use the prompts to identify gaps in their workflow. It is useful for self-study alongside access to a Kubernetes cluster.",
+      "price": "free"
+    },
+    {
+      "name": "Docker Get Started",
+      "url": "https://docs.docker.com/get-started/",
+      "description": "Official Docker documentation with beginner tutorials and hands-on learning guides.",
+      "summary": "Docker Learn is Docker’s official collection of learning paths, videos, and hands-on guides. Learners can build foundational knowledge and then follow browser-based terminal exercises that apply Docker concepts directly. The material provides a current starting point for developers who want instruction from Docker’s documentation team.",
+      "price": "free"
+    },
+    {
+      "name": "DockerLabs",
+      "url": "https://dockerlabs.collabnix.com/",
+      "description": "Open-source collection of Docker and Kubernetes lab exercises for all skill levels.",
+      "summary": "DockerLabs is an open learning collection of hands-on Docker and Kubernetes labs, ranging from first-container tasks to more advanced infrastructure topics. Learners run exercises using Docker tools and follow community-maintained instructions. It suits newcomers and practitioners seeking practical labs, with local environment requirements varying by exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Collabnix",
+      "url": "https://collabnix.com/",
+      "description": "Community platform with Docker Kubernetes and DevOps tutorials and workshops.",
+      "summary": "Collabnix is a community learning site publishing Docker, Kubernetes, and DevOps tutorials, cheatsheets, workshops, and related resources. Learners browse practical guides and join community channels to explore cloud-native tools. It serves engineers who want applied reference material and peer learning, rather than a single formal course sequence.",
+      "price": "free"
+    },
+    {
+      "name": "CNCF Landscape",
+      "url": "https://landscape.cncf.io/",
+      "description": "Interactive map of cloud-native projects and tools in the Kubernetes ecosystem.",
+      "summary": "The CNCF Cloud Native Landscape is an interactive map of projects and products, organized into categories across the cloud-native ecosystem. Explore a category to see how tools relate to areas such as orchestration, observability, and storage. It helps developers and operators orient themselves in a crowded technology space.",
+      "price": "free"
+    },
+    {
+      "name": "Civo Learn",
+      "url": "https://www.civo.com/learn",
+      "description": "Free Kubernetes tutorials and guides from the Civo managed Kubernetes community.",
+      "summary": "Civo Learn publishes tutorials and how-to guides across Kubernetes, cloud-native tools, AI topics, and Civo services. Learners follow articles and practical walkthroughs to understand concepts or complete platform-related tasks. It is useful to developers and operators exploring cloud-native deployment, with some material tied to Civo products.",
+      "price": "free"
+    },
+    {
+      "name": "The Kubernetes Handbook",
+      "url": "https://www.freecodecamp.org/news/the-kubernetes-handbook/",
+      "description": "Comprehensive beginner guide to Kubernetes concepts deployment and operations.",
+      "summary": "The Kubernetes Handbook is a beginner-oriented guide explaining Kubernetes concepts, container orchestration, and operational foundations. Learners read a structured article with examples that introduce the platform and its core components. It suits newcomers seeking a conceptual overview before moving on to hands-on labs and official documentation.",
+      "price": "free"
+    },
+    {
+      "name": "Kubectl Cheat Sheet",
+      "url": "https://kubernetes.io/docs/reference/kubectl/cheatsheet/",
+      "description": "Quick reference of commonly used kubectl commands for managing Kubernetes clusters.",
+      "summary": "Kubernetes’ kubectl Quick Reference collects command examples for common cluster tasks, including shell completion and resource management. Operators can look up syntax while inspecting or changing resources and contexts. It is a practical companion at the terminal once a learner has basic familiarity with Kubernetes and kubectl.",
+      "price": "free"
+    },
+    {
+      "name": "Carpentries – Reproducible Environments with Containers",
+      "url": "https://carpentries-incubator.github.io/docker-introduction/",
+      "description": "A hands-on workshop on packaging reproducible computing environments using Podman or Docker.",
+      "summary": "Set up a container runtime on your laptop, run a prebuilt image and package an environment that someone else can reproduce. The exercises use Podman as the main example and discuss Docker alternatives. This workshop suits developers who want to share a project with its dependencies intact.",
+      "price": "free"
+    },
+    {
+      "name": "Amazon EKS Workshop",
+      "url": "https://eksworkshop.com/",
+      "description": "Practical labs for deploying Kubernetes workloads and managing clusters on Amazon EKS.",
+      "summary": "Use a sample application to explore how Kubernetes workloads run on Amazon EKS. The workshop guides you through deploying services and investigating how a cluster handles networking and scaling. The lessons are free to read, but running resources in your own AWS account can incur charges.",
+      "price": "free"
+    },
+    {
+      "name": "LearnKube Kubernetes Training",
+      "url": "https://learnkube.com/training",
+      "description": "Instructor-led Kubernetes workshops with practical cluster deployment exercises.",
+      "summary": "LearnKube offers instructor-led Kubernetes training and workshops focused on deploying and operating containerized applications. Participants work through practical cluster exercises and learn how Kubernetes components fit together in real deployments. It is aimed at developers and platform teams seeking guided instruction.  courses are paid and scheduled offerings can vary.",
+      "price": "paid"
+    }
+  ]
+}

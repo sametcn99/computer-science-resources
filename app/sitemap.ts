@@ -1,0 +1,11 @@
+import type { MetadataRoute } from 'next'
+import { pages, all } from './catalog'
+import { origin, resourcePath } from './shared'
+export default function sitemap(): MetadataRoute.Sitemap {
+  const collections = [...pages]
+    .filter(
+      ([path, { collection: c, canonical }]) => path === canonical && !c.saved && c.rows.length
+    )
+    .map(([path]) => ({ url: origin + path }))
+  return collections.concat(all.map((row) => ({ url: origin + resourcePath(row) })))
+}

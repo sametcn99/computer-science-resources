@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 30,
+  "name": "Cloud Platforms",
+  "resources": [
+    {
+      "name": "AWS Free Tier",
+      "url": "https://aws.amazon.com/free/",
+      "description": "Free cloud computing resources from Amazon.",
+      "summary": "AWS Free Tier lets new and existing users explore selected AWS services within free usage allowances. A learner might launch a small virtual machine, store test files, or try a managed service while tracking consumption in the billing console. It offers a hands on way to understand cloud basics, with limits varying by service and account.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Free",
+      "url": "https://cloud.google.com/free",
+      "description": "Free Google Cloud computing credits.",
+      "summary": "Google Cloud’s free offering combines introductory credits for eligible new customers with selected services that have free usage limits. Learners can deploy a small application, store data, or test cloud tools while learning the platform. It is useful for practical exploration, but projects should be monitored so usage stays within current allowances.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Free",
+      "url": "https://azure.microsoft.com/en-us/free/",
+      "description": "Free Azure cloud computing credits.",
+      "summary": "Azure’s free account options provide a starting point for exploring Microsoft cloud services and setting up a development environment. Learners can use linked documentation to create resources and experiment with application hosting or data services. The account page now emphasizes purchase options, so review the current eligibility and billing conditions before beginning.",
+      "price": "free"
+    },
+    {
+      "name": "QwikLabs",
+      "url": "https://www.qwiklabs.com/",
+      "description": "Hands-on labs for Google Cloud, AWS, and Kubernetes.",
+      "summary": "The Qwiklabs address now opens Google Skills. Its cloud labs give you a temporary environment and a sequence of tasks to complete against a running service. The format lets you try a configuration, inspect its effect and finish the exercise without maintaining your own cloud project.",
+      "price": "freemium"
+    },
+    {
+      "name": "Cloud Academy",
+      "url": "https://cloudacademy.com/",
+      "description": "Cloud computing training and labs.",
+      "summary": "Cloud Academy offered cloud training through courses, hands-on labs and certification preparation. This link now opens the QA learning platform’s sign-in screen. Course access depends on the account, and the public page does not show which earlier Cloud Academy labs are available.",
+      "price": "paid"
+    },
+    {
+      "name": "A Cloud Guru",
+      "url": "https://acloudguru.com/",
+      "description": "Cloud certification training courses.",
+      "summary": "A Cloud Guru content is now part of Pluralsight’s cloud learning catalog, including courses, certification paths, and skills assessments. Learners can follow an AWS, Azure, or other cloud path and use practice exams to check readiness. It is aimed at IT professionals who want structured preparation for cloud roles and credentials.",
+      "price": "paid"
+    },
+    {
+      "name": "AWS Skill Builder",
+      "url": "https://explore.skillbuilder.aws/",
+      "description": "Free AWS training with digital courses and hands-on lab exercises.",
+      "summary": "AWS Skill Builder is the official learning center for AWS courses, certification preparation, and hands-on labs. Follow an expert led course to understand a service, then practice cloud operations in available lab environments. It serves newcomers learning AWS fundamentals as well as practitioners preparing for a specialized service role or certification.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Skills Boost",
+      "url": "https://www.cloudskillsboost.google/",
+      "description": "Hands-on labs and quests for Google Cloud Platform services.",
+      "summary": "Google Cloud Skills Boost now leads to Google Skills. Its learning paths combine short courses with guided exercises using Google Cloud services. You can follow a path for a particular role or use a lab to practice a single task, such as organizing data in a cloud project.",
+      "price": "freemium"
+    },
+    {
+      "name": "Azure Learn Modules",
+      "url": "https://learn.microsoft.com/en-us/training/",
+      "description": "Interactive Azure learning paths with sandbox environments.",
+      "summary": "Microsoft Learn’s training area organizes Azure material into interactive modules and role based learning paths. Learners read short sections, complete knowledge checks, and can practice in a sandbox when one is included. It is useful for both newcomers and experienced IT staff who want official training paced around their schedule.",
+      "price": "free"
+    },
+    {
+      "name": "Whizlabs",
+      "url": "https://www.whizlabs.com/",
+      "description": "Cloud certification prep with practice tests and hands-on labs.",
+      "summary": "Whizlabs combines certification practice tests, video courses, hands-on labs, and cloud sandboxes for AWS, Azure, Google Cloud, DevOps, and security. A candidate can review an exam objective, test recall, then practice a related configuration. It suits learners who want varied preparation formats for technical certifications.",
+      "price": "paid"
+    },
+    {
+      "name": "A Cloud Guru",
+      "url": "https://acloudguru.com/",
+      "description": "Cloud certification courses for AWS, Azure, and GCP with hands-on labs.",
+      "summary": "A Cloud Guru content is now part of Pluralsight’s cloud learning catalog, including courses, certification paths, and skills assessments. Learners can follow an AWS, Azure, or other cloud path and use practice exams to check readiness. It is aimed at IT professionals who want structured preparation for cloud roles and credentials.",
+      "price": "paid"
+    },
+    {
+      "name": "AWS Getting Started",
+      "url": "https://aws.amazon.com/getting-started/",
+      "description": "Official AWS guides and tutorials for beginners starting with cloud services.",
+      "summary": "AWS Getting Started collects official guides for understanding cloud basics and launching an initial application on AWS. Follow a guide to create resources, learn core services, and use technical documentation as the project grows. It is a practical starting point for developers and students who want to move from cloud concepts to a first deployment.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Workshops",
+      "url": "https://awsworkshops.com/",
+      "description": "Curated collection of hands-on AWS workshops covering various services and use cases.",
+      "summary": "AWS Workshops was a directory of guided projects demonstrating how AWS services work together. The address now opens a domain sale listing. The workshop instructions and sample projects that learners previously used to follow along are no longer available there.",
+      "price": "free"
+    },
+    {
+      "name": "AWS re:Post",
+      "url": "https://repost.aws/",
+      "description": "Community-driven Q&A platform for AWS knowledge sharing and troubleshooting.",
+      "summary": "AWS re:Post is a community forum for questions, technical articles, and AWS knowledge center material. Search for a service issue, compare expert reviewed answers, or ask about an architecture choice while working on a cloud project. It complements official training for developers and administrators troubleshooting real AWS deployments.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected",
+      "url": "https://aws.amazon.com/architecture/well-architected/",
+      "description": "Framework and tools for building secure reliable and efficient AWS workloads.",
+      "summary": "The AWS Well-Architected Framework helps teams examine workloads through pillars such as security, reliability, operations, and cost. Use its questions and tools to review an architecture, identify risks, and prioritize improvements. It is useful for developers and operators who need a repeatable way to assess applications built on AWS.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Documentation",
+      "url": "https://cloud.google.com/docs",
+      "description": "Official Google Cloud documentation with quickstarts guides and tutorials.",
+      "summary": "Google Cloud Documentation provides official product guides, tutorials, and quickstarts for Google Cloud services. A developer can follow a Cloud Run or storage quickstart, then consult the reference documentation while configuring a real project. It serves learners at every level who need accurate, service specific instructions and troubleshooting material.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Training",
+      "url": "https://cloud.google.com/training",
+      "description": "Official Google Cloud training courses and learning paths for all skill levels.",
+      "summary": "Google Cloud Training points learners to Google Skills for courses and hands on activities across cloud services. Follow a guided task to configure a resource or explore an AI and data workflow, then continue into a learning path. It suits developers and administrators who want practical, vendor specific experience with Google Cloud.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/",
+      "description": "Microsoft's learning platform with interactive modules for Azure and cloud skills.",
+      "summary": "Microsoft Learn is the official source for Microsoft product documentation, training modules, and role based learning paths. An Azure learner can work through a module, complete a knowledge check, and use linked guidance while trying a service. It serves students, developers, and IT professionals who need authoritative material for Microsoft technologies.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Code Samples",
+      "url": "https://azure.microsoft.com/en-us/resources/samples/",
+      "description": "Code samples and example projects demonstrating Azure services and integrations.",
+      "summary": "Microsoft Learn’s sample browser collects example code for products such as Azure and .NET. Developers can search by product, inspect a working project, and adapt its patterns when building an integration or feature. It is a practical companion to documentation for people who learn best from code they can run and modify.",
+      "price": "free"
+    },
+    {
+      "name": "DigitalOcean Community",
+      "url": "https://www.digitalocean.com/community/",
+      "description": "Free tutorials and guides covering cloud computing Linux and deployment topics.",
+      "summary": "DigitalOcean Community combines technical tutorials, Q&A, and community articles on Linux, deployment, and cloud infrastructure. Follow a guide to configure a server or database, or use community discussions to investigate a deployment issue. It is useful for developers and administrators looking for practical infrastructure advice.",
+      "price": "free"
+    },
+    {
+      "name": "DigitalOcean Tutorials",
+      "url": "https://www.digitalocean.com/community/tutorials",
+      "description": "Step-by-step cloud tutorials for Linux Docker Kubernetes and web deployment.",
+      "summary": "DigitalOcean Tutorials walk through tasks in Linux, Docker, Kubernetes, databases, and application deployment. Each guide gives commands and configuration steps that readers can adapt while building or maintaining services. The collection suits developers and system administrators seeking practical how tos, with care to check dates against current software versions.",
+      "price": "free"
+    },
+    {
+      "name": "Civo Kubernetes Academy",
+      "url": "https://www.civo.com/academy",
+      "description": "Free Kubernetes and cloud-native courses from the Civo managed cloud platform.",
+      "summary": "Civo Academy teaches Kubernetes through free courses, guides, and demonstrations, including pods, networking, storage, and access control. Work through a concept and then apply it in a hands-on exercise to see how cluster components behave. It suits developers and operators beginning with Kubernetes or filling gaps in cloud native knowledge.",
+      "price": "free"
+    },
+    {
+      "name": "Coursera AWS Fundamentals",
+      "url": "https://www.coursera.org/specializations/aws-fundamentals",
+      "description": "Amazon's AWS Fundamentals specialization covering core services and architecture.",
+      "summary": "Coursera’s AWS Fundamentals specialization introduces the core services and architecture concepts behind Amazon Web Services. A sequence of courses combines lessons and assessments to help current or aspiring IT professionals build a broad cloud overview. It is a useful first step before deeper AWS training or certification preparation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Simplilearn Cloud",
+      "url": "https://www.simplilearn.com/cloud-computing-training",
+      "description": "Cloud computing bootcamps and certification courses for AWS Azure and GCP.",
+      "summary": "This Simplilearn page was intended to help prospective students compare training for AWS, Microsoft Azure and Google Cloud. The specific course address returns an error, so it no longer provides a syllabus, lab details or enrollment information.",
+      "price": "paid"
+    },
+    {
+      "name": "AWS Educate",
+      "url": "https://aws.amazon.com/education/awseducate/",
+      "description": "Free cloud learning paths and hands-on activities for AWS fundamentals.",
+      "summary": "Practice hosting a static website in Amazon S3, launching an EC2 instance and configuring a virtual network in guided labs. AWS Educate pairs each activity with introductory cloud concepts. Learners can create a free account and work through the exercises at their own pace.",
+      "price": "free"
+    },
+    {
+      "name": "Pulumi Tutorials",
+      "url": "https://www.pulumi.com/dev/tutorials/",
+      "description": "Hands-on infrastructure-as-code tutorials using general-purpose programming languages.",
+      "summary": "Pulumi’s tutorials teach infrastructure as code by guiding learners through cloud resources using familiar languages such as TypeScript, Python, Go, and C#. Each walkthrough builds toward a deployable setup, connecting code changes with infrastructure behavior. It suits developers and operators who want practical cloud automation experience.  cloud provider charges may apply.",
+      "price": "free"
+    },
+    {
+      "name": "Automate your workflow with GitHub Actions",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-actions/",
+      "description": "Microsoft Learn path with guided exercises for automating CI/CD using GitHub Actions.",
+      "summary": "Create a GitHub Actions workflow and decide which repository events should trigger it. Microsoft Learn breaks automation into modules covering jobs, steps and reusable actions. The exercises give developers who already use Git a starting point for automating builds and tests.",
+      "price": "free"
+    }
+  ]
+}

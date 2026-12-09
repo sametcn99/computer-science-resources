@@ -1,0 +1,50 @@
+name: Suggest a resource
+description: Recommend an English-language course, exercise platform, project or lab.
+title: '[Resource] '
+body:
+  - type: markdown
+    attributes:
+      value: Please search the [archive](https://computer-science-resources.vercel.app/), open issues and pull requests first. Link directly to learning material or exercises. Please skip standalone tools and product homepages. See the [contribution guide](https://github.com/sametcn99/computer-science-resources/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Direct URL to the learning material
+      description: Prefer HTTPS and remove tracking parameters and session tokens.
+      placeholder: https://example.org/course
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What can someone learn or practice here?
+      description: Write a short description in English (10–200 characters).
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Detailed summary (optional)
+      description: In 100–800 English characters, explain what learners do, how the material is organized and who it suits. Use your own words. A summary is required when the entry is added to the catalog.
+  - type: dropdown
+    id: price
+    attributes:
+      label: Pricing
+      description: Choose Free for full free access, Freemium for a free tier with paid features or Paid if payment is required.
+      options:
+        - Free
+        - Freemium
+        - Paid
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Suggested category or topic (optional)
+      description: Use the sidebar to find the closest topic.
+      placeholder: SQL & Database Practice

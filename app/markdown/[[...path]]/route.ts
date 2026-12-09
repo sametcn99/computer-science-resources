@@ -1,0 +1,40 @@
+import { resources, similarResources } from '../../recommendations'
+import { pages } from '../../catalog'
+import { links, frontMatter, markdown, plain } from '../../agent-content'
+import { origin, pagePath, pageSize } from '../../shared'
+export async function GET(_request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
+  const path = '/' + ((await params).path ?? []).join('/')
+  const headers = { Vary: 'Accept', 'Cache-Control': 'no-store' }
+  const partsOfPath = path.split('/')
+  if (partsOfPath.length === 3 && partsOfPath[1] === 'resource') {
+    const resource = resources.get(partsOfPath[2])
+    if (!resource) return new Response('Not found', { status: 404 })
+    const { row, topics } = resource
+    const recommendations = similarResources(resource)
+    return markdown(
+      [
+        frontMatter(),
+        '# ' + plain(row.name),
+        plain(resource.summary),
+        '[' + plain(row.name) + '](<' + new URL(row.url).href + '>) · ' + row.price,
+        topics.map((t) => '[' + plain(t.name) + '](' + origin + t.path + ')').join(' · '),
+        ...(recommendations.length ? ['## Similar resources', links(recommendations)] : [])
+      ].join('\n\n'),
+      headers
+    )
+  }
+  const entry = pages.get(path)
+  if (!entry || entry.collection.saved) return new Response('Not found', { status: 404 })
+  const { collection: c, page } = entry
+  const parts = [
+    frontMatter(),
+    '# ' + plain(c.title),
+    plain(c.description),
+    links(c.rows.slice((page - 1) * pageSize, page * pageSize))
+  ]
+  if (page > 1) parts.push(`[Previous page](${origin}${pagePath(c.base, page - 1)})`)
+  if (page * pageSize < c.rows.length)
+    parts.push(`[Next page](${origin}${pagePath(c.base, page + 1)})`)
+  parts.push(`[Category index](${origin}/llms.txt)`)
+  return markdown(parts.join('\n\n'), headers)
+}

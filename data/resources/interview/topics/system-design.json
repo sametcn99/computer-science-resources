@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 20,
+  "name": "System Design",
+  "resources": [
+    {
+      "name": "System Design Primer",
+      "url": "https://github.com/donnemartin/system-design-primer",
+      "description": "Open-source guide for learning system design and architecture.",
+      "summary": "The System Design Primer is an open GitHub guide to large-scale system design, combining concepts, interview questions, examples, and Anki flashcards. Learners can review a topic and then practice explaining a design, including the tradeoffs involved. It serves both engineers preparing for architecture interviews and developers building a foundation in scalable systems.",
+      "price": "free"
+    },
+    {
+      "name": "System Design Interview Guide",
+      "url": "https://bytebytego.com/",
+      "description": "In-depth system design concepts and interview prep materials.",
+      "summary": "ByteByteGo uses diagrams and concise explanations to teach system architecture and technical interview topics. Learners can trace how components such as services, caches, and databases fit into a larger design, then apply that vocabulary in interview practice. It is particularly suited to engineers who find visual overviews helpful when learning system design.",
+      "price": "freemium"
+    },
+    {
+      "name": "High Scalability",
+      "url": "https://highscalability.com/",
+      "description": "Articles and case studies on building scalable systems.",
+      "summary": "High Scalability publishes articles and case studies about building large, fast, and reliable systems, including analyses of technologies and real production architectures. Learners read engineering examples to understand design choices and operational tradeoffs in large-scale services. It is most useful to working developers and system design candidates who want practical context alongside textbooks or interview-focused course material.",
+      "price": "free"
+    },
+    {
+      "name": "Grokking the System Design",
+      "url": "https://www.educative.io/courses/grokking-the-system-design-interview",
+      "description": "System design course with real-world examples.",
+      "summary": "Educative’s Grokking System Design course covers distributed systems fundamentals and scalable architecture patterns through lessons, examples, and mock interview practice. Learners study design concepts and apply them to real-world style questions, building a repeatable approach to architecture discussions. It is aimed at engineers preparing for system design interviews or strengthening their architectural reasoning. The course is a paid product with introductory access.",
+      "price": "paid"
+    },
+    {
+      "name": "System Design Course",
+      "url": "https://systemdesigncourse.com/",
+      "description": "Comprehensive system design preparation course.",
+      "summary": "System Design Course was intended for engineers preparing to discuss the architecture of large applications in interviews. The focus was on reasoning about components, capacity and design trade-offs. The original course site could not be reached, so its current syllabus is uncertain.",
+      "price": "paid"
+    },
+    {
+      "name": "Learn System Design",
+      "url": "https://learnsystemdesign.com/",
+      "description": "Free system design learning resources.",
+      "summary": "Learn System Design presents an interactive learning platform with video lessons, quizzes, and AI-assisted guidance for system design topics. Learners can study complex concepts through visual explanations and check understanding with interactive activities. It is suited to developers who want a guided introduction to architecture and system design, particularly those preparing for interviews or seeking a more approachable alternative to reference texts.",
+      "price": "free"
+    },
+    {
+      "name": "Scale Up",
+      "url": "https://www.educative.io/scale-up",
+      "description": "System design course for experienced engineers.",
+      "summary": "Scale Up was an Educative course for experienced engineers preparing for system design interviews. It focused on reasoning about architecture as traffic and data volumes grow. The linked course path now returns a missing-page error, so the original lessons are unavailable there.",
+      "price": "paid"
+    },
+    {
+      "name": "System Design Primer",
+      "url": "https://github.com/donnemartin/system-design-primer",
+      "description": "GitHub repository with comprehensive system design interview resources.",
+      "summary": "The System Design Primer is an open GitHub guide to large-scale system design, combining concepts, interview questions, examples, and Anki flashcards. Learners can review a topic and then practice explaining a design, including the tradeoffs involved. It serves both engineers preparing for architecture interviews and developers building a foundation in scalable systems.",
+      "price": "free"
+    },
+    {
+      "name": "Grokking the System Design Interview",
+      "url": "https://www.educative.io/courses/grokking-the-system-design-interview",
+      "description": "In-depth course on designing large-scale distributed systems.",
+      "summary": "Educative’s Grokking System Design course covers distributed systems fundamentals and scalable architecture patterns through lessons, examples, and mock interview practice. Learners study design concepts and apply them to real-world style questions, building a repeatable approach to architecture discussions. It is aimed at engineers preparing for system design interviews or strengthening their architectural reasoning. The course is a paid product with introductory access.",
+      "price": "paid"
+    },
+    {
+      "name": "High Scalability",
+      "url": "http://highscalability.com/",
+      "description": "Real-world system architecture case studies from popular companies.",
+      "summary": "High Scalability is an engineering publication featuring real-world architecture articles and case studies about scalable websites and systems. Learners can examine how production technologies and design decisions address reliability, performance, and growth challenges. It is especially useful for experienced developers and system design interview candidates who want practical examples to complement formal lessons and architectural references.",
+      "price": "free"
+    },
+    {
+      "name": "The System Design Newsletter",
+      "url": "https://blog.pragmaticengineer.com/",
+      "description": "Newsletter covering system design topics and engineering leadership.",
+      "summary": "The Pragmatic Engineer covers software development, engineering teams and the decisions behind production systems. Its articles, newsletter and podcast put technical choices in the context of organizations and real projects. The link leads to the broader publication, which covers more than system design alone.",
+      "price": "freemium"
+    },
+    {
+      "name": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "description": "Book on distributed systems, databases, and data processing architectures.",
+      "summary": "Designing Data-Intensive Applications is Martin Kleppmann’s book about building reliable, scalable, and maintainable data systems. It explores distributed systems, databases, data processing, replication, partitioning, and consistency through detailed conceptual explanations. Learners use it as a rigorous text for understanding architecture tradeoffs. It is best suited to software engineers with programming experience who want depth beyond interview summaries.",
+      "price": "paid"
+    },
+    {
+      "name": "Microservices.io",
+      "url": "https://microservices.io/",
+      "description": "Patterns for microservices architecture by Chris Richardson author of Microservices Patterns.",
+      "summary": "Microservices.io is a reference site by Chris Richardson covering microservice architecture patterns, articles, presentations, and guidance on adopting or refactoring systems. Learners can study patterns and their contexts, then use the material to reason about service boundaries, communication, testing, and modernization. It is most useful to software architects and developers evaluating or building microservices, rather than beginners seeking a general programming course.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Architecture Center",
+      "url": "https://aws.amazon.com/architecture/",
+      "description": "Reference architectures diagrams and best practices for building on AWS.",
+      "summary": "AWS Architecture Center collects reference architectures, diagrams, and design guidance for building solutions on Amazon Web Services. Learners and practitioners can explore recommended approaches and examples for cloud workloads, then adapt them to their own system requirements. It is intended for developers, architects, and operations teams working with AWS and is most useful when paired with familiarity with the platform’s services.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Architecture Center",
+      "url": "https://cloud.google.com/architecture",
+      "description": "Architecture guides reference architectures and best practices for Google Cloud.",
+      "summary": "Google Cloud Architecture Center provides reference architectures, design guides, and best practices for workloads on Google Cloud. Learners can examine solution patterns and deployment guidance across cloud services, using examples to inform architecture decisions. It is aimed at developers and architects designing or operating Google Cloud systems, and its recommendations are most useful alongside practical knowledge of the platform.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/",
+      "description": "Architecture patterns reference architectures and best practices for Azure.",
+      "summary": "Microsoft’s Azure Architecture Center is a catalog of solution ideas, reference architectures, and established patterns for designing Azure workloads. Learners can review guidance and examples to understand how to compose cloud services for common scenarios. It is intended for developers and architects building on Azure, from teams exploring design approaches to practitioners validating decisions against documented patterns.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler",
+      "url": "https://martinfowler.com/",
+      "description": "Articles on software architecture refactoring microservices and distributed systems.",
+      "summary": "Martin Fowler’s site publishes articles and reference material on software development, including architecture, refactoring, agile methods, microservices, data, testing, and delivery. Learners can use the topic index to explore concepts and engineering practices in depth. It suits working developers and technical leads seeking thoughtful explanations and practical context, though it is a broad software engineering resource rather than a sequential course.",
+      "price": "free"
+    },
+    {
+      "name": "System Design One",
+      "url": "https://systemdesign.one/",
+      "description": "System design concepts interview questions and articles with detailed explanations.",
+      "summary": "System Design One is a collection of system design articles, interview questions, and explanatory resources, with a newsletter and related media. Learners can study architecture concepts and example questions as part of interview preparation or independent review. It is aimed at software engineers who want focused system design material, though the landing page itself is relatively minimal and directs readers toward the resource archive.",
+      "price": "free"
+    },
+    {
+      "name": "Distributed Systems for Fun and Profit",
+      "url": "http://book.mixu.net/distsys/",
+      "description": "Free online book covering distributed systems concepts from basics to advanced topics.",
+      "summary": "Distributed Systems for Fun and Profit is a free online book introducing ideas behind distributed systems, including systems such as Dynamo, Bigtable, MapReduce, and Hadoop. Learners read connected chapters that explain fundamental concepts and design approaches, with downloadable formats for study. It suits programmers who want an accessible conceptual introduction before moving to more formal distributed systems texts or implementation-heavy courses.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.824 Distributed Systems",
+      "url": "https://pdos.csail.mit.edu/6.824/",
+      "description": "MIT graduate course on distributed systems with video lectures and programming labs.",
+      "summary": "MIT’s distributed systems course, now listed as 6.5840, provides schedule information, labs, questions, and links to materials from current and past offerings. Learners study graduate-level distributed systems and complete programming labs that explore how distributed components behave. It is suited to students with strong programming foundations seeking rigorous systems work. The course materials are demanding and assume substantial technical preparation.",
+      "price": "free"
+    },
+    {
+      "name": "Google SRE Book",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "description": "Google's free comprehensive book on site reliability engineering and distributed systems.",
+      "summary": "The Google SRE Book is a free online guide to site reliability engineering, with chapters on service level objectives, monitoring, automation, release engineering, alerting, and on-call practice. Learners study principles and operational methods used to run reliable services. It is intended for software and operations engineers, SREs, and technical leaders seeking a comprehensive grounding in production reliability and service management.",
+      "price": "free"
+    },
+    {
+      "name": "Gaurav Sen System Design",
+      "url": "https://www.youtube.com/playlist?list=PLMCXHnjXnTnvo6alSjVkgxV-VH6EPyvoX",
+      "description": "YouTube series on system design concepts explained for technical interviews.",
+      "summary": "This YouTube playlist collects system design videos by Gaurav Sen, explaining architecture concepts and interview-style design problems. Learners can follow visual walkthroughs to understand how large services are decomposed and how design choices are discussed. It suits software engineers preparing for system design interviews and viewers who prefer video lessons, while a playlist is best used alongside hands-on design practice and deeper references.",
+      "price": "free"
+    },
+    {
+      "name": "The Twelve-Factor App",
+      "url": "https://12factor.net/",
+      "description": "Methodology for building modern SaaS apps covering config backing services and concurrency.",
+      "summary": "The Twelve-Factor App describes principles for building software-as-a-service applications, including configuration, backing services, build and release processes, concurrency, and portability. Learners can read concise sections and apply the principles when designing deployable web applications. It is useful to developers and platform teams working on cloud-ready services, though the guide is a methodology and reference rather than a tutorial for a specific stack.",
+      "price": "free"
+    },
+    {
+      "name": "ByteByteGo YouTube",
+      "url": "https://www.youtube.com/@ByteByteGo",
+      "description": "System design video explanations and interview prep from the ByteByteGo team.",
+      "summary": "ByteByteGo uses visual explanations to break down system architecture and common infrastructure components. Short videos trace how requests move through services, caches and databases, making it easier to reason about where latency or failure can occur. The channel complements system design interview practice.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ",
+      "url": "https://www.infoq.com/",
+      "description": "Software development news architecture articles and conference presentations.",
+      "summary": "InfoQ publishes software development news, architecture articles, engineering practices, and conference presentations, with material aimed at technical teams adopting new technologies. Learners can read practitioner-focused coverage and watch talks to understand current approaches and tradeoffs. It is useful for software architects and experienced developers seeking industry context, rather than a step-by-step course or stable reference on one topic.",
+      "price": "free"
+    },
+    {
+      "name": "Hussein Nasser YouTube",
+      "url": "https://www.youtube.com/@hnasr",
+      "description": "Backend engineering and system design video tutorials covering databases and networking.",
+      "summary": "Hussein Nasser’s channel explores what happens beneath a backend application, from network connections and protocols to database behavior. The videos use concrete engineering questions to examine latency, concurrency and trade-offs. Developers can follow a topic across several explanations to connect application behavior to lower-level systems.",
+      "price": "free"
+    },
+    {
+      "name": "Scalable Web Architecture",
+      "url": "http://www.aosabook.org/en/distsys.html",
+      "description": "Free online chapter on scalable web architecture and distributed systems design.",
+      "summary": "Kate Matsudaira’s chapter in The Architecture of Open-Source Applications examines the design of a scalable web service. An image-hosting example ties together read and write paths, caching, replication and load balancing. The chapter explains how a design decision that improves one workload can create a bottleneck elsewhere.",
+      "price": "free"
+    },
+    {
+      "name": "Awesome System Design",
+      "url": "https://github.com/madd86/awesome-system-design",
+      "description": "Curated list of system design articles, videos, books, and learning tools.",
+      "summary": "Awesome System Design is an open-source curated list of system design and distributed systems resources, including articles, books, videos, and tools. Learners can browse the repository to find material for different experience levels and study needs. It is useful as a discovery index for engineers preparing for interviews or broadening architecture knowledge, rather than a single coherent course with a fixed learning sequence.",
+      "price": "free"
+    },
+    {
+      "name": "Design Gurus Grokking System Design",
+      "url": "https://www.designgurus.io/course/grokking-the-system-design-interview",
+      "description": "System design course covering common FAANG interview questions with examples.",
+      "summary": "Design Gurus’ Grokking the System Design Interview teaches a repeatable approach to designing scalable systems through lessons, assessments, and real-world style design problems. Learners study tradeoffs and practice explaining architectures for common interview scenarios. It is intended for software engineers preparing for system design interviews, including beginners to the topic. The course is a commercial program with introductory material available.",
+      "price": "paid"
+    },
+    {
+      "name": "Gossip Glomers",
+      "url": "https://fly.io/dist-sys/",
+      "description": "Implement and test distributed systems with Fly.io’s Maelstrom programming challenges.",
+      "summary": "Start with a node that echoes JSON messages, then build a distributed ID generator and a broadcast service. Maelstrom routes messages between your processes and introduces failures to test their behavior. The examples use Go, but you can implement the challenges in any language.",
+      "price": "free"
+    },
+    {
+      "name": "System Design in a Hurry",
+      "url": "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction",
+      "description": "Practice breaking open-ended system design interviews into requirements, components and trade-offs.",
+      "summary": "Hello Interview walks through the decisions behind a system design answer, from clarifying an ambiguous request to connecting the pieces of infrastructure. The main course is open to readers. Optional paid material explores topics such as real-time updates and vector databases.",
+      "price": "freemium"
+    }
+  ]
+}

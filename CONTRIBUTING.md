@@ -1,151 +1,94 @@
-# Contributing to Computer Science Resources
+# Contributing to CS Resources
 
-## ⚠️ Important Notes
+You can suggest a link, correct a listing or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-### Generated Pages Are Not Source Files
+## Choose a contribution
 
-The `resources/` folder is **automatically generated** from `data/resources.json`. It is ignored by Git and rebuilt during local and CI/Vercel builds.
+| What you want to do | Where to start |
+| --- | --- |
+| Recommend learning material | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) |
+| Fix a link, price, summary, category or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) |
+| Report an interface or search problem | [Report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) |
+| Describe an accessibility barrier | [Accessibility guide](ACCESSIBILITY.md#report-a-barrier) |
+| Report a vulnerability or harmful destination | [Private security report](SECURITY.md) |
 
-**Never make manual edits to files in the `resources/` folder or commit generated pages.** Add or update resources only in `data/resources.json`.
+For a suggestion, share the direct URL, what someone can learn and the price. A detailed summary is optional in the issue form. Every entry merged into the catalog needs one.
 
-### What This Project Is NOT
+## Choose a resource
 
-This project lists **practice platforms, exercise sites, and learning resources** - NOT documentation or reference materials.
+Look for English-language courses, exercises, hands-on labs, interview practice, educational games, university materials and guided projects. Open the link and check what a learner can actually do, which parts require an account and what is free.
 
-**We do NOT accept:**
+Link to the learning material directly. For example, an interactive SQL course with sample tables and exercises fits the archive. Standalone database clients, query optimizers, editors and diagramming tools fall outside its scope. Please skip product homepages, general documentation, API references, blogs, newsletters, podcasts and video channels.
 
-- Language documentation (MDN, Python Docs, React Docs, etc.)
-- Framework documentation (Vue, Angular, Svelte, Next.js, etc.)
-- Tool documentation (Docker docs, Kubernetes docs, etc.)
-- Reference guides or API documentation
-- Youtube channels, podcasts, blogs, newsletters, or other content that is not primarily focused on interactive learning or practice
+## Add a resource on GitHub
 
-**We DO accept:**
-
-- Interactive coding platforms with exercises (LeetCode, Exercism, etc.)
-- Online courses and learning platforms (Coursera, edX, etc.)
-- Interview preparation platforms (Pramp, Interviewing.io, etc.)
-- CTF and cybersecurity labs (picoCTF, Hack The Box, etc.)
-- Linux/DevOps hands-on labs (OverTheWire, Katacoda, etc.)
-- University open courseware (MIT OCW, Harvard CS50, etc.)
-- Game-based coding learning platforms (CodinGame, CodeCombat, etc.)
-- Networking practice platforms (Subnetting Practice, ProProfs Cisco Quiz, etc.)
-- Related new categories of learning platforms that fit the above criteria
-
-### Language Requirement
-
-All resources must be accessible in English. Resources that are only available in other languages without English translation are not accepted.
-
-### Reporting Invalid Resources
-
-If you find a resource that violates the above rules (e.g., documentation, reference materials, or content that is not primarily focused on interactive learning or practice), you can:
-
-- Open an issue to report it
-- Submit a pull request to remove it from `data/resources.json`
-
----
-
-## How to Add or Update Resources
-
-### Step 1: Edit the Data Source
-
-All resources are stored in a single source of truth:
-
-```text
-data/resources.json
-```
-
-### Step 2: Validate Your Changes
-
-Run the validation script to ensure your JSON follows the schema:
-
-```bash
-bun run validate
-```
-
-### Step 3: Generate Pages
-
-After editing `resources.json`, regenerate all pages:
-
-```bash
-bun run generate
-```
-
-### Step 4: Submit Your Changes
-
-Commit the following files:
-
-- `data/resources.json` (your changes)
-- `data/resources.json.bak` (if created by validation)
-
-Do **not** commit the `resources/` folder; it is generated automatically and ignored by Git.
-
----
-
-## JSON Schema
-
-The `resources.json` file must follow this structure:
+1. Search the [archive](https://computer-science-resources.vercel.app/), [catalog files](data/resources), [issues](https://github.com/sametcn99/computer-science-resources/issues) and [open pull requests](https://github.com/sametcn99/computer-science-resources/pulls) for the URL and resource name.
+2. Choose the closest category and topic. For example, open [SQL & Database Practice](data/resources/interactive/topics/sql-practice.json) and use GitHub’s pencil button to edit it.
+3. Append one object to the `resources` array. Separate it from the previous object with a comma. Replace the fictional example below with the details you verified.
+4. Review the diff, propose the change on a branch and open a pull request against `main`. Mention how you checked the destination and price. GitHub runs the project checks for you.
 
 ```json
 {
-  "categories": [
-    {
-      "id": "category-id",
-      "name": "Category Name",
-      "description": "Category description",
-      "icon": "📚",
-      "subcategories": [
-        {
-          "id": "subcategory-id",
-          "name": "Subcategory Name",
-          "resources": [
-            {
-              "name": "Resource Name",
-              "url": "https://example.com",
-              "description": "Resource description (10-200 chars)",
-              "price": "free" // or "freemium" or "paid"
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "priceLabels": {
-    "free": "Free",
-    "freemium": "Freemium",
-    "paid": "Paid"
-  },
-  "priceBadge": {
-    "free": "tip",
-    "freemium": "warning",
-    "paid": "danger"
-  }
+  "name": "Example SQL Lab",
+  "url": "https://example.org/sql",
+  "description": "Practice SQL joins and aggregations with interactive database exercises.",
+  "summary": "Write queries against a sample bookstore database and compare the returned rows with the expected result. The first exercises focus on filtering a single table. Later tasks ask you to join orders with customers and calculate totals for each account.",
+  "price": "free"
 }
 ```
 
-### Field Rules
+### Required fields
 
-| Field                  | Rules                                         |
-| ---------------------- | --------------------------------------------- |
-| `category.id`          | kebab-case, lowercase, alphanumeric + hyphens |
-| `subcategory.id`       | kebab-case, lowercase, alphanumeric + hyphens |
-| `resource.price`       | Must be one of: `free`, `freemium`, `paid`    |
-| `resource.url`         | Must be a valid URL (https required)          |
-| `resource.description` | 10-200 characters                             |
+| Field | How to write it |
+| --- | --- |
+| `name` | Use the recognizable name of the course or platform. |
+| `url` | Prefer a stable, public HTTPS link. Remove tracking parameters, credentials and session tokens. |
+| `description` | Write 10–200 characters in English for cards and search. Include the subject and activity. |
+| `summary` | Write 100–800 characters of original English prose for the detail page. Explain the material, how learners use it and who benefits. Give a concrete example when possible. |
+| `price` | Use `free` for full free access, `freemium` for a free tier with paid features or `paid` when payment is required. |
 
----
+Keep the summary distinct from the description. Avoid marketing copy, unsupported claims and details you could not confirm. The [topic schema](data/schemas/topic.json) lists the accepted fields. The build handles icons, previews, recommendations, search, SEO and agent discovery. A typical addition changes one topic file.
 
-## Available Scripts
+## Correct an existing entry
 
-```bash
-bun run validate    # Validate resources.json against schema
-bun run generate    # Generate all pages from JSON
-bun run build       # Build the VitePress site
-bun run dev         # Start development server
+Search all topic files for the exact URL before editing. From the repository root, you can use this command.
+
+```sh
+grep -rF 'https://sqlzoo.net/' -- data/resources
 ```
 
----
+- **Repeated URLs** share one detail page. Keep their summaries identical across topics. Validation rejects conflicting summaries. A listing can belong to several topics, so check the context before removing a duplicate.
+- **Moved resources** need a verified replacement URL. Update the affected listings together. Changing the URL changes the detail path and the key used by saved resources. Mention the old and new URLs in the pull request.
+- **Incorrect previews** come from the destination site. Include the archive detail page and describe what looks wrong. See [preview maintenance](docs/maintenance.md#site-previews-and-icons) for refresh options.
+- **Harmful redirects** belong in a [private report](SECURITY.md). Avoid posting the destination in a public issue.
 
-## Need Help?
+## Add a topic or category
 
-If you have questions about contributing, please open an issue on GitHub.
+The [catalog reader](data/catalog.ts) discovers folders and files automatically. This example shows part of the existing tree.
+
+```text
+data/resources/
+└── interactive/
+    ├── category.json
+    └── topics/
+        └── sql-practice.json
+```
+
+- **New topic** — Create `topics/<topic-id>.json` inside a category. Follow the [SQL example](data/resources/interactive/topics/sql-practice.json). Include a `name` and a `resources` array with at least one complete entry.
+- **New category** — Create a folder with a [category.json](data/resources/interactive/category.json) and at least one topic file. The [category schema](data/schemas/category.json) requires `name`, `description` and `icon`. Use `label` for a shorter sidebar name if needed.
+- **IDs and order** — Start each ID with a lowercase English letter and use only lowercase letters, digits and hyphens. The ID `page` is reserved. Optional `order` values are nonnegative integers. Lower values come first, missing values come last and ties use the ID.
+
+The example maps to `/resources/interactive/sql-practice`. Changing a folder or filename changes the public path. Edit the display name to change wording while keeping links stable. Keep supporting files outside the catalog tree.
+
+## Check a change locally
+
+For the GitHub web editor, review the automated checks on the pull request. For local edits, use Node.js 24 and Bun from the repository root.
+
+```sh
+bun install --frozen-lockfile
+bun run validate
+bun run format:check
+bun run dev
+```
+
+Open [localhost:3000](http://localhost:3000), find the entry in its topic and through search, open its detail page and check **Visit website**. For interface changes, also follow the [accessibility checks](ACCESSIBILITY.md#check-an-interface-change). See [maintenance](docs/maintenance.md) for the full CI sequence and batch imports.

@@ -1,0 +1,13 @@
+import { origin } from '../shared'
+export const dynamic = 'force-static'
+export function GET() {
+  const agents = ['*', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot']
+  const groups = agents.map(
+    (name) => `User-agent: ${name}
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /`
+  )
+  return new Response(groups.join('\n\n') + '\n\nSitemap: ' + origin + '/sitemap.xml\n', {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  })
+}

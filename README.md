@@ -1,25 +1,52 @@
 # CS Resources
 
-Curated collection of computer science learning resources — coding exercises, practice platforms, online courses, interview prep, and more. Built with [VitePress](https://vitepress.dev/).
+[Browse the archive](https://computer-science-resources.vercel.app/) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml)
 
-[Website](https://computer-science-resources.vercel.app) | [GitHub](https://github.com/sametcn99/computer-science-resources)
+CS Resources is a community-maintained archive of computer science courses, coding exercises, labs, interview practice and projects. Each resource has a page with a summary, pricing, topics and related resources.
 
-## Quick Start
+## Find a resource
 
-```bash
-# Install dependencies
-bun install
+- **Browse by topic.** Expand a sidebar category to see its topics. The first page highlights popular resources when picks are available.
+- **Search within a collection.** Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a site URL. Choose **Search all resources** to carry a query beyond the current category, topic or saved list.
+- **Compare options.** Filter by price, switch between grid and list views, or open a card to read the summary and explore similar resources. **Visit website** opens the original site in a new tab.
+- **Ask your AI agent.** Find the card below the sidebar categories. Copy the archive URL or [copy a ready-to-use prompt](docs/agent-access.md#share-the-archive) and paste it into your agent.
+- **Save a resource.** Bookmarks and view preferences stay in the current browser. No account is needed.
 
-# Generate resource pages from data
-bun run generate
+See [keyboard controls and accessibility](ACCESSIBILITY.md) for search shortcuts, navigation and slideshow controls.
 
-# Start dev server
+## Contribute
+
+You can [suggest a link](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) without writing JSON. To submit a pull request, choose a category in [data/resources](data/resources) and edit the relevant file in its `topics/` folder.
+
+For example, [SQL & Database Practice](data/resources/interactive/topics/sql-practice.json) contains the entries for that topic. Each entry has a name, URL, short description, detailed summary and price. The build discovers the files and generates the pages, search index, recommendations, sitemap and agent views.
+
+[Follow the contribution guide](CONTRIBUTING.md) for a copyable example, selection criteria and validation steps.
+
+## Run locally
+
+Use Node.js 24 and Bun, matching [CI](.github/workflows/ci.yml). From the repository root, run these commands.
+
+```sh
+bun install --frozen-lockfile
+bun run validate
 bun run dev
-
-# Build for production
-bun run build
 ```
 
-## Contributing
+Open [localhost:3000](http://localhost:3000). Stop the development server before running `bun run build` and `bun run start` for a production preview.
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
+## Project guides
+
+| Guide | What it covers |
+| --- | --- |
+| [Contributing](CONTRIBUTING.md) | Add or correct a resource, topic or category on GitHub |
+| [Maintenance](docs/maintenance.md) | Next.js routes, SEO, previews, popularity rankings, checks and deployment |
+| [Agent access](docs/agent-access.md) | Markdown, catalog discovery, search, MCP and verification |
+| [Accessibility](ACCESSIBILITY.md) | Keyboard use, reduced motion, testing and reporting barriers |
+| [Security](SECURITY.md) | Private reports about vulnerabilities and harmful destinations |
+| [Code of conduct](CODE_OF_CONDUCT.md) | Community standards and reporting |
+
+For search, navigation or display issues, [report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml).
+
+## License and attribution
+
+CS Resources uses the [Apache License 2.0](LICENSE). Brand artwork comes from [Simple Icons](https://simpleicons.org/) (CC0). External learning materials, previews, icons and trademarks remain subject to their owners’ terms.

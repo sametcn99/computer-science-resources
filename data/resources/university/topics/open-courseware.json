@@ -1,0 +1,490 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Open Courseware",
+  "resources": [
+    {
+      "name": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/",
+      "description": "Free MIT computer science courses with materials.",
+      "summary": "MIT OpenCourseWare publishes course materials such as lecture notes, assignments, exams, and videos from MIT classes. Learners can follow a computer science syllabus, attempt problem sets, and review lectures without enrolling in the university. It suits independent students looking for rigorous academic foundations and comfortable setting their own pace.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford Online",
+      "url": "https://online.stanford.edu/free-courses",
+      "description": "Free Stanford CS and programming courses.",
+      "summary": "Stanford Online’s free course collection brings together university courses available for independent study. Browse subjects such as computer science and engineering, then open a course listing to check the expected background, teaching format and enrollment options. The selection changes with course availability.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard CS50",
+      "url": "https://cs50.harvard.edu/x/",
+      "description": "Free Introduction to Computer Science from Harvard.",
+      "summary": "CS50x is Harvard’s free introduction to computer science, combining lectures with problem sets and projects that ask students to write code and solve problems. Learners encounter foundational computing ideas through practical assignments rather than lecture alone. The course is designed to welcome beginners, while its workload gives motivated students a rigorous first experience in programming.",
+      "price": "free"
+    },
+    {
+      "name": "CMU Open Learning",
+      "url": "https://www.cmu.edu/oli/",
+      "description": "Free courses from Carnegie Mellon University.",
+      "summary": "Carnegie Mellon’s Open Learning Initiative offers online courses and research-based learning tools developed to support students and instructors. Learners can browse available subjects and study course materials at their own pace, while educators can explore teaching resources. It is useful for independent learners and teachers looking for structured university-created material. Course access and format depend on the individual offering.",
+      "price": "free"
+    },
+    {
+      "name": "NPTEL",
+      "url": "https://nptel.ac.in/",
+      "description": "Free engineering and science courses from Indian institutes.",
+      "summary": "NPTEL brings online engineering and science courses from India’s IITs and IISc to learners worldwide. Students can watch lectures, use course materials, and optionally sit a proctored exam for certification. Computer science learners can find structured university-level instruction across technical subjects, while studying without the constraints of campus enrollment.",
+      "price": "free"
+    },
+    {
+      "name": "Teach Yourself CS",
+      "url": "https://teachyourselfcs.com/",
+      "description": "Recommended resources for self-taught computer science.",
+      "summary": "Teach Yourself Computer Science recommends books and courses across core areas including programming, algorithms, architecture, operating systems and networking. Each subject guide explains why the topic matters and suggests where to start. Self-taught developers can use the reading lists to fill gaps in their background.",
+      "price": "free"
+    },
+    {
+      "name": "Khan Academy - CS",
+      "url": "https://www.khanacademy.org/computing",
+      "description": "Free computer science courses and tutorials.",
+      "summary": "Khan Academy’s computing section offers free lessons and interactive activities in computer science and programming. Learners can explore introductory topics through explanations and practice in a guided online format, making it approachable for students beginning to code. It suits school-age learners and curious beginners who want accessible, self-paced instruction, though course depth varies across the available subjects.",
+      "price": "free"
+    },
+    {
+      "name": "Open Learning Initiative",
+      "url": "https://oli.cmu.edu/",
+      "description": "Free online courses from Carnegie Mellon.",
+      "summary": "Carnegie Mellon’s Open Learning Initiative develops research-based courses and tools to help students learn and support effective teaching. Learners can browse courses and engage with structured materials, while instructors can access learning design and course development resources. It is useful for independent study and classroom support, with specific subjects and enrollment options depending on each course.",
+      "price": "free"
+    },
+    {
+      "name": "Berkeley CS",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/",
+      "description": "Free course materials from UC Berkeley.",
+      "summary": "Berkeley CS 188 introduces artificial intelligence through university course materials and links to the current term and archived offerings. Learners can study AI topics through lectures and assignments when provided by the course site. The course is intended for students with programming and mathematical preparation who want a formal introduction rather than a lightweight overview.",
+      "price": "free"
+    },
+    {
+      "name": "Awesome CS Courses",
+      "url": "https://github.com/owainlewis/awesome-courses",
+      "description": "Curated list of free university courses.",
+      "summary": "Awesome Courses was a community list of university courses with publicly accessible learning material. It helped independent students find lecture notes and assignments by subject. The GitHub repository at this address is no longer publicly accessible, so the course index cannot be browsed here.",
+      "price": "free"
+    },
+    {
+      "name": "CS50 Archive",
+      "url": "https://cs50.ly/",
+      "description": "Harvard CS50 video lectures archive.",
+      "summary": "The CS50 link leads to edX’s Harvard course catalog, where learners can find CS50 classes that combine video lectures, coding problem sets, and projects. Students can explore introductory computer science and related topics through online study, with optional certificates on some courses. It offers a path for beginners and continuing learners who want university-developed instruction.",
+      "price": "free"
+    },
+    {
+      "name": "Free CS Books",
+      "url": "https://github.com/EbookFoundation/free-programming-books",
+      "description": "Free programming and CS textbooks.",
+      "summary": "The Free Programming Books repository curates links to freely available books on programming and computer science, organized by topic and language. Readers can find texts for subjects ranging from specific programming languages to broader technical foundations, then study at their own pace. It is a useful starting point for self-directed learners seeking no-cost reading material.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford Online",
+      "url": "https://online.stanford.edu/",
+      "description": "Free and paid Stanford courses in computer science and engineering.",
+      "summary": "Stanford Online brings together individual courses, professional education and graduate programs taught by Stanford faculty. Compare a subject’s available formats, entry requirements and time commitments to decide between a standalone course and a longer credential. Some offerings have a fixed schedule or require enrollment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Carnegie Mellon OLI",
+      "url": "https://oli.cmu.edu/",
+      "description": "Free Open Learning Initiative courses from Carnegie Mellon University.",
+      "summary": "Carnegie Mellon’s Open Learning Initiative develops research-based courses and tools to help students learn and support effective teaching. Learners can browse courses and engage with structured materials, while instructors can access learning design and course development resources. It is useful for independent study and classroom support, with specific subjects and enrollment options depending on each course.",
+      "price": "free"
+    },
+    {
+      "name": "NPTEL",
+      "url": "https://nptel.ac.in/",
+      "description": "Indian Institutes of Technology free engineering and CS courses.",
+      "summary": "NPTEL brings online engineering and science courses from India’s IITs and IISc to learners worldwide. Students can watch lectures, use course materials, and optionally sit a proctored exam for certification. Computer science learners can find structured university-level instruction across technical subjects, while studying without the constraints of campus enrollment.",
+      "price": "free"
+    },
+    {
+      "name": "OpenLearn - OU",
+      "url": "https://www.open.edu/openlearn/",
+      "description": "Free computing and IT courses from The Open University.",
+      "summary": "OpenLearn is The Open University’s free learning site, with courses and articles across computing, IT, and many other subjects. Learners can study online at their own pace and use activities and course materials to build knowledge without enrolling in a degree. It suits independent learners who want accessible introductions and flexible short courses from a university provider.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley Webcasts",
+      "url": "https://webcast.berkeley.edu/",
+      "description": "Free video recordings of UC Berkeley CS lectures and courses.",
+      "summary": "The former UC Berkeley Webcasts link now points to the university’s Course Capture service. It explains lecture recording and classroom media support for instructors and campus users. Students looking for public computer science lectures will need the relevant course’s own materials.",
+      "price": "free"
+    },
+    {
+      "name": "OSSU Computer Science",
+      "url": "https://github.com/ossu/computer-science",
+      "description": "Complete free self-taught CS curriculum using top university online courses from around the world.",
+      "summary": "OSSU’s open-source curriculum assembles online university courses into a path for a self-taught computer science education. Learners progress through foundational topics using linked course materials, assignments, and projects, with community guidance in the repository. It is designed for motivated students who want broad degree-like coverage while taking responsibility for their own pace and progress.",
+      "price": "free"
+    },
+    {
+      "name": "Open Source CS Degree",
+      "url": "https://github.com/ForrestKnight/open-source-cs",
+      "description": "Curated list of free courses from MIT, Stanford, and Princeton forming a complete CS degree.",
+      "summary": "Open Source CS curates free university course material from MIT, Stanford, Princeton, and others into a computer science study plan. Learners can follow the recommendations across core subjects and build a curriculum from openly available lectures and assignments. The GitHub repository is useful for independent students who want structure without paying tuition.",
+      "price": "free"
+    },
+    {
+      "name": "MIT Open Learning Library",
+      "url": "https://openlearninglibrary.mit.edu/",
+      "description": "Free MITx course content including calculus, algorithms, and mathematics for CS.",
+      "summary": "MIT Open Learning Library brings together MITx and OpenCourseWare resources, including mathematics that supports computer science. Learners can browse structured materials and study them online at their own pace, using course content developed for open education. It is a practical source for students seeking MIT instruction outside formal enrollment.",
+      "price": "free"
+    },
+    {
+      "name": "MIT Missing Semester",
+      "url": "https://missing.csail.mit.edu/",
+      "description": "MIT course covering shell tools, version control, and dev productivity skills often skipped.",
+      "summary": "MIT’s Missing Semester fills gaps in practical computing skills with lessons on the command line, text editors, version control, and automation. Learners watch lectures and complete exercises that make everyday development tools less mysterious. It is valuable for computer science students and working programmers who want to spend less time fighting their tooling and more time building.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.824 Distributed Systems",
+      "url": "http://nil.csail.mit.edu/6.824/",
+      "description": "MIT graduate course on distributed systems with Go labs and classic academic readings.",
+      "summary": "MIT’s graduate distributed systems course uses research papers and programming labs to study replication, fault tolerance and consistency. The course is now known as 6.5840. This older 6.824 address returns a missing-page error and no longer hosts the schedule or assignments.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-445 Database Systems",
+      "url": "https://15445.courses.cs.cmu.edu/",
+      "description": "Carnegie Mellon's database internals course with BusTub project labs and video lectures.",
+      "summary": "CMU’s 15-445/645 database course teaches how database systems are designed and implemented, with lectures and BusTub programming projects. Students explore data models and internal components, then build and debug a database engine to see the concepts in action. It suits programmers ready for a rigorous, project-intensive course on database internals.",
+      "price": "free"
+    },
+    {
+      "name": "Berkeley CS61A",
+      "url": "https://cs61a.org/",
+      "description": "UC Berkeley's intro CS course in the SICP tradition taught with Python.",
+      "summary": "Berkeley CS 61A uses Python and ideas from SICP to teach abstraction, recursion, data structures, and computational thinking. Students learn through lectures and programming assignments that ask them to build and reason about programs. It is a challenging introductory course for learners new to computer science, including those with little or no prior coding experience.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS143 Compilers",
+      "url": "https://web.stanford.edu/class/cs143/",
+      "description": "Stanford's compiler construction course with a full Cool language compiler project.",
+      "summary": "Stanford CS143 teaches compiler construction through lectures, handouts, and a project implementing a compiler for the Cool language. Students work through the stages of turning a source program into executable output, gaining experience with language processing and system building. It is intended for computer science students who already have programming and systems foundations.",
+      "price": "free"
+    },
+    {
+      "name": "Nand2Tetris",
+      "url": "https://www.nand2tetris.org/",
+      "description": "Build a modern computer from first principles from logic gates to a full game.",
+      "summary": "Nand2Tetris has learners build a computer from logic gates upward, then continue through machine language, an operating system, and a high-level language. Lectures, project materials, and tools support each step of the construction. This hands-on sequence is ideal for students who want to see how hardware and software layers connect in a complete computing system.",
+      "price": "free"
+    },
+    {
+      "name": "Operating Systems Three Easy Pieces",
+      "url": "http://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "description": "Free online OS textbook covering virtualization, concurrency, and persistence.",
+      "summary": "Operating Systems: Three Easy Pieces is a free textbook organized around virtualization, concurrency, and persistence, with chapters, projects, and exercises. Students connect operating system abstractions to mechanisms through reading and programming work. It is a thorough resource for computer science learners with coding experience who want to understand how operating systems manage processes, memory, and storage.",
+      "price": "free"
+    },
+    {
+      "name": "Princeton Algorithms",
+      "url": "https://algs4.cs.princeton.edu/home/",
+      "description": "Free companion site for Sedgewick's algorithms book with code, demos, and exercises.",
+      "summary": "Princeton’s Algorithms, 4th Edition companion site organizes material into fundamentals, sorting, searching, and graph algorithms. The textbook resources include code, demonstrations, and exercises that help learners connect algorithm analysis to implementation. It is useful for students following an algorithms course and programmers who want a structured reference to core techniques.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard Stat 110 Probability",
+      "url": "https://stat110.hsites.harvard.edu/",
+      "description": "Free Harvard probability course with video lectures by Joe Blitzstein.",
+      "summary": "Harvard Stat 110 develops probability through lectures and problems on counting, conditioning, random variables and distributions. Joe Blitzstein uses examples to connect formal rules to intuition, including how new evidence changes a probability. The material provides mathematical foundations for statistics, machine learning and randomized algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "Skiena Algorithms Lectures",
+      "url": "https://www3.cs.stonybrook.edu/~skiena/373/videos/",
+      "description": "Free video lectures for Steven Skiena's algorithm design course at Stony Brook.",
+      "summary": "Steven Skiena’s Algorithms course materials include video lectures and resources on mathematical analysis of algorithms, searching, sorting, matrix multiplication, Fourier transforms, graph algorithms, complexity, and NP-completeness. Learners can follow the lecture sequence and connect analysis with implementation and comparison. It is aimed at students with programming and mathematics foundations who want a university-level algorithms course.",
+      "price": "free"
+    },
+    {
+      "name": "Crafting Interpreters",
+      "url": "https://craftinginterpreters.com/",
+      "description": "Free online book by Bob Nystrom on building a complete programming language from scratch.",
+      "summary": "Crafting Interpreters is Bob Nystrom’s free online book on implementing a full-featured scripting language. Learners build interpreters step by step, studying parsing, semantics, bytecode, virtual machines, and memory management through explanations and code. It is especially useful for programmers who want to understand language implementation by making one, with both high-level design and detailed systems work.",
+      "price": "free"
+    },
+    {
+      "name": "Composing Programs",
+      "url": "https://composingprograms.com/",
+      "description": "Free online CS intro text in the SICP tradition using Python and Scheme.",
+      "summary": "Composing Programs is an introductory computer science text that teaches programming and abstraction through Python, drawing inspiration from Structure and Interpretation of Computer Programs. Learners work through explanations and exercises involving functions, data abstraction, interpreters, and computation. The site now points readers to its third edition, making it a useful self-study text for students learning programming concepts through a connected curriculum.",
+      "price": "free"
+    },
+    {
+      "name": "How to Design Programs",
+      "url": "http://www.htdp.org/",
+      "description": "Free online introductory programming textbook using a design-recipe approach.",
+      "summary": "How to Design Programs is an online textbook that teaches programming through a systematic design-recipe approach. Learners practice analyzing a problem, defining data, writing functions, and testing programs in a deliberate sequence. It is well suited to beginners and introductory courses because it emphasizes problem-solving and program structure before complexity, while the site also preserves material from the first edition.",
+      "price": "free"
+    },
+    {
+      "name": "SICP",
+      "url": "https://sarabander.github.io/sicp/html/index.xhtml",
+      "description": "Free HTML edition of the classic MIT CS text Structure and Interpretation of Computer Programs.",
+      "summary": "Structure and Interpretation of Computer Programs is a classic computer science text presented here in an unofficial HTML edition. It explores abstraction, programming language design, interpreters, and computational models through Scheme examples and challenging exercises. Learners with programming experience can use it for a deep conceptual study of how programs are built and understood. Its treatment is rigorous and rewards careful, active reading.",
+      "price": "free"
+    },
+    {
+      "name": "OpenStax",
+      "url": "https://openstax.org/",
+      "description": "Rice University's library of free peer-reviewed open textbooks including CS and math.",
+      "summary": "OpenStax provides free, peer-reviewed textbooks for college courses across subjects, including mathematics and some computer science-related areas. Learners can browse books, read them online, and download or adapt openly licensed materials. It is useful to students and instructors seeking accessible course texts, though the catalog is broad rather than a dedicated computer science curriculum.",
+      "price": "free"
+    },
+    {
+      "name": "Yale Open Courses",
+      "url": "https://oyc.yale.edu/",
+      "description": "Free recorded lectures and materials from select Yale College courses across disciplines.",
+      "summary": "Open Yale Courses offers recorded lectures and course materials from selected Yale College classes across disciplines. Learners can watch lecture series and use accompanying readings or materials for independent study. It is useful for people seeking university-level teaching without enrollment, though computer science coverage is only part of a broader catalog and each course’s included resources vary.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OCW Mathematics for CS",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+      "description": "Free MIT discrete math course with full video lectures and problem sets.",
+      "summary": "MIT OpenCourseWare’s Mathematics for Computer Science course introduces discrete mathematics with emphasis on definitions, proofs, and methods used in computing. Materials include readings, video lectures, recitations, assignments, and exams. Learners study topics such as logic, proofs, counting, and probability to strengthen foundations for algorithms and theoretical computer science. It suits undergraduate students comfortable with mathematical reasoning.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OCW Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/",
+      "description": "Free MIT linear algebra course taught by Gilbert Strang with complete video lectures.",
+      "summary": "MIT OpenCourseWare’s Linear Algebra course, taught by Gilbert Strang, covers matrix theory and linear algebra through lectures, readings, problem sets, and recitations. Learners study elimination, vector spaces, subspaces, eigenvalues, and applications while building geometric and computational intuition. It is valuable for students in computer science, data science, engineering, and related fields who need a strong foundation in linear algebra.",
+      "price": "free"
+    },
+    {
+      "name": "Open Textbook Library",
+      "url": "https://open.umn.edu/opentextbooks",
+      "description": "University of Minnesota's catalog of free openly licensed college textbooks.",
+      "summary": "The Open Textbook Library catalogs openly licensed college textbooks that readers can access, download, adapt, and redistribute at no cost. Learners can search by subject to find materials for computing, mathematics, and many other courses, while instructors can adopt or customize texts. It is a discovery resource for students and educators seeking affordable, reusable course books rather than a single course or curriculum.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.031 Software Construction",
+      "url": "https://web.mit.edu/6.031/www/sp22/",
+      "description": "Java software design, testing, concurrency, and collaborative development assignments.",
+      "summary": "Work through Java specifications, test cases and code reviews before applying them in a team project. MIT’s readings show how a change in a method’s contract affects both its implementation and the code that calls it. Prior programming experience is helpful.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.004 Computation Structures",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "description": "Digital logic, instruction sets, processors, and computer architecture worksheets.",
+      "summary": "Start with logic gates and finite-state machines, then put these pieces together to build a processor. The exercises connect circuit behavior to the instructions a program executes. The labs give students a way to check their designs as they move between levels of abstraction.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.033 Computer System Engineering",
+      "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/",
+      "description": "Systems engineering assignments on operating systems, DNS, UNIX, and distributed design.",
+      "summary": "Read case studies of real systems and use them to reason about naming, communication, storage and fault tolerance. Design assignments ask you to explain what can go wrong when components fail and defend your engineering choices in writing.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.041SC Probabilistic Systems Analysis",
+      "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+      "description": "Probability models, random variables, stochastic processes, quizzes, and exams.",
+      "summary": "Use probability models to describe uncertain events and update predictions as new information arrives. MIT’s course pairs lectures with worked problems and practice sets on random variables, inference and stochastic processes. A working knowledge of calculus is helpful.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.172 Performance Engineering",
+      "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/",
+      "description": "Software optimization, performance measurement, algorithms, and engineering projects.",
+      "summary": "Time a program, identify what limits its speed and compare the results after changing its implementation. The course connects memory locality, parallelism and low-level optimization to measured performance. Its programming assignments assume familiarity with systems code.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.830 Database Systems",
+      "url": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/",
+      "description": "Graduate database systems course with assignments, exams, and a final project.",
+      "summary": "This graduate course covers relational models, schema design, query processing, indexing, buffer management, transactions, recovery, and distributed databases. Public assignments and a final project give learners practice implementing and reasoning about database components, so prior systems and programming knowledge is recommended.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.034 Artificial Intelligence",
+      "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/",
+      "description": "AI fundamentals through lectures, demonstrations, assignments, and exams.",
+      "summary": "Explore how a program can search for a solution, propagate constraints or learn from examples. MIT’s lectures, demonstrations and programming assignments connect each approach to a problem it can solve. Practice exams include solutions for independent review.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.837 Computer Graphics",
+      "url": "https://ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/",
+      "description": "Computer graphics lectures, programming assignments, and prior year exams.",
+      "summary": "Build up a graphics pipeline by working with geometry, transformations, lighting and rendering. Programming assignments let you compare the output of different techniques on visual scenes. Students should be comfortable reading code and working with vectors and matrices.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.046J Design and Analysis of Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+      "description": "Algorithm design with lectures, recitations, problem sets, and exams.",
+      "summary": "Work through design problems that call for dynamic programming, greedy choices, graph algorithms or more advanced techniques. The problem sets ask you to justify why your approach works and bound the time it takes. Prior experience with introductory algorithms and proofs is useful.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS106B Programming Abstractions",
+      "url": "https://web.stanford.edu/class/cs106b/",
+      "description": "C++ programming, recursion, data structures, and problem-solving assignments.",
+      "summary": "CS106B teaches programming abstractions in C++, moving through vectors, maps, stacks, queues, recursion, and backtracking. Public lectures and course resources support implementation practice and testing, making it a fit for learners who know basic programming and want a rigorous introduction to software design and data structures.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS103 Mathematical Foundations of Computing",
+      "url": "https://web.stanford.edu/class/cs103/",
+      "description": "Proofs, logic, automata, computability, and complexity with guides and assignments.",
+      "summary": "CS103 develops mathematical tools for computer science through proof writing, logic, graphs, induction, automata, formal languages, and complexity. Public guides and lecture materials give learners practice with proofs and models of computation, making it suitable for students preparing for theory and algorithms courses.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS107 Computer Organization and Systems",
+      "url": "https://web.stanford.edu/class/cs107/",
+      "description": "C programming, memory, x86-64, debugging, and systems assignments.",
+      "summary": "Trace what a C program does with its data, from integer representation and pointer arithmetic to memory allocation and assembly. The labs and assignments ask you to inspect running programs and explain errors at the machine-level. The course builds on introductory programming.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS110 Principles of Computer Systems",
+      "url": "https://web.stanford.edu/class/cs110/",
+      "description": "Systems programming with processes, concurrency, files, and laboratory assignments.",
+      "summary": "Explore how programs use the operating system to read files, start processes and coordinate concurrent work. Stanford’s examples and programming assignments let you reason about what happens when several tasks share the same resources. Familiarity with C and computer organization helps.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS144 Introduction to Computer Networking",
+      "url": "https://cs144.github.io/",
+      "description": "Networking lectures and labs implementing transport and internet protocols.",
+      "summary": "Build a working TCP implementation in C++ over a sequence of labs. Start with a byte stream, reassemble segments that arrive out of order and connect the sender and receiver. Later work on the network interface and router shows how packets move between hosts.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS147 Introduction to Human-Computer Interaction",
+      "url": "https://hci.stanford.edu/courses/cs147/2026/au/",
+      "description": "User-centered design, prototyping, evaluation, and a team design project.",
+      "summary": "Follow a design project from interviews with potential users through sketches, interactive prototypes and usability tests. The course schedule links design briefs and project milestones. Compare how different teams turn observations into interface decisions and then revise them after testing.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley CS61B Data Structures",
+      "url": "https://sp26.datastructur.es/",
+      "description": "Implement deques and build a generated world while practicing data structures in Java.",
+      "summary": "Berkeley CS61B develops data structures and algorithms in Java through homeworks, labs, and substantial projects. Public tasks include implementing linked and array based deques, maps, and a generated world, giving students repeated practice with abstraction, testing, and performance after an introductory programming course.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley CS61C Great Ideas in Computer Architecture",
+      "url": "https://cs61c.org/",
+      "description": "Machine structures, C, assembly, digital logic, labs, and projects.",
+      "summary": "Trace a program from C through RISC-V assembly to the hardware that executes it. Labs and projects explore instruction encoding, processor design and memory hierarchies. The exercises connect changes in code and data layout to the behavior of the machine.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley CS170 Efficient Algorithms and Intractable Problems",
+      "url": "https://cs170.org/",
+      "description": "Algorithms, complexity, problem sets, and exam materials.",
+      "summary": "CS170 studies divide and conquer, greedy algorithms, dynamic programming, graph problems, and computational intractability. Its public schedule, discussions, and homework materials let students practice designing efficient solutions and proving their properties, building on discrete math and introductory algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley CS186 Introduction to Database Systems",
+      "url": "https://cs186berkeley.net/",
+      "description": "Database concepts with programming projects, notes, and course assignments.",
+      "summary": "Follow a SQL query through a database engine, from page storage and indexes to joins and query planning. Berkeley’s projects explore how a database chooses an access path and coordinates concurrent operations. The course builds on programming and data structures.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie Mellon 15-410 Operating Systems",
+      "url": "https://www.cs.cmu.edu/~410/",
+      "description": "Operating system design and implementation with project-based materials.",
+      "summary": "Trace an operating system from its interfaces down to the code that manages memory, processes and synchronization. Carnegie Mellon pairs readings with a sequence of implementation projects. The public schedule and project descriptions are useful for students with prior systems experience.",
+      "price": "free"
+    },
+    {
+      "name": "University of Washington CSE 332 Data Structures and Parallelism",
+      "url": "https://courses.cs.washington.edu/courses/cse332/24su/",
+      "description": "Balanced trees, hashing, graphs, sorting, parallel algorithms, and complexity.",
+      "summary": "Choose a data structure for a workload and justify its running time using the course exercises on dictionaries, heaps, graphs and sorting. The second part introduces parallel algorithms and multithreading. The summer course archive includes the task list and a schedule for independent study.",
+      "price": "free"
+    },
+    {
+      "name": "University of Washington CSE 333 Systems Programming",
+      "url": "https://courses.cs.washington.edu/courses/cse333/24sp/",
+      "description": "C and C++ systems programming, memory management, OS services, and concurrency.",
+      "summary": "Work through C and C++ exercises involving pointers, memory management and system interfaces. The course schedule links lecture material and small assignments that build toward larger programming tasks. A background in computer organization helps when debugging memory errors.",
+      "price": "free"
+    },
+    {
+      "name": "University of Washington CSE 351 The Hardware/Software Interface",
+      "url": "https://courses.cs.washington.edu/courses/cse351/24au/",
+      "description": "Number representation, assembly, C, memory hierarchy, and machine architecture.",
+      "summary": "Use C and assembly examples to follow the same value through memory, registers and machine instructions. Exercises explore how number representation, caches and memory layout influence a program’s results and performance. The course bridges introductory programming and computer architecture.",
+      "price": "free"
+    },
+    {
+      "name": "University of Helsinki Data Structures and Algorithms",
+      "url": "https://tira.mooc.fi/spring-2026/",
+      "description": "Automatically checked exercises on hashing, trees, graphs, shortest paths, and flow.",
+      "summary": "Helsinki’s two-part course combines programming exercises with written material on hashing, sorting, trees, dynamic programming and graph search. Work through a topic and test your implementation on the accompanying problems before moving on to more demanding tasks such as maximum flow.",
+      "price": "free"
+    },
+    {
+      "name": "University of Helsinki Python Programming MOOC",
+      "url": "https://programming-26.mooc.fi/",
+      "description": "Introductory and advanced Python exercises with course materials and exams.",
+      "summary": "Begin with input, conditions and loops in the introductory Python course. Each section includes programs to write and check before moving on to functions, data structures and classes. The advanced half continues the same exercise-based format for students ready to organize larger programs.",
+      "price": "free"
+    },
+    {
+      "name": "University of Michigan EECS 280 Programming and Intro Data Structures",
+      "url": "https://eecs280.org/",
+      "description": "C++ projects in image processing, games, machine learning, text editing, and data structures.",
+      "summary": "EECS 280 teaches C++ programming and introductory data structures through projects such as image processing, a card game, a machine learning algorithm, and a text editor. The course site provides schedule, tutorials, and project information, helping learners practice modular design and data abstraction after basic programming.",
+      "price": "free"
+    },
+    {
+      "name": "Georgia Tech CS 2110 Computer Organization and Programming",
+      "url": "https://cs2110.gatech.edu/",
+      "description": "Computer organization with topic guides, quizzes, toolchain guides, and circuit simulator.",
+      "summary": "Study how programming instructions relate to the organization of a computer using the topic guides from Georgia Tech recitations. Work through a past quiz and compare your answers with the published key. Toolchain guides help you set up the software used in the course.",
+      "price": "free"
+    },
+    {
+      "name": "University of California Irvine ICS 46 Data Structure Implementation and Analysis",
+      "url": "https://www.ics.uci.edu/~thornton/ics46/",
+      "description": "Data structure projects, reinforcement exercises, notes, and schedule.",
+      "summary": "Implement data structures in course projects, then use the reinforcement exercises to check how well you understand their behavior. The archived notes pair explanations with code examples, and published solutions let independent learners review their reasoning after an attempt.",
+      "price": "free"
+    },
+    {
+      "name": "University of Pennsylvania CIS 1210 Data Structures and Algorithms",
+      "url": "https://www.cis.upenn.edu/~cis1210/current/",
+      "description": "Algorithm lectures, written homework, programming assignments, and testing guidance.",
+      "summary": "Penn’s homework combines written proofs with programming assignments. Design an algorithm, justify its running time and use the course testing guidance to check your implementation. The material assumes experience with programming and discrete mathematics.",
+      "price": "free"
+    },
+    {
+      "name": "UCLA Computer Science 131 Programming Languages",
+      "url": "https://web.cs.ucla.edu/classes/winter25/cs131/",
+      "description": "Programming language concepts, comparisons, implementation resources, and homework.",
+      "summary": "Compare how programming languages represent data, evaluate expressions and organize control flow. The UCLA course schedule pairs readings with homework and project work. Students with programming experience can use the assignments to examine how a language design choice affects a running program.",
+      "price": "free"
+    }
+  ]
+}

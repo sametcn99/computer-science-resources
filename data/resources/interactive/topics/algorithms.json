@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 20,
+  "name": "Algorithms & Data Structures",
+  "resources": [
+    {
+      "name": "HackerRank - Algorithms",
+      "url": "https://www.hackerrank.com/domains/algorithms",
+      "description": "Algorithm practice problems from warm-up to hard difficulty.",
+      "summary": "HackerRank’s Algorithms section moves from small warm-ups such as summing an array to broader problem-solving challenges. Each submission is judged against test cases, while difficulty and success-rate indicators help learners choose what to tackle next. Beginners can build coding fluency here, and more experienced programmers can use the archive for contest-style practice.",
+      "price": "freemium"
+    },
+    {
+      "name": "LeetCode - Explore",
+      "url": "https://leetcode.com/explore/",
+      "description": "Curated learning paths for data structures and algorithms.",
+      "summary": "LeetCode Explore organizes study material into cards with chapters, explanations and practice problems. Follow a card on a data structure to see how its operations work, then use those operations in coding challenges. The sequence helps learners who want to study one concept at a time.",
+      "price": "freemium"
+    },
+    {
+      "name": "LeetCode Daily",
+      "url": "https://leetcode.com/problemset/",
+      "description": "Daily coding challenge with 3000+ problems.",
+      "summary": "LeetCode’s problem catalog lets learners browse coding exercises by topic, including arrays, dynamic programming, trees, databases, and graph algorithms. Filters and study plans help turn a large archive into focused interview practice. Candidates can start with a single subject or work through a broader sequence, testing their solutions in the online judge.",
+      "price": "freemium"
+    },
+    {
+      "name": "Kattis",
+      "url": "https://open.kattis.com/",
+      "description": "Programming contest problems from various competitions.",
+      "summary": "Kattis hosts thousands of programming problems, many drawn from contests, with difficulty ratings to help participants choose an appropriate challenge. Solving and submitting tasks develops both algorithm selection and careful implementation. The archive works for classroom assignments and independent training, from learners taking on introductory problems to competitors preparing for contests.",
+      "price": "free"
+    },
+    {
+      "name": "GeeksforGeeks",
+      "url": "https://www.geeksforgeeks.org/",
+      "description": "Computer science tutorials, algorithm explanations, and practice problems.",
+      "summary": "GeeksforGeeks combines reference articles with tutorials, quizzes, courses, interview preparation, and coding exercises. Its home page links to areas such as data structures and algorithms, Python, Java, web development, and machine learning. Students can look up a concept or follow a course, while job candidates can use the practice and interview sections for targeted preparation.",
+      "price": "free"
+    },
+    {
+      "name": "AtCoder Problems",
+      "url": "https://atcoder.jp/problems",
+      "description": "AtCoder practice problems with difficulty ratings.",
+      "summary": "AtCoder Problems is a practice index for programming contest tasks, with difficulty information to help contestants choose a suitable next problem. The linked path returns a missing-page error. AtCoder’s main contest archive remains a separate starting point for past tasks.",
+      "price": "free"
+    },
+    {
+      "name": "Binary Search",
+      "url": "https://binarysearch.io/",
+      "description": "Collaborative coding problems and real-world interview questions.",
+      "summary": "Binary Search was a collaborative coding practice platform where people could work on algorithm problems together. Its interview-style prompts encouraged participants to discuss a strategy, implement it and compare solutions. The original practice site may no longer be available.",
+      "price": "freemium"
+    },
+    {
+      "name": "InterviewBit",
+      "url": "https://www.interviewbit.com/",
+      "description": "Interview preparation platform with curated problem sets.",
+      "summary": "InterviewBit brings coding problems together with interview guides, fast-track courses, video lessons, contests, and mock assessments. Candidates can practice in online editors and use the mock tests to rehearse common technical interview formats. The mix is useful for engineers who want both algorithm exercises and preparation for the broader hiring process.",
+      "price": "freemium"
+    },
+    {
+      "name": "CSES Problem Set",
+      "url": "https://cses.fi/problemset/",
+      "description": "Competitive Programming Essential Skills problem set.",
+      "summary": "CSES groups algorithmic challenges into a problem set, starting with introductory exercises including Weird Algorithm, Missing Number, and Repetitions. Submissions are automatically judged, and task statistics show community activity. This makes it a strong practice sequence for learners moving into competitive programming, as well as a source of well-defined problems for courses.",
+      "price": "free"
+    },
+    {
+      "name": "Codeforces - Problems",
+      "url": "https://codeforces.com/problemset",
+      "description": "Database of competitive programming problems.",
+      "summary": "Codeforces organizes a large archive of contest problems with filters for difficulty and tags such as binary search, graph theory, and combinatorics. Learners can pick a technique to practice or use past and live contests to work under time pressure. The combination of a problem bank and competition community serves both new contestants and experienced programmers.",
+      "price": "free"
+    },
+    {
+      "name": "UVa Online Judge",
+      "url": "https://onlinejudge.org/",
+      "description": "Classic programming problems and contests.",
+      "summary": "UVa Online Judge preserves a broad archive of classic programming problems and adds rankings, statistics, contest services, and problem browsing tools. Learners submit code to an automated judge and can select tasks for focused algorithm practice. Students preparing for contests can draw on its long history of problems and community resources.",
+      "price": "free"
+    },
+    {
+      "name": "SPOJ",
+      "url": "https://www.spoj.com/",
+      "description": "Online judge with thousands of programming problems.",
+      "summary": "Sphere Online Judge (SPOJ) hosts programming problems with specified input and output formats, time limits and memory limits. Submit a program in a supported language and use the judge’s verdict to distinguish wrong answers from performance problems. The archive is useful for practicing contest-style implementation.",
+      "price": "free"
+    },
+    {
+      "name": "LintCode",
+      "url": "https://www.lintcode.com/",
+      "description": "Coding interview practice with 1000+ algorithm problems.",
+      "summary": "LintCode is a coding-training platform whose problem catalog emphasizes interview preparation and algorithm practice, with problems associated with major technology-company interviews. Learners work through coding questions in an online environment and can use its training resources to practice common data structures and problem-solving patterns. It is aimed primarily at candidates preparing for technical interviews, including learners who benefit from curated exercises.",
+      "price": "freemium"
+    },
+    {
+      "name": "Codeground",
+      "url": "https://www.codeground.org/",
+      "description": "Practice platform with algorithmic problems.",
+      "summary": "Codeground describes itself as a coding playground and real-time coding site for people interested in software development and algorithms. Its interface includes practice, open rounds, rankings, community features, and tools for running contests, allowing learners to solve tasks and compare performance. It is intended for programmers who want contest-style exercises and community competition, though some interface content may require a supported browser.",
+      "price": "free"
+    },
+    {
+      "name": "NeetCode",
+      "url": "https://neetcode.io/",
+      "description": "Curated coding problems for interview preparation.",
+      "summary": "NeetCode presents interview practice as curated problems, courses, assessments, and head-to-head challenges. Topic-based tracks help learners study patterns in sequence, while the wider question collection supports continued review. Software engineering applicants can use it to build a consistent routine instead of selecting unrelated questions one by one.",
+      "price": "free"
+    },
+    {
+      "name": "A2OJ",
+      "url": "https://a2oj.com/",
+      "description": "Problem sets organized by difficulty and topic.",
+      "summary": "A2OJ organized competitive programming problems into topic collections and difficulty ladders. Contestants could work through increasingly demanding tasks or concentrate on a weak area before returning to mixed contests. The original site may be unavailable, so access to the ladders is uncertain.",
+      "price": "free"
+    },
+    {
+      "name": "Code Abbey",
+      "url": "https://www.codeabbey.com/",
+      "description": "Programming problems for beginners to experts.",
+      "summary": "CodeAbbey pairs a numbered problem archive with a ranking table, forum, and a free programming certificate feature. Learners implement answers and submit them as they progress through challenges, practicing foundational coding and algorithmic reasoning. Its breadth makes it approachable for beginners while still offering later problems for people who have already built basic programming fluency.",
+      "price": "free"
+    },
+    {
+      "name": "Project Euler",
+      "url": "https://projecteuler.net/",
+      "description": "Mathematical and computational programming problems.",
+      "summary": "Project Euler pairs mathematical puzzles with programming. A straightforward search may solve a small example, but the full problem often calls for a more efficient method. Programmers interested in number theory and combinatorics can test their reasoning by computing and submitting a numerical answer.",
+      "price": "free"
+    },
+    {
+      "name": "VisualAlgo",
+      "url": "https://visualgo.net/",
+      "description": "Interactive algorithm visualizations for sorting, graph, and data structure algorithms.",
+      "summary": "VisuAlgo animates data structures and algorithms so learners can watch operations unfold rather than infer each change from static diagrams. The site includes sorting and graph topics alongside common structures, giving students a way to connect a procedure to the data it transforms. Teachers can also use the visual examples to support explanations in class.",
+      "price": "free"
+    },
+    {
+      "name": "USACO Guide",
+      "url": "https://usaco.guide/",
+      "description": "Curated learning path for competitive programming from bronze to platinum.",
+      "summary": "USACO Guide arranges competitive programming study across Bronze, Silver, Gold, Platinum, and advanced levels. Each area combines explanations and recommended problems with tools such as an editor and graph visualizer, giving students a progression from fundamentals to specialized techniques. It is especially useful for USACO preparation but also extends to broader informatics contests.",
+      "price": "free"
+    },
+    {
+      "name": "CP-Algorithms",
+      "url": "https://cp-algorithms.com/",
+      "description": "Comprehensive archive of algorithms and data structures with implementations.",
+      "summary": "CP-Algorithms is a reference for competitive programmers, with organized material on algebra, number theory, graphs, strings, and data structures. Readers can consult explanations and implementations while learning a method or checking details during problem solving. The breadth makes it valuable once a learner knows basic programming and wants a technically focused algorithm reference.",
+      "price": "free"
+    },
+    {
+      "name": "Brilliant - Computer Science",
+      "url": "https://brilliant.org/courses/computer-science/",
+      "description": "Interactive CS fundamentals including algorithms, logic, and cryptography.",
+      "summary": "Brilliant teaches computer science through interactive lessons in subjects such as algorithms, logic, and cryptography, alongside mathematics and coding. Learners engage with visual prompts and solve questions as concepts are introduced. The format works well for students who want active practice and guided explanations, from school-level study through early college topics.",
+      "price": "freemium"
+    },
+    {
+      "name": "GeeksforGeeks - DSA Self Paced",
+      "url": "https://practice.geeksforgeeks.org/courses/dsa-self-paced",
+      "description": "Structured data structures and algorithms course with practice problems.",
+      "summary": "The former GeeksforGeeks data structures course link now opens Placement 360. Its interview preparation curriculum combines algorithm practice with object-oriented programming, SQL, low-level design and aptitude questions. Coding tasks and mock assessments provide a way to review several subjects before a placement test.",
+      "price": "freemium"
+    },
+    {
+      "name": "Topcoder Data Science Tutorials",
+      "url": "https://www.topcoder.com/community/data-science/data-science-tutorials/",
+      "description": "Classic tutorials by Topcoder members covering algorithms and data structures used in competition.",
+      "summary": "This retired Topcoder collection brought together community tutorials on algorithms and data structures used in programming contests. The articles were designed to connect a problem-solving technique to the kinds of tasks where it applies. The original tutorial address is no longer serving the collection.",
+      "price": "free"
+    },
+    {
+      "name": "E-Maxx Algorithms",
+      "url": "http://e-maxx.ru/algo/",
+      "description": "Widely-referenced Russian tutorial site covering a huge range of competitive programming algorithms.",
+      "summary": "E-Maxx Algorithms is a Russian-language reference containing a wide range of algorithm and data structure articles, including mathematical methods and implementation-oriented topics. Learners can consult its catalog when studying competitive programming techniques, though the presentation uses Russian text and some mathematical notation. It is most accessible to Russian-reading programmers who want a substantial reference, and it has also informed translated resources such as CP-Algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "HackerEarth Code Monk",
+      "url": "https://www.hackerearth.com/practice/codemonk/",
+      "description": "Step-by-step tutorials on essential competitive programming topics with practice problems.",
+      "summary": "HackerEarth’s CodeMonk lays out a guided sequence of programming and data structure tracks, including algorithms and optional bonus milestones. Learners solve exercises and advance through the path, earning badges as they complete sections. It suits people who want a clear progression through competitive programming foundations rather than a standalone list of questions.",
+      "price": "free"
+    },
+    {
+      "name": "USA Computing Olympiad",
+      "url": "http://www.usaco.org/",
+      "description": "USACO training pages with self-paced algorithmic problems to develop contest programming skills.",
+      "summary": "The USA Computing Olympiad site brings together official training resources, contest announcements and past competitions. Students can revisit earlier problems to practice selecting an algorithm under time constraints, then check the competition rules and schedule before entering a round. Teachers can use the archives to plan practice sessions.",
+      "price": "free"
+    },
+    {
+      "name": "basecs",
+      "url": "https://medium.com/basecs",
+      "description": "Medium blog by Vaidehi Joshi with illustrated in-depth tutorials on algorithms and data structures.",
+      "summary": "BaseCS is Vaidehi Joshi’s illustrated publication about computer science fundamentals, with articles on data structures, algorithms, and theory in practice. Readers follow approachable explanations that connect abstract ideas to implementation. It is a good fit for programmers who prefer narrative lessons and visual examples, rather than timed contest problems or an interactive course.",
+      "price": "free"
+    },
+    {
+      "name": "OI Wiki",
+      "url": "https://oi-wiki.org/",
+      "description": "Community-driven Chinese wiki covering competitive programming algorithms and data structures.",
+      "summary": "OI Wiki is a community-driven Chinese-language knowledge base for informatics olympiad and competitive programming topics. Its navigation spans programming languages, contest formats, algorithms, dynamic programming, strings, mathematics, data structures, graphs, geometry, and tools. Learners use the articles as a broad reference while studying or preparing for contests. It is particularly suitable for Chinese readers who want detailed coverage across the competitive programming curriculum.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS 97SI",
+      "url": "http://web.stanford.edu/class/cs97si/",
+      "description": "Stanford's introduction to competitive programming with comprehensive lecture slides and practice problems.",
+      "summary": "Stanford CS 97SI is an archived introduction to programming contests, with course information, lecture material, and practice resources associated with Stanford’s competitive programming instruction. The page notes that the class was taught in 2011–12 and is not currently scheduled, so learners should treat it as self-study material rather than an active course. It suits students seeking contest fundamentals through university-level notes and exercises.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.006 Introduction to Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+      "description": "MIT OCW video lectures and materials for the classic undergraduate algorithms course.",
+      "summary": "MIT OpenCourseWare’s Fall 2011 6.006 course provides undergraduate instruction in algorithms, including mathematical modeling, common algorithmic paradigms, and data structures. The course site organizes lecture videos, notes, readings, recitations, assignments, and exams, allowing learners to follow a substantial course independently. It suits students with programming and discrete mathematics foundations who want rigorous university-level study and problem sets.",
+      "price": "free"
+    },
+    {
+      "name": "Algorithms Illuminated",
+      "url": "https://www.algorithmsilluminated.org/",
+      "description": "Tim Roughgarden's companion site with lecture videos and slides for his algorithms book series.",
+      "summary": "Tim Roughgarden’s Algorithms Illuminated series develops algorithm design and analysis across several volumes. The companion site helps readers navigate the books and supporting material, from divide-and-conquer and graph algorithms to greedy methods and dynamic programming. It works well as a guide for a book-based study plan.",
+      "price": "free"
+    },
+    {
+      "name": "Algo Deck",
+      "url": "https://github.com/teivah/algodeck",
+      "description": "Open-source collection of 200+ algorithmic flashcards for quick review and interview prep.",
+      "summary": "Algo Deck is an open-source collection of flashcards covering algorithms, data structures, and system design interview topics. Learners review concise prompts and explanations for quick recall, making it useful for spaced review after learning concepts in greater depth. Its intended audience is developers preparing for technical interviews or refreshing familiar material, and the GitHub repository also lets users inspect or contribute to the card collection.",
+      "price": "free"
+    },
+    {
+      "name": "See Algorithms",
+      "url": "https://see-algorithms.com/",
+      "description": "Interactive site that visualizes algorithms and lets users create and share custom graphs and trees.",
+      "summary": "See Algorithms offers interactive visualizations for sorting, searching, graph algorithms, and data structures, with step-by-step animations and the ability to create and share custom graphs and trees. Learners can observe how procedures change inputs and structures, then explore examples hands-on. It is well suited to students who benefit from visual demonstrations and want an interactive supplement to written algorithm explanations.",
+      "price": "free"
+    },
+    {
+      "name": "USFCA Algorithm Visualizations",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html",
+      "description": "David Galles' interactive visualizations for sorting, graphs, trees, heaps and data structures.",
+      "summary": "The University of San Francisco visualization site by David Galles provides interactive demonstrations of data structures and algorithms, including stacks, queues, lists, trees, heaps, graphs, and sorting methods. Learners can step through operations and see how internal structures change, helping connect code-level ideas to concrete behavior. It is a practical supplement for introductory computer science students and instructors teaching core algorithms and data structures.",
+      "price": "free"
+    },
+    {
+      "name": "KTH KACTL Notebook",
+      "url": "https://github.com/kth-competitive-programming/kactl",
+      "description": "Well-organized competitive programming team notebook from KTH Royal Institute.",
+      "summary": "KACTL is the compact C++ reference notebook maintained by KTH’s competitive programming team. Browse implementations by topic, check a routine’s assumptions and complexity, and study how an algorithm is expressed in a small amount of code. The notebook assumes familiarity with the underlying techniques.",
+      "price": "free"
+    },
+    {
+      "name": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/index.html",
+      "description": "Antti Laaksonen's free book introducing competitive programming for IOI and ICPC aspirants.",
+      "summary": "Competitive Programmer’s Handbook by Antti Laaksonen is a free online book introducing competitive programming, with a downloadable PDF and source repository. Learners study algorithmic techniques and programming contest problem solving in a connected text, making it useful as a course companion or independent study path. It is aimed at aspiring IOI and ICPC participants, as well as programmers building a systematic foundation in contest algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "William Fiset YouTube",
+      "url": "https://www.youtube.com/user/purpongie",
+      "description": "Comprehensive YouTube channel covering almost all data structures and algorithms with animations.",
+      "summary": "William Fiset’s video lessons use animations to show how data structures change as operations run. Graph traversals, shortest paths and related algorithms are explained step by step, often alongside code. The visual approach helps students connect an implementation to the state it maintains.",
+      "price": "free"
+    },
+    {
+      "name": "mycodeschool YouTube",
+      "url": "https://www.youtube.com/user/mycodeschool",
+      "description": "High-quality video tutorials on basic programming data structures and algorithms.",
+      "summary": "The mycodeschool video archive covers programming fundamentals, pointers and data structures. Worked examples trace what happens in memory as code manipulates arrays, linked lists, stacks and trees. These explanations are useful when a program compiles but its behavior is hard to visualize.",
+      "price": "free"
+    },
+    {
+      "name": "IDeserve YouTube",
+      "url": "https://www.youtube.com/channel/UCMNkvKnD3mo3Jj9eTwJllWw",
+      "description": "YouTube channel with detailed algorithm and data structure interview tutorials and walkthroughs.",
+      "summary": "IDeserve presents algorithm and data structure problems as video walkthroughs for technical interviews. The explanations move from the problem statement to a solution strategy and its implementation. Pause before the walkthrough to attempt a solution, then compare the reasoning and complexity with the demonstrated approach.",
+      "price": "free"
+    },
+    {
+      "name": "Red Blob Games – Introduction to A*",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "description": "Explore shortest paths with interactive maps for breadth-first search, Dijkstra’s algorithm and A*.",
+      "summary": "Move the start and goal on a grid and watch which cells the search explores. The diagrams separate the effects of movement costs and estimates of the remaining distance. Comparing the same map across algorithms helps explain why a useful heuristic can reduce the work needed to find a path.",
+      "price": "free"
+    },
+    {
+      "name": "OpenDSA",
+      "url": "https://opendsa-server.cs.vt.edu/",
+      "description": "Study data structures and algorithms through interactive textbooks and proficiency exercises.",
+      "summary": "OpenDSA combines short readings, animated examples and activities that ask you to perform an algorithm yourself. Follow how a data structure changes after an operation, then repeat the steps in an exercise and check the result. Public textbooks are available from the site.",
+      "price": "free"
+    },
+    {
+      "name": "EntCS",
+      "url": "https://entcs.org/",
+      "description": "Experiment with algorithms, discrete mathematics and computational theory through interactive explanations.",
+      "summary": "EntCS pairs explanations with small experiments. Count the steps taken by a loop to explore Big O notation or change inputs to a truth table to examine a logical expression. Each activity focuses on a single concept and can be explored without setting up a programming environment.",
+      "price": "free"
+    },
+    {
+      "name": "DSAHero",
+      "url": "https://www.dsahero.com/",
+      "description": "Explore data structures with step-by-step visualizations, games and practice challenges.",
+      "summary": "DSAHero combines explanations with a visualizer you can step through at your own pace. Predict what the next operation will do, watch the state change and try a related challenge. The lessons and games are available without an account.",
+      "price": "free"
+    },
+    {
+      "name": "Algorithm Vision",
+      "url": "https://algorithmvision.com/en",
+      "description": "Step through animated algorithms and compare implementations in several programming languages.",
+      "summary": "Choose an algorithm and follow how its data changes at each step. Read the explanation alongside the visualization, then compare code examples in languages you know. This approach helps students connect individual statements with the larger behavior of an algorithm.",
+      "price": "free"
+    }
+  ]
+}

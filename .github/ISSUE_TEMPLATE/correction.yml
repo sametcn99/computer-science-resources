@@ -1,0 +1,36 @@
+name: Correct a resource
+description: Report a broken link, inaccurate summary, pricing change, preview issue or unsuitable entry.
+title: '[Correction] '
+body:
+  - type: markdown
+    attributes:
+      value: If a link has become dangerous, use a [private report](https://github.com/sametcn99/computer-science-resources/security/advisories/new) instead.
+  - type: input
+    id: resource
+    attributes:
+      label: Resource name or archive page
+      placeholder: https://computer-science-resources.vercel.app/resource/leetcode.com
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What needs fixing?
+      options:
+        - Broken or outdated link
+        - Price or access changed
+        - Duplicate entry
+        - Standalone tool or unrelated content
+        - Incorrect description or detailed summary
+        - Wrong category or topic
+        - Missing or incorrect icon or source preview
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you find?
+      description: Mention the affected topic and suggest a correction. Include a public source if available.
+    validations:
+      required: true

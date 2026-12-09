@@ -1,0 +1,126 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 20,
+  "name": "Network Labs & Simulation",
+  "resources": [
+    {
+      "name": "Cisco Packet Tracer",
+      "url": "https://www.netacad.com/learning-collections/cisco-packet-tracer",
+      "description": "Free network simulation tool from Cisco for practicing routing, switching, and network configuration.",
+      "summary": "Cisco Packet Tracer lets learners build simulated networks, connect routers and switches, and test configurations without physical equipment. A student can practice routing, switching, IoT, and cybersecurity scenarios, then observe how the virtual network behaves. It is a core lab tool for Cisco Networking Academy students and certification candidates.",
+      "price": "free"
+    },
+    {
+      "name": "Kurose/Ross Wireshark Labs",
+      "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+      "description": "Free hands-on Wireshark labs covering HTTP, DNS, TCP, UDP, IP, NAT, DHCP, and more protocols.",
+      "summary": "The Kurose and Ross Wireshark Labs pair networking topics with packet capture exercises in protocols such as HTTP, DNS, TCP, UDP, and DHCP. Learners inspect real traffic and answer questions that tie packet fields to concepts from the textbook. They suit students who want a hands on bridge between theory and protocol behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Malware Traffic Analysis",
+      "url": "https://www.malware-traffic-analysis.net/training-exercises.html",
+      "description": "Free PCAP-based traffic analysis exercises for learning network forensics and packet inspection.",
+      "summary": "Malware Traffic Analysis provides PCAP exercises and notes for investigating suspicious network activity. Open a capture in Wireshark, identify communicating hosts and protocols, and reconstruct events from packet evidence. It is aimed at cybersecurity and forensics learners with basic networking knowledge who want realistic analysis practice using malware related traffic.",
+      "price": "free"
+    },
+    {
+      "name": "CTF Academy - Network Forensics",
+      "url": "https://ctfacademy.github.io/network/index.htm",
+      "description": "Free network forensics challenges teaching protocol analysis and Wireshark packet inspection skills.",
+      "summary": "CTF Academy’s network forensics lessons explain protocols and packet analysis, then offer Wireshark challenges based on network artifacts. Learners inspect traffic and use evidence to answer investigative questions. It suits students exploring digital forensics who want a guided path from networking foundations to practical capture analysis.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkDirection Labs",
+      "url": "https://networkdirection.net/labsandquizzes/labs/",
+      "description": "Free pre-built network labs for Cisco CML and VIRL covering routing, switching, and security topics.",
+      "summary": "Network Direction’s prebuilt labs cover Cisco routing, switching, security, and other networking topics, with configurations that can be used in compatible simulators. Load a topology, complete the task, and test whether the network behaves as expected. It suits CCNA and CCNP learners who want practical scenarios alongside reading and quizzes.",
+      "price": "free"
+    },
+    {
+      "name": "Cybrary",
+      "url": "https://www.cybrary.it/practice-lab/network-segmentation",
+      "description": "Free virtual network labs covering segmentation, routing, and infrastructure skills with guided exercises.",
+      "summary": "Cybrary’s catalog groups courses, labs, career paths, and certification preparation across cybersecurity and IT. Learners can browse a role or credential path and combine instruction with hands on activities. The current link opens the broad catalog, so users should search there for network segmentation and related infrastructure practice.",
+      "price": "freemium"
+    },
+    {
+      "name": "Wireshark Sample Captures",
+      "url": "https://www.wireshark.org/resources",
+      "description": "Free library of PCAP files across hundreds of protocols for packet analysis practice.",
+      "summary": "Wireshark’s official resources include sample captures, documentation, and tools for learning packet analysis. Download a PCAP, open it in Wireshark, and practice applying display filters or identifying protocol behavior. It is a practical source of traffic samples for students and analysts who want to sharpen capture reading skills.",
+      "price": "free"
+    },
+    {
+      "name": "SharkFest YouTube",
+      "url": "https://www.youtube.com/@WireSharkFest",
+      "description": "Free conference talks and tutorials on packet analysis and network troubleshooting.",
+      "summary": "SharkFest’s YouTube channel archives presentations from the Wireshark developer and user conference. Talks cover packet analysis, troubleshooting, protocols, and the tool itself, often with examples from experienced practitioners. It suits network engineers and security analysts who want deeper technical perspectives beyond basic Wireshark tutorials.",
+      "price": "free"
+    },
+    {
+      "name": "Chris Greer Packet Pioneer",
+      "url": "https://www.youtube.com/channel/UCHN1aYRP473xX6Z13H_mxMQ",
+      "description": "Free Wireshark tutorial videos on TCP analysis DNS and packet-level troubleshooting.",
+      "summary": "Chris Greer’s Packet Pioneer channel demonstrates Wireshark techniques for analyzing TCP, DNS, and other packet level problems. Learners can follow a capture walkthrough and see how to trace symptoms to network behavior. It is useful for analysts and network engineers who want practical visual instruction in troubleshooting traffic.",
+      "price": "free"
+    },
+    {
+      "name": "Cisco DevNet",
+      "url": "https://developer.cisco.com/",
+      "description": "Free Cisco labs sandboxes and learning tracks for network automation and programmability.",
+      "summary": "Cisco DevNet combines APIs, SDK documentation, sandboxes, and automation labs for developers and network engineers. Learners can explore an API, run a lab against Cisco tools, and build scripts that automate network tasks. It suits practitioners moving toward network programmability and software developers integrating with Cisco platforms.",
+      "price": "free"
+    },
+    {
+      "name": "Boson NetSim",
+      "url": "https://www.boson.com/netsim-cisco-network-simulator/",
+      "description": "Paid Cisco network simulator with guided labs for CCNA and CCNP exam preparation.",
+      "summary": "Boson NetSim provides guided virtual network labs for Cisco configuration and CCNA or CCNP preparation. Learners configure devices in realistic scenarios, observe results, and use the exercises to build confidence before working on hardware. It is aimed at certification candidates who want structured practice without setting up their own lab.",
+      "price": "paid"
+    },
+    {
+      "name": "Boson Practice Labs",
+      "url": "https://www.boson.com/online-practice-labs/",
+      "description": "Paid virtual IT labs providing browser access to real routers switches and servers.",
+      "summary": "Boson Practice Labs offers browser-based virtual environments with routers, switches, servers, and other IT systems. Learners complete guided tasks in a hosted lab instead of buying or configuring physical equipment. It suits students and professionals building practical infrastructure experience for technical roles and certifications.",
+      "price": "paid"
+    },
+    {
+      "name": "NDG Online Networking",
+      "url": "https://www.netdevgroup.com/online/courses/networking",
+      "description": "Paid browser-based networking labs aligned with Cisco and cybersecurity certifications.",
+      "summary": "NDG Online provides hosted networking courses and labs for topics such as firewalls, traffic analysis, and network security. Learners work in browser accessible environments without needing local equipment, applying concepts in guided exercises. It serves networking and cybersecurity students who want structured hands-on practice aligned with technical skills.",
+      "price": "paid"
+    },
+    {
+      "name": "Wireshark Labs",
+      "url": "https://wiresharklabs.org/",
+      "description": "Paid hands-on Wireshark labs with exercises and exam questions for certification prep.",
+      "summary": "Wireshark Labs offers self paced packet analysis exercises built from real investigation captures. Learners inspect traffic, locate evidence, and review the reasoning behind answers while preparing for Wireshark focused certification. It suits analysts and network engineers who want structured practice interpreting packets and troubleshooting from realistic examples.",
+      "price": "paid"
+    },
+    {
+      "name": "Packet Pioneer Training",
+      "url": "https://packetpioneer.com/",
+      "description": "Paid Wireshark and packet analysis training courses and certification preparation.",
+      "summary": "Packet Pioneer’s courses teach Wireshark and packet analysis through real capture workflows, including troubleshooting and certification preparation. Learners practice moving from a symptom to evidence in the traffic, building a repeatable analysis method. It is aimed at network professionals and aspiring analysts who want focused, practical instruction.",
+      "price": "paid"
+    },
+    {
+      "name": "Protohackers",
+      "url": "https://protohackers.com/",
+      "description": "Implement network protocols in your preferred language and test a running server against a remote judge.",
+      "summary": "Each challenge describes a protocol that your server must speak. Start with a TCP echo service, deploy it and submit its address for automated testing. Later challenges give programmers practice handling structured messages and debugging differences between a specification and a running implementation.",
+      "price": "free"
+    },
+    {
+      "name": "BGP Labs",
+      "url": "https://bgplabs.net/",
+      "description": "Practice routing with guided BGP configuration and troubleshooting labs in virtual networks.",
+      "summary": "Start with a small router topology, establish a session between autonomous systems and decide which IPv4 prefixes to advertise. Later labs introduce route reflectors, IPv6 and routing policies. Setup instructions cover both a local lab and GitHub Codespaces.",
+      "price": "free"
+    }
+  ]
+}

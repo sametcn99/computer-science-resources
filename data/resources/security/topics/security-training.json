@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 20,
+  "name": "Security Training",
+  "resources": [
+    {
+      "name": "PortSwigger Web Security Academy",
+      "url": "https://portswigger.net/web-security",
+      "description": "Free web security training from Burp Suite creators.",
+      "summary": "PortSwigger Web Security Academy is a free training center for web application security, with lessons and interactive labs on vulnerabilities such as SQL injection, cross-site scripting, and access control. Learners study concepts and complete guided challenges in a practice setting. It serves developers and security learners from introductory through advanced levels.",
+      "price": "free"
+    },
+    {
+      "name": "OWASP WebGoat",
+      "url": "https://owasp.org/www-project-webgoat/",
+      "description": "Deliberately insecure web app for learning security.",
+      "summary": "OWASP WebGoat is a deliberately insecure web application created to teach web security through lessons and hands-on exercises. Learners study vulnerability examples in a controlled training app and consider how to prevent similar flaws in real software. It is intended for developers, testers, and security students working in authorized lab environments.",
+      "price": "free"
+    },
+    {
+      "name": "Cybrary",
+      "url": "https://www.cybrary.it/",
+      "description": "Cybersecurity and IT training platform with courses.",
+      "summary": "Cybrary offers cybersecurity and IT courses, career paths, labs, and certification preparation. Learners follow structured tracks and practical activities in areas such as security operations, cloud, and networking, with options for individual and team training. It serves newcomers entering the field as well as professionals building or validating job skills.",
+      "price": "freemium"
+    },
+    {
+      "name": "SANS Cyber Ranges",
+      "url": "https://www.sans.org/cyber-ranges/",
+      "description": "Professional cybersecurity training and hands-on labs.",
+      "summary": "SANS Cyber Ranges provide guided practical exercises that let learners apply cybersecurity knowledge in curated environments. Teams and individuals can work through scenarios and assess skills in contexts related to security operations and incident response. The offering is aimed at organizations and practitioners seeking structured, instructor-quality applied training.",
+      "price": "paid"
+    },
+    {
+      "name": "DVWA",
+      "url": "http://www.dvwa.co.uk/",
+      "description": "Deliberately vulnerable web app for security practice.",
+      "summary": "Damn Vulnerable Web Application (DVWA) is a deliberately insecure PHP and database application for studying web security in an isolated lab. Its exercises illustrate how implementation choices affect security. The material is intended for developers, students and instructors working in a controlled training environment.",
+      "price": "free"
+    },
+    {
+      "name": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "description": "Web application security awareness document.",
+      "summary": "The OWASP Top 10 is an awareness document describing major categories of web application security risk and guidance for improving software security. Developers and teams use it to learn about recurring classes of flaws and shape secure development practices. It is a foundational reference, not a step-by-step exploit lab.",
+      "price": "free"
+    },
+    {
+      "name": "Security Shepherd",
+      "url": "https://owasp.org/www-project-security-shepherd/",
+      "description": "Open-source security training platform.",
+      "summary": "OWASP Security Shepherd is an open-source platform for learning web and mobile application security through lessons and challenges based on common risk areas. Instructors can use it for classroom activities or capture-the-flag exercises, while learners practice in a contained environment. It is designed for varied skill levels and security awareness training.",
+      "price": "free"
+    },
+    {
+      "name": "Metasploitable",
+      "url": "https://sourceforge.net/projects/metasploitable/",
+      "description": "Vulnerable Linux system for penetration testing.",
+      "summary": "Metasploitable is an intentionally vulnerable Linux virtual machine designed as a target for security testing education. Learners use it in an isolated lab to understand how weaknesses are identified and how systems can be secured. It is intended for authorized practice by students and security professionals, not deployment on public networks.",
+      "price": "free"
+    },
+    {
+      "name": "HackThisSite",
+      "url": "https://www.hackthissite.org/",
+      "description": "Free hacking challenges and exercises.",
+      "summary": "HackThisSite is a free training community with legal security challenges, capture-the-flag exercises, forums, and learning resources. Learners progress through puzzles designed to develop ethical security reasoning in a practice setting. It is aimed at people exploring cybersecurity who agree to keep testing within the platform and other authorized environments.",
+      "price": "free"
+    },
+    {
+      "name": "Enigma Group",
+      "url": "https://www.enigmagroup.org/",
+      "description": "Security challenges and wargames.",
+      "summary": "Enigma Group originally hosted security wargames and practice challenges. The linked domain now belongs to a digital marketing agency and offers no access to the old exercises. The change matters for anyone following an older security course that points to this site.",
+      "price": "free"
+    },
+    {
+      "name": "WeChall",
+      "url": "https://www.wechall.net/",
+      "description": "Various hacking challenges platform.",
+      "summary": "WeChall helps learners discover and track challenges across a network of security and problem-solving sites. Its directory links to participating platforms, forums, and rankings, letting users find exercises in different areas and compare progress. It is best used as a challenge index for learners already exploring ethical security training.",
+      "price": "free"
+    },
+    {
+      "name": "OWASP WebGoat",
+      "url": "https://owasp.org/www-project-webgoat/",
+      "description": "Deliberately insecure web application for learning web security flaws.",
+      "summary": "OWASP WebGoat is a deliberately insecure web application created to teach web security through lessons and hands-on exercises. Learners study vulnerability examples in a controlled training app and consider how to prevent similar flaws in real software. It is intended for developers, testers, and security students working in authorized lab environments.",
+      "price": "free"
+    },
+    {
+      "name": "PortSwigger Web Security Academy",
+      "url": "https://portswigger.net/web-security",
+      "description": "Free web security training with hands-on labs for common vulnerabilities.",
+      "summary": "PortSwigger Web Security Academy is a free training center for web application security, with lessons and interactive labs on vulnerabilities such as SQL injection, cross-site scripting, and access control. Learners study concepts and complete guided challenges in a practice setting. It serves developers and security learners from introductory through advanced levels.",
+      "price": "free"
+    },
+    {
+      "name": "CyberDefenders",
+      "url": "https://cyberdefenders.org/",
+      "description": "Blue team training platform with real-world incident response challenges.",
+      "summary": "CyberDefenders focuses on blue-team training through cyber range labs, incident response scenarios, and certification programs for SOC analysts. Learners investigate simulated evidence and practice defensive analysis, building skills in detection and digital forensics. It serves aspiring and working security operations professionals who want realistic, structured practice.",
+      "price": "freemium"
+    },
+    {
+      "name": "TryHackMe",
+      "url": "https://tryhackme.com/",
+      "description": "Guided cybersecurity learning paths from beginner to advanced.",
+      "summary": "TryHackMe teaches cybersecurity through browser-based rooms, guided scenarios, and hands-on labs covering beginner through advanced material. Learners follow walkthroughs, complete exercises, and practice security concepts in controlled environments without needing to build a lab first. It suits newcomers as well as practitioners who want structured learning paths, challenges, and topic-specific training.",
+      "price": "freemium"
+    },
+    {
+      "name": "RangeForce",
+      "url": "https://www.rangeforce.com/",
+      "description": "Interactive cybersecurity training with gamified modules and simulations.",
+      "summary": "RangeForce provides cloud-based cybersecurity training with solo labs, skills practice, and team exercises for security operations and threat hunting. Learners work through technical scenarios and collaborative simulations to strengthen incident handling and related skills. Its audience includes SOC teams and individual practitioners seeking hands-on professional development.",
+      "price": "paid"
+    },
+    {
+      "name": "Guyinatuxedo",
+      "url": "https://guyinatuxedo.github.io/",
+      "description": "Introduction to binary exploitation and reverse engineering with hands-on challenges.",
+      "summary": "Nightmare is a free course introducing binary exploitation and reverse engineering through CTF-style examples. Its chapters cover foundational topics such as assembly, debugging, program analysis, and tool use, with learners following technical walkthroughs in a lab context. It is aimed at technically experienced students with programming and systems knowledge.",
+      "price": "free"
+    },
+    {
+      "name": "Google Gruyere",
+      "url": "https://google-gruyere.appspot.com/",
+      "description": "Hands-on web security lab for learning common vulnerabilities and exploits.",
+      "summary": "Google Gruyere is a web application security codelab built around a deliberately vulnerable application. Learners examine common web weaknesses through guided challenges and study defensive techniques, including topics such as cross-site scripting and file upload handling. It is intended for developers and security learners using the exercise only in its training environment.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker101",
+      "url": "https://www.hacker101.com/",
+      "description": "Free web security training platform from HackerOne with videos and CTF-style exercises.",
+      "summary": "Hacker101 is HackerOne’s free web security class, combining instructional videos with capture-the-flag levels inspired by real applications. Learners study web concepts and apply them to contained challenges, with supporting resources and community discussion. It serves programmers curious about bug bounty work as well as experienced security professionals.",
+      "price": "free"
+    },
+    {
+      "name": "OWASP Juice Shop",
+      "url": "https://owasp.org/www-project-juice-shop/",
+      "description": "Modern sophisticated insecure web application for comprehensive security training.",
+      "summary": "OWASP Juice Shop is a modern intentionally insecure web application for security training, awareness demonstrations, and capture-the-flag activities. Learners explore vulnerability categories in a realistic application and can use it to evaluate defensive tools in a lab. It is suitable for developers, testers, and security classes in authorized settings.",
+      "price": "free"
+    },
+    {
+      "name": "OWASP crAPI",
+      "url": "https://github.com/OWASP/crAPI",
+      "description": "Completely ridiculous API for learning the ten most critical API security risks.",
+      "summary": "OWASP crAPI is a deliberately vulnerable API application created to teach API security risks through hands-on scenarios. Learners examine how insecure API designs behave and practice recognizing weaknesses in a controlled local environment. It is aimed at developers and security practitioners studying API protections and should be used only in an isolated lab.",
+      "price": "free"
+    },
+    {
+      "name": "Vulhub",
+      "url": "https://github.com/vulhub/vulhub",
+      "description": "Open-source collection of pre-built vulnerable Docker environments for security practice.",
+      "summary": "Vulhub is an open-source collection of pre-built vulnerable environments that use Docker Compose for security education. Learners can study known software weaknesses in reproducible, isolated labs and observe how vulnerable configurations behave. It is intended for researchers and practitioners with container experience who need authorized environments for analysis and defensive learning.",
+      "price": "free"
+    },
+    {
+      "name": "Metasploitable3",
+      "url": "https://github.com/rapid7/metasploitable3",
+      "description": "VM with a large amount of security vulnerabilities for penetration testing practice.",
+      "summary": "Metasploitable3 is a deliberately vulnerable virtual machine project from Rapid7 for penetration testing education. Learners build the lab and use it to study system weaknesses and defensive assessment in a controlled setting. It is designed for security students and professionals with virtualization experience, and should remain isolated from production networks.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Goat",
+      "url": "https://github.com/madhuakula/kubernetes-goat",
+      "description": "Vulnerable by design Kubernetes cluster for learning container security.",
+      "summary": "Kubernetes Goat is a vulnerable-by-design Kubernetes cluster environment for learning container and cluster security. Learners work through interactive scenarios that demonstrate common misconfigurations and security concepts, then consider ways to strengthen deployments. It is aimed at Kubernetes practitioners who can run a dedicated, isolated lab safely.",
+      "price": "free"
+    },
+    {
+      "name": "CloudGoat",
+      "url": "https://github.com/RhinoSecurityLabs/cloudgoat",
+      "description": "Rhino Security Labs' vulnerable by design AWS deployment tool for cloud security.",
+      "summary": "CloudGoat is a vulnerable-by-design AWS deployment tool that creates cloud security scenarios for training. Learners investigate the resulting environments to understand cloud misconfigurations and practice assessment within accounts they control. It is intended for security professionals and cloud engineers, with careful isolation and cleanup of lab resources essential.",
+      "price": "free"
+    },
+    {
+      "name": "bWAPP",
+      "url": "https://github.com/raesene/bWAPP",
+      "description": "Buggy web application providing a safe environment for security enthusiasts to practice.",
+      "summary": "bWAPP is a deliberately buggy web application project intended to provide a controlled environment for learning about web vulnerabilities. Learners can explore security testing concepts against the local training app and study how application flaws arise. It is suited to students and practitioners using isolated, authorized labs for education.",
+      "price": "free"
+    },
+    {
+      "name": "Roppers Security Fundamentals",
+      "url": "https://www.roppers.org/courses/security",
+      "description": "Free course teaching how security works in the real world with theory and defense.",
+      "summary": "Roppers Security Fundamentals is a free introductory course combining cybersecurity theory with practical examples and defensive context. Learners build understanding of how security works in real settings, without focusing on becoming a penetration tester. It is designed for beginners, with basic computing knowledge recommended before starting.",
+      "price": "free"
+    },
+    {
+      "name": "Rawsec Inventory",
+      "url": "https://inventory.raw.pm/",
+      "description": "Open-source inventory of tools resources CTF platforms and security operating systems.",
+      "summary": "Rawsec’s CyberSecurity Inventory is a community-maintained directory of security tools, learning resources, CTF platforms, operating systems, and certifications. Learners and practitioners browse categorized entries to discover tools or training options. It is a discovery reference rather than a course, useful for navigating the broader cybersecurity ecosystem.",
+      "price": "free"
+    },
+    {
+      "name": "The Cyberclopaedia",
+      "url": "https://cr0mll.github.io/cyberclopaedia/",
+      "description": "Open-source encyclopedia of cybersecurity covering offensive and defensive topics.",
+      "summary": "The Cyberclopaedia is an open-source encyclopedia organizing cybersecurity knowledge across offensive and defensive topics. Learners can browse concise reference material and follow links to develop understanding of security concepts and terminology. It is useful as a supplementary reference for students and practitioners, rather than a sequenced hands-on curriculum.",
+      "price": "free"
+    },
+    {
+      "name": "Bugcrowd",
+      "url": "https://www.bugcrowd.com/",
+      "description": "Crowdsourced security platform connecting organizations with ethical hackers.",
+      "summary": "Bugcrowd connects organizations with security researchers through bug bounty, penetration testing, and vulnerability disclosure programs. Researchers can learn about authorized engagements and submit findings under each program’s rules, while organizations use the platform to coordinate testing. It serves professional researchers and companies seeking crowdsourced security assessment.",
+      "price": "free"
+    },
+    {
+      "name": "HackerOne",
+      "url": "https://www.hackerone.com/start-hacking",
+      "description": "Bug bounty platform where hackers can practice skills and earn rewards.",
+      "summary": "HackerOne connects security researchers with organizations running vulnerability disclosure and bug bounty programs. Participants need to read each program’s scope and reporting rules before taking part. The linked introductory page returns a missing-page error and does not currently provide onboarding guidance.",
+      "price": "free"
+    },
+    {
+      "name": "Exploit Database",
+      "url": "https://www.exploit-db.com/",
+      "description": "Ultimate archive of exploits shellcode and security papers by Offensive Security.",
+      "summary": "Exploit Database is a searchable archive of public vulnerability research, exploit records, security papers, and related references maintained by Offensive Security. Learners and researchers use it to study vulnerability history and understand defensive implications. It is an advanced reference that requires responsible, authorized use, not a guided beginner course.",
+      "price": "free"
+    },
+    {
+      "name": "Phrack Magazine",
+      "url": "http://www.phrack.org/",
+      "description": "Ezine written by and for hackers covering advanced security research and exploitation.",
+      "summary": "Phrack is a long-running technical journal and cultural publication covering computer security and hacker research. Readers explore articles on systems, networking, reverse engineering, and security ideas, with content reflecting the period in which each piece was written. It is best suited to technically experienced readers using material for research and education.",
+      "price": "free"
+    },
+    {
+      "name": "Corelan Exploit Tutorials",
+      "url": "https://www.corelan.be/index.php/2009/07/19/exploit-writing-tutorial-part-1-stack-based-overflows/",
+      "description": "Classic exploit writing tutorial series covering stack overflows and advanced exploitation.",
+      "summary": "Corelan’s classic tutorial series explains the concepts behind stack-based buffer overflows and exploit development in a historical Windows context. Readers study program behavior, debugging, and vulnerability mechanics through a technical walkthrough. The material is dated and advanced, so it is most useful for security researchers studying legacy systems in authorized labs.",
+      "price": "free"
+    },
+    {
+      "name": "Malware Unicorn RE101",
+      "url": "https://malwareunicorn.org/workshops/re101.html",
+      "description": "Reverse engineering workshop from basics to advanced malware analysis techniques.",
+      "summary": "Malware Unicorn’s Reverse Engineering 101 workshop introduces Windows malware analysis through hands-on exercises and common reverse engineering tools. Learners study terminology, inspect a simple assembly program, and practice analysis workflows in a controlled training context. It is intended for security learners with basic computing familiarity who want a structured introduction.",
+      "price": "free"
+    },
+    {
+      "name": "Offensive Security",
+      "url": "https://www.offensive-security.com/",
+      "description": "Industry-leading penetration testing training and certifications like OSCP.",
+      "summary": "OffSec provides professional cybersecurity courses, hands-on labs, and certifications across penetration testing and related security areas. Learners combine study with practical assessments in controlled environments to develop job-relevant skills. Its programs are aimed at aspiring and working security professionals, with prerequisites and access dependent on the selected course.",
+      "price": "paid"
+    },
+    {
+      "name": "INE Security",
+      "url": "https://ine.com/",
+      "description": "Hands-on technical training platform offering cybersecurity courses and certifications.",
+      "summary": "INE delivers training and hands-on labs in networking, cybersecurity, cloud, and data science, with paths aligned to professional certifications. Learners can study course material and practice technical procedures in lab environments. It is aimed at IT practitioners and certification candidates building specialized skills in infrastructure and security.",
+      "price": "freemium"
+    },
+    {
+      "name": "Intigriti",
+      "url": "https://www.intigriti.com/",
+      "description": "Europe's ethical hacking and bug bounty platform for security researchers.",
+      "summary": "Intigriti is a crowdsourced security platform connecting organizations with ethical hackers through bug bounty, penetration testing, and vulnerability disclosure programs. Researchers participate in authorized programs and report issues under defined scopes, while companies coordinate security testing. It is intended for experienced researchers and organizations, rather than a general beginner course.",
+      "price": "free"
+    }
+  ]
+}

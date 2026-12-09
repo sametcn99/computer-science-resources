@@ -1,0 +1,33 @@
+# Accessibility at CS Resources
+
+We aim for [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) across the archive. You can browse by category, compare resources and follow links using a keyboard, touch, a screen reader or a magnified view.
+
+## Using the archive
+
+| Task | Controls |
+| --- | --- |
+| Skip navigation | Press `Tab` at the start of the page and activate **Skip to resources**. |
+| Browse topics | Use the disclosure next to a category. On mobile, choose **Open navigation** and press `Escape` to close the drawer. |
+| Search a collection | Press `Ctrl+K` or `⌘K` to focus search. Type a query and press `Enter` or `↓` to focus the first match. **Search all resources** expands a scoped search. |
+| Search from a detail page | Use `↑` and `↓` to select a suggestion, then `Enter` to open it. Press `Enter` without a selection for all results. `Escape` dismisses suggestions. |
+| Control popular picks | Use the previous and next buttons, the left and right arrow keys within the carousel, or swipe. Keyboard focus stops rotation. Choose **Play slideshow** to restart. Reduced motion starts the slideshow paused. |
+| Read and save | **List view** uses one column. Follow a resource title for the summary and alternatives. **Visit website** opens a new tab. The bookmark button exposes its pressed state. |
+| Share with an agent | Below the categories, choose **Copy archive URL** or expand **Example prompt**. If the clipboard is unavailable, copy the text from the fallback field. |
+
+## Check an interface change
+
+1. Use only the keyboard to reach search, open a topic, filter results, open a detail page and return. Check that focus stays visible and follows the task.
+2. Try a narrow viewport and browser zoom. Check long summaries, navigation, the agent card and search suggestions for clipping or horizontal scrolling.
+3. Check the carousel with reduced motion enabled. Verify result counts, copy feedback and bookmark states with assistive technology when available.
+
+## Supported environments and limitations
+
+We target current Chromium, Firefox and Safari browsers on desktop and mobile. Local checks have covered keyboard navigation, narrow viewports, emulated touch and automated accessibility tests in Chromium. We have not verified every browser and screen reader pairing or completed a full WCAG audit.
+
+Interactive search, copying, saved resources and view preferences require JavaScript. Saving resources also requires browser storage. External learning platforms have their own accessibility support.
+
+## Report a barrier
+
+[Report an accessibility problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=accessibility.yml). Tell us which page you were using, what you tried to do and what got in the way. Browser and assistive technology details are optional. A text description is enough.
+
+GitHub issues are public. Omit sensitive information. If you cannot use the issue form, [email the maintainer](mailto:sametcn99@gmail.com?subject=CS%20Resources%20accessibility).

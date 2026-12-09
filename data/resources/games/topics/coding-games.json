@@ -1,0 +1,357 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Coding Games",
+  "resources": [
+    {
+      "name": "CodinGame",
+      "url": "https://www.codingame.com/",
+      "description": "Programming challenges in a gaming environment with multiplayer.",
+      "summary": "CodinGame lets participants program agents for actual games and judge progress by their performance. A learner can change a bot’s strategy, run it against a scenario, and iterate based on the score. This game centered format suits people who want algorithm practice with visible outcomes, including programmers exploring agent behavior.",
+      "price": "free"
+    },
+    {
+      "name": "CodeCombat",
+      "url": "https://codecombat.com/",
+      "description": "RPG-style coding game for learning Python and JavaScript.",
+      "summary": "CodeCombat teaches programming through game missions where students write code to move characters and solve puzzles. Its courses introduce Python, JavaScript, and web concepts while letting learners see the result of each instruction in the game world. It is especially suited to younger beginners and classrooms seeking an engaging way to practice coding.",
+      "price": "free"
+    },
+    {
+      "name": "CodeSignal",
+      "url": "https://codesignal.com/",
+      "description": "Gamified coding challenges and interview preparation.",
+      "summary": "CodeSignal combines coding practice with assessments used in technical hiring. Candidates can explore programming questions, get familiar with the assessment environment and practice solving tasks under time constraints. The platform also offers separate learning paths for developing skills outside a hiring process.",
+      "price": "freemium"
+    },
+    {
+      "name": "CheckiO",
+      "url": "https://checkio.org/",
+      "description": "Python and TypeScript coding games with community.",
+      "summary": "CheckiO teaches Python and TypeScript through island themed missions and coding puzzles. Complete a task, receive feedback, and progress to more challenging problems while comparing approaches with other players. The game structure suits learners who want a clear sequence of small challenges and a more playful way to practice programming logic.",
+      "price": "free"
+    },
+    {
+      "name": "RoboCode",
+      "url": "https://robocode.sourceforge.net/",
+      "description": "Robot battle programming game for Java, C#, and Python.",
+      "summary": "Robocode is a programming game where players write robot behavior and pit their bots against others in an arena. The classic version uses Java, while additional editions support other languages. Learners iterate on movement, targeting, and decision logic by watching battles and improving their code, making it a playful introduction to programming strategy and event driven behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Screeps",
+      "url": "https://screeps.com/",
+      "description": "MMO strategy game where you program AI for your colony.",
+      "summary": "Screeps is a persistent multiplayer strategy game in which players use JavaScript to control a colony. Their scripts continue to run while they are offline, gathering resources and coordinating construction. Players can observe how a scheduling or pathfinding decision affects the colony over time and revise their code.",
+      "price": "freemium"
+    },
+    {
+      "name": "Tynker",
+      "url": "https://www.tynker.com/",
+      "description": "Coding games for kids and beginners.",
+      "summary": "Tynker offers coding games, guided courses, and creative projects for children, including visual programming and Minecraft related activities. Learners use block based tools and age appropriate lessons to create games, animations, and interactive experiences before progressing toward text coding. It serves families and schools looking for an engaging introduction to programming and digital creativity.",
+      "price": "freemium"
+    },
+    {
+      "name": "Code.org",
+      "url": "https://code.org/",
+      "description": "Free coding education for students and teachers.",
+      "summary": "Code.org provides free K–12 computer science and AI curriculum, classroom activities, and teacher resources. Students learn through interactive puzzles and projects, progressing from visual coding to programming concepts and digital literacy. It is designed for educators introducing computer science to whole classes, as well as families and students seeking accessible self guided activities.",
+      "price": "free"
+    },
+    {
+      "name": "Flexbox Froggy",
+      "url": "https://flexboxfroggy.com/",
+      "description": "CSS flexbox learning game.",
+      "summary": "Flexbox Froggy is a browser puzzle game for learning CSS Flexbox. Players write CSS properties to move frogs onto matching lily pads, gradually practicing alignment, direction, wrapping, and spacing rules. It is a short, approachable exercise for web design learners who know basic CSS and want a visual way to understand how flex containers position elements.",
+      "price": "free"
+    },
+    {
+      "name": "CSS Grid Garden",
+      "url": "https://cssgridgarden.com/",
+      "description": "CSS grid learning game.",
+      "summary": "Grid Garden teaches CSS Grid through a sequence of browser puzzles in which learners write layout rules to water specific garden plots. Each level reinforces grid columns, rows, placement, and sizing through immediate visual feedback. It suits frontend beginners who know CSS fundamentals and want to practice the grid system by experimenting with real layout properties.",
+      "price": "free"
+    },
+    {
+      "name": "JavaScript Racer",
+      "url": "https://www.codeconquest.com/game/",
+      "description": "Learn JavaScript through racing game.",
+      "summary": "JavaScript Racer was listed as a racing game for practicing programming through play. The Code Conquest address now returns a missing-page error. The original interactive exercise and any instructions for using it are unavailable at this location.",
+      "price": "free"
+    },
+    {
+      "name": "Code Monkey",
+      "url": "https://codemonkey.com/",
+      "description": "Coding adventure game for kids.",
+      "summary": "CodeMonkey teaches coding through game based adventures and classroom activities for children. Learners solve increasingly complex challenges by writing code, building programming logic and applying concepts in a playful setting. It is intended for elementary and middle school students, with educator tools that let teachers use the games as part of structured computer science lessons.",
+      "price": "freemium"
+    },
+    {
+      "name": "Scratch",
+      "url": "https://scratch.mit.edu/",
+      "description": "Visual programming language for kids.",
+      "summary": "Scratch is a free visual programming language and online community where learners create interactive stories, games, and animations. Users assemble code blocks to control characters and events, then share projects and remix others’ creations. It is designed especially for children and beginners, helping them learn sequencing, loops, events, and creative problem solving without syntax barriers.",
+      "price": "free"
+    },
+    {
+      "name": "Lightbot",
+      "url": "https://lightbot.com/",
+      "description": "Puzzle game for learning programming logic.",
+      "summary": "Lightbot is a puzzle game that teaches programming logic by asking players to guide a robot through grids using commands. Levels introduce sequencing, procedures, loops, conditionals, and recursion through progressively more complex challenges. It suits children and first time coders who can learn core computational thinking concepts before moving to a text based programming language.",
+      "price": "freemium"
+    },
+    {
+      "name": "Cargo Bot",
+      "url": "https://twostraws.name/",
+      "description": "iPad game that teaches coding concepts.",
+      "summary": "Cargo-Bot is a puzzle game about programming a robotic arm to rearrange colored crates. Each level gives you a target arrangement and a small set of commands. Reusing instruction sequences becomes important as the puzzles get harder. The linked address may no longer provide the game.",
+      "price": "free"
+    },
+    {
+      "name": "Minecraft Education",
+      "url": "https://education.minecraft.net/",
+      "description": "Minecraft-based coding and creativity platform.",
+      "summary": "Minecraft Education provides classroom activities in which students build, explore and solve problems in shared worlds. Coding lessons connect programs to visible changes in the environment, such as having an agent repeat a construction task. Teachers can use the lesson library to plan collaborative projects.",
+      "price": "paid"
+    },
+    {
+      "name": "Kodable",
+      "url": "https://www.kodable.com/",
+      "description": "Coding game for kids ages 5-10.",
+      "summary": "Kodable provides K–5 coding, typing, STEM, and digital citizenship activities through games and classroom curriculum. Young learners complete guided challenges that introduce sequencing, logic, and programming concepts, with pathways for teachers, parents, and students. It is designed for early elementary ages, including children who are just beginning to use computers and learn computational thinking.",
+      "price": "freemium"
+    },
+    {
+      "name": "Screeps",
+      "url": "https://screeps.com/",
+      "description": "MMO strategy game where you program your units with JavaScript.",
+      "summary": "Screeps is a persistent multiplayer strategy game in which players use JavaScript to control a colony. Their scripts continue to run while they are offline, gathering resources and coordinating construction. Players can observe how a scheduling or pathfinding decision affects the colony over time and revise their code.",
+      "price": "freemium"
+    },
+    {
+      "name": "TIS-100",
+      "url": "https://www.zachtronics.com/tis-100/",
+      "description": "Assembly language programming puzzle game by Zach Barth.",
+      "summary": "TIS-100 is a programming puzzle game in which players repair a fictional computer by writing low level assembly like instructions for its processing nodes. Each challenge requires careful control of data flow and limited resources. It suits puzzle fans and programmers interested in assembly concepts, optimization, and learning how simple systems execute instructions.",
+      "price": "paid"
+    },
+    {
+      "name": "Shenzhen I/O",
+      "url": "https://www.zachtronics.com/shenzhen-io/",
+      "description": "Circuit design and assembly programming puzzle game.",
+      "summary": "SHENZHEN I/O challenges players to design electronic circuits and write compact assembly code for fictional hardware products. Puzzles combine components such as microcontrollers, memory, and logic gates with constraints on speed and size. It suits technically minded players who enjoy hardware design, low-level programming, and iterative debugging through increasingly demanding problems.",
+      "price": "paid"
+    },
+    {
+      "name": "Bitburner",
+      "url": "https://danielyxie.github.io/bitburner/",
+      "description": "Cyberpunk-themed idle game where you write scripts to automate hacking.",
+      "summary": "Bitburner is a cyberpunk themed programming game in which players write scripts to automate actions, manage resources, and progress through a fictional hacking world. Its scripting system encourages experimentation with JavaScript like code and automation. It suits learners with some coding familiarity who want a game context for loops, functions, algorithms, and scripting logic.",
+      "price": "free"
+    },
+    {
+      "name": "Human Resource Machine",
+      "url": "https://tomorrowcorporation.com/humanresourcemachine",
+      "description": "Programming puzzle game teaching low-level assembly concepts.",
+      "summary": "Human Resource Machine is a puzzle game where players program an office worker to move and manipulate data according to each level’s task. The instruction set introduces assembly style thinking, sequencing, and optimization in small challenges. It suits beginners and puzzle enthusiasts who want a playful way to understand how programs express precise steps for a machine.",
+      "price": "paid"
+    },
+    {
+      "name": "Elevator Saga",
+      "url": "https://play.elevatorsaga.com/",
+      "description": "JavaScript elevator programming game where you write code to transport people efficiently.",
+      "summary": "Elevator Saga is a browser programming game in which players write JavaScript to control elevators and transport passengers efficiently. Learners use the provided API and test their strategies against changing traffic scenarios, measuring wait times and throughput. It suits JavaScript learners who want to practice algorithms and optimization in a concrete, interactive simulation.",
+      "price": "free"
+    },
+    {
+      "name": "Untrusted",
+      "url": "https://alexnisnevich.github.io/untrusted/",
+      "description": "JavaScript adventure game where you modify the game's source code to progress.",
+      "summary": "Untrusted is a JavaScript puzzle adventure in which the player edits and executes source code to alter the game world and progress through levels. Challenges require understanding program behavior, APIs, and the structure of the game’s code. It is aimed at learners with basic JavaScript experience who want an unusual, hands on way to explore code and debugging.",
+      "price": "free"
+    },
+    {
+      "name": "CSS Diner",
+      "url": "https://flukeout.github.io/",
+      "description": "Browser game teaching CSS selectors through 32 levels of food-themed puzzles.",
+      "summary": "CSS Diner turns selector syntax into a series of puzzles set on a dining table. Read the markup for the plates, fruit and other objects, then write a selector that targets only the requested items. Later levels introduce relationships between elements and position-based selectors.",
+      "price": "free"
+    },
+    {
+      "name": "Swift Playgrounds",
+      "url": "https://www.apple.com/swift/playgrounds/",
+      "description": "Apple's iPad and Mac app teaching Swift through interactive puzzles and app building.",
+      "summary": "Swift Playgrounds is Apple’s interactive learning app for Swift, with guided puzzles and projects that lead toward building real apps. Learners write Swift code in a structured environment, progressing from basic programming ideas to app development concepts. It is designed for beginners and students using iPad or Mac who want an approachable path into Apple platform programming.",
+      "price": "free"
+    },
+    {
+      "name": "Grasshopper",
+      "url": "https://grasshopper.app/",
+      "description": "Google's beginner-friendly app teaching JavaScript through coding puzzles.",
+      "summary": "Grasshopper was a beginner programming app from Google that taught JavaScript through short visual puzzles. Players arranged code and observed how it changed a drawing, practicing concepts such as variables, conditionals and loops. The original learning service has been discontinued.",
+      "price": "free"
+    },
+    {
+      "name": "Colobot",
+      "url": "https://colobot.info/",
+      "description": "Open-source 3D game where you program robots to explore planets using code.",
+      "summary": "Colobot: Gold Edition is a strategy adventure in which players program robots using CBOT, a language resembling C++ and Java, to explore and survive on a new planet. Missions combine navigation, resource gathering, and code driven behavior. It suits learners who enjoy games and want to practice programming logic in a 3D environment with clear objectives.",
+      "price": "free"
+    },
+    {
+      "name": "TwilioQuest",
+      "url": "https://www.twilio.com/quest",
+      "description": "RPG-style game teaching programming APIs and cloud skills through coding missions.",
+      "summary": "TwilioQuest used role-playing missions to introduce programming, APIs and developer tools. Its original site now points to the TerminalQuest organization on GitHub. Readers can explore the successor project and its repositories there, although the link does not open the original playable course.",
+      "price": "free"
+    },
+    {
+      "name": "Kodu Game Lab",
+      "url": "https://www.kodugamelab.com/",
+      "description": "Microsoft's visual programming environment for creating games on Windows and Xbox.",
+      "summary": "Kodu Game Lab is a visual 3D game creation environment that lets children design worlds and program characters using a rule based language. Learners shape terrain, place objects, and define behaviors to create playable games. It is designed for young creators who want to learn programming logic through game design without needing to type traditional code.",
+      "price": "free"
+    },
+    {
+      "name": "CodeSpells",
+      "url": "http://codespells.org/",
+      "description": "Game where you learn programming by crafting spells in a 3D magical world.",
+      "summary": "CodeSpells treats a program as a spell that changes objects and behavior in a three-dimensional world. Players experiment with code and observe how a change affects the environment. The immediate visual feedback can make programming ideas easier to explore for learners drawn to creative games.",
+      "price": "free"
+    },
+    {
+      "name": "Code Avengers",
+      "url": "https://www.codeavengers.com/",
+      "description": "Gamified coding courses teaching web development Python and game creation.",
+      "summary": "Code Avengers provides interactive lessons on programming, web design and digital technologies. Students work through explanations and exercises, applying new concepts in small coding or design projects. The platform also offers teaching material for educators organizing a sequence of classroom activities.",
+      "price": "freemium"
+    },
+    {
+      "name": "7 Billion Humans",
+      "url": "https://tomorrowcorporation.com/7billionhumans",
+      "description": "Programming puzzle game teaching parallel programming by automating office workers.",
+      "summary": "7 Billion Humans is a programming puzzle game where players coordinate many office workers executing instructions in parallel. Challenges introduce parallelism, synchronization, and optimization as players automate groups rather than a single agent. It suits puzzle fans and programmers who want to reason about concurrent processes through visual, increasingly complex tasks.",
+      "price": "paid"
+    },
+    {
+      "name": "Turing Complete",
+      "url": "https://store.steampowered.com/app/1444480/Turing_Complete/",
+      "description": "Build a CPU from NAND gates up through assembly in this CPU design puzzle game.",
+      "summary": "Turing Complete is a Steam puzzle game that teaches digital logic and computer architecture by asking players to build circuits from basic gates and gradually create a CPU. Later challenges connect hardware design to assembly and computation. It suits learners curious about how computers work internally and players who enjoy engineering puzzles and incremental systems building.",
+      "price": "paid"
+    },
+    {
+      "name": "Hacknet",
+      "url": "https://store.steampowered.com/app/365450/Hacknet/",
+      "description": "Immersive hacking simulation game teaching terminal commands and shell scripting.",
+      "summary": "Hacknet is a terminal based hacking simulation game in which players investigate a fictional hacker’s death by following commands and exploring simulated systems. Its missions introduce command line interaction, files, and basic networking ideas through a narrative. It is aimed at players interested in cybersecurity themes and terminal literacy, rather than a real world hacking toolkit.",
+      "price": "paid"
+    },
+    {
+      "name": "Exapunks",
+      "url": "https://www.zachtronics.com/exapunks/",
+      "description": "Hacking programming game writing code to control viruses in a cyberpunk world.",
+      "summary": "EXAPUNKS is a programming puzzle game set in a cyberpunk world where players write small programs to control agents called EXAs. Challenges involve manipulating data and coordinating code across a network, with an in game magazine providing tutorials and context. It suits experienced puzzle players and learners interested in low-level programming, automation, and optimization.",
+      "price": "paid"
+    },
+    {
+      "name": "SpaceChem",
+      "url": "https://www.zachtronics.com/spacechem/",
+      "description": "Puzzle game teaching programming logic through chemical reactor design.",
+      "summary": "SpaceChem is a design puzzle game where players build reactor machines that transform atoms into molecules through timed instructions and moving parts. Solving levels requires planning sequences, coordinating components, and optimizing production. It suits players who enjoy programming like logic and systems puzzles, though the concepts are presented through fictional chemistry rather than a conventional coding language.",
+      "price": "paid"
+    },
+    {
+      "name": "Opus Magnum",
+      "url": "https://www.zachtronics.com/opus-magnum/",
+      "description": "Puzzle game building alchemical machines with programming-like logic.",
+      "summary": "Opus Magnum asks players to design mechanical alchemy machines that transform ingredients into products through precise sequences of movement and operations. Learners iterate on machine layouts and instruction cycles to solve production puzzles efficiently. It suits fans of programming and engineering puzzles who enjoy optimization, visual logic, and creating elegant automated systems.",
+      "price": "paid"
+    },
+    {
+      "name": "Silicon Zeroes",
+      "url": "https://store.steampowered.com/app/684480/Silicon_Zeroes/",
+      "description": "Puzzle game building hardware modules from logic gates to solve computing problems.",
+      "summary": "Silicon Zeroes is a hardware design puzzle game in which players build computer components from logic gates and connect them to solve computational tasks. Levels gradually introduce more complex digital circuits and architecture ideas. It suits puzzle fans and learners curious about electronics and computer hardware who want to explore how low level components combine into useful systems.",
+      "price": "paid"
+    },
+    {
+      "name": "MHRD",
+      "url": "https://store.steampowered.com/app/576630/MHRD/",
+      "description": "Hardware design game writing HDL code to build circuits and complete tasks.",
+      "summary": "MHRD is a hardware design puzzle game where players write HDL style descriptions to build digital circuits and meet specification tests. The challenges progress through increasingly complex components, encouraging learners to reason about logic and system design. It suits players interested in digital electronics and computer architecture who want a practical, puzzle based introduction to hardware description.",
+      "price": "paid"
+    },
+    {
+      "name": "Hackmud",
+      "url": "https://store.steampowered.com/app/550450/Hackmud/",
+      "description": "Text-based multiplayer hacking simulation writing scripts to infiltrate systems.",
+      "summary": "Hackmud is a multiplayer programming game set in a text-based virtual world. Players write scripts to interact with the game’s systems and other players. The linked Steam address opens a different game, Sparkle Unleashed, so it does not provide access to Hackmud.",
+      "price": "paid"
+    },
+    {
+      "name": "Else Heart Break",
+      "url": "https://elseheartbreak.com/",
+      "description": "Programming adventure game where you modify the game world by writing real code.",
+      "summary": "Else Heart.Break() is an adventure game in which programming becomes a way to change how objects in the game world behave. Exploring the city and experimenting with code are part of solving its puzzles. The original project website may no longer be reachable.",
+      "price": "paid"
+    },
+    {
+      "name": "Oh My Git!",
+      "url": "https://ohmygit.org/",
+      "description": "Learn version control through a downloadable game that visualizes Git history as you play.",
+      "summary": "Play a command card and watch the graph of commits and branches change immediately. Once the cards feel familiar, use the built-in terminal to solve the same puzzles with real Git commands. The game runs on Linux, macOS and Windows.",
+      "price": "free"
+    },
+    {
+      "name": "Blockly Games",
+      "url": "https://blockly.games/?lang=en",
+      "description": "Learn programming concepts through a sequence of visual puzzles using Blockly.",
+      "summary": "Fit blocks together to solve a puzzle, guide a character through a maze and experiment with loops and conditions. Each game introduces a different way to use code. The sequence gives first-time programmers a chance to reason about instructions before typing a program from scratch.",
+      "price": "free"
+    },
+    {
+      "name": "Code for Life Rapid Router",
+      "url": "https://www.codeforlife.education/rapidrouter/",
+      "description": "Guide a delivery van through increasingly complex routes with block-based programming and Python.",
+      "summary": "Start by arranging movement instructions to get a van to its destination. As the routes grow more complex, look for repeated steps that can be replaced by loops and decisions. Rapid Router introduces programming visually before connecting the same ideas to Python.",
+      "price": "free"
+    },
+    {
+      "name": "Reeborg's World",
+      "url": "https://reeborg.ca/reeborg.html",
+      "description": "Program a virtual robot to navigate worlds using Python, JavaScript or visual blocks.",
+      "summary": "Write a short sequence of instructions for Reeborg and step through it to see where the robot moves. Obstacles and different starting positions give you a reason to replace fixed moves with conditions and loops. The visual feedback helps beginners trace mistakes in their programs.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft MakeCode Arcade",
+      "url": "https://arcade.makecode.com/",
+      "description": "Create and test retro arcade games with blocks or JavaScript in a browser simulator.",
+      "summary": "Microsoft MakeCode Arcade offers guided skill maps and tutorials for building small games. Create sprites, respond to button presses and change the score when objects overlap. Run the game in the simulator to check each change as you build.",
+      "price": "free"
+    },
+    {
+      "name": "Codepip",
+      "url": "https://codepip.com/",
+      "description": "Practice web development through browser games about CSS, HTML and JavaScript.",
+      "summary": "Choose a game that turns a web development concept into a visual puzzle. Write a CSS rule, for example, and watch how the objects on the board move in response. Free games cover several core concepts, while a paid plan unlocks additional games and features.",
+      "price": "freemium"
+    },
+    {
+      "name": "SQL Noir",
+      "url": "https://www.sqlnoir.com/",
+      "description": "Solve detective cases by querying evidence in a browser-based SQL workspace.",
+      "summary": "Each SQL Noir case hides clues in database records. Read the case file, inspect the available tables and write queries to connect people, events and locations. The first three cases can be played without an account, and a one-time purchase opens additional investigations.",
+      "price": "freemium"
+    },
+    {
+      "name": "SQL Sip",
+      "url": "https://sqlsip.com/",
+      "description": "Build a SQL query from tiles in a daily café-themed puzzle.",
+      "summary": "Arrange tiles to turn a data request into a query, such as combining the cities found in two tables. The warm-up introduces the controls without a timer. Once you solve the regular puzzle, try the double shot variation to see how a small change in the question affects your SQL.",
+      "price": "free"
+    }
+  ]
+}

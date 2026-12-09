@@ -1,0 +1,176 @@
+'use client'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, TrendingUp } from 'lucide-react'
+import { Mark } from './mark'
+import { label } from './library'
+import { resourcePath, type Entry } from './shared'
+import './carousel.css'
+
+const colors = ['#76aaff', '#ffc16a', '#9e92ff', '#67deb5', '#ff8989']
+const tints: Record<string, string> = {
+  leetcode: '#ffaf46',
+  hackerrank: '#55dd90',
+  coursera: '#669eff',
+  freecodecamp: '#ab9bff',
+  tryhackme: '#ff8581',
+  w3schools: '#56d899',
+  owasp: '#a9acff'
+}
+
+function Wave() {
+  return (
+    <svg
+      className="wave"
+      aria-hidden="true"
+      viewBox="0 0 640 240"
+      preserveAspectRatio="none"
+      fill="none"
+    >
+      {Array.from({ length: 30 }, (_, i) => (
+        <path
+          key={i}
+          d={`M0 ${125 + i * 4} C 152 ${245 + i * 2}, 182 ${-65 + i * 5}, 355 ${89 + i * 3} S 528 ${241 - i * 6}, 665 ${30 + i * 4}`}
+        />
+      ))}
+    </svg>
+  )
+}
+
+export default function Carousel({ picks }: { picks: Entry[] }) {
+  const [index, setIndex] = useState(0)
+  const [running, setRunning] = useState(false)
+  const [hover, setHover] = useState(false)
+  const activeLink = useRef<HTMLAnchorElement>(null)
+  const refocus = useRef(false)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const multiple = picks.length > 1
+  const playing = running && !hover && multiple
+  const current = picks[index]
+  const domain = new URL(current.url).hostname.replace(/^www\./, '').split('.')[0]
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setRunning(!motion.matches)
+    sync()
+    motion.addEventListener('change', sync)
+    return () => motion.removeEventListener('change', sync)
+  }, [])
+  useEffect(() => {
+    if (!playing) return
+    const id = window.setInterval(() => {
+      if (!document.hidden) setIndex((i) => (i + 1) % picks.length)
+    }, 8000)
+    return () => window.clearInterval(id)
+  }, [playing, picks.length])
+  useEffect(() => {
+    if (refocus.current) activeLink.current?.focus({ preventScroll: true })
+    refocus.current = false
+  }, [index])
+  function select(n: number) {
+    setRunning(false)
+    setIndex((n + picks.length) % picks.length)
+  }
+  return (
+    <section
+      className="spotlight"
+      aria-label="Popular resources"
+      aria-roledescription="carousel"
+      style={{ '--tint': tints[domain] ?? colors[index % colors.length] } as CSSProperties}
+      onPointerEnter={(event) => setHover(event.pointerType === 'mouse')}
+      onPointerLeave={() => setHover(false)}
+      onFocus={(e) => {
+        if (e.target.matches(':focus-visible')) setRunning(false)
+      }}
+      onKeyDown={(e) => {
+        if (multiple && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+          e.preventDefault()
+          refocus.current = e.target === activeLink.current
+          select(index + (e.key === 'ArrowLeft' ? -1 : 1))
+        }
+      }}
+      onTouchStart={(e) => {
+        const t = e.touches[0]
+        touch.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null
+      }}
+      onTouchEnd={(e) => {
+        if (!touch.current) return
+        const dx = e.changedTouches[0].clientX - touch.current.x
+        const dy = e.changedTouches[0].clientY - touch.current.y
+        touch.current = null
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5)
+          select(index + (dx < 0 ? 1 : -1))
+      }}
+    >
+      <div className="spotlight-art" aria-hidden="true">
+        <Wave />
+        <div className="emblem" key={current.slug}>
+          <Mark row={current} />
+        </div>
+      </div>
+      <div className="spotlight-label">
+        <TrendingUp />
+        Popular picks
+      </div>
+      <div className="slides" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+        {picks.map((row, i) => (
+          <div
+            className="slide"
+            key={row.slug}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${picks.length}`}
+            aria-hidden={i !== index}
+          >
+            <h2>
+              <a
+                ref={i === index ? activeLink : undefined}
+                className="pick-link"
+                href={resourcePath(row)}
+                tabIndex={i === index ? 0 : -1}
+              >
+                {row.name}
+                <ArrowRight />
+              </a>
+            </h2>
+            <p>{row.description}</p>
+            <div className="pick-meta">
+              <span className={'badge ' + row.price}>{label(row.price)}</span>
+              {row.topic}
+            </div>
+          </div>
+        ))}
+      </div>
+      {multiple && (
+        <div className="slide-controls">
+          <button type="button" aria-label="Previous resource" onClick={() => select(index - 1)}>
+            <ChevronLeft />
+          </button>
+          <div className="slide-dots">
+            {picks.map((row, i) => (
+              <button
+                key={row.slug}
+                type="button"
+                aria-label={'Show ' + row.name}
+                aria-current={i === index ? 'true' : undefined}
+                onClick={() => select(i)}
+              />
+            ))}
+          </div>
+          <button type="button" aria-label="Next resource" onClick={() => select(index + 1)}>
+            <ChevronRight />
+          </button>
+          <button
+            className="rotate"
+            type="button"
+            aria-label={running ? 'Pause slideshow' : 'Play slideshow'}
+            onClick={() => {
+              setHover(false)
+              setRunning(!running)
+            }}
+          >
+            {running ? <Pause /> : <Play />}
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}
