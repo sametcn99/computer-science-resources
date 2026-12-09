@@ -149,15 +149,25 @@ header {
 .search input::-webkit-search-cancel-button {
   display: none;
 }
-kbd {
-  white-space: nowrap;
-  padding: 0 5px;
-  font: 13px var(--inter);
-  text-align: center;
+.search-shortcut {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+}
+.search-shortcut kbd {
+  display: grid;
+  min-width: 19px;
+  height: 20px;
+  place-items: center;
+  padding: 0 4px;
   border: 1px solid var(--slate-6);
-  border-radius: 4px;
-  min-width: 21px;
-  line-height: 21px;
+  border-radius: 5px;
+  background: var(--slate-3);
+  color: var(--slate-11);
+  font:
+    550 11px/1 var(--inter),
+    system-ui,
+    sans-serif;
 }
 .actions {
   gap: 24px;
@@ -955,7 +965,7 @@ footer nav svg {
     gap: 4px;
   }
   .add span span,
-  kbd {
+  .search-shortcut {
     display: none;
   }
   .search {

@@ -24,14 +24,14 @@ export function SearchBox({ sections, archive }: { sections: Section[]; archive?
   const [active, setActive] = useState(-1)
   const [unavailable, setUnavailable] = useState(false)
   const [index, setIndex] = useState<ReturnType<typeof createSearchIndex>>()
-  const [shortcut, setShortcut] = useState('Ctrl K')
+  const [modifier, setModifier] = useState('Ctrl')
   const value = archive?.value ?? draft
   const term = value.trim()
   const show = !archive && open && !!term
   const options = show && index ? searchRows(index, term).slice(0, 5) : []
   const selected = options[active]
   useEffect(() => {
-    if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut('⌘ K')
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setModifier('⌘')
     function focusSearch(e: KeyboardEvent) {
       if (
         e.key.toLowerCase() !== 'k' ||
@@ -186,7 +186,10 @@ export function SearchBox({ sections, archive }: { sections: Section[]; archive?
           <X />
         </button>
       ) : (
-        <kbd>{shortcut}</kbd>
+        <span className="search-shortcut" aria-hidden="true">
+          <kbd>{modifier}</kbd>
+          <kbd>K</kbd>
+        </span>
       )}
       {show && (
         <div className="quick-search">
