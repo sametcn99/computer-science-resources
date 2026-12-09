@@ -1,5 +1,5 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useId } from 'react'
 import { priceLabels } from '../data/pricing.json'
 import * as Dialog from '@radix-ui/react-dialog'
 import {
@@ -47,6 +47,7 @@ const icons: Record<string, LucideIcon> = {
   'practice-projects': FolderCode
 }
 function Sidebar({ collection: c, sections, total }: Navigation) {
+  const categoryGroup = useId()
   const saved = usePreferences((s) => s.saved)
   return (
     <nav aria-label="Resource library">
@@ -71,7 +72,7 @@ function Sidebar({ collection: c, sections, total }: Navigation) {
               {s.name}
               <span>{s.count}</span>
             </a>
-            <details open={active}>
+            <details name={categoryGroup} open={active}>
               <summary aria-label={s.name + ' subcategories'}>
                 <ChevronRight aria-hidden="true" />
               </summary>

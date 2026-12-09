@@ -53,20 +53,6 @@
       "price": "free"
     },
     {
-      "name": "SharkFest YouTube",
-      "url": "https://www.youtube.com/@WireSharkFest",
-      "description": "Free conference talks and tutorials on packet analysis and network troubleshooting.",
-      "summary": "SharkFest’s YouTube channel archives presentations from the Wireshark developer and user conference. Talks cover packet analysis, troubleshooting, protocols, and the tool itself, often with examples from experienced practitioners. It suits network engineers and security analysts who want deeper technical perspectives beyond basic Wireshark tutorials.",
-      "price": "free"
-    },
-    {
-      "name": "Chris Greer Packet Pioneer",
-      "url": "https://www.youtube.com/channel/UCHN1aYRP473xX6Z13H_mxMQ",
-      "description": "Free Wireshark tutorial videos on TCP analysis DNS and packet-level troubleshooting.",
-      "summary": "Chris Greer’s Packet Pioneer channel demonstrates Wireshark techniques for analyzing TCP, DNS, and other packet level problems. Learners can follow a capture walkthrough and see how to trace symptoms to network behavior. It is useful for analysts and network engineers who want practical visual instruction in troubleshooting traffic.",
-      "price": "free"
-    },
-    {
       "name": "Cisco DevNet",
       "url": "https://developer.cisco.com/",
       "description": "Free Cisco labs sandboxes and learning tracks for network automation and programmability.",

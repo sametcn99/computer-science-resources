@@ -165,24 +165,10 @@
       "price": "free"
     },
     {
-      "name": "ByteByteGo YouTube",
-      "url": "https://www.youtube.com/@ByteByteGo",
-      "description": "System design video explanations and interview prep from the ByteByteGo team.",
-      "summary": "ByteByteGo uses visual explanations to break down system architecture and common infrastructure components. Short videos trace how requests move through services, caches and databases, making it easier to reason about where latency or failure can occur. The channel complements system design interview practice.",
-      "price": "free"
-    },
-    {
       "name": "InfoQ",
       "url": "https://www.infoq.com/",
       "description": "Software development news architecture articles and conference presentations.",
       "summary": "InfoQ publishes software development news, architecture articles, engineering practices, and conference presentations, with material aimed at technical teams adopting new technologies. Learners can read practitioner-focused coverage and watch talks to understand current approaches and tradeoffs. It is useful for software architects and experienced developers seeking industry context, rather than a step-by-step course or stable reference on one topic.",
-      "price": "free"
-    },
-    {
-      "name": "Hussein Nasser YouTube",
-      "url": "https://www.youtube.com/@hnasr",
-      "description": "Backend engineering and system design video tutorials covering databases and networking.",
-      "summary": "Hussein Nasser’s channel explores what happens beneath a backend application, from network connections and protocols to database behavior. The videos use concrete engineering questions to examine latency, concurrency and trade-offs. Developers can follow a topic across several explanations to connect application behavior to lower-level systems.",
       "price": "free"
     },
     {
