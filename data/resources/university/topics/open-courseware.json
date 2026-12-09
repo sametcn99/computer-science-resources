@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Open Courseware",
+  "searchTitle": "Computer Science Open Courseware",
+  "description": "Study university computer science syllabi with lecture notes, problem sets, exams and programming projects for independent learning.",
   "resources": [
     {
       "name": "MIT OpenCourseWare",
@@ -15,7 +17,8 @@
       "url": "https://online.stanford.edu/free-courses",
       "description": "Free Stanford CS and programming courses.",
       "summary": "Stanford Online’s free course collection brings together university courses available for independent study. Browse subjects such as computer science and engineering, then open a course listing to check the expected background, teaching format and enrollment options. The selection changes with course availability.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Stanford Online – Free University Courses"
     },
     {
       "name": "Harvard CS50",
@@ -92,7 +95,8 @@
       "url": "https://online.stanford.edu/",
       "description": "Free and paid Stanford courses in computer science and engineering.",
       "summary": "Stanford Online brings together individual courses, professional education and graduate programs taught by Stanford faculty. Compare a subject’s available formats, entry requirements and time commitments to decide between a standalone course and a longer credential. Some offerings have a fixed schedule or require enrollment.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Stanford Online – Courses & Graduate Programs"
     },
     {
       "name": "Carnegie Mellon OLI",
@@ -155,7 +159,8 @@
       "url": "http://nil.csail.mit.edu/6.824/",
       "description": "MIT graduate course on distributed systems with Go labs and classic academic readings.",
       "summary": "MIT’s graduate distributed systems course uses research papers and programming labs to study replication, fault tolerance and consistency. The course is now known as 6.5840. This older 6.824 address returns a missing-page error and no longer hosts the schedule or assignments.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "MIT 6.824 – Distributed Systems Readings & Go Labs"
     },
     {
       "name": "CMU 15-445 Database Systems",
@@ -456,7 +461,8 @@
       "url": "https://eecs280.org/",
       "description": "C++ projects in image processing, games, machine learning, text editing, and data structures.",
       "summary": "EECS 280 teaches C++ programming and introductory data structures through projects such as image processing, a card game, a machine learning algorithm, and a text editor. The course site provides schedule, tutorials, and project information, helping learners practice modular design and data abstraction after basic programming.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Michigan EECS 280 – Programming and Data Structures"
     },
     {
       "name": "Georgia Tech CS 2110 Computer Organization and Programming",
@@ -470,20 +476,213 @@
       "url": "https://www.ics.uci.edu/~thornton/ics46/",
       "description": "Data structure projects, reinforcement exercises, notes, and schedule.",
       "summary": "Implement data structures in course projects, then use the reinforcement exercises to check how well you understand their behavior. The archived notes pair explanations with code examples, and published solutions let independent learners review their reasoning after an attempt.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "UC Irvine ICS 46 – Data Structure Implementation and Analysis"
     },
     {
       "name": "University of Pennsylvania CIS 1210 Data Structures and Algorithms",
       "url": "https://www.cis.upenn.edu/~cis1210/current/",
       "description": "Algorithm lectures, written homework, programming assignments, and testing guidance.",
       "summary": "Penn’s homework combines written proofs with programming assignments. Design an algorithm, justify its running time and use the course testing guidance to check your implementation. The material assumes experience with programming and discrete mathematics.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Penn CIS 1210 – Data Structures and Algorithms"
     },
     {
       "name": "UCLA Computer Science 131 Programming Languages",
       "url": "https://web.cs.ucla.edu/classes/winter25/cs131/",
       "description": "Programming language concepts, comparisons, implementation resources, and homework.",
       "summary": "Compare how programming languages represent data, evaluate expressions and organize control flow. The UCLA course schedule pairs readings with homework and project work. Students with programming experience can use the assignments to examine how a language design choice affects a running program.",
+      "price": "free"
+    },
+    {
+      "name": "University of Helsinki – Haskell MOOC",
+      "url": "https://haskell.mooc.fi/",
+      "description": "Learn functional programming through two open Haskell courses with exercise sets for each lecture.",
+      "summary": "Read a lecture, implement the requested functions and check your work with the accompanying exercises. The course is split into two parts so you can progress from basic Haskell expressions to larger functional programs. Experience in another language is helpful, but prior Haskell knowledge is optional.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS109 Probability for Computer Scientists",
+      "url": "https://web.stanford.edu/class/cs109/",
+      "description": "Probability for computing with problem sets, lectures, and a course project.",
+      "summary": "Work through problems on conditional probability, random variables and expectation, then apply the ideas in a computing project. The lecture material connects mathematical models to questions a programmer can investigate with data and code.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS224N Natural Language Processing with Deep Learning",
+      "url": "https://web.stanford.edu/class/cs224n/",
+      "description": "Deep learning methods for language with assignments, projects, and lecture videos.",
+      "summary": "CS224N introduces natural language processing through modern neural methods, including word representations, sequence models, attention, and language models. The coursework combines programming assignments and a final project, suited to students comfortable with Python, linear algebra, and machine learning foundations.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS231N Deep Learning for Computer Vision",
+      "url": "https://cs231n.stanford.edu/",
+      "description": "Computer vision and neural networks with assignments and a course project.",
+      "summary": "CS231N teaches image classification and visual recognition through convolutional networks, optimization, and deep learning architectures. Public assignments and a final project give learners experience implementing and evaluating models on image data, making the course suitable for students with Python and machine learning preparation.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS246 Mining Massive Data Sets",
+      "url": "https://web.stanford.edu/class/cs246/",
+      "description": "Large-scale data mining, graph analysis, and machine learning lecture materials.",
+      "summary": "Study how MapReduce and Spark distribute work across machines, then apply these ideas to recommendation, clustering and graph mining. The slides and readings explain how locality-sensitive hashing helps find similar items in very large collections.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS224W Machine Learning with Graphs",
+      "url": "https://web.stanford.edu/class/cs224w/",
+      "description": "Graph machine learning lectures, assignments, and project materials.",
+      "summary": "Start with nodes and edges, then learn how embeddings and graph neural networks represent relationships. Follow the lecture materials and assignments to explore how information from neighboring nodes can help predict properties of a network.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS234 Reinforcement Learning",
+      "url": "https://web.stanford.edu/class/cs234/",
+      "description": "Reinforcement learning lectures, assignments, and a course project.",
+      "summary": "CS234 introduces reinforcement learning concepts including Markov decision processes, value estimation, policy optimization, and exploration. Lecture materials, written and programming assignments, and a course project help students apply the methods to sequential decision problems, assuming probability, optimization, and programming preparation.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS193P Developing Applications for iOS",
+      "url": "https://cs193p.stanford.edu/",
+      "description": "SwiftUI app development through lectures, demos, and supporting assignments.",
+      "summary": "Follow SwiftUI demonstrations to build an interactive iOS app and connect its views to changing state. The recorded lectures and accompanying exercises introduce Swift along the way, so programmers coming from another language can follow the design decisions.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS224U Natural Language Understanding",
+      "url": "https://web.stanford.edu/class/cs224u/",
+      "description": "Natural language understanding with Python notebooks, slides, and projects.",
+      "summary": "CS224U studies how systems represent and interpret language, using methods such as classification, semantic representations, and neural models. Slides, videos, and Python notebooks support practical projects, making the course useful for students who know basic machine learning and want hands-on NLP experience.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS205L Continuous Mathematical Methods for Machine Learning",
+      "url": "https://web.stanford.edu/class/cs205l/",
+      "description": "Continuous mathematics for machine learning with problem sets and weekly quizzes.",
+      "summary": "Explore the continuous mathematics behind machine learning, including differential equations and optimization. The lecture sequence and problem sets give you practice deriving results and working through the calculus that underlies numerical methods.",
+      "price": "free",
+      "searchTitle": "Stanford CS205L – Mathematical Methods for Machine Learning"
+    },
+    {
+      "name": "Cornell CS 3410 Computer System Organization and Programming",
+      "url": "https://www.cs.cornell.edu/courses/cs3410/2024fa/",
+      "description": "RISC-V, C, processors, memory, and systems programming lecture notes.",
+      "summary": "Follow a C program from source code to RISC-V instructions and see how the processor executes them. The course notes connect the hardware model to memory hierarchies, caching, processes and concurrent execution.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-150 Principles of Functional Programming",
+      "url": "https://www.cs.cmu.edu/~15150/",
+      "description": "Functional programming through Standard ML assignments, labs, and lectures.",
+      "summary": "CMU 15-150 teaches functional programming and mathematical reasoning through Standard ML, emphasizing recursion, higher-order functions, and abstraction. The course site publishes lectures, labs, and assignments, giving learners a rigorous path into functional style after an introductory programming course.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-418 Parallel Computer Architecture and Programming",
+      "url": "https://www.cs.cmu.edu/~418/",
+      "description": "Parallel computing, architecture tradeoffs, assignments, exams, and projects.",
+      "summary": "Explore how multicore CPUs, GPUs and larger parallel machines divide work across processors. Programming assignments and project material give you a way to investigate how data movement, synchronization and workload distribution affect performance.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-281 Artificial Intelligence: Representation and Problem Solving",
+      "url": "https://www.cs.cmu.edu/~15281/",
+      "description": "AI search, reasoning, and learning with recitations, assignments, and exams.",
+      "summary": "CMU 15-281 introduces artificial intelligence through search, constraint satisfaction, probabilistic reasoning, and learning. The course provides notes, recitations, programming and written assignments, and exams, offering a structured route for students with programming and discrete mathematics preparation.",
+      "price": "free",
+      "searchTitle": "CMU 15-281 – AI Representation and Problem Solving"
+    },
+    {
+      "name": "UT Austin CS314 Data Structures",
+      "url": "https://www.cs.utexas.edu/~scottm/cs314/",
+      "description": "Java data structures with assignments, coding samples, labs, and review materials.",
+      "summary": "Use Java code samples and lab exercises to study how data structures implement common operations. The assignments and topic reviews help you compare the cost of different implementations and decide which structure fits a problem.",
+      "price": "free"
+    },
+    {
+      "name": "Duke CPS 310 Introduction to Operating Systems",
+      "url": "https://courses.cs.duke.edu/spring25/compsci310/",
+      "description": "Operating system concepts with schedule and assignments on concurrency and storage.",
+      "summary": "Explore how operating systems share hardware among applications and provide abstractions for files, processes and storage. The schedule and assignments connect scheduling and virtualization to the practical challenges of synchronizing concurrent work.",
+      "price": "free"
+    },
+    {
+      "name": "UC San Diego CSE 120 Operating Systems Principles",
+      "url": "https://cseweb.ucsd.edu/classes/wi25/cse120-a/",
+      "description": "Operating systems lectures, assignments, and course project materials.",
+      "summary": "Study how processes communicate, how threads share resources and how an operating system manages memory. The lecture schedule pairs the concepts with assignments so you can work through the effects of scheduling and synchronization on running programs.",
+      "price": "free"
+    },
+    {
+      "name": "UMass Amherst CMPSCI 311 Introduction to Algorithms",
+      "url": "https://people.cs.umass.edu/~sheldon/teaching/cs311/",
+      "description": "Algorithm design and analysis with current course schedule and coursework.",
+      "summary": "Work through graph traversal, greedy algorithms, divide and conquer, dynamic programming and network flow. The lecture schedule and discussion exercises emphasize how to justify each algorithm, prove correctness and analyze running time.",
+      "price": "free"
+    },
+    {
+      "name": "USC CSCI 104 Data Structures and Object-Oriented Design",
+      "url": "https://bytes.usc.edu/cs104/",
+      "description": "Data structures and object-oriented programming with homework, labs, and guides.",
+      "summary": "CSCI 104 combines object-oriented design with data structures through homework, labs, and programming resources. Learners practice implementing abstractions and solving problems in C++, using the course schedule and guides to structure their work after introductory programming.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley CS162 Operating Systems and Systems Programming",
+      "url": "https://cs162.org/",
+      "description": "Operating systems through Pintos labs, projects, lectures, and course policies.",
+      "summary": "Study scheduling, synchronization, virtual memory and file systems by following the Berkeley operating systems course. The Pintos documentation and project materials show where each mechanism fits in a small teaching kernel.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley CS189 Introduction to Machine Learning",
+      "url": "https://eecs189.org/",
+      "description": "Machine learning theory, algorithms, applications, and course assignments.",
+      "summary": "Use probability, linear algebra and optimization to understand how learning algorithms fit models to data. The course pairs theoretical analysis with assignments on predictive models and clustering, linking the mathematics to model behavior.",
+      "price": "free"
+    },
+    {
+      "name": "UIUC CS421 Programming Languages and Compilers",
+      "url": "https://cs421-sp26-web.pages.dev/",
+      "description": "Programming language concepts, semantics, interpreters, and compiler projects.",
+      "summary": "Explore how a programming language defines the meaning of an expression, checks types and evaluates recursive functions. Lecture notes on operational semantics and parsing lead into implementation work on interpreters and compilers.",
+      "price": "free"
+    },
+    {
+      "name": "UIUC CS446 Machine Learning",
+      "url": "https://courses.grainger.illinois.edu/cs446/fa2025/",
+      "description": "Supervised, unsupervised, and reinforcement learning with lecture notes and homework.",
+      "summary": "CS446 surveys supervised learning, unsupervised methods, and reinforcement learning, including regression, support vector machines, neural networks, clustering, and Q-learning. The course provides lectures and homework for practicing model selection and analysis, suited to students with probability, linear algebra, and programming preparation.",
+      "price": "free"
+    },
+    {
+      "name": "Northeastern CS3650 Computer Systems",
+      "url": "https://course.ccs.neu.edu/cs3650/",
+      "description": "Computer systems material on processes, memory, files, and systems programming.",
+      "summary": "Connect C programs and RISC-V assembly to memory management and operating system services. The exercises and review material cover cache behavior, threads and synchronization with semaphores, with examples for tracing how concurrent code runs.",
+      "price": "free"
+    },
+    {
+      "name": "University of Edinburgh Informatics 2D Reasoning and Agents",
+      "url": "https://opencourse.inf.ed.ac.uk/inf2d",
+      "description": "Second-year AI course with weekly materials, labs, tutorials, and coursework.",
+      "summary": "Informatics 2D introduces artificial intelligence through reasoning, search, and intelligent agents. The Open Course Materials site provides weekly learning content, tutorials, and lab work, giving second-year students a structured way to practice AI techniques alongside lectures.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley CS169A Introduction to Software Engineering",
+      "url": "https://cs169.org/fa26/",
+      "description": "Agile software engineering with modules, schedule, textbook, and project work.",
+      "summary": "Follow the Berkeley software engineering schedule from Ruby exercises into collaborative work on larger applications. Readings and project milestones illustrate how agile teams plan, implement and test changes to an existing codebase.",
+      "price": "free"
+    },
+    {
+      "name": "Penn CIS2400 Introduction to Computer Systems",
+      "url": "https://www.cis.upenn.edu/~cis2400/current/",
+      "description": "Systems programming homework on C, UTF-8, logic gates, RISC-V, and deques.",
+      "summary": "Work through a sequence of systems assignments covering C, UTF-8 strings, logic gates and RISC-V. The setup guides and homework build toward implementing data structures and a small compiler, connecting low-level representations to higher-level programs.",
       "price": "free"
     }
   ]

@@ -50,10 +50,25 @@
             "type": "string",
             "description": "Pricing model",
             "enum": ["free", "freemium", "paid"]
+          },
+          "searchTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
           }
         },
         "additionalProperties": false
       }
+    },
+    "searchTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
     }
   },
   "additionalProperties": false

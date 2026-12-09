@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 30,
   "name": "Cloud Platforms",
+  "searchTitle": "Cloud Computing Labs for AWS, Azure & Google Cloud",
+  "description": "Practice deploying applications, configuring cloud networks and managing infrastructure with guided exercises for AWS, Azure and Google Cloud.",
   "resources": [
     {
       "name": "AWS Free Tier",
@@ -190,6 +192,34 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/github-actions/",
       "description": "Microsoft Learn path with guided exercises for automating CI/CD using GitHub Actions.",
       "summary": "Create a GitHub Actions workflow and decide which repository events should trigger it. Microsoft Learn breaks automation into modules covering jobs, steps and reusable actions. The exercises give developers who already use Git a starting point for automating builds and tests.",
+      "price": "free"
+    },
+    {
+      "name": "Reproducible Machine Learning Workflows for Scientists",
+      "url": "https://carpentries-incubator.github.io/reproducible-ml-workflows/",
+      "description": "Pin software environments, build containers and run repeatable machine learning jobs on shared infrastructure.",
+      "summary": "Describe the dependencies of a training job in a manifest, lock the versions and build a Linux container with GitHub Actions. The workshop follows that environment onto shared computing systems. It helps developers diagnose why a run that works locally can fail on a cluster.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Introduction to Azure Virtual Networks",
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/",
+      "description": "Study Azure addressing, DNS, virtual network peering, routing and network address translation.",
+      "summary": "Plan how two virtual networks will communicate, starting with the choice of private and public addresses. The module walks through name resolution, peering and routing before introducing outbound connectivity with Azure NAT. It assumes a basic understanding of IP networking.",
+      "price": "free"
+    },
+    {
+      "name": "Learn DevOps – From Zero to a Working CI/CD Pipeline",
+      "url": "https://dmccuk.github.io/learndevops/start-here/",
+      "description": "Free guided DevOps course with hands-on labs and a project that builds a CI/CD pipeline.",
+      "summary": "This free course takes learners from command-line fundamentals toward an application that is tested and built on every push. Short units pair explanations with hands-on labs and checkpoints in Codespaces or cloud environments, then culminate in a working CI/CD pipeline. It is designed for developers and sysadmins learning DevOps through practice.",
+      "price": "free"
+    },
+    {
+      "name": "AkOps DevOps Playground",
+      "url": "https://akopslabs.com/playground",
+      "description": "Free browser playground with guided Linux, Git, Docker, Kubernetes, and Terraform tasks.",
+      "summary": "AkOps Labs provides browser-based terminals and task sequences for Linux, Git, Docker, CI/CD, Kubernetes, and Terraform. Learners start with basic commands, then move through practical challenge levels and troubleshooting scenarios without setting up a lab. The ordered path is useful for beginners building day-to-day DevOps command-line skills.",
       "price": "free"
     }
   ]

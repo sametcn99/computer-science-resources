@@ -1,10 +1,18 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-type Named = { name: string; order?: number }
+type Named = { name: string; order?: number; searchTitle?: string }
 type Category = Named & { description: string; icon: string; label?: string }
 type Topic = Named & {
-  resources: { name: string; url: string; description: string; summary: string; price: string }[]
+  description?: string
+  resources: {
+    searchTitle?: string
+    name: string
+    url: string
+    description: string
+    summary: string
+    price: string
+  }[]
 }
 type CheckFile = (kind: 'category' | 'topic', data: unknown, file: string) => void
 

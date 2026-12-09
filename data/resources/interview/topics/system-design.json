@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 20,
   "name": "System Design",
+  "searchTitle": "System Design Interview Prep & Case Studies",
+  "description": "Prepare for system design interviews with architecture case studies, scalability trade-offs and examples of distributed systems.",
   "resources": [
     {
       "name": "System Design Primer",
@@ -20,9 +22,10 @@
     {
       "name": "High Scalability",
       "url": "https://highscalability.com/",
-      "description": "Articles and case studies on building scalable systems.",
+      "description": "Read architecture case studies on how engineering teams handle production traffic, data storage and reliability at scale.",
       "summary": "High Scalability publishes articles and case studies about building large, fast, and reliable systems, including analyses of technologies and real production architectures. Learners read engineering examples to understand design choices and operational tradeoffs in large-scale services. It is most useful to working developers and system design candidates who want practical context alongside textbooks or interview-focused course material.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "High Scalability – System Architecture Case Studies"
     },
     {
       "name": "Grokking the System Design",
@@ -71,7 +74,8 @@
       "url": "http://highscalability.com/",
       "description": "Real-world system architecture case studies from popular companies.",
       "summary": "High Scalability is an engineering publication featuring real-world architecture articles and case studies about scalable websites and systems. Learners can examine how production technologies and design decisions address reliability, performance, and growth challenges. It is especially useful for experienced developers and system design interview candidates who want practical examples to complement formal lessons and architectural references.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "High Scalability – Distributed Systems Examples"
     },
     {
       "name": "The System Design Newsletter",
@@ -141,7 +145,8 @@
       "url": "https://pdos.csail.mit.edu/6.824/",
       "description": "MIT graduate course on distributed systems with video lectures and programming labs.",
       "summary": "MIT’s distributed systems course, now listed as 6.5840, provides schedule information, labs, questions, and links to materials from current and past offerings. Learners study graduate-level distributed systems and complete programming labs that explore how distributed components behave. It is suited to students with strong programming foundations seeking rigorous systems work. The course materials are demanding and assume substantial technical preparation.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "MIT 6.824 / 6.5840 – Distributed Systems Labs"
     },
     {
       "name": "Google SRE Book",
@@ -205,6 +210,13 @@
       "description": "Practice breaking open-ended system design interviews into requirements, components and trade-offs.",
       "summary": "Hello Interview walks through the decisions behind a system design answer, from clarifying an ambiguous request to connecting the pieces of infrastructure. The main course is open to readers. Optional paid material explores topics such as real-time updates and vector databases.",
       "price": "freemium"
+    },
+    {
+      "name": "Design Gurus – Advanced System Design Interview, Volume II",
+      "url": "https://www.designgurus.io/course/grokking-system-design-interview-ii",
+      "description": "Analyze partitioning, consistency and failure recovery through case studies of large distributed systems.",
+      "summary": "Study how systems such as Kafka, Bigtable and HDFS divide work across machines and respond to failed nodes. The lessons and assessments ask you to defend a design under changing constraints. This paid course assumes familiarity with basic distributed systems concepts.",
+      "price": "paid"
     }
   ]
 }

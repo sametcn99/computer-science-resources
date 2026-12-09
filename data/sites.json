@@ -3,9 +3,11 @@
     "12factor.net": "5ebc907f53fb63ff5250",
     "15445.courses.cs.cmu.edu": "04c74d4ddf28494f21c2",
     "365datascience.com": "5db4d0f820f4f0035704",
+    "4clojure.oxal.org": "4bbd757eff11ca759a67",
     "acloudguru.com": "bbb915c0b37011823bd2",
     "acm.timus.ru": "09632e910720deb1d143",
     "adventofcode.com": "4353f3f0d1a669d017b1",
+    "akopslabs.com": "5e0afcaec833dcc1823b",
     "algo.monster": "0b2b401f6b750bab05c8",
     "algocademy.com": "296b88d1f71f6696844e",
     "algodaily.com": "fd5a8ec357c000510243",
@@ -17,17 +19,20 @@
     "azure.microsoft.com": "ebe35566c2bb0b9b5d35",
     "backdoor.sdslabs.co": "3b43f2edd78f5ae85b5d",
     "bgplabs.net": "19d9dc1e6fc80586aac5",
+    "bigfrontend.dev": "97ea3a65e7eddd7c3216",
     "blockly.games": "6c203feec6d9f9c19726",
     "blog.pragmaticengineer.com": "8decc15e2437aec4499c",
     "brilliant.org": "fa022284e0a03b37e9ad",
     "buildyourownlisp.com": "d0c73d8778921215bbcc",
     "bytebytego.com": "71239f10a371527adef0",
+    "bytes.usc.edu": "0a8c154ad9b847d121c7",
     "carpentries-incubator.github.io": "9ea36a0da408d6d163c7",
     "checkio.org": "a682144362a289fe56c1",
     "classroom.udacity.com": "2baf2fc9fe06952b0179",
     "cloud.google.com": "544961d3012d5d0c89cc",
     "cmdchallenge.com": "b09a64b255c5d7cd0266",
     "code.org": "82a173d5e03043827fc6",
+    "codechallenge.com": "1d5ef543c75fa20a0532",
     "codecombat.com": "44e5e9da33f5abc7a015",
     "codefirstgirls.com": "425da11bd08e4da502ea",
     "codegym.cc": "774866df7b4dbcd66e94",
@@ -45,26 +50,38 @@
     "codeutility.io": "4084d2180618bd59edab",
     "codeworkout.cs.vt.edu": "a41235871f065810ef52",
     "codingtests.online": "fbe8bae98ece04ccbca2",
+    "codle.dk": "ddf9d196e307f21efd21",
     "cognitiveclass.ai": "0fd537c2772fc1345393",
     "collabnix.com": "d153eafd4ef4e72ecd3b",
     "colobot.info": "20fc6668c573da2fac19",
     "composingprograms.com": "ec5e3251616d7fa553b5",
+    "cookbook.learndataengineering.com": "9968b3d56c4ac1d122f6",
+    "course.ccs.neu.edu": "a21034ef8cb3fe068613",
+    "courses.cs.duke.edu": "e034fb72c9bdf0397f99",
     "courses.cs.washington.edu": "2e72566cf308aa374b89",
+    "courses.grainger.illinois.edu": "7d377d1e1d464e8dd70a",
     "cp-algorithms.com": "792146ce27cb65c55b52",
     "cppquiz.org": "2e2d188825e04a1c7d70",
     "crackmes.one": "fab47efacc6122246673",
     "craftinginterpreters.com": "675841a0db6dddc67513",
     "cryptohack.org": "e8cce1cef5e9412dacbb",
+    "cs162.org": "46b3847d82558ba67f0e",
+    "cs169.org": "fdca8c15d1cf781b1d9f",
     "cs170.org": "1b0e936d36254bdaac0a",
     "cs186berkeley.net": "695ef1e27f8d1ce2bc75",
+    "cs193p.stanford.edu": "8937d7da9d7d72fbc1aa",
     "cs2110.gatech.edu": "f518852303b331c13d90",
+    "cs231n.stanford.edu": "378c9cc6b3de1563492c",
+    "cs421-sp26-web.pages.dev": "bb72c006ffb60dd1819c",
     "cs50.harvard.edu": "6ec721700563dfc7b026",
     "cs50.ly": "f01a7c21e0d5ca2326f4",
     "cs61a.org": "00771af7da323a0eae71",
     "cs61c.org": "4df7834bf313335cb4fe",
     "csacademy.com": "bc638d3e03003a6e7374",
     "cscircles.cemc.uwaterloo.ca": "e475d992b5f261e78cb4",
+    "cseweb.ucsd.edu": "0d83e9081c15f0fa1494",
     "csplusplus.com": "b05e455a24d5d1305b3b",
+    "css-for-js.dev": "ce23db8c046a6040f1a0",
     "css-tricks.com": "d210d79e79ca22354707",
     "cssbattle.dev": "63789030c511c4849956",
     "cssgridgarden.com": "7d4a21f816aa52c8a754",
@@ -75,6 +92,7 @@
     "cyberdefenders.org": "06fb1e4b596a540edb92",
     "dailycodingproblem.com": "c746f7593528a9287ba6",
     "danielyxie.github.io": "7f8d3133de428ec54ef4",
+    "datacarpentry.github.io": "98cfd7041b0f6090bc2e",
     "dataintensive.net": "bfef70fa49a9ec0d9c76",
     "datalemur.com": "0879bc5e6b90bef12a04",
     "dcos.io": "4836081e850b4e0f108a",
@@ -92,12 +110,15 @@
     "echoctf.red": "03a7aa2fe1f462fef4b1",
     "edabit.com": "3804e465b47174fe5a26",
     "education.minecraft.net": "c30b65a5dc6e82426d74",
+    "eecs189.org": "529baf729509695e955d",
     "eecs280.org": "53d45596c9486f83b395",
     "egghead.io": "b4fa6c0abd781a40131a",
     "eksworkshop.com": "f4c9327d63a7ce1f22e0",
+    "elmprogramming.com": "651af43348a87a274d28",
     "eloquentjavascript.net": "2e0191fdbd93e3aaccab",
     "en.wikibooks.org": "9d1c276321edc3c86aa3",
     "entcs.org": "8e7d7fc6f10a52f7ea1b",
+    "exams.logicwiz.ai": "230247f55819184be316",
     "exploit.education": "a7a51bcd244625211e4e",
     "explore.skillbuilder.aws": "63231e271f26ac228987",
     "fireship.io": "e6d3775898d5cb9efcad",
@@ -108,9 +129,12 @@
     "frontendatlas.com": "3474fff18402b7040ad8",
     "frontendmasters.com": "0ffcd4c71d5b1d4c2346",
     "fullstackopen.com": "26c9fbb65a4d2bf5b7e2",
+    "fundamentals.epicreact.dev": "ff4cfe3138a525ac68f1",
     "ga.co": "168209c69e2abae9f56d",
     "gaia.cs.umass.edu": "9505bda2fa555249db1d",
     "ginandjuice.shop": "d14891a8462f05350ff8",
+    "gitexercises.fracz.com": "5281bde47fac488a53b8",
+    "go.dev": "9951b5ebad512058482e",
     "google-gruyere.appspot.com": "261b5ad8f88002107acf",
     "google.github.io": "11507974e27909997294",
     "gophercises.com": "c05fede647dee97981e8",
@@ -119,6 +143,7 @@
     "hackr.io": "d49364489bb223fd0f28",
     "hacktoberfest.com": "121bf5eb8fc56ff6b1bf",
     "hackxor.net": "62e19b26ca85a2b2db19",
+    "haskell.mooc.fi": "248d53df3155f6db2228",
     "hci.stanford.edu": "6e94c949f34fca904849",
     "highscalability.com": "5392e8e00f7b717f98ea",
     "hpc-carpentry.github.io": "d01472dcf42a31b072b6",
@@ -132,6 +157,7 @@
     "interviewkickstart.com": "3b6297075980897fbb4a",
     "inventory.raw.pm": "26b1b2ac2a2bc35c37c3",
     "io.netgarage.org": "766741f2b570b0498f6f",
+    "itdrills.com": "b080dfd013dea600e26f",
     "javascript30.com": "168d65dc3456ad206fb3",
     "killer.sh": "09d71896ff15035d12e2",
     "killercoda.com": "19de4df768a267b15c71",
@@ -141,10 +167,14 @@
     "labex.io": "d85d67d5d3b20eefbc39",
     "landscape.cncf.io": "4d93f57ff1df3c5296e7",
     "launchschool.com": "402f8d6afc1a6a8acffe",
+    "learn-haskell.blog": "6fd4273938001f4899a4",
     "learn-sql-practice.vercel.app": "74002d08318415f8ccde",
     "learn.microsoft.com": "ebe35566c2bb0b9b5d35",
     "learn.mongodb.com": "c020f076f67fe99a6378",
+    "learn.nsrc.org": "7ebd108c99fb7a981e03",
     "learn.saylor.org": "c7a19673d20c4f1e58a6",
+    "learn.snowflake.com": "5715f63aafb8436b45c5",
+    "learngitbranching.js.org": "d73adf37f7654e11a90b",
     "learnkube.com": "0dc7ea7bc3da7862731b",
     "learnprogrammingquiz.com": "0d6a1d95adf83b4583f5",
     "learnsql.com": "d36d57065b46ccb42cdd",
@@ -162,6 +192,7 @@
     "mcqs.dev": "0730aa45a26daab89714",
     "medium.com": "822fd70c679ae6d1abcd",
     "microcorruption.com": "8f25f28ad6fe4670c72c",
+    "microsoft.github.io": "c2b0620699515a682429",
     "mimo.org": "f44a910074ddf41e22da",
     "missing.csail.mit.edu": "d963916d5da78ac26dbb",
     "mode.com": "223fc4a1520a5292c4d2",
@@ -171,10 +202,12 @@
     "networkdirection.net": "43d3c666b89443b4ff32",
     "nil.csail.mit.edu": "2f1ef76c60627931d1c8",
     "nptel.ac.in": "5c1623794187c16f2ae3",
+    "ocaml.org": "fec8b00bd51b1533aaea",
     "ocw.mit.edu": "e9a646a1627553e865af",
     "ohmygit.org": "1ad55c6b4833778a88ba",
     "oi-wiki.org": "44ef49ad1ad9f80e99f6",
     "oli.cmu.edu": "61cd726386285f30e102",
+    "ombosoft.com": "0ba5bf2787b139f7341d",
     "omegaup.com": "4a18a37174891eb66460",
     "onl.kmi.open.ac.uk": "d10b69c03ec14f62100a",
     "online.stanford.edu": "378c9cc6b3de1563492c",
@@ -182,6 +215,7 @@
     "onlinejudge.u-aizu.ac.jp": "c355dd990511e063dc3c",
     "open.kattis.com": "0ae041d186b769316013",
     "open.umn.edu": "899a77fe85e2e32f6279",
+    "opencourse.inf.ed.ac.uk": "038deab3b48e9903ee80",
     "opendsa-server.cs.vt.edu": "a41235871f065810ef52",
     "openlearninglibrary.mit.edu": "2d6cb0e1400962c91e6a",
     "openstax.org": "37f535e6fea66d09036a",
@@ -194,9 +228,13 @@
     "pdos.csail.mit.edu": "890eb2d664a0ceb8c391",
     "pentest-ground.com": "6136d2fff6610a709765",
     "pentesterlab.com": "68f18e7a2ab53947e276",
+    "people.cs.umass.edu": "e82b6e8986214b8fb3d2",
     "pgexercises.com": "ea5724a56fe27d37d26b",
+    "play.kotlinlang.org": "9ec38ba7e2a2fd647281",
+    "playpendium.com": "d73a2b4e3bb020237866",
     "portswigger.net": "920491f7810661a01290",
     "practice.geeksforgeeks.org": "9204a6acde613b86cf6b",
+    "practisheet.com": "fbbb6a1479a9ea83ab50",
     "programming-26.mooc.fi": "248d53df3155f6db2228",
     "projecteuler.net": "8f8b78e0da125fe09a7c",
     "protohackers.com": "97b5482db8b2f1177b55",
@@ -210,15 +248,18 @@
     "questions.wizardzines.com": "56a13e606408aa3a9416",
     "quii.gitbook.io": "ab7c477b68173915d2dc",
     "raytracing.github.io": "80068db9ea33273aff48",
+    "reactinterviews.dev": "2edcd91fc83a14d2318b",
     "realpython.com": "89b0d8100c4d9a5a785d",
     "realworld.io": "81b9a7b34e84b5b820b6",
     "reeborg.ca": "cf2f6c2f9534fb062d0a",
+    "regexlearn.com": "2136a1533ed59977e320",
     "regexone.com": "1ebd0e290ede3670583a",
     "repost.aws": "5f67c7189e3c9ece2bf3",
     "reversing.kr": "64d99c552b418248498f",
     "ringzer0team.com": "6f8f73151e21cc8dc4ac",
     "robocode.sourceforge.net": "799cd0f2f94324e49c9b",
     "rosettacode.org": "47d89336d6b2b1089e1f",
+    "rust-exercises.com": "6fd4273938001f4899a4",
     "rustlings.rust-lang.org": "f2bd7976a6fc7c44ba60",
     "sadservers.com": "543d7831cbc8df3ea7d3",
     "schemaverse.com": "84dc370013efef16fa01",
@@ -234,13 +275,16 @@
     "sql-practice.com": "25304b004cd4151792ab",
     "sqlbolt.com": "14930f7e0cbed2e45a99",
     "sqlclash.com": "8117fcfdc427b1ef14cf",
+    "sqldojo.dev": "b7df59a3e12c519b2259",
     "sqldrills.com": "15deca21194e3239493e",
     "sqlmaxx.com": "0512f218e23b33636c21",
     "sqlsip.com": "c2988c13bc4ecd46f06f",
+    "sqlumina.com": "ab5256cfa2fee4a2daf1",
     "sqlzoo.net": "8418e4592637b3892bbf",
     "sre.google": "14733b3e42779669ac83",
     "ss64.com": "ec914c9d630e20d84c63",
     "stat110.hsites.harvard.edu": "0c58cced6a4c8dd3b587",
+    "stdle.com": "837575a3aea2a6a49bd4",
     "store.steampowered.com": "e4ea628bd4922e8e8822",
     "subnettingpractice.com": "638dcc08e79c79905d52",
     "swcarpentry.github.io": "b59cd5e9a04388106364",
@@ -259,6 +303,7 @@
     "trailofbits.github.io": "1f96a8fc4d86f628b10f",
     "training.linuxfoundation.org": "7e7240e2c451b80a090d",
     "training.play-with-docker.com": "dabbd7e2c35f6089f5c4",
+    "tutorial.djangogirls.org": "115773faca374597a61a",
     "up-for-grabs.net": "92ebdf911cccd1864fd8",
     "usaco.guide": "6de486836d71d52be428",
     "visualgo.net": "535d3637664d99cf77b1",
@@ -281,6 +326,7 @@
     "www.behance.net": "b65cf02890fc7e39fea0",
     "www.boot.dev": "2ca0ee4cc5c8de621a27",
     "www.boson.com": "cfeafaf9986f61c68b3b",
+    "www.bugbotlab.com": "1797c973a65ac542beca",
     "www.bugcrowd.com": "39d019cde7af9d3d1fd6",
     "www.byte-by-byte.com": "0d8516cdfae5b3c400ab",
     "www.careercup.com": "12257003ad8c3d773e90",
@@ -301,10 +347,13 @@
     "www.codementor.io": "46387e665b245bb91711",
     "www.codermantra.com": "5d2b10949b05e3e94b88",
     "www.codetriage.com": "3790771f68bf4275de70",
+    "www.codevra.org": "f475f5a7d248d2051ff2",
     "www.codingninjas.com": "09fdfd45f135211a8ccc",
     "www.corelan.be": "b0172d05f5d6d49a99d8",
     "www.cs.cmu.edu": "a5fd2155f37fe69bb2d0",
+    "www.cs.cornell.edu": "6fd4273938001f4899a4",
     "www.cs.usfca.edu": "b45478bdc866e8ca9d83",
+    "www.cs.utexas.edu": "f902651eaa4d4b0b1b66",
     "www.cyberciti.biz": "7ee735ec42749a30bc80",
     "www.cybrary.it": "d1493dc9695c857f736e",
     "www.dataquest.io": "62ef3a96b13387ab6bdd",
@@ -348,10 +397,15 @@
     "www.katacoda.com": "8e5138d5254ca919c1a9",
     "www.kodable.com": "23cd9a69ac873f771597",
     "www.kodeco.com": "bf52810f84974a728e3e",
+    "www.learn-c.org": "1aad925887fda9d738db",
+    "www.learn-perl.org": "44b8536f41fbacd6ab10",
+    "www.learn-ts.org": "8b7923d8973a96ba45b6",
     "www.learncpp.com": "cca4508dd08587348bf1",
     "www.learncs.org": "0be79867e503471790dc",
     "www.learneroo.com": "067863dbaf643221e194",
     "www.learningaboutelectronics.com": "8080d03394f05b39a82f",
+    "www.learnpython.org": "1fa3c969061f796487fa",
+    "www.learnrubyonline.org": "9e974a348eadc5ebc142",
     "www.learnshell.org": "b97323da5d8931b60904",
     "www.learnsqlonline.org": "bf8f96064566d94b8608",
     "www.linkedin.com": "80a5c90fc732b0110fad",
@@ -410,6 +464,7 @@
     "www.twilio.com": "dee42f0368f481f25a70",
     "www.tynker.com": "8521dcd152317d49841c",
     "www.vetboss.com": "1b22ad2b07cbe0a9ab95",
+    "www.vimgolf.com": "4676ba80bf747605be8d",
     "www.vulnhub.com": "6e076fe9546be37b9b4f",
     "www.w3resource.com": "feef5ccf6e79696dc848",
     "www.wechall.net": "adf1113fb14e3f710053",
@@ -417,7 +472,8 @@
     "www.wireshark.org": "8c2a671996f2f0bf92bf",
     "www.youtube.com": "69d8ca47dddc835d9ec3",
     "www.zachtronics.com": "912f01a14fbdc36203e4",
-    "www3.cs.stonybrook.edu": "f8185192885f05ed4736"
+    "www3.cs.stonybrook.edu": "f8185192885f05ed4736",
+    "zerocreator.itch.io": "223347273d12b8a24dab"
   },
   "pages": {
     "http://acm.timus.ru/": {
@@ -501,10 +557,19 @@
       "description": "Change careers in 12 months with our online AI training. Get top AI and data science courses for self-prep. Start now.",
       "site": "365 Data Science"
     },
+    "https://4clojure.oxal.org/": {
+      "title": "4clojure 4ever",
+      "description": "4ever-clojure is a static version of 4clojure.com (as it's shutting down). It's a resource to help fledgling clojurians learn the language through interactive problems"
+    },
     "https://a2oj.com/": null,
     "https://acloudguru.com/": null,
     "https://adventofcode.com/": {
       "title": "Advent of Code 2026"
+    },
+    "https://akopslabs.com/playground": {
+      "title": "AkOps Labs - Free DevOps Playground: Learn Linux, Git, Docker, Kubernetes & Terraform",
+      "description": "Learn DevOps by typing real commands. Free hands-on playgrounds for Linux, Git, Docker, Kubernetes, Terraform and CI/CD, plus downloadable end-to-end DevOps projects and 1:1 mentoring.",
+      "site": "AkOps Labs"
     },
     "https://alexnisnevich.github.io/untrusted/": null,
     "https://algo.monster/": {
@@ -579,6 +644,10 @@
     "https://bgplabs.net/": {
       "title": "Labs Overview « BGP Labs"
     },
+    "https://bigfrontend.dev/": {
+      "title": "BFE.dev - prepare for Front-End job interviews.",
+      "description": "BFE.dev is a place to practice Front-End dev skills, discuss with others, get ready for interviews and get yourdream offer."
+    },
     "https://binarysearch.io/": null,
     "https://blockly.games/?lang=en": {
       "title": "Blockly Games",
@@ -605,8 +674,15 @@
       "description": "Ace Every Stage of Your Next Technical Interview",
       "site": "ByteByteGo"
     },
+    "https://bytes.usc.edu/cs104/": null,
     "https://carpentries-incubator.github.io/docker-introduction/": {
       "title": "Reproducible Computational Environments Using Containers: Introduction to Podman or Docker: Summary and Setup"
+    },
+    "https://carpentries-incubator.github.io/python-intermediate-development/": {
+      "title": "Intermediate Research Software Development: Summary and Setup"
+    },
+    "https://carpentries-incubator.github.io/reproducible-ml-workflows/": {
+      "title": "Reproducible Machine Learning Workflows for Scientists: Summary and Setup"
     },
     "https://checkio.org/": {
       "title": "CheckiO - coding games and programming challenges for beginner and advanced",
@@ -642,6 +718,11 @@
     },
     "https://codeasy.net/": null,
     "https://codebasil.io/": null,
+    "https://codechallenge.com/": {
+      "title": "CodeChallenge.com — Code Facts, Stats & Daily Challenge",
+      "description": "Daily facts and stats about computer code and programming, plus real challenges to put them to work. Free daily facts & stats round, streaks, badges and a live leaderboard on CodeChallenge.com.",
+      "site": "CodeChallenge.com"
+    },
     "https://codecombat.com/": {
       "title": "CodeCombat - Coding games to learn Python and JavaScript",
       "description": "Learn typed code through a programming game. Learn Python, JavaScript, and HTML as you solve puzzles and learn to make your own coding games and websites.",
@@ -726,6 +807,11 @@
       "description": "Practice with realistic technical interview coding challenges in Python, Java/Spring, C#/.NET, and JavaScript/Node.js. Improve your skills and land your developer job.",
       "site": "codingtests.online"
     },
+    "https://codle.dk/": {
+      "title": "Codle – Daily Wordle for Programmers & Coders",
+      "description": "Play Codle, the free daily word game for developers. Guess the 5-letter coding term in 6 tries, build a streak and compare scores with friends.",
+      "site": "Codle"
+    },
     "https://cognitiveclass.ai/": null,
     "https://collabnix.com/": {
       "title": "Collabnix",
@@ -738,10 +824,20 @@
     "https://composingprograms.com/": {
       "title": "Composing Programs"
     },
+    "https://cookbook.learndataengineering.com/docs/01-Introduction/": {
+      "title": "01-Introduction | THE DATA ENGINEERING COOKBOOK",
+      "description": "Introduction"
+    },
+    "https://course.ccs.neu.edu/cs3650/": {
+      "title": "CS3650 (Computer Systems)"
+    },
     "https://course.fast.ai/": {
       "title": "Practical Deep Learning for Coders - Practical Deep Learning",
       "description": "A free course designed for people with some coding experience, who want to learn how to apply deep learning and machine learning to practical problems.",
       "site": "Practical Deep Learning for Coders"
+    },
+    "https://courses.cs.duke.edu/spring25/compsci310/": {
+      "title": "CPS 310 - Intro to Operating Systems - Home"
     },
     "https://courses.cs.washington.edu/courses/cse332/24su/": {
       "title": "CSE332 - Home"
@@ -751,6 +847,9 @@
     },
     "https://courses.cs.washington.edu/courses/cse351/24au/": {
       "title": "CSE 351 24au"
+    },
+    "https://courses.grainger.illinois.edu/cs446/fa2025/": {
+      "title": "CS 446/ECE 449 Fall 2025 | Machine Learning"
     },
     "https://cp-algorithms.com/": {
       "title": "Main Page - Algorithms for Competitive Programming",
@@ -779,14 +878,35 @@
       "title": "CS 144: Introduction to Computer Networking",
       "description": "CS 144: Introduction to Computer Networking"
     },
+    "https://cs162.org/": {
+      "title": "CS 162 — Fall 2026",
+      "description": "Course information for UC Berkeley's CS 162: Operating Systems and Systems Programming"
+    },
+    "https://cs169.org/fa26/": {
+      "title": "Welcome!",
+      "description": "UC Berkeley CS 169A, Fall 2026. Ideas and techniques for designing, developing, and modifying large software systems using Agile techniques and tools.",
+      "site": "CS 169A"
+    },
     "https://cs170.org/": {
       "title": "CS 170 Fall 2026"
     },
     "https://cs186berkeley.net/": null,
+    "https://cs193p.stanford.edu/": {
+      "title": "CS193p - Developing Apps for iOS",
+      "site": "CS193p - Developing Apps for iOS"
+    },
     "https://cs2110.gatech.edu/": {
       "title": "CS 2110",
       "description": "Computer Organization & Programming",
       "site": "CS 2110"
+    },
+    "https://cs231n.stanford.edu/": {
+      "title": "Stanford University CS231n: Deep Learning for Computer Vision"
+    },
+    "https://cs421-sp26-web.pages.dev/": {
+      "title": "CS 421 Home",
+      "description": "Welcome to CS 421 (Spring 2026)! Quick Links Lecture Schedule Syllabus How to Succeed in this Course This course is about programming languages. As a result of taking this course, you can expect the…",
+      "site": "CS 421 — Programming Languages"
     },
     "https://cs50.harvard.edu/": null,
     "https://cs50.harvard.edu/web/": {
@@ -817,10 +937,17 @@
     "https://cses.fi/problemset/": {
       "title": "CSES - CSES Problem Set - Tasks"
     },
+    "https://cseweb.ucsd.edu/classes/wi25/cse120-a/": {
+      "title": "CSE 120: Operating Systems Principles (Winter 2025)"
+    },
     "https://csplusplus.com/intropython": {
       "title": "Intro to Python — Free, No Experience Needed · CS++",
       "description": "Learn Python 3 from zero with a free CS++ account: run code in your browser (great on Chromebooks), auto-graded challenges, Parsons puzzles, practice final 1.",
       "site": "CS++"
+    },
+    "https://css-for-js.dev/": {
+      "title": "CSS for JavaScript Developers | An online course that teaches the fundamentals of CSS for React/Vue devs",
+      "description": "A comprehensive course that helps you develop deep mastery of CSS. Built specifically for JavaScript developers!"
     },
     "https://css-tricks.com/": {
       "title": "CSS-Tricks - Learning for front-end designers and developers",
@@ -860,6 +987,9 @@
     "https://danielyxie.github.io/bitburner/": {
       "title": "Bitburner"
     },
+    "https://datacarpentry.github.io/sql-ecology-lesson/": {
+      "title": "Data Management with SQL for Ecologists: Summary and Setup"
+    },
     "https://dataintensive.net/": {
       "title": "Designing Data-Intensive Applications (DDIA) — an O’Reilly book by Martin Kleppmann (The Wild Boar Book)"
     },
@@ -893,6 +1023,11 @@
       "title": "Machine Learning | Google for Developers",
       "site": "Google for Developers"
     },
+    "https://dmccuk.github.io/learndevops/start-here/": {
+      "title": "Start here",
+      "description": "How the course works, which path to pick, and where the labs run.",
+      "site": "Learn DevOps"
+    },
     "https://docker-curriculum.com/": {
       "title": "Docker Curriculum",
       "description": "A hands-on Docker tutorial covering containers, Dockerfiles, Compose, multi-container apps, and deployment to AWS.",
@@ -918,6 +1053,7 @@
       "description": "Learn to code with bite-sized challenges. Gain XP, unlock achievements and level up. -- like Duolingo for programming."
     },
     "https://education.minecraft.net/": null,
+    "https://eecs189.org/": null,
     "https://eecs280.org/": {
       "title": "EECS 280",
       "description": "Programming and Introductory Data Structures"
@@ -931,6 +1067,11 @@
       "title": "Amazon EKS Workshop | Amazon EKS Workshop",
       "description": "Amazon Web Services workshop for Elastic Kubernetes Service"
     },
+    "https://elmprogramming.com/": {
+      "title": "Beginning Elm",
+      "description": "A gentle introduction to Elm programming language",
+      "site": "Elm Programming"
+    },
     "https://eloquentjavascript.net/": {
       "title": "Eloquent JavaScript"
     },
@@ -942,6 +1083,11 @@
       "title": "EntCS: Explore. Visualise. Understand. Interactive computer science",
       "description": "Interactive, step-by-step explainers for algorithms, discrete maths, the theory of computation and the maths behind machine learning, plus a LaTeX corner for paper writing.",
       "site": "EntCS"
+    },
+    "https://exams.logicwiz.ai/practice/coding": {
+      "title": "Free Coding Practice: Python, JavaScript and SQL | LogicWiz Exams",
+      "description": "Solve placement-style coding problems in your browser: Python, JavaScript and SQL with sample runs, hidden tests, hints and solutions. Free.",
+      "site": "LogicWiz"
     },
     "https://exercism.org/": {
       "title": "Exercism",
@@ -986,12 +1132,23 @@
       "title": "Full stack open",
       "description": "Helsingin yliopiston ja Houston Inc:n kaikille avoin ja ilmainen moderniin JavaScript-pohjaiseen web-sovelluskehitykseen keskittyvä kurssi. Osallistujilta edellytetään vahvaa ohjelmointirutiinia,…"
     },
+    "https://fundamentals.epicreact.dev/": {
+      "title": "React Fundamentals ⚛",
+      "description": "Learn the foundational concepts necessary for building React applications and libraries",
+      "site": "React Fundamentals ⚛"
+    },
     "https://ga.co/": null,
+    "https://gaia.cs.umass.edu/kurose_ross/interactive/": {
+      "title": "Interactive Problems, Computer Networking: A Top Down Approach"
+    },
     "https://gaia.cs.umass.edu/kurose_ross/wireshark.php": {
       "title": "Computer Networking 9E"
     },
     "https://ginandjuice.shop/": {
       "title": "Home - Gin & Juice Shop"
+    },
+    "https://gitexercises.fracz.com/": {
+      "title": "Git Exercises"
     },
     "https://github.com/bregman-arie/computer-networking": {
       "title": "GitHub - bregman-arie/computer-networking: Free resources for a self-taught education in Computer Networking",
@@ -1001,6 +1158,11 @@
     "https://github.com/codecrafters-io/build-your-own-x": {
       "title": "GitHub - codecrafters-io/build-your-own-x: Master programming by recreating your favorite technologies from…",
       "description": "Master programming by recreating your favorite technologies from scratch. - codecrafters-io/build-your-own-x",
+      "site": "GitHub"
+    },
+    "https://github.com/codewithmuh/cka-course": {
+      "title": "GitHub - codewithmuh/cka-course: Free CKA (Certified Kubernetes Administrator) exam preparation course — 7…",
+      "description": "Free CKA (Certified Kubernetes Administrator) exam preparation course — 7 modules, 44 hands-on lessons, 3 timed mock exams, and a local Kind lab that mirrors the real exam environment - codewithmuh...",
       "site": "GitHub"
     },
     "https://github.com/DataTalksClub/data-engineering-zoomcamp": {
@@ -1058,6 +1220,11 @@
       "description": "Master the command line, in one page. Contribute to jlevy/the-art-of-command-line development by creating an account on GitHub.",
       "site": "GitHub"
     },
+    "https://github.com/JValentineC/fullstack-step-by-step": {
+      "title": "GitHub - JValentineC/fullstack-step-by-step: A 26-step tutorial that teaches full-stack web development from…",
+      "description": "A 26-step tutorial that teaches full-stack web development from scratch — React, Express, Prisma, SQL Server, Tailwind, auth, testing, and deployment. Each step is a self-contained app with a begin...",
+      "site": "GitHub"
+    },
     "https://github.com/jwasham/coding-interview-university": {
       "title": "GitHub - jwasham/coding-interview-university: A complete computer science study plan to become a software…",
       "description": "A complete computer science study plan to become a software engineer. - jwasham/coding-interview-university",
@@ -1099,6 +1266,11 @@
       "description": "completely ridiculous API (crAPI). Contribute to OWASP/crAPI development by creating an account on GitHub.",
       "site": "GitHub"
     },
+    "https://github.com/platformrelay/kubernetes-workshop": {
+      "title": "GitHub - PlatformRelay/Kubernetes-Workshop: Free, vendor-neutral, hands-on Kubernetes workshop with 28…",
+      "description": "Free, vendor-neutral, hands-on Kubernetes workshop with 28 modules, a three-day curriculum, standalone labs, Slidev decks and PDF releases. - PlatformRelay/Kubernetes-Workshop",
+      "site": "GitHub"
+    },
     "https://github.com/practical-tutorials/project-based-learning": {
       "title": "GitHub - practical-tutorials/project-based-learning: Curated list of project-based tutorials",
       "description": "Curated list of project-based tutorials. Contribute to practical-tutorials/project-based-learning development by creating an account on GitHub.",
@@ -1134,8 +1306,14 @@
       "description": "A curated list of project tutorials for project-based learning. - Xtremilicious/projectlearn-project-based-learning",
       "site": "GitHub"
     },
+    "https://go.dev/tour/welcome/1": {
+      "title": "A Tour of Go"
+    },
     "https://google-gruyere.appspot.com/": {
       "title": "Web Application Exploits and Defenses"
+    },
+    "https://google.github.io/comprehensive-rust/": {
+      "title": "Welcome to Comprehensive Rust 🦀 - Comprehensive Rust 🦀"
     },
     "https://google.github.io/styleguide/shellguide.html": {
       "title": "Google Style Guides",
@@ -1165,6 +1343,9 @@
       "title": "Hacktoberfest 2026 | AI belongs to everyone",
       "description": "115,385 people took part in Hacktoberfest 2026, at 500+ in-person Fests in 70+ countries/territories and online, all building with open source AI. Thank you.",
       "site": "Hacktoberfest"
+    },
+    "https://haskell.mooc.fi/": {
+      "title": "Haskell MOOC"
     },
     "https://hci.stanford.edu/courses/cs147/2026/au/": {
       "title": "CS 147 2026"
@@ -1216,6 +1397,11 @@
       "description": "An inventory of tools and resources about CyberSecurity"
     },
     "https://io.netgarage.org/": null,
+    "https://itdrills.com/books/kubernetes": {
+      "title": "Kubernetes hands-on – ITDrills",
+      "description": "From your first pod to your own cluster. The notes app from the Docker books moves into a kind cluster and on to three VMs with RKE2 – pods, deployments,…",
+      "site": "ITDrills"
+    },
     "https://javascript30.com/": {
       "title": "JavaScript 30",
       "description": "Build 30 things with vanilla JS in 30 days with 30 tutorials",
@@ -1261,6 +1447,10 @@
       "title": "Launch School - An Online School For Software Engineers",
       "description": "The Slow Path for Studious Learners to a Career in Software Development. We launch careers in software engineering."
     },
+    "https://learn-haskell.blog/": {
+      "title": "Learn Haskell by building a blog generator",
+      "description": "A project-oriented online book about Haskell"
+    },
     "https://learn-sql-practice.vercel.app/": {
       "title": "SQL Practice Online: 74 Free Questions",
       "description": "Write a query, run it, and see which row and column differ. In your browser, no signup."
@@ -1277,6 +1467,26 @@
       "title": "Training - Courses, Learning Paths, Modules",
       "description": "Develop practical skills through interactive modules and paths or register to learn from an instructor. Master core concepts at your speed and on your schedule."
     },
+    "https://learn.microsoft.com/en-us/training/modules/build-web-api-aspnet-core/": {
+      "title": "Create a web API with ASP.NET Core controllers - Training",
+      "description": "Create a RESTful service with ASP.NET Core controllers that supports create, read, update, and delete (CRUD) operations."
+    },
+    "https://learn.microsoft.com/en-us/training/modules/intro-to-containers/": {
+      "title": "Build a Containerized Web Application with Docker - Training",
+      "description": "Use Docker to build, store, and manage private container images with the Azure Container Registry."
+    },
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/": {
+      "title": "Introduction to Azure Virtual Networks - Training",
+      "description": "In this module, you learn how to design and implement Azure networking services. You learn about virtual networks, public and private IPs, DNS, virtual network peering, routing, and Azure Virtual NAT."
+    },
+    "https://learn.microsoft.com/en-us/training/modules/network-fundamentals/": {
+      "title": "Fundamentals of computer networking - Training",
+      "description": "Learn the fundamental principles of computer networking to prepare you for the Azure admin and developer learning paths."
+    },
+    "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1/": {
+      "title": "Write your first code using C# (Get started with C#, Part 1) - Training",
+      "description": "Learn the basic syntax and thought processes required to build simple applications using C#."
+    },
     "https://learn.microsoft.com/en-us/training/paths/github-actions/": {
       "title": "Automate your workflow with GitHub Actions Part 1 of 2 - Training",
       "description": "Learn how GitHub Actions enables you to automate your software development cycle."
@@ -1285,11 +1495,20 @@
       "title": "MongoDB Courses and Trainings | MongoDB University",
       "description": "Discover our MongoDB Database Management courses and begin improving your CV with MongoDB certificates. Start training with MongoDB University for free today."
     },
+    "https://learn.nsrc.org/bgp": {
+      "title": "BGP for All Training Videos | NSRC Training Resources",
+      "description": "Introduction to Routing Internet Routing Routing Protocols"
+    },
     "https://learn.saylor.org/": {
       "title": "Home | Saylor University",
       "description": "Build new skills or work towards a degree at your own pace with free Saylor University college courses."
     },
+    "https://learn.snowflake.com/en/courses/OD-ESS-DNGW/": null,
     "https://learncomputernetworking.com/": null,
+    "https://learngitbranching.js.org/": {
+      "title": "Learn Git Branching",
+      "description": "An interactive Git visualization tool to educate and challenge!"
+    },
     "https://learnkube.com/training": {
       "title": "Kubernetes Training — Instructor-Led Courses & Workshops | LearnKube",
       "description": "Live Kubernetes training: two-day online fundamentals and four-day advanced courses online and in person.",
@@ -1367,6 +1586,27 @@
       "description": "Microservices - also known as the microservice architecture - is an architectural style that structures an application as a collection of loosely coupled services, which implement business…",
       "site": "microservices.io"
     },
+    "https://microsoft.github.io/ai-agents-for-beginners/": {
+      "title": "AI Agents for Beginners - A Course",
+      "description": "18 Lessons to Get Started Building AI Agents",
+      "site": "ai-agents-for-beginners"
+    },
+    "https://microsoft.github.io/AI-For-Beginners/": {
+      "title": "AI for Beginners",
+      "description": "Description"
+    },
+    "https://microsoft.github.io/Data-Science-For-Beginners/": {
+      "title": "Data Science for Beginners",
+      "description": "Description"
+    },
+    "https://microsoft.github.io/generative-ai-for-beginners/": {
+      "title": "Generative AI for Beginners",
+      "description": "Description"
+    },
+    "https://microsoft.github.io/Web-Dev-For-Beginners/": {
+      "title": "Web Dev for Beginners",
+      "description": "Description"
+    },
     "https://mimo.org/": {
       "title": "Mimo: The coding platform you need to learn Web Development, Python, and more.",
       "description": "Mimo is a platform that teaches programming, HTML, CSS, JavaScript, and more through gamified and interactive lessons on the go.",
@@ -1401,6 +1641,11 @@
       "title": "NPTEL",
       "description": "Courses from the IITs and IISc are open to anyone. Learn for free, then choose an optional proctored exam if you want a certificate.",
       "site": "NPTEL"
+    },
+    "https://ocaml.org/exercises": {
+      "title": "Exercises",
+      "description": "A list of exercises to work on your OCaml skills.",
+      "site": "OCaml"
     },
     "https://ocw.mit.edu/": {
       "title": "MIT OpenCourseWare | Free Online Course Materials",
@@ -1475,6 +1720,10 @@
       "description": "OLI at Carnegie Mellon creates research-based courses and tools that help students learn faster and support effective teaching.",
       "site": "OLI"
     },
+    "https://ombosoft.com/games/ExeQuest": {
+      "title": "ExeQuest",
+      "description": "You are the computer. Run the code by hopping across the pond"
+    },
     "https://omegaup.com/": {
       "title": "Bienvenido – omegaUp"
     },
@@ -1499,6 +1748,9 @@
       "description": "Open textbooks are licensed by authors and publishers to be freely used and adapted. Download, edit and distribute them at no cost.",
       "site": "Open Textbook Library"
     },
+    "https://opencourse.inf.ed.ac.uk/inf2d": {
+      "title": "INF2D: Reasoning and Agents | Open Course Materials"
+    },
     "https://opendsa-server.cs.vt.edu/": {
       "title": "OpenDSA"
     },
@@ -1508,6 +1760,9 @@
     "https://openstax.org/": {
       "title": "OpenStax | Free Textbooks Online with No Catch",
       "description": "OpenStax offers free college textbooks for all types of students, making education accessible & affordable for everyone. Browse our list of available subjects!"
+    },
+    "https://openvim.com/": {
+      "title": "OpenVim - Interactive Vim tutorial"
     },
     "https://osi-model-simulator.roboticela.com/": {
       "title": "OSI Model Simulator – Learn Network Protocols Interactively",
@@ -1564,6 +1819,9 @@
       "description": "Learn advanced web hacking and security code review through real-world CVEs, vulnerable code, hands-on exploitation, and detailed technical walkthroughs.",
       "site": "Pentesterlab"
     },
+    "https://people.cs.umass.edu/~sheldon/teaching/cs311/": {
+      "title": "CMPSCI 311: Introduction to Algorithms, Fall 2026, Section 01 (Sheldon)"
+    },
     "https://pgexercises.com/": {
       "title": "PostgreSQL Exercises"
     },
@@ -1574,11 +1832,25 @@
     "https://play.elevatorsaga.com/": {
       "title": "Elevator Saga - the elevator programming game"
     },
+    "https://play.kotlinlang.org/koans/overview": {
+      "title": "Kotlin Playground: Edit, Run, Share Kotlin Code Online",
+      "description": "Explore Kotlin and practice your coding skills on the Kotlin Playground! Simply type a snippet of code and click Run to try it on the fly.",
+      "site": "Kotlin Playground"
+    },
+    "https://playpendium.com/quest-compiler/": {
+      "title": "Quest Compiler - Play Free Online | PlayPendium",
+      "description": "Write real code, loops, ifs and variables, to march a hero through the dungeon to the exit while enemies close in with every action. A free learn-to-code puzzle."
+    },
     "https://portswigger.net/web-security": {
       "title": "Web Security Academy: Free Online Training from PortSwigger",
       "description": "The Web Security Academy is a free online training center for web application security, brought to you by PortSwigger. Create an account to get started."
     },
     "https://practice.geeksforgeeks.org/courses/dsa-self-paced": null,
+    "https://practisheet.com/practice": {
+      "title": "Excel and SQL practice exercises · Practisheet",
+      "description": "Practice Excel, SQL and Power BI on one realistic company dataset, in your browser, with instant feedback. Learn to catch the mistakes AI assistants make. Free to start.",
+      "site": "Practisheet"
+    },
     "https://programming-26.mooc.fi/": {
       "title": "About this course - Python Programming MOOC 2026",
       "description": "Learn the basics of programming with the Python programming language. The focus of the course is on programming, and you will learn how to write programs and understand how they work. For example,…"
@@ -1620,6 +1892,11 @@
       "title": "Learn Go with Tests | Learn Go with tests"
     },
     "https://raytracing.github.io/books/RayTracingInOneWeekend.html": null,
+    "https://reactinterviews.dev/": {
+      "title": "React Interviews",
+      "description": "Get prepared for technical interviews with real problems focused on best-practice patterns for front end development in 2024.",
+      "site": "React Interviews"
+    },
     "https://realpython.com/quizzes/": {
       "title": "Python and AI Quizzes: Test Your Skills and Make Learning Stick – Real Python",
       "description": "Interactive Python quizzes with coding questions, hints, and explanations that show you what you know and what to review next.",
@@ -1629,6 +1906,10 @@
     "https://reeborg.ca/reeborg.html": {
       "title": "Reeborg's World",
       "description": "Free Interactive Programming Tutorials"
+    },
+    "https://regexlearn.com/learn/regex101": {
+      "title": "Regex 101 - EN",
+      "description": "You can learn the basics of Regex in this tutorial."
     },
     "https://regexone.com/": {
       "title": "RegexOne - Learn Regular Expressions - Lesson 1: An Introduction, and the ABCs",
@@ -1645,6 +1926,9 @@
       "title": "Rosetta Code",
       "description": "Rosetta Code is a programming chrestomathy site. The idea is to present solutions to the same task in as many different languages as possible, to demonstrate how…",
       "site": "Rosetta Code"
+    },
+    "https://rust-exercises.com/100-exercises/": {
+      "title": "Welcome - 100 Exercises To Learn Rust"
     },
     "https://rustlings.rust-lang.org/": {
       "title": "Rustlings",
@@ -1722,6 +2006,11 @@
       "description": "Sharpen your SQL with bite-sized challenges, right in your browser. Learn from zero, duel other players, and climb the leaderboard.",
       "site": "SQLClash"
     },
+    "https://sqldojo.dev/": {
+      "title": "SQL Dojo · Learn to tell when SQL is wrong, yours or the AI’s",
+      "description": "AI writes the SQL now. Learn to tell when it’s wrong, one belt at a time: practise SQL, analytics engineering and agentic analytics on real data, in your browser. The white belts are free.",
+      "site": "SQL Dojo"
+    },
     "https://sqldrills.com/": {
       "title": "SQL Practice Exercises — 300+ Free SQL Exercises Online",
       "description": "Practice SQL for free with 300+ exercises across beginner, intermediate, and advanced levels. Covers SELECT, WHERE, JOINs, GROUP BY, subqueries, and more. No setup required."
@@ -1736,6 +2025,11 @@
       "description": "A cozy daily SQL puzzle for your coffee break. Free to play — no timers, no pressure. Regular and Double Shot explore the same SQL idea.",
       "site": "SQL Sip"
     },
+    "https://sqlumina.com/": {
+      "title": "SQLumina — Learn SQL Online with Real PostgreSQL Challenges",
+      "description": "Practice SQL with live PostgreSQL databases, 60+ real-world challenges, Smart Debugger, daily puzzles, and 1v1 race mode. Free to start. No setup.",
+      "site": "SQLumina"
+    },
     "https://sqlzoo.net/": {
       "title": "SQLZoo"
     },
@@ -1748,6 +2042,11 @@
       "description": "An A-Z Index of the bash command line for Linux"
     },
     "https://stat110.hsites.harvard.edu/": null,
+    "https://stdle.com/": {
+      "title": "Stdle · Daily JavaScript Guess-the-Output Puzzle",
+      "description": "A daily Wordle-style game for developers: read a short JavaScript snippet and guess exactly what it logs to the console. New puzzle every day.",
+      "site": "Stdle"
+    },
     "https://store.steampowered.com/app/1444480/Turing_Complete/": {
       "title": "Turing Complete on Steam",
       "description": "Learn CPU architecture with puzzles"
@@ -1772,6 +2071,23 @@
       "title": "Subnetting Questions - subnettingpractice.com",
       "description": "The most extensive subnetting practice site on the Internet. The best place to practice for your networking career and the CCNA and Network+.",
       "site": "subnettingpractice.com"
+    },
+    "https://subnettingpractice.com/ipv6-subnetting-practice.html": {
+      "title": "IPv6 Subnetting Practice Questions - subnettingpractice.com",
+      "description": "IPv6 subnetting practice questions. Master IPv6 and prepare for your CCNA exam through these free and practical questions.",
+      "site": "subnettingpractice.com"
+    },
+    "https://swcarpentry.github.io/git-novice/": {
+      "title": "Version Control with Git: Summary and Setup"
+    },
+    "https://swcarpentry.github.io/make-novice/": {
+      "title": "Automation and Make: Summary and Setup"
+    },
+    "https://swcarpentry.github.io/python-novice-gapminder/": {
+      "title": "Plotting and Programming in Python: Summary and Setup"
+    },
+    "https://swcarpentry.github.io/r-novice-gapminder/": {
+      "title": "R for Reproducible Scientific Analysis: Summary and Setup"
     },
     "https://swcarpentry.github.io/shell-novice/": {
       "title": "The Unix Shell: Summary and Setup"
@@ -1853,6 +2169,9 @@
       "description": "TryHackMe is a free online platform to learn cyber security through hands-on labs and exercises, accessible entirely in your browser — perfect for all skill levels.",
       "site": "TryHackMe"
     },
+    "https://tutorial.djangogirls.org/en/": {
+      "title": "Introduction · HonKit"
+    },
     "https://twostraws.name/": null,
     "https://up-for-grabs.net/": {
       "title": "Up For Grabs",
@@ -1861,6 +2180,10 @@
     "https://usaco.guide/": {
       "title": "USACO Guide",
       "description": "A free collection of curated, high-quality competitive programming resources to take you from USACO Bronze to USACO Platinum and beyond. Written by top USACO Finalists, these tutorials will guide…"
+    },
+    "https://vim-adventures.com/": {
+      "title": "Learn VIM while playing a game - VIM Adventures",
+      "description": "VIM Adventures is an online game based on VIM's keyboard shortcuts. It's the \"Zelda meets text editing\" game. So come have some fun and learn some VIM!"
     },
     "https://visualgo.net/": {
       "title": "visualising data structures and algorithms through animation - VisuAlgo",
@@ -1878,9 +2201,34 @@
       "description": "An evergreen accessibility course and reference to level up your web development.",
       "site": "web.dev"
     },
+    "https://web.dev/learn/css/": {
+      "title": "Learn CSS | web.dev",
+      "description": "An evergreen CSS course and reference to level up your web styling expertise.",
+      "site": "web.dev"
+    },
+    "https://web.dev/learn/design/": {
+      "title": "Learn Responsive Design | web.dev",
+      "description": "A course exploring all aspects of responsive design. Learn how to make sites that look great and work well for everyone.",
+      "site": "web.dev"
+    },
+    "https://web.dev/learn/forms/": {
+      "title": "Learn Forms | web.dev",
+      "description": "A course about HTML forms to help you improve your web developer expertise.",
+      "site": "web.dev"
+    },
+    "https://web.dev/learn/images/": {
+      "title": "Learn Images | web.dev",
+      "description": "An in-depth course on images for the web.",
+      "site": "web.dev"
+    },
     "https://web.dev/learn/performance/": {
       "title": "Learn Performance | web.dev",
       "description": "This course is designed for those new to web performance, a vital aspect of the user experience. It covers key web performance concepts and techniques for improving performance.",
+      "site": "web.dev"
+    },
+    "https://web.dev/learn/pwa/": {
+      "title": "Learn PWA | web.dev",
+      "description": "A course that breaks down every aspect of modern progressive web app development.",
       "site": "web.dev"
     },
     "https://web.mit.edu/6.031/www/sp22/": {
@@ -1898,11 +2246,32 @@
     "https://web.stanford.edu/class/cs107/": {
       "title": "CS107 Computer Organization & Systems"
     },
+    "https://web.stanford.edu/class/cs109/": {
+      "title": "CS109 | Home"
+    },
     "https://web.stanford.edu/class/cs110/": {
       "title": "CS110: Principles of Computer Systems, Winter 2022"
     },
     "https://web.stanford.edu/class/cs143/": {
       "title": "CS143: Compilers"
+    },
+    "https://web.stanford.edu/class/cs205l/": {
+      "title": "CS 205L: Continuous Mathematical Methods with an Emphasis on Machine Learning"
+    },
+    "https://web.stanford.edu/class/cs224n/": {
+      "title": "Stanford CS 224N | Natural Language Processing with Deep Learning"
+    },
+    "https://web.stanford.edu/class/cs224u/": {
+      "title": "CS224U: Natural Language Understanding - Spring 2023"
+    },
+    "https://web.stanford.edu/class/cs224w/": {
+      "title": "CS224W | Home"
+    },
+    "https://web.stanford.edu/class/cs234/": {
+      "title": "CS234: Reinforcement Learning Winter 2026"
+    },
+    "https://web.stanford.edu/class/cs246/": {
+      "title": "CS246 | Home"
     },
     "https://webcast.berkeley.edu/": {
       "title": "Course Capture | Research, Teaching, & Learning Commons"
@@ -1960,6 +2329,11 @@
       "title": "Online Practice Labs",
       "description": "Shop All Practice Labs Gain Hands-On Experience Gaining hands-on experience is essential in today’s IT industry, for both for certifying and keeping up to date with new technologies. Theory is often…"
     },
+    "https://www.bugbotlab.com/game/": {
+      "title": "Learn Python by playing a game: the BugBot App",
+      "description": "A free coding game for beginners: write real Python to guide a little robot through 55 puzzle levels, in your browser or on your phone.",
+      "site": "BugBotLab"
+    },
     "https://www.bugcrowd.com/": {
       "title": "#1 Crowdsourced Cybersecurity Platform | Bugcrowd",
       "description": "Bugcrowd teams with elite security researchers to reduce risk & improve security ROI through our bug bounty, pen testing, & vulnerability disclosure programs.",
@@ -1977,6 +2351,7 @@
     "https://www.cis.upenn.edu/~cis1210/current/": {
       "title": "CIS 1210 Fall 2026— Programming Languages and Techniques II (Data Structures and Algorithms)"
     },
+    "https://www.cis.upenn.edu/~cis2400/current/": null,
     "https://www.civo.com/academy": {
       "title": "Learn Kubernetes Free: Courses, Guides and Demos | Civo Academy",
       "description": "Free Kubernetes courses from beginner to advanced. Hands-on guides covering setup, pods, networking, storage, RBAC and more. Built by the Civo team.",
@@ -2042,6 +2417,11 @@
       "title": "Get Started Contributing to Open Source Projects | CodeTriage",
       "description": "Discover the easiest way to get started contributing to open source. Over 100,540 devs are helping 10,796 projects with our free, community developed tools"
     },
+    "https://www.codevra.org/exercises": {
+      "title": "Coding Exercises: Practice Problems with Answers | Codevra",
+      "description": "2902 coding exercises for beginners in HTML, CSS, JavaScript, Python, Java, C++, PHP, SQL and Git, with instant feedback, hints and solutions.",
+      "site": "Codevra"
+    },
     "https://www.codewars.com/": {
       "title": "Codewars - Achieve mastery through coding practice and developer mentorship",
       "description": "A coding practice website for all programming levels – Join a community of over 3 million developers and improve your coding skills in over 55 programming languages!",
@@ -2069,11 +2449,27 @@
       "description": "Offered by Amazon Web Services. This specialization gives current or aspiring IT professionals an overview of the features, benefits, and ... Enroll for free.",
       "site": "Coursera"
     },
+    "https://www.cs.cmu.edu/~15150/": {
+      "title": "15-150"
+    },
+    "https://www.cs.cmu.edu/~15281/": {
+      "title": "15-281: AI"
+    },
     "https://www.cs.cmu.edu/~410/": {
       "title": "15-410, Operating System Design and Implementation"
     },
+    "https://www.cs.cmu.edu/~418/": {
+      "title": "15-418/15-618: Parallel Computer Architecture and Programming, Fall 2026",
+      "description": "Introduction to Computer Systems"
+    },
+    "https://www.cs.cornell.edu/courses/cs3410/2024fa/": {
+      "title": "Overview - CS 3410"
+    },
     "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html": {
       "title": "Data Structure Visualization"
+    },
+    "https://www.cs.utexas.edu/~scottm/cs314/": {
+      "title": "CS314 Homepage - University of Texas at Austin"
     },
     "https://www.cyberciti.biz/": null,
     "https://www.cyberseclabs.co.uk/": {
@@ -2092,6 +2488,11 @@
       "title": "Dataquest: Data Science Courses: Learn 10x Faster",
       "description": "98% of learners recommend Dataquest for learning Python, R programming, SQL, data engineering, data science, and more.",
       "site": "Dataquest"
+    },
+    "https://www.designgurus.io/course/grokking-system-design-interview-ii": {
+      "title": "Advanced System Design Interview (L5/L6) | Grokking Vol. II",
+      "description": "Advanced system design prep for Senior and Staff interviews. Deep dives into Dynamo, Kafka, Cassandra, plus hard problems like payment and flash-sale systems.",
+      "site": "Design Gurus"
     },
     "https://www.designgurus.io/course/grokking-the-coding-interview": {
       "title": "Grokking the Coding Interview Patterns: 42 Patterns, 500+ Problems",
@@ -2256,6 +2657,8 @@
       "description": "Prepare for your software engineering interviews by scheduling a mock interview with a real FAANG interviewer. Get actionable feedback on your performance and improve your interview skills. Master…",
       "site": "Hello Interview"
     },
+    "https://www.hellointerview.com/learn/code": null,
+    "https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction": null,
     "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction": null,
     "https://www.hiredintech.com/": {
       "title": "HiredInTech",
@@ -2350,6 +2753,18 @@
       "description": "KoduGameLab",
       "site": "KoduGameLab"
     },
+    "https://www.learn-c.org/": {
+      "title": "Learn C - Free Interactive C Tutorial",
+      "description": "learn-c.org is a free interactive C tutorial for people who want to learn C, fast."
+    },
+    "https://www.learn-perl.org/": {
+      "title": "Learn Perl - Free Interactive Perl Tutorial",
+      "description": "learn-perl.org is a free interactive Perl tutorial for people who want to learn Perl, fast."
+    },
+    "https://www.learn-ts.org/": {
+      "title": "Learn TypeScript - Free Interactive TypeScript Tutorial",
+      "description": "learn-ts.org is a free interactive TypeScript tutorial for people who want to learn TypeScript, fast."
+    },
     "https://www.learncpp.com/": {
       "title": "Learn C++ – Skill up with our free tutorials"
     },
@@ -2362,6 +2777,14 @@
       "description": "Learn Java, Algorithms and Web Development through interactive content and challenges. Solve challenges in the browser and Learn by Doing!"
     },
     "https://www.learningaboutelectronics.com/Articles/Network-quiz.php": null,
+    "https://www.learnpython.org/": {
+      "title": "Learn Python - Free Interactive Python Tutorial",
+      "description": "learnpython.org is a free interactive Python tutorial for people who want to learn Python, fast."
+    },
+    "https://www.learnrubyonline.org/": {
+      "title": "Learn Ruby - Free Interactive Ruby Tutorial",
+      "description": "learnrubyonline.org is a free interactive Ruby tutorial for people who want to learn Ruby, fast."
+    },
     "https://www.learnshell.org/": {
       "title": "Learn Shell - Free Interactive Shell Tutorial",
       "description": "learnshell.org is a free interactive Shell tutorial for people who want to learn Shell, fast."
@@ -2394,6 +2817,11 @@
     "https://www.netdevgroup.com/online/courses/networking": {
       "title": "Networking courses | Network Development Group",
       "description": "Browse NDG Online networking courses. Hands-on labs for firewalls, network traffic analysis, and network security. Browser-based, no equipment required.",
+      "site": "Network Development Group"
+    },
+    "https://www.netdevgroup.com/online/courses/open-source/linux-unhatched": {
+      "title": "Linux Unhatched free course | Network Development Group",
+      "description": "New to Linux? Linux Unhatched is a free NDG Online course that introduces the command line, with a live Linux machine in your browser.",
       "site": "Network Development Group"
     },
     "https://www.networkacademy.io/": {
@@ -2640,6 +3068,9 @@
       "description": "VetBoss empowers veterans with expert training, certification prep, and real-world opportunities to launch successful careers in the tech industry.",
       "site": "VetBoss"
     },
+    "https://www.vimgolf.com/": {
+      "title": "VimGolf - real Vim ninjas count every keystroke!"
+    },
     "https://www.vulnhub.com/": {
       "title": "Vulnerable By Design ~ VulnHub",
       "description": "VulnHub provides materials allowing anyone to gain practical hands-on experience with digital security, computer applications and network administration tasks."
@@ -2686,6 +3117,11 @@
     },
     "https://xss-game.appspot.com/": {
       "title": "XSS game"
+    },
+    "https://zerocreator.itch.io/code-quest": {
+      "title": "Code Quest by ZeroCreator",
+      "description": "\"Learn Python, JavaScript, C and HTML through coding games, bug hunts and boss battles\"",
+      "site": "itch.io"
     }
   }
 }

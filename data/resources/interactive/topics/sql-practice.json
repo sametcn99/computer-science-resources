@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 30,
   "name": "SQL & Database Practice",
+  "searchTitle": "SQL Practice Exercises & Database Challenges",
+  "description": "Write SQL queries against sample databases. Practice joins, grouping, subqueries and window functions with interactive exercises and real data problems.",
   "resources": [
     {
       "name": "SQL Zoo",
@@ -41,7 +43,7 @@
     {
       "name": "Mode SQL Tutorial",
       "url": "https://mode.com/sql-tutorial/",
-      "description": "SQL analytics tutorial for data analysis.",
+      "description": "Learn SQL on ThoughtSpot by filtering records, joining tables and using aggregate functions to answer data analysis questions.",
       "summary": "The Mode SQL tutorial now lives on ThoughtSpot. It introduces SQL through data analysis questions, moving from selecting and filtering records to aggregations and joins. Later lessons show how to use more advanced queries to investigate patterns in a dataset and explain a result.",
       "price": "free"
     },
@@ -240,6 +242,34 @@
       "description": "Solve automatically graded PostgreSQL exercises covering joins, window functions and normalization.",
       "summary": "Run a sample SELECT query on the homepage, then sign in to work through the full exercise library. PostgreSQL runs in the browser and the grader checks the results. A saved notebook of mistakes helps learners revisit difficult questions after studying a new topic.",
       "price": "free"
+    },
+    {
+      "name": "Data Carpentry – Data Management with SQL for Ecologists",
+      "url": "https://datacarpentry.github.io/sql-ecology-lesson/",
+      "description": "Use SQLite to explore survey records, combine tables and summarize observations.",
+      "summary": "Download a field survey database and inspect how observations, species and plots are recorded in separate tables. Write queries to select records, group measurements and join related rows. The workshop introduces relational data through concrete questions and starts with local setup.",
+      "price": "free"
+    },
+    {
+      "name": "SQLumina",
+      "url": "https://sqlumina.com/",
+      "description": "Test PostgreSQL queries on realistic datasets and explore how the queries run.",
+      "summary": "Practice SQL against PostgreSQL datasets with auto-graded challenges built around e-commerce, social and banking examples. The browser includes a query visualizer, error explanations and daily puzzles, plus a race mode for solving alongside another learner. It is useful for learners who want to test queries on larger realistic tables.",
+      "price": "freemium"
+    },
+    {
+      "name": "SQL Dojo",
+      "url": "https://sqldojo.dev/",
+      "description": "Progress from basic SQL filters to window functions and debugging analytical queries.",
+      "summary": "Train on short SQL drills that progress from SELECT, filters and grouping to joins, CTEs, window functions and recursive queries. Later exercises ask learners to inspect flawed queries and explain how data can go wrong, including in analytics-engineering tasks. The free introductory belt is aimed at analysts and data engineers.",
+      "price": "freemium"
+    },
+    {
+      "name": "Practisheet SQL Practice",
+      "url": "https://practisheet.com/practice",
+      "description": "Investigate business questions through guided SQL missions on orders, deliveries and customers.",
+      "summary": "Work through staged SQL missions based on business questions, such as investigating late and refunded deliveries or comparing customer purchasing patterns. Each mission breaks the task into several steps and uses sample data, while SQL lessons build toward more advanced querying. It suits aspiring data analysts who prefer applied scenarios.",
+      "price": "freemium"
     }
   ]
 }

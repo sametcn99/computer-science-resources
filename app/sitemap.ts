@@ -7,5 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ([path, { collection: c, canonical }]) => path === canonical && !c.saved && c.rows.length
     )
     .map(([path]) => ({ url: origin + path }))
-  return collections.concat(all.map((row) => ({ url: origin + resourcePath(row) })))
+  return collections.concat(
+    all.filter((row) => !row.canonicalSlug).map((row) => ({ url: origin + resourcePath(row) }))
+  )
 }

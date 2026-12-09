@@ -55,7 +55,6 @@ a,
 .filters,
 .search,
 .top,
-footer,
 .topics,
 .crumbs,
 .pagination {
@@ -411,6 +410,11 @@ h1 {
   font-weight: 660;
   outline: none;
 }
+.collection-intro {
+  color: var(--soft);
+  max-width: 82ch;
+  margin-top: 8px;
+}
 .count {
   background: var(--slate-3);
   border-radius: 20px;
@@ -706,15 +710,139 @@ footer svg {
   color: var(--accent);
 }
 footer {
-  margin-top: 34px;
   border-top: 1px solid var(--line);
-  padding: 22px 0;
-  justify-content: space-between;
+  background: var(--slate-2);
   color: var(--soft);
   font-size: 13px;
 }
+.footer-inner {
+  max-width: 1640px;
+  padding: 0 var(--gap);
+  margin: auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1.65fr 1.15fr 1fr;
+  gap: clamp(20px, 3vw, 54px);
+  padding: 40px 0 34px;
+}
 footer a {
+  width: fit-content;
+  max-width: 100%;
   gap: 5px;
+  min-height: 33px;
+  overflow-wrap: anywhere;
+}
+footer a:hover,
+footer a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-brand {
+  color: var(--slate-12);
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 660;
+  letter-spacing: -0.7px;
+}
+.footer-about p {
+  max-width: 34ch;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.footer-browse {
+  color: var(--mint-11);
+  font-weight: 570;
+  gap: 8px;
+}
+footer h2 {
+  color: var(--slate-12);
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 33px;
+  margin-bottom: 8px;
+}
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-categories ul {
+  columns: 2;
+  column-gap: 16px;
+}
+footer li {
+  break-inside: avoid;
+}
+footer nav svg {
+  opacity: 0.68;
+}
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.footer-github,
+.footer-top {
+  gap: 8px;
+}
+.footer-github svg {
+  width: 17px;
+  height: 17px;
+}
+.footer-top {
+  margin-left: auto;
+}
+@media (max-width: 1050px) {
+  .footer-grid {
+    grid-template-columns: 1.6fr 1.2fr 1fr;
+  }
+  .footer-about {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .footer-about p {
+    max-width: 45ch;
+    flex: 1;
+    margin: 0;
+  }
+  .footer-browse {
+    margin-left: auto;
+  }
+}
+@media (max-width: 730px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 28px 0;
+    gap: 20px 16px;
+  }
+  .footer-about {
+    display: block;
+  }
+  .footer-about p {
+    margin: 10px 0 6px;
+  }
+  .footer-categories {
+    grid-column: 1/-1;
+  }
+  .footer-browse {
+    margin: 0;
+  }
+  footer a {
+    min-height: 40px;
+  }
+  footer nav a {
+    padding: 5px 0;
+  }
+  .footer-bottom {
+    gap: 2px 16px;
+  }
 }
 .overlay {
   position: fixed;
@@ -997,9 +1125,27 @@ footer a {
   width: 15px;
   height: 15px;
 }
+.detail-tools {
+  flex: none;
+}
 .detail-actions {
   gap: 10px;
-  flex: none;
+}
+.share-manual {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.share-manual input {
+  min-width: 0;
+  width: 100%;
+  background: var(--slate-1);
+  color: var(--slate-12);
+  border: 1px solid var(--slate-6);
+  border-radius: 8px;
+  padding: 9px;
 }
 .detail-actions > * {
   font-size: 13px;
@@ -1014,6 +1160,9 @@ footer a {
   padding: 0 14px;
   background: var(--slate-3);
   font-weight: 550;
+}
+.detail-actions .share-resource {
+  min-width: 128px;
 }
 .detail-actions button:hover {
   background: var(--slate-4);
@@ -1086,10 +1235,9 @@ footer a {
     width: 32px;
     height: 32px;
   }
-  .detail-actions {
+  .detail-tools {
     order: 1;
     margin-top: 18px;
-    flex-wrap: wrap;
   }
   .detail-actions > * {
     flex: auto;
@@ -1108,6 +1256,18 @@ footer a {
   .similar-heading {
     gap: 8px;
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .detail-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .detail-actions .add {
+    grid-column: 1/-1;
+  }
+  .detail-actions button {
+    padding-inline: 6px;
   }
 }
 .search {

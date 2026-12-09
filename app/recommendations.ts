@@ -51,23 +51,14 @@ for (const { host, topics } of profiles) {
 }
 export const resources = new Map(profiles.map((p) => [p.row.slug, p]))
 if (resources.size !== all.length) throw new Error('Duplicate resource path')
-const names = new Set<string>()
-const repeated = new Set<string>()
-for (const row of all) {
-  if (names.has(row.name)) repeated.add(row.name)
-  names.add(row.name)
-}
-export function detailTitle(row: Entry) {
-  return repeated.has(row.name) ? row.name + ' – ' + row.url : row.name + ' – ' + row.topic
-}
-
 export function similarResources(source: (typeof profiles)[number]) {
   const topics = new Set(source.topics.map((t) => t.path))
   const groups = new Set(source.topics.map((t) => t.category))
   const candidates = []
   const platform = platformTopics.get(source.host)!
   for (const other of profiles) {
-    if (other.host === source.host || other.row.name === source.row.name) continue
+    if (other.row.canonicalSlug || other.host === source.host || other.row.name === source.row.name)
+      continue
     const sameTopic = other.topics.some((t) => topics.has(t.path))
     const sameCategory = other.topics.some((t) => groups.has(t.category))
     let overlap = 0

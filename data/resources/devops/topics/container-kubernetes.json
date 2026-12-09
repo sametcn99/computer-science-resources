@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 20,
   "name": "Container & Kubernetes",
+  "searchTitle": "Docker & Kubernetes Hands-On Labs",
+  "description": "Build container images, deploy applications and practice managing Kubernetes clusters through workshops, labs and guided exercises.",
   "resources": [
     {
       "name": "KubeAcademy",
@@ -177,6 +179,35 @@
       "description": "Instructor-led Kubernetes workshops with practical cluster deployment exercises.",
       "summary": "LearnKube offers instructor-led Kubernetes training and workshops focused on deploying and operating containerized applications. Participants work through practical cluster exercises and learn how Kubernetes components fit together in real deployments. It is aimed at developers and platform teams seeking guided instruction.  courses are paid and scheduled offerings can vary.",
       "price": "paid"
+    },
+    {
+      "name": "Microsoft Learn – Build a Containerized Web Application with Docker",
+      "url": "https://learn.microsoft.com/en-us/training/modules/intro-to-containers/",
+      "description": "Package a web application in a Docker image and run it locally and on Azure Container Instances.",
+      "summary": "Start from a base image, add the application files and configure the startup command in a Dockerfile. Build the image and check that the web app runs before moving it to Azure Container Instances. The module is free, though the deployment exercise requires access to Azure.",
+      "price": "free",
+      "searchTitle": "Microsoft Learn – Build a Web App with Docker"
+    },
+    {
+      "name": "ITDrills Kubernetes Hands-on",
+      "url": "https://itdrills.com/books/kubernetes",
+      "description": "Free 16-day Kubernetes course with expected-output drills and a running sample app.",
+      "summary": "This course carries a notes application from a local kind cluster to a three-node RKE2 setup. Daily lessons build pods, deployments, services, a Postgres StatefulSet, Helm charts, and Gateway routing, then practice node maintenance and recovery with drills and checkpoints. It is aimed at beginners ready to use a local Linux lab.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Workshop by PlatformRelay",
+      "url": "https://github.com/platformrelay/kubernetes-workshop",
+      "description": "Free multi-module workshop that grows one application from a Pod to a production-style cluster.",
+      "summary": "PlatformRelay’s workshop follows one sample app as it grows from a Pod into deployments, services, ingress, storage, and GitOps workflows. Modules include ready-to-run labs, slides, and discussion prompts that can be used for self-study or a multi-day group workshop. It suits developers and platform engineers who want a structured Kubernetes practice path.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes CKA Hands-on Course",
+      "url": "https://github.com/codewithmuh/cka-course",
+      "description": "Free CKA preparation curriculum with labs, timed mock exams, and a local Kind cluster.",
+      "summary": "This repository structures Certified Kubernetes Administrator preparation into seven modules with hands-on lessons, practice tasks, and timed mock exams. Learners use a local Kind environment configured to resemble exam workflows and review solutions after attempting tasks. It suits Kubernetes users who want focused practice with cluster administration and exam pacing.",
+      "price": "free"
     }
   ]
 }

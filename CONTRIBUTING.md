@@ -49,6 +49,8 @@ Link to the learning material directly. For example, an interactive SQL course w
 
 Keep the summary distinct from the description. Avoid marketing copy, unsupported claims and details you could not confirm. The [topic schema](data/schemas/topic.json) lists the accepted fields. The build handles icons, previews, recommendations, search, SEO and agent discovery. A typical addition changes one topic file.
 
+Search titles are generated automatically. If a name is ambiguous, you can add an optional `searchTitle` on the resource, topic or category. Use a concise English title that describes the actual material. For a new topic, add a short `description` to explain what learners can practice.
+
 ## Correct an existing entry
 
 Search all topic files for the exact URL before editing. From the repository root, you can use this command.

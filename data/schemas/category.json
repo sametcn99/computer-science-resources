@@ -26,6 +26,11 @@
     "icon": {
       "type": "string",
       "minLength": 1
+    },
+    "searchTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
     }
   },
   "additionalProperties": false

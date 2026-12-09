@@ -33,16 +33,30 @@ function slugFor(url: string) {
 }
 // Keep long descriptions on the server, out of the card and search payloads.
 const catalog = readCatalog()
+export const searchTitles = new Map<string, string>()
+// Only group verified redirects. Distinct paths on the same host can teach different subjects.
+const aliases = new Map([
+  ['https://techinterviewhandbook.org/', 'https://www.techinterviewhandbook.org/'],
+  ['http://highscalability.com/', 'https://highscalability.com/']
+])
 export const summaries = new Map<string, string>()
 for (const category of catalog)
   for (const topic of category.subcategories)
-    for (const row of topic.resources)
+    for (const row of topic.resources) {
       if (!summaries.has(row.url)) summaries.set(row.url, row.summary)
+      if (row.searchTitle) searchTitles.set(row.url, row.searchTitle)
+    }
+function canonicalSlug(url: string) {
+  const target = aliases.get(url)
+  if (target && summaries.has(target)) return slugFor(target)
+}
 
 export const categories = catalog.map((c) => {
   const topics = c.subcategories.map((t) => ({
     id: t.id,
     name: t.name,
+    searchTitle: t.searchTitle,
+    description: t.description,
     rows: unique(
       t.resources.map((r) => ({
         name: r.name,
@@ -51,6 +65,7 @@ export const categories = catalog.map((c) => {
         price: r.price,
         icon: icons[new URL(r.url).hostname],
         slug: slugFor(r.url),
+        canonicalSlug: canonicalSlug(r.url),
         category: c.id,
         topic: t.name
       }))
@@ -60,9 +75,15 @@ export const categories = catalog.map((c) => {
     id: c.id,
     name: c.name,
     label: c.label ?? c.name,
+    searchTitle: c.searchTitle,
     description: c.description,
     topics,
-    rows: unique(topics.flatMap((t) => t.rows))
+    // Interleave topics so the category's first pages represent the full subject.
+    rows: unique(
+      Array.from({ length: Math.max(...topics.map((t) => t.rows.length)) }, (_, i) =>
+        topics.flatMap((t) => (t.rows[i] ? [t.rows[i]] : []))
+      ).flat()
+    )
   }
 })
 function topicLinks(c: (typeof categories)[number]) {
@@ -96,11 +117,12 @@ const first = [
   'CodeChef'
 ]
 const order = new Map(first.map((name, i) => [name, i]))
-export const all = unique(categories.flatMap((c) => c.rows)).sort(
+export const all = unique(categories.flatMap((c) => c.topics.flatMap((t) => t.rows))).sort(
   (a, b) => (order.get(a.name) ?? first.length) - (order.get(b.name) ?? first.length)
 )
 export type Collection = {
   base: string
+  searchTitle?: string
   title: string
   description: string
   rows: Entry[]
@@ -148,15 +170,23 @@ for (const c of categories) {
     category: c.id,
     topics: topicLinks(c)
   }
-  add({ ...common, base, title: c.name, description: c.description, rows: c.rows })
+  add({
+    ...common,
+    base,
+    title: c.name,
+    searchTitle: c.searchTitle,
+    description: c.description,
+    rows: c.rows
+  })
   for (const t of c.topics) {
     const topicBase = base + '/' + t.id
-    const info = { ...common, topic: t.id }
+    const info = { ...common, topic: t.id, searchTitle: t.searchTitle }
     add({
       ...info,
       base: topicBase,
       title: t.name,
-      description: `Browse ${t.rows.length} resources for ${t.name}. ${c.description}`,
+      description:
+        t.description ?? `Browse ${t.rows.length} resources for ${t.name}. ${c.description}`,
       rows: t.rows
     })
     for (const price of prices) {
@@ -166,7 +196,9 @@ for (const c of categories) {
         base: topicBase + '/' + price,
         price,
         title: t.name,
-        description: `Explore ${rows.length} ${price} resources for ${t.name}. ${c.description}`,
+        description:
+          t.description ??
+          `Explore ${rows.length} ${price} resources for ${t.name}. ${c.description}`,
         rows
       })
     }

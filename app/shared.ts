@@ -9,6 +9,7 @@ export type Entry = {
   name: string
   url: string
   slug: string
+  canonicalSlug?: string
   icon?: string
   description: string
   price: string
@@ -30,4 +31,8 @@ export const agentSearch = {
 
 export function resourcePath(entry: Entry) {
   return '/resource/' + entry.slug
+}
+
+export function canonicalResourcePath(entry: Entry) {
+  return '/resource/' + (entry.canonicalSlug ?? entry.slug)
 }

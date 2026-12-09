@@ -2,13 +2,16 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Courses & Certifications",
+  "searchTitle": "Online Programming Courses & Certificates",
+  "description": "Compare course platforms for learning programming, web development and data science through guided lessons, projects and certification tracks.",
   "resources": [
     {
       "name": "Coursera",
       "url": "https://www.coursera.org/",
       "description": "University-level courses, certifications, and guided projects from top institutions.",
       "summary": "Coursera aggregates online courses, guided projects, specializations, certificates, and degrees from universities and companies. Learners follow a defined syllabus, watch lessons, complete assignments, and earn credentials where offered. It serves independent learners seeking structured study from introductory topics through career development, as well as students supplementing formal education.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Coursera – Computer Science Courses & Certificates"
     },
     {
       "name": "edX",
@@ -22,21 +25,24 @@
       "url": "https://www.freecodecamp.org/",
       "description": "Free interactive coding curriculum with certifications in web development and Python.",
       "summary": "freeCodeCamp’s free curriculum takes learners through programming and web development lessons, then asks them to build projects for certifications. A student can practice a concept in an interactive exercise and apply it in a larger portfolio piece. It suits self directed beginners and career changers who want substantial hands on work and community support.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "freeCodeCamp – Free Coding Courses & Certifications"
     },
     {
       "name": "The Odin Project",
       "url": "https://www.theodinproject.com/",
       "description": "Free open-source curriculum for full-stack web development.",
       "summary": "The Odin Project guides learners through full-stack web development using written lessons, external references, and practical projects. Its path moves from web foundations into JavaScript based frontend and backend work, with projects that require independent problem solving. It suits motivated beginners comfortable learning from documentation and building a portfolio as they progress.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "The Odin Project – Full-Stack Web Development Curriculum"
     },
     {
       "name": "Khan Academy",
       "url": "https://www.khanacademy.org/",
       "description": "Free beginner-friendly education platform covering programming and CS fundamentals.",
       "summary": "Khan Academy uses short lessons and interactive exercises to teach foundational subjects, including introductory programming and computing. Learners watch an explanation, try a problem, and receive feedback immediately, which makes it easy to review a single concept. The accessible format works for school students and adults who want a gentle start or refresher.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Khan Academy – Computer Science & Programming Lessons"
     },
     {
       "name": "Codecademy",
@@ -146,7 +152,7 @@
     {
       "name": "Awesome UI",
       "url": "https://classroom.udacity.com/",
-      "description": "Free courses from Google, IBM, and other tech leaders.",
+      "description": "This listing opens the Udacity classroom sign-in page for enrolled students. No public course syllabus is available at this address.",
       "summary": "The original listing describes a collection of technology courses. This address opens the Udacity classroom sign-in screen, where enrolled students access their coursework. It does not lead to a public course called Awesome UI or show a syllabus for one.",
       "price": "free"
     },
@@ -209,7 +215,7 @@
     {
       "name": "Pathrise",
       "url": "https://www.pathrise.com/",
-      "description": "Career accelerator with mentorship for tech job seekers.",
+      "description": "Get feedback on a technical job search, from presenting past work to organizing applications and preparing for interviews.",
       "summary": "Pathrise focuses on the job search for people pursuing technical roles. Its mentoring model covers how to present previous work, prepare for interviews and organize applications. It is most relevant to candidates who already have technical experience and want feedback on how they communicate it.",
       "price": "paid"
     },
@@ -246,7 +252,8 @@
       "url": "https://www.codewars.com/",
       "description": "Improve coding skills by solving community-created katas ranked by difficulty in many languages.",
       "summary": "Codewars organizes short programming problems into kata. Solve a kata, pass its tests and compare your approach with solutions from the community. A JavaScript learner might practice array transformations, while an experienced developer can study how other programmers solve the same problem in fewer steps.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Codewars – Coding Kata & Programming Challenges"
     },
     {
       "name": "CodeSignal",
@@ -463,6 +470,76 @@
       "url": "https://developers.google.com/machine-learning/crash-course",
       "description": "Interactive ML course with exercises, visualizations, and model-building practice.",
       "summary": "Google’s Machine Learning Crash Course combines concise lessons with interactive visualizations and coding exercises on core ML ideas. Learners practice preparing data, training models, and evaluating results while studying topics such as classification and neural networks. It is a self-paced introduction for people with basic programming and algebra knowledge.",
+      "price": "free"
+    },
+    {
+      "name": "web.dev – Learn Forms",
+      "url": "https://web.dev/learn/forms/",
+      "description": "Build and test HTML forms with labels, validation, autofill and accessible controls.",
+      "summary": "Start with a form that accepts user input, then refine how it handles errors and repeated information. The lessons connect HTML attributes to browser features such as autofill. Try the examples on a phone and with a keyboard to see where a form becomes difficult to complete.",
+      "price": "free"
+    },
+    {
+      "name": "web.dev – Learn Progressive Web Apps",
+      "url": "https://web.dev/learn/pwa/",
+      "description": "Explore installable web apps, service workers, offline data and browser capabilities.",
+      "summary": "Follow a web app from its initial layout to an installable experience. The course explains how a service worker handles requests and how to decide which assets and data to cache. The examples give web developers a way to reason about what a visitor sees when the network drops.",
+      "price": "free"
+    },
+    {
+      "name": "web.dev – Learn Responsive Design",
+      "url": "https://web.dev/learn/design/",
+      "description": "Adapt layouts, typography and individual components to different screens and writing systems.",
+      "summary": "Work from a page layout down to the spacing and typography inside a component. The examples show how media queries, flexible units and different writing directions influence a design. Try changing the available width to find where the content needs a new layout.",
+      "price": "free"
+    },
+    {
+      "name": "web.dev – Learn Images",
+      "url": "https://web.dev/learn/images/",
+      "description": "Choose image formats, compression settings and responsive image sources for web pages.",
+      "summary": "Compare how vector and raster formats store the same kinds of visual information. Later modules explain how the browser chooses a source from a set of candidates and when to provide a different crop. The examples help front-end developers balance image quality against download size.",
+      "price": "free"
+    },
+    {
+      "name": "web.dev – Learn CSS",
+      "url": "https://web.dev/learn/css/",
+      "description": "A modular CSS course covering the box model, selectors, layout, inheritance and the cascade.",
+      "summary": "Use interactive examples to see which style wins when several selectors target the same element. After working through specificity and inheritance, try different ways of arranging items with Flexbox and Grid. Each topic can also be revisited when debugging a layout.",
+      "price": "free"
+    },
+    {
+      "name": "Comprehensive Rust",
+      "url": "https://google.github.io/comprehensive-rust/",
+      "description": "Google’s Rust course for experienced programmers, with exercises and specialized tracks on concurrency and embedded development.",
+      "summary": "Start with the core language, using the examples to explore how Rust treats ownership, borrowing and errors. Once the foundations are familiar, choose a specialist track. The concurrency material lets you compare threads and mutexes with futures and asynchronous tasks.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft – Data Science for Beginners",
+      "url": "https://microsoft.github.io/Data-Science-For-Beginners/",
+      "description": "An introductory data science curriculum with notebooks, quizzes, visualization exercises and assignments.",
+      "summary": "Follow a dataset from collection and cleaning to analysis and presentation. The assignments ask you to explore relationships, choose a visualization and explain what the result supports. Lesson quizzes help you check the concepts before moving on to the next stage.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft – AI for Beginners",
+      "url": "https://microsoft.github.io/AI-For-Beginners/",
+      "description": "Explore symbolic reasoning, neural networks, computer vision and language processing through notebook exercises.",
+      "summary": "Compare rule-based approaches to artificial intelligence with models that learn from examples. The curriculum pairs conceptual lessons with executable notebooks and quizzes. Readers with some Python experience can change the examples to explore how a model responds to different inputs.",
+      "price": "free"
+    },
+    {
+      "name": "The Data Engineering Cookbook",
+      "url": "https://cookbook.learndataengineering.com/docs/01-Introduction/",
+      "description": "Free guided curriculum and hands-on projects for building modern data pipelines.",
+      "summary": "The Data Engineering Cookbook organizes study into foundations, advanced skills, hands-on courses, case studies, and cloud best practices. Its project material walks learners through building data pipelines with services such as Lambda, Glue, Redshift, Kinesis, and DynamoDB. The free reference suits Python programmers who want practical exposure to data engineering architectures.",
+      "price": "free"
+    },
+    {
+      "name": "Snowflake Data Engineering Workshop",
+      "url": "https://learn.snowflake.com/en/courses/OD-ESS-DNGW/",
+      "description": "Free scenario-based workshop with labs on Snowflake tasks, pipes, and data workflows.",
+      "summary": "Snowflake’s Data Engineering Workshop teaches data pipeline concepts through a workplace scenario and hands-on labs. Learners work with date and time types, tasks, pipes, and merge statements, then complete exercises checked automatically. It assumes prior Snowflake familiarity or completion of earlier Hands-On Essentials workshops and is available free online.",
       "price": "free"
     }
   ]

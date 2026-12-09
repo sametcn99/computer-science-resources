@@ -224,13 +224,30 @@ export default function Archive({ collection: c, sections, page, total }: Props)
       )}
       <div className="heading">
         <h1 ref={main} tabIndex={-1}>
-          {term ? 'Search results' : c.title}
+          {term ? (
+            'Search results'
+          ) : (
+            <>
+              {c.price && label(c.price) + ' '}
+              {c.base === '/' ? (
+                <>
+                  All <span className="sr">computer science </span>resources
+                </>
+              ) : (
+                c.title
+              )}
+              {active > 1 && <span className="sr"> – Page {active}</span>}
+            </>
+          )}
         </h1>
         <span className="count" role="status">
           {rows.length}
           <span className="sr"> results</span>
         </span>
       </div>
+      {!term && c.category && !c.price && active === 1 && (
+        <p className="collection-intro">{c.description}</p>
+      )}
       {term && (
         <div className="search-context">
           <span>

@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Capture The Flag (CTF)",
+  "searchTitle": "Capture the Flag (CTF) Practice Challenges",
+  "description": "Solve capture the flag puzzles in dedicated labs covering web security, cryptography, forensics and Linux fundamentals.",
   "resources": [
     {
       "name": "picoCTF",
@@ -48,7 +50,7 @@
     {
       "name": "VulnHub",
       "url": "https://www.vulnhub.com/",
-      "description": "Vulnerable machines for penetration testing practice.",
+      "description": "Explore security concepts in a personal lab with downloadable virtual machines built for self-contained training exercises.",
       "summary": "VulnHub distributes intentionally vulnerable virtual machines that learners can download and run in a personal lab to practice digital security and system administration. Each machine presents a contained investigation with a defined scenario and difficulty. It suits learners who are ready to configure a local environment and want hands-on practice with security concepts in systems designed for education.",
       "price": "free"
     },
@@ -69,14 +71,14 @@
     {
       "name": "SmashTheStack",
       "url": "http://smashthestack.org/",
-      "description": "Wargaming network and system challenges.",
+      "description": "Explore a collection of level-based security wargames about software behavior and system permissions. Availability varies by game.",
       "summary": "SmashTheStack is a network of security wargames organized into levels. Each game presents a controlled environment with a specific learning objective, giving students a way to practice reasoning about software behavior and system permissions. Availability varies across the individual games.",
       "price": "free"
     },
     {
       "name": "IO",
       "url": "https://io.netgarage.org/",
-      "description": "Security challenges and wargames.",
+      "description": "Study how small programs behave in a Unix training environment through this level-based Netgarage wargame.",
       "summary": "IO is a level-based security wargame associated with Netgarage. The challenges ask participants to reason about the behavior of small programs in a dedicated training environment. It was intended for people comfortable with a Unix shell, although the original service may be unavailable.",
       "price": "free"
     },

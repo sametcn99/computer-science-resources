@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Technical Interview",
+  "searchTitle": "Technical Interview Questions & Mock Interviews",
+  "description": "Practice coding interviews with timed questions, peer interviews and walkthroughs of common software engineering problems.",
   "resources": [
     {
       "name": "Interviewing.io",
@@ -29,12 +31,13 @@
       "url": "https://techinterviewhandbook.org/",
       "description": "Free curated resources for technical interviews.",
       "summary": "Tech Interview Handbook gathers free preparation for coding, algorithms, front-end interviews, and related topics, with Grind 75 as a curated practice path. Busy candidates can read targeted guides and then apply them to selected problems. The handbook is particularly useful when planning a self-directed interview routine across more than just coding questions.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Tech Interview Handbook – Coding Interview Resources"
     },
     {
       "name": "CareerCup",
       "url": "https://www.careercup.com/",
-      "description": "Interview questions and mock interviews from practitioners.",
+      "description": "The former interview question archive now directs visitors to a consulting site about hiring and interviewer training.",
       "summary": "CareerCup used to collect interview questions shared by candidates. The address now opens Gayle Laakmann McDowell’s consulting site, which focuses on improving hiring processes and training interviewers. Readers looking for the original question archive will find a different service here.",
       "price": "freemium"
     },
@@ -111,7 +114,7 @@
     {
       "name": "Interview Ready",
       "url": "https://www.interviewready.io/",
-      "description": "System design and coding interview prep platform.",
+      "description": "Study system design, low-level design and behavioral interviews through introductory videos and technical interview exercises.",
       "summary": "InterviewReady offers courses spanning system design, AI engineering, low-level design, and behavioral interviews, with introductory videos available before enrollment. Learners can pair concept lessons with interview-focused practice across technical and communication topics. It fits working engineers who want a single course library for several parts of the interview process.",
       "price": "paid"
     },
@@ -120,7 +123,8 @@
       "url": "https://www.techinterviewhandbook.org/",
       "description": "Curated interview preparation guide covering algorithms, behavioral, and resume tips.",
       "summary": "Tech Interview Handbook is a free guide for software interview preparation, covering coding and algorithms alongside broader interview topics and curated practice such as Grind 75. Learners can study explanations and follow selected problems at their own pace. It is useful for busy candidates who want an organized starting point and practical recommendations without committing to a multi-month course.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Tech Interview Handbook – Software Interview Prep"
     },
     {
       "name": "Blind 75",
@@ -247,6 +251,34 @@
       "description": "Work through object-oriented design cases with runnable Python, Java and C++ implementations.",
       "summary": "Each case study starts by narrowing the requirements, identifying classes and deciding how objects should interact. Compare your design with the implementation and use the chapter assessments to check your reasoning. The course suits programmers preparing for low-level design interviews.",
       "price": "paid"
+    },
+    {
+      "name": "React Interviews",
+      "url": "https://reactinterviews.dev/",
+      "description": "Practice front-end interview tasks by building focused React components from small specifications.",
+      "summary": "Pick a component such as a rating control, a filter menu or a group of independent timers. Each prompt describes the behavior to implement and identifies relevant React features. Rehearse explaining where state should live and when an effect needs cleanup.",
+      "price": "free"
+    },
+    {
+      "name": "Hello Interview – Low-Level Design in a Hurry",
+      "url": "https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction",
+      "description": "Practice translating interview prompts into classes, interfaces and object relationships.",
+      "summary": "Work through how to turn a parking lot or elevator controller prompt into collaborating objects. The lessons focus on assigning responsibilities, choosing public methods and adapting a design to changing requirements. Some additional interview material requires a premium account.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Learn DSA Through Visualizations",
+      "url": "https://www.hellointerview.com/learn/code",
+      "description": "Explore coding interview patterns through animated walkthroughs and grouped practice problems.",
+      "summary": "Watch how two pointers or a sliding window move through an input, then apply the same idea to related interview problems. The sets group questions by pattern and label their difficulty. The visual lessons help candidates explain why an approach works before writing code.",
+      "price": "freemium"
+    },
+    {
+      "name": "BigFrontend.dev",
+      "url": "https://bigfrontend.dev/",
+      "description": "Practice JavaScript implementations, React components, TypeScript puzzles and front-end quizzes.",
+      "summary": "Choose a coding prompt or predict the behavior of a JavaScript snippet. The problem sets separate language fundamentals from React and TypeScript questions, making it easy to rehearse one kind of interview task at a time. Community solutions are available alongside optional paid material.",
+      "price": "freemium"
     }
   ]
 }

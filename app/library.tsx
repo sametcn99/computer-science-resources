@@ -1,11 +1,12 @@
 'use client'
-import { useEffect, useId } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { priceLabels } from '../data/pricing.json'
 import * as Dialog from '@radix-ui/react-dialog'
 import {
   ArrowUpRight,
   Bookmark,
   BriefcaseBusiness,
+  Check,
   ChevronRight,
   CodeXml,
   FolderCode,
@@ -16,6 +17,7 @@ import {
   Network,
   Plus,
   School,
+  Share2,
   ShieldCheck,
   SquareTerminal,
   X,
@@ -25,7 +27,14 @@ import type { Collection } from './catalog'
 import { AgentCard } from './agent-card'
 import { SearchBox } from './search-box'
 import { Mark } from './mark'
-import { repo, resourcePath, type Entry, type NavigationSection, type Section } from './shared'
+import {
+  origin,
+  repo,
+  resourcePath,
+  type Entry,
+  type NavigationSection,
+  type Section
+} from './shared'
 import { usePreferences } from './store'
 
 type Navigation = {
@@ -206,17 +215,7 @@ export function Shell({
       </header>
       <div className="shell">
         <aside>{sidebar}</aside>
-        <main id="main">
-          {children}
-          <footer>
-            <a href={repo + '/blob/main/CONTRIBUTING.md'}>
-              Contribution guide <ArrowUpRight />
-            </a>
-            <a href={repo + '/issues/new'}>
-              Report an issue <ArrowUpRight />
-            </a>
-          </footer>
-        </main>
+        <main id="main">{children}</main>
       </div>
     </>
   )
@@ -225,21 +224,74 @@ export function Shell({
 export function DetailActions({ row }: { row: Entry }) {
   const { saved, toggle } = usePreferences()
   const marked = saved.includes(row.url)
+  const url = origin + resourcePath(row)
+  const manual = useRef<HTMLInputElement>(null)
+  const [feedback, setFeedback] = useState<'idle' | 'copied' | 'manual'>('idle')
+  useEffect(() => {
+    if (feedback === 'manual') manual.current?.select()
+    if (feedback !== 'copied') return
+    const timer = setTimeout(() => setFeedback('idle'), 2200)
+    return () => clearTimeout(timer)
+  }, [feedback])
+
+  async function share() {
+    const data = {
+      title: row.name + ' | CS Resources',
+      text: `I thought you might find ${row.name} useful!`,
+      url
+    }
+    setFeedback('idle')
+    try {
+      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        await navigator.share(data)
+        return
+      }
+    } catch (error) {
+      // Closing the native share sheet must leave the clipboard alone.
+      if (error instanceof Error && error.name === 'AbortError') return
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setFeedback('copied')
+    } catch {
+      setFeedback('manual')
+    }
+  }
   return (
-    <div className="detail-actions">
-      <a className="add" href={row.url} target="_blank" rel="noopener noreferrer">
-        Visit website <ArrowUpRight />
-        <span className="sr"> (opens in a new tab)</span>
-      </a>
-      <button
-        type="button"
-        aria-label={'Save ' + row.name}
-        aria-pressed={marked}
-        onClick={() => toggle(row.url)}
-      >
-        <Bookmark />
-        {marked ? 'Saved' : 'Save'}
-      </button>
+    <div className="detail-tools">
+      <div className="detail-actions">
+        <a className="add" href={row.url} target="_blank" rel="noopener noreferrer">
+          Visit website <ArrowUpRight />
+          <span className="sr"> (opens in a new tab)</span>
+        </a>
+        <button
+          type="button"
+          aria-label={'Save ' + row.name}
+          aria-pressed={marked}
+          onClick={() => toggle(row.url)}
+        >
+          <Bookmark />
+          {marked ? 'Saved' : 'Save'}
+        </button>
+        <button type="button" className="share-resource" onClick={share}>
+          {feedback === 'copied' ? <Check aria-hidden="true" /> : <Share2 aria-hidden="true" />}
+          {feedback === 'copied' ? 'Copied URL' : 'Share'}
+        </button>
+      </div>
+      <span role="status" className="sr">
+        {feedback === 'copied' ? 'Copied URL' : ''}
+      </span>
+      {feedback === 'manual' && (
+        <label className="share-manual">
+          Copy this link to share the resource
+          <input
+            ref={manual}
+            readOnly
+            value={url}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        </label>
+      )}
     </div>
   )
 }

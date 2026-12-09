@@ -27,6 +27,7 @@ assert(
 )
 const iconsByUrl = new Map(searchIndex.map((row) => [row.url, row.icon]))
 const titles = new Set()
+const descriptions = new Set()
 const listed = new Set()
 const details = new Map()
 const related = new Map()
@@ -34,26 +35,61 @@ const sitemapUrls = new Set(urls.map((url) => url.href))
 function host(url) {
   return new URL(url).hostname.replace(/^www\./, '')
 }
-for (const url of urls) {
+const aliases = new Map()
+for (const row of searchIndex.filter((r) => r.canonicalSlug)) {
+  const from = urls[0].origin + '/resource/' + row.slug
+  const to = urls[0].origin + '/resource/' + row.canonicalSlug
+  assert(!sitemapUrls.has(from) && sitemapUrls.has(to), from)
+  aliases.set(from, to)
+}
+for (const url of [...urls, ...Array.from(aliases.keys(), (link) => new URL(link))]) {
   const html = await get(url.pathname)
-  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
-  assert.equal(new URL(canonical).href, url.href, url.pathname)
+  const head = html.split('</head>')[0]
+  function meta(key) {
+    const tags = [
+      ...head.matchAll(new RegExp('<meta (?:property|name)="' + key + '" content="([^"]+)"', 'g'))
+    ]
+    assert.equal(tags.length, 1, url.pathname + ' ' + key)
+    return tags[0][1]
+  }
+  assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, url.pathname)
+  assert.equal((head.match(/<link rel="canonical"/g) ?? []).length, 1, url.pathname)
+  const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  const target = aliases.get(url.href) ?? url.href
+  assert.equal(new URL(canonical).href, target, url.pathname)
+  assert.equal(new URL(meta('og:url')).href, target, url.pathname)
+  assert.match(meta('robots'), /max-image-preview:large/)
+  for (const [, href] of head.matchAll(/<link rel="(?:prev|next)" href="([^"]+)"/g))
+    assert(sitemapUrls.has(new URL(href).href), href)
   assert(!/<meta name="robots" content="[^"]*noindex/.test(html), url.pathname)
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1]
   assert(title && !titles.has(title), url.pathname)
   titles.add(title)
-  assert(html.includes('<meta name="description" content="'), url.pathname)
+  const description = meta('description')
+  assert(!descriptions.has(description), 'Repeated description on ' + url.pathname)
+  descriptions.add(description)
+  for (const prefix of ['og:', 'twitter:']) {
+    assert.equal(meta(prefix + 'title'), title, url.pathname)
+    assert.equal(meta(prefix + 'description'), description, url.pathname)
+  }
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1])
-  // Each card must link to an indexable detail page even without JavaScript.
+  assert.equal(schema.url, target, url.pathname)
+  assert.equal(schema.isPartOf['@type'], 'WebSite')
+  assert.equal(schema.primaryImageOfPage.url, meta('og:image'))
+  if (url.pathname !== '/') {
+    const crumbs = schema.breadcrumb.itemListElement
+    assert.equal(crumbs.at(-1).item, target, url.pathname)
+    for (const [i, crumb] of crumbs.entries()) assert.equal(crumb.position, i + 1)
+  }
+  // Each card must lead to a page with an indexable canonical destination.
   const links = Array.from(
     html.matchAll(/<h[23]><a href="(\/resource\/[^"]+)"/g),
     (m) => url.origin + m[1]
   )
-  for (const link of links) assert(sitemapUrls.has(link), link)
+  for (const link of links) assert(sitemapUrls.has(aliases.get(link) ?? link), link)
   if (url.pathname.startsWith('/resource/')) {
     assert.equal(schema['@type'], 'ItemPage')
     assert.equal(schema.mainEntity['@type'], 'LearningResource')
-    assert.equal(schema.url, url.href)
     assert.equal(schema.mainEntity.description, summaries.get(schema.mainEntity.url), url.pathname)
     const original = html.match(/<a class="add" href="([^"]+)" target="_blank"/)?.[1]
     assert.equal(
@@ -98,7 +134,16 @@ async function checkPicks(path, resources) {
   assert.equal(new Set(picks.map(host)).size, picks.length, path)
   return picks.length
 }
-const sidebar = (await get('/')).match(/<aside>(.*?)<\/aside>/s)?.[1]
+const home = await get('/')
+const footer = home.match(/<footer>(.*?)<\/footer>/s)?.[1]
+assert(footer, 'Missing server-rendered footer')
+for (const category of categories)
+  assert(footer.includes('href="/resources/' + category.id + '"'), category.id)
+for (const [, href] of footer.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
+  if (href === '/sitemap.xml' || href === '/llms.txt') await get(href)
+  else assert(sitemapUrls.has(new URL(href, urls[0]).href), href)
+}
+const sidebar = home.match(/<aside>(.*?)<\/aside>/s)?.[1]
 assert(sidebar, 'Missing resource navigation')
 const expected = new Set()
 await get('/resources/')

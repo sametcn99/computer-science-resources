@@ -6,7 +6,7 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 
 1. [The catalog reader](../data/catalog.ts) discovers each category folder and its topic files. `bun run validate` checks the [schemas](../data/schemas), folder names and summaries across topics.
 2. [The site catalog](../app/catalog.ts) builds collections in display order. Within each collection the first listing for a URL wins. One detail page collects all topic memberships for that exact URL.
-3. Next.js App Router renders static collection and resource pages. The short description feeds cards, search and detail metadata. The longer summary appears in the detail body, its `LearningResource` structured data and [Markdown](agent-access.md). The client search index excludes summaries.
+3. Next.js App Router renders static collection and resource pages. The short description feeds cards and search. Detail metadata uses complete sentences from the summary when they fit, with the short description as a fallback. The longer summary appears in the detail body, its `LearningResource` structured data and [Markdown](agent-access.md). The client search index excludes summaries.
 4. The browser handles interactive search, filters and sorting. Radix UI supplies controls and the dark palette. Zustand persists saved URLs and the chosen view in local storage.
 
 ### Routes and SEO
@@ -22,7 +22,11 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 
 A plain HTTPS root URL uses the hostname as its slug. Other URLs include a digest to distinguish paths, queries and fragments. Renaming a resource keeps its detail path stable. Changing its original URL can invalidate saved links and the old detail path.
 
-A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../app/sitemap.ts) includes canonical, nonempty public collections and every detail page. Saved and empty collections use `noindex`. The site checks also cover legacy paths.
+A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. When two source URLs redirect to the same material, the verified aliases in [the catalog](../app/catalog.ts) preserve both detail paths and point to a single canonical URL. Saved and empty collections use `noindex`. The site checks also cover legacy paths.
+
+Page titles and descriptions, Open Graph tags, Twitter cards and structured data share the [SEO helpers](../app/seo.ts). Price filters and subsequent pages use examples from the current result set. The optional `searchTitle` on a category, topic or resource gives editors control over ambiguous names. Topic descriptions appear above the results and in page metadata. Category pages interleave topics so their first results cover more than one subject.
+
+The server-rendered [footer](../app/footer.tsx) links to every category. For categories with several topics it highlights the largest topic by resource count, up to five links. New categories and resource counts come from the catalog.
 
 ### Recommendations and popular picks
 
@@ -44,6 +48,14 @@ For hosts without a bundled brand mark, the script tries site icons and then a G
 | Update the [ranking snapshot](../data/tranco.json) | `bun run refresh:ranks` |
 
 Refresh commands can make network requests and modify the working tree. Review changed titles, redirects, icons and removed files together before committing a snapshot. Report dangerous destinations [privately](../SECURITY.md). A valid snapshot alone cannot establish that a destination still teaches the advertised material.
+
+### Social sharing images
+
+The [share card catalog](../app/social.ts) derives Open Graph and Twitter image URLs from the page path and displayed content. Every collection, filter, page number and resource has its own card. Editing the catalog updates affected URLs at build time. The saved page uses a generic preview to keep bookmarks private.
+
+Next.js renders each 1200 × 630 PNG on its first request and caches the result. The [renderer](../app/og/render.tsx) uses bundled Inter fonts, local brand marks and optimized favicons. A category symbol covers missing icons. No external image service or per-resource graphics are required.
+
+Run `bun run check:social` against the local production server to verify every page’s image tags, PNG dimensions and uniqueness. This requests every image, so the first run takes longer than a cached run.
 
 ## Import several resources
 
@@ -100,6 +112,6 @@ The default test target is `http://127.0.0.1:3000`. To use another port, start w
 
 ## Deployment
 
-Set `NEXT_PUBLIC_SITE_URL` before building to override the [default origin](../app/shared.ts). This sets canonical links, the sitemap, agent endpoints and the URL copied by the sidebar card. `SITE_URL` only selects the server used by verification scripts.
+Set `NEXT_PUBLIC_SITE_URL` before building to override the [default origin](../app/shared.ts). This sets canonical links, social image URLs, the sitemap, agent endpoints and the URL copied by the sidebar card. `SITE_URL` only selects the server used by verification scripts.
 
 [Vercel](../vercel.json) runs the ranking refresh before the regular build. Failed ranking downloads keep the previous snapshot. Local builds use the bundled snapshot unless you explicitly refresh it. Umami loads only when `VERCEL_ENV` is `production`. For a fork, review the repository links in [shared.ts](../app/shared.ts), GitHub forms and analytics settings in [layout.tsx](../app/layout.tsx).

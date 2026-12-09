@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 40,
   "name": "Programming Quizzes & MCQs",
+  "searchTitle": "Programming Quizzes & Multiple-Choice Questions",
+  "description": "Test your knowledge of programming languages, predict code output and review computer science concepts with quizzes and short daily challenges.",
   "resources": [
     {
       "name": "W3Schools Quizzes",
@@ -281,6 +283,20 @@
       "url": "https://www.exceptionhunters.com/",
       "description": "Review programming concepts through free coding quizzes and language-specific tests.",
       "summary": "ExceptionHunters groups programming questions by subject so you can concentrate on one language or concept at a time. Work through a short test, review the questions that caused trouble and use the topic roadmaps to decide what to study next.",
+      "price": "free"
+    },
+    {
+      "name": "Stdle",
+      "url": "https://stdle.com/",
+      "description": "Predict the exact console output of a short JavaScript program each day.",
+      "summary": "Read a JavaScript snippet and enter the exact text it logs to the console. You get four attempts, with a hint unlocked after each miss. Puzzles cover details such as variable scope and closures. The daily format is a quick way for JavaScript learners to test how well they can trace code.",
+      "price": "free"
+    },
+    {
+      "name": "The Code Challenge",
+      "url": "https://codechallenge.com/",
+      "description": "Test programming knowledge with daily questions and themed practice rounds.",
+      "summary": "Answer short daily multiple-choice questions about programming concepts, then try practice rounds or join longer streak challenges. A sample round covers Boolean logic, loops and computing history, while themed tasks can ask participants to build a tiny web page. It fits casual learners seeking a low-pressure knowledge check.",
       "price": "free"
     }
   ]

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import Script from 'next/script'
+import Footer from './footer'
 import { agentSearch, origin } from './shared'
 import '@radix-ui/colors/slate-dark.css'
 import '@radix-ui/colors/mint-dark.css'
@@ -26,8 +27,9 @@ export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#111113' }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`dark ${inter.variable}`}>
-      <body>
+      <body id="top">
         {children}
+        <Footer />
         {process.env.VERCEL_ENV === 'production' && (
           <Script
             strategy="lazyOnload"

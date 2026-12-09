@@ -1,9 +1,10 @@
+import { metadataFor, resourceCopy, schemaPage } from '../../seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ChevronRight, Globe, ArrowRight } from 'lucide-react'
 import { all, sections, previews } from '../../catalog'
-import { resources, similarResources, detailTitle } from '../../recommendations'
-import { resourcePath, origin } from '../../shared'
+import { resources, similarResources } from '../../recommendations'
+import { resourcePath, canonicalResourcePath, origin } from '../../shared'
 import { Mark } from '../../mark'
 import { Card, Shell, DetailActions } from '../../library'
 
@@ -18,18 +19,12 @@ async function resolve({ params }: Props) {
   return resource
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { row } = await resolve(props)
-  const title = detailTitle(row) + ' | CS Resources'
-  const description = row.description
-  const url = resourcePath(row)
-  const images = [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'CS Resources' }]
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { type: 'website', siteName: 'CS Resources', url, title, description, images },
-    twitter: { card: 'summary_large_image', title, description, images }
-  }
+  const { row, summary } = await resolve(props)
+  return metadataFor({
+    ...resourceCopy(row, summary),
+    path: resourcePath(row),
+    canonical: canonicalResourcePath(row)
+  })
 }
 
 export default async function Detail(props: Props) {
@@ -45,23 +40,14 @@ export default async function Detail(props: Props) {
   const crumbs = [
     { name: 'All resources', path: '/' },
     { name: section.name, path: '/resources/' + row.category },
-    { name: row.name, path }
+    ...(section.topics.length > 1 ? [{ name: topics[0].name, path: topics[0].path }] : []),
+    { name: row.name, path: canonicalResourcePath(row) }
   ]
+  const { title, description } = resourceCopy(row, summary)
   const schema = {
-    '@context': 'https://schema.org',
+    ...schemaPage(path, canonicalResourcePath(row), title, description, crumbs),
     '@type': 'ItemPage',
-    url: origin + path,
     name: row.name,
-    description: row.description,
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: crumbs.map((crumb, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: crumb.name,
-        item: origin + crumb.path
-      }))
-    },
     mainEntity: {
       '@type': 'LearningResource',
       name: row.name,

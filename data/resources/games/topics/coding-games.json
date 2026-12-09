@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Coding Games",
+  "searchTitle": "Programming Games & Coding Puzzles",
+  "description": "Write code to guide characters, trace program execution and solve logic puzzles while practicing loops, functions and algorithms.",
   "resources": [
     {
       "name": "CodinGame",
@@ -62,7 +64,7 @@
     {
       "name": "Flexbox Froggy",
       "url": "https://flexboxfroggy.com/",
-      "description": "CSS flexbox learning game.",
+      "description": "Learn CSS Flexbox by writing rules to move frogs onto lily pads. Practice alignment, direction, wrapping and spacing in a browser game.",
       "summary": "Flexbox Froggy is a browser puzzle game for learning CSS Flexbox. Players write CSS properties to move frogs onto matching lily pads, gradually practicing alignment, direction, wrapping, and spacing rules. It is a short, approachable exercise for web design learners who know basic CSS and want a visual way to understand how flex containers position elements.",
       "price": "free"
     },
@@ -351,6 +353,48 @@
       "url": "https://sqlsip.com/",
       "description": "Build a SQL query from tiles in a daily café-themed puzzle.",
       "summary": "Arrange tiles to turn a data request into a query, such as combining the cities found in two tables. The warm-up introduces the controls without a timer. Once you solve the regular puzzle, try the double shot variation to see how a small change in the question affects your SQL.",
+      "price": "free"
+    },
+    {
+      "name": "Vim Adventures",
+      "url": "https://vim-adventures.com/",
+      "description": "Learn Vim movement and editing commands by exploring a keyboard-controlled puzzle game.",
+      "summary": "Navigate a map with Vim movement keys and collect new commands as you progress. Obstacles turn familiar editing actions into puzzles about where the cursor will land. The opening levels are free, and continuing through the full game requires a license.",
+      "price": "freemium"
+    },
+    {
+      "name": "BugBot Game",
+      "url": "https://www.bugbotlab.com/game/",
+      "description": "Debug Python programs that move a robot through puzzle levels.",
+      "summary": "Write Python to guide a robot through short puzzles, editing code that nearly works and rerunning it to see the result. Levels introduce variables, loops, conditions, functions, lists, obstacle avoidance and state machines across a lab, scrapyard and city. It is designed for beginners and school learners.",
+      "price": "free"
+    },
+    {
+      "name": "ExeQuest",
+      "url": "https://ombosoft.com/games/ExeQuest",
+      "description": "Trace loops and branches by moving a frog according to a short program.",
+      "summary": "Read a small Python-like program and act it out by hopping across lily pads, following each condition and loop. Its 60 browser levels build from sequence and branches to recursion, helping beginners practise tracing program flow and state.",
+      "price": "free"
+    },
+    {
+      "name": "Code Quest by ZeroCreator",
+      "url": "https://zerocreator.itch.io/code-quest",
+      "description": "Predict output, repair bugs and translate code between languages in timed challenges.",
+      "summary": "Choose Python, JavaScript, C or HTML and work through short levels that ask you to predict output, find a bug or race against a timer. Later boss rounds combine several steps, while Language Battle asks players to translate a program between languages. A sandbox mode supports two-player pass-and-play.",
+      "price": "free"
+    },
+    {
+      "name": "Quest Compiler",
+      "url": "https://playpendium.com/quest-compiler/",
+      "description": "Program a dungeon explorer and step through its decisions one move at a time.",
+      "summary": "Write a small program to guide a hero through a dungeon, collecting gems and avoiding enemies that move whenever the hero acts. The editor supports variables, loops and conditionals, with Run, Step and Hint controls that make program flow visible. It is aimed at roughly ages 10–16.",
+      "price": "free"
+    },
+    {
+      "name": "Codle",
+      "url": "https://codle.dk/",
+      "description": "Identify a five-character computing term from letter clues in a daily guessing game.",
+      "summary": "Guess a five-character programming or technology term in six tries, using color feedback to narrow each answer. Daily words can come from languages, databases, frameworks, developer tools, Git and data structures, and an archive provides past puzzles. It offers a light vocabulary check for programmers and computing students.",
       "price": "free"
     }
   ]

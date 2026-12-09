@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Network Fundamentals",
+  "searchTitle": "Computer Networking & Subnetting Practice",
+  "description": "Practice IP addressing, subnetting and routing with networking lessons, quizzes and exercises on TCP/IP, IPv4 and IPv6.",
   "resources": [
     {
       "name": "Subnetting Practice",
@@ -148,6 +150,27 @@
       "url": "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/",
       "description": "Follow a video course on calculating IPv4 subnet boundaries, masks and usable host ranges.",
       "summary": "The series introduces the values that define a subnet and shows how to construct a reference table by hand. Worked problems demonstrate how to use it to find the network, broadcast address and host range. Beginners can pause before each solution and check their own arithmetic.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Fundamentals of Computer Networking",
+      "url": "https://learn.microsoft.com/en-us/training/modules/network-fundamentals/",
+      "description": "Learn how network topologies, devices, protocols and addressing fit together.",
+      "summary": "Trace the roles of network devices and compare the ways computers can be connected. Short units introduce standards, TCP/IP and DNS before a knowledge check. This module provides a starting point for learners moving into cloud administration or application development.",
+      "price": "free"
+    },
+    {
+      "name": "NSRC – BGP for All",
+      "url": "https://learn.nsrc.org/bgp",
+      "description": "Study routing policy, BGP attributes and the design of interconnected networks in a structured training series.",
+      "summary": "Begin with how autonomous systems exchange routes, then examine how attributes influence which path a router selects. The training units extend those ideas to scaling, routing policy and Internet exchange points. The chapter structure lets network students focus on a particular routing decision.",
+      "price": "free"
+    },
+    {
+      "name": "IPv6 Subnetting Practice",
+      "url": "https://subnettingpractice.com/ipv6-subnetting-practice.html",
+      "description": "Check IPv6 address notation and practice identifying valid addresses with immediate explanations.",
+      "summary": "Examine a set of candidate IPv6 addresses and identify which follows the rules for hexadecimal groups and compression. Submit an answer or reveal the reasoning behind each option. A new question lets you test the same rule against different addresses.",
       "price": "free"
     }
   ]

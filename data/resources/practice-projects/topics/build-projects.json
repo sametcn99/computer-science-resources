@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Build Projects",
+  "searchTitle": "Project-Based Programming Tutorials",
+  "description": "Follow a project from setup to deployment with guided coding tutorials, application ideas and challenges in frontend and backend development.",
   "resources": [
     {
       "name": "FreeCodeCamp - Projects",
@@ -15,7 +17,8 @@
       "url": "https://www.frontendmentor.io/",
       "description": "Real-world frontend challenges with designs.",
       "summary": "Frontend Mentor offers real-world frontend and full-stack challenges based on design files and product specifications. Learners implement responsive interfaces, submit projects for feedback, and can compare approaches with a developer community. It is useful for people who know basic web technologies and want portfolio-ready practice that resembles client work.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Frontend Mentor – Frontend Projects & Design Challenges"
     },
     {
       "name": "The Odin Project - Projects",
@@ -99,7 +102,8 @@
       "url": "https://www.frontendmentor.io/",
       "description": "Real-world frontend challenges with designs and starter files.",
       "summary": "Frontend Mentor offers real-world frontend and full-stack challenges based on design files and product specifications. Learners implement responsive interfaces, submit projects for feedback, and can compare approaches with a developer community. It is useful for people who know basic web technologies and want portfolio-ready practice that resembles client work.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Frontend Mentor – Frontend Projects & Design Challenges"
     },
     {
       "name": "JavaScript 30",
@@ -281,6 +285,83 @@
       "url": "https://www.drivendata.org/competitions/",
       "description": "Real-world data science challenges with datasets, objectives, and submission scoring.",
       "summary": "DrivenData hosts data science competitions based on real-world problems from nonprofits and public-interest organizations. Participants explore provided datasets, build predictive models, and submit results for evaluation against a leaderboard. The challenges suit learners with Python or R experience who want project practice tied to concrete impact areas.",
+      "price": "free"
+    },
+    {
+      "name": "Intermediate Research Software Development",
+      "url": "https://carpentries-incubator.github.io/python-intermediate-development/",
+      "description": "Refactor a Python project with automated tests, version control and collaborative development practices.",
+      "summary": "Take an existing Python program through the changes needed for other people to maintain it. Exercises cover separating responsibilities, writing tests and reviewing changes with Git. The workshop assumes you can already write Python scripts and use a command line.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Create a Web API with ASP.NET Core",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-web-api-aspnet-core/",
+      "description": "Build and test a C# web API with controllers and endpoints for creating, reading, updating and deleting data.",
+      "summary": "Create a small ASP.NET Core project and implement controller actions for a collection of items. Send requests from the command line to check the response after each change. The module builds on beginner C# and includes local setup instructions for the .NET SDK.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Haskell by Building a Blog Generator",
+      "url": "https://learn-haskell.blog/",
+      "description": "Implement a static site generator in Haskell, from parsing a markup language to writing HTML files.",
+      "summary": "Build a small library for producing HTML and define a markup syntax for your source documents. Next, write a parser and connect it to file input and output. The project gives Haskell learners a concrete reason to separate pure transformations from operations on disk.",
+      "price": "free"
+    },
+    {
+      "name": "Beginning Elm",
+      "url": "https://elmprogramming.com/",
+      "description": "Build a single-page application with Elm, HTTP requests, JSON decoding and persistent state.",
+      "summary": "Start with a simple page and learn how Elm updates a model in response to messages. Build a posts application that loads JSON, navigates between views and lets readers edit records. The final chapters connect Elm to JavaScript and browser storage.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft – Web Development for Beginners",
+      "url": "https://microsoft.github.io/Web-Dev-For-Beginners/",
+      "description": "Learn HTML, CSS and JavaScript by building a terrarium, a browser extension and other small applications.",
+      "summary": "Build a page with movable plants, then use browser APIs to create an extension. The curriculum revisits events, state and layout across several projects. Each lesson combines an explanation with an assignment so you can test a feature in your own implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft – Generative AI for Beginners",
+      "url": "https://microsoft.github.io/generative-ai-for-beginners/",
+      "description": "Build generative AI applications through lessons on prompting, search, embeddings and retrieval.",
+      "summary": "Start with a small application that calls a language model, then build a search feature using embeddings and a vector database. Later lessons explore how to supply retrieved information to a model. The material is free, but some examples can incur charges through the selected model provider.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft – AI Agents for Beginners",
+      "url": "https://microsoft.github.io/ai-agents-for-beginners/",
+      "description": "Build small AI agents with lessons on tool use, planning, memory and evaluation.",
+      "summary": "Work through code samples that let an agent choose a tool, keep track of state and plan a sequence of actions. The course connects these patterns to evaluation so you can check what happened during a run. Some examples require credentials for an external model service.",
+      "price": "free"
+    },
+    {
+      "name": "Django Girls Tutorial",
+      "url": "https://tutorial.djangogirls.org/en/",
+      "description": "Beginner tutorial that guides learners through building and deploying a Django blog.",
+      "summary": "The Django Girls tutorial takes a beginner through building a blog with Python and Django, from preparing a development environment to models, views, templates, and deployment. Each chapter asks learners to make changes and see them in a working website. Its patient, step-by-step format is intended for people new to programming or web development.",
+      "price": "free"
+    },
+    {
+      "name": "Epic React – React Fundamentals Workshop",
+      "url": "https://fundamentals.epicreact.dev/",
+      "description": "Exercise-driven React workshop covering components, forms, styling, and error handling.",
+      "summary": "React Fundamentals is an interactive workshop where learners build features through a sequence of exercises, starting with simple rendering and moving into components, TypeScript, styling, forms, inputs, error boundaries, and lists. The tasks are based on a small application scenario and can be run locally. It suits developers with basic JavaScript knowledge.",
+      "price": "freemium"
+    },
+    {
+      "name": "CSS for JavaScript Developers",
+      "url": "https://css-for-js.dev/",
+      "description": "Interactive CSS course with visual explanations and practical layout exercises for JS developers.",
+      "summary": "CSS for JavaScript Developers uses interactive lessons and visual explanations to make layout and styling behavior concrete. Learners experiment with flexbox, grid, positioning, typography, and browser rendering while completing exercises that reveal why a style works or fails. The course is aimed at frontend developers who already write JavaScript but want stronger CSS fundamentals.",
+      "price": "paid"
+    },
+    {
+      "name": "Full Stack Step-by-Step",
+      "url": "https://github.com/JValentineC/fullstack-step-by-step",
+      "description": "Free 26-step course that builds a full-stack app with React, Express, Prisma, and SQL Server.",
+      "summary": "This repository guides learners through 26 small steps, each leaving behind a working version of a development-log application. The project adds React, Express, Prisma, SQL Server, Tailwind, authentication, testing, and deployment incrementally, with a beginner-friendly README for each stage. It is suited to learners who want to understand a full-stack app by building it piece by piece.",
       "price": "free"
     }
   ]

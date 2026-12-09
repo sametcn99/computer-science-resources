@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Linux & Terminal",
+  "searchTitle": "Linux Command Line & Shell Practice",
+  "description": "Practice Linux commands, shell scripting, file permissions, Git and terminal editing with interactive lessons and command-line challenges.",
   "resources": [
     {
       "name": "LabEx",
@@ -27,7 +29,7 @@
     {
       "name": "Linux Journey",
       "url": "https://linuxjourney.com/",
-      "description": "Free interactive Linux learning platform.",
+      "description": "Practice the Linux command line with guided lessons and challenges in the Linux Journey learning area on LabEx.",
       "summary": "Linux Journey now redirects to LabEx’s Linux Journey learning area. It presents free Linux lessons and practice resources within LabEx, including guided learning and challenges. The original standalone site has moved, so learners should expect the LabEx platform. Its material is aimed at beginners learning Linux fundamentals.",
       "price": "free"
     },
@@ -69,7 +71,7 @@
     {
       "name": "Linux Journey",
       "url": "https://linuxjourney.com/",
-      "description": "Free interactive guide covering Linux fundamentals from beginner to advanced.",
+      "description": "Practice the Linux command line with guided lessons and challenges in the Linux Journey learning area on LabEx.",
       "summary": "Linux Journey now redirects to LabEx’s Linux Journey learning area. It presents free Linux lessons and practice resources within LabEx, including guided learning and challenges. The original standalone site has moved, so learners should expect the LabEx platform. Its material is aimed at beginners learning Linux fundamentals.",
       "price": "free"
     },
@@ -225,6 +227,55 @@
       "url": "https://hpc-carpentry.github.io/hpc-intro/",
       "description": "Learn to work on a computing cluster, submit batch jobs and manage remote files.",
       "summary": "This workshop introduces shared computing environments from the perspective of a new cluster user. Practice logging in remotely, transferring files and asking a scheduler to run a job with an appropriate allocation of resources. Access to a cluster is needed for the hands-on work.",
+      "price": "free"
+    },
+    {
+      "name": "Software Carpentry – Version Control with Git",
+      "url": "https://swcarpentry.github.io/git-novice/",
+      "description": "Practice tracking changes, working with remotes and resolving conflicts in a shared Git repository.",
+      "summary": "Two collaborators need to maintain the same collection of recipes without losing each other’s edits. Use that scenario to create a repository, record revisions and exchange changes through a remote. The exercises give new Git users a reason to inspect history and resolve conflicting edits.",
+      "price": "free"
+    },
+    {
+      "name": "Software Carpentry – Automation and Make",
+      "url": "https://swcarpentry.github.io/make-novice/",
+      "description": "Write Makefiles to automate a sequence of commands and rebuild only the outputs that changed.",
+      "summary": "Turn a collection of data-processing and plotting scripts into a workflow with explicit dependencies. Change one input and observe which targets Make rebuilds. This gives shell users a practical way to understand prerequisites, recipes and incremental builds.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Git Branching",
+      "url": "https://learngitbranching.js.org/",
+      "description": "Solve interactive Git puzzles with a live graph of commits, branches and remotes.",
+      "summary": "Each level shows a repository and a target history to reproduce with Git commands. Watch the graph change as you commit, merge, rebase or cherry-pick. The remote exercises then show how local branches relate to the commits held in another repository.",
+      "price": "free"
+    },
+    {
+      "name": "Git Exercises",
+      "url": "https://gitexercises.fracz.com/",
+      "description": "Practice Git operations in a real local repository with a sequence of checked tasks.",
+      "summary": "Clone the exercise repository and start a task to receive a particular repository state and a goal. Use your usual Git commands to work out the solution and submit it for checking. The exercises are designed for learners who already understand basic commits and branches.",
+      "price": "free"
+    },
+    {
+      "name": "OpenVim",
+      "url": "https://openvim.com/",
+      "description": "An interactive Vim tutorial with a virtual keyboard and guided editing exercises.",
+      "summary": "Follow the highlighted keys to switch between inserting text and issuing commands. Short exercises cover moving by words, finding matching parentheses, searching, deleting and repeating the last edit. The practice area lets you try these operations without installing Vim.",
+      "price": "free"
+    },
+    {
+      "name": "VimGolf",
+      "url": "https://www.vimgolf.com/",
+      "description": "Solve text transformation challenges in Vim and compare the number of keystrokes used.",
+      "summary": "Each challenge supplies a starting file and the exact text you need to produce. Find an editing sequence that makes the change, then try shortening it with motions, repeat commands or macros. The challenge archive suits Vim users who are already comfortable with basic editing.",
+      "price": "free"
+    },
+    {
+      "name": "NDG Linux Unhatched",
+      "url": "https://www.netdevgroup.com/online/courses/open-source/linux-unhatched",
+      "description": "Practice basic Linux commands inside a live virtual machine in your browser.",
+      "summary": "Use the terminal beside each lesson to navigate directories, inspect files and try basic system configuration tasks. The virtual machine lets you check command output as you progress without setting up Linux on your own computer. The course starts with no prior shell experience.",
       "price": "free"
     }
   ]

@@ -1,3 +1,8 @@
+export const metadata = {
+  title: 'Page not found | CS Resources',
+  description:
+    'This page is unavailable. Browse the computer science resource archive to find courses, labs and exercises.'
+}
 export default function Missing() {
   return (
     <main className="empty">

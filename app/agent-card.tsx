@@ -61,7 +61,10 @@ export function AgentCard() {
         <Bot aria-hidden="true" />
         Ask your AI agent
       </strong>
-      <p>Share this URL and ask your agent to find resources on any topic.</p>
+      <p>
+        This archive is optimized for AI agents. Share the URL and tell your agent what you want to
+        learn.
+      </p>
       <CopyButton value={archiveUrl} label="Copy archive URL" />
       <details
         onToggle={(event) => {

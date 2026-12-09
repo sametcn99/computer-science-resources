@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 20,
   "name": "Security Training",
+  "searchTitle": "Cybersecurity Training & Practice Labs",
+  "description": "Follow guided security courses and practice in dedicated labs to understand web vulnerabilities, network security and defensive techniques.",
   "resources": [
     {
       "name": "PortSwigger Web Security Academy",
@@ -22,7 +24,8 @@
       "url": "https://www.cybrary.it/",
       "description": "Cybersecurity and IT training platform with courses.",
       "summary": "Cybrary offers cybersecurity and IT courses, career paths, labs, and certification preparation. Learners follow structured tracks and practical activities in areas such as security operations, cloud, and networking, with options for individual and team training. It serves newcomers entering the field as well as professionals building or validating job skills.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Cybrary – Cybersecurity Courses & Labs"
     },
     {
       "name": "SANS Cyber Ranges",
@@ -69,7 +72,7 @@
     {
       "name": "Enigma Group",
       "url": "https://www.enigmagroup.org/",
-      "description": "Security challenges and wargames.",
+      "description": "The original security wargames are no longer available at this address. The archive entry records the change and links to related challenges.",
       "summary": "Enigma Group originally hosted security wargames and practice challenges. The linked domain now belongs to a digital marketing agency and offers no access to the old exercises. The change matters for anyone following an older security course that points to this site.",
       "price": "free"
     },

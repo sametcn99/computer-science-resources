@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 20,
   "name": "Network Labs & Simulation",
+  "searchTitle": "Networking Labs & Network Simulators",
+  "description": "Explore routing, protocol behavior and packet captures with virtual network labs, simulation exercises and Wireshark assignments.",
   "resources": [
     {
       "name": "Cisco Packet Tracer",
@@ -43,7 +45,8 @@
       "url": "https://www.cybrary.it/practice-lab/network-segmentation",
       "description": "Free virtual network labs covering segmentation, routing, and infrastructure skills with guided exercises.",
       "summary": "Cybrary’s catalog groups courses, labs, career paths, and certification preparation across cybersecurity and IT. Learners can browse a role or credential path and combine instruction with hands on activities. The current link opens the broad catalog, so users should search there for network segmentation and related infrastructure practice.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Cybrary – Network Segmentation Practice Lab"
     },
     {
       "name": "Wireshark Sample Captures",
@@ -106,6 +109,13 @@
       "url": "https://bgplabs.net/",
       "description": "Practice routing with guided BGP configuration and troubleshooting labs in virtual networks.",
       "summary": "Start with a small router topology, establish a session between autonomous systems and decide which IPv4 prefixes to advertise. Later labs introduce route reflectors, IPv6 and routing policies. Setup instructions cover both a local lab and GitHub Codespaces.",
+      "price": "free"
+    },
+    {
+      "name": "Kurose and Ross – Interactive Networking Problems",
+      "url": "https://gaia.cs.umass.edu/kurose_ross/interactive/",
+      "description": "Generate networking exercises on transmission delay, throughput, switching and protocol behavior.",
+      "summary": "Choose a chapter problem, calculate your answer and reveal the worked solution. Generate a fresh set of values to see how changing a link speed or packet size affects the result. These exercises accompany Computer Networking: A Top-Down Approach and work well for independent exam practice.",
       "price": "free"
     }
   ]

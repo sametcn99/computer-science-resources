@@ -2,6 +2,8 @@
   "$schema": "../../../schemas/topic.json",
   "order": 20,
   "name": "Algorithms & Data Structures",
+  "searchTitle": "Data Structures & Algorithms Practice",
+  "description": "Solve problems on arrays, trees, graphs, sorting and dynamic programming. Compare approaches using worked solutions, visualizations and test cases.",
   "resources": [
     {
       "name": "HackerRank - Algorithms",
@@ -90,7 +92,7 @@
     {
       "name": "LintCode",
       "url": "https://www.lintcode.com/",
-      "description": "Coding interview practice with 1000+ algorithm problems.",
+      "description": "Solve algorithm problems in an online coding environment and practice questions associated with software engineering interviews.",
       "summary": "LintCode is a coding-training platform whose problem catalog emphasizes interview preparation and algorithm practice, with problems associated with major technology-company interviews. Learners work through coding questions in an online environment and can use its training resources to practice common data structures and problem-solving patterns. It is aimed primarily at candidates preparing for technical interviews, including learners who benefit from curated exercises.",
       "price": "freemium"
     },
@@ -125,7 +127,7 @@
     {
       "name": "Project Euler",
       "url": "https://projecteuler.net/",
-      "description": "Mathematical and computational programming problems.",
+      "description": "Use programming and mathematical reasoning to solve puzzles about number theory, combinatorics and efficient computation.",
       "summary": "Project Euler pairs mathematical puzzles with programming. A straightforward search may solve a small example, but the full problem often calls for a more efficient method. Programmers interested in number theory and combinatorics can test their reasoning by computing and submitting a numerical answer.",
       "price": "free"
     },
@@ -295,6 +297,13 @@
       "url": "https://algorithmvision.com/en",
       "description": "Step through animated algorithms and compare implementations in several programming languages.",
       "summary": "Choose an algorithm and follow how its data changes at each step. Read the explanation alongside the visualization, then compare code examples in languages you know. This approach helps students connect individual statements with the larger behavior of an algorithm.",
+      "price": "free"
+    },
+    {
+      "name": "OCaml Programming Exercises",
+      "url": "https://ocaml.org/exercises",
+      "description": "Solve functional programming problems involving lists, combinatorics, coding theory, trees and graphs.",
+      "summary": "Begin by reversing or flattening a list, then try packing repeated elements into a run-length encoding. The problem collection progresses to balanced trees, graph algorithms and logic puzzles. It works well for programmers practicing recursion and pattern matching in OCaml.",
       "price": "free"
     }
   ]

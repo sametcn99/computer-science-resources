@@ -2,34 +2,40 @@
   "$schema": "../../../schemas/topic.json",
   "order": 10,
   "name": "Coding Exercises & Practice",
+  "searchTitle": "Coding Exercises & Programming Practice",
+  "description": "Write and test code in different languages with guided exercises, automated feedback and challenges ranging from syntax drills to interview problems.",
   "resources": [
     {
       "name": "LeetCode",
       "url": "https://leetcode.com/",
       "description": "Technical interview preparation with 3000+ coding problems and mock interviews.",
       "summary": "LeetCode pairs programming problems with an online editor, example inputs and an automated judge. Choose a topic such as arrays, trees or dynamic programming, test an implementation against edge cases, then compare its running time and memory use with alternative solutions. Study plans and mock interviews give that practice a structure.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "LeetCode – Coding Problems & Interview Practice"
     },
     {
       "name": "HackerRank",
       "url": "https://www.hackerrank.com/",
       "description": "Coding challenges, algorithms, data structures, and interview preparation.",
       "summary": "HackerRank groups practice problems by skill, from language syntax and SQL to algorithms and data structures. A submission runs against test cases, so a solution that works on the examples can still reveal a missed boundary condition. Interview preparation kits group challenges into a study sequence.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "HackerRank – Coding Challenges & Interview Practice"
     },
     {
       "name": "Exercism",
       "url": "https://exercism.org/",
       "description": "Free code mentorship and practice in 70+ programming languages with mentor feedback.",
       "summary": "Exercism’s language tracks pair bite-sized exercises with test suites and optional mentor feedback. A learner might implement a small string utility, run the tests, then revise the code after a mentor points out an idiom specific to the language. The format works for both first-time learners and programmers trying a new language.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Exercism – Programming Exercises & Code Mentoring"
     },
     {
       "name": "Codewars",
       "url": "https://www.codewars.com/",
       "description": "Community-driven coding challenges (katas) in multiple programming languages.",
       "summary": "Codewars organizes short programming problems into kata. Solve a kata, pass its tests and compare your approach with solutions from the community. A JavaScript learner might practice array transformations, while an experienced developer can study how other programmers solve the same problem in fewer steps.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Codewars – Coding Kata & Programming Challenges"
     },
     {
       "name": "CodinGame",
@@ -436,6 +442,111 @@
       "description": "Improve Python fluency with small coding exercises, tests and community solutions.",
       "summary": "Pick a Bite that matches your experience and implement the requested Python behavior. Run the tests, revise the function and compare your approach with other solutions. Free exercises provide a starting point before committing to a broader learning path.",
       "price": "freemium"
+    },
+    {
+      "name": "Software Carpentry – Plotting and Programming in Python",
+      "url": "https://swcarpentry.github.io/python-novice-gapminder/",
+      "description": "Learn Python fundamentals by analyzing Gapminder tables and plotting results in JupyterLab.",
+      "summary": "Open a notebook, load country-level data and use Python to compare values across years. The workshop introduces variables, lists and loops as the analysis grows from one table to several files. Plotting the results gives beginners a visual check on the calculations.",
+      "price": "free"
+    },
+    {
+      "name": "Software Carpentry – R for Reproducible Scientific Analysis",
+      "url": "https://swcarpentry.github.io/r-novice-gapminder/",
+      "description": "Explore Gapminder data with R scripts, data frames and visualizations.",
+      "summary": "Import a table into R, inspect its columns and select observations to compare countries over time. The exercises build toward reusable functions and plots that can be regenerated from the original data. The workshop starts with the R environment and assumes no prior programming experience.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Write Your First Code Using C#",
+      "url": "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1/",
+      "description": "Write small C# programs that use variables, formatted strings and arithmetic expressions.",
+      "summary": "Begin by printing a message, then change the program to store values and combine them into formatted output. The exercises introduce basic types and arithmetic one operation at a time. This first learning path in the C# series requires no previous programming experience.",
+      "price": "free"
+    },
+    {
+      "name": "RegexLearn – Regex 101",
+      "url": "https://regexlearn.com/learn/regex101",
+      "description": "Build regular expressions in interactive lessons with examples of character sets, ranges and repetition.",
+      "summary": "Enter a pattern and compare the highlighted text with the characters the lesson asks you to match. Exercises progress from literal matches to ranges, negated sets and repetition. The immediate feedback makes it easy to see when a pattern captures more text than intended.",
+      "price": "free"
+    },
+    {
+      "name": "LearnPython.org",
+      "url": "https://www.learnpython.org/",
+      "description": "Run Python examples and solve chapter exercises in the browser, from lists to generators.",
+      "summary": "Edit a short program and run it to see whether the result matches the exercise. The introductory chapters cover strings, lists, dictionaries and functions. Readers who know the basics can move directly to topics such as comprehensions, generators and decorators.",
+      "price": "free"
+    },
+    {
+      "name": "Learn-C.org",
+      "url": "https://www.learn-c.org/",
+      "description": "Practice C fundamentals, pointers and dynamic allocation in an interactive tutorial.",
+      "summary": "Begin with arrays and loops, then trace how passing an address lets a function change a value. Short exercises move into structures, pointers and dynamic allocation. The browser editor is useful for testing small changes before moving to a local compiler.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Ruby Online",
+      "url": "https://www.learnrubyonline.org/",
+      "description": "Experiment with Ruby strings, collections, conditions and methods in browser exercises.",
+      "summary": "Change the example code and run it to check how Ruby handles values and expressions. Compare arrays with hashes, use symbols as keys and rewrite conditions with unless or until. Later chapters introduce methods that take parameters, tying the earlier exercises together.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Perl",
+      "url": "https://www.learn-perl.org/",
+      "description": "Work through interactive Perl exercises on scalars, hashes, subroutines and regular expressions.",
+      "summary": "Start by storing individual values and collecting them into arrays and hashes. The exercises build toward handling references, extracting repeated work into subroutines and matching text with regular expressions. You can run the examples in the browser as you go.",
+      "price": "free"
+    },
+    {
+      "name": "Learn-TS.org",
+      "url": "https://www.learn-ts.org/",
+      "description": "Practice TypeScript with runnable examples covering interfaces, generics and type narrowing.",
+      "summary": "Start with a typed function and learn how an interface describes the shape of an object. Each section pairs an example with a task and a solution. More advanced chapters let JavaScript developers experiment with conditional types, discriminated unions and mapped types.",
+      "price": "free"
+    },
+    {
+      "name": "100 Exercises to Learn Rust",
+      "url": "https://rust-exercises.com/100-exercises/",
+      "description": "Work through a test-driven sequence of Rust exercises for programmers new to the language.",
+      "summary": "Clone the exercise repository and implement one small change at a time. Tests show whether the code meets each requirement, while the accompanying chapters explain the type system and standard library. A separate solutions branch gives you something to compare with after each attempt.",
+      "price": "free"
+    },
+    {
+      "name": "4ever Clojure",
+      "url": "https://4clojure.oxal.org/",
+      "description": "Solve the archived 4clojure problems in a browser with executable tests and community solutions.",
+      "summary": "Choose a problem and supply the expression that makes its examples pass. The exercises progress from basic values and sequence operations to recursive functions and puzzles. Your code runs in the browser, and the solution archive offers other ways to express the same transformation.",
+      "price": "free"
+    },
+    {
+      "name": "Kotlin Koans",
+      "url": "https://play.kotlinlang.org/koans/overview",
+      "description": "Learn Kotlin idioms by fixing failing unit tests in an interactive playground.",
+      "summary": "Each exercise begins with a test that fails until you complete a piece of Kotlin code. Work through functions and classes before trying collection operations, properties and builders. The online editor lets programmers experiment with unfamiliar syntax without setting up a local project.",
+      "price": "free"
+    },
+    {
+      "name": "A Tour of Go",
+      "url": "https://go.dev/tour/welcome/1",
+      "description": "Run and edit Go programs in an interactive tour covering language basics, methods and concurrency.",
+      "summary": "Step through short explanations and run the program beside each one. The exercises ask you to fill in missing behavior using slices, maps, interfaces and goroutines. Try changing how values move through a channel and compare the output with your prediction.",
+      "price": "free"
+    },
+    {
+      "name": "Codevra Exercises",
+      "url": "https://www.codevra.org/exercises",
+      "description": "Find coding exercises by topic and difficulty, then check your work with hints and solutions.",
+      "summary": "Browse self-checking exercises in languages and tools including JavaScript, Python, Java, C++, SQL, MongoDB and Git. Problems are organized by topic and difficulty, with hints and worked solutions available for review. The breadth makes it useful for beginners who want structured repetition across programming fundamentals and web development.",
+      "price": "free"
+    },
+    {
+      "name": "LogicWiz Coding Practice",
+      "url": "https://exams.logicwiz.ai/practice/coding",
+      "description": "Practice array, string and SQL problems with hidden test cases for technical screenings.",
+      "summary": "Work through placement-style Python, JavaScript and SQL problems in a browser, using sample runs, hidden tests, hints and solutions. Tasks include rotating arrays, finding the most frequent values, checking anagrams and counting subarrays with a target sum. The set is suited to learners preparing for technical screenings.",
+      "price": "free"
     }
   ]
 }
