@@ -837,6 +837,650 @@
       "description": "Check frontend libraries knowledge with 20 questions on TypeScript.",
       "summary": "This freeCodeCamp assessment tests TypeScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
       "price": "free"
+    },
+    {
+      "name": "Daniel Sjö Programming Quiz – Computer Science Quiz",
+      "url": "https://quiz.danielsjo.com/quiz/computer-science/",
+      "description": "Test your knowledge of Computer Science in a 100-question quiz from Daniel Sjö Programming Quiz.",
+      "summary": "Test your knowledge of Computer Science in a 100-question quiz from Daniel Sjö Programming Quiz. Use the questions as a self-check and revisit the concepts behind any answer you are unsure about.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Sjö Programming Quiz – Data Structures & Algorithms Quiz",
+      "url": "https://quiz.danielsjo.com/quiz/dsa/",
+      "description": "Test your knowledge of common data structures, algorithms and time complexity in a 100-question quiz from Daniel Sjö Programming Quiz.",
+      "summary": "Test your knowledge of common data structures, algorithms and time complexity in a 100-question quiz from Daniel Sjö Programming Quiz. Use the questions as a self-check and revisit the concepts behind any answer you are unsure about.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Sjö Programming Quiz – Systems Programming Quiz",
+      "url": "https://quiz.danielsjo.com/quiz/systems-programming/",
+      "description": "Test your knowledge of processes, system calls, concurrency and virtual memory in a 100-question quiz from Daniel Sjö Programming Quiz.",
+      "summary": "Test your knowledge of processes, system calls, concurrency and virtual memory in a 100-question quiz from Daniel Sjö Programming Quiz. Use the questions as a self-check and revisit the concepts behind any answer you are unsure about.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Sjö Programming Quiz – Design Patterns Quiz",
+      "url": "https://quiz.danielsjo.com/quiz/design-patterns/",
+      "description": "Test your knowledge of software design patterns, roles and trade-offs in a 100-question quiz from Daniel Sjö Programming Quiz.",
+      "summary": "Test your knowledge of software design patterns, roles and trade-offs in a 100-question quiz from Daniel Sjö Programming Quiz. Use the questions as a self-check and revisit the concepts behind any answer you are unsure about.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Sjö Programming Quiz – System Design Quiz",
+      "url": "https://quiz.danielsjo.com/quiz/system-design/",
+      "description": "Test your knowledge of scaling, caching and distributed architecture choices in a 100-question quiz from Daniel Sjö Programming Quiz.",
+      "summary": "Test your knowledge of scaling, caching and distributed architecture choices in a 100-question quiz from Daniel Sjö Programming Quiz. Use the questions as a self-check and revisit the concepts behind any answer you are unsure about.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – Programming Fundamentals quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/programming-fundamentals",
+      "description": "Test your knowledge of language basics, control flow and program output in a 14-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of language basics, control flow and program output in a 14-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – Object-Oriented Programming quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/oop",
+      "description": "Test your knowledge of encapsulation, polymorphism and class design in a 29-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of encapsulation, polymorphism and class design in a 29-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – Data Structures & Algorithms quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/data-structures",
+      "description": "Test your knowledge of data structures, traversal and time complexity in a 14-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of data structures, traversal and time complexity in a 14-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – Databases & SQL quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/sql-database",
+      "description": "Test your knowledge of SQL queries and relational database concepts in a 44-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of SQL queries and relational database concepts in a 44-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – C# quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/csharp",
+      "description": "Test your knowledge of C# types, object-oriented language features and async code in a 90-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of C# types, object-oriented language features and async code in a 90-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – ASP.NET Core & .NET quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/aspnet-core",
+      "description": "Test your knowledge of ASP.NET request handling, dependency injection and middleware in a 39-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of ASP.NET request handling, dependency injection and middleware in a 39-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – Python & AI quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/python-ai",
+      "description": "Test your knowledge of Python & AI and interview in a 15-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of Python & AI and interview in a 15-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – JavaScript & React quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/javascript-react",
+      "description": "Test your knowledge of JavaScript & React and interview in a 14-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of JavaScript & React and interview in a 14-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – .NET Runtime & CLR quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/dotnet-runtime",
+      "description": "Test your knowledge of .NET runtime behavior, memory allocation and execution in a 36-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of .NET runtime behavior, memory allocation and execution in a 36-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – ASP.NET MVC quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/aspnet-mvc",
+      "description": "Test your knowledge of ASP.NET MVC and interview in a 55-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of ASP.NET MVC and interview in a 55-question quiz from Yasir Rehman. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – Web API & REST quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/web-api",
+      "description": "Test your knowledge of Web API & REST and interview in a 45-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of Web API & REST and interview in a 45-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – Entity Framework & ADO.NET quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/entity-framework",
+      "description": "Test your knowledge of object-relational mapping, queries and tracking changes in a 24-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of object-relational mapping, queries and tracking changes in a 24-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – SOLID & Design Patterns quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/design-patterns",
+      "description": "Test your knowledge of software design patterns, roles and trade-offs in a 25-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of software design patterns, roles and trade-offs in a 25-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman – ASP.NET Web Forms quiz and interview questions",
+      "url": "https://yasirrehman.dev/quiz/aspnet-webforms",
+      "description": "Test your knowledge of ASP.NET Web Forms and interview in a 38-question quiz from Yasir Rehman.",
+      "summary": "Test your knowledge of ASP.NET Web Forms and interview in a 38-question quiz from Yasir Rehman. Complete a session and review the results to find areas to practice again.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Java Quiz",
+      "url": "https://quff.in/quiz/java",
+      "description": "Test your knowledge of collections, object models, exception handling and concurrency in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of collections, object models, exception handling and concurrency in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Python Quiz",
+      "url": "https://quff.in/quiz/python",
+      "description": "Test your knowledge of Python data models, control flow, comprehensions and objects in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of Python data models, control flow, comprehensions and objects in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – JavaScript Quiz",
+      "url": "https://quff.in/quiz/javascript",
+      "description": "Test your knowledge of scope, closures, promises and event-loop behavior in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of scope, closures, promises and event-loop behavior in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – React Quiz",
+      "url": "https://quff.in/quiz/react",
+      "description": "Test your knowledge of component state, rendering and hook dependencies in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of component state, rendering and hook dependencies in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Node.js Quiz",
+      "url": "https://quff.in/quiz/nodejs",
+      "description": "Test your knowledge of asynchronous I/O, streams, modules and HTTP services in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of asynchronous I/O, streams, modules and HTTP services in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Spring Boot Quiz",
+      "url": "https://quff.in/quiz/spring-boot",
+      "description": "Test your knowledge of dependency injection, application configuration and controllers in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of dependency injection, application configuration and controllers in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – SQL Quiz",
+      "url": "https://quff.in/quiz/sql",
+      "description": "Test your knowledge of joins, aggregation, query results and relational modeling in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of joins, aggregation, query results and relational modeling in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – MongoDB Quiz",
+      "url": "https://quff.in/quiz/mongodb",
+      "description": "Test your knowledge of document queries, aggregation and indexing in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of document queries, aggregation and indexing in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Operating System Quiz",
+      "url": "https://quff.in/quiz/operating-system",
+      "description": "Test your knowledge of scheduling, memory management and concurrency in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of scheduling, memory management and concurrency in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Computer Networks Quiz",
+      "url": "https://quff.in/quiz/computer-networks",
+      "description": "Test your knowledge of protocols, IP addressing, routing and transport behavior in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of protocols, IP addressing, routing and transport behavior in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Data Structures Quiz",
+      "url": "https://quff.in/quiz/data-structures",
+      "description": "Test your knowledge of data structures, traversal and time complexity in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of data structures, traversal and time complexity in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – C Programming Quiz",
+      "url": "https://quff.in/quiz/c-programming",
+      "description": "Test your knowledge of C Programming in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of C Programming in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – C++ Quiz",
+      "url": "https://quff.in/quiz/cpp",
+      "description": "Test your knowledge of templates, ownership and standard-library behavior in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of templates, ownership and standard-library behavior in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – HTML & CSS Quiz",
+      "url": "https://quff.in/quiz/html-css",
+      "description": "Test your knowledge of semantic markup, layout and responsive styles in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of semantic markup, layout and responsive styles in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Machine Learning Quiz",
+      "url": "https://quff.in/quiz/machine-learning",
+      "description": "Test your knowledge of model evaluation, overfitting, and supervised and unsupervised learning in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of model evaluation, overfitting, and supervised and unsupervised learning in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – AWS Cloud Practitioner Quiz",
+      "url": "https://quff.in/quiz/aws-cloud-practitioner",
+      "description": "Test your knowledge of AWS Cloud Practitioner in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of AWS Cloud Practitioner in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – Azure AZ-900 Quiz",
+      "url": "https://quff.in/quiz/azure-az-900",
+      "description": "Test your knowledge of Azure AZ-900 in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of Azure AZ-900 in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "QUFF – CompTIA Network+ Quiz",
+      "url": "https://quff.in/quiz/comptia-network-plus",
+      "description": "Test your knowledge of routing, addressing and troubleshooting concepts in a 6-question quiz from QUFF.",
+      "summary": "Test your knowledge of routing, addressing and troubleshooting concepts in a 6-question quiz from QUFF. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – JavaScript Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/javascript",
+      "description": "Test your knowledge of scope, closures, promises and event-loop behavior in a 150-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of scope, closures, promises and event-loop behavior in a 150-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – React Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/react",
+      "description": "Test your knowledge of component state, rendering and hook dependencies in a 150-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of component state, rendering and hook dependencies in a 150-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – TypeScript Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/typescript",
+      "description": "Test your knowledge of type inference, generics and structural type checking in a 100-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of type inference, generics and structural type checking in a 100-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Python Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/python",
+      "description": "Test your knowledge of Python data models, control flow, comprehensions and objects in a 100-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of Python data models, control flow, comprehensions and objects in a 100-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Node.js Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/nodejs",
+      "description": "Test your knowledge of asynchronous I/O, streams, modules and HTTP services in a 150-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of asynchronous I/O, streams, modules and HTTP services in a 150-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – CSS Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/css",
+      "description": "Test your knowledge of the cascade, layout mechanics and responsive styles in a 150-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of the cascade, layout mechanics and responsive styles in a 150-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Git Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/git",
+      "description": "Test your knowledge of commit graphs, branching and merging in a 95-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of commit graphs, branching and merging in a 95-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – MongoDB Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/mongodb",
+      "description": "Test your knowledge of document queries, aggregation and indexing in a 150-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of document queries, aggregation and indexing in a 150-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – System Design Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/system-design",
+      "description": "Test your knowledge of scaling, caching and distributed architecture choices in a 150-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of scaling, caching and distributed architecture choices in a 150-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Angular Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/angular",
+      "description": "Test your knowledge of Angular components, dependency injection and router behavior in a 100-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of Angular components, dependency injection and router behavior in a 100-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – HTML Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/html",
+      "description": "Test your knowledge of semantic structure, forms and accessibility in a 150-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of semantic structure, forms and accessibility in a 150-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – SQL Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/sql",
+      "description": "Test your knowledge of joins, aggregation, query results and relational modeling in a 150-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of joins, aggregation, query results and relational modeling in a 150-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Data Structures Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/data-structures",
+      "description": "Test your knowledge of data structures, traversal and time complexity in a 86-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of data structures, traversal and time complexity in a 86-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Algorithms Quiz",
+      "url": "https://interviewpreprationbuddy.in/mcq/algorithms",
+      "description": "Test your knowledge of Algorithms in a 94-question quiz from Interview Prep Buddy.",
+      "summary": "Test your knowledge of Algorithms in a 94-question quiz from Interview Prep Buddy. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "IndiaBIX – Computer Science Questions and Answers",
+      "url": "https://www.indiabix.com/computer-science/questions-and-answers/",
+      "description": "Test your knowledge of Computer Science and Answers in a written quiz from IndiaBIX.",
+      "summary": "Test your knowledge of Computer Science and Answers in a written quiz from IndiaBIX. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "IndiaBIX – C Programming Questions and Answers",
+      "url": "https://www.indiabix.com/c-programming/questions-and-answers/",
+      "description": "Test your knowledge of C Programming and Answers in a written quiz from IndiaBIX.",
+      "summary": "Test your knowledge of C Programming and Answers in a written quiz from IndiaBIX. Answer independently, then compare your reasoning with the provided explanations to identify concepts worth revisiting.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Comparisons and Conditionals Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-comparisons-and-conditionals/quiz-javascript-comparisons-and-conditionals",
+      "description": "Check JavaScript Comparisons and Conditionals with 10 questions.",
+      "summary": "freeCodeCamp – JavaScript Comparisons and Conditionals Quiz tests JavaScript Comparisons and Conditionals through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript and Accessibility Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-js-a11y/quiz-js-a11y",
+      "description": "Check JavaScript and Accessibility with 10 questions.",
+      "summary": "freeCodeCamp – JavaScript and Accessibility Quiz tests JavaScript and Accessibility through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Classes Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-classes/quiz-javascript-classes",
+      "description": "Check JavaScript Classes with 20 questions.",
+      "summary": "freeCodeCamp – JavaScript Classes Quiz tests JavaScript Classes through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Recursion Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-recursion/quiz-recursion",
+      "description": "Check Recursion with 10 questions.",
+      "summary": "freeCodeCamp – Recursion Quiz tests Recursion through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Searching and Sorting Algorithms Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-searching-and-sorting-algorithms-js/quiz-searching-and-sorting-algorithms-js",
+      "description": "Check Searching and Sorting Algorithms with 10 questions.",
+      "summary": "freeCodeCamp – Searching and Sorting Algorithms Quiz tests Searching and Sorting Algorithms through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Dynamic Programming Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-dynamic-programming-js/quiz-dynamic-programming-js",
+      "description": "Check Dynamic Programming with 10 questions.",
+      "summary": "freeCodeCamp – Dynamic Programming Quiz tests Dynamic Programming through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Functional Programming Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-functional-programming/quiz-javascript-functional-programming",
+      "description": "Check JavaScript Functional Programming with 10 questions.",
+      "summary": "freeCodeCamp – JavaScript Functional Programming Quiz tests JavaScript Functional Programming through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Asynchronous JavaScript Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-asynchronous-javascript/quiz-asynchronous-javascript",
+      "description": "Check Asynchronous JavaScript with 20 questions.",
+      "summary": "freeCodeCamp – Asynchronous JavaScript Quiz tests Asynchronous JavaScript through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Python Installation Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-python-installation/quiz-python-installation",
+      "description": "Check Python Installation with 10 questions.",
+      "summary": "freeCodeCamp – Python Installation Quiz tests Python Installation through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Error Handling Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-error-handling/quiz-error-handling",
+      "description": "Check Error Handling with 10 questions.",
+      "summary": "freeCodeCamp – Error Handling Quiz tests Error Handling through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Classes and Objects Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-classes-and-objects/quiz-classes-and-objects",
+      "description": "Check Classes and Objects with 10 questions.",
+      "summary": "freeCodeCamp – Classes and Objects Quiz tests Classes and Objects through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Styling Forms Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-styling-forms/quiz-styling-forms",
+      "description": "Check Styling Forms with 10 questions.",
+      "summary": "freeCodeCamp – Styling Forms Quiz tests Styling Forms through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Accessibility Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-accessibility/quiz-css-accessibility",
+      "description": "Check CSS Accessibility with 10 questions.",
+      "summary": "freeCodeCamp – CSS Accessibility Quiz tests CSS Accessibility through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Attribute Selectors Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-attribute-selectors/quiz-css-attribute-selectors",
+      "description": "Check CSS Attribute Selectors with 10 questions.",
+      "summary": "freeCodeCamp – CSS Attribute Selectors Quiz tests CSS Attribute Selectors through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Variables Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-variables/quiz-css-variables",
+      "description": "Check CSS Variables with 40 questions.",
+      "summary": "freeCodeCamp – CSS Variables Quiz tests CSS Variables through 40 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Grid Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-grid/quiz-css-grid",
+      "description": "Check CSS Grid with 40 questions.",
+      "summary": "freeCodeCamp – CSS Grid Quiz tests CSS Grid through 40 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Animations Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-animations/quiz-css-animations",
+      "description": "Check CSS Animations with 40 questions.",
+      "summary": "freeCodeCamp – CSS Animations Quiz tests CSS Animations through 40 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Libraries and Frameworks Quiz",
+      "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-css-libraries-and-frameworks/quiz-css-libraries-and-frameworks",
+      "description": "Check CSS Libraries and Frameworks with 10 questions.",
+      "summary": "freeCodeCamp – CSS Libraries and Frameworks Quiz tests CSS Libraries and Frameworks through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – NodeJS Intro Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-node-js-intro/quiz-node-js-intro",
+      "description": "Check NodeJS Intro with 10 questions.",
+      "summary": "freeCodeCamp – NodeJS Intro Quiz tests NodeJS Intro through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – NodeJS Core Modules Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-node-js-core-modules/quiz-node-js-core-modules",
+      "description": "Check NodeJS Core Modules with 20 questions.",
+      "summary": "freeCodeCamp – NodeJS Core Modules Quiz tests NodeJS Core Modules through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – NPM Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-npm/quiz-npm",
+      "description": "Check NPM with 20 questions.",
+      "summary": "freeCodeCamp – NPM Quiz tests NPM through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – HTTP and the Web Standards Model Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-http-and-the-web-standards-model/quiz-http-and-the-web-standards-model",
+      "description": "Check HTTP and the Web Standards Model with 20 questions.",
+      "summary": "freeCodeCamp – HTTP and the Web Standards Model Quiz tests HTTP and the Web Standards Model through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Introduction to Express Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-introduction-to-express/quiz-introduction-to-express",
+      "description": "Check Introduction to Express with 20 questions.",
+      "summary": "freeCodeCamp – Introduction to Express Quiz tests Introduction to Express through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Express Middleware Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-express-middleware/quiz-express-middleware",
+      "description": "Check Express Middleware with 20 questions.",
+      "summary": "freeCodeCamp – Express Middleware Quiz tests Express Middleware through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – REST API and Web Services Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-rest-api-and-web-services/quiz-rest-api-and-web-services",
+      "description": "Check REST API and Web Services with 10 questions.",
+      "summary": "freeCodeCamp – REST API and Web Services Quiz tests REST API and Web Services through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Error Handling in Express Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-error-handling-in-express/quiz-error-handling-in-express",
+      "description": "Check Error Handling in Express with 20 questions.",
+      "summary": "freeCodeCamp – Error Handling in Express Quiz tests Error Handling in Express through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – WebSockets Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-websockets/quiz-websockets",
+      "description": "Check WebSockets with 20 questions.",
+      "summary": "freeCodeCamp – WebSockets Quiz tests WebSockets through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Security and Privacy Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-security-and-privacy/quiz-security-and-privacy",
+      "description": "Check Security and Privacy with 20 questions.",
+      "summary": "freeCodeCamp – Security and Privacy Quiz tests Security and Privacy through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Authentication and Authorization Quiz",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-authentication-and-authorization/quiz-authentication-and-authorization",
+      "description": "Check Authentication and Authorization with 20 questions.",
+      "summary": "freeCodeCamp – Authentication and Authorization Quiz tests Authentication and Authorization through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: Tutorial Quizzes",
+      "url": "https://sqlzoo.net/wiki/Tutorial_Quizzes",
+      "description": "Practice Tutorial Quizzes with guided SQL tasks and example data.",
+      "summary": "Practice Tutorial Quizzes with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: BBC QUIZ",
+      "url": "https://sqlzoo.net/wiki/BBC_QUIZ",
+      "description": "Practice BBC QUIZ with guided SQL tasks and example data.",
+      "summary": "Practice BBC QUIZ with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: Nobel Quiz",
+      "url": "https://sqlzoo.net/wiki/Nobel_Quiz",
+      "description": "Practice Nobel Quiz with guided SQL tasks and example data.",
+      "summary": "Practice Nobel Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: Nested SELECT Quiz",
+      "url": "https://sqlzoo.net/wiki/Nested_SELECT_Quiz",
+      "description": "Practice Nested SELECT Quiz with guided SQL tasks and example data.",
+      "summary": "Practice Nested SELECT Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: SUM and COUNT Quiz",
+      "url": "https://sqlzoo.net/wiki/SUM_and_COUNT_Quiz",
+      "description": "Practice SUM and COUNT Quiz with guided SQL tasks and example data.",
+      "summary": "Practice SUM and COUNT Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: JOIN Quiz",
+      "url": "https://sqlzoo.net/wiki/JOIN_Quiz",
+      "description": "Practice JOIN Quiz with guided SQL tasks and example data.",
+      "summary": "Practice JOIN Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: JOIN Quiz 2",
+      "url": "https://sqlzoo.net/wiki/JOIN_Quiz_2",
+      "description": "Practice JOIN Quiz 2 with guided SQL tasks and example data.",
+      "summary": "Practice JOIN Quiz 2 with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: Using Null Quiz",
+      "url": "https://sqlzoo.net/wiki/Using_Null_Quiz",
+      "description": "Practice Using Null Quiz with guided SQL tasks and example data.",
+      "summary": "Practice Using Null Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo: Self join Quiz",
+      "url": "https://sqlzoo.net/wiki/Self_join_Quiz",
+      "description": "Practice Self join Quiz with guided SQL tasks and example data.",
+      "summary": "Practice Self join Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
+      "price": "free"
+    },
+    {
+      "name": "JavaScript MCQs (Free Online JavaScript Quiz Test)",
+      "url": "https://www.wscubetech.com/resources/javascript/quiz",
+      "description": "Test your JavaScript knowledge with our free online JS MCQ quiz. Improve your coding skills and level up with our comprehensive JavaScript quiz. Test now!.",
+      "summary": "Test your JavaScript knowledge with our free online JS MCQ quiz. Improve your coding skills and level up with our comprehensive JavaScript quiz. Test now!. The page provides a written question set for reviewing the subject after studying the material.",
+      "price": "free"
     }
   ]
 }

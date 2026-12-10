@@ -1649,6 +1649,1581 @@
       "description": "Guided Google Cloud lab. Using Notebooks with Google Cloud Dataflow.",
       "summary": "Google Codelabs – Using Notebooks with Google Cloud Dataflow is a practical lab with steps such as “What you will run as part of this” and “Getting set up”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Build a Slackbot",
+      "url": "https://developers.cloudflare.com/workers/tutorials/build-a-slackbot/",
+      "description": "Follow Cloudflare Developer Docs’ hands-on steps to build a Slackbot.",
+      "summary": "Follow Cloudflare Developer Docs’ hands-on steps to build a Slackbot. The walkthrough includes steps to configure a Slack application and configure your GitHub Webhooks. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Send Emails With Postmark",
+      "url": "https://developers.cloudflare.com/workers/tutorials/send-emails-with-postmark/",
+      "description": "Practice Send Emails With Postmark in a guided exercise from Cloudflare Developer Docs.",
+      "summary": "Practice Send Emails With Postmark in a guided exercise from Cloudflare Developer Docs. The walkthrough includes steps to create a Worker project. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Send Emails With Resend",
+      "url": "https://developers.cloudflare.com/workers/tutorials/send-emails-with-resend/",
+      "description": "Practice Send Emails With Resend in a guided exercise from Cloudflare Developer Docs.",
+      "summary": "Practice Send Emails With Resend in a guided exercise from Cloudflare Developer Docs. The walkthrough includes steps to create a Worker project. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Securely access and upload assets with Cloudflare R2",
+      "url": "https://developers.cloudflare.com/workers/tutorials/upload-assets-with-r2/",
+      "description": "Practice Securely access and upload assets with Cloudflare R2 in a guided exercise from Cloudflare Developer Docs.",
+      "summary": "Practice Securely access and upload assets with Cloudflare R2 in a guided exercise from Cloudflare Developer Docs. The walkthrough includes steps to create a Worker application and create an R2 bucket. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Connect to and query your Turso database using Workers",
+      "url": "https://developers.cloudflare.com/workers/tutorials/connect-to-turso-using-workers/",
+      "description": "Follow Cloudflare Developer Docs’ hands-on steps to connect to and query your Turso database using Workers.",
+      "summary": "Follow Cloudflare Developer Docs’ hands-on steps to connect to and query your Turso database using Workers. The walkthrough includes steps to install the Turso CLI and create and populate a database. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Build an API for your front end using Pages Functions",
+      "url": "https://developers.cloudflare.com/pages/tutorials/build-an-api-with-pages-functions/",
+      "description": "Follow Cloudflare Developer Docs’ hands-on steps to build an API for your front end using Pages Functions.",
+      "summary": "Follow Cloudflare Developer Docs’ hands-on steps to build an API for your front end using Pages Functions. The walkthrough includes steps to create a new React project and set up your React project. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Deploy to Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/deploy-container",
+      "description": "Practice Quickstart: Deploy to Cloud Run in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Deploy to Cloud Run in a guided exercise from Google Cloud. The walkthrough includes steps to deploying the sample container. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Deploy to Cloud Run from a Git repository",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/deploy-continuously",
+      "description": "Practice Quickstart: Deploy to Cloud Run from a Git repository in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Deploy to Cloud Run from a Git repository in a guided exercise from Google Cloud. The walkthrough includes steps to create a repository from template and deploy from the repository. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Quickstart: Deploy a Cloud Run function using the Google Cloud console",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/functions/deploy-functions-console",
+      "description": "Practice Quickstart: Deploy a Cloud Run function using the Google Cloud console in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Deploy a Cloud Run function using the Google Cloud console in a guided exercise from Google Cloud. The walkthrough includes steps to deploy the function. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Create a Cloud Run Instance",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/instances/create-instance",
+      "description": "Practice Quickstart: Create a Cloud Run Instance in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Create a Cloud Run Instance in a guided exercise from Google Cloud. The walkthrough includes steps to create an instance. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Build and deploy a Node.js web app to Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-nodejs-service",
+      "description": "Practice Quickstart: Build and deploy a Node.js web app to Cloud Run in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Build and deploy a Node.js web app to Cloud Run in a guided exercise from Google Cloud. The walkthrough includes steps to deploy to Cloud Run from source. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Build and deploy a Angular SSR web app to Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/frameworks/deploy-angular-ssr-service",
+      "description": "Practice Quickstart: Build and deploy a Angular SSR web app to Cloud Run in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Build and deploy a Angular SSR web app to Cloud Run in a guided exercise from Google Cloud. The walkthrough includes steps to deploy to Cloud Run from source. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Build and deploy a SvelteKit web app to Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/frameworks/deploy-sveltekit-service",
+      "description": "Practice Quickstart: Build and deploy a SvelteKit web app to Cloud Run in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Build and deploy a SvelteKit web app to Cloud Run in a guided exercise from Google Cloud. The walkthrough includes steps to deploy to Cloud Run from source. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Build and deploy a Python (LangChain) web app to Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-langchain-service",
+      "description": "Practice Quickstart: Build and deploy a Python (LangChain) web app to Cloud Run in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Build and deploy a Python (LangChain) web app to Cloud Run in a guided exercise from Google Cloud. The walkthrough includes steps to deploy to Cloud Run from source and test your Cloud Run service. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Build and deploy a Python (smolagents) web app to Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-smolagents-service",
+      "description": "Practice Quickstart: Build and deploy a Python (smolagents) web app to Cloud Run in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Build and deploy a Python (smolagents) web app to Cloud Run in a guided exercise from Google Cloud. The walkthrough includes steps to deploy to Cloud Run from source and test your Cloud Run service. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Build and deploy a Python (Streamlit) web app to Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-streamlit-service",
+      "description": "Practice Quickstart: Build and deploy a Python (Streamlit) web app to Cloud Run in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Build and deploy a Python (Streamlit) web app to Cloud Run in a guided exercise from Google Cloud. The walkthrough includes steps to deploy to Cloud Run from source. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Quickstart: Build and deploy an AI agent to Cloud Run using the Agent Development Kit (ADK)",
+      "url": "https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-adk-service",
+      "description": "Practice Quickstart: Build and deploy an AI agent to Cloud Run using the Agent Development Kit (ADK) in a guided exercise from Google Cloud.",
+      "summary": "Practice Quickstart: Build and deploy an AI agent to Cloud Run using the Agent Development Kit (ADK) in a guided exercise from Google Cloud. The walkthrough includes steps to deploy to Cloud Run from source. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Create a Cloud Run function that uses BigQuery to submit a query and return results.",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/function-returns-bigquery-query",
+      "description": "Follow Google Cloud’s hands-on steps to create a Cloud Run function that uses BigQuery to submit a query and return results.",
+      "summary": "Follow Google Cloud’s hands-on steps to create a Cloud Run function that uses BigQuery to submit a query and return results. The walkthrough includes steps to deploy the function and test the function. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Create a Cloud Run function that returns Spanner results",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/function-sends-query-to-spanner-database",
+      "description": "Follow Google Cloud’s hands-on steps to create a Cloud Run function that returns Spanner results.",
+      "summary": "Follow Google Cloud’s hands-on steps to create a Cloud Run function that returns Spanner results. The walkthrough includes steps to deploy the function. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Building a WebSocket Chat service for Cloud Run tutorial",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/websockets",
+      "description": "Practice Building a WebSocket Chat service for Cloud Run tutorial in a guided exercise from Google Cloud.",
+      "summary": "Practice Building a WebSocket Chat service for Cloud Run tutorial in a guided exercise from Google Cloud. The walkthrough includes steps to set up gcloud defaults. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Using Workflows to connect services",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/workflows",
+      "description": "Practice Using Workflows to connect services in a guided exercise from Google Cloud.",
+      "summary": "Practice Using Workflows to connect services in a guided exercise from Google Cloud. The walkthrough includes steps to deploy the first Cloud Run functions and deploy the second Cloud Run functions. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Use Pub/Sub with Cloud Run tutorial",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/pubsub",
+      "description": "Follow Google Cloud’s hands-on steps to use Pub/Sub with Cloud Run tutorial.",
+      "summary": "Follow Google Cloud’s hands-on steps to use Pub/Sub with Cloud Run tutorial. The walkthrough includes steps to set up gcloud defaults and create an Artifact Registry standard repository. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Trigger functions from Pub/Sub using Eventarc",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/pubsub-eventdriven",
+      "description": "Practice Trigger functions from Pub/Sub using Eventarc in a guided exercise from Google Cloud.",
+      "summary": "Practice Trigger functions from Pub/Sub using Eventarc in a guided exercise from Google Cloud. The walkthrough includes steps to deploy an event-driven function and create an Eventarc trigger. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Process images from Cloud Storage tutorial",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/image-processing",
+      "description": "Practice Process images from Cloud Storage tutorial in a guided exercise from Google Cloud.",
+      "summary": "Practice Process images from Cloud Storage tutorial in a guided exercise from Google Cloud. The walkthrough includes steps to create an Artifact Registry standard repository and set up Cloud Storage buckets. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Use Eventarc to receive events from Cloud Storage",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/eventarc",
+      "description": "Follow Google Cloud’s hands-on steps to use Eventarc to receive events from Cloud Storage.",
+      "summary": "Follow Google Cloud’s hands-on steps to use Eventarc to receive events from Cloud Storage. The walkthrough includes steps to create an Artifact Registry standard repository and create a Cloud Storage bucket. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Trigger functions from Cloud Storage using Eventarc",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/trigger-functions-storage",
+      "description": "Practice Trigger functions from Cloud Storage using Eventarc in a guided exercise from Google Cloud.",
+      "summary": "Practice Trigger functions from Cloud Storage using Eventarc in a guided exercise from Google Cloud. The walkthrough includes steps to create a Cloud Storage bucket and deploy an event-driven function. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – gcloud command line inside a Cloud Run service tutorial",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/gcloud",
+      "description": "Practice gcloud command line inside a Cloud Run service tutorial in a guided exercise from Google Cloud.",
+      "summary": "Practice gcloud command line inside a Cloud Run service tutorial in a guided exercise from Google Cloud. The walkthrough includes steps to set up gcloud defaults and create an Artifact Registry standard repository. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Secure Cloud Run services tutorial",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/secure-services",
+      "description": "Practice Secure Cloud Run services tutorial in a guided exercise from Google Cloud.",
+      "summary": "Practice Secure Cloud Run services tutorial in a guided exercise from Google Cloud. The walkthrough includes steps to set up gcloud CLI defaults and try out the private Markdown rendering service. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Run and scale self-hosted GitHub runners on Cloud Run worker pools",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/github-runner",
+      "description": "Follow Google Cloud’s hands-on steps to run and scale self-hosted GitHub runners on Cloud Run worker pools.",
+      "summary": "Follow Google Cloud’s hands-on steps to run and scale self-hosted GitHub runners on Cloud Run worker pools. The walkthrough includes steps to create a custom service account and create access token. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Autoscale worker pools based on Prometheus metrics",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/autoscale-workerpools-prometheus",
+      "description": "Practice Autoscale worker pools based on Prometheus metrics in a guided exercise from Google Cloud.",
+      "summary": "Practice Autoscale worker pools based on Prometheus metrics in a guided exercise from Google Cloud. The walkthrough includes steps to create custom service accounts and deploy a Cloud Run worker pool. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Autoscale worker pools based on the Pub/Sub queue volume",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/autoscale-workerpools-pubsub",
+      "description": "Practice Autoscale worker pools based on the Pub/Sub queue volume in a guided exercise from Google Cloud.",
+      "summary": "Practice Autoscale worker pools based on the Pub/Sub queue volume in a guided exercise from Google Cloud. The walkthrough includes steps to create a Pub/Sub topic and subscription and create custom service accounts. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Register private IP addresses for worker pools using Cloud DNS",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/worker-pool-private-ip-dns",
+      "description": "Practice Register private IP addresses for worker pools using Cloud DNS in a guided exercise from Google Cloud.",
+      "summary": "Practice Register private IP addresses for worker pools using Cloud DNS in a guided exercise from Google Cloud. The walkthrough includes steps to create a custom service account and create a Cloud DNS zone. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Build and deploy a remote MCP server on Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/deploy-remote-mcp-server",
+      "description": "Follow Google Cloud’s hands-on steps to build and deploy a remote MCP server on Cloud Run.",
+      "summary": "Follow Google Cloud’s hands-on steps to build and deploy a remote MCP server on Cloud Run. The walkthrough includes steps to create an MCP server for math operations and deploy to Cloud Run. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Run LLM inference on GPUs with Gemma 4 and Ollama",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/gpu-gemma-with-ollama",
+      "description": "Follow Google Cloud’s hands-on steps to run LLM inference on GPUs with Gemma 4 and Ollama.",
+      "summary": "Follow Google Cloud’s hands-on steps to run LLM inference on GPUs with Gemma 4 and Ollama. The walkthrough includes steps to deploy the Ollama service for LLM inference and test the deployed Ollama service with curl. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Design resilient long-running GPU jobs",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/long-running-gpu-jobs",
+      "description": "Practice Design resilient long-running GPU jobs in a guided exercise from Google Cloud.",
+      "summary": "Practice Design resilient long-running GPU jobs in a guided exercise from Google Cloud. The walkthrough includes steps to create the application code and create a Cloud Storage bucket for checkpoints. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – GPU-accelerated video transcoding with FFmpeg on Cloud Run jobs",
+      "url": "https://docs.cloud.google.com/run/docs/tutorials/video-encoding",
+      "description": "Practice GPU-accelerated video transcoding with FFmpeg on Cloud Run jobs in a guided exercise from Google Cloud.",
+      "summary": "Practice GPU-accelerated video transcoding with FFmpeg on Cloud Run jobs in a guided exercise from Google Cloud. The walkthrough includes steps to create Cloud Storage buckets and deploy a Cloud Run job. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Processing Landsat satellite images with GPUs",
+      "url": "https://docs.cloud.google.com/dataflow/docs/tutorials/satellite-images-gpus",
+      "description": "Practice Processing Landsat satellite images with GPUs in a guided exercise from Google Cloud.",
+      "summary": "Practice Processing Landsat satellite images with GPUs in a guided exercise from Google Cloud. The walkthrough includes steps to set up cross-bucket replication and configure Artifact Registry. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Run an LLM in a streaming pipeline",
+      "url": "https://docs.cloud.google.com/dataflow/docs/tutorials/streaming-llm",
+      "description": "Follow Google Cloud’s hands-on steps to run an LLM in a streaming pipeline.",
+      "summary": "Follow Google Cloud’s hands-on steps to run an LLM in a streaming pipeline. The walkthrough includes steps to create the Google Cloud resources and create a Cloud Storage bucket. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Create an ecommerce streaming pipeline",
+      "url": "https://docs.cloud.google.com/dataflow/docs/tutorials/ecommerce-retail-pipeline",
+      "description": "Follow Google Cloud’s hands-on steps to create an ecommerce streaming pipeline.",
+      "summary": "Follow Google Cloud’s hands-on steps to create an ecommerce streaming pipeline. The walkthrough includes steps to create the example sources and sinks and create a Cloud Storage bucket. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Java task patterns",
+      "url": "https://docs.cloud.google.com/dataflow/docs/tutorials/ecommerce-java",
+      "description": "Practice Java task patterns in a guided exercise from Google Cloud.",
+      "summary": "Practice Java task patterns in a guided exercise from Google Cloud. The walkthrough includes steps to use Apache Beam schemas to work with structured data and use JsonToRow to convert JSON data. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud – Stream from Pub/Sub to BigQuery",
+      "url": "https://docs.cloud.google.com/dataflow/docs/tutorials/dataflow-stream-to-bigquery",
+      "description": "Practice Stream from Pub/Sub to BigQuery in a guided exercise from Google Cloud.",
+      "summary": "Practice Stream from Pub/Sub to BigQuery in a guided exercise from Google Cloud. The walkthrough includes steps to create a Cloud Storage bucket and create a Pub/Sub topic and subscription. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Designing resilient systems",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/robustsystems",
+      "description": "Practice Designing resilient systems in a guided exercise from Google Cloud.",
+      "summary": "Practice Designing resilient systems in a guided exercise from Google Cloud. The walkthrough includes steps to use live migration and use zone-specific internal DNS names. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud – Configure apps to use SSH",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/service-account-ssh",
+      "description": "Follow Google Cloud’s hands-on steps to configure apps to use SSH.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure apps to use SSH. The walkthrough includes steps to set up an SSH app. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Migrate an existing workload to a stateful managed instance group",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/migrate-workload-to-stateful-mig",
+      "description": "Follow Google Cloud’s hands-on steps to migrate an existing workload to a stateful managed instance group.",
+      "summary": "Follow Google Cloud’s hands-on steps to migrate an existing workload to a stateful managed instance group. The walkthrough includes steps to create a custom image and create an instance template. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud – Running a basic Apache web server",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/basic-webserver-apache",
+      "description": "Practice Running a basic Apache web server in a guided exercise from Google Cloud.",
+      "summary": "Practice Running a basic Apache web server in a guided exercise from Google Cloud. The walkthrough includes steps to try it for yourself. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Use Google Cloud NetApp Volumes file storage to configure a SQL Server failover cluster instance",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/creating-sql-server-instance-using-netapp",
+      "description": "Follow Google Cloud’s hands-on steps to use Google Cloud NetApp Volumes file storage to configure a SQL Server failover cluster instance.",
+      "summary": "Follow Google Cloud’s hands-on steps to use Google Cloud NetApp Volumes file storage to configure a SQL Server failover cluster instance. The walkthrough includes steps to create SMB on NetApp Volumes for SQL Server and create firewall rules. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Use Google Cloud NetApp Volumes block storage to configure a SQL Server Always On availability groups",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/configuring-sql-server-ag-netapp-volumes-iscsi",
+      "description": "Follow Google Cloud’s hands-on steps to use Google Cloud NetApp Volumes block storage to configure a SQL Server Always On availability groups.",
+      "summary": "Follow Google Cloud’s hands-on steps to use Google Cloud NetApp Volumes block storage to configure a SQL Server Always On availability groups. The walkthrough includes steps to configure domain accounts and create Compute Engine VMs for SQL Server. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Set up a SQL Server cluster on Linux with Always On availability groups and Pacemaker",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/high-availability-linux-pacemaker",
+      "description": "Follow Google Cloud’s hands-on steps to set up a SQL Server cluster on Linux with Always On availability groups and Pacemaker.",
+      "summary": "Follow Google Cloud’s hands-on steps to set up a SQL Server cluster on Linux with Always On availability groups and Pacemaker. The walkthrough includes steps to install and configure SQL Server and connect to SQL Server. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Migrate SQL Server database from AWS EC2 to Compute Engine",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/migrating-aws-sql-server-to-compute-engine",
+      "description": "Follow Google Cloud’s hands-on steps to migrate SQL Server database from AWS EC2 to Compute Engine.",
+      "summary": "Follow Google Cloud’s hands-on steps to migrate SQL Server database from AWS EC2 to Compute Engine. The walkthrough includes steps to create a SQL Server instance on Compute Engine and configure and connect to your SQL Server VM. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Load testing SQL Server using HammerDB",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/load-testing-sql-server-hammerdb",
+      "description": "Practice Load testing SQL Server using HammerDB in a guided exercise from Google Cloud.",
+      "summary": "Practice Load testing SQL Server using HammerDB in a guided exercise from Google Cloud. The walkthrough includes steps to installing HammerDB and installing the software. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Performing an in-place upgrade of Windows Server",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/performing-in-place-upgrade-windows-server",
+      "description": "Practice Performing an in-place upgrade of Windows Server in a guided exercise from Google Cloud.",
+      "summary": "Practice Performing an in-place upgrade of Windows Server in a guided exercise from Google Cloud. The walkthrough includes steps to installation media and create a snapshot. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Running Windows Server Failover Clustering",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/running-windows-server-failover-clustering",
+      "description": "Practice Running Windows Server Failover Clustering in a guided exercise from Google Cloud.",
+      "summary": "Practice Running Windows Server Failover Clustering in a guided exercise from Google Cloud. The walkthrough includes steps to create firewall rules and create the first cluster-node server. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Running TensorFlow inference workloads with TensorRT5 and NVIDIA T4 GPU",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/ml-inference-t4",
+      "description": "Practice Running TensorFlow inference workloads with TensorRT5 and NVIDIA T4 GPU in a guided exercise from Google Cloud.",
+      "summary": "Practice Running TensorFlow inference workloads with TensorRT5 and NVIDIA T4 GPU in a guided exercise from Google Cloud. The walkthrough includes steps to running the inference speed test and create the cluster. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Set up cross-region load balancing for Microsoft IIS web servers",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/http-load-balancing-iis",
+      "description": "Follow Google Cloud’s hands-on steps to set up cross-region load balancing for Microsoft IIS web servers.",
+      "summary": "Follow Google Cloud’s hands-on steps to set up cross-region load balancing for Microsoft IIS web servers. The walkthrough includes steps to set up your backend instances and create and configure a Compute Engine instance. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Using autohealing for highly available apps",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/high-availability-autohealing",
+      "description": "Practice Using autohealing for highly available apps in a guided exercise from Google Cloud.",
+      "summary": "Practice Using autohealing for highly available apps in a guided exercise from Google Cloud. The walkthrough includes steps to create the health check and set up the web service. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Using load balancing for highly available applications",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/high-availability-load-balancing",
+      "description": "Practice Using load balancing for highly available applications in a guided exercise from Google Cloud.",
+      "summary": "Practice Using load balancing for highly available applications in a guided exercise from Google Cloud. The walkthrough includes steps to create a VPC network and create a firewall rule. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Using autoscaling for highly scalable applications",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/high-scalability-autoscaling",
+      "description": "Practice Using autoscaling for highly scalable applications in a guided exercise from Google Cloud.",
+      "summary": "Practice Using autoscaling for highly scalable applications in a guided exercise from Google Cloud. The walkthrough includes steps to create a firewall rule and create an instance template. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud – Globally autoscaling a web service on Compute Engine",
+      "url": "https://docs.cloud.google.com/compute/docs/tutorials/globally-autoscaling-a-web-service-on-compute-engine",
+      "description": "Practice Globally autoscaling a web service on Compute Engine in a guided exercise from Google Cloud.",
+      "summary": "Practice Globally autoscaling a web service on Compute Engine in a guided exercise from Google Cloud. The walkthrough includes steps to set up the web service and create the instance groups. Use the resulting configuration or output to check your work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn Path – Migrate application workloads and data to Azure",
+      "url": "https://learn.microsoft.com/en-us/training/paths/migrate-application-workloads-data-azure/",
+      "description": "Study Migrate application workloads and data to Azure with 3 connected modules on Microsoft Learn.",
+      "summary": "Study Migrate application workloads and data to Azure with 3 connected modules on Microsoft Learn. The learning path includes sections to prepare on-premises workloads for migration to Azure, migrate on-premises workloads to Azure, migrate SQL Server workloads to Azure SQL Database. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Migrate SQL Server workloads to Azure SQL",
+      "url": "https://learn.microsoft.com/en-us/training/paths/migrate-sql-workloads-azure/",
+      "description": "Study Migrate SQL Server workloads to Azure SQL with 8 connected modules on Microsoft Learn.",
+      "summary": "Study Migrate SQL Server workloads to Azure SQL with 8 connected modules on Microsoft Learn. The learning path includes sections to design a SQL Server migration strategy, assess SQL Server databases for migration to Azure SQL, deploy IaaS solutions with Azure SQL. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn Path – Introduction to cloud infrastructure: Apply Azure skills in guided projects",
+      "url": "https://learn.microsoft.com/en-us/training/paths/introduction-cloud-infrastructure-apply-azure-skills-guided-projects/",
+      "description": "Study Introduction to cloud infrastructure: Apply Azure skills in guided projects with 8 connected modules on Microsoft Learn.",
+      "summary": "Study Introduction to cloud infrastructure: Apply Azure skills in guided projects with 8 connected modules on Microsoft Learn. The learning path includes sections to guided project: Deploy a static website with Azure Blob Storage, guided project: Organize and protect resources with tags and locks, guided Project: Build a simple website endpoint with Azure Functions. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Build machine learning solutions using Azure Databricks",
+      "url": "https://learn.microsoft.com/en-us/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+      "description": "Study Build machine learning solutions using Azure Databricks with 8 connected modules on Microsoft Learn.",
+      "summary": "Study Build machine learning solutions using Azure Databricks with 8 connected modules on Microsoft Learn. The learning path includes sections to explore Azure Databricks, use Apache Spark in Azure Databricks, train a machine learning model in Azure Databricks. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – AZ-400: Manage infrastructure as code using Azure and DSC",
+      "url": "https://learn.microsoft.com/en-us/training/paths/az-400-manage-infrastructure-as-code-using-azure/",
+      "description": "Study AZ-400: Manage infrastructure as code using Azure and DSC with 6 connected modules on Microsoft Learn.",
+      "summary": "Study AZ-400: Manage infrastructure as code using Azure and DSC with 6 connected modules on Microsoft Learn. The learning path includes sections to explore Infrastructure as Code and configuration management, create Azure Resources by using Azure Resource Manager templates, create Azure Resources Using Azure CLI. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Build AI Apps with Azure Database for PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/training/paths/build-ai-apps-azure-database-postgresql/",
+      "description": "Study Build AI Apps with Azure Database for PostgreSQL with 6 connected modules on Microsoft Learn.",
+      "summary": "Study Build AI Apps with Azure Database for PostgreSQL with 6 connected modules on Microsoft Learn. The learning path includes sections to get started with generative AI in Azure Database for PostgreSQL, enable semantic search in Azure Database for PostgreSQL, build RAG applications with Azure Database for PostgreSQL. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Build mixed reality digital twins with Azure Digital Twins and Unity",
+      "url": "https://learn.microsoft.com/en-us/training/paths/build-mixed-reality-azure-digital-twins-unity/",
+      "description": "Study Build mixed reality digital twins with Azure Digital Twins and Unity with 4 connected modules on Microsoft Learn.",
+      "summary": "Study Build mixed reality digital twins with Azure Digital Twins and Unity with 4 connected modules on Microsoft Learn. The learning path includes sections to set up a mixed reality project for Azure Digital Twins in Unity, build a 3D Scene for mixed reality in Unity, configure 3D assets for mixed reality in Unity. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Migrate ASP.NET Apps to Azure",
+      "url": "https://learn.microsoft.com/en-us/training/paths/migrate-dotnet-apps-azure/",
+      "description": "Study Migrate ASP.NET Apps to Azure with 2 connected modules on Microsoft Learn.",
+      "summary": "Study Migrate ASP.NET Apps to Azure with 2 connected modules on Microsoft Learn. The learning path includes sections to host a web application with Azure App Service, migrate SQL Server workloads to Azure SQL Database. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Configure and migrate to Azure Database for PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-learn-azure-database-for-postgresql/",
+      "description": "Study Configure and migrate to Azure Database for PostgreSQL with 10 connected modules on Microsoft Learn.",
+      "summary": "Study Configure and migrate to Azure Database for PostgreSQL with 10 connected modules on Microsoft Learn. The learning path includes sections to explore PostgreSQL architecture, understand client-server communication in PostgreSQL, understand PostgreSQL query processing. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Execute queries and build a Generative AI application with Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/paths/execute-queries-azure-cosmos-db-sql-api/",
+      "description": "Study Execute queries and build a Generative AI application with Azure Cosmos DB with 3 connected modules on Microsoft Learn.",
+      "summary": "Study Execute queries and build a Generative AI application with Azure Cosmos DB with 3 connected modules on Microsoft Learn. The learning path includes sections to query the Azure Cosmos DB for NoSQL, author complex queries with the Azure Cosmos DB for NoSQL, build Generative AI applications with Azure Cosmos DB. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Build mission-critical workloads on Azure",
+      "url": "https://learn.microsoft.com/en-us/training/paths/build-mission-critical-workloads/",
+      "description": "Study Build mission-critical workloads on Azure with 3 connected modules on Microsoft Learn.",
+      "summary": "Study Build mission-critical workloads on Azure with 3 connected modules on Microsoft Learn. The learning path includes sections to challenge Project - Design a mission-critical web application, design a health model for your mission-critical workload, continuously validate and test mission-critical workloads. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Build an AI copilot with vCore-based Azure Cosmos DB for MongoDB and Azure OpenAI",
+      "url": "https://learn.microsoft.com/en-us/training/paths/build-ai-copilot-vcore-based-azure-cosmos-db-mongodb-azure-openai/",
+      "description": "Study Build an AI copilot with vCore-based Azure Cosmos DB for MongoDB and Azure OpenAI with 4 connected modules on Microsoft Learn.",
+      "summary": "Study Build an AI copilot with vCore-based Azure Cosmos DB for MongoDB and Azure OpenAI with 4 connected modules on Microsoft Learn. The learning path includes sections to implement vCore-based Azure Cosmos DB for MongoDB, migrate to vCore-based Azure Cosmos DB for MongoDB, manage a vCore-based Azure Cosmos DB for MongoDB cluster. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Google Skills – Build Infrastructure with Terraform on Google Cloud",
+      "url": "https://www.skills.google/course_templates/636",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Build Infrastructure with Terraform on Google Cloud.",
+      "summary": "Google Skills – Build Infrastructure with Terraform on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Build Serverless Applications with Cloud Run Functions",
+      "url": "https://www.skills.google/course_templates/696",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Build Serverless Applications with Cloud Run Functions.",
+      "summary": "Google Skills – Build Serverless Applications with Cloud Run Functions provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Deploy and Manage Applications on Google App Engine",
+      "url": "https://www.skills.google/course_templates/671",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Deploy and Manage Applications on Google App Engine.",
+      "summary": "Google Skills – Deploy and Manage Applications on Google App Engine provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Use APIs to Work with Cloud Storage",
+      "url": "https://www.skills.google/course_templates/755",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Use APIs to Work with Cloud Storage.",
+      "summary": "Google Skills – Use APIs to Work with Cloud Storage provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Develop Serverless Applications on Cloud Run",
+      "url": "https://www.skills.google/course_templates/741",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Develop Serverless Applications on Cloud Run.",
+      "summary": "Google Skills – Develop Serverless Applications on Cloud Run provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Monitor and Log with Google Cloud Observability",
+      "url": "https://www.skills.google/course_templates/749",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Monitor and Log with Google Cloud Observability.",
+      "summary": "Google Skills – Monitor and Log with Google Cloud Observability provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Logging and Monitoring in Google Cloud",
+      "url": "https://www.skills.google/course_templates/99",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Logging and Monitoring in Google Cloud.",
+      "summary": "Google Skills – Logging and Monitoring in Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Set Up an App Dev Environment on Google Cloud",
+      "url": "https://www.skills.google/course_templates/637",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Set Up an App Dev Environment on Google Cloud.",
+      "summary": "Google Skills – Set Up an App Dev Environment on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Monitoring in Google Cloud",
+      "url": "https://www.skills.google/course_templates/747",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Monitoring in Google Cloud.",
+      "summary": "Google Skills – Monitoring in Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Create and Manage Cloud SQL for PostgreSQL Instances",
+      "url": "https://www.skills.google/course_templates/652",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Create and Manage Cloud SQL for PostgreSQL Instances.",
+      "summary": "Google Skills – Create and Manage Cloud SQL for PostgreSQL Instances provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Create and Manage AlloyDB Instances",
+      "url": "https://www.skills.google/course_templates/642",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Create and Manage AlloyDB Instances.",
+      "summary": "Google Skills – Create and Manage AlloyDB Instances provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Smart Analytics, Machine Learning, and AI on Google Cloud",
+      "url": "https://www.skills.google/course_templates/55",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Smart Analytics, Machine Learning, and AI on Google Cloud.",
+      "summary": "Google Skills – Smart Analytics, Machine Learning, and AI on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Cloud Engineering",
+      "url": "https://www.skills.google/course_templates/695",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Cloud Engineering.",
+      "summary": "Google Skills – Cloud Engineering provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Google Workspace Essentials",
+      "url": "https://www.skills.google/course_templates/779",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Google Workspace Essentials.",
+      "summary": "Google Skills – Google Workspace Essentials provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Build Batch Data Pipelines on Google Cloud",
+      "url": "https://www.skills.google/course_templates/53",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Build Batch Data Pipelines on Google Cloud.",
+      "summary": "Google Skills – Build Batch Data Pipelines on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Building Applications with Eventarc on Google Cloud",
+      "url": "https://www.skills.google/course_templates/531",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Building Applications with Eventarc on Google Cloud.",
+      "summary": "Google Skills – Building Applications with Eventarc on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Build Streaming Data Pipelines on Google Cloud",
+      "url": "https://www.skills.google/course_templates/52",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Build Streaming Data Pipelines on Google Cloud.",
+      "summary": "Google Skills – Build Streaming Data Pipelines on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Securing your Network with Cloud Armor",
+      "url": "https://www.skills.google/course_templates/785",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Securing your Network with Cloud Armor.",
+      "summary": "Google Skills – Securing your Network with Cloud Armor provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Serverless Database Responsibility and Resiliency",
+      "url": "https://www.skills.google/course_templates/1916",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Serverless Database Responsibility and Resiliency.",
+      "summary": "Google Skills – Serverless Database Responsibility and Resiliency provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Database Scaling, Offloading, and Read Pools",
+      "url": "https://www.skills.google/course_templates/1926",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Database Scaling, Offloading, and Read Pools.",
+      "summary": "Google Skills – Database Scaling, Offloading, and Read Pools provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Detect, Respond, and Recover from Cloud Cybersecurity Attacks",
+      "url": "https://www.skills.google/course_templates/1303",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Detect, Respond, and Recover from Cloud Cybersecurity Attacks.",
+      "summary": "Google Skills – Detect, Respond, and Recover from Cloud Cybersecurity Attacks provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Migrating MySQL data to Cloud SQL using Database Migration Service",
+      "url": "https://www.skills.google/course_templates/758",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Migrating MySQL data to Cloud SQL using Database Migration Service.",
+      "summary": "Google Skills – Migrating MySQL data to Cloud SQL using Database Migration Service provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Migrate MySQL Data to Cloud SQL Using Database Migration Service",
+      "url": "https://www.skills.google/course_templates/629",
+      "description": "Practical learning resource for cloud infrastructure and deployment. Migrate MySQL Data to Cloud SQL Using Database Migration Service.",
+      "summary": "Google Skills – Migrate MySQL Data to Cloud SQL Using Database Migration Service provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build a contextual Yoga Poses recommender app with Firestore, Vector Search and Gemini 2.0 (Java version)!",
+      "url": "https://codelabs.developers.google.com/codelabs/smart-yoga-pose-search-firestore",
+      "description": "Build a contextual Yoga Poses recommender app with Firestore, Vector Search and Gemini 2.0 (Java version)! in a guided Google codelab.",
+      "summary": "Build a contextual Yoga Poses recommender app with Firestore, Vector Search and Gemini 2.0 (Java version)! in a guided Google codelab. The walkthrough has sections on Create a project. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build a Sports Shop Agent AI Assistant with ADK, MCP Toolbox and AlloyDB",
+      "url": "https://codelabs.developers.google.com/codelabs/sports-agent-adk-mcp-alloydb",
+      "description": "Build a Sports Shop Agent AI Assistant with ADK, MCP Toolbox and AlloyDB in a guided Google codelab.",
+      "summary": "Build a Sports Shop Agent AI Assistant with ADK, MCP Toolbox and AlloyDB in a guided Google codelab. The walkthrough has sections on Create a project, Create the store database, Connect our Agent to Tools. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build an AutoML Forecasting Model with Vertex AI",
+      "url": "https://codelabs.developers.google.com/codelabs/automl-forecasting-with-vertex-ai",
+      "description": "Build an AutoML Forecasting Model with Vertex AI in a guided Google codelab.",
+      "summary": "Build an AutoML Forecasting Model with Vertex AI in a guided Google codelab. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build and launch an ASP.NET Core app from Google Cloud Shell",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-aspnetcore-cloudshell",
+      "description": "Build and launch an ASP.NET Core app from Google Cloud Shell in a guided Google codelab.",
+      "summary": "Build and launch an ASP.NET Core app from Google Cloud Shell in a guided Google codelab. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Building a Serverless Data Pipeline: IoT to Analytics",
+      "url": "https://codelabs.developers.google.com/codelabs/iot-data-pipeline",
+      "description": "Use a step-by-step Google codelab to practice Building a Serverless Data Pipeline: IoT to Analytics.",
+      "summary": "Use a step-by-step Google codelab to practice Building a Serverless Data Pipeline: IoT to Analytics. The walkthrough has sections on Configure the Raspberry Pi and sensor. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Building an LLM and RAG-based chat application using Cloud SQL databases and LangChain",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-db-retrieval-app",
+      "description": "Use a step-by-step Google codelab to practice Building an LLM and RAG-based chat application using Cloud SQL databases and LangChain.",
+      "summary": "Use a step-by-step Google codelab to practice Building an LLM and RAG-based chat application using Cloud SQL databases and LangChain. The walkthrough has sections on Create a password, Create Service Account, Deploy GCE VM. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Calculate Pi on Compute Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-compute-engine-pi",
+      "description": "Use a step-by-step Google codelab to practice Calculate Pi on Compute Engine.",
+      "summary": "Use a step-by-step Google codelab to practice Calculate Pi on Compute Engine. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Spanner with Terraform",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spanner-terraform",
+      "description": "Use a step-by-step Google codelab to practice Cloud Spanner with Terraform.",
+      "summary": "Use a step-by-step Google codelab to practice Cloud Spanner with Terraform. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Connect AlloyDB to Oracle through Google VPN",
+      "url": "https://codelabs.developers.google.com/codelabs/alloydb-oracle-fdw-vpn",
+      "description": "Connect AlloyDB to Oracle through Google VPN in a guided Google codelab.",
+      "summary": "Connect AlloyDB to Oracle through Google VPN in a guided Google codelab. The walkthrough has sections on Create private IP range, Create AlloyDB Cluster, Create AlloyDB Primary Instance. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Connecting to Cloud SQL: Compute Engine, Private IP and Cloud SQL Proxy",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-sql-connectivity-gce-private",
+      "description": "Use a step-by-step Google codelab to practice Connecting to Cloud SQL: Compute Engine, Private IP and Cloud SQL Proxy.",
+      "summary": "Use a step-by-step Google codelab to practice Connecting to Cloud SQL: Compute Engine, Private IP and Cloud SQL Proxy. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Connecting to Cloud SQL: Public IP and authorized networks",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-sql-connectivity-ips-public",
+      "description": "Use a step-by-step Google codelab to practice Connecting to Cloud SQL: Public IP and authorized networks.",
+      "summary": "Use a step-by-step Google codelab to practice Connecting to Cloud SQL: Public IP and authorized networks. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Create a Generative Chat App with Vertex AI Conversation",
+      "url": "https://codelabs.developers.google.com/codelabs/vertex-ai-conversation",
+      "description": "Create a Generative Chat App with Vertex AI Conversation in a guided Google codelab.",
+      "summary": "Create a Generative Chat App with Vertex AI Conversation in a guided Google codelab. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Document AI Workbench - Custom Document Extractor",
+      "url": "https://codelabs.developers.google.com/codelabs/docai-custom",
+      "description": "Use a step-by-step Google codelab to practice Document AI Workbench - Custom Document Extractor.",
+      "summary": "Use a step-by-step Google codelab to practice Document AI Workbench - Custom Document Extractor. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Document AI Workbench - Uptraining",
+      "url": "https://codelabs.developers.google.com/codelabs/docai-uptraining",
+      "description": "Use a step-by-step Google codelab to practice Document AI Workbench - Uptraining.",
+      "summary": "Use a step-by-step Google codelab to practice Document AI Workbench - Uptraining. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Document AI: Human in the Loop",
+      "url": "https://codelabs.developers.google.com/codelabs/docai-hitl",
+      "description": "Use a step-by-step Google codelab to practice Document AI: Human in the Loop.",
+      "summary": "Use a step-by-step Google codelab to practice Document AI: Human in the Loop. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Events for Cloud Run for Anthos Codelab",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-run-events-anthos",
+      "description": "Use a step-by-step Google codelab to practice Events for Cloud Run for Anthos Codelab.",
+      "summary": "Use a step-by-step Google codelab to practice Events for Cloud Run for Anthos Codelab. The walkthrough has sections on Deploy to Cloud Run, Create a topic, Create a trigger. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Form Parsing with Document AI (Python)",
+      "url": "https://codelabs.developers.google.com/codelabs/docai-form-parser-v1-python",
+      "description": "Use a step-by-step Google codelab to practice Form Parsing with Document AI (Python).",
+      "summary": "Use a step-by-step Google codelab to practice Form Parsing with Document AI (Python). The walkthrough has sections on Test processor in the Cloud Console. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Gemini in Java with Vertex AI and LangChain4j",
+      "url": "https://codelabs.developers.google.com/codelabs/gemini-java-developers",
+      "description": "Use a step-by-step Google codelab to practice Gemini in Java with Vertex AI and LangChain4j.",
+      "summary": "Use a step-by-step Google codelab to practice Gemini in Java with Vertex AI and LangChain4j. The walkthrough has sections on Implement the chatbot, Running Gemma in Ollama on TestContainers, Implementation. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Getting started with Cloud Run functions",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-starting-cloudfunctions-v2",
+      "description": "Use a step-by-step Google codelab to practice Getting started with Cloud Run functions.",
+      "summary": "Use a step-by-step Google codelab to practice Getting started with Cloud Run functions. The walkthrough has sections on Create a root folder, Create the function. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Getting started with Cloud Run jobs",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-starting-cloudrun-jobs",
+      "description": "Use a step-by-step Google codelab to practice Getting started with Cloud Run jobs.",
+      "summary": "Use a step-by-step Google codelab to practice Getting started with Cloud Run jobs. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Google Cloud Functions in C#",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-functions-csharp",
+      "description": "Use a step-by-step Google codelab to practice Google Cloud Functions in C#.",
+      "summary": "Use a step-by-step Google codelab to practice Google Cloud Functions in C#. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Hello Cloud Run with C#",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-run-hello-csharp",
+      "description": "Use a step-by-step Google codelab to practice Hello Cloud Run with C#.",
+      "summary": "Use a step-by-step Google codelab to practice Hello Cloud Run with C#. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Hello Cloud Run with Python",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-run-hello-python3",
+      "description": "Use a step-by-step Google codelab to practice Hello Cloud Run with Python.",
+      "summary": "Use a step-by-step Google codelab to practice Hello Cloud Run with Python. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Image archiving, analysis, and report generation Google Workspace & Google Cloud",
+      "url": "https://codelabs.developers.google.com/codelabs/drive-gcs-vision-sheets",
+      "description": "Use a step-by-step Google codelab to practice Image archiving, analysis, and report generation Google Workspace & Google Cloud.",
+      "summary": "Use a step-by-step Google codelab to practice Image archiving, analysis, and report generation Google Workspace & Google Cloud. The walkthrough has sections on Running the application. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Introduction to Gemini 2.5 Pro on Google Cloud",
+      "url": "https://codelabs.developers.google.com/codelabs/intro-gemini-25-pro-colab",
+      "description": "Use a step-by-step Google codelab to practice Introduction to Gemini 2.5 Pro on Google Cloud.",
+      "summary": "Use a step-by-step Google codelab to practice Introduction to Gemini 2.5 Pro on Google Cloud. The walkthrough has sections on Run the steps in Getting started. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Introduction to serverless orchestration with Workflows",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-workflows-intro",
+      "description": "Use a step-by-step Google codelab to practice Introduction to serverless orchestration with Workflows.",
+      "summary": "Use a step-by-step Google codelab to practice Introduction to serverless orchestration with Workflows. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Learn how to build and deploy a LangChain app on Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/build-and-deploy-a-langchain-app-on-cloud-run",
+      "description": "Learn how to build and deploy a LangChain app on Cloud Run in a guided Google codelab.",
+      "summary": "Learn how to build and deploy a LangChain app on Cloud Run in a guided Google codelab. The walkthrough has sections on Create the database and a user, Deploy and run the indexing job. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Learn how to invoke authenticated Cloud Run functions",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-invoke-authenticated-cloud-function",
+      "description": "Learn how to invoke authenticated Cloud Run functions in a guided Google codelab.",
+      "summary": "Learn how to invoke authenticated Cloud Run functions in a guided Google codelab. The walkthrough has sections on Create the source code for the function, Create the authenticated function, Create a new service account. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Managing Document AI processors with Python",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-documentai-manage-processors-python",
+      "description": "Use a step-by-step Google codelab to practice Managing Document AI processors with Python.",
+      "summary": "Use a step-by-step Google codelab to practice Managing Document AI processors with Python. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Migrate a Python 2 App Engine Cloud NDB & Cloud Tasks app to Python 3 and Cloud Datastore (Module 9)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-9-py3dstasks",
+      "description": "Use a step-by-step Google codelab to practice Migrate a Python 2 App Engine Cloud NDB & Cloud Tasks app to Python 3 and Cloud Datastore (Module 9).",
+      "summary": "Use a step-by-step Google codelab to practice Migrate a Python 2 App Engine Cloud NDB & Cloud Tasks app to Python 3 and Cloud Datastore (Module 9). The walkthrough has sections on Deploy and verify application. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Module 5: Migrate from Google App Engine to Cloud Run with Cloud Buildpacks",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-5-runbldpks",
+      "description": "Use a step-by-step Google codelab to practice Module 5: Migrate from Google App Engine to Cloud Run with Cloud Buildpacks.",
+      "summary": "Use a step-by-step Google codelab to practice Module 5: Migrate from Google App Engine to Cloud Run with Cloud Buildpacks. The walkthrough has sections on Deploy service. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Optical Character Recognition (OCR) with Document AI (Python)",
+      "url": "https://codelabs.developers.google.com/codelabs/docai-ocr-python",
+      "description": "Use a step-by-step Google codelab to practice Optical Character Recognition (OCR) with Document AI (Python).",
+      "summary": "Use a step-by-step Google codelab to practice Optical Character Recognition (OCR) with Document AI (Python). The walkthrough has sections on Use the gcloud CLI, Use the Cloud Console. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Serverless Web APIs Workshop",
+      "url": "https://codelabs.developers.google.com/codelabs/serverless-web-apis",
+      "description": "Use a step-by-step Google codelab to practice Serverless Web APIs Workshop.",
+      "summary": "Use a step-by-step Google codelab to practice Serverless Web APIs Workshop. The walkthrough has sections on Running and testing the import function, Deploying the function in the cloud, Testing the deployed function. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Specialized Processors with Document AI (Python)",
+      "url": "https://codelabs.developers.google.com/codelabs/docai-specialized-processors-python",
+      "description": "Use a step-by-step Google codelab to practice Specialized Processors with Document AI (Python).",
+      "summary": "Use a step-by-step Google codelab to practice Specialized Processors with Document AI (Python). The walkthrough has sections on Test processor in the Console. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Time Series Forecasting with Vertex AI and BigQuery ML",
+      "url": "https://codelabs.developers.google.com/codelabs/time-series-forecasting-with-cloud-ai-platform",
+      "description": "Use a step-by-step Google codelab to practice Time Series Forecasting with Vertex AI and BigQuery ML.",
+      "summary": "Use a step-by-step Google codelab to practice Time Series Forecasting with Vertex AI and BigQuery ML. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Trigger Cloud Run with Eventarc events",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-run-events",
+      "description": "Use a step-by-step Google codelab to practice Trigger Cloud Run with Eventarc events.",
+      "summary": "Use a step-by-step Google codelab to practice Trigger Cloud Run with Eventarc events. The walkthrough has sections on Create with an existing Pub/Sub topic. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Using Document AI Warehouse to Ingest, Process, and Search Documents",
+      "url": "https://codelabs.developers.google.com/codelabs/docai-warehouse",
+      "description": "Use a step-by-step Google codelab to practice Using Document AI Warehouse to Ingest, Process, and Search Documents.",
+      "summary": "Use a step-by-step Google codelab to practice Using Document AI Warehouse to Ingest, Process, and Search Documents. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Vertex AI: Custom training job and prediction using managed datasets",
+      "url": "https://codelabs.developers.google.com/codelabs/vertex-ai-custom-code-training",
+      "description": "Use a step-by-step Google codelab to practice Vertex AI: Custom training job and prediction using managed datasets.",
+      "summary": "Use a step-by-step Google codelab to practice Vertex AI: Custom training job and prediction using managed datasets. The walkthrough has sections on Create a project, Create dataset, Create ML dataset. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Vertex AI: Export and deploy a BigQuery Machine Learning Model for Prediction",
+      "url": "https://codelabs.developers.google.com/codelabs/bqml-vertex-prediction",
+      "description": "Use a step-by-step Google codelab to practice Vertex AI: Export and deploy a BigQuery Machine Learning Model for Prediction.",
+      "summary": "Use a step-by-step Google codelab to practice Vertex AI: Export and deploy a BigQuery Machine Learning Model for Prediction. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Rails 8 on Google Cloud: From Zero to AI",
+      "url": "https://codelabs.developers.google.com/codelabs/rails8-on-google-cloud",
+      "description": "Use a step-by-step Google codelab to practice Rails 8 on Google Cloud: From Zero to AI.",
+      "summary": "Use a step-by-step Google codelab to practice Rails 8 on Google Cloud: From Zero to AI. The walkthrough has sections on Deploy 2 — The Tempting Fix: Running Solid Queue inside Puma. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to run LLM inference on Cloud Run GPUs with vLLM",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-run-inference-cloud-run-gpu-vllm",
+      "description": "Use a step-by-step Google codelab to practice How to run LLM inference on Cloud Run GPUs with vLLM.",
+      "summary": "Use a step-by-step Google codelab to practice How to run LLM inference on Cloud Run GPUs with vLLM. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Serverless AI: EmbeddingGemma with Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/embeddinggemma-cloud-run",
+      "description": "Use a step-by-step Google codelab to practice Serverless AI: EmbeddingGemma with Cloud Run.",
+      "summary": "Use a step-by-step Google codelab to practice Serverless AI: EmbeddingGemma with Cloud Run. The walkthrough has sections on Create the Dockerfile, Deployment Output, Create the Search Application. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Your First Course on Google Cloud 2026",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-foundation-one",
+      "description": "Use a step-by-step Google codelab to practice Your First Course on Google Cloud 2026.",
+      "summary": "Use a step-by-step Google codelab to practice Your First Course on Google Cloud 2026. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Vibe Coding with AlloyDB: From 0 to Prod with Antigravity",
+      "url": "https://codelabs.developers.google.com/codelabs/vibe-coding-postgres-mcp",
+      "description": "Use a step-by-step Google codelab to practice Vibe Coding with AlloyDB: From 0 to Prod with Antigravity.",
+      "summary": "Use a step-by-step Google codelab to practice Vibe Coding with AlloyDB: From 0 to Prod with Antigravity. The walkthrough has sections on Create a project, Configure the MCP Server in Antigravity. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Getting started with Spanner Vector Search",
+      "url": "https://codelabs.developers.google.com/codelabs/spanner-getting-started-vector-search",
+      "description": "Use a step-by-step Google codelab to practice Getting started with Spanner Vector Search.",
+      "summary": "Use a step-by-step Google codelab to practice Getting started with Spanner Vector Search. The walkthrough has sections on Create a project, Create the Spanner instance, Create the database. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Triggering a DAG with Node.JS and Google Cloud Functions",
+      "url": "https://codelabs.developers.google.com/codelabs/triggering-dag-gcf",
+      "description": "Use a step-by-step Google codelab to practice Triggering a DAG with Node.JS and Google Cloud Functions.",
+      "summary": "Use a step-by-step Google codelab to practice Triggering a DAG with Node.JS and Google Cloud Functions. The walkthrough has sections on Create Managed Apache Airflow Environment, Create Cloud Storage Bucket. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – 🎬 Build & Deploy an AI Motion Lab with Gemini, Veo & Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/gemini-motion-lab/instructions",
+      "description": "Use a step-by-step Google codelab to practice 🎬 Build & Deploy an AI Motion Lab with Gemini, Veo & Cloud Run.",
+      "summary": "Use a step-by-step Google codelab to practice 🎬 Build & Deploy an AI Motion Lab with Gemini, Veo & Cloud Run. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Run private access to Cloud Storage Global endpoint and Regional endpoint",
+      "url": "https://codelabs.developers.google.com/codelabs/Cloudnet-regional-endpoint-global-endpoint",
+      "description": "Use a step-by-step Google codelab to practice Cloud Run private access to Cloud Storage Global endpoint and Regional endpoint.",
+      "summary": "Use a step-by-step Google codelab to practice Cloud Run private access to Cloud Storage Global endpoint and Regional endpoint. The walkthrough has sections on Create subnets, Create Cloud NAT and Cloud Router, Create PSC endpoint of Global Scope. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build a Google Workspace Add-on with Node.js and Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/workspace-add-on-nodejs-cloudrun",
+      "description": "Build a Google Workspace Add-on with Node.js and Cloud Run in a guided Google codelab.",
+      "summary": "Build a Google Workspace Add-on with Node.js and Cloud Run in a guided Google codelab. The walkthrough has sections on Create a datastore instance, Create an OAuth consent screen, Create the add-on backend. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to Run TorchServe and Stable Diffusion on Cloud Run GPUs",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-use-stable-diffusion-cloud-run-gpu",
+      "description": "Use a step-by-step Google codelab to practice How to Run TorchServe and Stable Diffusion on Cloud Run GPUs.",
+      "summary": "Use a step-by-step Google codelab to practice How to Run TorchServe and Stable Diffusion on Cloud Run GPUs. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – How to Use Cloud Run Jobs & Video Intelligence APIs to process videos",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-use-cloud-run-jobs-video-intelligence-api-process-video",
+      "description": "Use a step-by-step Google codelab to practice How to Use Cloud Run Jobs & Video Intelligence APIs to process videos.",
+      "summary": "Use a step-by-step Google codelab to practice How to Use Cloud Run Jobs & Video Intelligence APIs to process videos. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – How to deploy all the JavaScript frameworks to Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-deploy-all-the-javascript-frameworks-to-cloud-run",
+      "description": "Use a step-by-step Google codelab to practice How to deploy all the JavaScript frameworks to Cloud Run.",
+      "summary": "Use a step-by-step Google codelab to practice How to deploy all the JavaScript frameworks to Cloud Run. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Integrating Magento with Cloud Spanner",
+      "url": "https://codelabs.developers.google.com/codelabs/magento-cloud-spanner",
+      "description": "Use a step-by-step Google codelab to practice Integrating Magento with Cloud Spanner.",
+      "summary": "Use a step-by-step Google codelab to practice Integrating Magento with Cloud Spanner. The walkthrough has sections on Create the GCE instance, Validate that the Catalog details are populated from Spanner. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Similarity Search with Spanner and Vertex AI",
+      "url": "https://codelabs.developers.google.com/codelabs/similary-search-spanner-vertex",
+      "description": "Use a step-by-step Google codelab to practice Similarity Search with Spanner and Vertex AI.",
+      "summary": "Use a step-by-step Google codelab to practice Similarity Search with Spanner and Vertex AI. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to use Cloud Run functions and Gemini to summarize a text file uploaded to a Cloud Storage bucket",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-gemini-text-summarization-cloud-run-functions",
+      "description": "Use a step-by-step Google codelab to practice How to use Cloud Run functions and Gemini to summarize a text file uploaded to a Cloud Storage bucket.",
+      "summary": "Use a step-by-step Google codelab to practice How to use Cloud Run functions and Gemini to summarize a text file uploaded to a Cloud Storage bucket. The walkthrough has sections on Create a storage bucket, Create a service account. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Vertex AI create a secure user-managed notebook",
+      "url": "https://codelabs.developers.google.com/codelabs/vertex-notebook",
+      "description": "Use a step-by-step Google codelab to practice Vertex AI create a secure user-managed notebook.",
+      "summary": "Use a step-by-step Google codelab to practice Vertex AI create a secure user-managed notebook. The walkthrough has sections on Monitor notebook health status, Create the Standalone VPC, Create the user-managed notebook subnet. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Use Vertex AI Search on PDFs (unstructured data) in Cloud Storage from a Cloud Run service",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-query-vertex-ai-search-cloud-run-service",
+      "description": "Use Vertex AI Search on PDFs (unstructured data) in Cloud Storage from a Cloud Run service in a guided Google codelab.",
+      "summary": "Use Vertex AI Search on PDFs (unstructured data) in Cloud Storage from a Cloud Run service in a guided Google codelab. The walkthrough has sections on Create the source code for the function, Create a Service Account, Deploy the Cloud Run service. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Vertex AI:Use custom prediction routines with Sklearn to pre process and post process data for predictions",
+      "url": "https://codelabs.developers.google.com/codelabs/vertex-cpr-sklearn",
+      "description": "Use a step-by-step Google codelab to practice Vertex AI:Use custom prediction routines with Sklearn to pre process and post process data for predictions.",
+      "summary": "Use a step-by-step Google codelab to practice Vertex AI:Use custom prediction routines with Sklearn to pre process and post process data for predictions. The walkthrough has sections on Create the aiml-vpc, Create the user-managed notebook subnet, Create a user managed service account (Notebook). Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Getting started with Spanner Graph",
+      "url": "https://codelabs.developers.google.com/codelabs/spanner-graph-getting-started",
+      "description": "Use a step-by-step Google codelab to practice Getting started with Spanner Graph.",
+      "summary": "Use a step-by-step Google codelab to practice Getting started with Spanner Graph. The walkthrough has sections on Create a GCP project, Check gcloud SDK version, Create the Spanner instance. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to Use Cloud Run with Gemini Function Calling",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-cloud-run-gemini-function-calling",
+      "description": "Use a step-by-step Google codelab to practice How to Use Cloud Run with Gemini Function Calling.",
+      "summary": "Use a step-by-step Google codelab to practice How to Use Cloud Run with Gemini Function Calling. The walkthrough has sections on Deploy the Weather Service, Test the Weather Service, Run the app locally. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – How to use Ollama as a sidecar with Cloud Run GPUs and Open WebUI as a frontend ingress container",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-use-ollama-sidecar-open-webui-frontend-cloud-run-gpu",
+      "description": "Use a step-by-step Google codelab to practice How to use Ollama as a sidecar with Cloud Run GPUs and Open WebUI as a frontend ingress container.",
+      "summary": "Use a step-by-step Google codelab to practice How to use Ollama as a sidecar with Cloud Run GPUs and Open WebUI as a frontend ingress container. The walkthrough has sections on Use a yaml file to deploy the multi-container service, Test the Cloud Run service. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – How to configure a Cloud Run service to access an internal Cloud Run service using direct VPC egress",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-configure-cloud-run-service-direct-vpc-egress",
+      "description": "Use a step-by-step Google codelab to practice How to configure a Cloud Run service to access an internal Cloud Run service using direct VPC egress.",
+      "summary": "Use a step-by-step Google codelab to practice How to configure a Cloud Run service to access an internal Cloud Run service using direct VPC egress. The walkthrough has sections on Create the backend Cloud Run service, Create the frontend Cloud Run service. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – How to Deploy a Gemini-powered chat app on Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-deploy-gemini-powered-chat-app-cloud-run",
+      "description": "Use a step-by-step Google codelab to practice How to Deploy a Gemini-powered chat app on Cloud Run.",
+      "summary": "Use a step-by-step Google codelab to practice How to Deploy a Gemini-powered chat app on Cloud Run. The walkthrough has sections on Create a local session secret, Run the app locally. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to automatically deploy your changes from GitHub to Cloud Run using Cloud Build",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-deploy-github-cloud-run-using-cloud-build",
+      "description": "Use a step-by-step Google codelab to practice How to automatically deploy your changes from GitHub to Cloud Run using Cloud Build.",
+      "summary": "Use a step-by-step Google codelab to practice How to automatically deploy your changes from GitHub to Cloud Run using Cloud Build. The walkthrough has sections on Run the app locally. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Create a video scene-by-scene image description service using Cloud Run, Video Intelligence API, and Vertex AI",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-create-cloud-run-service-for-describing-scenes-in-a-video",
+      "description": "Create a video scene-by-scene image description service using Cloud Run, Video Intelligence API, and Vertex AI in a guided Google codelab.",
+      "summary": "Create a video scene-by-scene image description service using Cloud Run, Video Intelligence API, and Vertex AI in a guided Google codelab. The walkthrough has sections on Create a Dockerfile and a .dockerignore file. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Serverless MEAN Stack Application on MongoDB Atlas and Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/mean-cloudrun-app",
+      "description": "Use a step-by-step Google codelab to practice Serverless MEAN Stack Application on MongoDB Atlas and Cloud Run.",
+      "summary": "Use a step-by-step Google codelab to practice Serverless MEAN Stack Application on MongoDB Atlas and Cloud Run. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to Run Transformers.js on Cloud Run GPUs",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-use-transformers-js-cloud-run-gpu",
+      "description": "Use a step-by-step Google codelab to practice How to Run Transformers.js on Cloud Run GPUs.",
+      "summary": "Use a step-by-step Google codelab to practice How to Run Transformers.js on Cloud Run GPUs. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Use BigQuery Remote Functions to ask questions to Vertex AI Visual Question Answering (VQA) in a SQL query",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-bigquery-remote-functions-imagen-vqa",
+      "description": "Use BigQuery Remote Functions to ask questions to Vertex AI Visual Question Answering (VQA) in a SQL query in a guided Google codelab.",
+      "summary": "Use BigQuery Remote Functions to ask questions to Vertex AI Visual Question Answering (VQA) in a SQL query in a guided Google codelab. The walkthrough has sections on Create the source code for the function, Deploy the Cloud Run function. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Configure a Cloud Run service to access both an internal Cloud Run service and public Internet",
+      "url": "https://codelabs.developers.google.com/codelabs/how-to-access-internal-only-service-while-retaining-internet",
+      "description": "Configure a Cloud Run service to access both an internal Cloud Run service and public Internet in a guided Google codelab.",
+      "summary": "Configure a Cloud Run service to access both an internal Cloud Run service and public Internet in a guided Google codelab. The walkthrough has sections on Create the backend Cloud Run service, Create the frontend Cloud Run service, Configure direct VPC egress. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Use Procurement Document AI to Parse your Invoices using AI Platform Notebooks",
+      "url": "https://codelabs.developers.google.com/codelabs/pdai-invoices-notebook",
+      "description": "Use Procurement Document AI to Parse your Invoices using AI Platform Notebooks in a guided Google codelab.",
+      "summary": "Use Procurement Document AI to Parse your Invoices using AI Platform Notebooks in a guided Google codelab. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Vertex AI access online prediction endpoints privately using PSC",
+      "url": "https://codelabs.developers.google.com/codelabs/vertex-psc-googleapis",
+      "description": "Use a step-by-step Google codelab to practice Vertex AI access online prediction endpoints privately using PSC.",
+      "summary": "Use a step-by-step Google codelab to practice Vertex AI access online prediction endpoints privately using PSC. The walkthrough has sections on Create the aiml-vpc, Create the user-managed notebook subnet, Create the on-prem-vpc. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Getting started with Spanner Cassandra Adapter",
+      "url": "https://codelabs.developers.google.com/codelabs/spanner-cassandra-adapter-getting-started",
+      "description": "Use a step-by-step Google codelab to practice Getting started with Spanner Cassandra Adapter.",
+      "summary": "Use a step-by-step Google codelab to practice Getting started with Spanner Cassandra Adapter. The walkthrough has sections on Create a GCP project, Add Cassandra repository, Check gcloud SDK version. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Using revisions in Cloud Run functions for Traffic Splitting, Gradual Rollouts, and Rollbacks",
+      "url": "https://codelabs.developers.google.com/codelabs/revisions-2nd-gen-cloud-functions-traffic-splitting-gradual-rollout-rollbacks",
+      "description": "Use a step-by-step Google codelab to practice Using revisions in Cloud Run functions for Traffic Splitting, Gradual Rollouts, and Rollbacks.",
+      "summary": "Use a step-by-step Google codelab to practice Using revisions in Cloud Run functions for Traffic Splitting, Gradual Rollouts, and Rollbacks. The walkthrough has sections on Create the function, Test the traffic splitting, Test a Revision serving 0% traffic. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Vertex AI online prediction baseline testing with HEY",
+      "url": "https://codelabs.developers.google.com/codelabs/vertex-prediction-baseline",
+      "description": "Use a step-by-step Google codelab to practice Vertex AI online prediction baseline testing with HEY.",
+      "summary": "Use a step-by-step Google codelab to practice Vertex AI online prediction baseline testing with HEY. The walkthrough has sections on Create the aiml-vpc, Create the user-managed notebook subnet, Create a chart for prediction_latencies Metric. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Empower Your Gmail Inbox with Google Cloud Functions",
+      "url": "https://codelabs.developers.google.com/codelabs/intelligent-gmail-processing",
+      "description": "Use a step-by-step Google codelab to practice Empower Your Gmail Inbox with Google Cloud Functions.",
+      "summary": "Use a step-by-step Google codelab to practice Empower Your Gmail Inbox with Google Cloud Functions. The walkthrough has sections on Create an associated client ID, Deploy the code. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Assess SQL Server databases for migration to Azure SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/assess-sql-server-databases-for-migration-to-azure-sql/",
+      "description": "Practical Microsoft Learn module. Assess SQL Server databases for migration to Azure SQL.",
+      "summary": "Microsoft Learn – Assess SQL Server databases for migration to Azure SQL includes a guided practical exercise. Use the unit on identify compatibility issues. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Build RAG applications with Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-retrieval-augmented-generation-applications-azure-cosmos-db-nosql/",
+      "description": "Practical Microsoft Learn module. Build RAG applications with Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Build RAG applications with Azure Cosmos DB for NoSQL includes a guided practical exercise. Use the unit on build a grounded RAG assistant. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Integrate Azure Cloud Services to your Unity project on HoloLens 2",
+      "url": "https://learn.microsoft.com/en-us/training/modules/azure-cloud-services-tutorials/",
+      "description": "Practical Microsoft Learn module. Integrate Azure Cloud Services to your Unity project on HoloLens 2.",
+      "summary": "Microsoft Learn – Integrate Azure Cloud Services to your Unity project on HoloLens 2 includes a guided practical exercise. Use the unit on azure Cloud Services for HoloLens 2. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Perform code-free transformation at scale with Azure Data Factory",
+      "url": "https://learn.microsoft.com/en-us/training/modules/code-free-transformation-scale/",
+      "description": "Practical Microsoft Learn module. Perform code-free transformation at scale with Azure Data Factory.",
+      "summary": "Microsoft Learn – Perform code-free transformation at scale with Azure Data Factory includes a guided practical exercise. Use the unit on author an Azure Data Factory mapping data flow. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Migrate a MongoDB database to Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/migrate-mongodb-database-to-azure-cosmos-db/",
+      "description": "Practical Microsoft Learn module. Migrate a MongoDB database to Azure Cosmos DB.",
+      "summary": "Microsoft Learn – Migrate a MongoDB database to Azure Cosmos DB includes a guided practical exercise. Use the unit on migrate from MongoDB to Azure Cosmos DB with Azure DMS. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Create a Log Analytics workspace",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-log-analytics-workspace-microsoft-defender-cloud/",
+      "description": "Practical Microsoft Learn module. Create a Log Analytics workspace.",
+      "summary": "Microsoft Learn – Create a Log Analytics workspace includes a guided practical exercise. Use the unit on log Analytics workspace. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Migrate SQL Server workloads to Azure SQL Database",
+      "url": "https://learn.microsoft.com/en-us/training/modules/migrate-sql-workloads-azure-sql-databases/",
+      "description": "Practical Microsoft Learn module. Migrate SQL Server workloads to Azure SQL Database.",
+      "summary": "Microsoft Learn – Migrate SQL Server workloads to Azure SQL Database includes a guided practical exercise. Use the unit on migrate a SQL Server database to Azure SQL Database. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Create, customize, and manage an HPC cluster in Azure with Azure CycleCloud",
+      "url": "https://learn.microsoft.com/en-us/training/modules/azure-cyclecloud-high-performance-computing/",
+      "description": "Practical Microsoft Learn module. Create, customize, and manage an HPC cluster in Azure with Azure CycleCloud.",
+      "summary": "Microsoft Learn – Create, customize, and manage an HPC cluster in Azure with Azure CycleCloud includes a guided practical exercise. Use the unit on install and configure Azure CycleCloud. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement data security and compliance with SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-data-security-compliance/",
+      "description": "Practical Microsoft Learn module. Implement data security and compliance with SQL.",
+      "summary": "Microsoft Learn – Implement data security and compliance with SQL includes a guided practical exercise. Use the unit on implement security features. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Configure resources, throughput, and consistency",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-azure-cosmos-db-resources-throughput-consistency/",
+      "description": "Practical Microsoft Learn module. Configure resources, throughput, and consistency.",
+      "summary": "Microsoft Learn – Configure resources, throughput, and consistency includes a guided practical exercise. Use the unit on configure throughput and consistency. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Guided Project – Deploy and configure Azure Monitor",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-deploy-configure-azure-monitor/",
+      "description": "Practical Microsoft Learn module. Guided Project – Deploy and configure Azure Monitor.",
+      "summary": "Microsoft Learn – Guided Project – Deploy and configure Azure Monitor includes a guided practical exercise. Use the unit on prepare your Azure environment. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Integrate AI services to enrich your applications with intelligent features in Azure Database for PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/integrate-ai-services-enrich-azure-database-postgresql/",
+      "description": "Practical Microsoft Learn module. Integrate AI services to enrich your applications with intelligent features in Azure Database for PostgreSQL.",
+      "summary": "Microsoft Learn – Integrate AI services to enrich your applications with intelligent features in Azure Database for PostgreSQL includes a guided practical exercise. Use the unit on use Azure AI services with Azure Database for PostgreSQL. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement operational analytics with Microsoft Fabric",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-operational-analytics-fabric-azure-cosmos-db/",
+      "description": "Practical Microsoft Learn module. Implement operational analytics with Microsoft Fabric.",
+      "summary": "Microsoft Learn – Implement operational analytics with Microsoft Fabric includes a guided practical exercise. Use the unit on mirror an Azure Cosmos DB database and query it in Microsoft Fabric. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage and Modularize Tasks and Templates",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-modularize-tasks-templates/",
+      "description": "Practical Microsoft Learn module. Manage and Modularize Tasks and Templates.",
+      "summary": "Microsoft Learn – Manage and Modularize Tasks and Templates includes a guided practical exercise. Use the unit on create and manage variable groups. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement data operations in Azure Managed Redis",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-data-operations-azure-managed-redis/",
+      "description": "Practical Microsoft Learn module. Implement data operations in Azure Managed Redis.",
+      "summary": "Microsoft Learn – Implement data operations in Azure Managed Redis includes a guided practical exercise. Use the unit on perform data operations in Azure Managed Redis. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Automate model training with GitHub Actions",
+      "url": "https://learn.microsoft.com/en-us/training/modules/trigger-azure-machine-learn-jobs-github-actions/",
+      "description": "Practical Microsoft Learn module. Automate model training with GitHub Actions.",
+      "summary": "Microsoft Learn – Automate model training with GitHub Actions includes a guided practical exercise. Use the unit on use source control for machine learning assets. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement and manage data quality constraints with Azure Databricks",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-manage-data-quality-constraints-unity-catalog/",
+      "description": "Practical Microsoft Learn module. Implement and manage data quality constraints with Azure Databricks.",
+      "summary": "Microsoft Learn – Implement and manage data quality constraints with Azure Databricks includes a guided practical exercise. Use the unit on implement validation checks. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Petabyte-scale ingestion with Azure Data Factory",
+      "url": "https://learn.microsoft.com/en-us/training/modules/petabyte-scale-ingestion-azure-data-factory/",
+      "description": "Practical Microsoft Learn module. Petabyte-scale ingestion with Azure Data Factory.",
+      "summary": "Microsoft Learn – Petabyte-scale ingestion with Azure Data Factory includes a guided practical exercise. Use the unit on use the data factory copy activity. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Design and implement models and embeddings with SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-models-embeddings-with-sql/",
+      "description": "Practical Microsoft Learn module. Design and implement models and embeddings with SQL.",
+      "summary": "Microsoft Learn – Design and implement models and embeddings with SQL includes a guided practical exercise. Use the unit on generate and update embeddings in Azure SQL Database. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Migrate to Azure Database for PostgreSQL flexible server",
+      "url": "https://learn.microsoft.com/en-us/training/modules/migrate-azure-database-postgresql-flexible-server/",
+      "description": "Practical Microsoft Learn module. Migrate to Azure Database for PostgreSQL flexible server.",
+      "summary": "Microsoft Learn – Migrate to Azure Database for PostgreSQL flexible server includes a guided practical exercise. Use the unit on offline PostgreSQL database migration. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Integrate OpenAPI-enabled Web APIs with Azure API Management through Visual Studio",
+      "url": "https://learn.microsoft.com/en-us/training/modules/integrate-openapi-enabled-web-api-with-apim-and-visual-studio/",
+      "description": "Practical Microsoft Learn module. Integrate OpenAPI-enabled Web APIs with Azure API Management through Visual Studio.",
+      "summary": "Microsoft Learn – Integrate OpenAPI-enabled Web APIs with Azure API Management through Visual Studio includes a guided practical exercise. Use the unit on use Swashbuckle to create an OpenAPI document. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Troubleshoot business continuity with Microsoft Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/business-continuity/",
+      "description": "Practical Microsoft Learn module. Troubleshoot business continuity with Microsoft Azure.",
+      "summary": "Microsoft Learn – Troubleshoot business continuity with Microsoft Azure includes a guided practical exercise. Use the unit on troubleshoot business continuity issues. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Migrate to vCore-based Azure Cosmos DB for MongoDB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/migrate-vcore-based-azure-cosmos-db-mongodb/",
+      "description": "Practical Microsoft Learn module. Migrate to vCore-based Azure Cosmos DB for MongoDB.",
+      "summary": "Microsoft Learn – Migrate to vCore-based Azure Cosmos DB for MongoDB includes a guided practical exercise. Use the unit on migrate to vCore-based Azure Cosmos DB for MongoDB with MongoDB native…. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure pipelines to securely use variables and parameters",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-pipelines-securely-use-variables-parameters/",
+      "description": "Practical Microsoft Learn module. Configure pipelines to securely use variables and parameters.",
+      "summary": "Microsoft Learn – Configure pipelines to securely use variables and parameters includes a guided practical exercise. Use the unit on ensure parameter and variable types. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Publish an Angular, React, Svelte, or Vue JavaScript app with Azure Static Web Apps",
+      "url": "https://learn.microsoft.com/en-us/training/modules/publish-app-service-static-web-app-api/",
+      "description": "Practical Microsoft Learn module. Publish an Angular, React, Svelte, or Vue JavaScript app with Azure Static Web Apps.",
+      "summary": "Microsoft Learn – Publish an Angular, React, Svelte, or Vue JavaScript app with Azure Static Web Apps includes a guided practical exercise. Use the unit on plan your Azure Static Web App. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Customize high-performance computing clusters deployed with Azure CycleCloud",
+      "url": "https://learn.microsoft.com/en-us/training/modules/customize-clusters-azure-cyclecloud/",
+      "description": "Practical Microsoft Learn module. Customize high-performance computing clusters deployed with Azure CycleCloud.",
+      "summary": "Microsoft Learn – Customize high-performance computing clusters deployed with Azure CycleCloud includes a guided practical exercise. Use the unit on add a disk to an HPC cluster's scheduler node. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement SQL solutions by using AI-assisted tools",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-sql-solutions-ai-assisted-tools/",
+      "description": "Practical Microsoft Learn module. Implement SQL solutions by using AI-assisted tools.",
+      "summary": "Microsoft Learn – Implement SQL solutions by using AI-assisted tools includes a guided practical exercise. Use the unit on configure AI-assisted tools for database development. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement Azure Load Testing",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-azure-load-testing/",
+      "description": "Practical Microsoft Learn module. Implement Azure Load Testing.",
+      "summary": "Microsoft Learn – Implement Azure Load Testing includes a guided practical exercise. Use the unit on automate Azure load testing using GitHub Actions. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Design and implement database objects with SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/",
+      "description": "Practical Microsoft Learn module. Design and implement database objects with SQL.",
+      "summary": "Microsoft Learn – Design and implement database objects with SQL includes a guided practical exercise. Use the unit on create and maintain database objects. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement Lakeflow Jobs with Azure Databricks",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-lakeflow-jobs/",
+      "description": "Practical Microsoft Learn module. Implement Lakeflow Jobs with Azure Databricks.",
+      "summary": "Microsoft Learn – Implement Lakeflow Jobs with Azure Databricks includes a guided practical exercise. Use the unit on create job setup and configuration. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Migrate SQL Server workloads to Azure Virtual Machine",
+      "url": "https://learn.microsoft.com/en-us/training/modules/migrate-sql-workloads-azure-virtual-machines/",
+      "description": "Practical Microsoft Learn module. Migrate SQL Server workloads to Azure Virtual Machine.",
+      "summary": "Microsoft Learn – Migrate SQL Server workloads to Azure Virtual Machine includes a guided practical exercise. Use the unit on migrate SQL Server databases to SQL Server on Azure Virtual Machine. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement feature flags in a cloud-native ASP.NET Core microservices app",
+      "url": "https://learn.microsoft.com/en-us/training/modules/microservices-configuration-aspnet-core/",
+      "description": "Practical Microsoft Learn module. Implement feature flags in a cloud-native ASP.NET Core microservices app.",
+      "summary": "Microsoft Learn – Implement feature flags in a cloud-native ASP.NET Core microservices app includes a guided practical exercise. Use the unit on implement a feature flag to control ASP.NET Core app features. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Extend Bicep and ARM templates using deployment scripts",
+      "url": "https://learn.microsoft.com/en-us/training/modules/extend-resource-manager-template-deployment-scripts/",
+      "description": "Practical Microsoft Learn module. Extend Bicep and ARM templates using deployment scripts.",
+      "summary": "Microsoft Learn – Extend Bicep and ARM templates using deployment scripts includes a guided practical exercise. Use the unit on add a deployment script to an ARM template. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure the Azure Cosmos DB for NoSQL SDK",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-azure-cosmos-db-sql-api-sdk/",
+      "description": "Practical Microsoft Learn module. Configure the Azure Cosmos DB for NoSQL SDK.",
+      "summary": "Microsoft Learn – Configure the Azure Cosmos DB for NoSQL SDK includes a guided practical exercise. Use the unit on configure the Azure Cosmos DB for NoSQL SDK for offline development. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement vector storage in Azure Managed Redis",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-vector-storage-azure-managed-redis/",
+      "description": "Practical Microsoft Learn module. Implement vector storage in Azure Managed Redis.",
+      "summary": "Microsoft Learn – Implement vector storage in Azure Managed Redis includes a guided practical exercise. Use the unit on implement semantic search in Azure Managed Redis. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement full-text and vector search in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-full-text-vector-search-azure-cosmos-db-nosql/",
+      "description": "Practical Microsoft Learn module. Implement full-text and vector search in Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Implement full-text and vector search in Azure Cosmos DB for NoSQL includes a guided practical exercise. Use the unit on build native search over a product catalog. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Design and implement RAG with SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/",
+      "description": "Practical Microsoft Learn module. Design and implement RAG with SQL.",
+      "summary": "Microsoft Learn – Design and implement RAG with SQL includes a guided practical exercise. Use the unit on implement a RAG solution. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Monitor, troubleshoot and optimize workloads in Azure Databricks",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-troubleshoot-optimize-workloads-azure-databricks/",
+      "description": "Practical Microsoft Learn module. Monitor, troubleshoot and optimize workloads in Azure Databricks.",
+      "summary": "Microsoft Learn – Monitor, troubleshoot and optimize workloads in Azure Databricks includes a guided practical exercise. Use the unit on monitor and manage cluster consumption. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure multi-region write in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-multi-region-write-azure-cosmos-db-sql-api/",
+      "description": "Practical Microsoft Learn module. Configure multi-region write in Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Configure multi-region write in Azure Cosmos DB for NoSQL includes a guided practical exercise. Use the unit on connect multi-region write account with the Azure Cosmos DB for NoSQL SDK. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Write management scripts for Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/write-scripts-for-azure-cosmos-db-sql-api/",
+      "description": "Practical Microsoft Learn module. Write management scripts for Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Write management scripts for Azure Cosmos DB for NoSQL includes a guided practical exercise. Use the unit on adjust provisioned throughput using an Azure CLI script. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement hybrid search and optimize AI retrieval in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-hybrid-search-optimize-retrieval-azure-cosmos-db-nosql/",
+      "description": "Practical Microsoft Learn module. Implement hybrid search and optimize AI retrieval in Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Implement hybrid search and optimize AI retrieval in Azure Cosmos DB for NoSQL includes a guided practical exercise. Use the unit on build and tune hybrid search. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Create resource template for Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-resource-template-for-azure-cosmos-db-sql-api/",
+      "description": "Practical Microsoft Learn module. Create resource template for Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Create resource template for Azure Cosmos DB for NoSQL includes a guided practical exercise. Use the unit on create an Azure Cosmos DB for NoSQL container using Azure Resource…. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Build RAG applications with Azure Database for PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-rag-applications-azure-database-postgresql/",
+      "description": "Practical Microsoft Learn module. Build RAG applications with Azure Database for PostgreSQL.",
+      "summary": "Microsoft Learn – Build RAG applications with Azure Database for PostgreSQL includes a guided practical exercise. Use the unit on build RAG applications with Azure Database for PostgreSQL and Python. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Integrate SQL solutions with Azure services",
+      "url": "https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/",
+      "description": "Practical Microsoft Learn module. Integrate SQL solutions with Azure services.",
+      "summary": "Microsoft Learn – Integrate SQL solutions with Azure services includes a guided practical exercise. Use the unit on configure data API builder for a product catalog. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement CI/CD by using SQL database projects",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/",
+      "description": "Practical Microsoft Learn module. Implement CI/CD by using SQL database projects.",
+      "summary": "Microsoft Learn – Implement CI/CD by using SQL database projects includes a guided practical exercise. Use the unit on create, build, and validate SQL database projects. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage a vCore-based Azure Cosmos DB for MongoDB cluster",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-vcore-based-azure-cosmos-db-mongodb-cluster/",
+      "description": "Practical Microsoft Learn module. Manage a vCore-based Azure Cosmos DB for MongoDB cluster.",
+      "summary": "Microsoft Learn – Manage a vCore-based Azure Cosmos DB for MongoDB cluster includes a guided practical exercise. Use the unit on manage a vCore-based Azure Cosmos DB form MongoDB cluster. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement GitHub Actions for Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-github-actions-azure/",
+      "description": "Practical Microsoft Learn module. Implement GitHub Actions for Azure.",
+      "summary": "Microsoft Learn – Implement GitHub Actions for Azure includes a guided practical exercise. Use the unit on use GitHub Actions for Azure to publish a web app to Azure App Service. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Create and configure an Azure DocumentDB cluster",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-configure-azure-documentdb-cluster/",
+      "description": "Practical Microsoft Learn module. Create and configure an Azure DocumentDB cluster.",
+      "summary": "Microsoft Learn – Create and configure an Azure DocumentDB cluster includes a guided practical exercise. Use the unit on create and connect to a cluster. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Guided project: Deploy a static website with Azure Blob Storage",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-deploy-static-website-blob-storage/",
+      "description": "Practical Microsoft Learn module. Guided project: Deploy a static website with Azure Blob Storage.",
+      "summary": "Microsoft Learn – Guided project: Deploy a static website with Azure Blob Storage includes a guided practical exercise. Use the unit on create storage account and enable hosting. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement Bicep",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-bicep/",
+      "description": "Practical Microsoft Learn module. Implement Bicep.",
+      "summary": "Microsoft Learn – Implement Bicep includes a guided practical exercise. Use the unit on create Bicep templates. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage application settings with Azure App Configuration",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-app-settings-app-config/",
+      "description": "Practical Microsoft Learn module. Manage application settings with Azure App Configuration.",
+      "summary": "Microsoft Learn – Manage application settings with Azure App Configuration includes a guided practical exercise. Use the unit on retrieve settings and secrets from Azure App Configuration. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure and manage Azure Database for PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-manage-postgresql/",
+      "description": "Practical Microsoft Learn module. Configure and manage Azure Database for PostgreSQL.",
+      "summary": "Microsoft Learn – Configure and manage Azure Database for PostgreSQL includes a guided practical exercise. Use the unit on configure system parameters and explore metadata with system catalogs and…. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Access Microsoft Sustainability Manager data",
+      "url": "https://learn.microsoft.com/en-us/training/modules/access-cloud-sustainability/",
+      "description": "Practical Microsoft Learn module. Access Microsoft Sustainability Manager data.",
+      "summary": "Microsoft Learn – Access Microsoft Sustainability Manager data includes a guided practical exercise. Use the unit on access data through Dataverse API by using .NET 6 with MSAL. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Prescriptive Guidance – Build a cold start forecasting model by using DeepAR for time series in Amazon SageMaker AI Studio Lab",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/build-a-cold-start-forecasting-model-by-using-deepar.html",
+      "description": "Reference deployment exercise. Build a cold start forecasting model by using DeepAR for time series in Amazon SageMaker AI Studio Lab.",
+      "summary": "AWS Prescriptive Guidance – Build a cold start forecasting model by using DeepAR for time series in Amazon SageMaker AI Studio Lab presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Prescriptive Guidance – Build an MLOps workflow by using Amazon SageMaker AI and Azure DevOps",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/build-an-mlops-workflow-by-using-amazon-sagemaker-and-azure-devops.html",
+      "description": "Reference deployment exercise. Build an MLOps workflow by using Amazon SageMaker AI and Azure DevOps.",
+      "summary": "AWS Prescriptive Guidance – Build an MLOps workflow by using Amazon SageMaker AI and Azure DevOps presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Prescriptive Guidance – Configure model invocation logging in Amazon Bedrock by using AWS CloudFormation",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/configure-bedrock-invocation-logging-cloudformation.html",
+      "description": "Reference deployment exercise. Configure model invocation logging in Amazon Bedrock by using AWS CloudFormation.",
+      "summary": "AWS Prescriptive Guidance – Configure model invocation logging in Amazon Bedrock by using AWS CloudFormation presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Prescriptive Guidance – Deploy real-time coding security validation by using an MCP server with Kiro",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/mcp-security-scanner-kiro.html",
+      "description": "Reference deployment exercise. Deploy real-time coding security validation by using an MCP server with Kiro.",
+      "summary": "AWS Prescriptive Guidance – Deploy real-time coding security validation by using an MCP server with Kiro presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
+      "price": "freemium"
     }
   ]
 }

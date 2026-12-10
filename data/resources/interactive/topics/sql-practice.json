@@ -718,6 +718,923 @@
       "description": "Guided Google Cloud lab. Transform and Load Google Forms Survey Responses into BigQuery.",
       "summary": "Google Codelabs – Transform and Load Google Forms Survey Responses into BigQuery is a practical lab with steps such as “What you'll build” and “Manage Google Forms Responses”. Run the statements in sequence and check how changing the query changes the data returned.",
       "price": "freemium"
+    },
+    {
+      "name": "Codington – Combine Conditions",
+      "url": "https://codington.io/sql/combining-conditions",
+      "description": "Write and test code with PostgreSQL exercises on Combine Conditions.",
+      "summary": "Write and test code with PostgreSQL exercises on Combine Conditions. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Sort and Limit Results",
+      "url": "https://codington.io/sql/sorting-and-limiting",
+      "description": "Write and test code with PostgreSQL exercises on Sort and Limit Results.",
+      "summary": "Write and test code with PostgreSQL exercises on Sort and Limit Results. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Handle NULL",
+      "url": "https://codington.io/sql/handling-null",
+      "description": "Write and test code with PostgreSQL exercises on Handle NULL.",
+      "summary": "Write and test code with PostgreSQL exercises on Handle NULL. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Preview, Update and Delete",
+      "url": "https://codington.io/sql/updating-rows",
+      "description": "Write and test code with PostgreSQL exercises on Preview, Update and Delete.",
+      "summary": "Write and test code with PostgreSQL exercises on Preview, Update and Delete. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Data Types and Column Rules",
+      "url": "https://codington.io/sql/column-types-and-rules",
+      "description": "Write and test code with PostgreSQL exercises on Data Types and Column Rules.",
+      "summary": "Write and test code with PostgreSQL exercises on Data Types and Column Rules. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Primary and Foreign Keys",
+      "url": "https://codington.io/sql/primary-and-foreign-keys",
+      "description": "Write and test code with PostgreSQL exercises on Primary and Foreign Keys.",
+      "summary": "Write and test code with PostgreSQL exercises on Primary and Foreign Keys. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Read Related Rows with INNER JOIN",
+      "url": "https://codington.io/sql/inner-joins",
+      "description": "Write and test code with PostgreSQL exercises on Read Related Rows with INNER JOIN.",
+      "summary": "Write and test code with PostgreSQL exercises on Read Related Rows with INNER JOIN. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Keep Unmatched Rows with LEFT JOIN",
+      "url": "https://codington.io/sql/left-joins",
+      "description": "Write and test code with PostgreSQL exercises on Keep Unmatched Rows with LEFT JOIN.",
+      "summary": "Write and test code with PostgreSQL exercises on Keep Unmatched Rows with LEFT JOIN. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Summarize Deployments with Aggregates",
+      "url": "https://codington.io/sql/aggregate-functions",
+      "description": "Write and test code with PostgreSQL exercises on Summarize Deployments with Aggregates.",
+      "summary": "Write and test code with PostgreSQL exercises on Summarize Deployments with Aggregates. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Group Deployments with GROUP BY",
+      "url": "https://codington.io/sql/grouping-rows",
+      "description": "Write and test code with PostgreSQL exercises on Group Deployments with GROUP BY.",
+      "summary": "Write and test code with PostgreSQL exercises on Group Deployments with GROUP BY. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Filter Groups with HAVING",
+      "url": "https://codington.io/sql/filtering-groups",
+      "description": "Write and test code with PostgreSQL exercises on Filter Groups with HAVING.",
+      "summary": "Write and test code with PostgreSQL exercises on Filter Groups with HAVING. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codington – Dates and Time Intervals",
+      "url": "https://codington.io/sql/dates-and-intervals",
+      "description": "Write and test code with PostgreSQL exercises on Dates and Time Intervals.",
+      "summary": "Write and test code with PostgreSQL exercises on Dates and Time Intervals. Read the prompt before editing the example, then use the provided checks to find where the implementation differs from the expected behavior.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/",
+      "description": "Practice SQL Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – HTML CSS Exercise, Practice and Solution",
+      "url": "https://www.w3resource.com/html-css-exercise/index.php",
+      "description": "Practice HTML CSS Exercise, Practice and Solution with written SQL exercises and example data.",
+      "summary": "Practice HTML CSS Exercise, Practice and Solution with written SQL exercises and example data. HTML Basic Exercises [HTML Tags and their Attributes, Hundreds of exercises]",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – JavaScript - Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/javascript-exercises/",
+      "description": "Practice JavaScript - Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice JavaScript - Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – jQuery Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/jquery-exercises/",
+      "description": "Practice jQuery Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice jQuery Exercises, Practice, Solution with written SQL exercises and example data. Sections include What is jQuery?.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – jQuery-UI : Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/jquery-ui-exercises/",
+      "description": "Practice jQuery-UI : Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice jQuery-UI : Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – CoffeeScript Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/coffeescript-exercises/",
+      "description": "Practice CoffeeScript Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice CoffeeScript Exercises, Practice, Solution with written SQL exercises and example data. Sections include CoffeeScript Exercises [20 exercises with solution].",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – PHP Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/php-exercises/",
+      "description": "Practice PHP Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice PHP Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Python Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/python-exercises/",
+      "description": "Practice Python Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice Python Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – C Programming Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/c-programming-exercises/",
+      "description": "Practice C Programming Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice C Programming Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – C# Sharp Programming Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/csharp-exercises/",
+      "description": "Practice C# Sharp Programming Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice C# Sharp Programming Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Java Programming Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/java-exercises/",
+      "description": "Practice Java Programming Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice Java Programming Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Oracle Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/oracle-exercises/",
+      "description": "Practice Oracle Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice Oracle Exercises, Practice, Solution with written SQL exercises and example data. Sections include What is Oracle database?.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – MySQL Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/mysql-exercises/",
+      "description": "Practice MySQL Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice MySQL Exercises, Practice, Solution with written SQL exercises and example data. Sections include Structure of 'northwind' database:.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQLite Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sqlite-exercises/",
+      "description": "Practice SQLite Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice SQLite Exercises, Practice, Solution with written SQL exercises and example data. Sections include What is SQLite?.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – PostgreSQL Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/postgresql-exercises/",
+      "description": "Practice PostgreSQL Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice PostgreSQL Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Hospital Database - Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/hospital-database-exercise/sql-exercise-on-hospital-database.php",
+      "description": "Practice SQL Hospital Database - Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice SQL Hospital Database - Exercises, Practice, Solution with written SQL exercises and example data. Do not submit any solution of the above exercises at here, if you want to contribute go to the appropriate exercise page.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - exercises on AdventureWorks Database",
+      "url": "https://www.w3resource.com/sql-exercises/adventureworks/index.php",
+      "description": "Practice SQL Exercises, Practice, Solution - exercises on AdventureWorks Database with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - exercises on AdventureWorks Database with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Database Design and Normalization Exercises with Solutions",
+      "url": "https://www.w3resource.com/sql-exercises/sql-database-design-and-normalization_index.php",
+      "description": "Practice Database Design and Normalization Exercises with Solutions with written SQL exercises and example data.",
+      "summary": "Practice Database Design and Normalization Exercises with Solutions with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Data Definition Language (DDL) Exercises with Solutions",
+      "url": "https://www.w3resource.com/sql-exercises/sql-data-definition-language-exercises_index.php",
+      "description": "Practice SQL Data Definition Language (DDL) Exercises with Solutions with written SQL exercises and example data.",
+      "summary": "Practice SQL Data Definition Language (DDL) Exercises with Solutions with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Data Manipulation Language (DML) Exercises with Solutions and Explanations",
+      "url": "https://www.w3resource.com/sql-exercises/sql-data-manipulation-language-exercises_index.php",
+      "description": "Practice SQL Data Manipulation Language (DML) Exercises with Solutions and Explanations with written SQL exercises and example data.",
+      "summary": "Practice SQL Data Manipulation Language (DML) Exercises with Solutions and Explanations with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - Retrieve data from tables",
+      "url": "https://www.w3resource.com/sql-exercises/sql-retrieve-from-table.php",
+      "description": "Practice SQL Exercises, Practice, Solution - Retrieve data from tables with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - Retrieve data from tables with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - Query on Multiple Tables",
+      "url": "https://www.w3resource.com/sql-exercises/sql-exercises-quering-on-multiple-table.php",
+      "description": "Practice SQL Exercises, Practice, Solution - Query on Multiple Tables with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - Query on Multiple Tables with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - Using Boolean and Relational operators",
+      "url": "https://www.w3resource.com/sql-exercises/sql-boolean-operators.php",
+      "description": "Practice SQL Exercises, Practice, Solution - Using Boolean and Relational operators with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - Using Boolean and Relational operators with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - Wildcard and Special operators",
+      "url": "https://www.w3resource.com/sql-exercises/sql-wildcard-special-operators.php",
+      "description": "Practice SQL Exercises, Practice, Solution - Wildcard and Special operators with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - Wildcard and Special operators with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Functions and Group by - Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/sql-aggregate-functions.php",
+      "description": "Practice SQL Functions and Group by - Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice SQL Functions and Group by - Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Formatting Output - Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/sql-fromatting-output-exercises.php",
+      "description": "Practice Formatting Output - Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice Formatting Output - Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - JOINS",
+      "url": "https://www.w3resource.com/sql-exercises/sql-joins-exercises.php",
+      "description": "Practice SQL Exercises, Practice, Solution - JOINS with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - JOINS with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - SUBQUERIES",
+      "url": "https://www.w3resource.com/sql-exercises/subqueries/index.php",
+      "description": "Practice SQL Exercises, Practice, Solution - SUBQUERIES with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - SUBQUERIES with written SQL exercises and example data. You may read our SQL Subqueries tutorial before solving the following exercises.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - UNION",
+      "url": "https://www.w3resource.com/sql-exercises/union/sql-union.php",
+      "description": "Practice SQL Exercises, Practice, Solution - UNION with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - UNION with written SQL exercises and example data. Do not submit any solution of the above exercises at here, if you want to contribute go to the appropriate exercise page.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises with Solution - VIEW",
+      "url": "https://www.w3resource.com/sql-exercises/view/sql-view.php",
+      "description": "Practice SQL Exercises with Solution - VIEW with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises with Solution - VIEW with written SQL exercises and example data. Do not submit any solution of the above exercises at here, if you want to contribute go to the appropriate exercise page.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – HR Database - SORT FILTER: Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/sorting-and-filtering-hr/index.php",
+      "description": "Practice HR Database - SORT FILTER: Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice HR Database - SORT FILTER: Exercises, Practice, Solution with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - JOINS on HR Database",
+      "url": "https://www.w3resource.com/sql-exercises/joins-hr/index.php",
+      "description": "Practice SQL Exercises, Practice, Solution - JOINS on HR Database with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - JOINS on HR Database with written SQL exercises and example data. Sections include Practice Online.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Optimize SQL Performance with Query Tuning Exercises with Solutions",
+      "url": "https://www.w3resource.com/sql-exercises/sql-performance-tuning-and-optimization-exercises_index.php",
+      "description": "Practice Optimize SQL Performance with Query Tuning Exercises with Solutions with written SQL exercises and example data.",
+      "summary": "Practice Optimize SQL Performance with Query Tuning Exercises with Solutions with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Transactions and Concurrency Control with Practical Exercises",
+      "url": "https://www.w3resource.com/sql-exercises/sql-transactions-and-concurrency-control_index.php",
+      "description": "Practice SQL Transactions and Concurrency Control with Practical Exercises with written SQL exercises and example data.",
+      "summary": "Practice SQL Transactions and Concurrency Control with Practical Exercises with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL - Practical Security and Access Control Exercises",
+      "url": "https://www.w3resource.com/sql-exercises/sql-security-and-access-control_index.php",
+      "description": "Practice SQL - Practical Security and Access Control Exercises with written SQL exercises and example data.",
+      "summary": "Practice SQL - Practical Security and Access Control Exercises with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Practical SQL Exercises for Database Backup and Recovery",
+      "url": "https://www.w3resource.com/sql-exercises/sql-database-backup-and-recovery-temporal-tables-and-versioning_index.php",
+      "description": "Practice Practical SQL Exercises for Database Backup and Recovery with written SQL exercises and example data.",
+      "summary": "Practice Practical SQL Exercises for Database Backup and Recovery with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Mastering Temporal Tables and Versioning Through Practical SQL Exercises",
+      "url": "https://www.w3resource.com/sql-exercises/sql-temporal-tables-and-versioning_index.php",
+      "description": "Practice Mastering Temporal Tables and Versioning Through Practical SQL Exercises with written SQL exercises and example data.",
+      "summary": "Practice Mastering Temporal Tables and Versioning Through Practical SQL Exercises with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Stored Procedures and Functions Exercises, Solutions with Explanations",
+      "url": "https://www.w3resource.com/sql-exercises/sql-stored-procedures-and-functions-exercises_index.php",
+      "description": "Practice Stored Procedures and Functions Exercises, Solutions with Explanations with written SQL exercises and example data.",
+      "summary": "Practice Stored Procedures and Functions Exercises, Solutions with Explanations with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Error Handling and Debugging with Practical Exercises",
+      "url": "https://www.w3resource.com/sql-exercises/sql-error-handling-and-debugging_index.php",
+      "description": "Practice SQL Error Handling and Debugging with Practical Exercises with written SQL exercises and example data.",
+      "summary": "Practice SQL Error Handling and Debugging with Practical Exercises with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Practical Exercises for writing SQL Queries Across Multiple Databases",
+      "url": "https://www.w3resource.com/sql-exercises/cross-platform-sql-exercises_index.php",
+      "description": "Practice Practical Exercises for writing SQL Queries Across Multiple Databases with written SQL exercises and example data.",
+      "summary": "Practice Practical Exercises for writing SQL Queries Across Multiple Databases with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Master Advanced SQL with Practical Exercises and Solutions",
+      "url": "https://www.w3resource.com/sql-exercises/sql-advanced-SQL-features-exercises_index.php",
+      "description": "Practice Master Advanced SQL with Practical Exercises and Solutions with written SQL exercises and example data.",
+      "summary": "Practice Master Advanced SQL with Practical Exercises and Solutions with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - BASIC exercises on movie Database",
+      "url": "https://www.w3resource.com/sql-exercises/movie-database-exercise/basic-exercises-on-movie-database.php",
+      "description": "Practice SQL Exercises, Practice, Solution - BASIC exercises on movie Database with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - BASIC exercises on movie Database with written SQL exercises and example data. Do not submit any solution of the above exercises at here, if you want to contribute go to the appropriate exercise page.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - SUBQUERIES exercises on movie Database",
+      "url": "https://www.w3resource.com/sql-exercises/movie-database-exercise/subqueries-exercises-on-movie-database.php",
+      "description": "Practice SQL Exercises, Practice, Solution - SUBQUERIES exercises on movie Database with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - SUBQUERIES exercises on movie Database with written SQL exercises and example data. You may read our SQL Subqueries tutorial before solving the following exercises.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - JOINS exercises on movie Database",
+      "url": "https://www.w3resource.com/sql-exercises/movie-database-exercise/joins-exercises-on-movie-database.php",
+      "description": "Practice SQL Exercises, Practice, Solution - JOINS exercises on movie Database with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - JOINS exercises on movie Database with written SQL exercises and example data. You may read our SQL Joins , SQL Left Join , SQL Right Join tutorial before solving the following exercises.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL exercises on soccer Database: Basic - Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/soccer-database-exercise/basic-exercises-on-soccer-database.php",
+      "description": "Practice SQL exercises on soccer Database: Basic - Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice SQL exercises on soccer Database: Basic - Exercises, Practice, Solution with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – Soccer Database - Subquery: Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/soccer-database-exercise/subqueries-exercises-on-soccer-database.php",
+      "description": "Practice Soccer Database - Subquery: Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice Soccer Database - Subquery: Exercises, Practice, Solution with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Join Exercises, Practice, Solution - JOINS exercises on soccer Database",
+      "url": "https://www.w3resource.com/sql-exercises/soccer-database-exercise/joins-exercises-on-soccer-database.php",
+      "description": "Practice SQL Join Exercises, Practice, Solution - JOINS exercises on soccer Database with written SQL exercises and example data.",
+      "summary": "Practice SQL Join Exercises, Practice, Solution - JOINS exercises on soccer Database with written SQL exercises and example data. You may read our SQL Joins , SQL Left Join , SQL Right Join tutorial before solving the following exercises.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Exercises, Practice, Solution - exercises on employee Database",
+      "url": "https://www.w3resource.com/sql-exercises/employee-database-exercise/index.php",
+      "description": "Practice SQL Exercises, Practice, Solution - exercises on employee Database with written SQL exercises and example data.",
+      "summary": "Practice SQL Exercises, Practice, Solution - exercises on employee Database with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Subqueries - Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/employee-database-exercise/subqueries-exercises-on-employee-database.php",
+      "description": "Practice SQL Subqueries - Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice SQL Subqueries - Exercises, Practice, Solution with written SQL exercises and example data. You may read our SQL Subqueries tutorial before solving the following exercises.",
+      "price": "free"
+    },
+    {
+      "name": "w3resource – SQL Challenges-1: Exercises, Practice, Solution",
+      "url": "https://www.w3resource.com/sql-exercises/challenges-1/index.php",
+      "description": "Practice SQL Challenges-1: Exercises, Practice, Solution with written SQL exercises and example data.",
+      "summary": "Practice SQL Challenges-1: Exercises, Practice, Solution with written SQL exercises and example data. 30. Students achieved 100 percent marks in every subject for all the year",
+      "price": "free"
+    },
+    {
+      "name": "10 Beginner SQL Practice Exercises With Solutions",
+      "url": "https://learnsql.com/blog/sql-practice-exercises/",
+      "description": "Practice 10 Beginner SQL Practice Exercises With Solutions with written SQL exercises and example data.",
+      "summary": "Practice 10 Beginner SQL Practice Exercises With Solutions with written SQL exercises and example data. Sections include 1. Select all data about distribution companies, 7. Show the count of movies per each language category, 10. Show movie titles and the name of its distribution company.",
+      "price": "free"
+    },
+    {
+      "name": "Your Guide to SQL Practice at LearnSQL.com",
+      "url": "https://learnsql.com/blog/sql-practice-guide/",
+      "description": "Practice Your Guide to SQL Practice at LearnSQL.com with written SQL exercises and example data.",
+      "summary": "Practice Your Guide to SQL Practice at LearnSQL.com with written SQL exercises and example data. Sections include SQL Practice Articles at LearnSQL.com, Beginner SQL Practice Exercises, Intermediate SQL Practice.",
+      "price": "free"
+    },
+    {
+      "name": "How to Create Your Own Database to Practice SQL",
+      "url": "https://learnsql.com/blog/sql-database-for-practice/",
+      "description": "Practice How to Create Your Own Database to Practice SQL with written SQL exercises and example data.",
+      "summary": "Practice How to Create Your Own Database to Practice SQL with written SQL exercises and example data. Sections include Why You Need Your Own Database for Practice, A Step-by-Step Guide to Setting up Your SQL Database, Step 1: Install Required Software.",
+      "price": "free"
+    },
+    {
+      "name": "22 Exercises to Practice SQL Commands",
+      "url": "https://learnsql.com/blog/sql-command-practice/",
+      "description": "Practice 22 Exercises to Practice SQL Commands with written SQL exercises and example data.",
+      "summary": "Practice 22 Exercises to Practice SQL Commands with written SQL exercises and example data. Sections include Working with One Table: SELECT, WHERE, ORDER BY, GROUP BY, Exercise #1: Selecting Columns and Filtering Numeric Data, Exercise #2: Selecting All Columns and Filtering Text Data.",
+      "price": "free"
+    },
+    {
+      "name": "BoringSQL Labs",
+      "url": "https://labs.boringsql.com/",
+      "description": "Practical learning resource for SQL queries and database practice. BoringSQL Labs.",
+      "summary": "BoringSQL Labs provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "price": "free"
+    },
+    {
+      "name": "Google Skills – BigQuery for Machine Learning",
+      "url": "https://www.skills.google/course_templates/680",
+      "description": "Practical learning resource for SQL queries and database practice. BigQuery for Machine Learning.",
+      "summary": "Google Skills – BigQuery for Machine Learning provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Cloud SQL",
+      "url": "https://www.skills.google/course_templates/701",
+      "description": "Practical learning resource for SQL queries and database practice. Cloud SQL.",
+      "summary": "Google Skills – Cloud SQL provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Derive Insights from BigQuery Data",
+      "url": "https://www.skills.google/course_templates/623",
+      "description": "Practical learning resource for SQL queries and database practice. Derive Insights from BigQuery Data.",
+      "summary": "Google Skills – Derive Insights from BigQuery Data provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Streaming Analytics into BigQuery",
+      "url": "https://www.skills.google/course_templates/752",
+      "description": "Practical learning resource for SQL queries and database practice. Streaming Analytics into BigQuery.",
+      "summary": "Google Skills – Streaming Analytics into BigQuery provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – BigQuery Fundamentals for Redshift Professionals",
+      "url": "https://www.skills.google/course_templates/512",
+      "description": "Practical learning resource for SQL queries and database practice. BigQuery Fundamentals for Redshift Professionals.",
+      "summary": "Google Skills – BigQuery Fundamentals for Redshift Professionals provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – BigQuery Fundamentals for Snowflake Professionals",
+      "url": "https://www.skills.google/course_templates/514",
+      "description": "Practical learning resource for SQL queries and database practice. BigQuery Fundamentals for Snowflake Professionals.",
+      "summary": "Google Skills – BigQuery Fundamentals for Snowflake Professionals provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Perform Predictive Data Analysis in BigQuery",
+      "url": "https://www.skills.google/course_templates/656",
+      "description": "Practical learning resource for SQL queries and database practice. Perform Predictive Data Analysis in BigQuery.",
+      "summary": "Google Skills – Perform Predictive Data Analysis in BigQuery provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Tune queries in Azure Database for PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/tune-queries-azure-database-for-postgresql/",
+      "description": "Practical Microsoft Learn module. Tune queries in Azure Database for PostgreSQL.",
+      "summary": "Microsoft Learn – Tune queries in Azure Database for PostgreSQL includes a guided practical exercise. Use the unit on assess query performance using Query Store. Use the exercise to write and validate query results against the sample data.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Transform data using T-SQL in Microsoft Fabric",
+      "url": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-tsql/",
+      "description": "Practical Microsoft Learn module. Transform data using T-SQL in Microsoft Fabric.",
+      "summary": "Microsoft Learn – Transform data using T-SQL in Microsoft Fabric includes a guided practical exercise. Use the unit on transform data with T-SQL. Use the exercise to write and validate query results against the sample data.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Combine query results with set operators",
+      "url": "https://learn.microsoft.com/en-us/training/modules/combine-query-results-set-operators/",
+      "description": "Practical Microsoft Learn module. Combine query results with set operators.",
+      "summary": "Microsoft Learn – Combine query results with set operators includes a guided practical exercise. Use the unit on use the UNION operator. Use the exercise to write and validate query results against the sample data.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Query a data warehouse in Microsoft Fabric",
+      "url": "https://learn.microsoft.com/en-us/training/modules/query-data-warehouse-microsoft-fabric/",
+      "description": "Practical Microsoft Learn module. Query a data warehouse in Microsoft Fabric.",
+      "summary": "Microsoft Learn – Query a data warehouse in Microsoft Fabric includes a guided practical exercise. Use the unit on query data. Use the exercise to write and validate query results against the sample data.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Query and manipulate data in Azure DocumentDB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/query-manipulate-data-azure-documentdb/",
+      "description": "Practical Microsoft Learn module. Query and manipulate data in Azure DocumentDB.",
+      "summary": "Microsoft Learn – Query and manipulate data in Azure DocumentDB includes a guided practical exercise. Use the unit on query and manipulate e-commerce data. Use the exercise to write and validate query results against the sample data.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Analyze and tune query and operation performance in Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/analyze-tune-query-performance-azure-cosmos-db-nosql/",
+      "description": "Practical Microsoft Learn module. Analyze and tune query and operation performance in Azure Cosmos DB.",
+      "summary": "Microsoft Learn – Analyze and tune query and operation performance in Azure Cosmos DB includes a guided practical exercise. Use the unit on tune a high-cost query. Use the exercise to write and validate query results against the sample data.",
+      "price": "freemium"
+    },
+    {
+      "name": "SQL Arena: SQL JOIN Practice Problems",
+      "url": "https://sql.coderang.dev/en/practice/join",
+      "description": "Practice SQL JOIN with real database exercises. Connect tables, handle missing matches, and avoid duplicate rows. Problems: 151, free: 26.",
+      "summary": "Practice SQL JOIN with real database exercises. Connect tables, handle missing matches, and avoid duplicate rows. Problems: 151, free: 26. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Arena: SQL SELECT Exercises",
+      "url": "https://sql.coderang.dev/en/practice/select",
+      "description": "Practice SQL SELECT, WHERE, ORDER BY, and LIMIT. Choose columns, filter records, and sort query results. Problems: 225, free: 127.",
+      "summary": "Practice SQL SELECT, WHERE, ORDER BY, and LIMIT. Choose columns, filter records, and sort query results. Problems: 225, free: 127. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Arena: SQL Aggregate Functions Practice",
+      "url": "https://sql.coderang.dev/en/practice/aggregations",
+      "description": "Practice SQL aggregate functions, COUNT, SUM, GROUP BY, and HAVING. Calculate metrics across users, products, and events. Problems: 266, free: 70.",
+      "summary": "Practice SQL aggregate functions, COUNT, SUM, GROUP BY, and HAVING. Calculate metrics across users, products, and events. Problems: 266, free: 70. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Arena: PostgreSQL Practice Problems",
+      "url": "https://sql.coderang.dev/en/practice/postgresql",
+      "description": "Practice PostgreSQL with SELECT, JOIN, window functions, DDL, JSONB, and query optimization exercises. Problems: 1,003, free: 240.",
+      "summary": "Practice PostgreSQL with SELECT, JOIN, window functions, DDL, JSONB, and query optimization exercises. Problems: 1,003, free: 240. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Arena: MySQL Practice Exercises",
+      "url": "https://sql.coderang.dev/en/practice/mysql",
+      "description": "Practice MySQL 8.4 with SQL exercises on SELECT, JOIN, GROUP BY, date functions, and window functions. Problems: 324, free: 106.",
+      "summary": "Practice MySQL 8.4 with SQL exercises on SELECT, JOIN, GROUP BY, date functions, and window functions. Problems: 324, free: 106. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Arena: ClickHouse SQL Exercises",
+      "url": "https://sql.coderang.dev/en/practice/clickhouse",
+      "description": "Practice ClickHouse SQL with event analytics, arrays, conditional aggregates, time buckets, and window functions. Problems: 535, free: 153.",
+      "summary": "Practice ClickHouse SQL with event analytics, arrays, conditional aggregates, time buckets, and window functions. Problems: 535, free: 153. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Arena: SQL Practice for Beginners",
+      "url": "https://sql.coderang.dev/en/practice/beginners",
+      "description": "Start SQL practice with easy exercises on SELECT, WHERE, sorting, GROUP BY, and JOIN. All problems are free. Total: 289.",
+      "summary": "Start SQL practice with easy exercises on SELECT, WHERE, sorting, GROUP BY, and JOIN. All problems are free. Total: 289. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Arena: SQL Interview Questions Practice",
+      "url": "https://sql.coderang.dev/en/practice/interview",
+      "description": "Practice SQL questions from real interviews at 77 companies. Work through joins, aggregation, and data analysis problems. Total: 172, free: 44.",
+      "summary": "Practice SQL questions from real interviews at 77 companies. Work through joins, aggregation, and data analysis problems. Total: 172, free: 44. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: SELECT Statements",
+      "url": "https://www.sql-practice.online/scenario/select-statements",
+      "description": "Study 23 published SELECT Statements SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 12 are active in the….",
+      "summary": "Study 23 published SELECT Statements SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 12 are active in the…. Example tasks include basic SELECT - All Columns, sELECT Specific Columns, sELECT DISTINCT.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: WHERE Clause & Filtering",
+      "url": "https://www.sql-practice.online/scenario/where-clause",
+      "description": "Study 12 published WHERE Clause & Filtering SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 12 are active in….",
+      "summary": "Study 12 published WHERE Clause & Filtering SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 12 are active in…. Example tasks include locate an Employee by First Name, audit Candidates Across Numeric Boundaries, select Employees for Role Mapping.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: LIMIT & OFFSET",
+      "url": "https://www.sql-practice.online/scenario/limit-offset",
+      "description": "Study 7 published LIMIT & OFFSET SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 7 are active in the current workspace.",
+      "summary": "Study 7 published LIMIT & OFFSET SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 7 are active in the current workspace. Example tasks include return a Deterministic First Batch, return a Stable Top Three, calculate and Return Page Two.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: Basic SQL Functions",
+      "url": "https://www.sql-practice.online/scenario/basic-functions",
+      "description": "Study 13 published Basic SQL Functions SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 13 are active in the….",
+      "summary": "Study 13 published Basic SQL Functions SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 13 are active in the…. Example tasks include standardize Mixed-Case Names, measure Unicode Labels by Character, use SUBSTRING for a Fixed-Width Batch Prefix.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: ORDER BY & Sorting",
+      "url": "https://www.sql-practice.online/scenario/order-by-sorting",
+      "description": "Study 15 published ORDER BY & Sorting SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 15 are active in the….",
+      "summary": "Study 15 published ORDER BY & Sorting SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 15 are active in the…. Example tasks include sort Salaries from Lowest to Highest, rank Salaries from Highest to Lowest, show Most Recent Hires First.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: SQL Joins Practice Exercises",
+      "url": "https://www.sql-practice.online/scenario/joins",
+      "description": "Practice 16 runnable SQL join exercises with realistic data, hints, and verified solutions across INNER, LEFT, FULL, CROSS, self, semi, and anti joins.",
+      "summary": "Practice 16 runnable SQL join exercises with realistic data, hints, and verified solutions across INNER, LEFT, FULL, CROSS, self, semi, and anti joins. Example tasks include employees with Department Names (INNER JOIN), departments with Their Employees (LEFT JOIN — Empty Groups Visible), all Departments with Employee Count (LEFT JOIN).",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: SQL Subqueries",
+      "url": "https://www.sql-practice.online/scenario/subqueries",
+      "description": "Study 12 published SQL Subqueries SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 12 are active in the current workspace.",
+      "summary": "Study 12 published SQL Subqueries SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 12 are active in the current workspace. Example tasks include find Employees Above the Company Average, show Each Salary Against the Company Average, find Employees in West Coast Departments with IN.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: CTEs & Window Functions",
+      "url": "https://www.sql-practice.online/scenario/ctes-window",
+      "description": "Study 11 published CTEs & Window Functions SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 11 are active in….",
+      "summary": "Study 11 published CTEs & Window Functions SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 11 are active in…. Example tasks include summarize Team Performance with a CTE, compare Team Revenue with a Chained CTE Pipeline, calculate a Deterministic Running Revenue Total.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: SQL Aggregations",
+      "url": "https://www.sql-practice.online/scenario/aggregations",
+      "description": "Study 16 published SQL Aggregations SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 15 are active in the….",
+      "summary": "Study 16 published SQL Aggregations SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 15 are active in the…. Example tasks include order Value Metric Snapshot, regional Order Value Baseline, repair Category Summary Grain.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: Ranking & NTH Value",
+      "url": "https://www.sql-practice.online/scenario/ranking-nth-value",
+      "description": "Study 17 published Ranking & NTH Value SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 17 are active in the….",
+      "summary": "Study 17 published Ranking & NTH Value SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 17 are active in the…. Example tasks include rank Pipeline Runs While Preserving Ties, rank Throughput Within Each Pipeline, assign a Deterministic Global Run Sequence.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: Finding Duplicates & Data Quality",
+      "url": "https://www.sql-practice.online/scenario/finding-duplicates",
+      "description": "Study 12 published Finding Duplicates & Data Quality SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 12 are….",
+      "summary": "Study 12 published Finding Duplicates & Data Quality SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 12 are…. Example tasks include find Repeated Customer Keys, detect Duplicate Composite Source IDs, quarantine Missing Business Keys.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: CASE Statements & Conditional Logic",
+      "url": "https://www.sql-practice.online/scenario/case-statements",
+      "description": "Study 13 published CASE Statements & Conditional Logic SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 13 are….",
+      "summary": "Study 13 published CASE Statements & Conditional Logic SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 13 are…. Example tasks include map Pipeline Status Codes with Simple CASE, classify Pipeline Health with Searched CASE, bucket Latency at Exact SLA Boundaries.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: Database Changes",
+      "url": "https://www.sql-practice.online/scenario/database-changes",
+      "description": "Study 10 published Database Changes SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 10 are active in the….",
+      "summary": "Study 10 published Database Changes SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 10 are active in the…. Example tasks include escalate Pending Orders Safely, remove Expired Cancelled Orders, learn before practicing Database Changes.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: Date Operations & Time-Based Analytics",
+      "url": "https://www.sql-practice.online/scenario/date-operations",
+      "description": "Study 26 published Date Operations & Time-Based Analytics SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 26….",
+      "summary": "Study 26 published Date Operations & Time-Based Analytics SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 26…. Example tasks include calculate Days Between Order and Shipping, extract Month and Year from Order Date, monthly Revenue Summary (Portable Month Bucketing).",
+      "price": "free"
+    },
+    {
+      "name": "SQL Practice Online: Self Joins & Hierarchical Queries",
+      "url": "https://www.sql-practice.online/scenario/self-joins-hierarchical",
+      "description": "Study 16 published Self Joins & Hierarchical Queries SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 16 are….",
+      "summary": "Study 16 published Self Joins & Hierarchical Queries SQL Topic guides with realistic data, progressive hints, verified solutions, and expected results; 16 are…. Example tasks include find Employee Manager Details Using Self Join, employees Earning More Than Their Manager, find Pairs of Employees in the Same Department.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: SELECT SQL practice exercises",
+      "url": "https://site-ql.com/en/select",
+      "description": "Practice SQL SELECT with interactive beginner exercises on choosing columns, aliases, DISTINCT, and retrieving data from tables.",
+      "summary": "Practice SQL SELECT with interactive beginner exercises on choosing columns, aliases, DISTINCT, and retrieving data from tables. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: WHERE SQL practice exercises",
+      "url": "https://site-ql.com/en/where",
+      "description": "Practice SQL WHERE clauses with interactive exercises on comparison operators, AND, OR, IN, BETWEEN, and real-world filtering.",
+      "summary": "Practice SQL WHERE clauses with interactive exercises on comparison operators, AND, OR, IN, BETWEEN, and real-world filtering. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: ORDER BY SQL practice exercises",
+      "url": "https://site-ql.com/en/order-by",
+      "description": "Practice SQL ORDER BY with exercises on ascending and descending sorting, multiple columns, and deterministic result ordering.",
+      "summary": "Practice SQL ORDER BY with exercises on ascending and descending sorting, multiple columns, and deterministic result ordering. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: LIMIT SQL practice exercises",
+      "url": "https://site-ql.com/en/limit",
+      "description": "Practice SQL LIMIT with exercises for top-N queries, pagination basics, rankings, and returning only the rows you need.",
+      "summary": "Practice SQL LIMIT with exercises for top-N queries, pagination basics, rankings, and returning only the rows you need. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: JOIN SQL practice exercises",
+      "url": "https://site-ql.com/en/join",
+      "description": "Practice SQL JOINs with interactive exercises using INNER JOIN, LEFT JOIN, foreign keys, and realistic multi-table data.",
+      "summary": "Practice SQL JOINs with interactive exercises using INNER JOIN, LEFT JOIN, foreign keys, and realistic multi-table data. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: AGGREGATE SQL practice exercises",
+      "url": "https://site-ql.com/en/aggregate",
+      "description": "Practice SQL aggregate functions with COUNT, SUM, AVG, MIN, and MAX exercises using realistic business data.",
+      "summary": "Practice SQL aggregate functions with COUNT, SUM, AVG, MIN, and MAX exercises using realistic business data. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: GROUP BY SQL practice exercises",
+      "url": "https://site-ql.com/en/group-by",
+      "description": "Practice SQL GROUP BY with interactive exercises on grouped reports, HAVING, category totals, and customer-level metrics.",
+      "summary": "Practice SQL GROUP BY with interactive exercises on grouped reports, HAVING, category totals, and customer-level metrics. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: NULL SQL practice exercises",
+      "url": "https://site-ql.com/en/null",
+      "description": "Practice SQL NULL handling with IS NULL, IS NOT NULL, and COALESCE exercises for missing and optional data.",
+      "summary": "Practice SQL NULL handling with IS NULL, IS NOT NULL, and COALESCE exercises for missing and optional data. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: CASE SQL practice exercises",
+      "url": "https://site-ql.com/en/case",
+      "description": "Practice SQL CASE expressions by creating conditional labels, categories, and business rules inside queries.",
+      "summary": "Practice SQL CASE expressions by creating conditional labels, categories, and business rules inside queries. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: SUBQUERY SQL practice exercises",
+      "url": "https://site-ql.com/en/subquery",
+      "description": "Practice SQL subqueries with interactive exercises on scalar queries, IN, EXISTS, comparisons, and nested SELECT statements.",
+      "summary": "Practice SQL subqueries with interactive exercises on scalar queries, IN, EXISTS, comparisons, and nested SELECT statements. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: CTE SQL practice exercises",
+      "url": "https://site-ql.com/en/cte",
+      "description": "Practice common table expressions, recursive queries, and EXISTS.",
+      "summary": "Practice common table expressions, recursive queries, and EXISTS. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: DATE SQL practice exercises",
+      "url": "https://site-ql.com/en/date",
+      "description": "Practice SQL date queries with filtering, date ranges, daily and monthly aggregation, and common reporting patterns.",
+      "summary": "Practice SQL date queries with filtering, date ranges, daily and monthly aggregation, and common reporting patterns. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: TEXT SQL practice exercises",
+      "url": "https://site-ql.com/en/text",
+      "description": "Practice SQL string queries with LIKE, pattern matching, concatenation, and text cleanup using names, categories, and logs.",
+      "summary": "Practice SQL string queries with LIKE, pattern matching, concatenation, and text cleanup using names, categories, and logs. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: WINDOW SQL practice exercises",
+      "url": "https://site-ql.com/en/window",
+      "description": "Practice SQL window functions with ROW_NUMBER, RANK, running totals, partitions, and previous-row comparisons.",
+      "summary": "Practice SQL window functions with ROW_NUMBER, RANK, running totals, partitions, and previous-row comparisons. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: INDEX SQL practice exercises",
+      "url": "https://site-ql.com/en/index",
+      "description": "Practice SQL indexes with exercises on choosing indexed columns and improving WHERE, JOIN, and ORDER BY performance.",
+      "summary": "Practice SQL indexes with exercises on choosing indexed columns and improving WHERE, JOIN, and ORDER BY performance. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: NORMALIZATION SQL practice exercises",
+      "url": "https://site-ql.com/en/normalization",
+      "description": "Practice database normalization with interactive 1NF, 2NF, and 3NF exercises on dependencies, keys, and table design.",
+      "summary": "Practice database normalization with interactive 1NF, 2NF, and 3NF exercises on dependencies, keys, and table design. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: MISSION SQL practice exercises",
+      "url": "https://site-ql.com/en/mission",
+      "description": "Solve realistic SQL challenges that combine joins, filters, aggregation, subqueries, dates, and window functions.",
+      "summary": "Solve realistic SQL challenges that combine joins, filters, aggregation, subqueries, dates, and window functions. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: CASE STUDY SQL practice exercises",
+      "url": "https://site-ql.com/en/case-study",
+      "description": "Solve longer case studies that combine SQL reporting techniques.",
+      "summary": "Solve longer case studies that combine SQL reporting techniques. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: INSERT SQL practice exercises",
+      "url": "https://site-ql.com/en/insert",
+      "description": "Practice SQL INSERT statements with exercises on adding rows, column lists, values, and data types.",
+      "summary": "Practice SQL INSERT statements with exercises on adding rows, column lists, values, and data types. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: DELETE SQL practice exercises",
+      "url": "https://site-ql.com/en/delete",
+      "description": "Practice SQL DELETE statements safely with exercises on WHERE conditions and deleting only the intended rows.",
+      "summary": "Practice SQL DELETE statements safely with exercises on WHERE conditions and deleting only the intended rows. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "siteql: CREATE SQL practice exercises",
+      "url": "https://site-ql.com/en/create",
+      "description": "Practice SQL CREATE TABLE with exercises on columns, data types, primary keys, NOT NULL constraints, and table design.",
+      "summary": "Practice SQL CREATE TABLE with exercises on columns, data types, primary keys, NOT NULL constraints, and table design. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
+      "price": "free"
+    },
+    {
+      "name": "PostgreSQL Exercises: Simple SQL Queries",
+      "url": "https://pgexercises.com/questions/basic/",
+      "description": "Practice Simple SQL Queries with guided SQL tasks and example data.",
+      "summary": "Practice Simple SQL Queries with guided SQL tasks and example data. The exercise page includes prompts on This category deals with the basics of SQL. It covers select and where clauses, case expressions, unions, and a few other odds and….",
+      "price": "free"
+    },
+    {
+      "name": "PostgreSQL Exercises: Joins and Subqueries",
+      "url": "https://pgexercises.com/questions/joins/",
+      "description": "Practice Joins and Subqueries with guided SQL tasks and example data.",
+      "summary": "Practice Joins and Subqueries with guided SQL tasks and example data. The exercise page includes prompts on This topic covers inner, outer, and self joins, as well as spending a little time on subqueries (queries within queries). If you….",
+      "price": "free"
+    },
+    {
+      "name": "PostgreSQL Exercises: Modifying data",
+      "url": "https://pgexercises.com/questions/updates/",
+      "description": "Practice Modifying data with guided SQL tasks and example data.",
+      "summary": "Practice Modifying data with guided SQL tasks and example data. The exercise page includes prompts on Querying data is all well and good, but at some point you're probably going to want to put data into your database! This section….",
+      "price": "free"
+    },
+    {
+      "name": "PostgreSQL Exercises: Aggregation",
+      "url": "https://pgexercises.com/questions/aggregates/",
+      "description": "Practice Aggregation with guided SQL tasks and example data.",
+      "summary": "Practice Aggregation with guided SQL tasks and example data. The exercise page includes prompts on If you struggle with these questions, I strongly recommend Learning SQL , by Alan Beaulieu and SQL Cookbook by Anthony Molinaro. In….",
+      "price": "free"
+    },
+    {
+      "name": "PostgreSQL Exercises: Working with Timestamps",
+      "url": "https://pgexercises.com/questions/date/",
+      "description": "Practice Working with Timestamps with guided SQL tasks and example data.",
+      "summary": "Practice Working with Timestamps with guided SQL tasks and example data. The exercise page includes prompts on Dates/Times in SQL are a complex topic, deserving of a category of their own. They're also fantastically powerful, making it easier….",
+      "price": "free"
+    },
+    {
+      "name": "PostgreSQL Exercises: String Operations",
+      "url": "https://pgexercises.com/questions/string/",
+      "description": "Practice String Operations with guided SQL tasks and example data.",
+      "summary": "Practice String Operations with guided SQL tasks and example data. The exercise page includes prompts on Anthony Molinaro's SQL Cookbook provides some excellent documentation of (difficult) cross-DBMS compliant SQL string manipulation.….",
+      "price": "free"
+    },
+    {
+      "name": "PostgreSQL Exercises: Recursive Queries",
+      "url": "https://pgexercises.com/questions/recursive/",
+      "description": "Practice Recursive Queries with guided SQL tasks and example data.",
+      "summary": "Practice Recursive Queries with guided SQL tasks and example data. The exercise page includes prompts on Produce a CTE that can return the upward recommendation chain for any member.",
+      "price": "free"
     }
   ]
 }

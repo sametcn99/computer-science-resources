@@ -644,6 +644,1266 @@
       "description": "Explore architecture decisions for restricting demand on scarce resources when workloads compete.",
       "summary": "Azure Architecture – Throttling explains a design approach for restricting demand on scarce resources when workloads compete. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
       "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Asynchronous Request-Reply pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+      "description": "Study the design trade-offs behind Asynchronous Request-Reply pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Asynchronous Request-Reply pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Bulkhead pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "description": "Study the design trade-offs behind Bulkhead pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Bulkhead pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Compensating Transaction pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction",
+      "description": "Study the design trade-offs behind Compensating Transaction pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Compensating Transaction pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Compute Resource Consolidation pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compute-resource-consolidation",
+      "description": "Study the design trade-offs behind Compute Resource Consolidation pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Compute Resource Consolidation pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Gateway Routing pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing",
+      "description": "Study the design trade-offs behind Gateway Routing pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Gateway Routing pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Idempotent Consumer pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer",
+      "description": "Study the design trade-offs behind Idempotent Consumer pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Idempotent Consumer pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Messaging Bridge pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/messaging-bridge",
+      "description": "Study the design trade-offs behind Messaging Bridge pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Messaging Bridge pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Quarantine pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/quarantine",
+      "description": "Study the design trade-offs behind Quarantine pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Quarantine pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Rate Limiting pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern",
+      "description": "Study the design trade-offs behind Rate Limiting pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Rate Limiting pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Sequential Convoy pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sequential-convoy",
+      "description": "Study the design trade-offs behind Sequential Convoy pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Sequential Convoy pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Valet Key pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/valet-key",
+      "description": "Study the design trade-offs behind Valet Key pattern in a written Azure Architecture Center guide.",
+      "summary": "Study the design trade-offs behind Valet Key pattern in a written Azure Architecture Center guide. Read the sections on context and problem, when to use this pattern. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected Framework",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
+      "description": "Study the design trade-offs behind AWS Well-Architected Framework in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind AWS Well-Architected Framework in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected – Design your workload to withstand component failures",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11.html",
+      "description": "Study the design trade-offs behind Design your workload to withstand component failures in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind Design your workload to withstand component failures in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected – Test reliability",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12.html",
+      "description": "Study the design trade-offs behind Test reliability in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind Test reliability in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected – Plan for Disaster Recovery (DR)",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13.html",
+      "description": "Study the design trade-offs behind Plan for Disaster Recovery (DR) in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind Plan for Disaster Recovery (DR) in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected – Operations as code",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html",
+      "description": "Study the design trade-offs behind Operations as code in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind Operations as code in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected – Establish workload supportability for production",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05.html",
+      "description": "Study the design trade-offs behind Establish workload supportability for production in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind Establish workload supportability for production in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected – Practice cloud financial management",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost01.html",
+      "description": "Study the design trade-offs behind Practice cloud financial management in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind Practice cloud financial management in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected – Evaluate cost when selecting services",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost05.html",
+      "description": "Study the design trade-offs behind Evaluate cost when selecting services in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind Evaluate cost when selecting services in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected – Understanding trade-offs",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html",
+      "description": "Study the design trade-offs behind Understanding trade-offs in a written AWS Well-Architected guide.",
+      "summary": "Study the design trade-offs behind Understanding trade-offs in a written AWS Well-Architected guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – CrowdStrike and Cloudflare - A unified security ecosystem for automated, risk-based protection",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/cloudflare-sase-with-crowdstrike/",
+      "description": "Study the design trade-offs behind CrowdStrike and Cloudflare - A unified security ecosystem for automated, risk-based protection in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind CrowdStrike and Cloudflare - A unified security ecosystem for automated, risk-based protection in a written Cloudflare Developer Docs guide. Read the sections on implementation components. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Reference Architecture using Cloudflare SASE with Microsoft",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/cloudflare-sase-with-microsoft/",
+      "description": "Study the design trade-offs behind Reference Architecture using Cloudflare SASE with Microsoft in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Reference Architecture using Cloudflare SASE with Microsoft in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – SentinelOne and Cloudflare — An AI-driven security ecosystem for autonomous, risk-based protection",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/cloudflare-sase-with-sentinelone/",
+      "description": "Study the design trade-offs behind SentinelOne and Cloudflare — An AI-driven security ecosystem for autonomous, risk-based protection in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind SentinelOne and Cloudflare — An AI-driven security ecosystem for autonomous, risk-based protection in a written Cloudflare Developer Docs guide. Read the sections on implementation components. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Content Delivery Network (CDN) Reference Architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/cdn/",
+      "description": "Study the design trade-offs behind Content Delivery Network (CDN) Reference Architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Content Delivery Network (CDN) Reference Architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Load Balancing Reference Architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/load-balancing/",
+      "description": "Study the design trade-offs behind Load Balancing Reference Architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Load Balancing Reference Architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Magic Transit Reference Architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/magic-transit/",
+      "description": "Study the design trade-offs behind Magic Transit Reference Architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Magic Transit Reference Architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Multi-vendor Application Security and Performance Reference Architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/multi-vendor/",
+      "description": "Study the design trade-offs behind Multi-vendor Application Security and Performance Reference Architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Multi-vendor Application Security and Performance Reference Architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Evolving to a SASE architecture with Cloudflare",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+      "description": "Study the design trade-offs behind Evolving to a SASE architecture with Cloudflare in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Evolving to a SASE architecture with Cloudflare in a written Cloudflare Developer Docs guide. Read the sections on example use cases. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Cloudflare Security Architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/security/",
+      "description": "Study the design trade-offs behind Cloudflare Security Architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Cloudflare Security Architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – AI Security for Apps Reference Architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/ai-security-for-apps/",
+      "description": "Study the design trade-offs behind AI Security for Apps Reference Architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind AI Security for Apps Reference Architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Understanding Email Security Deployments",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/email-security-deployments/",
+      "description": "Study the design trade-offs behind Understanding Email Security Deployments in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Understanding Email Security Deployments in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Identity-gated edge architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/architectures/identity-gated-edge/",
+      "description": "Study the design trade-offs behind Identity-gated edge architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Identity-gated edge architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Automatic captioning for video uploads",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/ai/ai-video-caption/",
+      "description": "Study the design trade-offs behind Automatic captioning for video uploads in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Automatic captioning for video uploads in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Composable AI architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/ai/ai-composable/",
+      "description": "Study the design trade-offs behind Composable AI architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Composable AI architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Content-based asset creation",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/ai/ai-asset-creation/",
+      "description": "Study the design trade-offs behind Content-based asset creation in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Content-based asset creation in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Ingesting BigQuery Data into Workers AI",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/ai/bigquery-workers-ai/",
+      "description": "Study the design trade-offs behind Ingesting BigQuery Data into Workers AI in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Ingesting BigQuery Data into Workers AI in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Multi-vendor AI observability and control",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/ai/ai-multivendor-observability-control/",
+      "description": "Study the design trade-offs behind Multi-vendor AI observability and control in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Multi-vendor AI observability and control in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Retrieval Augmented Generation (RAG)",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/ai/ai-rag/",
+      "description": "Study the design trade-offs behind Retrieval Augmented Generation (RAG) in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Retrieval Augmented Generation (RAG) in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Enterprise AI agent workspace",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/ai/enterprise-ai-agent-workspace/",
+      "description": "Study the design trade-offs behind Enterprise AI agent workspace in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Enterprise AI agent workspace in a written Cloudflare Developer Docs guide. Read the sections on skills and organizational context. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Bot management",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/bots/bot-management/",
+      "description": "Study the design trade-offs behind Bot management in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Bot management in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Optimizing image delivery with Cloudflare image resizing and R2",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/content-delivery/optimizing-image-delivery-with-cloudflare-image-resizing-and-r2/",
+      "description": "Study the design trade-offs behind Optimizing image delivery with Cloudflare image resizing and R2 in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Optimizing image delivery with Cloudflare image resizing and R2 in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Designing a distributed web performance architecture",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/content-delivery/distributed-web-performance-architecture/",
+      "description": "Study the design trade-offs behind Designing a distributed web performance architecture in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Designing a distributed web performance architecture in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Optimizing and securing connected transportation systems",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/iot/optimizing-and-securing-connected-transportation-systems/",
+      "description": "Study the design trade-offs behind Optimizing and securing connected transportation systems in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Optimizing and securing connected transportation systems in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Bring your own IP space to Cloudflare",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/network/bring-your-own-ip-space-to-cloudflare/",
+      "description": "Study the design trade-offs behind Bring your own IP space to Cloudflare in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Bring your own IP space to Cloudflare in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Optimizing device roaming experience with geolocated IPs",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/network/optimizing-roaming-experience-with-geolocated-ips/",
+      "description": "Study the design trade-offs behind Optimizing device roaming experience with geolocated IPs in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Optimizing device roaming experience with geolocated IPs in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Protect data center networks",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/network/protect-data-center-networks/",
+      "description": "Study the design trade-offs behind Protect data center networks in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Protect data center networks in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Protect hybrid cloud networks with Cloudflare Magic Transit",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/network/protect-hybrid-cloud-networks-with-cloudflare-magic-transit/",
+      "description": "Study the design trade-offs behind Protect hybrid cloud networks with Cloudflare Magic Transit in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Protect hybrid cloud networks with Cloudflare Magic Transit in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Protect ISP and telecommunications networks from DDoS attacks",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/network/protecting-sp-networks-from-ddos/",
+      "description": "Study the design trade-offs behind Protect ISP and telecommunications networks from DDoS attacks in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Protect ISP and telecommunications networks from DDoS attacks in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Protect public networks with Cloudflare",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/network/protect-public-networks-with-cloudflare/",
+      "description": "Study the design trade-offs behind Protect public networks with Cloudflare in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Protect public networks with Cloudflare in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Access to private apps without having to deploy client agents",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/sase/sase-clientless-access-private-dns/",
+      "description": "Study the design trade-offs behind Access to private apps without having to deploy client agents in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Access to private apps without having to deploy client agents in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – DNS filtering solution for Internet service providers",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/sase/gateway-dns-for-isp/",
+      "description": "Study the design trade-offs behind DNS filtering solution for Internet service providers in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind DNS filtering solution for Internet service providers in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Protective DNS for governments",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/sase/gateway-for-protective-dns/",
+      "description": "Study the design trade-offs behind Protective DNS for governments in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Protective DNS for governments in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Secure access to SaaS applications with SASE",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/sase/secure-access-to-saas-applications-with-sase/",
+      "description": "Study the design trade-offs behind Secure access to SaaS applications with SASE in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Secure access to SaaS applications with SASE in a written Cloudflare Developer Docs guide. Read the sections on example policy. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Deploy self-hosted VoIP services for hybrid users",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/sase/deploying-self-hosted-voip-services-for-hybrid-users/",
+      "description": "Study the design trade-offs behind Deploy self-hosted VoIP services for hybrid users in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Deploy self-hosted VoIP services for hybrid users in a written Cloudflare Developer Docs guide. Read the sections on call flow examples. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Zero Trust and Virtual Desktop Infrastructure",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/sase/zero-trust-and-virtual-desktop-infrastructure/",
+      "description": "Study the design trade-offs behind Zero Trust and Virtual Desktop Infrastructure in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Zero Trust and Virtual Desktop Infrastructure in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Extend ZTNA with external authorization and serverless computing",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/sase/augment-access-with-serverless/",
+      "description": "Study the design trade-offs behind Extend ZTNA with external authorization and serverless computing in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Extend ZTNA with external authorization and serverless computing in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – FIPS 140 level 3 compliance with Cloudflare Application Services",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/security/fips-140-3/",
+      "description": "Study the design trade-offs behind FIPS 140 level 3 compliance with Cloudflare Application Services in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind FIPS 140 level 3 compliance with Cloudflare Application Services in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Securing data at rest",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/security/securing-data-at-rest/",
+      "description": "Study the design trade-offs behind Securing data at rest in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Securing data at rest in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Securing data in transit",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/security/securing-data-in-transit/",
+      "description": "Study the design trade-offs behind Securing data in transit in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Securing data in transit in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Securing data in use",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/security/securing-data-in-use/",
+      "description": "Study the design trade-offs behind Securing data in use in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Securing data in use in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – A/B-testing using Workers",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/serverless/a-b-testing-using-workers/",
+      "description": "Study the design trade-offs behind A/B-testing using Workers in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind A/B-testing using Workers in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Fullstack applications",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/serverless/fullstack-application/",
+      "description": "Study the design trade-offs behind Fullstack applications in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Fullstack applications in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Programmable Platforms",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/serverless/programmable-platforms/",
+      "description": "Study the design trade-offs behind Programmable Platforms in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Programmable Platforms in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Serverless ETL pipelines",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/serverless/serverless-etl/",
+      "description": "Study the design trade-offs behind Serverless ETL pipelines in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Serverless ETL pipelines in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Developer Docs – Serverless global APIs",
+      "url": "https://developers.cloudflare.com/reference-architecture/diagrams/serverless/serverless-global-apis/",
+      "description": "Study the design trade-offs behind Serverless global APIs in a written Cloudflare Developer Docs guide.",
+      "summary": "Study the design trade-offs behind Serverless global APIs in a written Cloudflare Developer Docs guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – What happens when you open an app",
+      "url": "https://beforeyoumerge.in/system-design/what-happens-when-you-open-an-app/",
+      "description": "Study the design trade-offs behind What happens when you open an app in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind What happens when you open an app in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – The numbers every engineer should know",
+      "url": "https://beforeyoumerge.in/system-design/the-numbers-every-engineer-should-know/",
+      "description": "Study the design trade-offs behind The numbers every engineer should know in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind The numbers every engineer should know in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – APIs and data models: the contract of a system",
+      "url": "https://beforeyoumerge.in/system-design/apis-and-data-models-the-contract-of-a-system/",
+      "description": "Study the design trade-offs behind APIs and data models: the contract of a system in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind APIs and data models: the contract of a system in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Week 1 revision: Foundations",
+      "url": "https://beforeyoumerge.in/system-design/week-1-revision/",
+      "description": "Study the design trade-offs behind Week 1 revision: Foundations in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Week 1 revision: Foundations in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a URL shortener (Bitly)",
+      "url": "https://beforeyoumerge.in/system-design/design-a-url-shortener-bitly/",
+      "description": "Study the design trade-offs behind Design a URL shortener (Bitly) in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a URL shortener (Bitly) in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Scaling from one server to many",
+      "url": "https://beforeyoumerge.in/system-design/scaling-from-one-server-to-many/",
+      "description": "Study the design trade-offs behind Scaling from one server to many in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Scaling from one server to many in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Load balancers",
+      "url": "https://beforeyoumerge.in/system-design/load-balancers/",
+      "description": "Study the design trade-offs behind Load balancers in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Load balancers in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Caching: making reads fast",
+      "url": "https://beforeyoumerge.in/system-design/caching-making-reads-fast/",
+      "description": "Study the design trade-offs behind Caching: making reads fast in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Caching: making reads fast in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Caching at scale: invalidation, hot keys and stampedes",
+      "url": "https://beforeyoumerge.in/system-design/caching-at-scale-invalidation-hot-keys-and-stampedes/",
+      "description": "Study the design trade-offs behind Caching at scale: invalidation, hot keys and stampedes in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Caching at scale: invalidation, hot keys and stampedes in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – CDNs and object storage",
+      "url": "https://beforeyoumerge.in/system-design/cdns-and-object-storage/",
+      "description": "Study the design trade-offs behind CDNs and object storage in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind CDNs and object storage in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Week 2 revision: Scaling",
+      "url": "https://beforeyoumerge.in/system-design/week-2-revision/",
+      "description": "Study the design trade-offs behind Week 2 revision: Scaling in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Week 2 revision: Scaling in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Database indexes: how lookups stay fast",
+      "url": "https://beforeyoumerge.in/system-design/database-indexes-how-lookups-stay-fast/",
+      "description": "Study the design trade-offs behind Database indexes: how lookups stay fast in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Database indexes: how lookups stay fast in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Replication: copies of your data",
+      "url": "https://beforeyoumerge.in/system-design/replication-copies-of-your-data/",
+      "description": "Study the design trade-offs behind Replication: copies of your data in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Replication: copies of your data in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Sharding: splitting data across machines",
+      "url": "https://beforeyoumerge.in/system-design/sharding-splitting-data-across-machines/",
+      "description": "Study the design trade-offs behind Sharding: splitting data across machines in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Sharding: splitting data across machines in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Consistent hashing",
+      "url": "https://beforeyoumerge.in/system-design/consistent-hashing/",
+      "description": "Study the design trade-offs behind Consistent hashing in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Consistent hashing in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – CAP, consistency and quorums",
+      "url": "https://beforeyoumerge.in/system-design/cap-consistency-and-quorums/",
+      "description": "Study the design trade-offs behind CAP, consistency and quorums in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind CAP, consistency and quorums in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Week 3 revision: Data",
+      "url": "https://beforeyoumerge.in/system-design/week-3-revision/",
+      "description": "Study the design trade-offs behind Week 3 revision: Data in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Week 3 revision: Data in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a key-value store like DynamoDB",
+      "url": "https://beforeyoumerge.in/system-design/design-a-key-value-store-like-dynamodb/",
+      "description": "Study the design trade-offs behind Design a key-value store like DynamoDB in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a key-value store like DynamoDB in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Message queues",
+      "url": "https://beforeyoumerge.in/system-design/message-queues/",
+      "description": "Study the design trade-offs behind Message queues in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Message queues in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Kafka and event streaming",
+      "url": "https://beforeyoumerge.in/system-design/kafka-and-event-streaming/",
+      "description": "Study the design trade-offs behind Kafka and event streaming in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Kafka and event streaming in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Idempotency and exactly-once in practice",
+      "url": "https://beforeyoumerge.in/system-design/idempotency-and-exactly-once-in-practice/",
+      "description": "Study the design trade-offs behind Idempotency and exactly-once in practice in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Idempotency and exactly-once in practice in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Real-time updates: polling, SSE and WebSockets",
+      "url": "https://beforeyoumerge.in/system-design/real-time-updates-polling-sse-and-websockets/",
+      "description": "Study the design trade-offs behind Real-time updates: polling, SSE and WebSockets in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Real-time updates: polling, SSE and WebSockets in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Rate limiting",
+      "url": "https://beforeyoumerge.in/system-design/rate-limiting/",
+      "description": "Study the design trade-offs behind Rate limiting in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Rate limiting in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Week 4 revision: Async",
+      "url": "https://beforeyoumerge.in/system-design/week-4-revision/",
+      "description": "Study the design trade-offs behind Week 4 revision: Async in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Week 4 revision: Async in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design WhatsApp",
+      "url": "https://beforeyoumerge.in/system-design/design-whatsapp/",
+      "description": "Study the design trade-offs behind Design WhatsApp in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design WhatsApp in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Microservices, gateways and service discovery",
+      "url": "https://beforeyoumerge.in/system-design/microservices-gateways-and-service-discovery/",
+      "description": "Study the design trade-offs behind Microservices, gateways and service discovery in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Microservices, gateways and service discovery in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – When things fail: timeouts, retries and circuit breakers",
+      "url": "https://beforeyoumerge.in/system-design/when-things-fail-timeouts-retries-and-circuit-breakers/",
+      "description": "Study the design trade-offs behind When things fail: timeouts, retries and circuit breakers in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind When things fail: timeouts, retries and circuit breakers in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Distributed transactions: two-phase commit and sagas",
+      "url": "https://beforeyoumerge.in/system-design/distributed-transactions-two-phase-commit-and-sagas/",
+      "description": "Study the design trade-offs behind Distributed transactions: two-phase commit and sagas in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Distributed transactions: two-phase commit and sagas in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Unique IDs at scale",
+      "url": "https://beforeyoumerge.in/system-design/unique-ids-at-scale/",
+      "description": "Study the design trade-offs behind Unique IDs at scale in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Unique IDs at scale in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Observability: logs, metrics and traces",
+      "url": "https://beforeyoumerge.in/system-design/observability-logs-metrics-and-traces/",
+      "description": "Study the design trade-offs behind Observability: logs, metrics and traces in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Observability: logs, metrics and traces in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Week 5 revision: Architecture",
+      "url": "https://beforeyoumerge.in/system-design/week-5-revision/",
+      "description": "Study the design trade-offs behind Week 5 revision: Architecture in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Week 5 revision: Architecture in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a payment system",
+      "url": "https://beforeyoumerge.in/system-design/design-a-payment-system/",
+      "description": "Study the design trade-offs behind Design a payment system in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a payment system in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Search: inverted indexes and typeahead",
+      "url": "https://beforeyoumerge.in/system-design/search-inverted-indexes-and-typeahead/",
+      "description": "Study the design trade-offs behind Search: inverted indexes and typeahead in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Search: inverted indexes and typeahead in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Geospatial: finding what's nearby",
+      "url": "https://beforeyoumerge.in/system-design/geospatial-finding-what-s-nearby/",
+      "description": "Study the design trade-offs behind Geospatial: finding what's nearby in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Geospatial: finding what's nearby in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Contention: two people, one seat",
+      "url": "https://beforeyoumerge.in/system-design/contention-two-people-one-seat/",
+      "description": "Study the design trade-offs behind Contention: two people, one seat in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Contention: two people, one seat in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Big files and long jobs",
+      "url": "https://beforeyoumerge.in/system-design/big-files-and-long-jobs/",
+      "description": "Study the design trade-offs behind Big files and long jobs in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Big files and long jobs in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Week 6 revision: Patterns",
+      "url": "https://beforeyoumerge.in/system-design/week-6-revision/",
+      "description": "Study the design trade-offs behind Week 6 revision: Patterns in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Week 6 revision: Patterns in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design Uber",
+      "url": "https://beforeyoumerge.in/system-design/design-uber/",
+      "description": "Study the design trade-offs behind Design Uber in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design Uber in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design YouTube: upload, transcode, stream",
+      "url": "https://beforeyoumerge.in/system-design/design-youtube-upload-transcode-stream/",
+      "description": "Study the design trade-offs behind Design YouTube: upload, transcode, stream in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design YouTube: upload, transcode, stream in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design Dropbox: files in sync everywhere",
+      "url": "https://beforeyoumerge.in/system-design/design-dropbox-files-in-sync-everywhere/",
+      "description": "Study the design trade-offs behind Design Dropbox: files in sync everywhere in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design Dropbox: files in sync everywhere in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a web crawler",
+      "url": "https://beforeyoumerge.in/system-design/design-a-web-crawler/",
+      "description": "Study the design trade-offs behind Design a web crawler in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a web crawler in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design search autocomplete",
+      "url": "https://beforeyoumerge.in/system-design/design-search-autocomplete/",
+      "description": "Study the design trade-offs behind Design search autocomplete in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design search autocomplete in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a notification system",
+      "url": "https://beforeyoumerge.in/system-design/design-a-notification-system/",
+      "description": "Study the design trade-offs behind Design a notification system in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a notification system in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Week 7 revision: Case studies",
+      "url": "https://beforeyoumerge.in/system-design/week-7-revision/",
+      "description": "Study the design trade-offs behind Week 7 revision: Case studies in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Week 7 revision: Case studies in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design Ticketmaster",
+      "url": "https://beforeyoumerge.in/system-design/design-ticketmaster/",
+      "description": "Study the design trade-offs behind Design Ticketmaster in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design Ticketmaster in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design Google Docs: editing together in real time",
+      "url": "https://beforeyoumerge.in/system-design/design-google-docs-editing-together-in-real-time/",
+      "description": "Study the design trade-offs behind Design Google Docs: editing together in real time in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design Google Docs: editing together in real time in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a distributed job scheduler",
+      "url": "https://beforeyoumerge.in/system-design/design-a-distributed-job-scheduler/",
+      "description": "Study the design trade-offs behind Design a distributed job scheduler in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a distributed job scheduler in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Stream processing: an ad-click aggregator",
+      "url": "https://beforeyoumerge.in/system-design/stream-processing-an-ad-click-aggregator/",
+      "description": "Study the design trade-offs behind Stream processing: an ad-click aggregator in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Stream processing: an ad-click aggregator in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Multi-region systems",
+      "url": "https://beforeyoumerge.in/system-design/multi-region-systems/",
+      "description": "Study the design trade-offs behind Multi-region systems in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Multi-region systems in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Thinking like a senior engineer",
+      "url": "https://beforeyoumerge.in/system-design/thinking-like-a-senior-engineer/",
+      "description": "Study the design trade-offs behind Thinking like a senior engineer in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Thinking like a senior engineer in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Week 8 revision: Senior level",
+      "url": "https://beforeyoumerge.in/system-design/week-8-revision/",
+      "description": "Study the design trade-offs behind Week 8 revision: Senior level in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Week 8 revision: Senior level in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a food delivery app",
+      "url": "https://beforeyoumerge.in/system-design/design-a-food-delivery-app/",
+      "description": "Study the design trade-offs behind Design a food delivery app in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a food delivery app in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design Yelp: places near you",
+      "url": "https://beforeyoumerge.in/system-design/design-yelp-places-near-you/",
+      "description": "Study the design trade-offs behind Design Yelp: places near you in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design Yelp: places near you in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a distributed cache",
+      "url": "https://beforeyoumerge.in/system-design/design-a-distributed-cache/",
+      "description": "Study the design trade-offs behind Design a distributed cache in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a distributed cache in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design Spotify",
+      "url": "https://beforeyoumerge.in/system-design/design-spotify/",
+      "description": "Study the design trade-offs behind Design Spotify in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design Spotify in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design an online judge like LeetCode",
+      "url": "https://beforeyoumerge.in/system-design/design-an-online-judge-like-leetcode/",
+      "description": "Study the design trade-offs behind Design an online judge like LeetCode in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design an online judge like LeetCode in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design live comments for a stream",
+      "url": "https://beforeyoumerge.in/system-design/design-live-comments-for-a-stream/",
+      "description": "Study the design trade-offs behind Design live comments for a stream in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design live comments for a stream in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a train booking rush",
+      "url": "https://beforeyoumerge.in/system-design/design-a-train-booking-rush/",
+      "description": "Study the design trade-offs behind Design a train booking rush in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a train booking rush in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design live video streaming for 50 million viewers",
+      "url": "https://beforeyoumerge.in/system-design/design-live-video-streaming-for-50-million-viewers/",
+      "description": "Study the design trade-offs behind Design live video streaming for 50 million viewers in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design live video streaming for 50 million viewers in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design Google Maps: routes and ETAs",
+      "url": "https://beforeyoumerge.in/system-design/design-google-maps-routes-and-etas/",
+      "description": "Study the design trade-offs behind Design Google Maps: routes and ETAs in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design Google Maps: routes and ETAs in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a stock exchange",
+      "url": "https://beforeyoumerge.in/system-design/design-a-stock-exchange/",
+      "description": "Study the design trade-offs behind Design a stock exchange in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a stock exchange in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a hotel booking system",
+      "url": "https://beforeyoumerge.in/system-design/design-a-hotel-booking-system/",
+      "description": "Study the design trade-offs behind Design a hotel booking system in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a hotel booking system in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design a metrics and monitoring system",
+      "url": "https://beforeyoumerge.in/system-design/design-a-metrics-and-monitoring-system/",
+      "description": "Study the design trade-offs behind Design a metrics and monitoring system in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design a metrics and monitoring system in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – Design ChatGPT: serving a large language model",
+      "url": "https://beforeyoumerge.in/system-design/design-chatgpt-serving-a-large-language-model/",
+      "description": "Study the design trade-offs behind Design ChatGPT: serving a large language model in a written Before You Merge guide.",
+      "summary": "Study the design trade-offs behind Design ChatGPT: serving a large language model in a written Before You Merge guide. Use the design to trace the system’s components and decide which choices address the given constraints. Consider how the choices would change with different scaling, cost or reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Design URL Shortener (TinyURL)",
+      "url": "https://interviewpreprationbuddy.in/system-design/case/url-shortener",
+      "description": "Explore Design URL Shortener (TinyURL) as a written system design exercise.",
+      "summary": "Explore Design URL Shortener (TinyURL) as a written system design exercise. Use the walkthrough to practice estimating load and latency, using caching or traffic controls. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Design Ride-Sharing (Uber)",
+      "url": "https://interviewpreprationbuddy.in/system-design/case/ride-sharing",
+      "description": "Explore Design Ride-Sharing (Uber) as a written system design exercise.",
+      "summary": "Explore Design Ride-Sharing (Uber) as a written system design exercise. Use the walkthrough to practice estimating load and latency, choosing how to partition or replicate state. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "Interview Prep Buddy – Design Chat App (WhatsApp)",
+      "url": "https://interviewpreprationbuddy.in/system-design/case/chat-system",
+      "description": "Explore Design Chat App (WhatsApp) as a written system design exercise.",
+      "summary": "Explore Design Chat App (WhatsApp) as a written system design exercise. Use the walkthrough to practice estimating load and latency, choosing how to partition or replicate state. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – System Design: zero to interview-ready",
+      "url": "https://beforeyoumerge.in/system-design/",
+      "description": "Explore System Design: zero to interview-ready as a written system design exercise.",
+      "summary": "Explore System Design: zero to interview-ready as a written system design exercise. Use the walkthrough to practice choosing how to partition or replicate state, using caching or traffic controls. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "Before You Merge – News feeds: fan-out on write or on read",
+      "url": "https://beforeyoumerge.in/system-design/news-feeds-fan-out-on-write-or-on-read/",
+      "description": "Explore News feeds: fan-out on write or on read as a written system design exercise.",
+      "summary": "Explore News feeds: fan-out on write or on read as a written system design exercise. Use the walkthrough to practice choosing how to partition or replicate state, using caching or traffic controls. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "System Design Map",
+      "url": "https://butyavk.github.io/system-design/",
+      "description": "Explore System Design Map as a written system design exercise.",
+      "summary": "Explore System Design Map as a written system design exercise. Use the walkthrough to practice estimating load and latency, choosing how to partition or replicate state. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "System Design Map – Performance vs scalability",
+      "url": "https://butyavk.github.io/system-design/fundamentals/performance-vs-scalability/",
+      "description": "Explore Performance vs scalability as a written system design exercise.",
+      "summary": "Explore Performance vs scalability as a written system design exercise. Use the walkthrough to practice estimating load and latency, choosing how to partition or replicate state. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "System Design Map – Foundational papers and systems",
+      "url": "https://butyavk.github.io/system-design/real-world/foundational-papers/",
+      "description": "Explore Foundational papers and systems as a written system design exercise.",
+      "summary": "Explore Foundational papers and systems as a written system design exercise. Use the walkthrough to practice estimating load and latency, choosing how to partition or replicate state. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "System Design Interview Handbook – System Design Handbook",
+      "url": "https://system-design-primer-webapp.vercel.app/",
+      "description": "Explore System Design Handbook as a written system design exercise.",
+      "summary": "Explore System Design Handbook as a written system design exercise. Use the walkthrough to practice estimating load and latency, choosing how to partition or replicate state. Consider how the architecture changes if traffic, latency or availability requirements increase.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Architecture Center – Service architecture",
+      "url": "https://docs.cloud.google.com/architecture/blueprints/enterprise-application-blueprint/service-architecture",
+      "description": "Worked system design example. Service architecture.",
+      "summary": "Google Cloud Architecture Center – Service architecture presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Architecture Center – Deploy the blueprint",
+      "url": "https://docs.cloud.google.com/architecture/blueprints/enterprise-application-blueprint/deploy-blueprint",
+      "description": "Worked system design example. Deploy the blueprint.",
+      "summary": "Google Cloud Architecture Center – Deploy the blueprint presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Basic web application",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app",
+      "description": "Worked system design example. Basic web application.",
+      "summary": "Azure Architecture Center – Basic web application presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Baseline highly available zone-redundant web application",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant",
+      "description": "Worked system design example. Baseline highly available zone-redundant web application.",
+      "summary": "Azure Architecture Center – Baseline highly available zone-redundant web application presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Enterprise deployment that uses App Service Environment",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-standard-deployment",
+      "description": "Worked system design example. Enterprise deployment that uses App Service Environment.",
+      "summary": "Azure Architecture Center – Enterprise deployment that uses App Service Environment presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – High availability enterprise deployment that uses App Service Environment",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-high-availability-deployment",
+      "description": "Worked system design example. High availability enterprise deployment that uses App Service Environment.",
+      "summary": "Azure Architecture Center – High availability enterprise deployment that uses App Service Environment presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Securely managed web applications",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/fully-managed-secure-apps",
+      "description": "Worked system design example. Securely managed web applications.",
+      "summary": "Azure Architecture Center – Securely managed web applications presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Protect APIs by using Application Gateway and API Management",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/api-management/architectures/protect-apis",
+      "description": "Worked system design example. Protect APIs by using Application Gateway and API Management.",
+      "summary": "Azure Architecture Center – Protect APIs by using Application Gateway and API Management presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Improved-security access to App Service web apps from an on-premises network",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/networking/access-multitenant-web-app-from-on-premises",
+      "description": "Worked system design example. Improved-security access to App Service web apps from an on-premises network.",
+      "summary": "Azure Architecture Center – Improved-security access to App Service web apps from an on-premises network presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Global routing redundancy for mission-critical web applications",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/overview",
+      "description": "Worked system design example. Global routing redundancy for mission-critical web applications.",
+      "summary": "Azure Architecture Center – Global routing redundancy for mission-critical web applications presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Use API Management to Protect Access Tokens in Single-Page Applications",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/security/secure-single-page-application-authorization",
+      "description": "Worked system design example. Use API Management to Protect Access Tokens in Single-Page Applications.",
+      "summary": "Azure Architecture Center – Use API Management to Protect Access Tokens in Single-Page Applications presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Multiple-region architectures for Azure App Service disaster recovery",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/multi-region-app-service/multi-region-app-service",
+      "description": "Worked system design example. Multiple-region architectures for Azure App Service disaster recovery.",
+      "summary": "Azure Architecture Center – Multiple-region architectures for Azure App Service disaster recovery presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Connect an on-premises network to Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hybrid-connectivity-options",
+      "description": "Worked system design example. Connect an on-premises network to Azure.",
+      "summary": "Azure Architecture Center – Connect an on-premises network to Azure presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Azure Local hyperconverged baseline reference architecture",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-baseline",
+      "description": "Worked system design example. Azure Local hyperconverged baseline reference architecture.",
+      "summary": "Azure Architecture Center – Azure Local hyperconverged baseline reference architecture presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Center – Azure Arc hybrid management and deployment for Kubernetes clusters",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes",
+      "description": "Worked system design example. Azure Arc hybrid management and deployment for Kubernetes clusters.",
+      "summary": "Azure Architecture Center – Azure Arc hybrid management and deployment for Kubernetes clusters presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Hello Interview – Networking Essentials",
+      "url": "https://www.hellointerview.com/learn/system-design/core-concepts/networking-essentials",
+      "description": "Worked system design example. Networking Essentials.",
+      "summary": "Hello Interview – Networking Essentials presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – API Design",
+      "url": "https://www.hellointerview.com/learn/system-design/core-concepts/api-design",
+      "description": "Worked system design example. API Design.",
+      "summary": "Hello Interview – API Design presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Data Modeling",
+      "url": "https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling",
+      "description": "Worked system design example. Data Modeling.",
+      "summary": "Hello Interview – Data Modeling presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Caching",
+      "url": "https://www.hellointerview.com/learn/system-design/core-concepts/caching",
+      "description": "Worked system design example. Caching.",
+      "summary": "Hello Interview – Caching presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Sharding",
+      "url": "https://www.hellointerview.com/learn/system-design/core-concepts/sharding",
+      "description": "Worked system design example. Sharding.",
+      "summary": "Hello Interview – Sharding presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Consistent Hashing",
+      "url": "https://www.hellointerview.com/learn/system-design/core-concepts/consistent-hashing",
+      "description": "Worked system design example. Consistent Hashing.",
+      "summary": "Hello Interview – Consistent Hashing presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – CAP Theorem",
+      "url": "https://www.hellointerview.com/learn/system-design/core-concepts/cap-theorem",
+      "description": "Worked system design example. CAP Theorem.",
+      "summary": "Hello Interview – CAP Theorem presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Ticketmaster",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster",
+      "description": "Worked system design example. Ticketmaster.",
+      "summary": "Hello Interview – Ticketmaster presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Dropbox",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox",
+      "description": "Worked system design example. Dropbox.",
+      "summary": "Hello Interview – Dropbox presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – FB News Feed",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed",
+      "description": "Worked system design example. FB News Feed.",
+      "summary": "Hello Interview – FB News Feed presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – YouTube Top K",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k",
+      "description": "Worked system design example. YouTube Top K.",
+      "summary": "Hello Interview – YouTube Top K presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – LeetCode",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/leetcode",
+      "description": "Worked system design example. LeetCode.",
+      "summary": "Hello Interview – LeetCode presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – WhatsApp",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp",
+      "description": "Worked system design example. WhatsApp.",
+      "summary": "Hello Interview – WhatsApp presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Rate Limiter",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter",
+      "description": "Worked system design example. Rate Limiter.",
+      "summary": "Hello Interview – Rate Limiter presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – YouTube",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/youtube",
+      "description": "Worked system design example. YouTube.",
+      "summary": "Hello Interview – YouTube presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Web Crawler",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler",
+      "description": "Worked system design example. Web Crawler.",
+      "summary": "Hello Interview – Web Crawler presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Ad Click Aggregator",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator",
+      "description": "Worked system design example. Ad Click Aggregator.",
+      "summary": "Hello Interview – Ad Click Aggregator presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – FB Live Comments",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-live-comments",
+      "description": "Worked system design example. FB Live Comments.",
+      "summary": "Hello Interview – FB Live Comments presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – FB Post Search",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-post-search",
+      "description": "Worked system design example. FB Post Search.",
+      "summary": "Hello Interview – FB Post Search presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hello Interview – Local Delivery Service",
+      "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff",
+      "description": "Worked system design example. Local Delivery Service.",
+      "summary": "Hello Interview – Local Delivery Service presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "price": "freemium"
+    },
+    {
+      "name": "Aced – Design a system to track reviews abuse on Amazon.com.",
+      "url": "https://www.aced.io/questions/4988/design-system-track-review-abuse-amazon",
+      "description": "Worked system design example. Design a system to track reviews abuse on Amazon.com.",
+      "summary": "Aced – Design a system to track reviews abuse on Amazon.com. presents a worked system design example. Use it to read the written question, sketch or implement an answer, and use the sample constraints or explanation to structure an interview response.",
+      "price": "freemium"
+    },
+    {
+      "name": "CNCF Case Study – Infosys Ltd.",
+      "url": "https://www.cncf.io/case-studies/infosys-ltd-8/",
+      "description": "Worked system design example. Infosys Ltd.",
+      "summary": "CNCF Case Study – Infosys Ltd. presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "CNCF Case Study – Sangfor",
+      "url": "https://www.cncf.io/case-studies/sangfor/",
+      "description": "Worked system design example. Sangfor.",
+      "summary": "CNCF Case Study – Sangfor presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "CNCF Case Study – China Merchants Bank",
+      "url": "https://www.cncf.io/case-studies/china-merchants-bank-2/",
+      "description": "Worked system design example. China Merchants Bank.",
+      "summary": "CNCF Case Study – China Merchants Bank presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "CNCF Case Study – NTT Docomo Business",
+      "url": "https://www.cncf.io/case-studies/ntt-docomo-business/",
+      "description": "Worked system design example. NTT Docomo Business.",
+      "summary": "CNCF Case Study – NTT Docomo Business presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "CNCF Case Study – Cloudchipr Client",
+      "url": "https://www.cncf.io/case-studies/cloudchipr-client-2/",
+      "description": "Worked system design example. Cloudchipr Client.",
+      "summary": "CNCF Case Study – Cloudchipr Client presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
+    },
+    {
+      "name": "CNCF Case Study – LY Corporation",
+      "url": "https://www.cncf.io/case-studies/ly-corporation-2/",
+      "description": "Worked system design example. LY Corporation.",
+      "summary": "CNCF Case Study – LY Corporation presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "price": "free"
     }
   ]
 }

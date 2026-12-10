@@ -1068,6 +1068,286 @@
       "description": "Solve programming puzzles using programs and rule sequences.",
       "summary": "CPU: Computing Potatoes Unlimited is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
       "price": "free"
+    },
+    {
+      "name": "Marvellous Inc.",
+      "url": "https://store.steampowered.com/app/827940/",
+      "description": "Write assembly-style programs for robots that carry out factory tasks.",
+      "summary": "Write assembly-style programs for robots that carry out factory tasks. The puzzles ask you to translate a task into machine instructions and inspect the resulting behavior. Try a second solution once the first program works so you can compare its instructions and execution.",
+      "price": "paid"
+    },
+    {
+      "name": "Autonauts",
+      "url": "https://store.steampowered.com/app/979120/",
+      "description": "Teach worker robots to repeat jobs using a visual programming system.",
+      "summary": "Teach worker robots to repeat jobs using a visual programming system. Record a task and use the game's programming controls to turn it into a recurring routine. The colony gives you a practical reason to organize work into sequences and coordinate several automated workers.",
+      "price": "paid"
+    },
+    {
+      "name": "Neon Noodles",
+      "url": "https://store.steampowered.com/app/990900/",
+      "description": "Automate kitchen puzzles by recording and editing routines for robot chefs.",
+      "summary": "Automate kitchen puzzles by recording and editing routines for robot chefs. A chef replays the inputs you record. Coordinate the timing of several routines so ingredients and finished dishes arrive where they are needed, then revise the sequence when two steps conflict.",
+      "price": "paid"
+    },
+    {
+      "name": "JOY OF PROGRAMMING",
+      "url": "https://store.steampowered.com/app/2216770/",
+      "description": "Use Python to automate machines in a series of three-dimensional puzzles.",
+      "summary": "Use Python to automate machines in a series of three-dimensional puzzles. Each challenge gives you a machine or process to control with code. Observe the simulated result, adjust the control logic, and rerun the program to see which behavior changed.",
+      "price": "paid"
+    },
+    {
+      "name": "Dear My Bot",
+      "url": "https://store.steampowered.com/app/4628900/",
+      "description": "Solve programming puzzles by writing and testing control logic for a bot.",
+      "summary": "Solve programming puzzles by writing and testing control logic for a bot. The game makes it possible to observe how the program behaves after each change. Use failed attempts to isolate the instruction or assumption that made the bot miss its objective.",
+      "price": "paid"
+    },
+    {
+      "name": "Selfless Heroes",
+      "url": "https://store.steampowered.com/app/1273450/",
+      "description": "Design decision rules for a team working through dungeon puzzles.",
+      "summary": "Design decision rules for a team working through dungeon puzzles. Write a shared strategy for the characters and observe how their decisions interact during a level. Once a solution works, experiment with changing its conditions or order to improve it.",
+      "price": "paid"
+    },
+    {
+      "name": "God is a Cube",
+      "url": "https://store.steampowered.com/app/845590/",
+      "description": "Control robot cubes through a symbolic programming language.",
+      "summary": "Control robot cubes through a symbolic programming language. Use the game's visual symbols to define the cubes' behavior during a construction puzzle. Watching a command sequence execute makes it easier to diagnose an incorrect route or choice.",
+      "price": "paid"
+    },
+    {
+      "name": "Game Builder Garage™",
+      "url": "https://www.nintendo.com/us/store/products/game-builder-garage-switch/",
+      "description": "Learn visual programming by building games in guided Nintendo Switch lessons.",
+      "summary": "Learn visual programming by building games in guided Nintendo Switch lessons. The lessons introduce programmable components and describe how connecting them changes game behavior. Apply the same ideas to a small game of your own after working through the examples.",
+      "price": "paid"
+    },
+    {
+      "name": "Elara: A Coding Adventure",
+      "url": "https://store.steampowered.com/app/2657610/",
+      "description": "Guide a lunar rover with code to solve navigation puzzles.",
+      "summary": "Guide a lunar rover with code to solve navigation puzzles. Use commands to move the rover and respond to obstacles in the environment. Watch a program run to see where its route diverges from the plan, then change the code and try again.",
+      "price": "paid"
+    },
+    {
+      "name": "Algo Bot",
+      "url": "https://store.steampowered.com/app/286300/",
+      "description": "Sequence robot commands to navigate a spaceship and solve logic puzzles.",
+      "summary": "Sequence robot commands to navigate a spaceship and solve logic puzzles. Make a plan for each level, express it as instructions and observe the robot carry it out. The movement constraints make a wrong command or ordering choice visible on the board.",
+      "price": "paid"
+    },
+    {
+      "name": "Predefined",
+      "url": "https://store.steampowered.com/app/2456110/",
+      "description": "Plan movements and interactions on a grid through programmed instructions.",
+      "summary": "Plan movements and interactions on a grid through programmed instructions. Think ahead about where each instruction will leave the character on the board. Run the sequence, compare the actual route with the intended one and adjust it to meet the level goal.",
+      "price": "paid"
+    },
+    {
+      "name": "Main Assembly",
+      "url": "https://store.steampowered.com/app/1078920/",
+      "description": "Build robots and use visual programming to control their parts.",
+      "summary": "Build robots and use visual programming to control their parts. The construction and control systems let you connect the robot's physical design to a program. Test how a change to a connection or instruction affects its movement.",
+      "price": "paid"
+    },
+    {
+      "name": "Glitchspace",
+      "url": "https://store.steampowered.com/app/290060/",
+      "description": "Use visual programming to change how objects behave in spatial puzzles.",
+      "summary": "Use visual programming to change how objects behave in spatial puzzles. Inspect the programmable relationships in a level and edit one at a time. Changes in the game world show whether your model of the relationships was correct.",
+      "price": "paid"
+    },
+    {
+      "name": "Virtual Robots",
+      "url": "https://store.steampowered.com/app/692170/",
+      "description": "Write programs that control robot behavior in a simulated environment.",
+      "summary": "Write programs that control robot behavior in a simulated environment. Run each robot's code and compare its response with the behavior you intended. The simulation gives you a quick way to try alternative instructions and decision rules.",
+      "price": "paid"
+    },
+    {
+      "name": "GNU Robots",
+      "url": "https://www.gnu.org/software/gnurobots/",
+      "description": "Control a simulated robot by writing a small program.",
+      "summary": "Control a simulated robot by writing a small program. Use the program to make decisions as the robot explores the board. Run the simulation after changing an instruction so you can see the effect on the robot's route and results.",
+      "price": "free"
+    },
+    {
+      "name": "CODING ROBO",
+      "url": "https://store.steampowered.com/app/2297880/",
+      "description": "Practice algorithmic thinking by arranging instructions for a robot.",
+      "summary": "Practice algorithmic thinking by arranging instructions for a robot. Each puzzle asks you to decide how to express a plan as commands the robot can follow. Observe a run and revise the instructions whenever the robot misses the intended behavior.",
+      "price": "paid"
+    },
+    {
+      "name": "QPCA-77B",
+      "url": "https://dashingstrike.itch.io/qpca-77b",
+      "description": "Write short assembly programs for the execution nodes in a puzzle machine.",
+      "summary": "Write short assembly programs for the execution nodes in a puzzle machine. The manual describes the machine's instruction set and the tutorial shows how to get started. Use the puzzles to reason about the state of each node as values move through a program.",
+      "price": "free"
+    },
+    {
+      "name": "Code Debug Solve Repeat",
+      "url": "https://oxey405.itch.io/cfsr",
+      "description": "Write assembly-style code to move through a sequence of looping rooms.",
+      "summary": "Write assembly-style code to move through a sequence of looping rooms. Use the small number of instructions to make a plan for each room. A failed run gives you a concrete state to inspect before you change the program.",
+      "price": "free"
+    },
+    {
+      "name": "ANT-GATE",
+      "url": "https://peulicke.itch.io/ant-gate",
+      "description": "Connect logic gates to decide how a robotic ant moves.",
+      "summary": "Connect logic gates to decide how a robotic ant moves. The robot's behavior shows the output of your circuit as the inputs change. Adjust the wiring and check how a different combination of gates changes the route.",
+      "price": "free"
+    },
+    {
+      "name": "Claw Code",
+      "url": "https://wandering-hermit.itch.io/claw-code",
+      "description": "Program robot arms to move cubes while avoiding conflicts between arms.",
+      "summary": "Program robot arms to move cubes while avoiding conflicts between arms. Plan a sequence for each arm and check their timing together. The shared workspace makes it possible to see when correct local routines still need coordination.",
+      "price": "free"
+    },
+    {
+      "name": "And then there was the word.",
+      "url": "https://nonzerosumgame.itch.io/and-then-there-was-the-word",
+      "description": "Program a character's behavior to meet the goals of successive puzzle levels.",
+      "summary": "Program a character's behavior to meet the goals of successive puzzle levels. Treat each level as a small behavior specification. Try a command sequence, observe how the character responds to the environment and revise it when the outcome differs.",
+      "price": "free"
+    },
+    {
+      "name": "Punchcard Robots",
+      "url": "https://pixelcrushers.itch.io/punchcard-robots",
+      "description": "Write short RoboBASIC programs on virtual punchcards to control a robot.",
+      "summary": "Write short RoboBASIC programs on virtual punchcards to control a robot. The game interprets the program during an arena round. Observe how the robot reacts to the same situation after you change one instruction or decision rule.",
+      "price": "free"
+    },
+    {
+      "name": "C-crits",
+      "url": "https://douglasorr.itch.io/c-crits",
+      "description": "Learn a small fictional programming language through game puzzles.",
+      "summary": "Learn a small fictional programming language through game puzzles. Read the instructions for the game's language, write a solution and test how the interpreter evaluates it. The exercise is useful for practicing how to learn unfamiliar syntax from examples.",
+      "price": "free"
+    },
+    {
+      "name": "Scriptory – Code Your Factory",
+      "url": "https://mekai-games.itch.io/scriptory",
+      "description": "Automate a factory by writing routines for a robot worker.",
+      "summary": "Automate a factory by writing routines for a robot worker. Use variables, loops and conditions to turn repeated jobs into code. Watch the robot execute a routine and use the resulting production flow to decide what to automate next.",
+      "price": "free"
+    },
+    {
+      "name": "017_Code Trail",
+      "url": "https://mayberingo.itch.io/code-trail",
+      "description": "Explore how a sequence of small programming steps produces a puzzle result.",
+      "summary": "Explore how a sequence of small programming steps produces a puzzle result. The game gives you a target outcome and lets you observe the effect of your actions. Build a routine incrementally so you can identify which step changes the resulting behavior.",
+      "price": "free"
+    },
+    {
+      "name": "CODEFORGE",
+      "url": "https://furyzin.itch.io/codeforge",
+      "description": "Program factory robots to automate work in a persistent world.",
+      "summary": "Program factory robots to automate work in a persistent world. Develop a production chain and specify the work that its robots carry out. Rerun and revise their routines to see how local decisions affect the larger production process.",
+      "price": "free"
+    },
+    {
+      "name": "EsoBinaria",
+      "url": "https://replicat.itch.io/esobinaria",
+      "description": "Use visual tiles to solve puzzles based on Boolean operations.",
+      "summary": "Use visual tiles to solve puzzles based on Boolean operations. Assemble a circuit or command sequence from the available tiles and evaluate its output. Compare input combinations to see which individual operator determines the result.",
+      "price": "free"
+    },
+    {
+      "name": "Code Critters",
+      "url": "https://alphazolozyro.itch.io/code-critters",
+      "description": "Guide a small robot to a target by arranging blocks of instructions.",
+      "summary": "Guide a small robot to a target by arranging blocks of instructions. Try an instruction sequence on the puzzle board and check where the robot ends up. Change the order of the blocks or add a missing instruction to make it reach the goal.",
+      "price": "free"
+    },
+    {
+      "name": "Protocolo R0-B",
+      "url": "https://haegame.itch.io/protocolo-r0-b",
+      "description": "Repair a robot's behavior through a series of block-coding puzzles.",
+      "summary": "Repair a robot's behavior through a series of block-coding puzzles. Arrange commands in a Scratch-style editor and run the robot's program in each scenario. Later puzzles use longer sequences and loops, so you can practice reusing an instruction pattern.",
+      "price": "free"
+    },
+    {
+      "name": "AssemBot",
+      "url": "https://scrapixel.itch.io/assembot",
+      "description": "Write instructions to control a simulated robot in programming puzzles.",
+      "summary": "Write instructions to control a simulated robot in programming puzzles. Read the task for a level and use the available commands to specify how the robot should act. Run your program to see which instruction needs to change when the task is incomplete.",
+      "price": "free"
+    },
+    {
+      "name": "UniCode: Block-based Programming puzzles",
+      "url": "https://unicode-ue.itch.io/unicode",
+      "description": "Control a robot with visual blocks while learning basic Python concepts.",
+      "summary": "Control a robot with visual blocks while learning basic Python concepts. Each puzzle asks you to plan a route or action sequence and express it with blocks. Compare the effect of the blocks with the programming concept illustrated in the level.",
+      "price": "free"
+    },
+    {
+      "name": "Code This!",
+      "url": "https://ayrton97.itch.io/code-this",
+      "description": "Explore programming problems framed around different eras of computing.",
+      "summary": "Explore programming problems framed around different eras of computing. The game changes the programming context as it moves through computing history. Work through the challenges to see how the language and constraints shape a workable solution.",
+      "price": "free"
+    },
+    {
+      "name": "TUBECLERK",
+      "url": "https://kqmigqkqri.itch.io/tubeclerk",
+      "description": "Program clerks in a stack-machine puzzle with connected workstations.",
+      "summary": "Program clerks in a stack-machine puzzle with connected workstations. Direct the clerks' instructions and connect their stations with tubes that carry values. Trace where information goes when one instruction changes to diagnose an incorrect result.",
+      "price": "free"
+    },
+    {
+      "name": "NANDSMITH",
+      "url": "https://kqmigqkqri.itch.io/nandsmith",
+      "description": "Build digital circuits and reuse finished components in later puzzles.",
+      "summary": "Build digital circuits and reuse finished components in later puzzles. Start with simple gates and build arithmetic, storage and processor components. Earlier circuits become reusable parts, making it possible to see how a register or instruction decoder depends on lower-level logic.",
+      "price": "free"
+    },
+    {
+      "name": "First Signal",
+      "url": "https://phine01.itch.io/first-signal",
+      "description": "Build simulated spaceflight missions from visual programming blocks.",
+      "summary": "Build simulated spaceflight missions from visual programming blocks. Use blocks to react to signals, read a sensor and control motion during a mission. The simulation shows whether events are processed in the order your program expects.",
+      "price": "free"
+    },
+    {
+      "name": "For Sea in Range",
+      "url": "https://afterprime.itch.io/for-sea-in-range",
+      "description": "Write code for a robotic salvage worker in a programming puzzle game.",
+      "summary": "Write code for a robotic salvage worker in a programming puzzle game. The game uses construction and salvage tasks to give each robot program an observable goal. Try the available puzzles to see how instructions and their order affect the robot's work.",
+      "price": "freemium"
+    },
+    {
+      "name": "The-Block-Programming-Game",
+      "url": "https://mfagerlund.itch.io/the-block-programming-game",
+      "description": "Solve introductory programming puzzles by assembling instructions from blocks.",
+      "summary": "Solve introductory programming puzzles by assembling instructions from blocks. Read the level's goal before arranging its commands. Run your solution, observe whether it satisfies the puzzle, and adjust the blocks needed to fix the behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Bombercode",
+      "url": "https://omagerio.itch.io/bombercode",
+      "description": "Write JavaScript for a bot that makes decisions in an arena puzzle game.",
+      "summary": "Write JavaScript for a bot that makes decisions in an arena puzzle game. Program the bot's actions and observe how it reacts to the board as it changes. A round gives you feedback on whether the bot handles different game states as you intended.",
+      "price": "free"
+    },
+    {
+      "name": "TukTuk Logic",
+      "url": "https://unboxndev.itch.io/tuktuk-logic",
+      "description": "Use logical sequences of commands to solve programming puzzles.",
+      "summary": "Use logical sequences of commands to solve programming puzzles. Work out the necessary order of actions and test the sequence in the game. Use the observed result to distinguish a problem with an individual command from an ordering mistake.",
+      "price": "free"
+    },
+    {
+      "name": "Flex Box Adventure",
+      "url": "https://codingfantasy.com/games/flexboxadventure",
+      "description": "Practice CSS Flexbox by writing layout rules that solve game puzzles.",
+      "summary": "Practice CSS Flexbox by writing layout rules that solve game puzzles. Change a container's alignment, direction or spacing and observe the layout immediately. The visual board helps you connect Flexbox properties with the positions of the items they control.",
+      "price": "free"
     }
   ]
 }

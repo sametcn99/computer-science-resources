@@ -319,6 +319,818 @@
       "description": "Investigate evidence in a forensic challenge with investigating evidence within a fictional challenge.",
       "summary": "Watchlist Digital Forensics CTF provides learning material on investigating evidence within a fictional challenge. Begin with the case description and supplied artifacts, then record which pieces of evidence support your conclusion.",
       "price": "free"
+    },
+    {
+      "name": "CyberDefenders: AbuSESer - Trufflenet",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/abuseser-trufflenet/",
+      "description": "Analyze the provided event logs in the AbuSESer - Trufflenet Email forensics exercise.",
+      "summary": "Analyze the provided event logs in the AbuSESer - Trufflenet Email forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Maranhao",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/maranhao/",
+      "description": "Analyze the provided event logs in the Maranhao browser forensics exercise.",
+      "summary": "Analyze the provided event logs in the Maranhao browser forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: RevengeHotels APT",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/revengehotels-apt/",
+      "description": "Analyze the provided event logs in the RevengeHotels APT email forensics exercise.",
+      "summary": "Analyze the provided event logs in the RevengeHotels APT email forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Lockdown",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/lockdown/",
+      "description": "Analyze the supplied traffic records in the Lockdown network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the Lockdown network forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: AWSWatcher",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/awswatcher/",
+      "description": "Analyze the provided event logs in the AWSWatcher AWS forensics exercise.",
+      "summary": "Analyze the provided event logs in the AWSWatcher AWS forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: DanaBot",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/danabot/",
+      "description": "Analyze the supplied traffic records in the DanaBot network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the DanaBot network forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Reveal",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/reveal/",
+      "description": "Analyze the memory capture in the Reveal Windows forensics exercise.",
+      "summary": "Analyze the memory capture in the Reveal Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: NerisBot",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/nerisbot/",
+      "description": "Analyze the provided event logs in the NerisBot forensics exercise.",
+      "summary": "Analyze the provided event logs in the NerisBot forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Volatility Traces",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/volatility-traces/",
+      "description": "Analyze the memory capture in the Volatility Traces memory forensics exercise.",
+      "summary": "Analyze the memory capture in the Volatility Traces memory forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: RetailBreach",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/retailbreach/",
+      "description": "Analyze the supplied traffic records in the RetailBreach network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the RetailBreach network forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Web Investigation",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/web-investigation/",
+      "description": "Analyze the supplied traffic records in the Web Investigation network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the Web Investigation network forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Ramnit",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/ramnit/",
+      "description": "Analyze the memory capture in the Ramnit memory forensics exercise.",
+      "summary": "Analyze the memory capture in the Ramnit memory forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: PoisonedCredentials",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/poisonedcredentials/",
+      "description": "Analyze the supplied traffic records in the PoisonedCredentials network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the PoisonedCredentials network forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: PsExec Hunt",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/psexec-hunt/",
+      "description": "Analyze the supplied packet capture in the PsExec Hunt forensics exercise.",
+      "summary": "Analyze the supplied packet capture in the PsExec Hunt forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: AzureHunt",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/azurehunt/",
+      "description": "Analyze the provided event logs in the AzureHunt forensics exercise.",
+      "summary": "Analyze the provided event logs in the AzureHunt forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: REvil - GOLD SOUTHFIELD",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/revil-gold-southfield/",
+      "description": "Analyze the provided event logs in the REvil - GOLD SOUTHFIELD forensics exercise.",
+      "summary": "Analyze the provided event logs in the REvil - GOLD SOUTHFIELD forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: AWSRaid",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/awsraid/",
+      "description": "Analyze the provided event logs in the AWSRaid AWS forensics exercise.",
+      "summary": "Analyze the provided event logs in the AWSRaid AWS forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: T1595",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/t1595/",
+      "description": "Analyze the supplied packet capture in the T1595 forensics exercise.",
+      "summary": "Analyze the supplied packet capture in the T1595 forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: RedLine",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/redline/",
+      "description": "Analyze the memory capture in the RedLine memory forensics exercise.",
+      "summary": "Analyze the memory capture in the RedLine memory forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: PacketDetective",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/packetdetective/",
+      "description": "Analyze the supplied packet capture in the PacketDetective network forensics exercise.",
+      "summary": "Analyze the supplied packet capture in the PacketDetective network forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: GrabThePhisher",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/grabthephisher/",
+      "description": "Analyze the provided event logs in the GrabThePhisher forensics exercise.",
+      "summary": "Analyze the provided event logs in the GrabThePhisher forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Lespion",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/lespion/",
+      "description": "Analyze the records provided in the case in the Lespion forensics exercise.",
+      "summary": "Analyze the records provided in the case in the Lespion forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Insider",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/insider/",
+      "description": "Analyze the supplied disk evidence in the Insider Linux forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the Insider Linux forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: GhostTunnel",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/ghosttunnel/",
+      "description": "Analyze the supplied traffic records in the GhostTunnel Linux forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the GhostTunnel Linux forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: CodeFreeze 2",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/codefreeze-2/",
+      "description": "Analyze the provided event logs in the CodeFreeze 2 browser forensics exercise.",
+      "summary": "Analyze the provided event logs in the CodeFreeze 2 browser forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Crossed Signals",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/crossed-signals/",
+      "description": "Analyze the audit trail in the Crossed Signals audit forensics exercise.",
+      "summary": "Analyze the audit trail in the Crossed Signals audit forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Penumbra",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/penumbra/",
+      "description": "Analyze the case timeline in the Penumbra forensics exercise.",
+      "summary": "Analyze the case timeline in the Penumbra forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: CodeFreeze",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/codefreeze/",
+      "description": "Analyze the provided event logs in the CodeFreeze browser forensics exercise.",
+      "summary": "Analyze the provided event logs in the CodeFreeze browser forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Shadow Token Symphony - APT29",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/shadow-token-symphony-apt29/",
+      "description": "Analyze the provided event logs in the Shadow Token Symphony - APT29 Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the Shadow Token Symphony - APT29 Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: StarkTech Incident - APT41",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/starktech-incident-apt41/",
+      "description": "Analyze the provided event logs in the StarkTech Incident - APT41 Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the StarkTech Incident - APT41 Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Famous Chollima",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/famous-chollima/",
+      "description": "Analyze the supplied disk evidence in the Famous Chollima forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the Famous Chollima forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: NetSupport RAT - TA569",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/netsupport-rat-ta569/",
+      "description": "Analyze the supplied traffic records in the NetSupport RAT - TA569 Windows forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the NetSupport RAT - TA569 Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: AzureSpray",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/azurespray/",
+      "description": "Analyze the provided event logs in the AzureSpray forensics exercise.",
+      "summary": "Analyze the provided event logs in the AzureSpray forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Job Trap - OilRig",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/job-trap-oilrig/",
+      "description": "Analyze the provided event logs in the Job Trap - OilRig forensics exercise.",
+      "summary": "Analyze the provided event logs in the Job Trap - OilRig forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: ResourcePacks",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/resourcepacks/",
+      "description": "Analyze the case timeline in the ResourcePacks forensics exercise.",
+      "summary": "Analyze the case timeline in the ResourcePacks forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: VaultBreak",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/vaultbreak/",
+      "description": "Analyze the provided event logs in the VaultBreak forensics exercise.",
+      "summary": "Analyze the provided event logs in the VaultBreak forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Silent Breach",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/silent-breach/",
+      "description": "Analyze the collected artifacts in the Silent Breach forensics exercise.",
+      "summary": "Analyze the collected artifacts in the Silent Breach forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Rhysida - Vice Society",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/rhysida-vice-society/",
+      "description": "Analyze the provided records in Splunk in the Rhysida - Vice Society forensics exercise.",
+      "summary": "Analyze the provided records in Splunk in the Rhysida - Vice Society forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Black Basta",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/black-basta/",
+      "description": "Analyze the provided event logs in the Black Basta Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the Black Basta Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: MinerHunt",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/minerhunt/",
+      "description": "Analyze the provided event logs in the MinerHunt Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the MinerHunt Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Beta Gamer",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/beta-gamer/",
+      "description": "Analyze the provided event logs in the Beta Gamer file system forensics exercise.",
+      "summary": "Analyze the provided event logs in the Beta Gamer file system forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: BumbleBee - GOLD CABIN",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/bumblebee-gold-cabin/",
+      "description": "Analyze the provided event logs in the BumbleBee - GOLD CABIN Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the BumbleBee - GOLD CABIN Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: ELPACO-team",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/elpaco-team/",
+      "description": "Analyze the provided event logs in the ELPACO-team forensics exercise.",
+      "summary": "Analyze the provided event logs in the ELPACO-team forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: DarkCrystal",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/darkcrystal/",
+      "description": "Analyze the memory capture in the DarkCrystal Windows forensics exercise.",
+      "summary": "Analyze the memory capture in the DarkCrystal Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Andromeda Bot - UNC4210",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/andromeda-bot-unc4210/",
+      "description": "Analyze the memory capture in the Andromeda Bot - UNC4210 memory forensics exercise.",
+      "summary": "Analyze the memory capture in the Andromeda Bot - UNC4210 memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: XMRig",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/xmrig/",
+      "description": "Analyze the supplied disk evidence in the XMRig Linux forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the XMRig Linux forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: MeteorHit - Indra",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/meteorhit-indra/",
+      "description": "Analyze the provided event logs in the MeteorHit - Indra forensics exercise.",
+      "summary": "Analyze the provided event logs in the MeteorHit - Indra forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Akira - Storm-1567",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/akira-storm-1567/",
+      "description": "Analyze the memory capture in the Akira - Storm-1567 memory forensics exercise.",
+      "summary": "Analyze the memory capture in the Akira - Storm-1567 memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: GoldenSpray",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/goldenspray/",
+      "description": "Analyze the provided event logs in the GoldenSpray Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the GoldenSpray Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Stealthy Ascent",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/stealthy-ascent/",
+      "description": "Analyze the provided event logs in the Stealthy Ascent Linux forensics exercise.",
+      "summary": "Analyze the provided event logs in the Stealthy Ascent Linux forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Trigona Ransomware - Water Ungaw",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/trigona-ransomware-water-ungaw/",
+      "description": "Analyze the provided event logs in the Trigona Ransomware - Water Ungaw forensics exercise.",
+      "summary": "Analyze the provided event logs in the Trigona Ransomware - Water Ungaw forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: IcedID 2 - GOLD CABIN",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/icedid-2-gold-cabin/",
+      "description": "Analyze the memory capture in the IcedID 2 - GOLD CABIN memory forensics exercise.",
+      "summary": "Analyze the memory capture in the IcedID 2 - GOLD CABIN memory forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: BlueSky Ransomware",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/bluesky-ransomware/",
+      "description": "Analyze the supplied traffic records in the BlueSky Ransomware network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the BlueSky Ransomware network forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: TheTruth",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/thetruth/",
+      "description": "Analyze the case timeline in the TheTruth forensics exercise.",
+      "summary": "Analyze the case timeline in the TheTruth forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: QBot",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/qbot/",
+      "description": "Analyze the memory capture in the QBot memory forensics exercise.",
+      "summary": "Analyze the memory capture in the QBot memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: LockBit",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/lockbit/",
+      "description": "Analyze the provided event logs in the LockBit Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the LockBit Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: GoogleCloudHunt",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/googlecloudhunt/",
+      "description": "Analyze the provided event logs in the GoogleCloudHunt cloud forensics exercise.",
+      "summary": "Analyze the provided event logs in the GoogleCloudHunt cloud forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Kerberoasted",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/kerberoasted/",
+      "description": "Analyze the provided event logs in the Kerberoasted forensics exercise.",
+      "summary": "Analyze the provided event logs in the Kerberoasted forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Amadey - APT-C-36",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/amadey-apt-c-36/",
+      "description": "Analyze the memory capture in the Amadey - APT-C-36 memory forensics exercise.",
+      "summary": "Analyze the memory capture in the Amadey - APT-C-36 memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: T1197",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/t1197/",
+      "description": "Analyze the provided event logs in the T1197 Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the T1197 Windows forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: AzurePot",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/azurepot/",
+      "description": "Analyze the memory capture in the AzurePot Linux forensics exercise.",
+      "summary": "Analyze the memory capture in the AzurePot Linux forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Sysinternals",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/sysinternals/",
+      "description": "Analyze the supplied disk evidence in the Sysinternals endpoint forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the Sysinternals endpoint forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: BlackEnergy",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/blackenergy/",
+      "description": "Analyze the memory capture in the BlackEnergy Windows forensics exercise.",
+      "summary": "Analyze the memory capture in the BlackEnergy Windows forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: MrGamer",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/mrgamer/",
+      "description": "Analyze the supplied evidence in the MrGamer forensics exercise.",
+      "summary": "Analyze the supplied evidence in the MrGamer forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: MrRobot",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/mrrobot/",
+      "description": "Analyze the memory capture in the MrRobot memory forensics exercise.",
+      "summary": "Analyze the memory capture in the MrRobot memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: HawkEye",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/hawkeye/",
+      "description": "Analyze the supplied traffic records in the HawkEye network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the HawkEye network forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: l337 S4uc3",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/l337-s4uc3/",
+      "description": "Analyze the supplied traffic records in the l337 S4uc3 network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the l337 S4uc3 network forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: LGDroid",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/lgdroid/",
+      "description": "Analyze the supplied disk evidence in the LGDroid forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the LGDroid forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: PacketMaze",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/packetmaze/",
+      "description": "Analyze the supplied traffic records in the PacketMaze network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the PacketMaze network forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Brave",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/brave/",
+      "description": "Analyze the memory capture in the Brave Windows forensics exercise.",
+      "summary": "Analyze the memory capture in the Brave Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: AfricanFalls",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/africanfalls/",
+      "description": "Analyze the supplied disk evidence in the AfricanFalls browser forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the AfricanFalls browser forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: DumpMe",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/dumpme/",
+      "description": "Analyze the memory capture in the DumpMe memory forensics exercise.",
+      "summary": "Analyze the memory capture in the DumpMe memory forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: HireMe",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/hireme/",
+      "description": "Analyze the supplied disk evidence in the HireMe email forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the HireMe email forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Phishy",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/phishy/",
+      "description": "Analyze the supplied disk evidence in the Phishy browser forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the Phishy browser forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Qradar101",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/qradar101/",
+      "description": "Analyze the records provided in the case in the Qradar101 forensics exercise.",
+      "summary": "Analyze the records provided in the case in the Qradar101 forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Acoustic",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/acoustic/",
+      "description": "Analyze the collected artifacts in the Acoustic forensics exercise.",
+      "summary": "Analyze the collected artifacts in the Acoustic forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: HoneyBOT",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/honeybot/",
+      "description": "Analyze the supplied packet capture in the HoneyBOT network forensics exercise.",
+      "summary": "Analyze the supplied packet capture in the HoneyBOT network forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Hammered",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/hammered/",
+      "description": "Analyze the provided event logs in the Hammered Linux forensics exercise.",
+      "summary": "Analyze the provided event logs in the Hammered Linux forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Ulysses",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/ulysses/",
+      "description": "Analyze the memory capture in the Ulysses Linux forensics exercise.",
+      "summary": "Analyze the memory capture in the Ulysses Linux forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Spotlight",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/spotlight/",
+      "description": "Analyze the supplied disk evidence in the Spotlight forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the Spotlight forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: WireDive",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/wiredive/",
+      "description": "Analyze the supplied traffic records in the WireDive network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the WireDive network forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: CorporateSecrets",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/corporatesecrets/",
+      "description": "Analyze the supplied disk evidence in the CorporateSecrets Windows forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the CorporateSecrets Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Hunter",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/hunter/",
+      "description": "Analyze the supplied disk evidence in the Hunter forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the Hunter forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: EscapeRoom",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/escaperoom/",
+      "description": "Analyze the supplied traffic records in the EscapeRoom network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the EscapeRoom network forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Malware Traffic Analysis 6",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/malware-traffic-analysis-6/",
+      "description": "Analyze the supplied traffic records in the Malware Traffic Analysis 6 email forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the Malware Traffic Analysis 6 email forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Malware Traffic Analysis 5",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/malware-traffic-analysis-5/",
+      "description": "Analyze the supplied traffic records in the Malware Traffic Analysis 5 network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the Malware Traffic Analysis 5 network forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Boss Of The SOC v1",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/boss-of-the-soc-v1/",
+      "description": "Analyze the provided event logs in the Boss Of The SOC v1 forensics exercise.",
+      "summary": "Analyze the provided event logs in the Boss Of The SOC v1 forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: GhostHeir",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/ghostheir/",
+      "description": "Analyze the provided event logs in the GhostHeir identity forensics exercise.",
+      "summary": "Analyze the provided event logs in the GhostHeir identity forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Nexara - ExtensionImplant",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/nexara-extensionimplant/",
+      "description": "Analyze the supplied traffic records in the Nexara - ExtensionImplant memory forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the Nexara - ExtensionImplant memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: DeadDrop - Hollow",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/deaddrop-hollow/",
+      "description": "Analyze the memory capture in the DeadDrop - Hollow cloud forensics exercise.",
+      "summary": "Analyze the memory capture in the DeadDrop - Hollow cloud forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Poisoned Pipeline",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/poisoned-pipeline/",
+      "description": "Analyze the supplied disk evidence in the Poisoned Pipeline AWS forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the Poisoned Pipeline AWS forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Gh0stNet Intrusion",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/gh0stnet-intrusion/",
+      "description": "Analyze the supplied packet capture in the Gh0stNet Intrusion DNS forensics exercise.",
+      "summary": "Analyze the supplied packet capture in the Gh0stNet Intrusion DNS forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: RansomedTrust - Lynx",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/ransomedtrust-lynx/",
+      "description": "Analyze the provided records in Splunk in the RansomedTrust - Lynx forensics exercise.",
+      "summary": "Analyze the provided records in Splunk in the RansomedTrust - Lynx forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Code Blue - APT29",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/code-blue-apt29/",
+      "description": "Analyze the provided event logs in the Code Blue - APT29 account forensics exercise.",
+      "summary": "Analyze the provided event logs in the Code Blue - APT29 account forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Latrodectus – LunarSpider",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/latrodectus-lunarspider/",
+      "description": "Analyze the supplied disk evidence in the Latrodectus – LunarSpider forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the Latrodectus – LunarSpider forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: RansomHub",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/ransomhub/",
+      "description": "Analyze the supplied disk evidence in the RansomHub forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the RansomHub forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Zoom Incident - Ignoble Scorpius APT",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/zoom-incident-ignoble-scorpius-apt/",
+      "description": "Analyze the provided records in Splunk in the Zoom Incident - Ignoble Scorpius APT forensics exercise.",
+      "summary": "Analyze the provided records in Splunk in the Zoom Incident - Ignoble Scorpius APT forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Voldemort - APT41",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/voldemort-apt41/",
+      "description": "Analyze the provided event logs in the Voldemort - APT41 email forensics exercise.",
+      "summary": "Analyze the provided event logs in the Voldemort - APT41 email forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: RepoReaper - Water Curse",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/reporeaper-water-curse/",
+      "description": "Analyze the supplied disk evidence in the RepoReaper - Water Curse process forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the RepoReaper - Water Curse process forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: XZBackDoor",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/xzbackdoor/",
+      "description": "Analyze the records provided in the case in the XZBackDoor Linux forensics exercise.",
+      "summary": "Analyze the records provided in the case in the XZBackDoor Linux forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: SpottedInTheWild",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/spottedinthewild/",
+      "description": "Analyze the supplied disk evidence in the SpottedInTheWild forensics exercise.",
+      "summary": "Analyze the supplied disk evidence in the SpottedInTheWild forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Brutal Tank",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/brutal-tank/",
+      "description": "Analyze the supplied traffic records in the Brutal Tank network forensics exercise.",
+      "summary": "Analyze the supplied traffic records in the Brutal Tank network forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: NintendoHunt",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/nintendohunt/",
+      "description": "Analyze the memory capture in the NintendoHunt Windows forensics exercise.",
+      "summary": "Analyze the memory capture in the NintendoHunt Windows forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: TeamSpy",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/teamspy/",
+      "description": "Analyze the memory capture in the TeamSpy memory forensics exercise.",
+      "summary": "Analyze the memory capture in the TeamSpy memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: DeepDive",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/deepdive/",
+      "description": "Analyze the memory capture in the DeepDive memory forensics exercise.",
+      "summary": "Analyze the memory capture in the DeepDive memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: BankingTroubles",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/bankingtroubles/",
+      "description": "Analyze the memory capture in the BankingTroubles memory forensics exercise.",
+      "summary": "Analyze the memory capture in the BankingTroubles memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "freemium"
+    },
+    {
+      "name": "CyberDefenders: Boss Of The SOC v2",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/boss-of-the-soc-v2/",
+      "description": "Analyze the provided event logs in the Boss Of The SOC v2 network forensics exercise.",
+      "summary": "Analyze the provided event logs in the Boss Of The SOC v2 network forensics exercise. Use the case questions to correlate observations and explain what the evidence establishes. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Ignoble Scorpius APT",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/ignoble-scorpius-apt/",
+      "description": "Analyze the provided event logs in the Ignoble Scorpius APT Windows forensics exercise.",
+      "summary": "Analyze the provided event logs in the Ignoble Scorpius APT Windows forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "CyberDefenders: Boomer - Lazarus Group",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/boomer-lazarus-group/",
+      "description": "Analyze the memory capture in the Boomer - Lazarus Group memory forensics exercise.",
+      "summary": "Analyze the memory capture in the Boomer - Lazarus Group memory forensics exercise. Use the case questions to reconstruct the sequence of events. The objective is to support an incident finding with evidence from the supplied dataset.",
+      "price": "paid"
+    },
+    {
+      "name": "Digital Corpora: 2009 M57-Jean",
+      "url": "https://digitalcorpora.org/corpora/scenarios/m57-jean/",
+      "description": "Examine the forensic evidence supplied for Digital Corpora’s 2009 M57-Jean scenario.",
+      "summary": "Examine the forensic evidence supplied for Digital Corpora’s 2009 M57-Jean scenario. The M57-Jean scenario is a single disk image scenario involving the exfiltration of corporate documents from the laptop of a senior executive. The scenario involves a small start-up company, M57.Biz. A few weeks into inception a confidential…. Work from the records to construct a defensible explanation of the case.",
+      "price": "free"
+    },
+    {
+      "name": "Digital Corpora: 2009 M57-Patents Scenario",
+      "url": "https://digitalcorpora.org/corpora/scenarios/m57-patents-scenario/",
+      "description": "Examine the forensic evidence supplied for Digital Corpora’s 2009 M57-Patents Scenario scenario.",
+      "summary": "Examine the forensic evidence supplied for Digital Corpora’s 2009 M57-Patents Scenario scenario. The 2009-M57-Patents scenario tracks the first four weeks of corporate history of the M57 Patents company. The company started operation on Friday, November 13th, 2009, and ceased operation on Saturday, December 12, 2009. As might be imagined…. Work from the records to construct a defensible explanation of the case.",
+      "price": "free"
+    },
+    {
+      "name": "Digital Corpora: 2011 NPS Language Drives",
+      "url": "https://digitalcorpora.org/corpora/scenarios/2011-nps-language-drives/",
+      "description": "Examine the forensic evidence supplied for Digital Corpora’s 2011 NPS Language Drives scenario.",
+      "summary": "Examine the forensic evidence supplied for Digital Corpora’s 2011 NPS Language Drives scenario. In 2011 the Naval Postgraduate School created disk images for several scenarios. They are:. Work from the records to construct a defensible explanation of the case.",
+      "price": "free"
+    },
+    {
+      "name": "Digital Corpora: 2019 Owl",
+      "url": "https://digitalcorpora.org/corpora/scenarios/2019-owl/",
+      "description": "Examine the forensic evidence supplied for Digital Corpora’s 2019 Owl scenario.",
+      "summary": "Examine the forensic evidence supplied for Digital Corpora’s 2019 Owl scenario. In a jurisdiction where Owls are illegal to trade and buy, two users are discussing the illegal trade of owls. The computer and mobile device taken into evidence are of a user who is attempting to purchase owls illegally. The user has contacted…. Work from the records to construct a defensible explanation of the case.",
+      "price": "free"
+    },
+    {
+      "name": "Venema Labs DFIR Practice Evidence",
+      "url": "https://venemalabs.com/training/practice-data/",
+      "description": "Examine small synthetic evidence bundles for Linux and Windows incident-response cases.",
+      "summary": "Examine small synthetic evidence bundles for Linux and Windows incident-response cases. Each case provides an incident brief, questions in investigation order, and an answer key tied to evidence, so you can compare your timeline and findings against a worked analysis.",
+      "price": "free"
+    },
+    {
+      "name": "KC7 – A Rap Beef: An Intro to Security Investigations",
+      "url": "https://kc7cyber.com/m/a-rap-beef-an-intro-to-security-investigations-187",
+      "description": "Use supplied case evidence to practice A Rap Beef: An Intro to Security Investigations in KC7.",
+      "summary": "Use supplied case evidence to practice A Rap Beef: An Intro to Security Investigations in KC7. Review the investigation brief and use the queries and questions to connect observations and establish what the supplied records show.",
+      "price": "free"
+    },
+    {
+      "name": "KC7 – KQL 101: An introduction to Kusto Query Language",
+      "url": "https://kc7cyber.com/m/kql-101-an-introduction-to-kusto-query-language",
+      "description": "Use supplied case evidence to practice KQL 101: An introduction to Kusto Query Language in KC7.",
+      "summary": "Use supplied case evidence to practice KQL 101: An introduction to Kusto Query Language in KC7. Review the investigation brief and use the queries and questions to connect observations and establish what the supplied records show.",
+      "price": "free"
     }
   ]
 }

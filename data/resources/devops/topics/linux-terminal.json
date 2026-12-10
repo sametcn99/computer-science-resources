@@ -683,6 +683,454 @@
       "description": "Linux Professional Institute learning material on safe administration of a Linux system and local access.",
       "summary": "LPI Learning Materials – 2 Setup host security groups lessons on safe administration of a Linux system and local access. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
+    },
+    {
+      "name": "The Work Gym – Project: restricted deployment workspace",
+      "url": "https://theworkgym.com/linux/linux-project-deploy/",
+      "description": "Practice Project: restricted deployment workspace in a guided exercise from The Work Gym.",
+      "summary": "Practice Project: restricted deployment workspace in a guided exercise from The Work Gym. The walkthrough includes steps to deployment directory. Use the resulting configuration or output to check your work.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Deploy and administer Linux virtual machines on Azure",
+      "url": "https://learn.microsoft.com/en-us/training/paths/deploy-administer-linux-virtual-machines-azure/",
+      "description": "Study Deploy and administer Linux virtual machines on Azure with 5 connected modules on Microsoft Learn.",
+      "summary": "Study Deploy and administer Linux virtual machines on Azure with 5 connected modules on Microsoft Learn. The learning path includes sections to monitor your Azure virtual machines with Azure Monitor, protect your virtual machines by using Azure Backup, implement access management for Azure resources. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Migrate Linux and PostgreSQL Workloads to Azure",
+      "url": "https://learn.microsoft.com/en-us/training/paths/migrate-linux-postgres-azure/",
+      "description": "Study Migrate Linux and PostgreSQL Workloads to Azure with 3 connected modules on Microsoft Learn.",
+      "summary": "Study Migrate Linux and PostgreSQL Workloads to Azure with 3 connected modules on Microsoft Learn. The learning path includes sections to migrate Linux and PostgreSQL workloads, migrate to Azure Database for PostgreSQL flexible server, get started with generative AI in Azure Database for PostgreSQL. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – English",
+      "url": "https://linuxlab.io/en/p/linux/practice",
+      "description": "Practical learning resource for Linux and terminal workflows. English.",
+      "summary": "Linuxlab – English provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – Knowledge base",
+      "url": "https://linuxlab.io/en/p/linux/kb",
+      "description": "Practical learning resource for Linux and terminal workflows. Knowledge base.",
+      "summary": "Linuxlab – Knowledge base provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 1 The command line Name, options and arguments, a date format and an && chain - all checked. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/command-line",
+      "description": "Practical learning resource for Linux and terminal workflows. 1 The command line Name, options and arguments, a date format and an && chain - all checked.….",
+      "summary": "Linuxlab – 1 The command line Name, options and arguments, a date format and an && chain - all checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/filesystem-navigation",
+      "description": "Practical learning resource for Linux and terminal workflows. 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps….",
+      "summary": "Linuxlab – 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/files-and-directories",
+      "description": "Practical learning resource for Linux and terminal workflows. 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4….",
+      "summary": "Linuxlab – 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/streams-redirection-pipelines",
+      "description": "Practical learning resource for Linux and terminal workflows. 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps….",
+      "summary": "Linuxlab – 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/reading-editing-text",
+      "description": "Practical learning resource for Linux and terminal workflows. 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start.",
+      "summary": "Linuxlab – 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/finding-files",
+      "description": "Practical learning resource for Linux and terminal workflows. 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start.",
+      "summary": "Linuxlab – 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/getting-help",
+      "description": "Practical learning resource for Linux and terminal workflows. 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps….",
+      "summary": "Linuxlab – 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/bash-intro",
+      "description": "Practical learning resource for Linux and terminal workflows. 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4….",
+      "summary": "Linuxlab – 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 9 The shell environment export, alias and your own PATH directory - persistent, via ~/.bashrc. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/shell-environment",
+      "description": "Practical learning resource for Linux and terminal workflows. 9 The shell environment export, alias and your own PATH directory - persistent, via….",
+      "summary": "Linuxlab – 9 The shell environment export, alias and your own PATH directory - persistent, via ~/.bashrc. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 10 Networking: inspection Interfaces, the loopback address and listening sockets - read-only. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/networking-basics",
+      "description": "Practical learning resource for Linux and terminal workflows. 10 Networking: inspection Interfaces, the loopback address and listening sockets -….",
+      "summary": "Linuxlab – 10 Networking: inspection Interfaces, the loopback address and listening sockets - read-only. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/processes-and-jobs",
+      "description": "Practical learning resource for Linux and terminal workflows. 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4….",
+      "summary": "Linuxlab – 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/the-kernel-at-work",
+      "description": "Practical learning resource for Linux and terminal workflows. 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4….",
+      "summary": "Linuxlab – 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/text-processing",
+      "description": "Practical learning resource for Linux and terminal workflows. 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4….",
+      "summary": "Linuxlab – 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/monitoring-bottlenecks",
+      "description": "Practical learning resource for Linux and terminal workflows. 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start.",
+      "summary": "Linuxlab – 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/capacity-planning",
+      "description": "Practical learning resource for Linux and terminal workflows. 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start.",
+      "summary": "Linuxlab – 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/inodes-and-links",
+      "description": "Practical learning resource for Linux and terminal workflows. 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3….",
+      "summary": "Linuxlab – 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the original. 3 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/archives-tar",
+      "description": "Practical learning resource for Linux and terminal workflows. 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the….",
+      "summary": "Linuxlab – 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the original. 3 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "Linuxlab – 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4 steps Start",
+      "url": "https://linuxlab.io/en/p/linux/practice/users-groups-permissions",
+      "description": "Practical learning resource for Linux and terminal workflows. 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4….",
+      "summary": "Linuxlab – 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "The Work Gym – Start lesson 1",
+      "url": "https://theworkgym.com/linux/linux-paths/",
+      "description": "Practical learning resource for Linux and terminal workflows. Start lesson 1.",
+      "summary": "The Work Gym – Start lesson 1 provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Find your level in 3 tasks",
+      "url": "https://theworkgym.com/linux/quick-check/?from=course",
+      "description": "Practical learning resource for Linux and terminal workflows. Find your level in 3 tasks.",
+      "summary": "The Work Gym – Find your level in 3 tasks provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Linux skills test",
+      "url": "https://theworkgym.com/linux/test/",
+      "description": "Practical learning resource for Linux and terminal workflows. Linux skills test.",
+      "summary": "The Work Gym – Linux skills test provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "The Work Gym – Statistics",
+      "url": "https://theworkgym.com/linux/statistics/",
+      "description": "Practical learning resource for Linux and terminal workflows. Statistics.",
+      "summary": "The Work Gym – Statistics provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "The Work Gym – Lx Sec Project · Orchard Row Dental A patient saw someone else's invoice Linux → Application security · 1 h 20 min",
+      "url": "https://theworkgym.com/projects/orchardrow-invoices/?stage=log",
+      "description": "Practical learning resource for Linux and terminal workflows. Lx Sec Project · Orchard Row Dental A patient saw someone else's invoice Linux → Application….",
+      "summary": "The Work Gym – Lx Sec Project · Orchard Row Dental A patient saw someone else's invoice Linux → Application security · 1 h 20 min focuses on Linux and terminal workflows. Use the section on who writes the briefs as a concrete place to begin. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "The Work Gym – See all projects",
+      "url": "https://theworkgym.com/projects/?tool=linux",
+      "description": "Practical learning resource for Linux and terminal workflows. See all projects.",
+      "summary": "The Work Gym – See all projects focuses on Linux and terminal workflows. Use the section on your first 90 days as a data analyst as a concrete place to begin. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "The Work Gym – Long listings and hidden files",
+      "url": "https://theworkgym.com/linux/linux-listing/",
+      "description": "Practice the Long listings and hidden files terminal exercise from The Work Gym.",
+      "summary": "Practice the Long listings and hidden files terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Nested directory trees",
+      "url": "https://theworkgym.com/linux/linux-directories/",
+      "description": "Practice the Nested directory trees terminal exercise from The Work Gym.",
+      "summary": "Practice the Nested directory trees terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Recursive copies and backups",
+      "url": "https://theworkgym.com/linux/linux-copies/",
+      "description": "Practice the Recursive copies and backups terminal exercise from The Work Gym.",
+      "summary": "Practice the Recursive copies and backups terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – File moves and precise renames",
+      "url": "https://theworkgym.com/linux/linux-moves/",
+      "description": "Practice the File moves and precise renames terminal exercise from The Work Gym.",
+      "summary": "Practice the File moves and precise renames terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Safe recursive removal",
+      "url": "https://theworkgym.com/linux/linux-removal/",
+      "description": "Practice the Safe recursive removal terminal exercise from The Work Gym.",
+      "summary": "Practice the Safe recursive removal terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Input, overwrite and append",
+      "url": "https://theworkgym.com/linux/linux-redirection/",
+      "description": "Practice the Input, overwrite and append terminal exercise from The Work Gym.",
+      "summary": "Practice the Input, overwrite and append terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Extended regular expressions",
+      "url": "https://theworkgym.com/linux/linux-grep-patterns/",
+      "description": "Practice the Extended regular expressions terminal exercise from The Work Gym.",
+      "summary": "Practice the Extended regular expressions terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Text replacement without source edits",
+      "url": "https://theworkgym.com/linux/linux-sed/",
+      "description": "Practice the Text replacement without source edits terminal exercise from The Work Gym.",
+      "summary": "Practice the Text replacement without source edits terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Field filters and conditional sums",
+      "url": "https://theworkgym.com/linux/linux-awk/",
+      "description": "Practice the Field filters and conditional sums terminal exercise from The Work Gym.",
+      "summary": "Practice the Field filters and conditional sums terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Sorting and duplicate groups",
+      "url": "https://theworkgym.com/linux/linux-sort-uniq/",
+      "description": "Practice the Sorting and duplicate groups terminal exercise from The Work Gym.",
+      "summary": "Practice the Sorting and duplicate groups terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Pipelines, exclusions and counts",
+      "url": "https://theworkgym.com/linux/linux-pipelines/",
+      "description": "Practice the Pipelines, exclusions and counts terminal exercise from The Work Gym.",
+      "summary": "Practice the Pipelines, exclusions and counts terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – File tests and execution actions",
+      "url": "https://theworkgym.com/linux/linux-find/",
+      "description": "Practice the File tests and execution actions terminal exercise from The Work Gym.",
+      "summary": "Practice the File tests and execution actions terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Streams as command arguments",
+      "url": "https://theworkgym.com/linux/linux-xargs/",
+      "description": "Practice the Streams as command arguments terminal exercise from The Work Gym.",
+      "summary": "Practice the Streams as command arguments terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Assistant instructions",
+      "url": "https://theworkgym.com/linux/ai-assistant-instructions/",
+      "description": "Practice the Assistant instructions terminal exercise from The Work Gym.",
+      "summary": "Practice the Assistant instructions terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Suggested work and hidden mistakes",
+      "url": "https://theworkgym.com/linux/ai-assistant-review/",
+      "description": "Practice the Suggested work and hidden mistakes terminal exercise from The Work Gym.",
+      "summary": "Practice the Suggested work and hidden mistakes terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Practice set Assistant review practice Review eight new suggestions and verify the results in the tool. With a plan",
+      "url": "https://theworkgym.com/linux/ai-assistant-practice/",
+      "description": "Practical learning resource for Linux and terminal workflows. Practice set Assistant review practice Review eight new suggestions and verify the results….",
+      "summary": "The Work Gym – Practice set Assistant review practice Review eight new suggestions and verify the results in the tool. With a plan provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Variables and exported settings",
+      "url": "https://theworkgym.com/linux/linux-environment/",
+      "description": "Practice the Variables and exported settings terminal exercise from The Work Gym.",
+      "summary": "Practice the Variables and exported settings terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Executable discovery through PATH",
+      "url": "https://theworkgym.com/linux/linux-path/",
+      "description": "Practice the Executable discovery through PATH terminal exercise from The Work Gym.",
+      "summary": "Practice the Executable discovery through PATH terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Shell configuration and sourcing",
+      "url": "https://theworkgym.com/linux/linux-dotfiles/",
+      "description": "Practice the Shell configuration and sourcing terminal exercise from The Work Gym.",
+      "summary": "Practice the Shell configuration and sourcing terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Octal and symbolic modes",
+      "url": "https://theworkgym.com/linux/linux-permissions/",
+      "description": "Practice the Octal and symbolic modes terminal exercise from The Work Gym.",
+      "summary": "Practice the Octal and symbolic modes terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Owners and administrative changes",
+      "url": "https://theworkgym.com/linux/linux-ownership/",
+      "description": "Practice the Owners and administrative changes terminal exercise from The Work Gym.",
+      "summary": "Practice the Owners and administrative changes terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Exit codes and conditional lists",
+      "url": "https://theworkgym.com/linux/linux-exit-control/",
+      "description": "Practice the Exit codes and conditional lists terminal exercise from The Work Gym.",
+      "summary": "Practice the Exit codes and conditional lists terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – File tests and if branches",
+      "url": "https://theworkgym.com/linux/linux-conditionals/",
+      "description": "Practice the File tests and if branches terminal exercise from The Work Gym.",
+      "summary": "Practice the File tests and if branches terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – For loops and while boundaries",
+      "url": "https://theworkgym.com/linux/linux-loops/",
+      "description": "Practice the For loops and while boundaries terminal exercise from The Work Gym.",
+      "summary": "Practice the For loops and while boundaries terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Reusable shell functions",
+      "url": "https://theworkgym.com/linux/linux-functions/",
+      "description": "Practice the Reusable shell functions terminal exercise from The Work Gym.",
+      "summary": "Practice the Reusable shell functions terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Case dispatch and defaults",
+      "url": "https://theworkgym.com/linux/linux-case/",
+      "description": "Practice the Case dispatch and defaults terminal exercise from The Work Gym.",
+      "summary": "Practice the Case dispatch and defaults terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Process snapshots and signals",
+      "url": "https://theworkgym.com/linux/linux-processes/",
+      "description": "Practice the Process snapshots and signals terminal exercise from The Work Gym.",
+      "summary": "Practice the Process snapshots and signals terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Background jobs and process IDs",
+      "url": "https://theworkgym.com/linux/linux-jobs/",
+      "description": "Practice the Background jobs and process IDs terminal exercise from The Work Gym.",
+      "summary": "Practice the Background jobs and process IDs terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Log tails and recovery evidence",
+      "url": "https://theworkgym.com/linux/linux-log-follow/",
+      "description": "Practice the Log tails and recovery evidence terminal exercise from The Work Gym.",
+      "summary": "Practice the Log tails and recovery evidence terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – HTTP checks and shell failures",
+      "url": "https://theworkgym.com/linux/linux-networking/",
+      "description": "Practice the HTTP checks and shell failures terminal exercise from The Work Gym.",
+      "summary": "Practice the HTTP checks and shell failures terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Remote shell context",
+      "url": "https://theworkgym.com/linux/linux-hosts/",
+      "description": "Practice the Remote shell context terminal exercise from The Work Gym.",
+      "summary": "Practice the Remote shell context terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Work Gym – Compressed archives and restoration",
+      "url": "https://theworkgym.com/linux/linux-archives/",
+      "description": "Practice the Compressed archives and restoration terminal exercise from The Work Gym.",
+      "summary": "Practice the Compressed archives and restoration terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
+      "price": "freemium"
+    },
+    {
+      "name": "LinuxSim Interactive Linux Labs",
+      "url": "https://linuxsim.com/labs/",
+      "description": "Practical learning resource for Linux and terminal workflows. LinuxSim Interactive Linux Labs.",
+      "summary": "LinuxSim Interactive Linux Labs provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "LocalSysAdmin Linux Practice Lab",
+      "url": "https://www.localsysadmin.com/linux-practice",
+      "description": "Practical learning resource for Linux and terminal workflows. LocalSysAdmin Linux Practice Lab.",
+      "summary": "LocalSysAdmin Linux Practice Lab provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
+    },
+    {
+      "name": "The Work Gym Linux Playground",
+      "url": "https://theworkgym.com/playground/linux/",
+      "description": "Practical learning resource for Linux and terminal workflows. The Work Gym Linux Playground.",
+      "summary": "The Work Gym Linux Playground focuses on Linux and terminal workflows. Use the section on the sample data as a concrete place to begin. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "price": "free"
     }
   ]
 }

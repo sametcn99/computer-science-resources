@@ -537,6 +537,454 @@
       "description": "Guided Google Cloud lab. Using Secret Manager with Python.",
       "summary": "Google Codelabs – Using Secret Manager with Python is a practical lab with steps such as “Create a secret” and “Using Secret Manager with Cloud Functions”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
+    },
+    {
+      "name": "Federal Cyber Defense Skilling Academy",
+      "url": "https://www.cisa.gov/topics/cybersecurity-best-practices/federal-cyber-defense-skilling-academy",
+      "description": "Work through Federal Cyber Defense Skilling Academy with defensive security instruction and exercises.",
+      "summary": "Work through Federal Cyber Defense Skilling Academy with defensive security instruction and exercises. Sections include Federal Cyber Defense Skilling Academy, About the Federal Cyber Defense Skilling Academy, Applications Now Open!.",
+      "price": "free"
+    },
+    {
+      "name": "Incident Response Training",
+      "url": "https://www.cisa.gov/resources-tools/programs/Incident-Response-Training",
+      "description": "Work through Incident Response Training with defensive security instruction and exercises.",
+      "summary": "Work through Incident Response Training with defensive security instruction and exercises. Sections include Resources & Tools, Awareness Webinars (100-level courses), Upcoming Awareness Webinar.",
+      "price": "free"
+    },
+    {
+      "name": "IR117 Incident Response Triage: Cyber Threat Intelligence Development",
+      "url": "https://www.cisa.gov/resources-tools/training/ir117-incident-response-triage-cyber-threat-intelligence-development",
+      "description": "Work through IR117 Incident Response Triage: Cyber Threat Intelligence Development with defensive security instruction and exercises.",
+      "summary": "Work through IR117 Incident Response Triage: Cyber Threat Intelligence Development with defensive security instruction and exercises. Sections include Additional Details.",
+      "price": "free"
+    },
+    {
+      "name": "IR111: Using the CISA Incident Response Playbook at Your Organization",
+      "url": "https://www.cisa.gov/resources-tools/training/ir111-using-cisa-incident-response-playbook-your-organization",
+      "description": "Work through IR111: Using the CISA Incident Response Playbook at Your Organization with defensive security instruction and exercises.",
+      "summary": "Work through IR111: Using the CISA Incident Response Playbook at Your Organization with defensive security instruction and exercises. Sections include Additional Details.",
+      "price": "free"
+    },
+    {
+      "name": "IR118 Incident Response Triage: Mitigation",
+      "url": "https://www.cisa.gov/resources-tools/training/ir118-incident-response-triage-mitigation",
+      "description": "Work through IR118 Incident Response Triage: Mitigation with defensive security instruction and exercises.",
+      "summary": "Work through IR118 Incident Response Triage: Mitigation with defensive security instruction and exercises. Sections include Additional Details.",
+      "price": "free"
+    },
+    {
+      "name": "IR119 Incident Response Triage: Integrating Cyber Threat Intelligence",
+      "url": "https://www.cisa.gov/resources-tools/training/ir119-incident-response-triage-integrating-cyber-threat-intelligence",
+      "description": "Work through IR119 Incident Response Triage: Integrating Cyber Threat Intelligence with defensive security instruction and exercises.",
+      "summary": "Work through IR119 Incident Response Triage: Integrating Cyber Threat Intelligence with defensive security instruction and exercises. Sections include Additional Details.",
+      "price": "free"
+    },
+    {
+      "name": "IR211: Using the CISA Incident Response Playbook at your Organization",
+      "url": "https://www.cisa.gov/resources-tools/training/ir211-using-cisa-incident-response-playbook-your-organization",
+      "description": "Work through IR211: Using the CISA Incident Response Playbook at your Organization with defensive security instruction and exercises.",
+      "summary": "Work through IR211: Using the CISA Incident Response Playbook at your Organization with defensive security instruction and exercises. Sections include Additional Details.",
+      "price": "free"
+    },
+    {
+      "name": "Automation and orchestration",
+      "url": "https://www.splunk.com/en_us/solutions/automate-and-orchestrate-the-soc.html",
+      "description": "Work through Automation and orchestration with defensive security instruction and exercises.",
+      "summary": "Work through Automation and orchestration with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    },
+    {
+      "name": "Security monitoring",
+      "url": "https://www.splunk.com/en_us/solutions/security-monitoring.html",
+      "description": "Work through Security monitoring with defensive security instruction and exercises.",
+      "summary": "Work through Security monitoring with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    },
+    {
+      "name": "Optimize cloud monitoring",
+      "url": "https://www.splunk.com/en_us/solutions/extend-visibility-to-the-cloud.html",
+      "description": "Work through Optimize cloud monitoring with defensive security instruction and exercises.",
+      "summary": "Work through Optimize cloud monitoring with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    },
+    {
+      "name": "Infrastructure Monitoring Guided Product Tour",
+      "url": "https://www.splunk.com/en_us/form/infrastructure-monitoring-tour.html",
+      "description": "Work through Infrastructure Monitoring Guided Product Tour with defensive security instruction and exercises.",
+      "summary": "Work through Infrastructure Monitoring Guided Product Tour with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    },
+    {
+      "name": "Aerospace and Defense Solutions",
+      "url": "https://www.splunk.com/en_us/solutions/industries/aerospace-defense.html",
+      "description": "Work through Aerospace and Defense Solutions with defensive security instruction and exercises.",
+      "summary": "Work through Aerospace and Defense Solutions with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    },
+    {
+      "name": "What’s IT Monitoring? IT Systems Monitoring Explained",
+      "url": "https://www.splunk.com/en_us/blog/learn/it-monitoring.html",
+      "description": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises.",
+      "summary": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises. Sections include What is IT systems monitoring?, What to monitor in IT systems, Four golden signals.",
+      "price": "paid"
+    },
+    {
+      "name": "CIS Critical Security Controls®",
+      "url": "https://www.cisecurity.org/controls",
+      "description": "Work through CIS Critical Security Controls® with defensive security instruction and exercises.",
+      "summary": "Work through CIS Critical Security Controls® with defensive security instruction and exercises. Sections include CIS Controls® at a Glance, With the CIS Controls, You Can..., Simplify Your Approach to Threat Protection.",
+      "price": "free"
+    },
+    {
+      "name": "Special Event Risk Analysis & Advisory Services",
+      "url": "https://www.cisecurity.org/event-risk-analysis-services",
+      "description": "Work through Special Event Risk Analysis & Advisory Services with defensive security instruction and exercises.",
+      "summary": "Work through Special Event Risk Analysis & Advisory Services with defensive security instruction and exercises. Sections include Protect Your Event: Capabilities and Approach, We ensure your awareness with reporting of:, Plan for Your Event.",
+      "price": "free"
+    },
+    {
+      "name": "Albert Network Detection and Response",
+      "url": "https://www.cisecurity.org/services/albert-network-detection-and-response",
+      "description": "Work through Albert Network Detection and Response with defensive security instruction and exercises.",
+      "summary": "Work through Albert Network Detection and Response with defensive security instruction and exercises. Sections include Albert is Evolving., How Albert Helps You..., Monitors for malicious traffic.",
+      "price": "free"
+    },
+    {
+      "name": "CIS Critical Security Controls v8.1 — Brazilian Portuguese",
+      "url": "https://www.cisecurity.org/insights/white-papers/cis-critical-security-controls-v8-1-brazilian-portuguese",
+      "description": "Work through CIS Critical Security Controls v8.1 — Brazilian Portuguese with defensive security instruction and exercises.",
+      "summary": "Work through CIS Critical Security Controls v8.1 — Brazilian Portuguese with defensive security instruction and exercises. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Deploy Defender for IoT for OT monitoring",
+      "url": "https://learn.microsoft.com/en-us/training/paths/defender-iot-deploy-ot-monitoring/",
+      "description": "Study Deploy Defender for IoT for OT monitoring with 5 connected modules on Microsoft Learn.",
+      "summary": "Study Deploy Defender for IoT for OT monitoring with 5 connected modules on Microsoft Learn. The learning path includes sections to prepare to deploy Microsoft Defender for IoT, onboard your first OT sensor to Microsoft Defender for IoT, fine-tune your Microsoft Defender for IoT OT sensor. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn Path – Manage security posture by using Microsoft Defender for Cloud",
+      "url": "https://learn.microsoft.com/en-us/training/paths/manage-security-posture-defender-cloud/",
+      "description": "Study Manage security posture by using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn.",
+      "summary": "Study Manage security posture by using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn. The learning path includes sections to identify security risks by using Cloud Security Posture Management, evaluate regulatory compliance in Defender for Cloud. Review the knowledge checks to see which subjects you need to study again.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Manage identity and access in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/training/paths/manage-identity-and-access/",
+      "description": "Study Manage identity and access in Microsoft Entra ID with 3 connected modules on Microsoft Learn.",
+      "summary": "Study Manage identity and access in Microsoft Entra ID with 3 connected modules on Microsoft Learn. The learning path includes sections to manage users and groups in Microsoft Entra ID, secure Microsoft Entra users with multifactor authentication. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Configure and govern entitlement with Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/training/paths/configure-manage-entitlement-microsoft-entra-id/",
+      "description": "Study Configure and govern entitlement with Microsoft Entra ID with 4 connected modules on Microsoft Learn.",
+      "summary": "Study Configure and govern entitlement with Microsoft Entra ID with 4 connected modules on Microsoft Learn. The learning path includes sections to plan and implement entitlement management, plan, implement, and manage access review, monitor and maintain Microsoft Entra ID. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Mitigate threats using Microsoft Defender for Cloud",
+      "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-azure-defender/",
+      "description": "Study Mitigate threats using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn.",
+      "summary": "Study Mitigate threats using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn. The learning path includes sections to plan for cloud workload protections using Microsoft Defender for Cloud, connect Azure assets to Microsoft Defender for Cloud, connect non-Azure resources to Microsoft Defender for Cloud. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Plan and implement an identity governance strategy",
+      "url": "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
+      "description": "Study Plan and implement an identity governance strategy with 4 connected modules on Microsoft Learn.",
+      "summary": "Study Plan and implement an identity governance strategy with 4 connected modules on Microsoft Learn. The learning path includes sections to plan and implement entitlement management, plan, implement, and manage access review, plan and implement privileged access. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Enhance security operations by using Microsoft Security Copilot",
+      "url": "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
+      "description": "Study Enhance security operations by using Microsoft Security Copilot with 6 connected modules on Microsoft Learn.",
+      "summary": "Study Enhance security operations by using Microsoft Security Copilot with 6 connected modules on Microsoft Learn. The learning path includes sections to introduction to generative AI and agents, describe Microsoft Security Copilot, describe the core features of Microsoft Security Copilot. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/training/paths/secure-azure-using-microsoft-defender-cloud-sentinel/",
+      "description": "Study Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel with 4 connected modules on Microsoft Learn.",
+      "summary": "Study Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel with 4 connected modules on Microsoft Learn. The learning path includes sections to implement and manage enforcement of cloud governance policies, manage security posture by using Microsoft Defender for Cloud, configure and manage security monitoring and automation solutions. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Implement an identity management solution using Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
+      "description": "Study Implement an identity management solution using Microsoft Entra ID with 4 connected modules on Microsoft Learn.",
+      "summary": "Study Implement an identity management solution using Microsoft Entra ID with 4 connected modules on Microsoft Learn. The learning path includes sections to implement initial configuration of Microsoft Entra ID, create, configure, and manage identities, implement and manage external identities. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Secure storage for Azure Files and Azure Blob Storage",
+      "url": "https://learn.microsoft.com/en-us/training/paths/implement-storage-azure-files-azure-blob-storage/",
+      "description": "Study Secure storage for Azure Files and Azure Blob Storage with 4 connected modules on Microsoft Learn.",
+      "summary": "Study Secure storage for Azure Files and Azure Blob Storage with 4 connected modules on Microsoft Learn. The learning path includes sections to configure Azure Blob Storage, configure Azure Files, configure Azure Storage security. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn Path – Configure SIEM security operations using Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/training/paths/configure-security-information-event-management-operations-using-microsoft-sentinel/",
+      "description": "Study Configure SIEM security operations using Microsoft Sentinel with 6 connected modules on Microsoft Learn.",
+      "summary": "Study Configure SIEM security operations using Microsoft Sentinel with 6 connected modules on Microsoft Learn. The learning path includes sections to create and manage Microsoft Sentinel workspaces, connect Microsoft services to Microsoft Sentinel, connect Windows hosts to Microsoft Sentinel. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn Path – Design security operations, identity, and compliance capabilities",
+      "url": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-operations-identity-compliance-capabilities/",
+      "description": "Study Design security operations, identity, and compliance capabilities with 6 connected modules on Microsoft Learn.",
+      "summary": "Study Design security operations, identity, and compliance capabilities with 6 connected modules on Microsoft Learn. The learning path includes sections to design solutions for regulatory compliance, design solutions for identity and access management, design solutions for securing privileged access. Review the knowledge checks to see which subjects you need to study again.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn Path – Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls",
+      "url": "https://learn.microsoft.com/en-us/training/paths/secure-azure-services-workloads-defender-cloud/",
+      "description": "Study Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls with 7 connected modules on Microsoft Learn.",
+      "summary": "Study Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls with 7 connected modules on Microsoft Learn. The learning path includes sections to examine Defender for Cloud regulatory compliance standards, enable Defender for Cloud on your Azure subscription, explore just-in-time virtual machine access. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn Path – Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/training/paths/prepare-infrastructure-devices-intune-microsoft-entra-id/",
+      "description": "Study Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID with 5 connected modules on Microsoft Learn.",
+      "summary": "Study Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID with 5 connected modules on Microsoft Learn. The learning path includes sections to understand endpoint management strategies and Microsoft Intune, configure Microsoft Entra ID for device and policy management, administer device identity and authentication using Microsoft Entra ID. Review the knowledge checks to see which subjects you need to study again.",
+      "price": "free"
+    },
+    {
+      "name": "Google Skills – Getting Started with Security Command Center Enterprise",
+      "url": "https://www.skills.google/course_templates/960",
+      "description": "Practical learning resource for defensive configuration and security operations. Getting Started with Security Command Center Enterprise.",
+      "summary": "Google Skills – Getting Started with Security Command Center Enterprise provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Mitigate Threats and Vulnerabilities with Security Command Center",
+      "url": "https://www.skills.google/course_templates/759",
+      "description": "Practical learning resource for defensive configuration and security operations. Mitigate Threats and Vulnerabilities with Security Command Center.",
+      "summary": "Google Skills – Mitigate Threats and Vulnerabilities with Security Command Center provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Security Command Center Fundamentals",
+      "url": "https://www.skills.google/course_templates/953",
+      "description": "Practical learning resource for defensive configuration and security operations. Security Command Center Fundamentals.",
+      "summary": "Google Skills – Security Command Center Fundamentals provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Foundations of Identity and Access Management",
+      "url": "https://www.skills.google/course_templates/1515",
+      "description": "Practical learning resource for defensive configuration and security operations. Foundations of Identity and Access Management.",
+      "summary": "Google Skills – Foundations of Identity and Access Management provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Privileged Access with IAM",
+      "url": "https://www.skills.google/course_templates/1337",
+      "description": "Practical learning resource for defensive configuration and security operations. Privileged Access with IAM.",
+      "summary": "Google Skills – Privileged Access with IAM provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Protect Cloud Traffic with Chrome Enterprise Premium Security",
+      "url": "https://www.skills.google/course_templates/784",
+      "description": "Practical learning resource for defensive configuration and security operations. Protect Cloud Traffic with Chrome Enterprise Premium Security.",
+      "summary": "Google Skills – Protect Cloud Traffic with Chrome Enterprise Premium Security provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Create a Secure Data Lake on Cloud Storage",
+      "url": "https://www.skills.google/course_templates/704",
+      "description": "Practical learning resource for defensive configuration and security operations. Create a Secure Data Lake on Cloud Storage.",
+      "summary": "Google Skills – Create a Secure Data Lake on Cloud Storage provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Trust and Security with Google Cloud",
+      "url": "https://www.skills.google/course_templates/945",
+      "description": "Practical learning resource for defensive configuration and security operations. Trust and Security with Google Cloud.",
+      "summary": "Google Skills – Trust and Security with Google Cloud provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Security Best Practices in Google Cloud: Compute",
+      "url": "https://www.skills.google/course_templates/1896",
+      "description": "Practical learning resource for defensive configuration and security operations. Security Best Practices in Google Cloud: Compute.",
+      "summary": "Google Skills – Security Best Practices in Google Cloud: Compute provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Implement Cloud Security Fundamentals on Google Cloud",
+      "url": "https://www.skills.google/course_templates/645",
+      "description": "Practical learning resource for defensive configuration and security operations. Implement Cloud Security Fundamentals on Google Cloud.",
+      "summary": "Google Skills – Implement Cloud Security Fundamentals on Google Cloud provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Modern Security Operations",
+      "url": "https://www.skills.google/course_templates/1153",
+      "description": "Practical learning resource for defensive configuration and security operations. Modern Security Operations.",
+      "summary": "Google Skills – Modern Security Operations provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Google Security Operations - Deep Dive",
+      "url": "https://www.skills.google/course_templates/972",
+      "description": "Practical learning resource for defensive configuration and security operations. Google Security Operations - Deep Dive.",
+      "summary": "Google Skills – Google Security Operations - Deep Dive provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Quiz: GDC Air-Gapped Security Operator Fundamentals",
+      "url": "https://www.skills.google/course_templates/1196",
+      "description": "Practical learning resource for defensive configuration and security operations. Quiz: GDC Air-Gapped Security Operator Fundamentals.",
+      "summary": "Google Skills – Quiz: GDC Air-Gapped Security Operator Fundamentals provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Introduction Google Security Operations (SOAR)",
+      "url": "https://www.skills.google/course_templates/1462",
+      "description": "Practical learning resource for defensive configuration and security operations. Introduction Google Security Operations (SOAR).",
+      "summary": "Google Skills – Introduction Google Security Operations (SOAR) provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Skills – Google Security Operations - SOAR Analyst",
+      "url": "https://www.skills.google/course_templates/567",
+      "description": "Practical learning resource for defensive configuration and security operations. Google Security Operations - SOAR Analyst.",
+      "summary": "Google Skills – Google Security Operations - SOAR Analyst provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "price": "freemium"
+    },
+    {
+      "name": "CISA Tabletop Exercise Packages",
+      "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages",
+      "description": "Facilitate a cybersecurity incident-response tabletop using CISA’s scenario and planning packages.",
+      "summary": "Facilitate a cybersecurity incident-response tabletop using CISA’s scenario and planning packages. The collection groups cybersecurity scenarios and provides exercise documents for setting objectives, moderating discussions, recording outcomes, and reviewing response decisions with participants.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Encrypt and decrypt data with Cloud KMS",
+      "url": "https://codelabs.developers.google.com/codelabs/encrypt-and-decrypt-data-with-cloud-kms",
+      "description": "Use a step-by-step Google codelab to practice Encrypt and decrypt data with Cloud KMS.",
+      "summary": "Use a step-by-step Google codelab to practice Encrypt and decrypt data with Cloud KMS. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Encrypt and decrypt data with Cloud KMS (Asymmetric)",
+      "url": "https://codelabs.developers.google.com/codelabs/encrypt-and-decrypt-data-with-cloud-kms-asymmetric",
+      "description": "Use a step-by-step Google codelab to practice Encrypt and decrypt data with Cloud KMS (Asymmetric).",
+      "summary": "Use a step-by-step Google codelab to practice Encrypt and decrypt data with Cloud KMS (Asymmetric). Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Sign and verify data with Cloud KMS (Asymmetric)",
+      "url": "https://codelabs.developers.google.com/codelabs/sign-and-verify-data-with-cloud-kms-asymmetric",
+      "description": "Use a step-by-step Google codelab to practice Sign and verify data with Cloud KMS (Asymmetric).",
+      "summary": "Use a step-by-step Google codelab to practice Sign and verify data with Cloud KMS (Asymmetric). Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU)",
+      "url": "https://codelabs.developers.google.com/codelabs/inference-gke-clusternetworkpolicy",
+      "description": "Use a step-by-step Google codelab to practice Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU).",
+      "summary": "Use a step-by-step Google codelab to practice Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU). The walkthrough has sections on Deploy Workload vLLM and Gemma. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Integrate Microsoft Defender XDR with Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/training/modules/integrate-microsoft-defender-xdr-with-microsoft-sentinel/",
+      "description": "Practical Microsoft Learn module. Integrate Microsoft Defender XDR with Microsoft Sentinel.",
+      "summary": "Microsoft Learn – Integrate Microsoft Defender XDR with Microsoft Sentinel includes a guided practical exercise. Use the unit on connect Microsoft Sentinel to Microsoft Defender XDR. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Plan, implement, and administer Conditional Access",
+      "url": "https://learn.microsoft.com/en-us/training/modules/plan-implement-administer-conditional-access/",
+      "description": "Practical Microsoft Learn module. Plan, implement, and administer Conditional Access.",
+      "summary": "Microsoft Learn – Plan, implement, and administer Conditional Access includes a guided practical exercise. Use the unit on work with security defaults. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Monitor and report on security events in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-report-aad-security-events/",
+      "description": "Practical Microsoft Learn module. Monitor and report on security events in Microsoft Entra ID.",
+      "summary": "Microsoft Learn – Monitor and report on security events in Microsoft Entra ID includes a guided practical exercise. Use the unit on set up and view sign-in logs and audit logs. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage and implement authentication methods in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-implement-authentication-methods/",
+      "description": "Practical Microsoft Learn module. Manage and implement authentication methods in Microsoft Entra ID.",
+      "summary": "Microsoft Learn – Manage and implement authentication methods in Microsoft Entra ID includes a guided practical exercise. Use the unit on configure authentication methods in Microsoft Entra ID. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Plan for cloud workload protections using Microsoft Defender for Cloud",
+      "url": "https://learn.microsoft.com/en-us/training/modules/what-is-azure-defender/",
+      "description": "Practical Microsoft Learn module. Plan for cloud workload protections using Microsoft Defender for Cloud.",
+      "summary": "Microsoft Learn – Plan for cloud workload protections using Microsoft Defender for Cloud includes a guided practical exercise. Use the unit on microsoft Defender for Cloud interactive guide. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Enable Defender for Cloud on your Azure subscription",
+      "url": "https://learn.microsoft.com/en-us/training/modules/enable-defender-cloud-azure-subscription/",
+      "description": "Practical Microsoft Learn module. Enable Defender for Cloud on your Azure subscription.",
+      "summary": "Microsoft Learn – Enable Defender for Cloud on your Azure subscription includes a guided practical exercise. Use the unit on configuring Microsoft Defender for Cloud for enhanced protection. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Guided Project: Set up new employee access (Entra ID and RBAC)",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-new-employee-access/",
+      "description": "Practical Microsoft Learn module. Guided Project: Set up new employee access (Entra ID and RBAC).",
+      "summary": "Microsoft Learn – Guided Project: Set up new employee access (Entra ID and RBAC) includes a guided practical exercise. Use the unit on create user and group. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Monitor and maintain Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-maintain-azure-active-directory/",
+      "description": "Practical Microsoft Learn module. Monitor and maintain Microsoft Entra ID.",
+      "summary": "Microsoft Learn – Monitor and maintain Microsoft Entra ID includes a guided practical exercise. Use the unit on connect data from Microsoft Entra ID to Microsoft Sentinel. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Threat hunting with Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/training/modules/hunt-threats-sentinel/",
+      "description": "Practical Microsoft Learn module. Threat hunting with Microsoft Sentinel.",
+      "summary": "Microsoft Learn – Threat hunting with Microsoft Sentinel includes a guided practical exercise. Use the unit on explore creation and management of threat-hunting queries. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement initial configuration of Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-initial-configuration-of-azure-active-directory/",
+      "description": "Practical Microsoft Learn module. Implement initial configuration of Microsoft Entra ID.",
+      "summary": "Microsoft Learn – Implement initial configuration of Microsoft Entra ID includes a guided practical exercise. Use the unit on manage users roles. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Threat response with Microsoft Sentinel playbooks",
+      "url": "https://learn.microsoft.com/en-us/training/modules/threat-response-sentinel-playbooks/",
+      "description": "Practical Microsoft Learn module. Threat response with Microsoft Sentinel playbooks.",
+      "summary": "Microsoft Learn – Threat response with Microsoft Sentinel playbooks includes a guided practical exercise. Use the unit on create a Microsoft Sentinel playbook. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Security incident management in Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/training/modules/incident-management-sentinel/",
+      "description": "Practical Microsoft Learn module. Security incident management in Microsoft Sentinel.",
+      "summary": "Microsoft Learn – Security incident management in Microsoft Sentinel includes a guided practical exercise. Use the unit on set up the Azure environment. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Protect data and control access with Microsoft Intune and Conditional Access",
+      "url": "https://learn.microsoft.com/en-us/training/modules/protect-data-control-access-intune-conditional-access/",
+      "description": "Practical Microsoft Learn module. Protect data and control access with Microsoft Intune and Conditional Access.",
+      "summary": "Microsoft Learn – Protect data and control access with Microsoft Intune and Conditional Access includes a guided practical exercise. Use the unit on protect data and control access with policies. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "price": "free"
     }
   ]
 }
