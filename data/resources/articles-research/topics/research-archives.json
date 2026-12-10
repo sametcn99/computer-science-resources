@@ -424,6 +424,195 @@
       "description": "Read a series of technical reports on interpreting the internal behavior of transformer models.",
       "summary": "The project archive collects written work on representations, model components and interpretability methods. Articles include diagrams and experiments that explain what each analysis can and cannot establish.",
       "price": "free"
+    },
+    {
+      "name": "Annals of computer science and information systems",
+      "url": "https://annals-csis.org/home",
+      "description": "Open-access papers on artificial intelligence and information systems.",
+      "summary": "The written archive of Annals of computer science and information systems covers artificial intelligence and information systems. The journal also lists articles on computer science, with issue information and links to the written studies.",
+      "price": "free"
+    },
+    {
+      "name": "CEUR Workshop Proceedings",
+      "url": "https://ceur-ws.org/",
+      "description": "Open computer science workshop proceedings.",
+      "summary": "CEUR Workshop Proceedings collects full papers from academic workshops and meetings in computing. Browse volumes by event to find specialized work on topics such as knowledge graphs, software engineering and human-computer interaction.",
+      "price": "free"
+    },
+    {
+      "name": "Electronic Proceedings in Theoretical Computer Science",
+      "url": "https://cgi.cse.unsw.edu.au/~eptcs/",
+      "description": "Open proceedings in theoretical computer science.",
+      "summary": "Electronic Proceedings in Theoretical Computer Science publishes complete workshop and conference volumes. The archive links to individual papers and covers areas such as formal methods, computation and programming-language semantics.",
+      "price": "free"
+    },
+    {
+      "name": "David Eppstein's Research Publications",
+      "url": "https://ics.uci.edu/~eppstein/pubs/",
+      "description": "Papers on algorithms and discrete mathematics.",
+      "summary": "David Eppstein's research archive groups his publications by format and topic, including graph algorithms, combinatorial geometry and data structures. Many entries link to full papers so readers can follow a result from a survey to the original work.",
+      "price": "free"
+    },
+    {
+      "name": "Jeff Vitter's Research Papers",
+      "url": "https://www.ittc.ku.edu/~jsv/Papers/catalog/",
+      "description": "Research papers on algorithms and large data sets.",
+      "summary": "Jeff Vitter's electronic catalog organizes papers by subject, including external-memory algorithms, compression and randomized methods. Its chapter-like indexes make it useful for comparing several papers on how to handle data beyond main memory.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Appel's Research Papers",
+      "url": "https://www.cs.princeton.edu/~appel/papers/",
+      "description": "A research archive on compilers and formal verification.",
+      "summary": "Andrew Appel's research papers cover verified compilers, program logics, garbage collection and other programming-language topics. The archive lists papers and commentary together so readers can trace recurring questions across several publications.",
+      "price": "free"
+    },
+    {
+      "name": "MIT PDOS Publications",
+      "url": "https://pdos.csail.mit.edu/publications/",
+      "description": "Distributed systems and operating systems papers.",
+      "summary": "MIT's Parallel and Distributed Operating Systems group indexes its papers by year. Readers can find original work on fault-tolerant storage, distributed coordination, system security and operating-system design alongside links to the papers.",
+      "price": "free"
+    },
+    {
+      "name": "MIT Lincoln Laboratory Publications",
+      "url": "https://www.ll.mit.edu/r-d/publications",
+      "description": "Technical papers and reports from MIT Lincoln Laboratory.",
+      "summary": "MIT Lincoln Laboratory's publication catalog includes work on computing, communications, sensing and signal processing. Entries give researchers a way to identify relevant papers by title, authors or subject and follow them to their published records.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Rinard's Research Publications",
+      "url": "https://people.csail.mit.edu/rinard/paper/",
+      "description": "Papers on program analysis and software systems.",
+      "summary": "Martin Rinard's collection indexes work on program analysis, program transformations, parallel computing and software resilience. It includes links to research papers so readers can investigate the methods behind individual projects.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford SNAP Research Papers",
+      "url": "https://snap.stanford.edu/papers.html",
+      "description": "Graph mining and network science papers.",
+      "summary": "The Stanford Network Analysis Project paper index documents the research behind SNAP's network analysis methods and data. It collects publications on large graphs, community structure and models of network growth.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford Computer Graphics Technical Publications",
+      "url": "https://www.graphics.stanford.edu/papers/",
+      "description": "An archive of Stanford graphics papers.",
+      "summary": "Stanford Computer Graphics Technical Publications indexes technical work from the graphics group by year. Follow paper links to explore rendering, geometry processing, visualization and techniques for capturing or modeling three-dimensional scenes.",
+      "price": "free"
+    },
+    {
+      "name": "Robert Harper's Research Papers",
+      "url": "https://www.cs.cmu.edu/~rwh/papers/",
+      "description": "Papers on types and programming-language theory.",
+      "summary": "Robert Harper's research archive organizes papers on type systems, semantics, module systems and logic. Many entries provide full papers, making it possible to follow connections among results on language design and formal reasoning.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie Mellon Parallel Data Laboratory Publications",
+      "url": "https://www.pdl.cmu.edu/Publications/",
+      "description": "Research on storage and data-intensive systems.",
+      "summary": "Carnegie Mellon's Parallel Data Laboratory maintains a collection of papers on storage systems, distributed computing and data management. Its publication index helps readers trace how prototypes and measurement studies address performance and reliability.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Ernst's Publications",
+      "url": "https://homes.cs.washington.edu/~mernst/pubs/",
+      "description": "Software engineering research on testing and analysis.",
+      "summary": "Michael Ernst's publication archive collects work on program analysis, testing, type systems and software maintenance. Full-text links and bibliographic information make it a starting point for following a line of work across related publications.",
+      "price": "free"
+    },
+    {
+      "name": "Geoffrey Hinton's Publications",
+      "url": "https://www.cs.toronto.edu/~hinton/papers.html",
+      "description": "An archive of neural network and machine learning papers.",
+      "summary": "Geoffrey Hinton's publication page collects work on neural networks, distributed representations and statistical learning in reverse chronological order. Its paper links let readers trace several influential ideas through their original articles.",
+      "price": "free"
+    },
+    {
+      "name": "IMDEA Software Institute Publications",
+      "url": "https://software.imdea.org/research/publications/",
+      "description": "Papers from a software research institute.",
+      "summary": "The IMDEA Software Institute publication catalog covers formal verification, programming languages, systems and security. Browse the listed research records to compare methods and identify related publications from different groups at the institute.",
+      "price": "free"
+    },
+    {
+      "name": "Max Planck Algorithms and Complexity Publications",
+      "url": "https://www.mpi-inf.mpg.de/departments/algorithms-complexity/publications",
+      "description": "Algorithms and complexity research from MPI-INF.",
+      "summary": "The Algorithms and Complexity department at the Max Planck Institute for Informatics indexes its publications on algorithm design and computational complexity. The archive helps readers locate work on topics such as graph algorithms and the cost of solving combinatorial problems.",
+      "price": "free"
+    },
+    {
+      "name": "ETH Zurich Secure, Reliable, and Intelligent Systems Publications",
+      "url": "https://www.sri.inf.ethz.ch/publications/",
+      "description": "Research papers on dependable and intelligent systems.",
+      "summary": "The ETH Zurich SRI Lab's publication index collects work on program analysis, verification and reliable machine learning. Posts are grouped by year and link to paper records for following the development of methods and tools.",
+      "price": "free"
+    },
+    {
+      "name": "ETH Zurich Computer Graphics Laboratory Papers",
+      "url": "https://cgl.ethz.ch/publications/papers/papers.php",
+      "description": "Computer graphics and visual computing papers.",
+      "summary": "The ETH Zurich Computer Graphics Laboratory maintains a paper archive covering modeling, animation, rendering and related visual computing methods. Read across entries to see how techniques are designed and evaluated on graphics problems.",
+      "price": "free"
+    },
+    {
+      "name": "ETH Zurich Distributed Computing Publications",
+      "url": "https://disco.ethz.ch/publications",
+      "description": "Research on distributed algorithms and networked systems.",
+      "summary": "The ETH Zurich Distributed Computing group indexes papers on distributed algorithms, scheduling and networked computation. Browse the entries to find both theoretical results and studies of systems that coordinate many participants.",
+      "price": "free"
+    },
+    {
+      "name": "University of Zurich Robotics and Perception Publications",
+      "url": "https://www.ifi.uzh.ch/en/rpg/publications.html",
+      "description": "Papers on robot perception and autonomous navigation.",
+      "summary": "The University of Zurich Robotics and Perception Group collects publications on visual odometry, event cameras, machine learning and autonomous flight. The archive links research entries to written papers or project pages with supporting material.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie Mellon Robotics Institute Publications Archive",
+      "url": "https://publications.ri.cmu.edu/",
+      "description": "Papers and technical reports on robotics.",
+      "summary": "The Carnegie Mellon Robotics Institute publication archive gathers papers and reports across robot control, perception, planning and human-robot interaction. Use its entries to follow published work from institute labs working across research areas.",
+      "price": "free"
+    },
+    {
+      "name": "EPFL Dependable Systems Lab Publications",
+      "url": "https://dslab.epfl.ch/pubs/",
+      "description": "Papers about building robust and efficient systems.",
+      "summary": "EPFL's Dependable Systems Lab lists papers on systems performance, testing and reliability. The collection links to original research on diagnosing failures and improving software and infrastructure under real workloads.",
+      "price": "free"
+    },
+    {
+      "name": "UMass Center for Intelligent Information Retrieval Publications",
+      "url": "https://ciir.cs.umass.edu/pubfiles/",
+      "description": "Papers on search and information retrieval.",
+      "summary": "The UMass Center for Intelligent Information Retrieval indexes papers on search engines, language models for retrieval and how to measure search quality. The archive provides publication details and links for exploring related studies across years.",
+      "price": "free"
+    },
+    {
+      "name": "ThinkMind Digital Library",
+      "url": "https://www.thinkmind.org/",
+      "description": "Open proceedings across applied computer science.",
+      "summary": "ThinkMind Digital Library organizes conference proceedings and journal papers into event and series volumes. Select a volume to find individual written papers on topics such as networking, software, information systems and applied computing.",
+      "price": "free"
+    },
+    {
+      "name": "NIST Technical Series Publications",
+      "url": "https://nvlpubs.nist.gov/",
+      "description": "A digital archive of NIST reports and special publications.",
+      "summary": "NIST Technical Series Publications houses research reports and technical publications with complete documents. Computing readers can explore series covering measurement, information technology, software and cybersecurity guidance.",
+      "price": "free"
+    },
+    {
+      "name": "LLVM Research Publications",
+      "url": "https://www.llvm.org/pubs/",
+      "description": "Papers and reports about LLVM-based compiler research.",
+      "summary": "The LLVM Research Publications index links papers, theses and reports that use or develop LLVM. It is a way to trace how researchers apply compiler infrastructure to optimization, static analysis and code generation.",
+      "price": "free"
     }
   ]
 }

@@ -676,6 +676,846 @@
       "description": "Read engineering articles on high-throughput transaction processing and database design.",
       "summary": "The archive discusses correctness, performance and operating systems built for transactional workloads. Posts share design principles and concrete engineering observations from building the database.",
       "price": "free"
+    },
+    {
+      "name": "IBM Research Blog",
+      "url": "https://research.ibm.com/blog",
+      "description": "Written reports and explanations from IBM Research.",
+      "summary": "The IBM Research Blog explains selected results in computing, AI and quantum information. Its archive connects readable descriptions of the research questions with projects and papers readers can investigate further.",
+      "price": "free"
+    },
+    {
+      "name": "Materialize Blog",
+      "url": "https://materialize.com/blog/",
+      "description": "Streaming SQL and incrementally maintained views.",
+      "summary": "Materialize Blog collects written articles on streaming SQL and incrementally maintained views. The archive includes discussions of use cases for keeping analytical results current as source data changes.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Flink Blog",
+      "url": "https://flink.apache.org/posts/",
+      "description": "Stateful stream processing and Flink internals.",
+      "summary": "Browse Apache Flink Blog for articles about stateful stream processing and Flink internals. Its posts cover trade-offs around checkpointing, deployment and fault tolerance.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Kafka Blog",
+      "url": "https://kafka.apache.org/blog/",
+      "description": "Distributed event logs and Kafka operations.",
+      "summary": "Apache Kafka Blog is an archive of technical writing on distributed event logs and Kafka operations. Use the collection to investigate how broker and client changes affect event-driven applications.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Cassandra Blog",
+      "url": "https://cassandra.apache.org/_/blog.html",
+      "description": "Distributed storage and Cassandra maintenance.",
+      "summary": "The articles at Apache Cassandra Blog explore distributed storage and Cassandra maintenance. Read the posts to learn about how teams upgrade, operate and reason about wide-column databases.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Iceberg Blog",
+      "url": "https://iceberg.apache.org/blog/",
+      "description": "Open table formats and data lake maintenance.",
+      "summary": "Apache Iceberg Blog collects written articles on open table formats and data lake maintenance. The archive includes discussions of how new features affect table layout, metadata and compatibility.",
+      "price": "free"
+    },
+    {
+      "name": "Apache DataFusion Blog",
+      "url": "https://datafusion.apache.org/blog/",
+      "description": "SQL query execution and Apache Arrow.",
+      "summary": "Browse Apache DataFusion Blog for articles about SQL query execution and Apache Arrow. Its posts cover how optimizers, extension points and vectorized processing fit together.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Airflow Blog",
+      "url": "https://airflow.apache.org/blog/",
+      "description": "Workflow scheduling and Airflow architecture.",
+      "summary": "The articles at Apache Airflow Blog explore workflow scheduling and Airflow architecture. Read the posts to learn about changes to task execution and the operation of data pipelines.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Beam Blog",
+      "url": "https://beam.apache.org/blog/",
+      "description": "Portable data pipelines and streaming primitives.",
+      "summary": "Apache Beam Blog collects written articles on portable data pipelines and streaming primitives. The archive includes discussions of how Beam models workloads across programming languages and runners.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Pulsar Blog",
+      "url": "https://pulsar.apache.org/blog/",
+      "description": "Distributed messaging and Apache Pulsar.",
+      "summary": "Browse Apache Pulsar Blog for articles about distributed messaging and Apache Pulsar. Its posts cover how clients, storage and brokers carry out durable message delivery.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Pinot Blog",
+      "url": "https://pinot.apache.org/blog/",
+      "description": "Real-time OLAP and Apache Pinot.",
+      "summary": "The articles at Apache Pinot Blog explore real-time OLAP and Apache Pinot. Read the posts to learn about how indexing and segment design affect query performance.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Solr Blog",
+      "url": "https://solr.apache.org/blog.html",
+      "description": "Search indexing and Apache Solr.",
+      "summary": "Apache Solr Blog collects written articles on search indexing and Apache Solr. The archive includes discussions of tips and project updates on query processing and running Solr clusters.",
+      "price": "free"
+    },
+    {
+      "name": "Apache CouchDB Blog",
+      "url": "https://blog.couchdb.org/",
+      "description": "Document databases and CouchDB replication.",
+      "summary": "Browse Apache CouchDB Blog for articles about document databases and CouchDB replication. Its posts cover release notes and maintenance decisions for a database with offline synchronization.",
+      "price": "free"
+    },
+    {
+      "name": "dbt Labs Blog",
+      "url": "https://www.getdbt.com/blog",
+      "description": "Analytics engineering and SQL transformations.",
+      "summary": "dbt Labs Blog is an archive of technical writing on analytics engineering and SQL transformations. Use the collection to investigate testing, documenting and organizing data models together.",
+      "price": "free"
+    },
+    {
+      "name": "Dagster Blog",
+      "url": "https://dagster.io/blog",
+      "description": "Data orchestration and Dagster assets.",
+      "summary": "The articles at Dagster Blog explore data orchestration and Dagster assets. Read the posts to learn about how dependency modeling helps teams trace materialization and failures.",
+      "price": "free"
+    },
+    {
+      "name": "Prefect Blog",
+      "url": "https://www.prefect.io/blog",
+      "description": "Python workflows and Prefect orchestration.",
+      "summary": "Prefect Blog collects written articles on Python workflows and Prefect orchestration. The archive includes discussions of examples of scheduling jobs and handling failures in data pipelines.",
+      "price": "free"
+    },
+    {
+      "name": "Airbyte Blog",
+      "url": "https://airbyte.com/blog",
+      "description": "Data connectors and data integration.",
+      "summary": "Browse Airbyte Blog for articles about data connectors and data integration. Its posts cover how changes move between data sources and analytical destinations.",
+      "price": "free"
+    },
+    {
+      "name": "Fivetran Blog",
+      "url": "https://www.fivetran.com/blog",
+      "description": "Data integration and change data capture.",
+      "summary": "Fivetran Blog is an archive of technical writing on data integration and change data capture. Use the collection to investigate architecture decisions behind loading and maintaining analytical data.",
+      "price": "free"
+    },
+    {
+      "name": "MotherDuck – Technical Blog",
+      "url": "https://motherduck.com/blog/",
+      "description": "DuckDB and analytical data workflows.",
+      "summary": "The articles at MotherDuck – Technical Blog explore DuckDB and analytical data workflows. Read the posts to learn about examples of profiling queries and running analytical workloads across local and hosted environments.",
+      "price": "free"
+    },
+    {
+      "name": "Turso Blog",
+      "url": "https://turso.tech/blog",
+      "description": "SQLite and distributed database replication.",
+      "summary": "Turso Blog collects written articles on SQLite and distributed database replication. The archive includes discussions of the trade-offs involved in bringing databases closer to their applications.",
+      "price": "free"
+    },
+    {
+      "name": "CrateDB Blog",
+      "url": "https://cratedb.com/blog",
+      "description": "Distributed SQL and time-series analytics.",
+      "summary": "Browse CrateDB Blog for articles about distributed SQL and time-series analytics. Its posts cover patterns for ingesting and querying high-volume operational data.",
+      "price": "free"
+    },
+    {
+      "name": "QuestDB – Blog",
+      "url": "https://questdb.com/blog/",
+      "description": "SQL time-series analysis and QuestDB.",
+      "summary": "QuestDB – Blog is an archive of technical writing on SQL time-series analysis and QuestDB. Use the collection to investigate examples of storing measurements and querying across time windows.",
+      "price": "free"
+    },
+    {
+      "name": "InfluxData Blog",
+      "url": "https://www.influxdata.com/blog/",
+      "description": "Time-series data and telemetry.",
+      "summary": "The articles at InfluxData Blog explore time-series data and telemetry. Read the posts to learn about how to model, query and analyze metrics and sensor measurements.",
+      "price": "free"
+    },
+    {
+      "name": "Qdrant Blog",
+      "url": "https://qdrant.tech/blog/",
+      "description": "Vector search and retrieval systems.",
+      "summary": "Qdrant Blog collects written articles on vector search and retrieval systems. The archive includes discussions of how indexing and filtering affect the quality and cost of similarity queries.",
+      "price": "free"
+    },
+    {
+      "name": "Weaviate Blog",
+      "url": "https://weaviate.io/blog",
+      "description": "Vector databases and embedding workflows.",
+      "summary": "Browse Weaviate Blog for articles about vector databases and embedding workflows. Its posts cover examples of combining semantic retrieval with structured filters and other search methods.",
+      "price": "free"
+    },
+    {
+      "name": "Milvus Blog",
+      "url": "https://milvus.io/blog",
+      "description": "Vector indexes and similarity search.",
+      "summary": "Milvus Blog is an archive of technical writing on vector indexes and similarity search. Use the collection to investigate engineering decisions involved in scaling and querying embedding collections.",
+      "price": "free"
+    },
+    {
+      "name": "Meilisearch Blog",
+      "url": "https://www.meilisearch.com/blog",
+      "description": "Full-text search and relevance tuning.",
+      "summary": "The articles at Meilisearch Blog explore full-text search and relevance tuning. Read the posts to learn about examples of how ranking, typo tolerance and filters affect results.",
+      "price": "free"
+    },
+    {
+      "name": "OpenSearch Blog",
+      "url": "https://opensearch.org/blog/",
+      "description": "Search and analytics infrastructure.",
+      "summary": "Browse OpenSearch Blog for articles about search and analytics infrastructure. Its posts cover technical articles on indexing, ranking, vector search and OpenSearch operations.",
+      "price": "free"
+    },
+    {
+      "name": "Valkey Blog",
+      "url": "https://valkey.io/blog/",
+      "description": "In-memory key-value storage and Valkey.",
+      "summary": "The articles at Valkey Blog explore in-memory key-value storage and Valkey. Read the posts to learn about how maintainers improve snapshots, replication and data structures.",
+      "price": "free"
+    },
+    {
+      "name": "Grafbase Blog",
+      "url": "https://grafbase.com/blog",
+      "description": "GraphQL federation and API gateways.",
+      "summary": "Browse Grafbase Blog for articles about GraphQL federation and API gateways. Its posts cover how routing and schema decisions affect distributed APIs.",
+      "price": "free"
+    },
+    {
+      "name": "Apollo GraphQL Blog",
+      "url": "https://www.apollographql.com/blog",
+      "description": "GraphQL API design and federation.",
+      "summary": "Apollo GraphQL Blog is an archive of technical writing on GraphQL API design and federation. Use the collection to investigate examples of composing service schemas and operating distributed GraphQL deployments.",
+      "price": "free"
+    },
+    {
+      "name": "The Guild Blog",
+      "url": "https://the-guild.dev/blog",
+      "description": "GraphQL tooling and API architecture.",
+      "summary": "The articles at The Guild Blog explore GraphQL tooling and API architecture. Read the posts to learn about how tooling is used for schema composition, type generation and operation validation.",
+      "price": "free"
+    },
+    {
+      "name": "GraphQL Foundation Blog",
+      "url": "https://graphql.org/blog/",
+      "description": "GraphQL standards and implementation.",
+      "summary": "GraphQL Foundation Blog collects written articles on GraphQL standards and implementation. The archive includes discussions of working-group updates and technical guidance on the open specification and ecosystem.",
+      "price": "free"
+    },
+    {
+      "name": "AMD GPUOpen – Blogs",
+      "url": "https://gpuopen.com/learn/",
+      "description": "GPU programming and real-time graphics.",
+      "summary": "AMD GPUOpen – Blogs is an archive of technical writing on GPU programming and real-time graphics. Use the collection to investigate developer write-ups about profiling shaders, optimizing rendering and using graphics APIs.",
+      "price": "free"
+    },
+    {
+      "name": "Khronos Group Blog",
+      "url": "https://www.khronos.org/blog/",
+      "description": "Graphics, parallel computing and interoperability standards.",
+      "summary": "The articles at Khronos Group Blog explore graphics, parallel computing and interoperability standards. Read the posts to learn about technical updates on APIs and formats used across graphics and simulation.",
+      "price": "free"
+    },
+    {
+      "name": "Igalia WebKit Blog",
+      "url": "https://blogs.igalia.com/dpino/",
+      "description": "WebKit and web platform development.",
+      "summary": "Igalia WebKit Blog collects written articles on WebKit and web platform development. The archive includes discussions of how features land and are maintained in browser engine code.",
+      "price": "free"
+    },
+    {
+      "name": "Web.dev Blog",
+      "url": "https://web.dev/blog",
+      "description": "Web standards and browser performance.",
+      "summary": "Web.dev Blog is an archive of technical writing on web standards and browser performance. Use the collection to investigate developer articles about page loading, accessibility and new platform APIs.",
+      "price": "free"
+    },
+    {
+      "name": "MDN Blog",
+      "url": "https://developer.mozilla.org/en-US/blog/",
+      "description": "Web standards and developer documentation.",
+      "summary": "The articles at MDN Blog explore web standards and developer documentation. Read the posts to learn about updates and explanations tied to APIs and browser compatibility.",
+      "price": "free"
+    },
+    {
+      "name": "Mozilla Data Blog",
+      "url": "https://blog.mozilla.org/data/",
+      "description": "Firefox telemetry and data science.",
+      "summary": "Browse Mozilla Data Blog for articles about Firefox telemetry and data science. Its posts cover how Mozilla measures browser behavior and interprets large-scale data.",
+      "price": "free"
+    },
+    {
+      "name": "Servo Blog",
+      "url": "https://servo.org/blog/",
+      "description": "Browser-engine architecture and Servo development.",
+      "summary": "Servo Blog collects written articles on browser-engine architecture and Servo development. The archive includes discussions of engineering updates about layout, rendering and platform integration.",
+      "price": "free"
+    },
+    {
+      "name": "Ladybird Updates",
+      "url": "https://ladybird.org/news/",
+      "description": "Browser engine and web standards implementation.",
+      "summary": "Browse Ladybird Updates for articles about browser engine and web standards implementation. Its posts cover project reports describing progress in rendering, JavaScript and compatibility.",
+      "price": "free"
+    },
+    {
+      "name": "Bytecode Alliance Articles",
+      "url": "https://bytecodealliance.org/articles/",
+      "description": "WebAssembly runtimes and components.",
+      "summary": "Bytecode Alliance Articles collects written articles on WebAssembly runtimes and components. The archive includes discussions of engineering articles on portable execution, sandboxing and the component model.",
+      "price": "free"
+    },
+    {
+      "name": "Go Protobuf Blog",
+      "url": "https://protobuf.dev/news/",
+      "description": "Protocol-buffer support in Go.",
+      "summary": "Go Protobuf Blog is an archive of technical writing on protocol-buffer support in Go. Use the collection to investigate how the Go APIs encode messages and evolve alongside the underlying format.",
+      "price": "free"
+    },
+    {
+      "name": "Gopher Academy Blog",
+      "url": "https://blog.gopheracademy.com/",
+      "description": "Go language and ecosystem practice.",
+      "summary": "Gopher Academy Blog collects written articles on Go language and ecosystem practice. The archive includes discussions of technical posts and archives from community events such as the Go Advent series.",
+      "price": "free"
+    },
+    {
+      "name": "Elixir Language Blog",
+      "url": "https://elixir-lang.org/blog/",
+      "description": "Elixir language features and ecosystem development.",
+      "summary": "Browse Elixir Language Blog for articles about Elixir language features and ecosystem development. Its posts cover how compiler and runtime changes affect Elixir applications.",
+      "price": "free"
+    },
+    {
+      "name": "Dashbit Blog",
+      "url": "https://dashbit.co/blog",
+      "description": "Elixir, Erlang and fault-tolerant applications.",
+      "summary": "Dashbit Blog is an archive of technical writing on Elixir, Erlang and fault-tolerant applications. Use the collection to investigate technical explanations of language features and ecosystem design decisions.",
+      "price": "free"
+    },
+    {
+      "name": "Erlang/OTP Blog",
+      "url": "https://www.erlang.org/blog/",
+      "description": "Erlang/OTP releases and runtime internals.",
+      "summary": "The articles at Erlang/OTP Blog explore Erlang/OTP releases and runtime internals. Read the posts to learn about how the concurrency platform evolves across compiler, virtual machine and libraries.",
+      "price": "free"
+    },
+    {
+      "name": "OCaml Blog",
+      "url": "https://ocaml.org/ocaml-planet",
+      "description": "The OCaml language and its ecosystem.",
+      "summary": "OCaml Blog is an archive of technical writing on the OCaml language and its ecosystem. Use the collection to investigate written updates covering tools, libraries and changes to the language implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Tarides Blog",
+      "url": "https://tarides.com/blog/",
+      "description": "OCaml compiler development and functional systems.",
+      "summary": "The articles at Tarides Blog explore OCaml compiler development and functional systems. Read the posts to learn about implementation notes on concurrency, tooling and production uses of OCaml.",
+      "price": "free"
+    },
+    {
+      "name": "Well-Typed Blog",
+      "url": "https://well-typed.com/blog/",
+      "description": "Haskell compiler and library engineering.",
+      "summary": "Browse Well-Typed Blog for articles about Haskell compiler and library engineering. Its posts cover articles about type systems, concurrency and maintaining functional applications.",
+      "price": "free"
+    },
+    {
+      "name": "Tweag Blog",
+      "url": "https://www.tweag.io/blog/",
+      "description": "Functional programming and reproducible software builds.",
+      "summary": "Tweag Blog is an archive of technical writing on functional programming and reproducible software builds. Use the collection to investigate technical explorations of Haskell, Nix and the tooling behind dependable builds.",
+      "price": "free"
+    },
+    {
+      "name": "Serokell Blog",
+      "url": "https://serokell.io/blog",
+      "description": "Functional programming and software architecture.",
+      "summary": "The articles at Serokell Blog explore functional programming and software architecture. Read the posts to learn about long-form explanations of type systems and applied programming techniques.",
+      "price": "free"
+    },
+    {
+      "name": "Typelevel Blog",
+      "url": "https://typelevel.org/blog/",
+      "description": "Functional programming in Scala.",
+      "summary": "Browse Typelevel Blog for articles about functional programming in Scala. Its posts cover written explanations of effects, type classes and the Scala library ecosystem.",
+      "price": "free"
+    },
+    {
+      "name": "Scala Lang Blog",
+      "url": "https://www.scala-lang.org/blog/",
+      "description": "Scala language and compiler development.",
+      "summary": "Scala Lang Blog is an archive of technical writing on Scala language and compiler development. Use the collection to investigate release articles and explanations of how Scala evolves.",
+      "price": "free"
+    },
+    {
+      "name": "Inside Java",
+      "url": "https://inside.java/",
+      "description": "Java virtual machine and language development.",
+      "summary": "Browse Inside Java for articles about Java virtual machine and language development. Its posts cover engineering updates on OpenJDK projects, Java features and performance.",
+      "price": "free"
+    },
+    {
+      "name": "Spring Blog",
+      "url": "https://spring.io/blog/",
+      "description": "Spring application development and releases.",
+      "summary": "Spring Blog is an archive of technical writing on Spring application development and releases. Use the collection to investigate written examples that show how changes to the framework affect Java services.",
+      "price": "free"
+    },
+    {
+      "name": "Micronaut Blog",
+      "url": "https://micronaut.io/blog/",
+      "description": "Micronaut and JVM application engineering.",
+      "summary": "The articles at Micronaut Blog explore Micronaut and JVM application engineering. Read the posts to learn about worked examples of framework features and Java service development.",
+      "price": "free"
+    },
+    {
+      "name": "Quarkus Blog",
+      "url": "https://quarkus.io/blog/",
+      "description": "Quarkus and cloud-native Java.",
+      "summary": "Quarkus Blog collects written articles on Quarkus and cloud-native Java. The archive includes discussions of how build-time processing, runtime choices and library integrations shape applications.",
+      "price": "free"
+    },
+    {
+      "name": "Jenkins Blog",
+      "url": "https://www.jenkins.io/blog/",
+      "description": "Jenkins and continuous delivery.",
+      "summary": "Browse Jenkins Blog for articles about Jenkins and continuous delivery. Its posts cover technical guidance on pipelines, plugin maintenance and running automation.",
+      "price": "free"
+    },
+    {
+      "name": "Gradle Blog",
+      "url": "https://blog.gradle.org/",
+      "description": "Gradle and build performance.",
+      "summary": "Gradle Blog is an archive of technical writing on Gradle and build performance. Use the collection to investigate engineering posts on dependency management, caching and build tooling.",
+      "price": "free"
+    },
+    {
+      "name": "Django Weblog",
+      "url": "https://www.djangoproject.com/weblog/",
+      "description": "Django development and framework releases.",
+      "summary": "Django Weblog collects written articles on Django development and framework releases. The archive includes discussions of technical release notes and community write-ups that explain how the framework changes.",
+      "price": "free"
+    },
+    {
+      "name": "Pandas Blog",
+      "url": "https://pandas.pydata.org/community/blog/",
+      "description": "Pandas development and data processing.",
+      "summary": "Pandas Blog collects written articles on pandas development and data processing. The archive includes discussions of how changes to data types and library internals affect analysis code.",
+      "price": "free"
+    },
+    {
+      "name": "Jupyter Blog",
+      "url": "https://blog.jupyter.org/",
+      "description": "Jupyter and interactive computing.",
+      "summary": "The articles at Jupyter Blog explore Jupyter and interactive computing. Read the posts to learn about engineering reports on notebook tools, extensions and scientific workflows.",
+      "price": "free"
+    },
+    {
+      "name": "Scientific Python Blog",
+      "url": "https://blog.scientific-python.org/",
+      "description": "Scientific Python libraries and infrastructure.",
+      "summary": "Browse Scientific Python Blog for articles about scientific Python libraries and infrastructure. Its posts cover community writings on maintaining the ecosystem and sharing reproducible computations.",
+      "price": "free"
+    },
+    {
+      "name": "Zephyr Project Blog",
+      "url": "https://www.zephyrproject.org/blog/",
+      "description": "Real-time operating systems and the Zephyr ecosystem.",
+      "summary": "The articles at Zephyr Project Blog explore real-time operating systems and the Zephyr ecosystem. Read the posts to learn about technical articles on drivers, connectivity and developing embedded applications.",
+      "price": "free"
+    },
+    {
+      "name": "CHIPS Alliance Blog",
+      "url": "https://www.chipsalliance.org/news/",
+      "description": "Open hardware tooling and silicon design.",
+      "summary": "CHIPS Alliance Blog collects written articles on open hardware tooling and silicon design. The archive includes discussions of explanations and project reports about hardware description and verification tools.",
+      "price": "free"
+    },
+    {
+      "name": "RISC-V International Blog",
+      "url": "https://riscv.org/blog/",
+      "description": "RISC-V and open instruction-set development.",
+      "summary": "Browse RISC-V International Blog for articles about RISC-V and open instruction-set development. Its posts cover written updates on specifications, implementations and uses for the architecture.",
+      "price": "free"
+    },
+    {
+      "name": "Kitware Blog",
+      "url": "https://www.kitware.com/blog/",
+      "description": "Visualization, scientific software and build systems.",
+      "summary": "Kitware Blog collects written articles on visualization, scientific software and build systems. The archive includes discussions of technical posts on open-source tools used for data analysis and software engineering.",
+      "price": "free"
+    },
+    {
+      "name": "GNOME Shell Blog",
+      "url": "https://blogs.gnome.org/shell-dev/",
+      "description": "GNOME Shell and the Mutter compositor.",
+      "summary": "GNOME Shell Blog collects written articles on GNOME Shell and the Mutter compositor. The archive includes discussions of engineering updates on interaction, rendering and desktop infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Bits from Debian",
+      "url": "https://bits.debian.org/",
+      "description": "Debian packaging and distribution maintenance.",
+      "summary": "Bits from Debian collects written articles on Debian packaging and distribution maintenance. The archive includes discussions of firsthand notes about platform changes and project infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Haiku Blog",
+      "url": "https://www.haiku-os.org/blog/",
+      "description": "Haiku operating system development.",
+      "summary": "Haiku Blog collects written articles on Haiku operating system development. The archive includes discussions of developer reports about drivers, application support and the platform's BeOS heritage.",
+      "price": "free"
+    },
+    {
+      "name": "Redox OS News",
+      "url": "https://www.redox-os.org/news/",
+      "description": "Redox and Rust operating system development.",
+      "summary": "Redox OS News is an archive of technical writing on Redox and Rust operating system development. Use the collection to investigate written progress reports on drivers, userspace and the microkernel.",
+      "price": "free"
+    },
+    {
+      "name": "CNCF Blog",
+      "url": "https://www.cncf.io/blog/",
+      "description": "Cloud-native systems and Kubernetes tooling.",
+      "summary": "CNCF Blog is an archive of technical writing on cloud-native systems and Kubernetes tooling. Use the collection to investigate written case studies and technical updates on managing container-based infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "OpenTelemetry Blog",
+      "url": "https://opentelemetry.io/blog/",
+      "description": "Instrumentation and OpenTelemetry.",
+      "summary": "The articles at OpenTelemetry Blog explore instrumentation and OpenTelemetry. Read the posts to learn about how traces, metrics and logs are gathered and exchanged across services.",
+      "price": "free"
+    },
+    {
+      "name": "Prometheus Blog",
+      "url": "https://prometheus.io/blog/",
+      "description": "Prometheus and systems monitoring.",
+      "summary": "Prometheus Blog collects written articles on Prometheus and systems monitoring. The archive includes discussions of engineering explanations about time-series storage, querying and alerting.",
+      "price": "free"
+    },
+    {
+      "name": "OpenFeature Blog",
+      "url": "https://openfeature.dev/blog/",
+      "description": "Feature flag standards and OpenFeature.",
+      "summary": "OpenFeature Blog is an archive of technical writing on feature flag standards and OpenFeature. Use the collection to investigate how provider integration and evaluation practices shape feature delivery.",
+      "price": "free"
+    },
+    {
+      "name": "Flux Blog",
+      "url": "https://fluxcd.io/blog/",
+      "description": "Flux and GitOps infrastructure.",
+      "summary": "The articles at Flux Blog explore Flux and GitOps infrastructure. Read the posts to learn about articles explaining reconciliation and configuration for multi-service deployments.",
+      "price": "free"
+    },
+    {
+      "name": "Tekton Blog",
+      "url": "https://tekton.dev/blog/",
+      "description": "Tekton and Kubernetes-native pipelines.",
+      "summary": "Browse Tekton Blog for articles about Tekton and Kubernetes-native pipelines. Its posts cover notes and technical posts about portable build and delivery workflows.",
+      "price": "free"
+    },
+    {
+      "name": "Helm Blog",
+      "url": "https://helm.sh/blog/",
+      "description": "Helm and packaging Kubernetes applications.",
+      "summary": "Helm Blog is an archive of technical writing on Helm and packaging Kubernetes applications. Use the collection to investigate articles on chart design, updates and release management.",
+      "price": "free"
+    },
+    {
+      "name": "Kubeflow Blog",
+      "url": "https://blog.kubeflow.org/",
+      "description": "Machine learning infrastructure on Kubernetes.",
+      "summary": "The articles at Kubeflow Blog explore machine learning infrastructure on Kubernetes. Read the posts to learn about written project updates about Kubeflow pipelines and other tools for model workflows.",
+      "price": "free"
+    },
+    {
+      "name": "Istio Blog",
+      "url": "https://istio.io/latest/blog/",
+      "description": "Istio and service mesh engineering.",
+      "summary": "Istio Blog collects written articles on Istio and service mesh engineering. The archive includes discussions of how proxies, traffic rules and telemetry shape communication between services.",
+      "price": "free"
+    },
+    {
+      "name": "Linkerd Blog",
+      "url": "https://linkerd.io/blog/",
+      "description": "Linkerd and service mesh operations.",
+      "summary": "Linkerd Blog is an archive of technical writing on Linkerd and service mesh operations. Use the collection to investigate examples of latency, routing, retries and other concerns in service-to-service communication.",
+      "price": "free"
+    },
+    {
+      "name": "Isovalent Blog",
+      "url": "https://isovalent.com/blog/",
+      "description": "EBPF networking and observability.",
+      "summary": "Isovalent Blog collects written articles on eBPF networking and observability. The archive includes discussions of engineering articles about how kernel instrumentation supports networks and policies.",
+      "price": "free"
+    },
+    {
+      "name": "gVisor Blog",
+      "url": "https://gvisor.dev/blog/",
+      "description": "GVisor and container isolation.",
+      "summary": "Browse gVisor Blog for articles about gVisor and container isolation. Its posts cover how a userspace kernel implements and tests the infrastructure that runs container workloads.",
+      "price": "free"
+    },
+    {
+      "name": "Podman Blog",
+      "url": "https://podman.io/blogs",
+      "description": "Containers and the Podman ecosystem.",
+      "summary": "Podman Blog collects written articles on containers and the Podman ecosystem. The archive includes discussions of technical posts that explain container workflows, releases and the handling of images.",
+      "price": "free"
+    },
+    {
+      "name": "Mirantis Blog",
+      "url": "https://www.mirantis.com/blog/",
+      "description": "Kubernetes, Docker and cloud operations.",
+      "summary": "The articles at Mirantis Blog explore Kubernetes, Docker and cloud operations. Read the posts to learn about technical explanations of how to deploy and operate container infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "OpenStack Blog",
+      "url": "https://www.openstack.org/blog/",
+      "description": "OpenStack and infrastructure as a service.",
+      "summary": "OpenStack Blog is an archive of technical writing on OpenStack and infrastructure as a service. Use the collection to investigate community articles on releases, components and running cloud infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "IETF Blog",
+      "url": "https://www.ietf.org/blog/",
+      "description": "Internet standards and the IETF process.",
+      "summary": "Browse IETF Blog for articles about internet standards and the IETF process. Its posts cover written explanations of protocol work, interoperability and how standards get made.",
+      "price": "free"
+    },
+    {
+      "name": "Internet Society Blog",
+      "url": "https://www.internetsociety.org/blog/",
+      "description": "Internet infrastructure, policy and deployment.",
+      "summary": "Internet Society Blog is an archive of technical writing on internet infrastructure, policy and deployment. Use the collection to investigate case studies and articles about connectivity, routing and operating the open internet.",
+      "price": "free"
+    },
+    {
+      "name": "Wikimedia Tech Blog",
+      "url": "https://diff.wikimedia.org/",
+      "description": "Wikimedia platform engineering.",
+      "summary": "Wikimedia Tech Blog is an archive of technical writing on Wikimedia platform engineering. Use the collection to investigate how the infrastructure behind Wikipedia and its sister projects evolves.",
+      "price": "free"
+    },
+    {
+      "name": "Internet Engineering Notes",
+      "url": "https://blog.apnic.net/category/tech-matters/",
+      "description": "Internet operations and protocol deployment.",
+      "summary": "Internet Engineering Notes collects written articles on internet operations and protocol deployment. The archive includes discussions of observations and measurements on routing, DNS and the evolution of core protocols.",
+      "price": "free"
+    },
+    {
+      "name": "ARIN Blog",
+      "url": "https://www.arin.net/blog/",
+      "description": "IP address allocation and network operations.",
+      "summary": "Browse ARIN Blog for articles about IP address allocation and network operations. Its posts cover articles explaining IPv6 deployment, registry services and routing infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "LACNIC Blog",
+      "url": "https://blog.lacnic.net/en/",
+      "description": "Internet infrastructure in Latin America and the Caribbean.",
+      "summary": "The articles at LACNIC Blog explore internet infrastructure in Latin America and the Caribbean. Read the posts to learn about examples and reports on routing, IPv6, DNS and network measurement.",
+      "price": "free"
+    },
+    {
+      "name": "NLnet Labs Blog",
+      "url": "https://blog.nlnetlabs.nl/",
+      "description": "DNS infrastructure and internet routing.",
+      "summary": "NLnet Labs Blog collects written articles on DNS infrastructure and internet routing. The archive includes discussions of engineering notes on open-source implementations and operational practices.",
+      "price": "free"
+    },
+    {
+      "name": "Network to Code Blog",
+      "url": "https://networktocode.com/blog/",
+      "description": "Network automation and infrastructure as code.",
+      "summary": "Network to Code Blog collects written articles on network automation and infrastructure as code. The archive includes discussions of how teams model network data, test configuration and automate across vendors.",
+      "price": "free"
+    },
+    {
+      "name": "Noction Blog",
+      "url": "https://www.noction.com/blog",
+      "description": "BGP routing and network operations.",
+      "summary": "Noction Blog is an archive of technical writing on BGP routing and network operations. Use the collection to investigate practical examples of interpreting routes and diagnosing changes in network paths.",
+      "price": "free"
+    },
+    {
+      "name": "Artsy Engineering Blog",
+      "url": "https://artsy.github.io/",
+      "description": "Web applications and the engineering of online marketplaces.",
+      "summary": "Browse Artsy Engineering Blog for articles about web applications and the engineering of online marketplaces. Its posts cover how a product team works across APIs, mobile apps and delivery infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Bandcamp Tech",
+      "url": "https://bandcamptech.wordpress.com/",
+      "description": "Site operations and application engineering.",
+      "summary": "The articles at Bandcamp Tech explore site operations and application engineering. Read the posts to learn about incident and infrastructure notes from the team behind a music marketplace.",
+      "price": "free"
+    },
+    {
+      "name": "Code Flickr",
+      "url": "https://code.flickr.net/",
+      "description": "Photo application engineering and open-source work.",
+      "summary": "Code Flickr is an archive of technical writing on photo application engineering and open-source work. Use the collection to investigate historical developer notes on operating and extending an image-sharing service.",
+      "price": "free"
+    },
+    {
+      "name": "Galois Blog",
+      "url": "https://www.galois.com/blog",
+      "description": "Formal methods and dependable software.",
+      "summary": "Browse Galois Blog for articles about formal methods and dependable software. Its posts cover written examples of verification and engineering approaches to high-assurance systems.",
+      "price": "free"
+    },
+    {
+      "name": "GitHub Engineering Archive",
+      "url": "https://githubengineering.com/",
+      "description": "Search infrastructure and the operation of a hosted code platform.",
+      "summary": "GitHub Engineering Archive collects written articles on search infrastructure and the operation of a hosted code platform. The archive includes discussions of historical accounts of operating data services and improving development infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Heroku Engineering Blog",
+      "url": "https://www.heroku.com/blog/category/engineering/",
+      "description": "Application hosting and platform engineering.",
+      "summary": "Browse Heroku Engineering Blog for articles about application hosting and platform engineering. Its posts cover technical articles about deploys, runtime behavior and operating applications.",
+      "price": "free"
+    },
+    {
+      "name": "Indeed Engineering Blog",
+      "url": "https://engineering.indeedblog.com/blog/",
+      "description": "Search, data infrastructure and product engineering.",
+      "summary": "Indeed Engineering Blog is an archive of technical writing on search, data infrastructure and product engineering. Use the collection to investigate write-ups on evaluating systems, building services and making operational decisions.",
+      "price": "free"
+    },
+    {
+      "name": "Riot Games Tech Blog",
+      "url": "https://www.riotgames.com/en/news?q=tech%20blog",
+      "description": "Game infrastructure, networking and client engineering.",
+      "summary": "Riot Games Tech Blog is an archive of technical writing on game infrastructure, networking and client engineering. Use the collection to investigate technical write-ups on how game systems run, communicate and evolve.",
+      "price": "free"
+    },
+    {
+      "name": "SoundCloud Backstage Blog",
+      "url": "https://developers.soundcloud.com/blog/",
+      "description": "Media infrastructure and software engineering.",
+      "summary": "Browse SoundCloud Backstage Blog for articles about media infrastructure and software engineering. Its posts cover how a streaming product's teams design APIs, manage data and operate services.",
+      "price": "free"
+    },
+    {
+      "name": "thoughtbot Giant Robots",
+      "url": "https://thoughtbot.com/blog",
+      "description": "Web application engineering and software practice.",
+      "summary": "Browse thoughtbot Giant Robots for articles about web application engineering and software practice. Its posts cover walkthroughs covering Ruby, front-end code, testing and team practices.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Edge Blog",
+      "url": "https://blogs.windows.com/msedgedev/",
+      "description": "Browser features, developer tools and web compatibility.",
+      "summary": "Microsoft Edge Blog collects written articles on browser features, developer tools and web compatibility. The archive includes discussions of technical posts about changes to the Chromium-based browser and web platform.",
+      "price": "free"
+    },
+    {
+      "name": "RocksDB Blog",
+      "url": "https://rocksdb.org/blog/",
+      "description": "Embedded storage and high-performance key-value databases.",
+      "summary": "RocksDB Blog collects written articles on embedded storage and high-performance key-value databases. The archive includes discussions of implementation write-ups about compaction, caching and storage engine I/O.",
+      "price": "free"
+    },
+    {
+      "name": "Igalia Planet",
+      "url": "https://planet.igalia.com/",
+      "description": "Browser engineering and open-source systems.",
+      "summary": "The articles at Igalia Planet explore browser engineering and open-source systems. Read the posts to learn about developer accounts of implementing and maintaining web standards and graphics infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Mozilla Add-ons Community Blog",
+      "url": "https://blog.mozilla.org/addons/",
+      "description": "Browser extension development and maintenance.",
+      "summary": "The articles at Mozilla Add-ons Community Blog explore browser extension development and maintenance. Read the posts to learn about written guidance on how extension APIs, reviews and compatibility evolve.",
+      "price": "free"
+    },
+    {
+      "name": "Arduino Blog",
+      "url": "https://blog.arduino.cc/",
+      "description": "Microcontrollers and practical embedded development.",
+      "summary": "Arduino Blog collects written articles on microcontrollers and practical embedded development. The archive includes discussions of written project accounts that show how sensors, firmware and external components work together.",
+      "price": "free"
+    },
+    {
+      "name": "Fedora Community Blog",
+      "url": "https://communityblog.fedoraproject.org/",
+      "description": "The Fedora software distribution and contributor infrastructure.",
+      "summary": "Fedora Community Blog is an archive of technical writing on the Fedora software distribution and contributor infrastructure. Use the collection to investigate project reports on packaging, testing and coordinating releases.",
+      "price": "free"
+    },
+    {
+      "name": "Open Data Institute Blog",
+      "url": "https://theodi.org/news-and-events/blog/",
+      "description": "Open data practices and data infrastructure.",
+      "summary": "Open Data Institute Blog collects written articles on open data practices and data infrastructure. The archive includes discussions of case studies about data quality, publishing and how datasets can serve different communities.",
+      "price": "free"
+    },
+    {
+      "name": "Arkency Blog",
+      "url": "https://blog.arkency.com/",
+      "description": "Ruby, Rails and event-driven systems.",
+      "summary": "Arkency Blog collects written articles on Ruby, Rails and event-driven systems. The archive includes discussions of written examples of domain modeling, refactoring and keeping application code maintainable.",
+      "price": "free"
+    },
+    {
+      "name": "Bazaarvoice Engineering Blog",
+      "url": "https://blog.developer.bazaarvoice.com/",
+      "description": "Search, cloud infrastructure and software development.",
+      "summary": "Browse Bazaarvoice Engineering Blog for articles about search, cloud infrastructure and software development. Its posts cover technical reports on engineering and operating services for handling large sets of product content.",
+      "price": "free"
+    },
+    {
+      "name": "Booking.com Tech Blog",
+      "url": "https://blog.booking.com/",
+      "description": "Application engineering, data and infrastructure.",
+      "summary": "Booking.com Tech Blog collects written articles on application engineering, data and infrastructure. The archive includes discussions of case studies covering software delivery, large-scale experiments and running product services.",
+      "price": "free"
+    },
+    {
+      "name": "GameChanger Tech Blog",
+      "url": "https://tech.gc.com/",
+      "description": "Mobile applications and application infrastructure.",
+      "summary": "GameChanger Tech Blog is an archive of technical writing on mobile applications and application infrastructure. Use the collection to investigate firsthand engineering articles from a product that records and shares sports data.",
+      "price": "free"
+    },
+    {
+      "name": "Engineering Effectiveness at Mozilla",
+      "url": "https://planet.mozilla.org/ateam/",
+      "description": "Software testing and developer infrastructure.",
+      "summary": "Browse Engineering Effectiveness at Mozilla for articles about software testing and developer infrastructure. Its posts cover historical engineering notes on automation and the tools used to validate Firefox builds.",
+      "price": "free"
+    },
+    {
+      "name": "Stitch Fix Multithreaded",
+      "url": "https://multithreaded.stitchfix.com/blog/",
+      "description": "Applied statistics, data platforms and software engineering.",
+      "summary": "Browse Stitch Fix Multithreaded for articles about applied statistics, data platforms and software engineering. Its posts cover firsthand technical writing on systems that combine algorithmic and human decisions.",
+      "price": "free"
+    },
+    {
+      "name": "Vinted Engineering Blog",
+      "url": "https://vinted.engineering/",
+      "description": "Marketplace engineering and software infrastructure.",
+      "summary": "Vinted Engineering Blog is an archive of technical writing on marketplace engineering and software infrastructure. Use the collection to investigate operational reports on running services, handling workloads and improving developer tools.",
+      "price": "free"
     }
   ]
 }

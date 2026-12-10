@@ -6,10 +6,19 @@
     "4clojure.oxal.org": "4bbd757eff11ca759a67",
     "ably.com": "560bedd19061b608bfc0",
     "about.gitlab.com": "54aa8dc5d7c9f3e0d7e7",
+    "academiansedu.org": "78dda5aaed59fa246432",
     "aclanthology.org": "864b29ad8a4acaa2e04e",
     "acloudguru.com": "bbb915c0b37011823bd2",
     "acm.timus.ru": "09632e910720deb1d143",
+    "addyosmani.com": "c2fa11f835712f7983d2",
+    "adrianroselli.com": "f5a36892b5125cd0d80b",
+    "advancedweb.hu": "129e813844cf6b48ae95",
     "adventofcode.com": "4353f3f0d1a669d017b1",
+    "aerotwist.com": "0d5c38b01534b5d981dd",
+    "ai.stanford.edu": "5b1e95a571029ff96c3e",
+    "airbyte.com": "5bd4e617b5ff78692c9b",
+    "airflow.apache.org": "7c1ccbc69fa75839031f",
+    "ajis.aaisnet.org": "53ecd2e49bb1df7ed9e4",
     "akopslabs.com": "5e0afcaec833dcc1823b",
     "algo.monster": "0b2b401f6b750bab05c8",
     "algocademy.com": "296b88d1f71f6696844e",
@@ -20,8 +29,10 @@
     "alistapart.com": "e70f07d83e8978cb935b",
     "aosabook.org": "ca94f7fbb7281c615e40",
     "aphyr.com": "b04e3285104c67bec193",
+    "aras-p.info": "6c4ddf416a87b0ea2999",
     "arcade.makecode.com": "cf632f44420a03c02dc3",
     "arrow.apache.org": "2231d9790c0ba1682edc",
+    "artsy.github.io": "f61a14d661b3add91af5",
     "arxiv.org": "d912162290692e8417a4",
     "astro.build": "bfd1e71ea6a8fc5dbdb2",
     "atcoder.jp": "a24c9996cf8c51555860",
@@ -29,35 +40,71 @@
     "aws.amazon.com": "487e0bf4b0a75b63d12c",
     "azure.microsoft.com": "ebe35566c2bb0b9b5d35",
     "backdoor.sdslabs.co": "3b43f2edd78f5ae85b5d",
+    "bandcamptech.wordpress.com": "522c63b37a6321c349e1",
+    "beam.apache.org": "12490b92ebb1e1fc1e67",
     "beej.us": "9379db5eb46c7f9b3d40",
     "bgplabs.net": "19d9dc1e6fc80586aac5",
     "bigfrontend.dev": "97ea3a65e7eddd7c3216",
+    "bits.debian.org": "8cca713540c122a78e50",
     "blockly.games": "6c203feec6d9f9c19726",
     "blog.acolyer.org": "06b51c8fdc774cc5fa61",
     "blog.apnic.net": "dd8d587ad89ab0d2792b",
+    "blog.arduino.cc": "9573ad50d17e2eae4af9",
+    "blog.arkency.com": "6df9a890abdaab69e36c",
+    "blog.booking.com": "2ad6e6d0554a2494334a",
+    "blog.broulik.de": "c8c6459cc9051ec6cfc5",
+    "blog.carlana.net": "30a5a9c647ab1113d9a5",
     "blog.cloudflare.com": "2743ffca37826ae6d450",
+    "blog.couchdb.org": "522c63b37a6321c349e1",
+    "blog.cryptographyengineering.com": "522c63b37a6321c349e1",
     "blog.dask.org": "06a92b8da8e6f3647880",
+    "blog.developer.bazaarvoice.com": "75ef4025484e4167db58",
     "blog.github.com": "62e1febe5980fd03f333",
+    "blog.gradle.org": "3ce203bbca31814db31b",
+    "blog.ipspace.net": "b528f55bde5544fd807a",
     "blog.janestreet.com": "e881d8edb96474b326bf",
+    "blog.jessfraz.com": "ece69166a22cd4152fe1",
     "blog.jetbrains.com": "1f929541ae3e7afc4685",
+    "blog.joda.org": "858f04ce9c00ee14ba3f",
+    "blog.jooq.org": "6611e8de725fc246b37c",
+    "blog.jupyter.org": "e68c3a7bc501f78d65e1",
+    "blog.kubeflow.org": "d28835ab688d00dc6b8b",
+    "blog.lacnic.net": "45432cbbeb733e82dd7f",
     "blog.llvm.org": "7a7e019deb93bcdabee3",
+    "blog.mozilla.org": "319258ba16a7b82de376",
     "blog.nelhage.com": "1be44f626381dc9768b2",
+    "blog.nlnetlabs.nl": "df1060a6ca63d32f6d2a",
     "blog.postman.com": "bcc2a72ce9ffeb8b76a7",
     "blog.pragmaticengineer.com": "8decc15e2437aec4499c",
     "blog.r-project.org": "b59b1734bc9940f4a1eb",
+    "blog.robertelder.org": "64789dbd6860782bade4",
     "blog.rust-lang.org": "f1c3d0ba9c25ce4a4f99",
+    "blog.scientific-python.org": "abbca54985a7f0b7036f",
     "blog.sentry.io": "1ade4595e2034234873e",
+    "blog.vanillajava.blog": "1f157dc03cbdd60bdaa0",
+    "blogs.gnome.org": "007290b160fe1fb377ad",
+    "blogs.igalia.com": "81d3b16e0ab907fb2134",
+    "blogs.windows.com": "2dcead79b06882e96851",
     "book.systemsapproach.org": "bd300a2ceaea63201735",
     "brilliant.org": "fa022284e0a03b37e9ad",
     "build-your-own.org": "3c35ddfe2e335b1cdb6b",
     "buildkite.com": "ff6d6c1a1582eab77dfe",
     "buildyourownlisp.com": "d0c73d8778921215bbcc",
     "bytebytego.com": "71239f10a371527adef0",
+    "bytecodealliance.org": "9ac240d37e9dc3b49611",
     "bytes.usc.edu": "0a8c154ad9b847d121c7",
     "carpentries-incubator.github.io": "9ea36a0da408d6d163c7",
+    "cassandra.apache.org": "98c95f471ca4a9b606fd",
+    "ceur-ws.org": "817b359625333f7823a1",
+    "cgi.cse.unsw.edu.au": "2836e4f71568ba93ecff",
+    "cgl.ethz.ch": "e7d0539015b8493ded51",
     "checkio.org": "a682144362a289fe56c1",
+    "chenhuijing.com": "9af6a8df9015525be3b5",
     "ciechanow.ski": "21595c23994de3191ede",
+    "ciir.cs.umass.edu": "da18747b34034bf4404c",
     "circleci.com": "82800873d165bbf9cf0e",
+    "circuitcellar.com": "fe3433ead1bec28ac989",
+    "cit.fer.hr": "fa9887576203e150d213",
     "classroom.udacity.com": "2baf2fc9fe06952b0179",
     "clickhouse.com": "59c98ba21b42ede6be77",
     "cloud.google.com": "544961d3012d5d0c89cc",
@@ -91,6 +138,7 @@
     "cognitiveclass.ai": "0fd537c2772fc1345393",
     "collabnix.com": "d153eafd4ef4e72ecd3b",
     "colobot.info": "20fc6668c573da2fac19",
+    "communityblog.fedoraproject.org": "fad40ea61c1d37fa5b3a",
     "composingprograms.com": "ec5e3251616d7fa553b5",
     "computerhistory.org": "81e7bcf14d9deb112ad4",
     "cookbook.learndataengineering.com": "9968b3d56c4ac1d122f6",
@@ -103,6 +151,7 @@
     "cppquiz.org": "2e2d188825e04a1c7d70",
     "crackmes.one": "fab47efacc6122246673",
     "craftinginterpreters.com": "675841a0db6dddc67513",
+    "cratedb.com": "6f662fb2f06e1eb6ad84",
     "cryptohack.org": "e8cce1cef5e9412dacbb",
     "cs.brown.edu": "67fd5ef6cb9b5524f1af",
     "cs.uwaterloo.ca": "bee86ed33bbb25a88967",
@@ -122,8 +171,11 @@
     "csci1570.github.io": "284a541a1b02f277e274",
     "cscircles.cemc.uwaterloo.ca": "e475d992b5f261e78cb4",
     "cseweb.ucsd.edu": "0d83e9081c15f0fa1494",
+    "csimq-journals.rtu.lv": "11500229f6e94b1e6b59",
+    "csmm.wat.edu.pl": "e70fda6f8ca1867563e9",
     "csplusplus.com": "b05e455a24d5d1305b3b",
     "css-for-js.dev": "ce23db8c046a6040f1a0",
+    "css-irl.info": "ba8211a0db5e543052ba",
     "css-tricks.com": "d210d79e79ca22354707",
     "cssbattle.dev": "63789030c511c4849956",
     "cssgridgarden.com": "7d4a21f816aa52c8a754",
@@ -133,18 +185,23 @@
     "ctftime.org": "06524d6f236b82ee532d",
     "cyberdefenders.org": "06fb1e4b596a540edb92",
     "d2l.ai": "02f8e8a8287a9e5881c9",
+    "dagster.io": "1a153c31a980c4679133",
     "dailycodingproblem.com": "c746f7593528a9287ba6",
     "daniel.haxx.se": "1e3c72906729a5daf53a",
     "danielyxie.github.io": "7f8d3133de428ec54ef4",
     "dash.harvard.edu": "968df0ce220522944c49",
+    "dashbit.co": "2c9586c70be620fa56d9",
     "datacarpentry.github.io": "98cfd7041b0f6090bc2e",
+    "datafusion.apache.org": "8306a4c4e2713429b945",
     "dataintensive.net": "bfef70fa49a9ec0d9c76",
     "datalemur.com": "0879bc5e6b90bef12a04",
+    "dave.cheney.net": "ed05c1eb7618a316e3dc",
     "dbschema.com": "f7f46e8724252fa6f934",
     "dcos.io": "4836081e850b4e0f108a",
     "deepmind.google": "4c77ad74f777e466026a",
     "deliveroo.engineering": "fe70f011d64a3b314ea7",
     "deno.com": "1b008299f1b6409d8c48",
+    "dergipark.org.tr": "5b0c2efa2431ab24b76f",
     "dev.to": "c724ddc221e74c8cc7e2",
     "devblogs.microsoft.com": "481b0382b00070ff0300",
     "devchallenges.io": "648a1ced1e340ce9ba60",
@@ -159,8 +216,11 @@
     "developerquiz.org": "4778cb5f8250697118ee",
     "developers.google.com": "a4575eafabd2d7870061",
     "developers.redhat.com": "986739986f6875fec36e",
+    "developers.soundcloud.com": "54001b4eb7f49a4c75bd",
+    "diff.wikimedia.org": "012466850ae694615ad6",
     "digitalcommons.kennesaw.edu": "f60ef157b322d8306c97",
     "diglib.eg.org": "fe3999f63df94678ae7f",
+    "disco.ethz.ch": "a44bde08f839d634eea4",
     "distill.pub": "5e223dc033708ca52522",
     "doc.rust-lang.org": "6fd4273938001f4899a4",
     "docker-curriculum.com": "d5759a5d59ef7aac4b62",
@@ -168,13 +228,20 @@
     "docs.aws.amazon.com": "c32fc155457d591d4028",
     "docs.docker.com": "e1cf7642e75e390d8b36",
     "docs.godotengine.org": "2c3c5184c2d587207bf6",
+    "drewdevault.com": "0de506ab98cf830e1f1d",
     "dribbble.com": "de1003900c83b8606b8a",
     "dropbox.tech": "87665f7db4102d9d2336",
     "drops.dagstuhl.de": "95dce58cd59bd7ff5383",
     "drum.lib.umd.edu": "442572ed97bd040d8688",
+    "dslab.epfl.ch": "7bbbaf68db4a06aeb0f8",
     "dspace.library.uu.nl": "d534cd5f42d683c50a28",
     "dspace.mit.edu": "90cf7d8010b5c913527b",
+    "dxsrc.org": "e848c11b78ef273f2873",
+    "e-journal.hamzanwadi.ac.id": "53ecd2e49bb1df7ed9e4",
+    "e-journals.ku.lt": "b58980d9d1fd9372e69d",
+    "e-jurnal.lppmunsera.org": "53ecd2e49bb1df7ed9e4",
     "e-maxx.ru": "792146ce27cb65c55b52",
+    "e.publication.diskoplampung.com": "b655863b898b1ae100c1",
     "echoctf.red": "03a7aa2fe1f462fef4b1",
     "ecommons.cornell.edu": "17d6f5b3aa545c5669ce",
     "edabit.com": "3804e465b47174fe5a26",
@@ -182,19 +249,32 @@
     "eecs189.org": "529baf729509695e955d",
     "eecs280.org": "53d45596c9486f83b395",
     "egghead.io": "b4fa6c0abd781a40131a",
+    "ejournal.instiki.ac.id": "7648625f5041e6f1c59b",
+    "ejournal.pnc.ac.id": "53ecd2e49bb1df7ed9e4",
+    "ejournal.uin-suka.ac.id": "dde333b25a131e0d8e0f",
+    "ejournal.uinbukittinggi.ac.id": "ab0e804ca5aaef84a291",
+    "ejournal.uinsaizu.ac.id": "1f942a047949212449b3",
+    "ejournals.itda.ac.id": "c367eaf46c5d5e0193cf",
+    "ejurnal.snn-media.com": "c458b9ecd1645d226651",
     "eksworkshop.com": "f4c9327d63a7ce1f22e0",
     "eli.thegreenplace.net": "ae3b1b0ccfd56c955735",
+    "elixir-lang.org": "5c300f037abfb5ff3608",
     "elmprogramming.com": "651af43348a87a274d28",
     "eloquentjavascript.net": "2e0191fdbd93e3aaccab",
+    "eltikom.poliban.ac.id": "53ecd2e49bb1df7ed9e4",
+    "embeddedartistry.com": "6172a84d95984f8b4644",
+    "ems.press": "16b8c40d70e11a42a22b",
     "en.wikibooks.org": "9d1c276321edc3c86aa3",
     "engineering.atspotify.com": "116cee92f37432416f85",
     "engineering.fb.com": "08c8b5f14ad23bb0e328",
     "engineering.grab.com": "ad5f077e7798b2189a86",
+    "engineering.indeedblog.com": "08ffc2df1cdd7af6a7a9",
     "engineering.linecorp.com": "12a29ae556c8f0d9d968",
     "engineering.salesforce.com": "d61c082cd9e4ed48077e",
     "engineering.zalando.com": "cc1c5223399a4da865d8",
     "engineeringblog.yelp.com": "1a974ba6c22905e719eb",
     "entcs.org": "8e7d7fc6f10a52f7ea1b",
+    "ericlippert.com": "522c63b37a6321c349e1",
     "ershovcomputer.ru": "2bfaf020679ce416b8a6",
     "evilmartians.com": "10df36eeaf4c8d3e8547",
     "exams.logicwiz.ai": "230247f55819184be316",
@@ -209,8 +289,12 @@
     "fireship.io": "e6d3775898d5cb9efcad",
     "flatironschool.com": "40a12bd0ab3b791d967f",
     "flexboxfroggy.com": "56063387379cf8587936",
+    "flink.apache.org": "b27155f39a35c1410794",
     "flukeout.github.io": "59c59fdd81377256e4a9",
+    "fluxcd.io": "4d4b1d76d8b03b60f094",
     "fly.io": "b79a6b3f14d88a8d2d67",
+    "foojay.io": "70de5289f13064d47688",
+    "freebsdfoundation.org": "8fc80585022f13b04081",
     "frontendatlas.com": "3474fff18402b7040ad8",
     "frontendmasters.com": "0ffcd4c71d5b1d4c2346",
     "fullstackdeeplearning.com": "a9dd7bbe77b30f8d437a",
@@ -219,38 +303,62 @@
     "ga.co": "168209c69e2abae9f56d",
     "gaia.cs.umass.edu": "9505bda2fa555249db1d",
     "gamemaker.io": "e2ebebf95ae71284e8c4",
+    "gcc.episciences.org": "c01a2e5c274df5aa6c5a",
     "ginandjuice.shop": "d14891a8462f05350ff8",
     "gitexercises.fracz.com": "5281bde47fac488a53b8",
+    "githubengineering.com": "8c1f92cd2a803ca42345",
     "go.dev": "9951b5ebad512058482e",
     "gobyexample.com": "1d63df8bf4d3611ae65f",
     "google-gruyere.appspot.com": "261b5ad8f88002107acf",
     "google.github.io": "11507974e27909997294",
     "gophercises.com": "c05fede647dee97981e8",
+    "gpuopen.com": "8ee95a013349e00c92c9",
     "grafana.com": "e8ab4e74f214508daa77",
+    "grafbase.com": "a255e45584151beb25cc",
+    "graphql.org": "8523bf5a0dea44ddeb54",
     "groups.seas.harvard.edu": "fa5c3de4dfb2992232d4",
     "guides.rubyonrails.org": "3580ea5d991345e95288",
     "guyinatuxedo.github.io": "6fd4273938001f4899a4",
+    "gvisor.dev": "54fc59ae5f47225e0d75",
     "hacking-lab.com": "9ff434390246dbba5e4b",
     "hackr.io": "d49364489bb223fd0f28",
     "hacks.mozilla.org": "951d18d71fdef28ab7e7",
     "hacktoberfest.com": "121bf5eb8fc56ff6b1bf",
     "hackxor.net": "62e19b26ca85a2b2db19",
+    "hait.od.ua": "2233d013ca0718cb7ee4",
     "hal.science": "b0e949add14ae1dc89fa",
     "haskell.mooc.fi": "248d53df3155f6db2228",
     "hci.stanford.edu": "6e94c949f34fca904849",
+    "helm.sh": "579a52c17aec4fc486bc",
+    "henrikwarne.com": "522c63b37a6321c349e1",
     "highscalability.com": "5392e8e00f7b717f98ea",
+    "homes.cs.washington.edu": "2e72566cf308aa374b89",
     "hpc-carpentry.github.io": "d01472dcf42a31b072b6",
     "huggingface.co": "dfb7567fa7f2d48b644a",
     "huyenchip.com": "389dd94c246cadf34b57",
     "hyperskill.org": "efe51de7a9f28420d7de",
+    "iceberg.apache.org": "0481d0bae1148b644bd7",
+    "ics.uci.edu": "cd2a7950cccf22a42481",
+    "ictactjournals.in": "30d0de175f333608f9bc",
+    "idea.popcount.org": "2be5f58eb38b25dcd7bd",
+    "ijaimlds.com": "de6a178ab1f66697ce2a",
+    "ijain.org": "af64e4d1ce814d860893",
     "ijcai.org": "1626576d31777f27e445",
+    "ijeee.edu.iq": "27586f206b2486160fa1",
+    "ijict.edu.iq": "ad1a708e4b8e9a1e26a0",
+    "ijvr.eu": "53ecd2e49bb1df7ed9e4",
     "imaginaryctf.org": "3794f72912f262bac019",
     "increment.com": "0f97f501a0acb87e0746",
     "ine.com": "cfb1095d6a7f050340e4",
+    "infedu.vu.lt": "b58980d9d1fd9372e69d",
     "inferentialthinking.com": "1677974ec11dbe57e127",
     "infoscience.epfl.ch": "e3e565ac3dabcf163c11",
+    "infrequently.org": "a746501a955bc484d9fd",
+    "injoit.org": "53ecd2e49bb1df7ed9e4",
     "inria.hal.science": "b0e949add14ae1dc89fa",
+    "inside.java": "0623e1430d7395c2139b",
     "inst.eecs.berkeley.edu": "0b678ad2eb9a4e384d29",
+    "interrupt.memfault.com": "44a724c7006f72db345c",
     "interviewcamp.io": "32cf8664941b66233663",
     "interviewing.io": "103a368df3650eaebf6f",
     "interviewkickstart.com": "3b6297075980897fbb4a",
@@ -258,26 +366,82 @@
     "inventory.raw.pm": "26b1b2ac2a2bc35c37c3",
     "inventwithpython.com": "9c417907f303c4318e66",
     "io.netgarage.org": "766741f2b570b0498f6f",
+    "iopscience.iop.org": "7a3cae6c0828170fd991",
+    "ishadeed.com": "7a856359536a0a1718f3",
+    "isovalent.com": "60a70495980bf0f01a66",
+    "istio.io": "65eefa030444f5a1ee0e",
     "itdrills.com": "b080dfd013dea600e26f",
     "itsfoss.com": "aa874969b2961961fe1d",
+    "ixdea.org": "ae16a2e2d9e7a8f54e49",
+    "jad.shahroodut.ac.ir": "40781bbeecf30adbbf13",
     "jair.org": "bcbf6d18db87023f49fd",
+    "jaketrent.com": "192bc765a44774eb3df9",
     "javascript30.com": "168d65dc3456ad206fb3",
+    "jbdai.org": "53ecd2e49bb1df7ed9e4",
     "jcoms.fesb.unist.hr": "b148cee66ac06a2b5ad0",
+    "jdmdh.episciences.org": "c01a2e5c274df5aa6c5a",
+    "jecei.sru.ac.ir": "09814b9201e224cd797d",
+    "jelv.is": "2de80d6ea9cada63ac59",
+    "jgaa.info": "53ecd2e49bb1df7ed9e4",
+    "jged.uns.ac.rs": "53ecd2e49bb1df7ed9e4",
+    "jifti.upnjatim.ac.id": "53ecd2e49bb1df7ed9e4",
+    "jiki.cs.ui.ac.id": "737506c71c0b96d5e422",
+    "jisads.com": "53ecd2e49bb1df7ed9e4",
+    "jitce.fti.unand.ac.id": "53ecd2e49bb1df7ed9e4",
     "jmlr.org": "961e0d2d8b4766e9a07b",
+    "jncs.alnoor.edu.iq": "035129f1d87330c6ef97",
+    "jocg.org": "53ecd2e49bb1df7ed9e4",
     "johdota.fi": "b6ff39267ccba4598d01",
+    "join.if.uinsgd.ac.id": "53ecd2e49bb1df7ed9e4",
     "josephg.com": "b0895fcabd9ecf17cc1d",
     "joss.theoj.org": "4f3462cb40e622a390c0",
+    "journal-isi.org": "ead39652b3794e630631",
+    "journal.binus.ac.id": "53ecd2e49bb1df7ed9e4",
+    "journal.cisse.info": "c7d8843cb53b52e1cb77",
+    "journal.computationalcommunication.org": "4182454c9aaa8cb38996",
+    "journal.genintelektual.id": "53ecd2e49bb1df7ed9e4",
+    "journal.iberamia.org": "0bba06ec995af36d8cf0",
+    "journal.icter.org": "094ec5be9442320dd24d",
+    "journal.mediadigitalpublikasi.com": "53ecd2e49bb1df7ed9e4",
+    "journal.mostwiedzy.pl": "cc12ee14612811c1cb94",
     "journal.r-project.org": "f4bc5ad296fc5ad4c6c3",
+    "journal.seriousgamessociety.org": "55384131a84f47c164e3",
+    "journal.thamrin.ac.id": "53ecd2e49bb1df7ed9e4",
+    "journal.ubpkarawang.ac.id": "53ecd2e49bb1df7ed9e4",
+    "journal.ugm.ac.id": "ed83c1f7c68a104c168a",
+    "journal.uokufa.edu.iq": "e28e9804316af7036121",
+    "journals-sol.sbc.org.br": "bb81119e67ab3b36f0c7",
+    "journals.adbascientific.com": "6dfd05080b94d776e985",
+    "journals.agh.edu.pl": "53ecd2e49bb1df7ed9e4",
+    "journals.aps.org": "a9c2aa74527050173db8",
+    "journals.mmupress.com": "10f967a2b6d5d75d1f9c",
+    "journals.telkomuniversity.ac.id": "77602225ab293a4fefff",
+    "journals.tubitak.gov.tr": "0a4a438b1e6fd34b2484",
+    "journals.ums.ac.id": "95adfac994edbe8137e9",
+    "journals.vilniustech.lt": "169ab1fa6360eb1644f4",
+    "jscca.uotechnology.edu.iq": "4c978fb46d7a781be949",
+    "jti.aisyahuniversity.ac.id": "b60dbd907fb790e4651a",
+    "jtit.pl": "e5fe50ef8072895d430b",
+    "jurnal.ar-raniry.ac.id": "b3114bcf1fa5942769b1",
+    "jurnal.atmaluhur.ac.id": "53ecd2e49bb1df7ed9e4",
+    "jurnal.iaii.or.id": "a8622532d4b41ce0f3b6",
+    "jurnal.uns.ac.id": "53ecd2e49bb1df7ed9e4",
+    "jurnal.yudharta.ac.id": "ad02d182883d2802278d",
+    "juti.if.its.ac.id": "6b1a976eb77f360c2fb7",
     "jvns.ca": "56a13e606408aa3a9416",
+    "kafka.apache.org": "a4f5b25b1eda4360c491",
     "kidscode.dev": "41c383ac1a5c98c767e3",
     "killer.sh": "09d71896ff15035d12e2",
     "killercoda.com": "19de4df768a267b15c71",
     "kodekloud.com": "74d9321db82a0e1043e2",
     "kube.academy": "e10744142e61bd93c115",
     "kubernetesbyexample.com": "b34ca91184c9a95a4015",
+    "kursorjournal.org": "53ecd2e49bb1df7ed9e4",
     "labex.io": "d85d67d5d3b20eefbc39",
     "labs.ripe.net": "3df0f4e7082e1688120f",
+    "ladybird.org": "a0bedb2855da04afe8d3",
     "landscape.cncf.io": "4d93f57ff1df3c5296e7",
+    "laravel-news.com": "771e4e65c0d6df4d171c",
     "launchschool.com": "402f8d6afc1a6a8acffe",
     "learn-haskell.blog": "6fd4273938001f4899a4",
     "learn-sql-practice.vercel.app": "74002d08318415f8ccde",
@@ -299,6 +463,7 @@
     "lib.jucs.org": "a20a2602c27cc40b238a",
     "lilianweng.github.io": "d92c60298751d9730f63",
     "link.springer.com": "a87850230c6064a10287",
+    "linkerd.io": "e2cfd815fb899101eab9",
     "linuxcommand.org": "96146664f70c50b4a66c",
     "linuxconfig.org": "d004752a60aedb416e19",
     "linuxhandbook.com": "0df2a4813971737bc488",
@@ -307,13 +472,17 @@
     "linuxupskillchallenge.org": "0247b2df8a210ddd3cd3",
     "llwybr.co.uk": "f9e70b65a95faf5ad485",
     "lmcs.episciences.org": "c01a2e5c274df5aa6c5a",
+    "lucumr.pocoo.org": "f8c02bd17b0bce82e709",
     "lwn.net": "7751645ccd129ae2376a",
     "machinelearning.apple.com": "bbb993bc790e2118aba9",
     "madewithml.com": "59d9c6bb168d2b82ea87",
     "mahmoud-teacher.itch.io": "0615854a712775328df1",
     "malwareunicorn.org": "c96644a5332ac34ab2c8",
     "martinfowler.com": "4327d143a9b6eaac3dd7",
+    "maryrosecook.com": "a1ed5b030e691fb9e232",
+    "materialize.com": "d13d4997e56232bdf545",
     "matklad.github.io": "62b626cf1ed22b037c0d",
+    "mattwarren.org": "9eb374824f21b1d856ad",
     "maven.com": "e5e911528f0d61ade31c",
     "mcqguru.com": "428f9f9afe8262769ced",
     "mcqs.dev": "0730aa45a26daab89714",
@@ -321,32 +490,51 @@
     "mediatum.ub.tum.de": "cb57a0a7956b80d25bb2",
     "medium.com": "822fd70c679ae6d1abcd",
     "microcorruption.com": "8f25f28ad6fe4670c72c",
+    "micronaut.io": "604cf797eb8bfecda5fc",
     "microsoft.github.io": "c2b0620699515a682429",
+    "milvus.io": "5786bf98f8308ef63a2e",
     "mimo.org": "f44a910074ddf41e22da",
     "mininet.org": "f260ed521557128cc722",
     "missing.csail.mit.edu": "d963916d5da78ac26dbb",
     "mitchellh.com": "96852861d7895b4ebb0b",
+    "mjoc.uitm.edu.my": "46f6a91cf14584b02657",
     "mlcourse.ai": "b79197026b8aad3d73f7",
     "mlstory.org": "fecd8d6940fbe566115d",
     "mode.com": "223fc4a1520a5292c4d2",
+    "moderncss.dev": "2e76806e6a7f2512257f",
     "monzo.com": "ece1e83aa553165ec2ff",
+    "motherduck.com": "da6a4243a7a6286308b5",
+    "multithreaded.stitchfix.com": "158e6e71ff6772d75fcb",
     "muratbuffalo.blogspot.com": "858f04ce9c00ee14ba3f",
+    "mwsjournal.com": "53ecd2e49bb1df7ed9e4",
     "mystery.knightlab.com": "8171729c2b85883a50c1",
+    "nasu-periodicals.org.ua": "53ecd2e49bb1df7ed9e4",
     "natureofcode.com": "e6122c3896dde048f697",
     "neetcode.io": "4366f7bb79c0f4d428b5",
     "neo4j.com": "946431c31f43c89b0b11",
     "neon.com": "2c6971d839671c4ef5bb",
     "networkdirection.net": "43d3c666b89443b4ff32",
+    "networktocode.com": "ce531697fac37d7acb90",
     "nextjs.org": "b849bbc2ee4788ad37b5",
+    "nickcraver.com": "bd50ab498da520e3c0d8",
     "nil.csail.mit.edu": "2f1ef76c60627931d1c8",
+    "nordicapis.com": "b3acc850982f4ace1369",
     "nptel.ac.in": "5c1623794187c16f2ae3",
+    "nshipster.com": "d90c07816a669af83045",
     "ntrs.nasa.gov": "ef79187465f9c0e948d3",
     "nullprogram.com": "c5e370bb9cb97383aef0",
+    "nvlpubs.nist.gov": "57f03777b1b8c32a498b",
     "ocaml.org": "fec8b00bd51b1533aaea",
     "ocw.mit.edu": "e9a646a1627553e865af",
     "ohmygit.org": "1ad55c6b4833778a88ba",
     "oi-wiki.org": "44ef49ad1ad9f80e99f6",
+    "ojmo.centre-mersenne.org": "a9b04b8476dbb21bf0cb",
     "ojs.aaai.org": "53ecd2e49bb1df7ed9e4",
+    "ojs.cbn.ac.id": "2f13a3fa59930b78e6a0",
+    "ojs.lib.unideb.hu": "66a5849bcd5ed4d566c4",
+    "ojs.trilogi.ac.id": "f9d99f2968a0ba974aa9",
+    "ojs.unitama.ac.id": "75e960800727d640ee2b",
+    "ojs.unud.ac.id": "59d4253bb6a0d818e9f5",
     "olegzemtsov.com": "b68cddad1e859cf6e771",
     "oli.cmu.edu": "61cd726386285f30e102",
     "ombosoft.com": "0ba5bf2787b139f7341d",
@@ -361,11 +549,16 @@
     "openai.com": "8b70367708ab6e0d8ec1",
     "opencourse.inf.ed.ac.uk": "038deab3b48e9903ee80",
     "opendsa-server.cs.vt.edu": "a41235871f065810ef52",
+    "openfeature.dev": "a4b2bb9a7776af9ffeb3",
     "openintro-ims.netlify.app": "7fc1fd56780477ee4138",
     "openlearninglibrary.mit.edu": "2d6cb0e1400962c91e6a",
+    "opensearch.org": "d70477b0dcd2c5a99f1d",
     "opensource.com": "a5bd17074b2829e0438a",
     "openstax.org": "37f535e6fea66d09036a",
+    "opentelemetry.io": "a9b320697fec4fc202e0",
+    "opg.optica.org": "643688842671a1d8a985",
     "ora.ox.ac.uk": "6b0ad8b0c1ab0238bb15",
+    "orion.journals.ac.za": "53ecd2e49bb1df7ed9e4",
     "orlp.net": "1387f4297e409bcc5fb5",
     "os.phil-opp.com": "eb1e4050765992fb527a",
     "osi-model-simulator.roboticela.com": "0f0f1c6b9fb1f431504b",
@@ -373,7 +566,9 @@
     "oyc.yale.edu": "d4e6646cc3361a80e3c7",
     "packet-trainer.com": "89547367a2f816b7ce6a",
     "packetpioneer.com": "7911ce95eed56ea69b05",
+    "packetpushers.net": "82bad300e93656bebbfe",
     "pages.cs.wisc.edu": "4a71de525ba37d60b859",
+    "pandas.pydata.org": "cfcc589e973032307985",
     "papers.nips.cc": "7e3d2f72d4a68e712563",
     "pdos.csail.mit.edu": "890eb2d664a0ceb8c391",
     "peeko.whitebeard.blog": "d4c9bab8bc7a3b5b527c",
@@ -381,22 +576,41 @@
     "pentest-ground.com": "6136d2fff6610a709765",
     "pentesterlab.com": "68f18e7a2ab53947e276",
     "people.cs.umass.edu": "e82b6e8986214b8fb3d2",
+    "people.csail.mit.edu": "72fbaafcffef72c178c6",
+    "periodicos.puc-rio.br": "53ecd2e49bb1df7ed9e4",
     "pgexercises.com": "ea5724a56fe27d37d26b",
+    "ph.pollub.pl": "53ecd2e49bb1df7ed9e4",
+    "ph01.tci-thaijo.org": "53ecd2e49bb1df7ed9e4",
+    "philipwalton.com": "dce76a4948a7084d5578",
+    "piccalil.li": "6f41eed6b489ce25dd0f",
+    "pinot.apache.org": "dc61fccd92269a356b04",
+    "planet.igalia.com": "f9bd19689761d80a9875",
+    "planet.mozilla.org": "951d18d71fdef28ab7e7",
     "planetscale.com": "6749eb300517319a3e0a",
     "play.kotlinlang.org": "9ec38ba7e2a2fd647281",
     "play.simten.dev": "e562c8b2deeeb02db135",
     "playpendium.com": "d73a2b4e3bb020237866",
+    "podman.io": "80e061c31b152eacd987",
+    "ponyfoo.com": "f30267d163088d633c59",
     "portswigger.net": "920491f7810661a01290",
     "postmarkapp.com": "859ceb6d59c48650bef3",
     "practice.geeksforgeeks.org": "9204a6acde613b86cf6b",
     "practisheet.com": "fbbb6a1479a9ea83ab50",
+    "preshing.com": "259736c0e295aaa7f282",
     "proceedings.mlr.press": "15cbd2fd3298b4a240a1",
     "proceedings.scipy.org": "daa5c0406ab5437904b2",
     "programming-26.mooc.fi": "248d53df3155f6db2228",
     "programming-journal.org": "42657245aa40251cc2e8",
     "projecteuler.net": "8f8b78e0da125fe09a7c",
+    "prometheus.io": "d2bb8eb46d93cd6f6127",
+    "protobuf.dev": "a25966a585f7fc1a094b",
     "protohackers.com": "97b5482db8b2f1177b55",
+    "pub.scientificirg.com": "acdc4e3c9740a44ff8dd",
+    "publications.eai.eu": "7b34b6dc95b175781a36",
+    "publications.ri.cmu.edu": "2b0d9f21bcda0fdd8e3c",
     "publications.rwth-aachen.de": "10ebc72214a1c33ac5d5",
+    "publicera.kb.se": "a41dece845a02ceb3058",
+    "pulsar.apache.org": "9296dce0519663c0ab5a",
     "pwnable.kr": "474fb4d012478e93c667",
     "pwnable.tw": "5f6579c3200cad65e09d",
     "pwnable.xyz": "88dfb993bad1817b2338",
@@ -407,14 +621,19 @@
     "pyspark.in": "d944aa0d84ae1528ba78",
     "pythonarena.org": "eb0c28f69462c0556322",
     "pythonprinciples.com": "d56b0ce6da679c0a7726",
+    "pythonspeed.com": "39b90a5e6188259c03ef",
     "pytorch.org": "9c17d270077be0bd1d50",
+    "qdrant.tech": "c12aa4c92660b47b902d",
     "quantum-journal.org": "5156430541a0deea3d60",
+    "quarkus.io": "87c36ed44168f2dd2235",
     "query-u.com": "d75380d1a1205531756f",
     "querydojo.com": "5d55f46373d37b71e372",
+    "questdb.com": "4410dd41669a4bcbe3e6",
     "questions.wizardzines.com": "56a13e606408aa3a9416",
     "quii.gitbook.io": "ab7c477b68173915d2dc",
     "r4ds.hadley.nz": "907949529e0825e6a3fc",
     "rabbithole.you": "10324af58cff0b259c1c",
+    "rachelandrew.co.uk": "fd099af57ef5757bb95c",
     "rafalab.dfci.harvard.edu": "b77a65dc3e0a4a56d44b",
     "randomascii.wordpress.com": "aac5bff8f29bf2cb1167",
     "raytracing.github.io": "80068db9ea33273aff48",
@@ -424,6 +643,7 @@
     "realpython.com": "89b0d8100c4d9a5a785d",
     "realworld.io": "81b9a7b34e84b5b820b6",
     "reeborg.ca": "cf2f6c2f9534fb062d0a",
+    "reference-global.com": "d7217ae9e8b2a6c5e111",
     "regexle.com": "e667d3e018c2de9b8ac7",
     "regexlearn.com": "2136a1533ed59977e320",
     "regexone.com": "1ebd0e290ede3670583a",
@@ -438,31 +658,50 @@
     "research.snap.com": "d45bedb98393f43d587a",
     "research.swtch.com": "52e12009c571654ac4c2",
     "reversing.kr": "64d99c552b418248498f",
+    "revistas.ulasalle.edu.pe": "5e0caf4613c53dcf66f4",
+    "revistas.usal.es": "30cce59dc242f8365830",
     "rigtorp.se": "36b7768133362362b8df",
     "ringzer0team.com": "6f8f73151e21cc8dc4ac",
+    "riscv.org": "56463968550cb3045aeb",
+    "riset.unisma.ac.id": "53ecd2e49bb1df7ed9e4",
+    "rm.reviste.ubbcluj.ro": "8134203d4b0169096b2f",
     "robocode.sourceforge.net": "799cd0f2f94324e49c9b",
+    "rocksdb.org": "25d8f65f6501f2b7f1b5",
     "rosettacode.org": "47d89336d6b2b1089e1f",
     "rstudio-education.github.io": "6d35e12534649fd9a375",
+    "ruslanspivak.com": "9d8621aefe7dfec47b48",
     "rust-book.cs.brown.edu": "6fd4273938001f4899a4",
     "rust-exercises.com": "6fd4273938001f4899a4",
     "rustlings.rust-lang.org": "f2bd7976a6fc7c44ba60",
+    "sacj.org.za": "db5086e700a47d59ff4d",
     "sadservers.com": "543d7831cbc8df3ea7d3",
     "samwho.dev": "11f45f6d8b49e22665cd",
     "schemaverse.com": "84dc370013efef16fa01",
+    "scifiniti.com": "fd9ec18a20e3eb54943c",
+    "scipost.org": "a333274681c59a5aa370",
     "scratch.mit.edu": "fead1df3a345246e8d9d",
     "screeps.com": "ce79e2c89b2b7dec8738",
     "sebastianraschka.com": "7e34d40bf6e1f6a8fbfd",
     "see-algorithms.com": "955920201bbe51b12d11",
     "selectstarsql.com": "3283a22f62226ded342d",
+    "serokell.io": "3ade070d9a953e2cdf90",
+    "servo.org": "13e631c713d949db09a2",
     "shopify.engineering": "8fb9b83d6286f9e5a590",
+    "sigmodrecord.org": "691df29deafd5ada3860",
     "simonwillison.net": "e7ccef0d93b131a1feb2",
+    "sistemasi.ftik.unisi.ac.id": "89696bae74d8e0b1598a",
     "site-ql.com": "9c748981c4f43ae106db",
     "slack.engineering": "c9cac5300f18a0ab7139",
+    "smai-jcm.centre-mersenne.org": "baca29631c763a0f1da0",
+    "snap.stanford.edu": "0cb2314a198653d950be",
+    "software.imdea.org": "bc1ed8aae6ae2f9d1543",
+    "solr.apache.org": "bb7bcc4dbb2d0b572dc9",
     "sourceforge.net": "eb7fe530cb7fe89a3406",
     "sp26.datastructur.es": "1b13efc8e847a477b60a",
     "spectrum.ieee.org": "74b8ab5092602e3849fe",
     "speedql.app": "b10544d8c3bd1e57c4b6",
     "spin.atomicobject.com": "b7159a52e2046222bcc2",
+    "spring.io": "03cfc4daea6f9fe538c7",
     "sql-academy.org": "234b6cfea87566c82508",
     "sql-practice.com": "25304b004cd4151792ab",
     "sqlabhub.com": "b2df644dd0fbbdbbf901",
@@ -479,6 +718,7 @@
     "sre.google": "14733b3e42779669ac83",
     "ss64.com": "ec914c9d630e20d84c63",
     "stackoverflow.blog": "8662fb174774fd9142f8",
+    "stars.library.ucf.edu": "1b08dab5ee81bad2c718",
     "stat110.hsites.harvard.edu": "0c58cced6a4c8dd3b587",
     "stdle.com": "837575a3aea2a6a49bd4",
     "steveklabnik.com": "8a61a1543b20e8c780fc",
@@ -488,24 +728,34 @@
     "student.cs.uwaterloo.ca": "a0b73ea9183ee9276bcb",
     "subnettingpractice.com": "638dcc08e79c79905d52",
     "supabase.com": "65cde72be2d730dc7d6d",
+    "superfri.org": "789c5d0ad5b45760c6e1",
     "svelte.dev": "2d004125f3826128aefe",
     "swcarpentry.github.io": "b59cd5e9a04388106364",
     "systemdesign.one": "3378de6baac0a08557ce",
+    "talenta.usu.ac.id": "c78c992b9776be844114",
+    "tarides.com": "ef645d02ad4e7a18356c",
     "teachyourselfcs.com": "ea9c0e14e5fdf7d4f30a",
     "teambi0s.gitlab.io": "c8ed9f7f4a7d193e3aef",
     "teamtreehouse.com": "a41778aeccd1d7afeded",
+    "tech.gc.com": "d13b88ca690d72adf301",
     "tech.trivago.com": "3c6e4e9a1c3305f2b3f4",
     "techielearn.com": "157654c648a61521609d",
     "techinterviewhandbook.org": "db6a7cbdac7e59bac894",
     "technology.blog.gov.uk": "603223ec3c45bac7b56d",
     "technology.doximity.com": "b6e58c0cef40772b9ab1",
+    "teknosi.fti.unand.ac.id": "53ecd2e49bb1df7ed9e4",
+    "tekton.dev": "410bca64a74db81bed97",
     "temporal.io": "8213cc7f76d2b0021ea7",
+    "the-guild.dev": "9900402d7a7f3463c6e4",
     "thecodeforge.io": "7cc66464654d249b721d",
     "thecodingtrain.com": "c90c190ff4bd7edeffae",
     "thedailybyte.dev": "4e8c174e519aa6956d98",
     "theguardian.engineering": "8f0ce3aa2836562f4529",
     "thenewstack.io": "e6a2b0a7ca14f3dd0b1b",
+    "theodi.org": "137196398374207d0275",
+    "theoretics.episciences.org": "c01a2e5c274df5aa6c5a",
     "theoryofcomputing.org": "4033ecc4abf78460264b",
+    "thoughtbot.com": "5098d6a41d2987dcefa2",
     "tigerbeetle.com": "e6c7fa68330b95ecc3d2",
     "tira.mooc.fi": "248d53df3155f6db2228",
     "tixpapa.com": "534998ee5f48a4da724e",
@@ -516,8 +766,11 @@
     "training.linuxfoundation.org": "7e7240e2c451b80a090d",
     "training.play-with-docker.com": "dabbd7e2c35f6089f5c4",
     "transformer-circuits.pub": "a7a1f361865e73b8c81b",
+    "turso.tech": "a69b596d5104e019a859",
     "tutorial.djangogirls.org": "115773faca374597a61a",
+    "typelevel.org": "056ddd28eca066601eae",
     "ubuntu.com": "74bf362360c21e83741f",
+    "univagora.ro": "d580b520eb6d9eba5033",
     "up-for-grabs.net": "92ebdf911cccd1864fd8",
     "usa.honda-ri.com": "35dc7227e47a293685d3",
     "usaco.guide": "6de486836d71d52be428",
@@ -525,33 +778,47 @@
     "utoronto.scholaris.ca": "cc8703cb4c67ff098a46",
     "uwspace.uwaterloo.ca": "9f6fe85ffa8a860004b1",
     "v8.dev": "3cffb7e27db156b76fe1",
+    "valkey.io": "8e727434419a63de7ea4",
     "vercel.com": "7710b098070eca252e6a",
+    "vinted.engineering": "869b05fa0749baed997b",
+    "vispero.com": "732b59dc726e52ecd3c6",
     "visualgo.net": "535d3637664d99cf77b1",
     "vjudge.net": "a67dd3ee46fbe9b3f9f3",
     "vuejs.org": "ddc6ca96d0043ad19df8",
     "vulkan-tutorial.com": "98e8bca7a696dd47241a",
+    "weaviate.io": "0609e6a05a1a7dc88c9d",
     "web.cs.ucla.edu": "7878a83db15444fe6da9",
     "web.dev": "1cfc289d58d1b53e2d8a",
     "web.mit.edu": "e1e9e6d663a883b89996",
     "web.stanford.edu": "6d907d5aad210b7273c6",
+    "webaim.org": "8aaaf79255c7a6b21af8",
     "webcast.berkeley.edu": "fe005f70fd36a977c3f7",
     "webhacking.kr": "2e493e5f5204dcfd54bf",
     "webkit.org": "5482486ad64ca177a508",
+    "well-typed.com": "0c4fa2351975167dc40d",
     "wiresharklabs.org": "790a6cfa926d617224f5",
     "www.100devs.org": "8484d3f62fceb4696d9f",
+    "www.a11yproject.com": "3dc11596b5fb003cb43e",
+    "www.aece.ro": "867b1be4a93b7f5f778e",
     "www.alexedwards.net": "c2f9ee93300914b1c4c3",
     "www.algoexpert.io": "dbb47941633b4543d2a9",
     "www.algolia.com": "704b108a66f5f511ac4e",
     "www.algorithmsilluminated.org": "ad2b2f19cfb18c4f63ed",
     "www.amazon.science": "40769b623fa4f3f51eeb",
+    "www.americaspg.com": "690f125bda3ecb8e7f82",
+    "www.amitmerchant.com": "d0a4068df2f7f26f4eda",
     "www.analyticsvidhya.com": "b6004032550f14c767fe",
     "www.andrew.cmu.edu": "8ed5d7ce431ce906d8c1",
     "www.anthropic.com": "d5eec287424ba76fad85",
     "www.aosabook.org": "ca94f7fbb7281c615e40",
+    "www.apollographql.com": "b89ad511e476f641b348",
     "www.appacademy.io": "ca68c44f3e272bb15ac7",
     "www.apple.com": "a260f27580474277bba1",
+    "www.ardanlabs.com": "d2670838968bb002ff2e",
+    "www.arin.net": "41c7350a5170de0eff20",
     "www.atlassian.com": "eb9fc2ab32441124e712",
     "www.behance.net": "b65cf02890fc7e39fea0",
+    "www.bjmc.lu.lv": "6946f9c36cd466e60a3d",
     "www.boot.dev": "2ca0ee4cc5c8de621a27",
     "www.boson.com": "cfeafaf9986f61c68b3b",
     "www.bryanpg.com": "895efdbd5865a3ab4953",
@@ -562,14 +829,18 @@
     "www.canva.dev": "b94be0840f0c06a1c7f3",
     "www.careercup.com": "12257003ad8c3d773e90",
     "www.cbtnuggets.com": "ef766fae0d0824441da4",
+    "www.cgt-journal.org": "0a0d2afe0188f232cca6",
     "www.chingu.io": "650a50d4518926fba621",
+    "www.chipsalliance.org": "f815a566706448421816",
     "www.cis.upenn.edu": "1301094b51bd981761dd",
     "www.civo.com": "8cf40dcae3075dbf3a54",
     "www.cl.cam.ac.uk": "bf5f77871510de87e0d7",
     "www.classcentral.com": "154d48bf5a4043ba9944",
+    "www.clei.org": "04761ac0feea9971c191",
     "www.cloudflare.com": "2743ffca37826ae6d450",
     "www.cloudskillsboost.google": "4aeeedcf0a1d9d7e18d1",
     "www.cmu.edu": "dd892d2666e815334f83",
+    "www.cncf.io": "feb05f575aaef52f6f88",
     "www.cockroachlabs.com": "2ad6821afceb736b0140",
     "www.codeabbey.com": "46a153719bc237c9b68e",
     "www.codeavengers.com": "404de72b6d2cfd3d8f14",
@@ -585,9 +856,11 @@
     "www.combinatorics.org": "dc1df17e06a577b1629f",
     "www.confluent.io": "9c138a984e482e86ce5a",
     "www.corelan.be": "b0172d05f5d6d49a99d8",
+    "www.cppstories.com": "58bafc2b35b5712ebcaa",
     "www.cs.cmu.edu": "a5fd2155f37fe69bb2d0",
     "www.cs.cornell.edu": "6fd4273938001f4899a4",
     "www.cs.princeton.edu": "282cc9ccaedacd608ff0",
+    "www.cs.toronto.edu": "23779b88cb9c441c3175",
     "www.cs.umd.edu": "442572ed97bd040d8688",
     "www.cs.usfca.edu": "b45478bdc866e8ca9d83",
     "www.cs.utexas.edu": "f902651eaa4d4b0b1b66",
@@ -596,64 +869,95 @@
     "www.databricks.com": "9f2e5285fee0a07ef343",
     "www.datadoghq.com": "66c438c5626f0b730fe7",
     "www.dataquest.io": "62ef3a96b13387ab6bdd",
+    "www.degruyterbrill.com": "ab0d3f8a8625feb5f982",
+    "www.deque.com": "58ee6d9828176d049bd3",
     "www.designgurus.io": "166be5148cfdf52509cd",
     "www.devlearningapps.com": "fc82e37a46b37f365683",
     "www.digitalocean.com": "a1e42ceb1f9a8c04d693",
+    "www.djangoproject.com": "2984637a5a7bad1fdaee",
+    "www.dmgt.uz.zgora.pl": "894a01fb84d52488e946",
     "www.dolthub.com": "9bc99dd6a0eeeefdccef",
+    "www.dragonflydigest.com": "f809bd7fad3c7d75cf73",
     "www.drivendata.org": "99e3160c14b2179d6daf",
     "www.dsahero.com": "fbe1c28529a7587d1d98",
     "www.dvwa.co.uk": "aead3284407bd19c238f",
     "www.educative.io": "35c55c127329b13a0ad6",
     "www.elastic.co": "abc62b2fbe490aee4ed8",
+    "www.elspub.com": "442c41d72de7e5949c33",
+    "www.embeddedrelated.com": "6fef5c2b7a787b326ed0",
     "www.erlang-solutions.com": "c3f63a6af1d5eb08d928",
+    "www.erlang.org": "2a0835115bf012e79a45",
+    "www.evanjones.ca": "2cfc0ef6678dc5b6f5d7",
+    "www.evanmiller.org": "d6a3e307c53392c53c0c",
     "www.examveda.com": "7d1dc27b27971bc94aac",
     "www.exceptionhunters.com": "23f28f06c8c5bcdf32f2",
     "www.exploit-db.com": "265fcd83e75b2e5eb2bd",
     "www.fastly.com": "371082edf33c22a02d64",
     "www.figma.com": "7542acc1386c5b6a1a1e",
+    "www.fivetran.com": "fda95552cafce3390744",
     "www.flackbox.com": "59b79e127b7ebce610a2",
     "www.freebsd.org": "63be44aa32aeb3c18583",
     "www.frontendinterviewhandbook.com": "9467d4d8d754effdab84",
     "www.frontendpractice.com": "4a335bb4062e9a859b0a",
     "www.frontiersin.org": "e6d47431427868e3debe",
     "www.futurelearn.com": "31c92f92c203e9c1da77",
+    "www.galois.com": "ea490fca9e052624a542",
     "www.gamedeveloper.com": "ac900498df337d705bd0",
+    "www.getdbt.com": "8be45784783a9de1d77f",
     "www.gnu.org": "4271db5638f5425a1460",
+    "www.graphics.stanford.edu": "76b35273efe0da262671",
     "www.greatfrontend.com": "ae23f7957a51654d4120",
     "www.guru99.com": "84d8a9281e49b83ed8c5",
     "www.guvi.in": "7af6dfe0922b93030200",
     "www.hacker101.com": "07f03d3a406498e5e869",
     "www.hackerone.com": "31627af75d6fcf135067",
     "www.hackthissite.org": "f7da4bcae0bf67fc78a4",
+    "www.haiku-os.org": "41ec5bcb9df676b47bd5",
     "www.hellointerview.com": "7318d49753e0fae05ac0",
+    "www.heroku.com": "6c90a22a1e5ef2f159ab",
     "www.hillelwayne.com": "28596be54a95b8241a83",
     "www.hiredintech.com": "4aa76ff93ca4207d13d5",
     "www.honeycomb.io": "1a9bb882b096d68c0351",
     "www.howtoforge.com": "b6d99ec6c3aef769b5b0",
     "www.htdp.org": "72dbc6b24b2d36f78702",
+    "www.humus.name": "f1ea28e48a7371f459a1",
     "www.hyperiondev.com": "a2b178ab133fbff15a8d",
     "www.ics.uci.edu": "cd2a7950cccf22a42481",
+    "www.ifi.uzh.ch": "eeb4d60a95ca4484e463",
     "www.includehelp.com": "800c8e944075c3e0f11a",
     "www.indiabix.com": "0507dec2d96ba258cacc",
+    "www.influxdata.com": "4ddf8b4240fc2018e718",
     "www.infoq.com": "e173760f2ba33850bc8e",
     "www.informatica.si": "82fbaf7e031f3151bc0e",
     "www.inkandswitch.com": "823561488c4f29830899",
+    "www.internetsociety.org": "01a84f8bf7f5c0d7677f",
     "www.interviewbit.com": "4e684991d2b0d14d5c66",
     "www.interviewcake.com": "9c89e33d36a8bab3eb8b",
     "www.interviewproxy.com": "f626dd80aa242372d159",
     "www.interviewready.io": "1d060f9788eb6d79b061",
     "www.intigriti.com": "9d9e6abcb3e63bcac9ba",
+    "www.ipol.im": "4c223af1fb5ad19bface",
     "www.isca-archive.org": "73ea10390aba2ca69288",
+    "www.ittc.ku.edu": "f40305c44b493a1e54a0",
+    "www.itu.int": "b2bd500548bc9bb2f98c",
     "www.java-success.com": "c9022ba5a335289df9b6",
     "www.java2s.com": "3ea86ccdc6a19de93c83",
+    "www.jenkins.io": "920e04130f3239210398",
+    "www.jeremykun.com": "9451ed739ef9dd9f775e",
     "www.jmlr.org": "961e0d2d8b4766e9a07b",
+    "www.joelonsoftware.com": "ecbe707a65da64c6d21e",
     "www.johndcook.com": "88d2be11a92b1028b992",
     "www.jot.fm": "4530464ba8717f4a1600",
+    "www.journalovi.org": "722e4dbab654b2c50f32",
     "www.jschallenger.com": "b407227010079b57858d",
     "www.jstage.jst.go.jp": "69d5fe79c6b80180fbe4",
     "www.jstatsoft.org": "983ecd42b467c9d796ad",
+    "www.justinweiss.com": "02b4737c1f89eb879136",
     "www.katacoda.com": "8e5138d5254ca919c1a9",
+    "www.keaipublishing.com": "8ef5f392daf27283127b",
+    "www.khronos.org": "6b91907a56c8f1f3a211",
     "www.killsql.org": "d3dccbbc20805289360d",
+    "www.kitware.com": "7ac6318d2a4a50d83998",
     "www.kodable.com": "23cd9a69ac873f771597",
     "www.kodeco.com": "bf52810f84974a728e3e",
     "www.learn-c.org": "1aad925887fda9d738db",
@@ -670,9 +974,13 @@
     "www.linkedin.com": "80a5c90fc732b0110fad",
     "www.linux-magazine.com": "b29373cfb595a197982b",
     "www.linuxjournal.com": "a7937728458379c9bc32",
+    "www.ll.mit.edu": "84c728c4423354c1f8f1",
+    "www.llvm.org": "7a7e019deb93bcdabee3",
     "www.malware-traffic-analysis.net": "0569985cbed63b7723ec",
+    "www.meilisearch.com": "8dea4757c6c43d0914c2",
     "www.micahlerner.com": "4be0275450004cbec61f",
     "www.microsoft.com": "ebe35566c2bb0b9b5d35",
+    "www.mirantis.com": "621239f48242d89566b5",
     "www.morling.dev": "8ec3c8f67ad667825bb1",
     "www.mpi-inf.mpg.de": "5eff5fcf3a09b1cfaf7c",
     "www.mycodeskills.com": "eff366330617f557f28e",
@@ -683,11 +991,15 @@
     "www.netlify.com": "223fc4a1520a5292c4d2",
     "www.networkacademy.io": "964d674a01ae10d144f6",
     "www.networkchuck.com": "4741992c7ac4064d3616",
+    "www.noction.com": "0e3873402b079a17cafd",
     "www.offensive-security.com": "d61115e56131d76f592e",
     "www.omnisecu.com": "3557bf64887e8094758a",
     "www.open.edu": "e512e5eff8042df7a1c3",
+    "www.openstack.org": "f8ec0062b068fe0bbffc",
     "www.oreilly.com": "a81267716958405cf5f7",
+    "www.osnews.com": "a1d570d9f67a27d17443",
     "www.osti.gov": "77051ec329e5391bdfbd",
+    "www.pdl.cmu.edu": "67d85f5bf91a86c7e038",
     "www.percona.com": "356755a6736634b95a5c",
     "www.phrack.org": "d7b4c0b9d66a3fe4057d",
     "www.pinecone.io": "18dd8fa7be468e9e98c5",
@@ -696,6 +1008,7 @@
     "www.practicalnetworking.net": "048d695d1df0cd84a43e",
     "www.practice-sql.com": "f76558ff3e8934697cbd",
     "www.pramp.com": "225b572c4a84e5a37ae7",
+    "www.prefect.io": "766135cb667a287540d5",
     "www.progquiz.com": "319c909f6204a3adcdc3",
     "www.programiz.com": "aed068a4b02ef13e7123",
     "www.proprofs.com": "aa6d1918f812d59f7ac5",
@@ -706,15 +1019,21 @@
     "www.qwiklabs.com": "4aeeedcf0a1d9d7e18d1",
     "www.rangeforce.com": "598ea763134e8d429626",
     "www.redblobgames.com": "956876d4ab5ca6ec452d",
+    "www.redox-os.org": "1da3a5825acf35deb9c2",
+    "www.reedbeta.com": "7f9328720bebbe187554",
     "www.research-collection.ethz.ch": "5d94c0d24876e23f4dbb",
     "www.researchsquare.com": "61d135b5ad4d63cea786",
+    "www.riotgames.com": "4d7172f0e206cbcceeaa",
     "www.robots.ox.ac.uk": "01bcb6441a1092e3ded9",
     "www.root-me.org": "f2bb12a0840ca189f506",
     "www.roppers.org": "5ce1e920239a925ae105",
     "www.ruder.io": "5392e8e00f7b717f98ea",
     "www.sanfoundry.com": "cefd08df4d68d1b09053",
     "www.sans.org": "17811d71ff1c05fd5115",
+    "www.sarasoueidan.com": "ea1827f7a6fc54483438",
+    "www.scala-lang.org": "5935124738248d0b2ae2",
     "www.scaler.com": "086388c38f0074134409",
+    "www.sciencesphere.org": "80ba5a47bbc28aad6f63",
     "www.sciopen.com": "5e09e00308f2c72eecc3",
     "www.scylladb.com": "228fba0933733194ccd9",
     "www.simplilearn.com": "11874ac349af1bd6d27d",
@@ -728,6 +1047,7 @@
     "www.sqlnoir.com": "591b3dea75314c2fb5fe",
     "www.sqlpractice.in": "c86011b7e29d8423a4ea",
     "www.sqlteaching.com": "600aa74af01d26125a7b",
+    "www.sri.inf.ethz.ch": "f0d00108f96be7755748",
     "www.statlearning.com": "10a114beb4a3314b8b4e",
     "www.stratascratch.com": "fa2f87eba7a357f76dfd",
     "www.structy.net": "8b471614fe54239732d8",
@@ -741,14 +1061,17 @@
     "www.tecmint.com": "6f0b65fcafa753cc9e6a",
     "www.tensorflow.org": "15a90a0171a785181cab",
     "www.thinkful.com": "b48f9b013b8f1e2c8f2b",
+    "www.thinkmind.org": "14d4b16d0bb4d19687f6",
     "www.thoughtworks.com": "454d882eb2e47507e956",
     "www.tigerdata.com": "0cc05641115fe1c84100",
     "www.traversymedia.com": "c249bce5ed43c26f7840",
     "www.tutorialride.com": "7649be28bc1fa87aecd8",
     "www.tutorialspoint.com": "aefb4f1a774b5a9415de",
     "www.tutorialsteacher.com": "ead0159032bbc55b7ce3",
+    "www.tweag.io": "f5ca31924e03a498ce28",
     "www.twilio.com": "dee42f0368f481f25a70",
     "www.tynker.com": "8521dcd152317d49841c",
+    "www.ukm.my": "888cb3e84d5a50a6de79",
     "www.usenix.org": "e9e80931cb0729dbd123",
     "www.vetboss.com": "1b22ad2b07cbe0a9ab95",
     "www.vimgolf.com": "4676ba80bf747605be8d",
@@ -758,11 +1081,13 @@
     "www.wechall.net": "adf1113fb14e3f710053",
     "www.wellarchitectedlabs.com": "41b17048bf36d1057484",
     "www.whizlabs.com": "0e5e8b55dcad2b8c7e9d",
+    "www.windytan.com": "283dbffb2134a134e4e5",
     "www.wireshark.org": "8c2a671996f2f0bf92bf",
     "www.wix.engineering": "0a070ffb4edf2103ad93",
     "www.youtube.com": "69d8ca47dddc835d9ec3",
     "www.yugabyte.com": "ae357665241462737627",
     "www.zachtronics.com": "912f01a14fbdc36203e4",
+    "www.zephyrproject.org": "aabe5f3f708243c9fbd7",
     "www2.eecs.berkeley.edu": "5676a78ad768ba05cd50",
     "www3.cs.stonybrook.edu": "f8185192885f05ed4736",
     "zapier.com": "c13442b208ebcf533213",
@@ -867,16 +1192,56 @@
       "description": "Browse articles related to Engineering on the GitLab Blog",
       "site": "GitLab"
     },
+    "https://academiansedu.org/ijaac/": {
+      "title": "International Journal of AI and Advanced Computing -",
+      "description": "ISSN: 3141-3161"
+    },
     "https://aclanthology.org/": {
       "title": "ACL Anthology"
     },
+    "https://aclanthology.org/venues/tacl/": {
+      "title": "Transactions of the Association for Computational Linguistics - ACL Anthology"
+    },
     "https://acloudguru.com/": null,
+    "https://addyosmani.com/blog/": {
+      "title": "Addy Osmani's Blog — AI Engineering, Web Performance and Leadership",
+      "description": "Practical writing on agentic engineering, AI-assisted development, web performance, software quality, and engineering leadership.",
+      "site": "AddyOsmani.com"
+    },
+    "https://adrianroselli.com/": {
+      "title": "Adrian Roselli — Consultant, Writer, Speaker",
+      "description": "This site is not undergoing an open redesign. It always looks this crap. alt: It’s me, but I’m made of polymers. I stand 4 inches tall, my joints are hinged, my face is a rictus of dull PVC. I am…",
+      "site": "Adrian Roselli"
+    },
     "https://adv-r.hadley.nz/": {
       "title": "Welcome | Advanced R",
       "description": "A book created with bookdown."
     },
+    "https://advancedweb.hu/": null,
     "https://adventofcode.com/": {
       "title": "Advent of Code 2026"
+    },
+    "https://aerotwist.com/blog/": {
+      "title": "Aerotwist - Writing"
+    },
+    "https://ai.stanford.edu/blog/": {
+      "title": "All Posts",
+      "description": "The official Stanford AI Lab blog",
+      "site": "SAIL Blog"
+    },
+    "https://airbyte.com/blog": {
+      "title": "Read Airbyte Blog Articles",
+      "description": "Read articles on Agents, Data Integration & Context Infrastructure.",
+      "site": "Airbyte"
+    },
+    "https://airflow.apache.org/blog/": {
+      "title": "Blog",
+      "description": "Platform created by the community to programmatically author, schedule and monitor workflows.",
+      "site": "Apache Airflow"
+    },
+    "https://ajis.aaisnet.org/index.php/ajis/index": {
+      "title": "Australasian Journal of Information Systems",
+      "description": "The Australasian Journal of Information Systems (AJIS) is an international quality, peer reviewed journal covering innovative research and practice in Information Systems. Specifically, the journal…"
     },
     "https://akopslabs.com/playground": {
       "title": "AkOps Labs - Free DevOps Playground: Learn Linux, Git, Docker, Kubernetes & Terraform",
@@ -919,17 +1284,36 @@
       "description": "For people who make websites",
       "site": "A List Apart"
     },
+    "https://annals-csis.org/home": {
+      "title": "Annals of Computer Science and Information Systems | annals-csis.org"
+    },
     "https://aosabook.org/en/": {
       "title": "The Architecture of Open Source Applications"
     },
+    "https://apc.aast.edu/ojs/index.php/ACE/": {
+      "title": "Advances in Computing and Engineering",
+      "description": "Advances in Computing and Engineering"
+    },
+    "https://apc.aast.edu/ojs/index.php/RIMC/index": {
+      "title": "Robotics : Integration, Manufacturing and Control",
+      "description": "Robotics Integration, Manufacturing and Control journal"
+    },
     "https://aphyr.com/posts": {
       "title": "Aphyr - Posts"
+    },
+    "https://aras-p.info/blog/": {
+      "title": "Blogs · Aras' website",
+      "site": "Aras' website"
     },
     "https://arcade.makecode.com/": null,
     "https://arrow.apache.org/blog/": {
       "title": "Project News and Blog",
       "description": "Updates and announcements about the Apache Arrow project",
       "site": "Apache Arrow"
+    },
+    "https://artsy.github.io/": {
+      "title": "Artsy Engineering",
+      "description": "Going All In on AI Agents for Five Weeks: What I Learne..."
     },
     "https://arxiv.org/list/cs/recent": {
       "title": "Computer Science"
@@ -1001,6 +1385,16 @@
       "description": "See code samples for Microsoft developer tools and technologies. Explore and discover the things you can build with products like .NET, Azure, or C++."
     },
     "https://backdoor.sdslabs.co/": null,
+    "https://bandcamptech.wordpress.com/": {
+      "title": "Bandcamp Tech",
+      "description": "Dr. Zaius Dr. Zaius",
+      "site": "Bandcamp Tech"
+    },
+    "https://beam.apache.org/blog/": {
+      "title": "Blogs",
+      "description": "Apache Beam is an open source, unified model and set of language-specific SDKs for defining and executing data processing workflows, and also data ingestion and integration flows, supporting…",
+      "site": "Apache Beam"
+    },
     "https://beej.us/guide/bgc/": {
       "title": "Beej's Guide to C Programming",
       "description": "Beej's Guide to C Programming"
@@ -1021,6 +1415,11 @@
       "description": "BFE.dev is a place to practice Front-End dev skills, discuss with others, get ready for interviews and get yourdream offer."
     },
     "https://binarysearch.io/": null,
+    "https://bits.debian.org/": {
+      "title": "Bits from the Debian Project",
+      "description": "Debian is a free operating system (OS) for your computer. An operating system is the set of basic programs and utilities that make your computer run.",
+      "site": "Debian Project"
+    },
     "https://blockly.games/?lang=en": {
       "title": "Blockly Games",
       "description": "Games for tomorrow's programmers. Block-based programming lessons for beginners."
@@ -1035,38 +1434,125 @@
       "description": "The APNIC blog is for members of the Internet community to explore, discuss & share topics relevant to network engineering and the Internet.",
       "site": "APNIC Blog"
     },
+    "https://blog.apnic.net/category/tech-matters/": {
+      "title": "Tech matters Archives | APNIC Blog",
+      "site": "APNIC Blog"
+    },
+    "https://blog.arduino.cc/": {
+      "title": "Arduino Blog",
+      "description": "News, projects and releases from Arduino: hardware launches, Arduino IDE and software updates, and amazing builds from the maker community.",
+      "site": "Arduino Blog"
+    },
+    "https://blog.arkency.com/": null,
+    "https://blog.booking.com/": {
+      "title": "Booking.com Blog",
+      "description": "Booking.com is the world's leading online accommodation experience provider, operating across 220+ countries in more than 45 languages. Our team of UX designers and writers, developers, database…"
+    },
+    "https://blog.broulik.de/": {
+      "title": "Kai Uwe's Blog – Stories of a KDE developer"
+    },
+    "https://blog.carlana.net/": {
+      "title": "The Ethically-Trained Programmer",
+      "description": "“It should be noted that no ethically-trained software engineer would ever consent to write a `DestroyBaghdad` procedure. Basic professional ethics would instead require him to write a `DestroyCity`…"
+    },
     "https://blog.cloudflare.com/": {
       "title": "Cloudflare Blog",
       "description": "Technical deep dives, product updates, and insights from the teams that are helping to build a better Internet.",
       "site": "Cloudflare Blog"
     },
+    "https://blog.couchdb.org/": {
+      "title": "CouchDB Blog",
+      "description": "Time to relax!",
+      "site": "CouchDB Blog"
+    },
+    "https://blog.cryptographyengineering.com/": {
+      "title": "A Few Thoughts on Cryptographic Engineering",
+      "description": "Some random thoughts about crypto. Notes from a course I teach. Pictures of my dachshunds.",
+      "site": "A Few Thoughts on Cryptographic Engineering"
+    },
     "https://blog.dask.org/": {
       "title": "Dask Working Notes"
+    },
+    "https://blog.developer.bazaarvoice.com/": {
+      "title": "bazaarvoice: engineering | The official blog of Bazaarvoice R&D"
     },
     "https://blog.github.com/engineering/": {
       "title": "The latest from GitHub's engineering team",
       "description": "Over the course of a year, GitHub’s engineers make millions of commits across all of our internal repositories, process billions of API requests, and run tens of thousands of deployments across the…",
       "site": "The GitHub Blog"
     },
+    "https://blog.gopheracademy.com/": {
+      "title": "Gopher Academy Blog"
+    },
+    "https://blog.gradle.org/": {
+      "title": "The Gradle Blog",
+      "description": "The Gradle Blog"
+    },
+    "https://blog.ipspace.net/": {
+      "title": "ipSpace.net blog « ipSpace.net blog",
+      "description": "Ivan Pepelnjak's blog about networking technologies, network design, and automation: BGP, EVPN/VXLAN, MPLS, data center fabrics, and vendor marketing realities."
+    },
     "https://blog.janestreet.com/": {
       "title": "Jane Street Blog",
       "description": "OCaml and Systems rolled into one",
       "site": "Jane Street Blog"
+    },
+    "https://blog.jessfraz.com/": {
+      "title": "Ramblings from Jessie",
+      "description": "The blog of Jessie Frazelle, hacker of all things: systems, kernels, operating systems, etc...",
+      "site": "Ramblings from Jessie"
     },
     "https://blog.jetbrains.com/research/": {
       "title": "Research - The JetBrains Blog",
       "description": "Research Archive - The JetBrains Blog",
       "site": "The JetBrains Blog"
     },
+    "https://blog.joda.org/": {
+      "title": "Stephen Colebourne's blog",
+      "description": "Thoughts and Musings on the world of Java and beyond"
+    },
+    "https://blog.jooq.org/": {
+      "title": "Java, SQL and jOOQ.",
+      "description": "Best Practices and Lessons Learned from Writing Awesome Java and SQL Code. Get some hands-on insight on what's behind developing jOOQ.",
+      "site": "Java, SQL and jOOQ."
+    },
+    "https://blog.jupyter.org/": {
+      "title": "Jupyter Blog",
+      "description": "The Project Jupyter blog: news, releases, and community stories, archived from blog.jupyter.org.",
+      "site": "Jupyter Blog"
+    },
+    "https://blog.kubeflow.org/": {
+      "title": "Kubeflow",
+      "description": "The Machine Learning Toolkit for Kubernetes.",
+      "site": "Kubeflow"
+    },
+    "https://blog.lacnic.net/en/": {
+      "title": "LACNIC Blog",
+      "description": "On the LACNIC Blog you will find technical articles related to the Latin American and Caribbean Internet development.",
+      "site": "LACNIC Blog"
+    },
     "https://blog.llvm.org/": {
       "title": "The LLVM Project Blog",
       "description": "LLVM Project News and Details from the Trenches",
       "site": "The LLVM Project Blog"
     },
+    "https://blog.mozilla.org/addons/": {
+      "title": "Mozilla Add-ons Community Blog",
+      "site": "Mozilla Add-ons Community Blog"
+    },
+    "https://blog.mozilla.org/data/": {
+      "title": "Data@Mozilla",
+      "site": "Data@Mozilla"
+    },
     "https://blog.nelhage.com/": {
       "title": "Made of Bugs",
       "description": "Nelson Elhage's blog. I write about software and software engineering.",
       "site": "Made of Bugs"
+    },
+    "https://blog.nlnetlabs.nl/": {
+      "title": "The NLnet Labs Blog",
+      "description": "Of Trees and Tries — The NLnet Labs Blog",
+      "site": "The NLnet Labs Blog"
     },
     "https://blog.postman.com/": {
       "title": "FrontPage",
@@ -1085,15 +1571,36 @@
     "https://blog.regehr.org/": {
       "title": "Embedded in Academia – John Regehr, Professor of Computer Science, University of Utah, USA"
     },
+    "https://blog.robertelder.org/": {
+      "title": "Articles On Linux, Command-line & Software Engineering"
+    },
     "https://blog.rust-lang.org/": {
       "title": "The Rust Programming Language Blog",
       "description": "Empowering everyone to build reliable and efficient software."
+    },
+    "https://blog.scientific-python.org/": {
+      "title": "Scientific Python",
+      "description": "Posts from the Scientific Python community"
     },
     "https://blog.sentry.io/": {
       "title": "Application Monitoring, Dev Tips & Engineering",
       "description": "Dev tips, engineering deep dives, and product updates from the people who build Sentry's monitoring tools",
       "site": "Sentry Blog"
     },
+    "https://blog.vanillajava.blog/": {
+      "title": "Vanilla Java",
+      "description": "Understanding how Core Java really works can help you write simpler, faster applications."
+    },
+    "https://blogs.gnome.org/shell-dev/": {
+      "title": "GNOME Shell & Mutter",
+      "description": "Development blog for GNOME Shell and Mutter",
+      "site": "GNOME Shell & Mutter"
+    },
+    "https://blogs.igalia.com/dpino/": {
+      "title": "Unweaving the Web",
+      "description": "Technical articles about my work at Igalia"
+    },
+    "https://blogs.windows.com/msedgedev/": null,
     "https://book.systemsapproach.org/": {
       "title": "Computer Networks: A Systems Approach (6th Edition) — Computer Networks: A Systems Approach Version 6.2-dev…"
     },
@@ -1133,6 +1640,11 @@
       "description": "Ace Every Stage of Your Next Technical Interview",
       "site": "ByteByteGo"
     },
+    "https://bytecodealliance.org/articles/": {
+      "title": "Bytecode Alliance",
+      "description": "Welcome to the Bytecode Alliance",
+      "site": "Bytecode Alliance"
+    },
     "https://bytes.usc.edu/cs104/": null,
     "https://carpentries-incubator.github.io/docker-introduction/": {
       "title": "Reproducible Computational Environments Using Containers: Introduction to Podman or Docker: Summary and Setup"
@@ -1152,18 +1664,44 @@
     "https://carpentries-incubator.github.io/reproducible-ml-workflows/": {
       "title": "Reproducible Machine Learning Workflows for Scientists: Summary and Setup"
     },
+    "https://cassandra.apache.org/_/blog.html": {
+      "title": "Apache Cassandra | Apache Cassandra Documentation"
+    },
+    "https://ceur-ws.org/": {
+      "title": "CEUR-WS.org - CEUR Workshop Proceedings (free, open-access publishing, computer science/information systems)",
+      "description": "CEUR-WS.org provides free online scientific papers"
+    },
+    "https://cgi.cse.unsw.edu.au/~eptcs/": {
+      "title": "Electronic Proceedings in Theoretical Computer Science"
+    },
+    "https://cgl.ethz.ch/publications/papers/papers.php": {
+      "title": "CGL @ ETHZ - Papers"
+    },
     "https://checkio.org/": {
       "title": "CheckiO - coding games and programming challenges for beginner and advanced",
       "description": "CheckiO - coding websites and programming games. Improve your coding skills by solving coding challenges and exercises online with your friends in a fun way. Exchanges experience with other users…"
     },
+    "https://chenhuijing.com/blog/": {
+      "title": "Blog | Chen Hui Jing",
+      "description": "The chronicles of a self-taught designer and developer who started building on the web when HTML tables were being phased out and floats were the hot new thing."
+    },
     "https://ciechanow.ski/archives/": {
       "title": "Archives - Bartosz Ciechanowski"
+    },
+    "https://ciir.cs.umass.edu/pubfiles/": {
+      "title": "CIIR publications"
     },
     "https://circleci.com/blog/": {
       "title": "The CircleCI Blog - CircleCI",
       "description": "The CircleCI blog is your home for DevOps, continuous integration and delivery, and engineering productivity. Explore tutorials, guides, and best practices.",
       "site": "CircleCI"
     },
+    "https://circuitcellar.com/": {
+      "title": "Home - Circuit Cellar",
+      "description": "Premier media resource for embedded electronics tech. Embedded Systems, microcontrollers, Raspberry Pi, Arduino, & more info to inspire professional engineers.",
+      "site": "Circuit Cellar"
+    },
+    "https://cit.fer.hr/index.php/CIT/index": null,
     "https://classroom.udacity.com/": null,
     "https://clickhouse.com/blog": {
       "title": "Learn about the latest ClickHouse tips, tricks and company announcements. | ClickHouse",
@@ -1197,6 +1735,9 @@
       "title": "Blender Developers Blog - code.blender.org",
       "description": "In October 2026, Blender HQ hosted a week-long workshop to define the steps needed to get the tablet project out the door.",
       "site": "Blender Developers Blog"
+    },
+    "https://code.flickr.net/": {
+      "title": "code.flickr.com"
     },
     "https://code.org/": {
       "title": "Free K–12 Curriculum for Digital Fluency | CodeAI",
@@ -1365,6 +1906,11 @@
       "title": "Official Colobot: Gold Edition website - International Colobot Community",
       "description": "Colobot: Gold Edition is a real-time strategy game, where you can program your units (bots) in a language called CBOT, which is similar to C++ and Java. Your mission is to find a new planet to live…"
     },
+    "https://communityblog.fedoraproject.org/": {
+      "title": "Fedora Community Blog",
+      "description": "The Community Blog provides a single source for members of the community to share important news, updates, and information about Fedora with others in the Project community.",
+      "site": "Fedora Community Blog"
+    },
     "https://composingprograms.com/": {
       "title": "Composing Programs"
     },
@@ -1436,6 +1982,10 @@
     },
     "https://crambite.github.io/Integrated-Project/": {
       "title": "Blackbox — Learn to code through the power of play"
+    },
+    "https://cratedb.com/blog": {
+      "title": "CrateDB Blog | New releases, development, integrations, IoT, & more",
+      "description": "Articles from CrateDB experts on different topics around real-time analytics and hybrid search."
     },
     "https://cryptohack.org/": {
       "title": "CryptoHack – Home",
@@ -1534,6 +2084,13 @@
     "https://cseweb.ucsd.edu/classes/wi25/cse120-a/": {
       "title": "CSE 120: Operating Systems Principles (Winter 2025)"
     },
+    "https://csimq-journals.rtu.lv/csimq": {
+      "title": "Complex Systems Informatics and Modeling Quarterly",
+      "description": "Complex systems Informatics and Modeling Quarterly is an open access peer reviewed journal"
+    },
+    "https://csmm.wat.edu.pl/": {
+      "title": "About CSMM | Computer Science and Mathematical Modelling"
+    },
     "https://csplusplus.com/intropython": {
       "title": "Intro to Python — Free, No Experience Needed · CS++",
       "description": "Learn Python 3 from zero with a free CS++ account: run code in your browser (great on Chromebooks), auto-graded challenges, Parsons puzzles, practice final 1.",
@@ -1542,6 +2099,11 @@
     "https://css-for-js.dev/": {
       "title": "CSS for JavaScript Developers | An online course that teaches the fundamentals of CSS for React/Vue devs",
       "description": "A comprehensive course that helps you develop deep mastery of CSS. Built specifically for JavaScript developers!"
+    },
+    "https://css-irl.info/": {
+      "title": "CSS { In Real Life }",
+      "description": "A blog about CSS, front-end development, the web, and beyond.",
+      "site": "CSS { In Real Life }"
     },
     "https://css-tricks.com/": {
       "title": "CSS-Tricks - Learning for front-end designers and developers",
@@ -1577,6 +2139,10 @@
     "https://d2l.ai/": {
       "title": "Dive into Deep Learning"
     },
+    "https://dagster.io/blog": {
+      "title": "Dagster Blog",
+      "description": "Read the latest from the Dagster team: insights, tutorials, and updates on data engineering, orchestration, and building better pipelines."
+    },
     "https://dailycodingproblem.com/": {
       "title": "Daily Coding Problem",
       "description": "Daily Coding Problem is a mailing list for coding interview problems. Get exceptionally good at coding interviews by solving one problem every day."
@@ -1594,6 +2160,10 @@
       "title": "DASH Home",
       "description": "DSpace-CRIS is a comprehensive, free and open-source Research Information Management System (CRIS/RIMS). It is based on DSpace, providing broader functionality and an expanded data model, relying on…"
     },
+    "https://dashbit.co/blog": {
+      "title": "All posts - Dashbit Blog",
+      "description": "Learn more about Elixir and the many projects the Dashbit team are involved with, such as Broadway, Ecto, Phoenix, Hex and more."
+    },
     "https://datacarpentry.github.io/python-ecology-lesson/": {
       "title": "Data Analysis and Visualization in Python for Ecologists: Summary and Setup"
     },
@@ -1602,6 +2172,9 @@
     },
     "https://datacarpentry.github.io/sql-ecology-lesson/": {
       "title": "Data Management with SQL for Ecologists: Summary and Setup"
+    },
+    "https://datafusion.apache.org/blog/": {
+      "title": "Apache DataFusion Blog"
     },
     "https://dataintensive.net/": {
       "title": "Designing Data-Intensive Applications (DDIA) — an O’Reilly book by Martin Kleppmann (The Wild Boar Book)"
@@ -1613,6 +2186,11 @@
     "https://datasciencebook.ca/": {
       "title": "Data Science",
       "description": "This is a textbook for teaching a first introduction to data science."
+    },
+    "https://dave.cheney.net/": {
+      "title": "The acme of foolishness",
+      "description": "The acme of foolishness",
+      "site": "The acme of foolishness"
     },
     "https://davidcanarnt.github.io/learnpy/": {
       "title": "LearnPy 🐍 — Learn Python by Playing"
@@ -1634,6 +2212,18 @@
     "https://deno.com/blog": {
       "title": "Blog | Deno",
       "site": "Deno"
+    },
+    "https://dergipark.org.tr/en/pub/aair": {
+      "title": "Advances in Artificial Intelligence Research Home"
+    },
+    "https://dergipark.org.tr/en/pub/ajit-e": {
+      "title": "AJIT-e: Online Academic Journal of Information Technology Home"
+    },
+    "https://dergipark.org.tr/en/pub/ci": {
+      "title": "Computers and Informatics Home"
+    },
+    "https://dergipark.org.tr/en/pub/jai": {
+      "title": "Journal of AI Home"
     },
     "https://dev.to/": {
       "title": "DEV Community",
@@ -1705,6 +2295,11 @@
       "description": "Provision and manage Kubernetes clusters with Terraform. Follow these guides to provision managed Kubernetes on AWS, Azure, or GCP, and interact with your cluster using the Kubernetes Terraform…",
       "site": "Kubernetes | Terraform | HashiCorp Developer"
     },
+    "https://developer.mozilla.org/en-US/blog/": {
+      "title": "MDN Blog | MDN",
+      "description": "The MDN Web Docs site provides information about Open Web technologies including HTML, CSS, and APIs for both Web sites and progressive web apps.",
+      "site": "MDN Web Docs"
+    },
     "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django": {
       "title": "Django Web Framework (Python) - Learn web development | MDN",
       "description": "Django is an extremely popular and fully featured server-side web framework, written in Python. This module shows you why Django is one of the most popular web server frameworks, how to set up a…",
@@ -1743,12 +2338,25 @@
       "description": "Read the most recent Red Hat Developers blog content. Explore our featured monthly resource as well as our most recently published items.",
       "site": "Red Hat Developer"
     },
+    "https://developers.soundcloud.com/blog/": {
+      "title": "Backstage Blog",
+      "description": "SoundCloud's developer blog.",
+      "site": "SoundCloud Backstage Blog"
+    },
+    "https://diff.wikimedia.org/": {
+      "title": "Diff",
+      "description": "News from the Wikimedia movement",
+      "site": "Diff"
+    },
     "https://digitalcommons.kennesaw.edu/jcerp/": {
       "title": "Journal of Cybersecurity Education Research and Practice (JCERP) | Active Journals | Kennesaw State University",
       "description": "The Journal of Cybersecurity Education, Research, and Practice (JCERP) is a peer-reviewed scholarly online journal dedicated to promoting scholarship among faculty teaching and researching…"
     },
     "https://diglib.eg.org/": {
       "title": "DSpace Repository :: Home"
+    },
+    "https://disco.ethz.ch/publications": {
+      "title": "Publications - DISCO"
     },
     "https://distill.pub/": {
       "title": "Distill — Latest articles about machine learning",
@@ -1796,9 +2404,19 @@
       "description": "In this step-by-step tutorial series, you will create your first complete 3D game with Godot. By the end of the series, you will have a simple yet finished project of your own like the animated gif...",
       "site": "Godot Engine documentation"
     },
+    "https://dragan.rocks/": {
+      "title": "Articles",
+      "description": "Dragan Djuric's Clojure Blog, Artificial Intelligence, Deep Learning, Bayesian Data Analysis, CUDA, GPU, OpenCL, Functional Programming, Probabilistic Programming, Data Science."
+    },
+    "https://drewdevault.com/": {
+      "title": "Drew DeVault's blog"
+    },
     "https://dribbble.com/": null,
     "https://dropbox.tech/": {
       "title": "Dropbox Tech Blog"
+    },
+    "https://drops.dagstuhl.de/entities/journal/TGDK": {
+      "title": "TGDK"
     },
     "https://drops.dagstuhl.de/entities/series/LIPIcs": {
       "title": "LIPIcs"
@@ -1809,12 +2427,33 @@
     "https://drum.lib.umd.edu/": {
       "title": "DRUM :: Home"
     },
+    "https://dslab.epfl.ch/pubs/": {
+      "title": "Publications - Dependable Systems Lab",
+      "description": "Dependable Systems Laboratory"
+    },
     "https://dspace.library.uu.nl/": {
       "title": "DSpace Repository :: Home"
     },
     "https://dspace.mit.edu/communities/1c9595f0-b35f-4077-adec-796247a2fb2f": {
       "title": "MIT Open Access Articles",
       "description": "DSpace-CRIS is a comprehensive, free and open-source Research Information Management System (CRIS/RIMS). It is based on DSpace, providing broader functionality and an expanded data model, relying on…"
+    },
+    "https://dxsrc.org/": {
+      "title": "The News Feed and Archive for Web Developers · dxsrc"
+    },
+    "https://e-journal.hamzanwadi.ac.id/index.php/edumatic": {
+      "title": "Edumatic: Jurnal Pendidikan Informatika",
+      "description": "Edumatic: Jurnal Pendidikan Informatika"
+    },
+    "https://e-journals.ku.lt/journal/csat": {
+      "title": "Computational Science and Techniques"
+    },
+    "https://e-jurnal.lppmunsera.org/index.php/jsii": {
+      "title": "JSiI (Jurnal Sistem Informasi)"
+    },
+    "https://e.publication.diskoplampung.com/index.php/jima-ilkom": {
+      "title": "Jurnal Ilmiah Informatika dan Ilmu Komputer (JIMA-ILKOM)",
+      "description": "Jurnal; Jurnal Ilmiah; Informatika; Ilmu Komputer; Ilkom; Informatics; Computer Science;"
     },
     "https://echoctf.red/": {
       "title": "echoCTF.RED",
@@ -1840,12 +2479,48 @@
       "description": "Master modern web development with expert-led courses and tutorials on React, TypeScript, Next.js, and AI-powered development tools.",
       "site": "egghead.io"
     },
+    "https://ejournal.instiki.ac.id/index.php/sintechjournal/index": {
+      "title": "SINTECH (Science and Information Technology) Journal",
+      "description": "SINTECH (Science and Information Technology) Journal"
+    },
+    "https://ejournal.pnc.ac.id/index.php/jinita": {
+      "title": "Journal of Innovation Information Technology and Application (JINITA)"
+    },
+    "https://ejournal.uin-suka.ac.id/saintek/ijid": {
+      "title": "IJID (International Journal on Informatics for Development)",
+      "description": "IJID is International Journal on Informatics for Development, IJID issues accommodate a variety of issues, the latest from the world of science and technology. One of the requirements of a quality…"
+    },
+    "https://ejournal.uin-suka.ac.id/saintek/JISKA/": {
+      "title": "JISKA (Jurnal Informatika Sunan Kalijaga)",
+      "description": "Jurnal Informatika Sunan Kalijaga"
+    },
+    "https://ejournal.uinbukittinggi.ac.id/ijokid/index": {
+      "title": "Knowbase : International Journal of Knowledge in Database",
+      "description": "Knowbase : International Journal of Knowledge in Database"
+    },
+    "https://ejournal.uinsaizu.ac.id/index.php/tids/": {
+      "title": "Transactions on Informatics and Data Science",
+      "description": "Transaction on Informatics and Data Science"
+    },
+    "https://ejournals.itda.ac.id/index.php/compiler/index": {
+      "title": "Compiler",
+      "description": "Jurnal Ilmiah Bidang Teknologi Informasi"
+    },
+    "https://ejurnal.snn-media.com/index.php/jics": {
+      "title": "Jurnal Ilmiah Computer Science",
+      "description": "Jurnal; Jurnal Ilmiah; Informatika; Ilmu Komputer; Ilkom; Informatics; Computer Science;"
+    },
     "https://eksworkshop.com/": {
       "title": "Amazon EKS Workshop | Amazon EKS Workshop",
       "description": "Amazon Web Services workshop for Elastic Kubernetes Service"
     },
     "https://eli.thegreenplace.net/archives/all": {
       "title": "Archives - Eli Bendersky's website"
+    },
+    "https://elixir-lang.org/blog/": {
+      "title": "Blog",
+      "description": "Announcements, release notes, internals deep-dives, and stories from teams running Elixir in production. Updates from the Elixir core team and community.",
+      "site": "The Elixir programming language"
     },
     "https://elmprogramming.com/": {
       "title": "Beginning Elm",
@@ -1856,6 +2531,18 @@
       "title": "Eloquent JavaScript"
     },
     "https://elseheartbreak.com/": null,
+    "https://eltikom.poliban.ac.id/index.php/eltikom/index": {
+      "title": "Jurnal ELTIKOM : Jurnal Teknik Elektro, Teknologi Informasi dan Komputer"
+    },
+    "https://embeddedartistry.com/blog/": {
+      "title": "Blog",
+      "description": "Building Superior Embedded Systems",
+      "site": "Embedded Artistry"
+    },
+    "https://ems.press/journals/msl": {
+      "title": "Mathematical Statistics and Learning | EMS Press",
+      "description": "Mathematical Statistics and Learning, published by EMS Press."
+    },
     "https://en.wikibooks.org/wiki/Bash_Shell_Scripting": {
       "title": "Bash Shell Scripting - Wikibooks, open books for an open world"
     },
@@ -1873,6 +2560,10 @@
       "title": "Grab Tech",
       "description": "Grab's Engineering team solves critical transportation challenges and makes transport freedom a reality for 620 million people in Southeast Asia.",
       "site": "Grab Tech"
+    },
+    "https://engineering.indeedblog.com/blog/": {
+      "title": "Blog - Indeed Engineering Blog",
+      "site": "Indeed Engineering Blog"
     },
     "https://engineering.linecorp.com/en/blog": {
       "title": "Blog - LINE ENGINEERING",
@@ -1896,6 +2587,11 @@
       "title": "EntCS: Explore. Visualise. Understand. Interactive computer science",
       "description": "Interactive, step-by-step explainers for algorithms, discrete maths, the theory of computation and the maths behind machine learning, plus a LaTeX corner for paper writing.",
       "site": "EntCS"
+    },
+    "https://ericlippert.com/": {
+      "title": "Fabulous adventures in coding",
+      "description": "Eric Lippert's blog",
+      "site": "Fabulous adventures in coding"
     },
     "https://ershovcomputer.ru/en/": {
       "title": "Ershov Computer — online simulator: build a processor from scratch, free",
@@ -1969,7 +2665,14 @@
       "title": "Flexbox Froggy",
       "description": "A game for learning CSS flexbox"
     },
+    "https://flink.apache.org/posts/": {
+      "title": "Flink Blog"
+    },
     "https://flukeout.github.io/": null,
+    "https://fluxcd.io/blog/": {
+      "title": "Blog",
+      "description": "Open and extensible continuous delivery solution for Kubernetes."
+    },
     "https://fly.io/blog/": {
       "title": "The Fly Blog",
       "description": "News, tips, and tricks from the team at Fly",
@@ -1979,6 +2682,16 @@
       "title": "Fly.io Distributed Systems Challenge",
       "description": "Documentation and guides from the team at Fly.io.",
       "site": "Fly"
+    },
+    "https://foojay.io/today/": {
+      "title": "Friends Of OpenJDK Today",
+      "description": "Every article on foojay.io, newest first: OpenJDK, the JVM, Java tooling and the ecosystem around them, written by the Java community.",
+      "site": "foojay"
+    },
+    "https://freebsdfoundation.org/our-work/journal/": {
+      "title": "Journal | FreeBSD Foundation",
+      "description": "The voice of the FreeBSD Community and the BEST way to keep up with the latest releases and new developments in FreeBSD is Free. Yes, Free! Don't miss a single issue! 2026 Editorial Calendar…",
+      "site": "FreeBSD Foundation | A non-profit organization…"
     },
     "https://frontendatlas.com/interview-questions/essential": {
       "title": "FrontendAtlas Essential 60 Interview Questions",
@@ -2009,6 +2722,9 @@
     "https://gamemaker.io/en/tutorials": {
       "title": "Learn How To Develop Games | GameMaker Tutorials",
       "description": "Read tutorials from experienced game developers and GameMaker experts. Learn how to make a game with our free game engine for beginners and professionals alike."
+    },
+    "https://gcc.episciences.org/": {
+      "title": "journal of Groups, complexity, cryptology - Homepage"
     },
     "https://ginandjuice.shop/": {
       "title": "Home - Gin & Juice Shop"
@@ -2262,6 +2978,16 @@
       "description": "A curated list of project tutorials for project-based learning. - Xtremilicious/projectlearn-project-based-learning",
       "site": "GitHub"
     },
+    "https://githubengineering.com/": {
+      "title": "GitHub Engineering",
+      "description": "The Blog of the GitHub Engineering Team",
+      "site": "GitHub Engineering"
+    },
+    "https://glebbahmutov.com/blog/": {
+      "title": "Better world by better software",
+      "description": "NodeJS, AngularJS, functional JavaScript, performance and good software development practices",
+      "site": "Better world by better software"
+    },
     "https://go.dev/blog/": {
       "title": "The Go Blog - The Go Programming Language"
     },
@@ -2293,10 +3019,25 @@
       "description": "Coding exercises for budding gophers",
       "site": "Gophercises"
     },
+    "https://gpuopen.com/learn/": {
+      "title": "Documentation and more",
+      "description": "Explore our huge collection of detailed tutorials, sample code, presentations, and documentation to find answers to your graphics development questions.",
+      "site": "AMD GPUOpen"
+    },
     "https://grafana.com/blog/": {
       "title": "Grafana Labs blog | Grafana Labs",
       "description": "News, announcements, articles, metrics & monitoring love...",
       "site": "Grafana Labs"
+    },
+    "https://grafbase.com/blog": {
+      "title": "Blog",
+      "description": "The Grafbase Blog: The API platform for mission-critical applications",
+      "site": "Grafbase"
+    },
+    "https://graphql.org/blog/": {
+      "title": "Blog | GraphQL",
+      "description": "GraphQL is a query language for APIs and a runtime for fulfilling those queries with your existing data.",
+      "site": "GraphQL"
     },
     "https://grasshopper.app/": null,
     "https://groups.seas.harvard.edu/courses/cs152/2023sp/schedule.html": {
@@ -2310,6 +3051,9 @@
     "https://guyinatuxedo.github.io/": {
       "title": "Nightmare - Nightmare",
       "description": "Nightmare: an intro to binary exploitation / reverse engineering course based around CTF challenges."
+    },
+    "https://gvisor.dev/blog/": {
+      "title": "Blog"
     },
     "https://hacking-lab.com/": {
       "title": "Hacking-Lab · Practice. Compete. Keep learning.",
@@ -2330,6 +3074,9 @@
       "description": "115,385 people took part in Hacktoberfest 2026, at 500+ in-person Fests in 70+ countries/territories and online, all building with open source AI. Thank you.",
       "site": "Hacktoberfest"
     },
+    "https://hait.od.ua/index.php/journal": {
+      "title": "Herald of Advanced Information Technology"
+    },
     "https://hal.science/": {
       "title": "Accueil - Archive ouverte HAL"
     },
@@ -2339,6 +3086,15 @@
     "https://hci.stanford.edu/courses/cs147/2026/au/": {
       "title": "CS 147 2026"
     },
+    "https://helm.sh/blog/": {
+      "title": "Blog | Helm",
+      "description": "Blog"
+    },
+    "https://henrikwarne.com/": {
+      "title": "Henrik Warne's blog",
+      "description": "Thoughts on programming...",
+      "site": "Henrik Warne's blog"
+    },
     "https://highscalability.com/": {
       "title": "High Scalability",
       "description": "Building bigger, faster, more reliable websites.",
@@ -2346,6 +3102,9 @@
     },
     "https://holidayhackchallenge.com/past-challenges/": {
       "title": "The SANS Holiday Hack Challenge: Past Challenges"
+    },
+    "https://homes.cs.washington.edu/~mernst/pubs/": {
+      "title": "Michael Ernst's publications"
     },
     "https://hpc-carpentry.github.io/hpc-intro/": {
       "title": "Using High-Performance Computing Systems: Summary and Setup"
@@ -2391,8 +3150,45 @@
       "title": "Hyperskill - Learn to code and break into tech",
       "description": "Hyperskill is an educational platform for learning programming and software development through project-based courses, that helps you secure a job in tech. Master Python, Java, Kotlin, and more with…"
     },
+    "https://iacis.org/iis/iis.php": {
+      "title": "Issues in Information Systems -- A Journal of IACIS",
+      "description": "International Association for Computer Information Systems is a nonprofit association dedicated to the improvement of information systems and the education of information systems and computer…"
+    },
+    "https://iceberg.apache.org/blog/": {
+      "title": "Index - Apache Iceberg™"
+    },
+    "https://ics.uci.edu/~eppstein/pubs/": {
+      "title": "David Eppstein – Publications"
+    },
+    "https://ictactjournals.in/IJIVP/AboutIJIVP": {
+      "title": "ICTACT Journal on Image and Video Processing - About",
+      "description": "ICTACT Journals are peer reviewed International Journals published quarterly. With the objective of creating Indian-based Journals of International quality and to build up local research content,…"
+    },
+    "https://ictactjournals.in/IJSC/AboutIJSC": {
+      "title": "ICTACT Journal on Soft Computing - About",
+      "description": "ICTACT Journals are peer reviewed International Journals published quarterly. With the objective of creating Indian-based Journals of International quality and to build up local research content,…"
+    },
+    "https://idea.popcount.org/": {
+      "title": "Idea of the day"
+    },
+    "https://ijaimlds.com/ijaimlds": {
+      "title": "Interdisciplinary Journal of AI, Machine Learning & Data Science",
+      "description": "The Interdisciplinary Journal of AI, Machine Learning & Data Science (IJAIMLDS) is a peer-reviewed, open-access journal published by Scholiora Research. The journal publishes high-quality research…"
+    },
+    "https://ijain.org/index.php/IJAIN/index": {
+      "title": "International Journal of Advances in Intelligent InformaticsInternational Journal of Advances in Intelligent…",
+      "description": "International Journal of Advances in Intelligent Informatics is a peer reviewed open-access journal. The journal invites scientists and engineers throughout the world to exchange and disseminate…"
+    },
     "https://ijcai.org/all_proceedings/": {
       "title": "All Proceedings – IJCAI"
+    },
+    "https://ijeee.edu.iq/ijeee": {
+      "title": "Iraqi Journal for Electrical and Electronic Engineering"
+    },
+    "https://ijict.edu.iq/index.php/ijict/index": null,
+    "https://ijvr.eu/": {
+      "title": "International Journal of Virtual Reality",
+      "description": "The International Journal of Virtual Reality (IJVR) is a peer-reviewed research journal dedicated to the publication of new research and methodology in the realm of Virtual Reality"
     },
     "https://imaginaryctf.org/": null,
     "https://impossible-interviews.com/": null,
@@ -2405,15 +3201,36 @@
       "description": "INE is the trusted global leader in online IT training for networking, cyber security, cloud management, and data science.",
       "site": "INE"
     },
+    "https://infedu.vu.lt/journal/INFEDU": {
+      "title": "Informatics in Education"
+    },
     "https://inferentialthinking.com/": {
       "title": "Computational and Inferential Thinking"
     },
     "https://infoscience.epfl.ch/home": null,
+    "https://infrequently.org/": {
+      "title": "Infrequently Noted",
+      "description": "Alex Russell on browsers, standards, and the process of progress.",
+      "site": "Infrequently Noted"
+    },
+    "https://injoit.org/index.php/j1": {
+      "title": "International Journal of Open Information Technologies"
+    },
     "https://inria.hal.science/": {
       "title": "Accueil - Inria - Institut national de recherche en sciences et technologies du numérique"
     },
+    "https://inside.java/": {
+      "title": "Inside.java",
+      "description": "News and views from members of the Java team at Oracle.",
+      "site": "Inside.java"
+    },
     "https://inst.eecs.berkeley.edu/~cs188/": {
       "title": "CS188 Home Page"
+    },
+    "https://interrupt.memfault.com/blog/": {
+      "title": "Interrupt",
+      "description": "A community and blog for embedded software makers",
+      "site": "Interrupt"
     },
     "https://interviewcamp.io/": {
       "title": "Interview Camp - Crash Course for Coding Interviews",
@@ -2445,6 +3262,28 @@
       "description": "A Page in : Making Games with Python & Pygame"
     },
     "https://io.netgarage.org/": null,
+    "https://iopscience.iop.org/journal/2632-2153": {
+      "title": "Machine Learning: Science and Technology - IOPscience"
+    },
+    "https://iopscience.iop.org/journal/2634-4386": {
+      "title": "Neuromorphic Computing and Engineering - IOPscience"
+    },
+    "https://iopscience.iop.org/journal/3049-4761": {
+      "title": "Machine Learning: Engineering - IOPscience"
+    },
+    "https://ishadeed.com/articles/": {
+      "title": "Articles - Ahmad Shadeed",
+      "description": "Deep-dive CSS articles, modern CSS and visual CSS explanations."
+    },
+    "https://isovalent.com/blog/": {
+      "title": "Blog | Isovalent",
+      "description": "Explore the Isovalent blog for the latest on eBPF-based networking, observability, and security, featuring Cilium, Tetragon, and Hubble."
+    },
+    "https://istio.io/latest/blog/": {
+      "title": "Blog",
+      "description": "Read articles from contributors and users on all things Istio.",
+      "site": "Istio"
+    },
     "https://itdrills.com/books/kubernetes": {
       "title": "Kubernetes hands-on – ITDrills",
       "description": "From your first pod to your own cluster. The notes app from the Docker books moves into a kind cluster and on to three VMs with RKE2 – pods, deployments,…",
@@ -2455,8 +3294,24 @@
       "description": "Help people use Linux since 2012. Discover new open source software, local AI tools with us. Stay updated with relavant news from the Linux world.",
       "site": "It's FOSS"
     },
+    "https://ixdea.org/": {
+      "title": "IxD&A | Interaction Design & Architecture(s) Journal"
+    },
+    "https://jad.shahroodut.ac.ir/": {
+      "title": "Journal of AI and Data Mining",
+      "description": "نشریه علمی پژوهشی کامپیوتر , داده کاوی ,دانشگاه صنعتی شاهرود,, Data Mining, Artificial Intelligence, Journal of"
+    },
     "https://jair.org/index.php/jair/issue/archive": {
       "title": "Archives | Journal of Artificial Intelligence Research"
+    },
+    "https://jaketrent.com/": {
+      "title": "Jake Trent",
+      "description": "A lovely dev blog from a simple man."
+    },
+    "https://jakewharton.com/blog/": {
+      "title": "Posts",
+      "description": "Blog posts, presentations, GitHub, and more.",
+      "site": "Jake Wharton"
     },
     "https://jalammar.github.io/": {
       "title": "Jay Alammar – Visualizing machine learning one concept at a time.",
@@ -2467,16 +3322,62 @@
       "description": "Build 30 things with vanilla JS in 30 days with 30 tutorials",
       "site": "JavaScript 30"
     },
+    "https://jbdai.org/index.php/JBDAI": {
+      "title": "Journal of Big Data and Artificial Intelligence",
+      "description": "JBDAI (ISSN 2692-7977) is an open access peer-reviewed scholarly journal devoted to the publication of high-quality research on artificial antelligence (AI), big data, informatics, data science,…"
+    },
     "https://jcoms.fesb.unist.hr/": {
       "title": "Journal of Communications Software and Systems",
       "description": "The Journal of Communications Software and Systems (JCOMSS) focuses on high-quality, internationally reviewed papers, that advance the state-of-art and applications in communications software…"
     },
+    "https://jdmdh.episciences.org/": {
+      "title": "Journal of Data Mining & Digital Humanities - Accueil"
+    },
+    "https://jecei.sru.ac.ir/": {
+      "title": "Journal of Electrical and Computer Engineering Innovations (JECEI)",
+      "description": "Journal of Electrical and Computer Engineering Innovations is an open access FREE CHARGE publication and indexed in well-known databases."
+    },
+    "https://jelv.is/blog/": {
+      "title": "Blog | jelv.is"
+    },
+    "https://jgaa.info/index.php/jgaa": {
+      "title": "Journal of Graph Algorithms and Applications"
+    },
+    "https://jged.uns.ac.rs/index.php/jged": {
+      "title": "Journal of Graphic Engineering and Design"
+    },
+    "https://jifti.upnjatim.ac.id/index.php/jifti": {
+      "title": "Jurnal Ilmiah Teknologi Informasi dan Robotika"
+    },
+    "https://jiki.cs.ui.ac.id/index.php/jiki/": {
+      "title": "Jurnal Ilmu Komputer dan Informasi",
+      "description": "Jurnal Ilmu Komputer dan Informasi - Journal of Computer Sciences and Information"
+    },
+    "https://jisads.com/index.php/1/en": {
+      "title": "Journal of Intelligent Systems and Applied Data Science",
+      "description": "Journal of Intelligent Systems and Applied Data Science (JISADS), a peer-review, Open-Access electronic journal focuses on the interdisciplinary and multidisciplinary approach to technology,…"
+    },
+    "https://jitce.fti.unand.ac.id/index.php/JITCE": {
+      "title": "JITCE (Journal of Information Technology and Computer Engineering)",
+      "description": "Information Technology Computer Engineering Indonesia"
+    },
     "https://jmlr.org/papers/": {
       "title": "Journal of Machine Learning Research"
+    },
+    "https://jncs.alnoor.edu.iq/": {
+      "title": "Al-Noor Journal for Information Technology and Cybersecurity",
+      "description": "Al-Noor Journal for Information Technology and Cybersecurity is a peer-reviewed scientific journal published by Al-Nour University. It is issued twice a year, i"
+    },
+    "https://jocg.org/index.php/jocg": {
+      "title": "Journal of Computational Geometry"
     },
     "https://johdota.fi/en/": {
       "title": "Johdota – relay control and PLC practice tasks",
       "description": "Read the task, wire it and test it. 100 free exercises, from switching a lamp to PLC programming."
+    },
+    "https://join.if.uinsgd.ac.id/index.php/join": {
+      "title": "Jurnal Online Informatika",
+      "description": "JOIN (Journal Online Informatics) is a scientific journal published by the Informatics Department, UIN Sunan Gunung Djati Bandung. This journal is a publication container for Academics, Researchers,…"
     },
     "https://josephg.com/blog/": {
       "title": "Seph",
@@ -2486,17 +3387,152 @@
       "title": "Journal of Open Source Software",
       "description": "Journal of Open Source Software (JOSS) is a developer friendly, open access journal for research software packages."
     },
+    "https://journal-isi.org/index.php/isi": {
+      "title": "Journal of Information Systems and Informatics",
+      "description": "Journal of Information Systems and Informatics"
+    },
+    "https://journal.binus.ac.id/index.php/commit/index": {
+      "title": "CommIT (Communication and Information Technology) Journal",
+      "description": "Communication and Information Technology Journal"
+    },
+    "https://journal.binus.ac.id/index.php/EMACS": {
+      "title": "Engineering, MAthematics and Computer Science Journal (EMACS)",
+      "description": "EMACS Journal"
+    },
+    "https://journal.cisse.info/jcisse": {
+      "title": "Journal of The Colloquium for Information Systems Security Education",
+      "description": "The Journal of The Colloquium for Information Systems Security Education (JCISSE) is an open access scholarly journal dedicated to cybersecurity education, information systems security education,…"
+    },
+    "https://journal.computationalcommunication.org/": {
+      "title": "Computational Communication Research"
+    },
+    "https://journal.genintelektual.id/index.php/coreid/index": {
+      "title": "CoreID Journal",
+      "description": "Computer Sciences; Software Engineering; Information Technology; Digital Innovative; informatic"
+    },
+    "https://journal.iberamia.org/index.php/inteletica": {
+      "title": "INTELETICA",
+      "description": "Intelética. Revista de Inteligencia Artificial, Etica, Sociedad."
+    },
+    "https://journal.icter.org/index.php/ICTer/index": {
+      "title": "Journal on Advances in Information & Communication Technology Research",
+      "description": "International Journal"
+    },
+    "https://journal.mediadigitalpublikasi.com/index.php/saga": {
+      "title": "SAGA: Journal of Technology and Information System",
+      "description": "SAGA: Journal of Technology and Information System"
+    },
+    "https://journal.mostwiedzy.pl/TASKQuarterly/index": {
+      "title": "TASK Quarterly",
+      "description": "TASK Quarterly journal is presenting articles concerning usage of information technologies to solve important problems in science and engineering, including applications of high computing power…"
+    },
     "https://journal.r-project.org/": {
       "title": "The R Journal: Overview",
       "site": "The R Journal"
     },
+    "https://journal.seriousgamessociety.org/index.php/IJSG": {
+      "title": "International Journal of Serious Games",
+      "description": "International Journal of Serious Games"
+    },
+    "https://journal.thamrin.ac.id/index.php/jtik": {
+      "title": "Jurnal Teknologi Informatika dan Komputer"
+    },
+    "https://journal.ubpkarawang.ac.id/index.php/bit-cs/": {
+      "title": "Buana Information Technology and Computer Sciences (BIT and CS)"
+    },
+    "https://journal.ugm.ac.id/v3/JISE/": {
+      "title": "Journal of Internet and Software Engineering"
+    },
+    "https://journal.uokufa.edu.iq/index.php/jkmc": {
+      "title": "Journal of Kufa for Mathematics and Computer",
+      "description": "JoKMC uses online technology to develop efficient ways of sharing research and to provide better service to the readers. The journal accepts original research articles. All papers are made available…"
+    },
+    "https://journals-sol.sbc.org.br/index.php/jis/": {
+      "title": "Journal on Interactive Systems",
+      "description": "Journal on Interactive Systems"
+    },
+    "https://journals.adbascientific.com/acs": {
+      "title": "ADBA Computer Science"
+    },
+    "https://journals.agh.edu.pl/csci": {
+      "title": "Computer Science",
+      "description": "Computer Science Journal"
+    },
+    "https://journals.aps.org/prxquantum/": {
+      "title": "PRX Quantum",
+      "description": "PRX Quantum is a highly selective, open access journal featuring quantum information science and technology research with an emphasis on lasting and profound impact. The journal expands on the…",
+      "site": "PRX Quantum"
+    },
+    "https://journals.mmupress.com/index.php/ijcm/": {
+      "title": "International Journal of Creative Multimedia"
+    },
+    "https://journals.mmupress.com/index.php/ijoras": {
+      "title": "International Journal on Robotics, Automation and Sciences",
+      "description": "International Journal on Robotics, Automation and Sciences (IJORAS) is an online peer-reviewed research journal that aims to provide a high-level publication platform for scientists and…"
+    },
+    "https://journals.mmupress.com/index.php/jiwe": {
+      "title": "Journal of Informatics and Web Engineering"
+    },
+    "https://journals.telkomuniversity.ac.id/ijait": {
+      "title": "IJAIT (International Journal of Applied Information Technology)",
+      "description": "IJAIT (International Journal of Applied Information Technology) is a Telkom University journal that publishes original research in Applied Informat...",
+      "site": "Journals of Telkom University"
+    },
+    "https://journals.tubitak.gov.tr/elektrik/": {
+      "title": "Turkish Journal of Electrical Engineering and Computer Sciences | TÜBİTAK"
+    },
+    "https://journals.ums.ac.id/index.php/khif/": {
+      "title": "Khazanah Informatika : Jurnal Ilmu Komputer dan Informatika"
+    },
+    "https://journals.vilniustech.lt/index.php/NTCS/index": {
+      "title": "New Trends in Computer Sciences"
+    },
     "https://jpetazzo.github.io/": {
       "title": "index"
+    },
+    "https://jscca.uotechnology.edu.iq/jscca/": {
+      "title": "Journal of Soft Computing and Computer Applications | Journal of Soft Computing and Computer Applications"
+    },
+    "https://jti.aisyahuniversity.ac.id/index.php/AJIEE/": {
+      "title": "Aisyah Journal Of Informatics and Electrical Engineering (A.J.I.E.E)",
+      "description": "Aisyah Journal Of Informatics and Electrical Engineering"
+    },
+    "https://jtit.pl/jtit": {
+      "title": "Journal of Telecommunications and Information Technology",
+      "description": "The Journal of Telecommunications and Information Technology publishes peer-reviewed articles on telecommunications and IT topics. The topics include research related to signal modulation and…"
+    },
+    "https://jurnal.ar-raniry.ac.id/cyberspace/en/index": {
+      "title": "Cyberspace: Jurnal Pendidikan Teknologi Informasi",
+      "description": "Cyberspace Journal is an open access, peer-reviewed journal that will consider any original scientific article that expands the field of information technology education and various others"
+    },
+    "https://jurnal.atmaluhur.ac.id/index.php/sisfokom/": {
+      "title": "Jurnal Sisfokom (Sistem Informasi dan Komputer)",
+      "description": "SISFOKOM Journal is an abbreviation of Jurnal Sistem Informasi dan Komputer (Journal of Information and Computer Systems). This journal is a collaboration between STMIK Atma Luhur academics with…"
+    },
+    "https://jurnal.iaii.or.id/index.php/RESTI": {
+      "title": "Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi) Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)",
+      "description": "Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi) adalah sebuah jurnal blind peer-review yang didedikasikan untuk publikasi hasil penelitian yang berkualitas dalam bidang Rekayasa Sistem dan Te"
+    },
+    "https://jurnal.uns.ac.id/ijie": {
+      "title": "IJIE (Indonesian Journal of Informatics Education)",
+      "description": "This journal promoting the research and publication in informatics and technology in education"
+    },
+    "https://jurnal.yudharta.ac.id/v2/index.php/EXPLORE-IT/index": {
+      "title": "Explore IT: Jurnal Keilmuan dan Aplikasi Teknik Informatika",
+      "description": "Explore IT, Teknik Informatika, Yudharta"
+    },
+    "https://juti.if.its.ac.id/index.php/juti": {
+      "title": "JUTI: Jurnal Ilmiah Teknologi Informasi",
+      "description": "This scientific journal is in information and technology field"
     },
     "https://jvns.ca/": {
       "title": "Julia Evans",
       "description": "Julia Evans",
       "site": "Julia Evans"
+    },
+    "https://kafka.apache.org/blog/": {
+      "title": "Blog",
+      "description": "Apache Kafka"
     },
     "https://kickstart.io/": null,
     "https://kidscode.dev/": {
@@ -2539,6 +3575,10 @@
       "site": "Kubernetes"
     },
     "https://kubernetesbyexample.com/": null,
+    "https://kursorjournal.org/index.php/kursor": {
+      "title": "Jurnal Ilmiah Kursor",
+      "description": "Jurnal Ilmiah Kursor is a scientific journal from informatics department, University of Trunojoyo Madura. Jurnal Ilmiah Kursor is published twice a year in January and July. Contributions to Jurnal…"
+    },
     "https://labex.io/": {
       "title": "Free Linux, DevOps & Cybersecurity Labs | LabEx",
       "description": "LabEx offers free hands-on labs for Linux, DevOps, Cybersecurity, Programming, and Data Science. Master practical skills through real-world projects and interactive courses. Start learning today!",
@@ -2549,10 +3589,19 @@
       "description": "RIPE Labs is a place to showcase and test new tools, where experts share analyses and discuss topics relevant to the state of the Internet, and where those new to the community can get the resources…",
       "site": "RIPE Labs"
     },
+    "https://ladybird.org/news/": {
+      "title": "News - Ladybird",
+      "description": "News and updates from the Ladybird web browser project."
+    },
     "https://landscape.cncf.io/": {
       "title": "CNCF Landscape",
       "description": "The CNCF Cloud Native Landscape is intended as a map through the previously uncharted terrain of Cloud Native technologies. It attempts to categorize projects and products in the Cloud Native space.",
       "site": "CNCF Landscape"
+    },
+    "https://laravel-news.com/blog/": {
+      "title": "Laravel Blog: Tutorials, News & Packages | Laravel News",
+      "description": "The Laravel blog developers actually read — daily tutorials, framework news, packages, and tips from the Laravel community since 2012.",
+      "site": "Laravel News"
     },
     "https://launchschool.com/": {
       "title": "Launch School - An Online School For Software Engineers",
@@ -2845,10 +3894,65 @@
       "description": "Focusing on cyberspace security issues, this open access journal Cybersecurity publishes high quality research and expert reviews to report the latest ...",
       "site": "SpringerLink"
     },
+    "https://link.springer.com/journal/42467": {
+      "title": "AI Perspectives & Advances",
+      "description": "AI Perspectives &amp; Advances (AIPA) is a newly relaunched open-access journal focusing on the application and integration of AI in various fields. ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/42492": {
+      "title": "Visual Computing for Industry, Biomedicine, and Art",
+      "description": "Encompassing multidisciplinary interactions in industry, medicine and art fields research, this open access, peer reviewed journal publishes high quality ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/43067": {
+      "title": "Journal of Electrical Systems and Information Technology",
+      "description": "Journal of Electrical Systems and Information Technology is an open access platform focusing on the latest in electronics, automation, and computer science. ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/43684": {
+      "title": "Autonomous Intelligent Systems",
+      "description": "Autonomous Intelligent Systems is an international, fully open access journal dedicated to autonomous intelligent systems research. Covers all aspects of ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/43926": {
+      "title": "Discover Internet of Things",
+      "description": "Discover Internet of Things is an open access journal publishing research across all fields relevant to the Internet of Things (IoT), providing cutting-edge ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/44163": {
+      "title": "Discover Artificial Intelligence",
+      "description": "Discover Artificial Intelligence is an open access journal publishing research covering all aspects of artificial intelligence in theory and ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/44212": {
+      "title": "Urban Informatics",
+      "description": "Urban Informatics (UI) is an open-access, peer-reviewed journal of the International Society for Urban Informatics (ISUI) and is published online by Springer. ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/44214": {
+      "title": "Quantum Frontiers",
+      "description": "Quantum Frontiers is a peer-reviewed and open access journal that publishes the finest research on quantum science. Publishing in quantum materials, quantum ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/44267": {
+      "title": "Visual Intelligence",
+      "description": "Visual Intelligence is an international, peer-reviewed, open-access journal devoted to the theory and practice of visual intelligence. Official journal of ...",
+      "site": "SpringerLink"
+    },
+    "https://link.springer.com/journal/44430": {
+      "title": "Discover Robotics",
+      "description": "Discover Robotics is an open access journal publishing research from all fields relevant to robotics. Publication costs will be covered by Springer Nature ...",
+      "site": "SpringerLink"
+    },
     "https://link.springer.com/journal/453": {
       "title": "Algorithmica",
       "description": "Algorithmica is an international journal which publishes theoretical papers on algorithms that address problems arising in practical areas, and experimental ...",
       "site": "SpringerLink"
+    },
+    "https://linkerd.io/blog/": {
+      "title": "Blog",
+      "description": "The latest blog posts on the Linkerd service mesh, from technical tutorials to announcements to what&#39;s next on the roadmap.",
+      "site": "Linkerd"
     },
     "https://linuxacademy.com/": null,
     "https://linuxcommand.org/": {
@@ -2882,6 +3986,10 @@
     },
     "https://lmcs.episciences.org/": {
       "title": "Logical Methods in Computer Science - Home"
+    },
+    "https://lucumr.pocoo.org/": {
+      "title": "Blog",
+      "site": "Armin Ronacher's Thoughts and Writings"
     },
     "https://lwn.net/": {
       "title": "Welcome to LWN.net [LWN.net]"
@@ -2917,6 +4025,15 @@
       "description": "A catalog of patterns to better understand, communicate, and teach the design of distributed systems",
       "site": "martinfowler.com"
     },
+    "https://maryrosecook.com/blog/": {
+      "title": "Mary Rose Cook",
+      "description": "Mary Rose Cook's website. I'm a staff product engineer and tech lead at Airtable in San Francisco."
+    },
+    "https://materialize.com/blog/": {
+      "title": "Blog | Materialize",
+      "description": "Get insights on Materialize's latest updates & trends in streaming databases & data products.",
+      "site": "Materialize"
+    },
     "https://matklad.github.io/": {
       "title": "matklad",
       "description": "matklad's Arts&Crafts"
@@ -2924,6 +4041,7 @@
     "https://matt.might.net/articles/": {
       "title": "Matt Might's blog"
     },
+    "https://mattwarren.org/": null,
     "https://maven.com/": {
       "title": "Maven | Unlock your career growth",
       "description": "Live courses with real-world experts in AI, Product, Leadership, Design, Data & engineering, Marketing & sales, and Business & finance."
@@ -2940,6 +4058,11 @@
     },
     "https://medium.com/basecs": null,
     "https://microcorruption.com/": null,
+    "https://micronaut.io/blog/": {
+      "title": "Micronaut Blog | Micronaut",
+      "description": "Follow the Micronaut framework's evolution and keep up with the team's activities and accomplishments.",
+      "site": "Micronaut Framework"
+    },
     "https://microservices.io/": {
       "title": "What are microservices?",
       "description": "Microservices - also known as the microservice architecture - is an architectural style that structures an application as a collection of loosely coupled services, which implement business…",
@@ -2966,6 +4089,10 @@
       "title": "Web Dev for Beginners",
       "description": "Description"
     },
+    "https://milvus.io/blog": {
+      "title": "Learn Milvus: Insights and Innovations in VectorDB Technology",
+      "description": "Learn vector database fundamentals, Milvus features and capabilities, and technical tutorials on managing and optimizing vector search for modern AI apps."
+    },
     "https://mimo.org/": {
       "title": "Mimo: The coding platform you need to learn Web Development, Python, and more.",
       "description": "Mimo is a platform that teaches programming, HTML, CSS, JavaScript, and more through gamified and interactive lessons on the go.",
@@ -2984,6 +4111,9 @@
       "title": "Writing – Mitchell Hashimoto",
       "description": "Mitchell Hashimoto's personal website."
     },
+    "https://mjoc.uitm.edu.my/": {
+      "title": "Malaysian Journal of Computing | Malaysian Journal of Computing Research"
+    },
     "https://mlcourse.ai/book/index.html": {
       "title": "mlcourse.ai — Open Machine Learning Course — mlcourse.ai"
     },
@@ -2996,19 +4126,42 @@
       "site": "Mathematics for Machine Learning"
     },
     "https://mode.com/sql-tutorial/": null,
+    "https://moderncss.dev/": {
+      "title": "Modern CSS Solutions",
+      "description": "A series examining modern CSS solutions to problems Stephanie Eckles (@5t3ph), a seasoned frontend developer, has been solving for 15+ years.",
+      "site": "Modern CSS Solutions"
+    },
     "https://monzo.com/blog/topic/technology": {
       "title": "Monzo Blog - Technology",
       "description": "The latest updates, stories, ideas and guides from the Monzo team.",
       "site": "Monzo"
     },
+    "https://motherduck.com/blog/": {
+      "title": "MotherDuck Blog | DuckDB Tutorials, Tips & Data Engineering Guides",
+      "description": "Practical DuckDB tutorials, performance tips, and data engineering guides. Learn SQL analytics, work with Parquet files, and build faster data pipelines - from the team behind MotherDuck.",
+      "site": "MotherDuck"
+    },
+    "https://multithreaded.stitchfix.com/blog/": {
+      "title": "Blog | Stitch Fix Technology – Multithreaded",
+      "description": "Stitch Fix is a full-stack startup creating unique solutions in data-driven merchandising, massively scaled personal styling, and complex logistics."
+    },
     "https://muratbuffalo.blogspot.com/": {
       "title": "Metadata",
       "description": "On distributed systems broadly defined and other curiosities. The opinions on this site are my own."
+    },
+    "https://mwsjournal.com/index.php/mws": {
+      "title": "Milky Way Scientific Journal",
+      "description": "Open-access, peer-reviewed research in CS, AI, engineering, education, finance, economics, management, pedagogy & business.",
+      "site": "Milky Way Scientific Journal"
     },
     "https://mystery.knightlab.com/": {
       "title": "SQL Murder Mystery",
       "description": "Use SQL queries to solve the murder mystery. Suitable for beginners or experienced SQL sleuths.",
       "site": "Knight Lab's SQL Murder Mystery"
+    },
+    "https://nasu-periodicals.org.ua/index.php/its": {
+      "title": "Information Technologies and Systems",
+      "description": "The Information Technologies and Systems is publishing 6 issues per year."
     },
     "https://natureofcode.com/": {
       "title": "Nature of Code",
@@ -3034,6 +4187,11 @@
       "description": "Network Labs are a good way to test yourself. Labs here are pre-built using VIRL, but also come with configuration files so you can use any simulator.",
       "site": "Network Direction"
     },
+    "https://networktocode.com/blog/": {
+      "title": "Blog",
+      "description": "Get expert insights on network automation strategies, implementation tips, and trends from Network to Code. Your resource for Nautobot, NSoT, and NetDevOps.",
+      "site": "Network to Code"
+    },
     "https://nextjs.org/blog": {
       "title": "Next.js Blog | Next.js by Vercel - The React Framework",
       "description": "The latest Next.js news, updates, and announcements."
@@ -3042,10 +4200,24 @@
       "title": "Learn Next.js | Next.js by Vercel - The React Framework",
       "description": "Next.js by Vercel is the full-stack React framework for the web."
     },
+    "https://nickcraver.com/blog/": {
+      "title": "Nick Craver - Software Imagineering",
+      "description": "Latest blog posts by Nick Craver"
+    },
+    "https://nordicapis.com/blog/": {
+      "title": "API Insights - News, Trends & More | Nordic APIs Blog",
+      "description": "Learn how to make smarter tech decisions using APIs. The number one resource for API practitioners containing API insights.",
+      "site": "Nordic APIs"
+    },
     "https://nptel.ac.in/": {
       "title": "NPTEL",
       "description": "Courses from the IITs and IISc are open to anyone. Learn for free, then choose an optional proctored exam if you want a certificate.",
       "site": "NPTEL"
+    },
+    "https://nshipster.com/": {
+      "title": "NSHipster",
+      "description": "NSHipster is a journal of the overlooked bits in Objective-C, Swift, and Cocoa.",
+      "site": "NSHipster"
     },
     "https://ntrs.nasa.gov/": {
       "title": "NASA Technical Reports Server (NTRS)"
@@ -3053,9 +4225,17 @@
     "https://nullprogram.com/": {
       "title": "null program"
     },
+    "https://nvlpubs.nist.gov/": {
+      "title": "NIST Technical Series Publications"
+    },
     "https://ocaml.org/exercises": {
       "title": "Exercises",
       "description": "A list of exercises to work on your OCaml skills.",
+      "site": "OCaml"
+    },
+    "https://ocaml.org/ocaml-planet": {
+      "title": "The OCaml Planet",
+      "description": "The RSS aggregator for the OCaml community.",
       "site": "OCaml"
     },
     "https://ocw.mit.edu/": {
@@ -3126,6 +4306,9 @@
       "title": "OI Wiki - OI Wiki",
       "description": "OI Wiki 是一个编程竞赛知识整合站点，提供有趣又实用的编程竞赛知识以及其他有帮助的内容，帮助广大编程竞赛爱好者更快更深入地学习编程竞赛"
     },
+    "https://ojmo.centre-mersenne.org/": {
+      "title": "Open Journal of Mathematical Optimization Open Journal of Mathematical Optimization"
+    },
     "https://ojs.aaai.org/index.php/AAAI/issue/archive": {
       "title": "Archives | Proceedings of the AAAI Conference on Artificial Intelligence"
     },
@@ -3140,6 +4323,27 @@
     },
     "https://ojs.aaai.org/index.php/ICWSM/issue/archive": {
       "title": "Archives | Proceedings of the International AAAI Conference on Web and Social Media"
+    },
+    "https://ojs.cbn.ac.id/index.php/jukanti": {
+      "title": "Jurnal Pendidikan Teknologi Informasi (JUKANTI)",
+      "description": "JUKANTI (Journal of Information Technology Education) is a peer-reviewed national academic journal registered under ISSN 2621-1467 and published by the Information Technology Education Program,…"
+    },
+    "https://ojs.lib.unideb.hu/tmcs/": {
+      "title": "Teaching Mathematics and Computer Science"
+    },
+    "https://ojs.trilogi.ac.id/index.php/JISA/index": {
+      "title": "JISA(Jurnal Informatika dan Sains)"
+    },
+    "https://ojs.unitama.ac.id/index.php/inspiration": {
+      "title": "Inspiration: Jurnal Teknologi Informasi dan Komunikasi"
+    },
+    "https://ojs.unud.ac.id/index.php/JEEI": {
+      "title": "Journal of Electrical, Electronics and Informatics",
+      "description": "Journal of Electrical, Electronics and Informatics is a peer-reviewed journal which devoted to the advancement and dissemination of scientific knowledge concerning electrical, electronics and…"
+    },
+    "https://oleb.net/blog/": {
+      "title": "Articles",
+      "site": "Ole Begemann"
     },
     "https://olegzemtsov.com/codeprax/en/": {
       "title": "CodePrax | Interactive Python learning platform",
@@ -3193,11 +4397,20 @@
     "https://opendsa-server.cs.vt.edu/": {
       "title": "OpenDSA"
     },
+    "https://openfeature.dev/blog/": {
+      "title": "Blog | OpenFeature",
+      "description": "Blog"
+    },
     "https://openintro-ims.netlify.app/": {
       "title": "Introduction to Modern Statistics (2e)"
     },
     "https://openlearninglibrary.mit.edu/": {
       "title": "MIT Open Learning Library | Open Learning"
+    },
+    "https://opensearch.org/blog/": {
+      "title": "OpenSearch Project Blog",
+      "description": "Read the OpenSearch blog for the latest on open source search, analytics, and observability, featuring release updates, tutorials, and community insights.",
+      "site": "OpenSearch"
     },
     "https://opensource.com/": {
       "title": "Opensource.com",
@@ -3207,11 +4420,23 @@
       "title": "OpenStax | Free Textbooks Online with No Catch",
       "description": "OpenStax offers free college textbooks for all types of students, making education accessible & affordable for everyone. Browse our list of available subjects!"
     },
+    "https://opentelemetry.io/blog/": {
+      "title": "Blog",
+      "description": "OpenTelemetry blog",
+      "site": "OpenTelemetry"
+    },
     "https://openvim.com/": {
       "title": "OpenVim - Interactive Vim tutorial"
     },
+    "https://opg.optica.org/opticaq/home.cfm": {
+      "title": "Optica Quantum"
+    },
     "https://ora.ox.ac.uk/": {
       "title": "ORA - Oxford University Research Archive"
+    },
+    "https://orion.journals.ac.za/pub": {
+      "title": "ORiON",
+      "description": "ORiON is the official journal of the Operations Research Society of South Africa (ORSSA) and is published biannually."
     },
     "https://orlp.net/blog/": {
       "title": "Blog Archive | orlp.net"
@@ -3263,14 +4488,28 @@
       "description": "FROM PACKETS TO SOLUTIONS",
       "site": "packetpioneer.com"
     },
+    "https://packetpushers.net/blog/": {
+      "title": "Packet Pushers blog for network pros",
+      "description": "How-to articles, industry news, and career advice for curious network pros looking to stay on top of a constantly changing tech industry."
+    },
     "https://pages.cs.wisc.edu/~bart/537/lecturenotes/index.html": {
       "title": "CS 537 - Introduction to Operating Systems - Lecture Notes"
+    },
+    "https://pandas.pydata.org/community/blog/": {
+      "title": "pandas - Python Data Analysis Library"
     },
     "https://papers.nips.cc/": {
       "title": "List of Proceedings"
     },
+    "https://patshaughnessy.net/": {
+      "title": "Pat Shaughnessy"
+    },
     "https://pdos.csail.mit.edu/6.824/": {
       "title": "6.5840 Home Page: Spring 2026"
+    },
+    "https://pdos.csail.mit.edu/publications/": {
+      "title": "MIT CSAIL Parallel and Distributed Operating Systems Group",
+      "description": "MIT CSAIL Parallel and Distributed Operating Systems homepage"
     },
     "https://peeko.whitebeard.blog/": {
       "title": "Peeko — learn assembly with an 8-bit toy",
@@ -3292,12 +4531,44 @@
     "https://people.cs.umass.edu/~sheldon/teaching/cs311/": {
       "title": "CMPSCI 311: Introduction to Algorithms, Fall 2026, Section 01 (Sheldon)"
     },
+    "https://people.csail.mit.edu/rinard/paper/": null,
+    "https://periodicos.puc-rio.br/revistaergodesign-hci": {
+      "title": "Ergodesign & HCI",
+      "description": "fatores humanos; ergonomia; hci; ihc; design; ergodesign"
+    },
     "https://pgexercises.com/": {
       "title": "PostgreSQL Exercises"
+    },
+    "https://ph.pollub.pl/index.php/jcsi/index": {
+      "title": "Journal of Computer Sciences Institute"
+    },
+    "https://ph01.tci-thaijo.org/index.php/jait": {
+      "title": "Journal of Applied Informatics and Technology",
+      "description": "Journal of Applied Informatics and Technology"
+    },
+    "https://philipwalton.com/": {
+      "title": "Home — Philip Walton",
+      "description": "Thoughts on web development, open source, software architecture, and the future."
+    },
+    "https://piccalil.li/blog/": {
+      "title": "Articles",
+      "site": "Piccalilli"
     },
     "https://picoctf.org/": {
       "title": "picoCTF.org is now CyLab Security Academy",
       "description": "picoCTF has joined CyLab Security Academy, Carnegie Mellon University's free cybersecurity learning platform. Existing picoCTF credentials still work."
+    },
+    "https://pinot.apache.org/blog/": {
+      "title": "Blog | Apache Pinot™",
+      "description": "Open-source distributed OLAP database for user-facing and agent-facing analytics",
+      "site": "Apache Pinot™"
+    },
+    "https://planet.igalia.com/": {
+      "title": "Planet Igalia",
+      "description": "Planet Igalia"
+    },
+    "https://planet.mozilla.org/ateam/": {
+      "title": "Engineering Effectiveness at Mozilla"
     },
     "https://planetscale.com/blog": {
       "title": "Blog — PlanetScale",
@@ -3320,6 +4591,13 @@
       "title": "Quest Compiler - Play Free Online | PlayPendium",
       "description": "Write real code, loops, ifs and variables, to march a hero through the dungeon to the exit while enemies close in with every action. A free learn-to-code puzzle."
     },
+    "https://podman.io/blogs": {
+      "title": "Blog | Podman",
+      "description": "Blog"
+    },
+    "https://ponyfoo.com/": {
+      "title": "Pony Foo"
+    },
     "https://portswigger.net/web-security": {
       "title": "Web Security Academy: Free Online Training from PortSwigger",
       "description": "The Web Security Academy is a free online training center for web application security, brought to you by PortSwigger. Create an account to get started."
@@ -3333,6 +4611,10 @@
       "title": "Excel and SQL practice exercises · Practisheet",
       "description": "Practice Excel, SQL and Power BI on one realistic company dataset, in your browser, with instant feedback. Learn to catch the mistakes AI assistants make. Free to start.",
       "site": "Practisheet"
+    },
+    "https://preshing.com/": {
+      "title": "Preshing on Programming",
+      "description": "C is a simple language. You’re only allowed to have one function with each name. C++, on the other hand, gives you much more flexibility: You can have multiple functions …"
     },
     "https://probml.github.io/pml-book/": {
       "title": "“Probabilistic machine learning”: a book series by Kevin Murphy",
@@ -3361,12 +4643,38 @@
       "title": "About - Project Euler",
       "description": "A website dedicated to the fascinating world of mathematics and programming"
     },
+    "https://prometheus.io/blog/": {
+      "title": "Blog | Prometheus",
+      "description": "The Prometheus blog contains articles about the project, its components, and the ecosystem."
+    },
+    "https://protobuf.dev/news/": {
+      "title": "News",
+      "description": "Get the latest news about Protobuf."
+    },
     "https://protohackers.com/": {
       "title": "Protohackers"
+    },
+    "https://pub.scientificirg.com/index.php/JSAA/index": {
+      "title": "Journal of Smart Algorithms and Applications (JSAA)",
+      "description": "A peer-reviewed international journal specializing in computational discovery, intelligent systems, machine learning, and advanced AI applications. The journal publishes original research, reviews,…"
+    },
+    "https://publications.eai.eu/index.php/sis": {
+      "title": "EAI Endorsed Transactions on Scalable Information Systems"
+    },
+    "https://publications.ri.cmu.edu/": {
+      "title": "Robotics Institute Publications Archive - Robotics Institute Carnegie Mellon University"
     },
     "https://publications.rwth-aachen.de/": {
       "title": "RWTH Publications",
       "description": "RWTH Publications - RWTH Publications"
+    },
+    "https://publicera.kb.se/ir": {
+      "title": "Information Research an international electronic journal",
+      "description": "Information Research is a freely available, international, scholarly journal, dedicated to making accessible the results of research across a wide range of information-related disciplines."
+    },
+    "https://pulsar.apache.org/blog/": {
+      "title": "Blog | Apache Pulsar",
+      "description": "Blog"
     },
     "https://pwnable.tw/": {
       "title": "Pwnable.tw",
@@ -3405,14 +4713,27 @@
       "site": "Python Arena"
     },
     "https://pythonprinciples.com/": null,
+    "https://pythonspeed.com/": {
+      "title": "Write faster Python code, and ship your code faster",
+      "description": "Helping you deploy with confidence, ship higher quality code, and speed up your application.",
+      "site": "Python⇒Speed"
+    },
     "https://pytorch.org/blog/": {
       "title": "Blog - PyTorch",
       "site": "PyTorch"
+    },
+    "https://qdrant.tech/blog/": {
+      "title": "Qdrant Blog - Qdrant",
+      "description": "A place to learn how to become an expert traveler through vector space. Subscribe and we will update you on features and news."
     },
     "https://quantum-journal.org/papers/": {
       "title": "Quantum",
       "description": "Quantum is an open-access peer-reviewed journal for quantum science and related fields. Quantum is non-profit and community-run: an effort by researchers and for researchers to make science more…",
       "site": "Quantum"
+    },
+    "https://quarkus.io/blog/": {
+      "title": "Blog",
+      "description": "Quarkus is a Java framework for building fast, efficient, cloud-native applications. It is Kubernetes-native, supports JVM and native executable deployments, provides live reload and delightful…"
     },
     "https://query-u.com/": {
       "title": "Learn SQL Online — Free Practice Problems & Challenges · QueryU",
@@ -3423,6 +4744,11 @@
       "title": "Query Dojo: learn SQL by writing it",
       "description": "Practice SQL in your browser with 100 challenges on real databases, instant feedback on every query, and belts from white to black. No signup.",
       "site": "Query Dojo"
+    },
+    "https://questdb.com/blog/": {
+      "title": "Blog | QuestDB",
+      "description": "Technical articles, tutorials and updates from the QuestDB team",
+      "site": "QuestDB"
     },
     "https://questions.wizardzines.com/": {
       "title": "questions"
@@ -3438,6 +4764,9 @@
       "description": "SQL practice problems organized into Meta, Google, Amazon, Stripe, and more company collections. Run SQL against practice datasets in your browser and get checked instantly. Free — no card, no trial.",
       "site": "Rabbit Hole"
     },
+    "https://rachelandrew.co.uk/archives/": {
+      "title": "Blog | Rachel Andrew"
+    },
     "https://rafalab.dfci.harvard.edu/dsbook/": {
       "title": "Introduction to Data Science",
       "description": "This book introduces concepts and skills that can help you tackle real-world data analysis challenges. It covers concepts from probability, statistical inference, linear regression and machine…"
@@ -3446,6 +4775,11 @@
       "title": "Random ASCII - tech blog of Bruce Dawson",
       "description": "Forecast for randomascii: programming, tech topics, with a chance of unicycling",
       "site": "Random ASCII - tech blog of Bruce Dawson"
+    },
+    "https://raphlinus.github.io/": {
+      "title": "Raph Levien’s blog",
+      "description": "Blog of Raph Levien.",
+      "site": "Raph Levien’s blog"
     },
     "https://raytracing.github.io/books/RayTracingInOneWeekend.html": null,
     "https://react.dev/blog": {
@@ -3470,6 +4804,20 @@
     "https://reeborg.ca/reeborg.html": {
       "title": "Reeborg's World",
       "description": "Free Interactive Programming Tutorials"
+    },
+    "https://reference-global.com/journal/AMCS": {
+      "title": "International Journal of Applied Mathematics and Computer...",
+      "description": "The International Journal of Applied Mathematics and Computer Science is a quarterly published in Poland since 1991 by the University of Zielona Góra in...",
+      "site": "Paradigm"
+    },
+    "https://reference-global.com/journal/CAIT": {
+      "title": "Cybernetics and Information Technologies",
+      "site": "Paradigm"
+    },
+    "https://reference-global.com/journal/FCDS": {
+      "title": "Foundations of Computing and Decision Sciences",
+      "description": "ISSN: 0867-6356 (print version) Foundations of Computing and Decision Sciences (until 1990 Foundations of Control Engineering) is a quarterly peer-reviewed international...",
+      "site": "Paradigm"
     },
     "https://regexle.com/": {
       "title": "regexle",
@@ -3504,6 +4852,11 @@
       "title": "Publications – Google Research",
       "description": "Google publishes hundreds of research papers each year. Publishing our work enables us to collaborate and share ideas with, as well as learn from, the broader scientific…"
     },
+    "https://research.ibm.com/blog": {
+      "title": "Blog",
+      "description": "The IBM Research blog is the home for stories told by the researchers, scientists, and engineers delivering the future of computing.",
+      "site": "IBM Research"
+    },
     "https://research.ibm.com/publications": {
       "title": "Publications",
       "description": "Browse our catalog of publications authored by IBM researchers.",
@@ -3525,15 +4878,42 @@
     "https://research.swtch.com/": {
       "title": "research!rsc"
     },
+    "https://revistas.ulasalle.edu.pe/innosoft": {
+      "title": "Innovación y Software",
+      "description": "ingeniería de software; ciencias de la computación; tecnologías de la información; software; universidad la salle; ulasalle"
+    },
+    "https://revistas.usal.es/cinco/index.php/2255-2863/en/": {
+      "title": "ADCAIJ: Advances in Distributed Computing and Artificial Intelligence Journal",
+      "description": "Computing & Information Technology"
+    },
     "https://rigtorp.se/": {
       "title": "Erik Rigtorp",
       "description": "Live lock-free or die deadlocked! Awesome Lock-Free - A collection of resources on wait-free and lock-free programming. MPMCQueue - A bounded multi-producer multi-consumer lock-free queue written in…",
       "site": "Erik Rigtorp"
     },
     "https://ringzer0team.com/": null,
+    "https://riscv.org/blog/": {
+      "title": "RISC-V Blog",
+      "description": "Explore the latest RISC-V news, interviews, technical insights, industry developments and stories from across the global RISC-V ecosystem.",
+      "site": "RISC-V International"
+    },
+    "https://riset.unisma.ac.id/index.php/INFOTRON": {
+      "title": "Informatics, Electrical and Electronics Engineering (Infotron)",
+      "description": "Informatics, Electrical and Electronics Engineering (Infotron)"
+    },
+    "https://rm.reviste.ubbcluj.ro/": {
+      "title": "Home - Robotica & Management",
+      "description": "“Robotica & Management” is the official journal of Robotics Society of Romania. The journal supports the scientific research on the national and international level by the quality of papers from…",
+      "site": "Robotica & Management"
+    },
     "https://robocode.sourceforge.net/": null,
     "https://roboticsproceedings.org/": {
       "title": "Robotics: Science and Systems - Online Proceedings"
+    },
+    "https://rocksdb.org/blog/": {
+      "title": "Blog",
+      "description": "RocksDB is an embeddable persistent key-value store for fast storage.",
+      "site": "RocksDB"
     },
     "https://rosettacode.org/": {
       "title": "Rosetta Code",
@@ -3543,6 +4923,11 @@
     "https://rstudio-education.github.io/hopr/": {
       "title": "Hands-On Programming with R",
       "description": "This book will teach you how to program in R, with hands-on examples. I wrote it for non-programmers to provide a friendly introduction to the R language. You’ll learn how to load data, assemble and…"
+    },
+    "https://ruslanspivak.com/": {
+      "title": "Ruslan's Blog",
+      "description": "Ruslan's Blog",
+      "site": "Ruslan's Blog"
     },
     "https://rust-book.cs.brown.edu/": {
       "title": "What's Different About This Book? - The Rust Programming Language"
@@ -3554,9 +4939,18 @@
       "title": "Rustlings",
       "description": "Small exercises to get you used to reading and writing Rust code!"
     },
+    "https://sacj.org.za/": {
+      "title": "South African Computer Journal",
+      "description": "The prime purpose of the South African Computer Journal is to publish original research papers in the fields of Computer Science and Information Systems, as well as shorter technical research notes."
+    },
     "https://sadservers.com/": {
       "title": "SadServers: Linux, DevOps & SRE Labs | Interview & Hiring Assessment",
       "description": "Linux Troubleshooting Labs Interview DevOps SRE"
+    },
+    "https://samsaffron.com/": {
+      "title": "Sam Saffron",
+      "description": "Writing about software, performance, Ruby, Discourse, and technology.",
+      "site": "Sam Saffron"
     },
     "https://samwho.dev/memory-allocation/": {
       "title": "Memory Allocation",
@@ -3571,6 +4965,15 @@
       "title": "Schemaverse · A space war played in SQL",
       "description": "A space strategy game played entirely inside PostgreSQL. Buy ships with INSERT, steer them in SQL, and write PL/pgSQL scripts that fly your fleet. Free, in the browser or psql.",
       "site": "Schemaverse"
+    },
+    "https://scifiniti.com/journals/computingai-connect": {
+      "title": "Computing&AI Connect | Scifiniti",
+      "description": "Discover Computing&AI Connect, a peer-reviewed, open-access journal advancing computing sciences and AI, covering data science, cloud computing, and systems.",
+      "site": "Scifiniti"
+    },
+    "https://scipost.org/SciPostPhysCodeb": {
+      "title": "SciPost: SciPost Physics Codebases",
+      "description": "SciPost Journals"
     },
     "https://scratch.mit.edu/": {
       "title": "Scratch - Imagine, Program, Share",
@@ -3608,14 +5011,31 @@
     "https://selectstarsql.com/": {
       "title": "Select Star SQL"
     },
+    "https://serokell.io/blog": {
+      "title": "Blog | Serokell",
+      "description": "Learn about the latest technologies, functional programming, and mathematics on our blog",
+      "site": "Serokell"
+    },
+    "https://servo.org/blog/": {
+      "title": "Blog - Servo aims to empower developers with a lightweight, high-performance alternative for embedding web…",
+      "description": "Servo is a web rendering engine written in Rust, with WebGL and WebGPU support, and adaptable to desktop, mobile, and embedded applications.",
+      "site": "Servo"
+    },
     "https://shopify.engineering/": {
       "title": "Work with us | Shopify Engineering",
       "description": "Shopify powers millions of businesses in more than 175 countries with essential commerce infrastructure. Our engineers and developers work on challenging and impactful projects spanning frontend,…",
       "site": "Shopify"
     },
+    "https://sigmodrecord.org/": {
+      "title": "SIGMOD Record – SIGMOD Record Site"
+    },
     "https://simonwillison.net/": {
       "title": "Simon Willison’s Weblog",
       "site": "Simon Willison’s Weblog"
+    },
+    "https://sistemasi.ftik.unisi.ac.id/index.php/stmsi": {
+      "title": "Sistemasi: Jurnal Sistem Informasi",
+      "description": "Jurnal Sistem Informasi focuses on the publication research in the fields of Information Systems, Computer Science, Information Technology, Data Science, Artificial Intelligence, Software…"
     },
     "https://site-ql.com/en": {
       "title": "Free SQL Practice Online – 703 Interactive Exercises | siteql",
@@ -3628,8 +5048,22 @@
       "site": "siteql"
     },
     "https://slack.engineering/": null,
+    "https://smai-jcm.centre-mersenne.org/": {
+      "title": "The SMAI Journal of computational mathematics"
+    },
     "https://smallcultfollowing.com/babysteps/": {
       "title": "baby steps"
+    },
+    "https://snap.stanford.edu/papers.html": {
+      "title": "SNAP: Papers"
+    },
+    "https://software.imdea.org/research/publications/": {
+      "title": "Publications - The IMDEA Software Institute",
+      "description": "Madrid Institute for Advanced Studies in Software Development Technologies"
+    },
+    "https://solr.apache.org/blog.html": {
+      "title": "Blog Posts",
+      "description": "Welcome to the Apache Solr Blog, where we periodically showcase Solr-related articles, tutorials, and other content. Have something..."
     },
     "https://sourceforge.net/projects/metasploitable/": {
       "title": "Metasploitable",
@@ -3654,6 +5088,11 @@
     "https://spin.atomicobject.com/": {
       "title": "Homepage | Atomic Spin",
       "site": "Atomic Spin"
+    },
+    "https://spring.io/blog/": {
+      "title": "Blog",
+      "description": "Level up your Java code and explore what Spring can do for you.",
+      "site": "Blog"
     },
     "https://sql-academy.org/en": {
       "title": "Learn SQL Online — Free Course with Practice | SQL Academy",
@@ -3731,6 +5170,10 @@
       "title": "The Stack Overflow Blog - Stack Overflow",
       "description": "Essays, opinions, and advice on the act of computer programming, from Stack Overflow."
     },
+    "https://stars.library.ucf.edu/hmc/": {
+      "title": "Human-Machine Communication | University of Central Florida",
+      "description": "Designed as an international, interdisciplinary hub, Human-Machine Communication will publish high-impact scholarship examining human-machine communication."
+    },
     "https://stat110.hsites.harvard.edu/": null,
     "https://stdle.com/": {
       "title": "Stdle · Daily JavaScript Guess-the-Output Puzzle",
@@ -3796,6 +5239,9 @@
       "title": "Tutorial: Build a Next.js user management app | Supabase Docs",
       "description": "Build a Next.js app where users sign up, edit a profile, and upload a photo, and learn how to keep a Supabase Auth session in cookies for server rendering."
     },
+    "https://superfri.org/index.php/superfri/focus-and-scope": {
+      "title": "Focus and Scope | Supercomputing Frontiers and Innovations"
+    },
     "https://svelte.dev/blog": {
       "title": "Svelte blog",
       "description": "Articles about Svelte and UI development"
@@ -3827,6 +5273,14 @@
       "site": "System Design"
     },
     "https://systemdesigncourse.com/": null,
+    "https://talenta.usu.ac.id/JoCAI": {
+      "title": "Data Science: Journal of Computing and Applied Informatics",
+      "description": "jocai"
+    },
+    "https://tarides.com/blog/": {
+      "title": "Explore OCaml, MirageOS, and Secure Systems Engineering",
+      "description": "Dive into the latest trends in distributed systems, cloud infrastructure, functional programming, and more from the experts at Tarides."
+    },
     "https://teachyourselfcs.com/": {
       "title": "Teach Yourself Computer Science",
       "description": "All the resources you need to give yourself a world class computer science education"
@@ -3838,6 +5292,10 @@
       "title": "Learn to Code or Build with AI | Online Courses | Treehouse",
       "description": "Learn to code in HTML, CSS, JavaScript, and Python, or build apps with AI tools like Claude and ChatGPT, no coding required. Start free on Treehouse.",
       "site": "Treehouse"
+    },
+    "https://tech.gc.com/": {
+      "title": "Latest Posts",
+      "site": "GameChanger Tech Blog"
     },
     "https://tech.trivago.com/": {
       "title": "trivago tech blog",
@@ -3861,9 +5319,20 @@
       "description": "Doximity is building the default Clinical AI Suite. Read more on our Technical Blog.",
       "site": "Doximity Technology"
     },
+    "https://teknosi.fti.unand.ac.id/index.php/teknosi": null,
+    "https://tekton.dev/blog/": {
+      "title": "Blog",
+      "description": "News, releases, and technical deep-dives from the Tekton project.",
+      "site": "Tekton"
+    },
     "https://temporal.io/blog": {
       "title": "Blog",
       "description": "Read current articles covering Durable Execution, Temporal Cloud, workflow examination, and open-source news. Stay in the know about Temporal Technologies."
+    },
+    "https://the-guild.dev/blog": {
+      "title": "Blog | The Guild",
+      "description": "Writing from The Guild on open source, GraphQL, and the craft of long-term software.",
+      "site": "The Guild"
     },
     "https://thecodeforge.io/practice/": {
       "title": "Free LeetCode Alternative: 179 Coding Challenges in Your Browser",
@@ -3881,8 +5350,21 @@
       "description": "A blog by the Guardian's internal engineering team. We build and run the Guardian website, mobile apps, editorial tools, revenue products, advertising, and data and identity platforms. This blog is…"
     },
     "https://thenewstack.io/": null,
+    "https://theodi.org/news-and-events/blog/": {
+      "title": "Blog",
+      "description": "The ODI was founded in 2012 by Sir Tim Berners-Lee and Sir Nigel Shadbolt, placing us at the heart of the data economy. Our primary mission is to foster transparency, accountability, and innovation…",
+      "site": "The ODI"
+    },
+    "https://theoretics.episciences.org/": {
+      "title": "TheoretiCS - Homepage"
+    },
     "https://theoryofcomputing.org/": {
       "title": "Theory of Computing: An Open Access Electronic Journal in Theoretical Computer Science"
+    },
+    "https://thoughtbot.com/blog": {
+      "title": "Giant Robots: thoughtbot Blog",
+      "description": "Articles from thoughtbot about product design, web development, mobile development, and growth.",
+      "site": "thoughtbot"
     },
     "https://tigerbeetle.com/blog/": {
       "title": "TigerBeetle Blog",
@@ -3941,14 +5423,26 @@
       "description": "TryHackMe is a free online platform to learn cyber security through hands-on labs and exercises, accessible entirely in your browser — perfect for all skill levels.",
       "site": "TryHackMe"
     },
+    "https://turso.tech/blog": {
+      "title": "Turso Blog",
+      "description": "Articles, tutorials, and updates from Turso and the community.",
+      "site": "Turso"
+    },
     "https://tutorial.djangogirls.org/en/": {
       "title": "Introduction · HonKit"
     },
     "https://twostraws.name/": null,
+    "https://typelevel.org/blog/": {
+      "title": "Blog"
+    },
     "https://ubuntu.com/tutorials/command-line-for-beginners": {
       "title": "The Linux command line for beginners | Ubuntu",
       "description": "Ubuntu is an open source software operating system that runs from the desktop, to the cloud, to all your internet connected things.",
       "site": "Ubuntu"
+    },
+    "https://univagora.ro/jour/index.php/ijccc/index": {
+      "title": "INTERNATIONAL JOURNAL OF COMPUTERS COMMUNICATIONS & CONTROL",
+      "description": "INT J COMPUT COMMUN/IJCCC is open access listed in DOAJ, indexed in DBLP, indexed/abstracted in Scopus (SJR) & Clarivate (ISI Web of Science, JCR). Scopus: CiteScore2019 = 3.4, Q2;"
     },
     "https://up-for-grabs.net/": {
       "title": "Up For Grabs",
@@ -3977,6 +5471,11 @@
     "https://v8.dev/blog": {
       "title": "Blog · V8"
     },
+    "https://valkey.io/blog/": {
+      "title": "Valkey: Blog",
+      "description": "Stay up to date with the latest news, tutorials, and updates from the Valkey team.",
+      "site": "Valkey"
+    },
     "https://vercel.com/blog/category/engineering": {
       "title": "Engineering Blog - Vercel",
       "description": "Engineering deep dives from the Vercel team on performance, infrastructure, frameworks, and how we build the platform.",
@@ -3985,6 +5484,15 @@
     "https://vim-adventures.com/": {
       "title": "Learn VIM while playing a game - VIM Adventures",
       "description": "VIM Adventures is an online game based on VIM's keyboard shortcuts. It's the \"Zelda meets text editing\" game. So come have some fun and learn some VIM!"
+    },
+    "https://vinted.engineering/": {
+      "title": "Blog",
+      "description": "The Engineering Blog from Vinted. These are the voyages of code tailors that help create Vinted."
+    },
+    "https://vispero.com/resources/category/blog/": {
+      "title": "Blog | Vispero",
+      "description": "Articles from Vispero on digital accessibility, compliance, assistive technology and the people behind the work.",
+      "site": "Vispero"
     },
     "https://visualgo.net/": {
       "title": "visualising data structures and algorithms through animation - VisuAlgo",
@@ -3998,8 +5506,17 @@
       "title": "Introduction - Vulkan Tutorial",
       "description": "A tutorial that teaches you everything it takes to render 3D graphics with the Vulkan API. It covers everything from Windows/Linux setup to rendering and debugging."
     },
+    "https://weaviate.io/blog": {
+      "title": "Blog | Weaviate",
+      "description": "Blog"
+    },
     "https://web.cs.ucla.edu/classes/winter25/cs131/": {
       "title": "UCLA Computer Science 131, winter 2025"
+    },
+    "https://web.dev/blog": {
+      "title": "Blog | web.dev",
+      "description": "Our latest news, updates, and stories for developers",
+      "site": "web.dev"
     },
     "https://web.dev/learn/accessibility/": {
       "title": "Learn Accessibility | web.dev",
@@ -4091,6 +5608,9 @@
     "https://web.stanford.edu/class/cs246/": {
       "title": "CS246 | Home"
     },
+    "https://webaim.org/blog/": {
+      "title": "WebAIM: Blog"
+    },
     "https://webcast.berkeley.edu/": {
       "title": "Course Capture | Research, Teaching, & Learning Commons"
     },
@@ -4099,15 +5619,32 @@
       "description": "A collection of all WebKit blog posts.",
       "site": "WebKit"
     },
+    "https://weblog.jamisbuck.org/": {
+      "title": "The Buckblog"
+    },
+    "https://well-typed.com/blog/": {
+      "title": "Blog"
+    },
     "https://wiresharklabs.org/": {
       "title": "Wireshark Labs – learn to troubleshoot with real packet captures",
       "description": "Hands-on Wireshark labs built from real investigations: self-paced WCA Exam Prep and Ranger.",
       "site": "Wireshark Labs"
     },
+    "https://words.filippo.io/": {
+      "title": "Filippo Valsorda"
+    },
     "https://www.100devs.org/": {
       "title": "#100Devs - The best engineers for your next big idea",
       "description": "100Devs Agency, is radical new model for education. Our free academy trains elite engineers that work for the best tech companies in the world. They return to lead the next cohort of engineers who…",
       "site": "100Devs"
+    },
+    "https://www.a11yproject.com/posts/": {
+      "title": "Posts - The A11Y Project",
+      "description": "Wisdom from the community."
+    },
+    "https://www.aece.ro/#gsc.tab=0": {
+      "title": "Advances in Electrical and Computer Engineering - ISSN 1582-7445",
+      "description": "Advances in Electrical and Computer Engineering Journal is a scientific journal. We publish only high quality original scientific articles."
     },
     "https://www.alexedwards.net/blog": {
       "title": "Blog - Alex Edwards"
@@ -4138,6 +5675,13 @@
       "description": "Amazon is a great place to practice science and have real business impact, but that's only one part of the story. Our scientists continue to publish, teach, and engage with the worldwide research…",
       "site": "Amazon Science"
     },
+    "https://www.americaspg.com/journal/20": null,
+    "https://www.americaspg.com/journal/41": null,
+    "https://www.amitmerchant.com/": {
+      "title": "Amit Merchant",
+      "description": "A blog on PHP, JavaScript, and more",
+      "site": "Amit Merchant"
+    },
     "https://www.analyticsvidhya.com/": {
       "title": "Analytics Vidhya | The ultimate place for Generative AI, Data Science and Data Engineering",
       "description": "Analytics Vidhya is the leading community of Analytics, Data Science and AI professionals. We are building the next generation of AI professionals. Get the latest data science, machine learning, and…",
@@ -4151,6 +5695,10 @@
       "title": "Research",
       "description": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
     },
+    "https://www.apollographql.com/blog": {
+      "title": "Apollo GraphQL Blog – latest insights and news on API and GraphQL solutions",
+      "description": "Unlock the power of GraphQL and master modern APIs with the official Apollo GraphQL blog: tutorials, best practices, & cutting-edge insights."
+    },
     "https://www.appacademy.io/course/app-academy-open": {
       "title": "Access App Academy Open: Login for Students Today",
       "description": "Already have an account? Login here to continue your learning journey with App Academy Open and enhance your coding skills.",
@@ -4161,6 +5709,14 @@
       "description": "Download Swift Playground by Apple on the App Store. See screenshots, ratings and reviews, user tips, and more apps like Swift Playground.",
       "site": "App Store"
     },
+    "https://www.ardanlabs.com/blog/": {
+      "title": "Go (Golang), Rust, K8s, AI Technical Blog | Ardan Labs",
+      "description": "Ardan Labs Blog. Ardan Labs is a software engineering firm delivering training, consulting, team augmentation, and software development in Go, Rust, Kubernetes …"
+    },
+    "https://www.arin.net/blog/": {
+      "title": "Blog",
+      "description": "ARIN is a nonprofit, member-based organization that administers IP addresses & ASNs in support of the operation and growth of the Internet."
+    },
     "https://www.atlassian.com/blog/development": {
       "title": "Development Archives - Inside Atlassian",
       "site": "Inside Atlassian"
@@ -4168,6 +5724,10 @@
     "https://www.behance.net/": null,
     "https://www.bigocheatsheet.com/": {
       "title": "Big-O Algorithm Complexity Cheat Sheet (Know Thy Complexities!) @ericdrowell"
+    },
+    "https://www.bjmc.lu.lv/": {
+      "title": "Baltic Journal of Modern Computing",
+      "description": "[Translate to English:] Baltic Journal of Modern Computing (BJMC) is a peer reviewed international open access electronic journal"
     },
     "https://www.boot.dev/": {
       "title": "Learn to Code | Boot.dev",
@@ -4209,9 +5769,19 @@
       "description": "AI EDAM - Professor Amaresh Chakrabarti",
       "site": "Cambridge Core"
     },
+    "https://www.cambridge.org/core/journals/data-and-policy": {
+      "title": "Data &amp; Policy | Cambridge Core",
+      "description": "Data &amp; Policy - Zeynep Engin, Jon Crowcroft, Stefaan Verhulst",
+      "site": "Cambridge Core"
+    },
     "https://www.cambridge.org/core/journals/data-centric-engineering": {
       "title": "Data-Centric Engineering | Cambridge Core",
       "description": "Data-Centric Engineering - Alice Cicirello, Luca Magri",
+      "site": "Cambridge Core"
+    },
+    "https://www.cambridge.org/core/journals/environmental-data-science": {
+      "title": "Environmental Data Science | Cambridge Core",
+      "description": "Environmental Data Science - Julien Brajard",
       "site": "Cambridge Core"
     },
     "https://www.cambridge.org/core/journals/journal-of-functional-programming": {
@@ -4260,8 +5830,17 @@
       "description": "Networking training for IT teams: 68 courses covering CCNA, CCNP, Juniper, F5 BIG-IP, wireless, and automation, with completion reporting for managers.",
       "site": "CBT Nuggets"
     },
+    "https://www.cgt-journal.org/index.php/cgt": {
+      "title": "Computing in Geometry and Topology",
+      "description": "Computing in Geometry and Topology, a diamond open access journal"
+    },
     "https://www.chingu.io/": {
       "title": "Chingu"
+    },
+    "https://www.chipsalliance.org/news/": {
+      "title": "Blog",
+      "description": "CHIPS (Common Hardware for Interfaces, Processors and Systems) Alliance harnesses the energy of open source collaboration to accelerate hardware development.",
+      "site": "CHIPS Alliance"
     },
     "https://www.cis.upenn.edu/~cis1210/current/": {
       "title": "CIS 1210 Fall 2026— Programming Languages and Techniques II (Data Structures and Algorithms)"
@@ -4294,10 +5873,18 @@
       "description": "Class Central helps learners find the best courses on almost any subject, wherever they exist.",
       "site": "Class Central"
     },
+    "https://www.clei.org/cleiej/index.php/cleiej": {
+      "title": "CLEI Electronic Journal",
+      "description": "The CLEI Electronic Journal was created to foster research in Computer Science in Latin America and provide a forum to increase world-wide visibility of the work currently being done in the region.…"
+    },
     "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/": null,
     "https://www.cloudflare.com/learning/network-layer/what-is-a-protocol/": null,
     "https://www.cloudskillsboost.google/": null,
     "https://www.cmu.edu/oli/": null,
+    "https://www.cncf.io/blog/": {
+      "title": "Category: Blog",
+      "site": "CNCF"
+    },
     "https://www.cockroachlabs.com/blog/": {
       "title": "Cockroach Labs Blog | Cockroach Labs",
       "description": "The Cockroach Labs blog is where you will hear from the folks bringing CockroachDB to life. We're opinionated. We're irreverent. We're committed to honesty."
@@ -4407,6 +5994,11 @@
       "description": "Offered by Amazon Web Services. This specialization gives current or aspiring IT professionals an overview of the features, benefits, and ... Enroll for free.",
       "site": "Coursera"
     },
+    "https://www.cppstories.com/": {
+      "title": "C++ Stories",
+      "description": "Stay up-to-date with Modern C++",
+      "site": "C++ Stories"
+    },
     "https://www.cs.cmu.edu/~15150/": {
       "title": "15-150"
     },
@@ -4432,6 +6024,9 @@
     "https://www.cs.cmu.edu/~epxing/Class/10708-20/": {
       "title": "10-708 – Probabilistic Graphical Models"
     },
+    "https://www.cs.cmu.edu/~rwh/papers/": {
+      "title": "Research Papers"
+    },
     "https://www.cs.cornell.edu/~asampson/blog/": {
       "title": "Adrian Sampson: Blog"
     },
@@ -4449,6 +6044,9 @@
     "https://www.cs.cornell.edu/courses/cs6110/2025sp/": {
       "title": "CS 6110 Spring 2025"
     },
+    "https://www.cs.princeton.edu/~appel/papers/": {
+      "title": "Appel's research papers"
+    },
     "https://www.cs.princeton.edu/courses/archive/fall24/cos240/": {
       "title": "COS 240, Fall 2024: General Information"
     },
@@ -4463,6 +6061,9 @@
     },
     "https://www.cs.princeton.edu/research/techreps": {
       "title": "Tech Reports | CS"
+    },
+    "https://www.cs.toronto.edu/~hinton/papers.html": {
+      "title": "Geoffrey E. Hinton's Publications: in reverse chronological order"
     },
     "https://www.cs.umd.edu/class/fall2023/cmsc412/": {
       "title": "CMSC 412 s: Homepage"
@@ -4495,6 +6096,9 @@
       "title": "Cybersecurity, IT Courses & Training Catalog - Cybrary",
       "description": "Cybersecurity & IT courses & training catalog from Cybrary, with all certification preparation, courses & training helping educate individuals, businesses & organizations."
     },
+    "https://www.dabeaz.com/blog.html": {
+      "title": "David Beazley, Blog"
+    },
     "https://www.databricks.com/blog/category/engineering": {
       "title": "Engineering | Databricks Blog",
       "description": "Read the Databricks Engineering category on the company blog for the latest employee stories and events."
@@ -4512,6 +6116,35 @@
     },
     "https://www.deeplearningbook.org/": {
       "title": "Deep Learning"
+    },
+    "https://www.degruyterbrill.com/journal/key/comp/html": {
+      "title": "Open Computer Science",
+      "description": "Open Computer Science is a fully peer-reviewed, open access, electronic journal devoted to computer science. The journal provides readers with free, instant, and permanent access to all content…",
+      "site": "De Gruyter Brill"
+    },
+    "https://www.degruyterbrill.com/journal/key/icom/html": {
+      "title": "i-com",
+      "description": "Objective This journal is devoted to human-computer interaction, media design, usability, engineering and systems evaluation, software ergonomics, cooperative systems, e-learning, mobile and…",
+      "site": "De Gruyter Brill"
+    },
+    "https://www.degruyterbrill.com/journal/key/jdis/html": {
+      "title": "Journal of Data and Information Science",
+      "description": "Aims and Scope The Journal of Data and Information Science, established in 2016, is an open-access, peer-reviewed journal governed by the Chinese Academy of Sciences (CAS) and published by the…",
+      "site": "De Gruyter Brill"
+    },
+    "https://www.degruyterbrill.com/journal/key/jisys/html": {
+      "title": "Journal of Intelligent Systems",
+      "description": "The Journal of Intelligent Systems is an Open Access, peer reviewed journal. The journal provides readers with a compilation of stimulating and up-to-date articles within the field of intelligent…",
+      "site": "De Gruyter Brill"
+    },
+    "https://www.degruyterbrill.com/journal/key/pjbr/html": {
+      "title": "Paladyn",
+      "description": "Paladyn, Journal of Robotics, Intelligent Agents, and Artificial Intelligence is an open-access, peer-reviewed journal dedicated to the interdisciplinary study of intelligent systems — whether…",
+      "site": "De Gruyter Brill"
+    },
+    "https://www.deque.com/blog/": {
+      "title": "Blog - Deque",
+      "site": "Deque"
     },
     "https://www.designgurus.io/course/grokking-system-design-interview-ii": {
       "title": "Advanced System Design Interview (L5/L6) | Grokking Vol. II",
@@ -4546,6 +6179,14 @@
       "title": "Tutorials | DigitalOcean",
       "description": "Follow along with one of our 8,000+ development and sysadmin tutorials."
     },
+    "https://www.djangoproject.com/weblog/": {
+      "title": "News & Events",
+      "description": "The web framework for perfectionists with deadlines.",
+      "site": "Django Project"
+    },
+    "https://www.dmgt.uz.zgora.pl/": {
+      "title": "DMGT"
+    },
     "https://www.docker.com/101-tutorial/": {
       "title": "Docker 101 Tutorial | Docker",
       "description": "Learn how to build and share your first containerized application with this self-paced Docker tutorial.",
@@ -4554,6 +6195,9 @@
     "https://www.dolthub.com/blog/": {
       "title": "DoltHub Blog",
       "description": "Blog for DoltHub, a website hosting databases made with Dolt, an open-source version-controlled SQL database with Git-like semantics."
+    },
+    "https://www.dragonflydigest.com/": {
+      "title": "DragonFly BSD Digest – A running description of activity related to DragonFly BSD."
     },
     "https://www.drivendata.org/competitions/": {
       "title": "Competitions",
@@ -4587,6 +6231,14 @@
       "title": "Blogs",
       "description": "Developer insights and practical how-to articles from our experts to inspire and empower your search experience"
     },
+    "https://www.elspub.com/journals/artificial-intelligence-and-autonomous-systems/home/": {
+      "title": "Home | Artificial Intelligence & Autonomous Systems | Journal | ELSPublishing",
+      "description": "The Journal Artificial Intelligence & Autonomous Systems is an innovative platform that is intended to provide researchers, scholars, and scientists to share state-of-the-art technologies and…"
+    },
+    "https://www.embeddedrelated.com/blogs.php": {
+      "title": "Embedded Systems Blogs",
+      "description": "Read Embedded Systems blog posts from industry experts. Technical articles, tutorials, and insights for engineers and developers."
+    },
     "https://www.enigmagroup.org/": {
       "title": "Enigma Group – SEO & Digital Marketing Agency in Amsterdam",
       "description": "Enigma Group delivers data-driven SEO, PPC, content and digital marketing strategies in Amsterdam to increase visibility, leads and measurable ROI.",
@@ -4596,6 +6248,18 @@
       "title": "Erlang, Elixir & RabbitMQ resources - Erlang Solutions Blog",
       "description": "As supporters of open source tech and Erlang, Elixir, OTP on the BEAM, we share our knowledge and insights with the Community so that we can all grow.",
       "site": "Erlang Solutions"
+    },
+    "https://www.erlang.org/blog/": {
+      "title": "Blog - Erlang/OTP",
+      "description": "The official home of the Erlang Programming Language",
+      "site": "Erlang.org"
+    },
+    "https://www.evanjones.ca/chronological.html": {
+      "title": "Evan Jones - Software Engineer | Computer Scientist"
+    },
+    "https://www.evanmiller.org/": {
+      "title": "Home Page of Evan Miller",
+      "description": "Articles, software, calculators, and opinions."
     },
     "https://www.examveda.com/": {
       "title": "MCQ Questions and Solutions for all Competitive Exams - ExamVeda",
@@ -4619,6 +6283,10 @@
       "title": "Tag: Engineering | Figma Blog",
       "description": "Explore our newest engineering articles and stay up to date with industry best practices. Learn from our expert insights, discover helpful engineering tips, and much more.",
       "site": "Figma"
+    },
+    "https://www.fivetran.com/blog": {
+      "title": "Blog | Ideas to Inform Your Data Strategy | Fivetran",
+      "description": "Fivetran is the smartest way to load data into a warehouse. Our connectors centralize info from apps and databases to unlock profound business insights."
     },
     "https://www.flackbox.com/cisco-ccna-course": {
       "title": "Cisco CCNA Gold Bootcamp training course - FlackBox",
@@ -4660,12 +6328,25 @@
       "title": "Frontend Practice | Project Library",
       "description": "View our collection of projects."
     },
+    "https://www.frontiersin.org/journals/artificial-intelligence": {
+      "title": "Frontiers in Artificial Intelligence",
+      "description": "Research on AI's impact across sectors like healthcare, finance, law, and education, advancing innovation and interdisciplinary collaboration.",
+      "site": "Frontiers"
+    },
     "https://www.frontiersin.org/journals/computer-science": {
       "title": "Frontiers in Computer Science",
       "description": "Explore open-access research in computer science, covering topics such as AI, algorithms, cybersecurity, systems, software engineering and computing theory.",
       "site": "Frontiers"
     },
+    "https://www.frontiersin.org/journals/high-performance-computing": {
+      "title": "Frontiers in High Performance Computing",
+      "description": "Explore open-access research advancing computational speed, scalability, and performance in science and industry.",
+      "site": "Frontiers"
+    },
     "https://www.futurelearn.com/": null,
+    "https://www.galois.com/blog": {
+      "title": "Blog"
+    },
     "https://www.gameaipro.com/": {
       "title": "Game AI Pro",
       "description": "Home of the book Game AI Pro"
@@ -4685,8 +6366,16 @@
       "description": "Your All-in-One Learning Portal. It contains well written, well thought and well explained computer science and programming articles, quizzes and practice/competitive programming/company interview…",
       "site": "GeeksforGeeks"
     },
+    "https://www.getdbt.com/blog": {
+      "title": "dbt Labs Blog | Learn from the experts | dbt Labs",
+      "description": "Learn more about the data analytics industry, dbt Cloud and dbt Core, as well as company news and updates.",
+      "site": "dbt Labs"
+    },
     "https://www.gnu.org/software/bash/manual/": {
       "title": "GNU Bash manual - GNU Project - Free Software Foundation"
+    },
+    "https://www.graphics.stanford.edu/papers/": {
+      "title": "Technical publications"
     },
     "https://www.greatfrontend.com/": null,
     "https://www.guru99.com/": {
@@ -4745,6 +6434,10 @@
       "title": "HackThisSite",
       "description": "HackThisSite.org is a free, safe and legal training ground for hackers to test and expand their ethical hacking skills with challenges, CTFs, and more."
     },
+    "https://www.haiku-os.org/blog/": {
+      "title": "Blogs",
+      "site": "Haiku Project"
+    },
     "https://www.hellointerview.com/": {
       "title": "Hello Interview",
       "description": "Prepare for your software engineering interviews by scheduling a mock interview with a real FAANG interviewer. Get actionable feedback on your performance and improve your interview skills. Master…",
@@ -4753,6 +6446,10 @@
     "https://www.hellointerview.com/learn/code": null,
     "https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction": null,
     "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction": null,
+    "https://www.heroku.com/blog/category/engineering/": {
+      "title": "Engineering Archives",
+      "site": "Heroku"
+    },
     "https://www.hillelwayne.com/post/": {
       "title": "Blog",
       "site": "Hillel Wayne"
@@ -4771,12 +6468,23 @@
       "description": "HowtoForge - Linux Howtos and Tutorials.",
       "site": "HowtoForge"
     },
+    "https://www.humus.name/index.php?page=Articles": {
+      "title": "Security Check"
+    },
     "https://www.hyperiondev.com/": {
       "title": "Hyperion Development",
       "description": "Accelerate your career with a online coding bootcamp. Learn to code in just 3 - 6 months."
     },
     "https://www.ics.uci.edu/~thornton/ics46/": {
       "title": "ICS 46 Spring 2022"
+    },
+    "https://www.ietf.org/blog/": {
+      "title": "IETF 127 Highlights",
+      "description": "More than 900 onsite participants and more than 900 remote gathered for the IETF 127 meeting 14–20 November 2026 at the Hilton San Francisco Union Square in San Francisco, California, and online,…",
+      "site": "IETF"
+    },
+    "https://www.ifi.uzh.ch/en/rpg/publications.html": {
+      "title": "Publications"
     },
     "https://www.includehelp.com/": {
       "title": "Includehelp.com - Learn Latest Computer Programming Languages with solved programs, tutorials, aptitude…",
@@ -4786,10 +6494,19 @@
       "title": "Java Programming Questions and Answers",
       "description": "Java Programming questions and answers with explanations are provided for your competitive exams, placement interviews, and entrance tests."
     },
+    "https://www.influxdata.com/blog/": {
+      "title": "InfluxData Blog",
+      "description": "The place for technical guides, customer observability & IoT use cases, product info, and news on leading time series platform InfluxDB, Telegraf, SQL, & more.",
+      "site": "InfluxData"
+    },
     "https://www.infoq.com/": {
       "title": "InfoQ: Software Development News, Trends & Best Practices - InfoQ",
       "description": "Helping dev teams adopt new technologies and practices. Written by software engineers. Read by over 1.5 million developers worldwide.",
       "site": "InfoQ"
+    },
+    "https://www.infoq.com/java/": {
+      "title": "Evolving Java news and case studies - InfoQ",
+      "description": "Java 9+, Spring, Spring Framework 5, Kotlin, JVM, Clojure, and more"
     },
     "https://www.informatica.si/index.php/informatica/issue/archive": {
       "title": "Archives | Informatica"
@@ -4797,6 +6514,11 @@
     "https://www.inkandswitch.com/": {
       "title": "Ink & Switch",
       "description": "An independent research lab exploring the future of tools for thought."
+    },
+    "https://www.internetsociety.org/blog/": {
+      "title": "Internet Society Blog - Latest Posts - Internet Society",
+      "description": "Read the Internet Society blog to gain insights into the Internet’s most pressing issues.",
+      "site": "Internet Society"
     },
     "https://www.interviewbit.com/": {
       "title": "InterviewBit: Coding Interview Questions",
@@ -4824,16 +6546,39 @@
       "description": "See your security through a hacker's eyes. Bug bounty, pentesting, & VDP solutions to defend with the best. Secure your assets with elite ethical hackers.",
       "site": "Intigriti"
     },
+    "https://www.ipol.im/": {
+      "title": "IPOL Journal · Image Processing On Line",
+      "description": "IPOL is a research journal of image processing and image analysis which emphasizes the role of mathematics as a source for algorithm design and the reproducibility of the research. Each article…"
+    },
     "https://www.isca-archive.org/": {
       "title": "ISCA Archive"
+    },
+    "https://www.ittc.ku.edu/~jsv/Papers/catalog/": {
+      "title": "Online Electronic Catalog of Jeff Vitter",
+      "description": "Online Electronic Catalog of Jeff Vitter"
+    },
+    "https://www.itu.int/en/journal/j-fet/Pages/default.aspx": {
+      "title": "ITU Journal on Future and Evolving Technologies (ITU J-FET)",
+      "site": "ITU"
     },
     "https://www.java-success.com/": null,
     "https://www.java2s.com/": {
       "title": "Programming Tutorials and Source Code Examples",
       "description": "Programming Tutorials and Source Code Examples"
     },
+    "https://www.jenkins.io/blog/": {
+      "title": "The Jenkins Blog",
+      "description": "Jenkins – an open source automation server which enables developers around the world to reliably build, test, and deploy their software",
+      "site": "The Jenkins Blog"
+    },
+    "https://www.jeremykun.com/": null,
     "https://www.jmlr.org/tmlr/": {
       "title": "Transactions on Machine Learning Research"
+    },
+    "https://www.joelonsoftware.com/": {
+      "title": "Joel on Software",
+      "description": "A weblog by Joel Spolsky, a programmer working in New York City, about software and software companies.",
+      "site": "Joel on Software"
     },
     "https://www.johndcook.com/blog/": {
       "title": "Consulting in mathematics, statistics, and data privacy",
@@ -4843,6 +6588,11 @@
     "https://www.jot.fm/": {
       "title": "JOT — The Journal of Object Technology",
       "description": "Journal of Object Technology"
+    },
+    "https://www.journalovi.org/": {
+      "title": "The Journal of Visualization and Interaction – JoVI",
+      "description": "A diamond open-access journal for the InfoVis and HCI communities.",
+      "site": "JoVI"
     },
     "https://www.jschallenger.com/": {
       "title": "JSchallenger",
@@ -4870,6 +6620,10 @@
       "title": "Journal of Statistical Software",
       "description": "Journal of Statistical Software"
     },
+    "https://www.justinweiss.com/articles/archives/": {
+      "title": "All Articles",
+      "site": "Justin Weiss"
+    },
     "https://www.kaggle.com/learn": {
       "title": "Learn Python, Data Viz, Pandas & More | Tutorials | Kaggle",
       "description": "Practical data skills you can apply immediately: that's what you'll learn in these no-cost courses. They're the fastest (and most fun) way to become a data scientist or improve your current skills."
@@ -4878,15 +6632,61 @@
       "title": "Katacoda - Interactive Learning Platform for Software Engineers",
       "description": "Learn the latest technologies with our hands-on labs"
     },
+    "https://www.keaipublishing.com/en/journals/ai-open/": {
+      "title": "AI Open",
+      "description": "AI Open is a freely accessible platform to share actionable knowledge and forward-thinking perspectives on the theory of artificial intelligence and...",
+      "site": "KeAi Publishing"
+    },
+    "https://www.keaipublishing.com/en/journals/biomimetic-intelligence-and-robotics/": {
+      "title": "Biomimetic Intelligence and Robotics | KeAi Publishing",
+      "site": "KeAi Publishing"
+    },
+    "https://www.keaipublishing.com/en/journals/data-science-and-informetrics/": {
+      "title": "Data Science and Informetrics | KeAi Publishing",
+      "site": "KeAi Publishing"
+    },
+    "https://www.keaipublishing.com/en/journals/data-science-and-management/": {
+      "title": "Data Science and Management",
+      "description": "Data Science and Management (DSM) is a peer-reviewed open access journal for original research articles, review articles and technical reports...",
+      "site": "KeAi Publishing"
+    },
+    "https://www.keaipublishing.com/en/journals/international-journal-of-cognitive-computing-in-engineering/": {
+      "title": "International Journal of Cognitive Computing in Engineering",
+      "description": "Cognitive computing is the creation of self-learning systems that use data mining, pattern recognition and natural language processing (NLP) to...",
+      "site": "KeAi Publishing"
+    },
+    "https://www.keaipublishing.com/en/journals/journal-of-automation-and-intelligence/": {
+      "title": "Journal of Automation and Intelligence",
+      "description": "Artificial intelligence (AI) is almost everywhere due to the rapid development of modern technology and popularity of intelligent devices. While...",
+      "site": "KeAi Publishing"
+    },
+    "https://www.keaipublishing.com/en/journals/journal-of-information-and-intelligence/": {
+      "title": "Journal of Information and Intelligence | KeAi Publishing",
+      "site": "KeAi Publishing"
+    },
+    "https://www.keaipublishing.com/en/journals/virtual-reality-and-intelligent-hardware/": {
+      "title": "Virtual Reality & Intelligent Hardware",
+      "description": "Virtual Reality & Intelligent Hardware (VRIH) is an open access journal that aims to showcase and promote distinguished research in the field of...",
+      "site": "KeAi Publishing"
+    },
     "https://www.khanacademy.org/": {
       "title": "Khan Academy"
     },
     "https://www.khanacademy.org/computing": {
       "title": "Khan Academy"
     },
+    "https://www.khronos.org/blog/": {
+      "title": "Khronos Blogs",
+      "description": "The Khronos Blog",
+      "site": "The Khronos Group"
+    },
     "https://www.killsql.org/": {
       "title": "KillSQL — SQL practice in your browser",
       "description": "Free SQL practice in your browser. Interview-style problems, instant feedback, and daily streaks."
+    },
+    "https://www.kitware.com/blog/": {
+      "title": "Making Sense of AI: Reflections From Kitware’s AI Researchers",
+      "description": "For much of Kitware’s history, artificial intelligence has played an integral role in many of our research projects. For decades we have been advancing the state of the art in AI to help scientists…"
     },
     "https://www.kodable.com/": {
       "title": "K-5 Coding, Typing & STEM Games for School and Home | Kodable",
@@ -4961,8 +6761,19 @@
     "https://www.linuxjournal.com/": {
       "title": "Home | Linux Journal"
     },
+    "https://www.ll.mit.edu/r-d/publications": {
+      "title": "Publications | MIT Lincoln Laboratory"
+    },
+    "https://www.llvm.org/pubs/": {
+      "title": "The LLVM Compiler Infrastructure Project"
+    },
     "https://www.malware-traffic-analysis.net/training-exercises.html": {
       "title": "Malware-Traffic-Analysis.net - training exercises"
+    },
+    "https://www.meilisearch.com/blog": {
+      "title": "Blog | Meilisearch",
+      "description": "Latest news, tutorials, and updates from the Meilisearch team. Learn about search, AI, and building great user experiences.",
+      "site": "Meilisearch"
     },
     "https://www.micahlerner.com/": {
       "title": "Micah Lerner"
@@ -4977,9 +6788,20 @@
       "description": "Below is an index of publications written by Microsoft researchers, often in collaboration with the academic community. Opens in a new tab",
       "site": "Microsoft Research"
     },
+    "https://www.mikeash.com/pyblog/": {
+      "title": "mikeash.com: NSBlog"
+    },
+    "https://www.mirantis.com/blog/": {
+      "title": "Blog | Mirantis",
+      "description": "Blog | Mirantis",
+      "site": "Mirantis"
+    },
     "https://www.morling.dev/blog/": {
       "title": "Blogs",
       "site": "Gunnar Morling"
+    },
+    "https://www.mpi-inf.mpg.de/departments/algorithms-complexity/publications": {
+      "title": "Publications - Max Planck Institute for Informatics"
     },
     "https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/publications": {
       "title": "Publications - Max Planck Institute for Informatics"
@@ -4999,9 +6821,19 @@
       "description": "Nature Machine Intelligence will publish high-quality original research and reviews in a wide range of topics in machine learning, robotics and AI. The ...",
       "site": "Nature"
     },
+    "https://www.nature.com/npjai/": {
+      "title": "npj Artificial Intelligence",
+      "description": "npj Artificial Intelligence considers research that explores all aspects of Artificial Intelligence research and devlopement including application and ...",
+      "site": "Nature"
+    },
     "https://www.nature.com/npjqi/": {
       "title": "npj Quantum Information",
       "description": "Open for Submissions Publishing high-quality research on fundamental and applied developments in quantum information. npj Quantum Information is a fully ...",
+      "site": "Nature"
+    },
+    "https://www.nature.com/npjrobot/": {
+      "title": "npj Robotics",
+      "description": "Publishing high-quality research on a robot&apos;s body, environment and applications, and the artificial intelligence that fuels many of these advances. npj ...",
       "site": "Nature"
     },
     "https://www.nature.com/sdata/": {
@@ -5050,6 +6882,11 @@
       "description": "Whether you want to become a network engineer, a hacker, cloud engineer or just want to know how to get started in IT, you’ve come to the right place.",
       "site": "Network Chuck"
     },
+    "https://www.noction.com/blog": {
+      "title": "Noction Blog - subscribe to the latest updates",
+      "description": "Useful articles and best practices in networking technologies, network performance, BGP, routing optimization and automation.",
+      "site": "Noction"
+    },
     "https://www.offensive-security.com/": null,
     "https://www.omnisecu.com/basic-networking/index.php": {
       "title": "Basic computer networking tutorial lessons, computer networking course, and computer networking concepts…",
@@ -5060,6 +6897,11 @@
       "description": "Free TCP/IP tutorials, Free TCP/IP online course, Free TCP/IP study materials, Free TCP/IP study guides and documentation"
     },
     "https://www.open.edu/openlearn/": null,
+    "https://www.openstack.org/blog/": {
+      "title": "OpenStack Blog | Open Infrastructure Foundation",
+      "description": "The latest news and information for the OpenStack Community.",
+      "site": "OpenStack Blog | Open Infrastructure Foundation"
+    },
     "https://www.oreilly.com/": {
       "title": "O'Reilly Media - Technology and Business Training",
       "description": "Build the skills your teams need. Give them the O'Reilly learning platform and equip them with the resources that drive business outcomes."
@@ -5069,10 +6911,18 @@
       "description": "Now, next, and beyond: Tracking need-to-know trends at the intersection of business and technology",
       "site": "O’Reilly Media"
     },
+    "https://www.osnews.com/": {
+      "title": "OSnews – Exploring the Future of Computing",
+      "description": "Exploring the Future of Computing",
+      "site": "OSnews"
+    },
     "https://www.osti.gov/": {
       "title": "OSTI.GOV | U.S. Department of Energy Office of Scientific and Technical Information"
     },
     "https://www.pathrise.com/": null,
+    "https://www.pdl.cmu.edu/Publications/": {
+      "title": "Parallel Data Laboratory"
+    },
     "https://www.percona.com/blog/": {
       "title": "Blog",
       "description": "Discover insights from Percona experts on MySQL, MongoDB, PostgreSQL, and open source database management. Access database performance tips, best practices, and tutorials.",
@@ -5114,6 +6964,11 @@
       "title": "Practice Live Job Interviews - For Free",
       "description": "We match you the best practice peers and set your interviews together, including real-world interview questions, high-quality video chat, collaborative environment, and peer feedback.",
       "site": "Pramp"
+    },
+    "https://www.prefect.io/blog": {
+      "title": "Prefect Blog",
+      "description": "Latest articles on workflow orchestration, data engineering best practices, and real-world implementation stories from teams using Prefect.",
+      "site": "Prefect"
     },
     "https://www.progquiz.com/": {
       "title": "ProgQuiz - Daily Programming Quizzes & Challenges",
@@ -5161,10 +7016,22 @@
       "description": "Interactive tutorial for A*, Dijkstra's Algorithm, and other pathfinding algorithms",
       "site": "Red Blob Games"
     },
+    "https://www.redox-os.org/news/": {
+      "title": "News - Redox - Your Next(Gen) OS",
+      "description": "The Redox official website"
+    },
+    "https://www.reedbeta.com/": {
+      "title": "Nathan Reed’s coding blog",
+      "description": "Pixels and polygons and shaders, oh my!"
+    },
     "https://www.research-collection.ethz.ch/": {
       "title": "Home - Research Collection | ETH Library"
     },
     "https://www.researchsquare.com/": null,
+    "https://www.riotgames.com/en/news?q=tech%20blog": {
+      "title": "News",
+      "site": "Riot Games"
+    },
     "https://www.robots.ox.ac.uk/~vgg/publications/": {
       "title": "Visual Geometry Group - University of Oxford",
       "description": "Computer Vision group from the University of Oxford"
@@ -5196,6 +7063,13 @@
       "description": "SANS Cyber Ranges focus on the practical application and assessment of cybersecurity training. The ranges enable you and your team to apply skills you’ve learned in a curated and isolated…",
       "site": "SANS Institute"
     },
+    "https://www.sarasoueidan.com/blog/": {
+      "title": "The Blog",
+      "description": "— The personal website of Sara Soueidan, inclusive Web UI engineer"
+    },
+    "https://www.scala-lang.org/blog/": {
+      "title": "Blog"
+    },
     "https://www.scaler.com/topics/": {
       "title": "Scaler Topics - Technopedia for Your Mastermind",
       "description": "Scaler Topics offers free certificate courses for all programming languages like Java, Python, C, C++, DSA etc. Learn from top MAANG experts and level up your skills. Explore now",
@@ -5206,8 +7080,24 @@
       "description": "Basic to advanced SQL tutorial for programmers. Learn SQL with step-by-step guide along with applications and example programs by Scaler Topics.",
       "site": "Scaler Topics"
     },
+    "https://www.sciencesphere.org/ijispm/": {
+      "title": "IJISPM - International Journal of Information Systems and Project Management",
+      "description": "The mission of the IJISPM - International Journal of Information Systems and Project Management - is the dissemination of new scientific knowledge on information systems management and project…"
+    },
+    "https://www.sciopen.com/journal/1007-0214": {
+      "title": "Tsinghua Science and Technology",
+      "site": "SciOpen"
+    },
+    "https://www.sciopen.com/journal/1616-8658": {
+      "title": "Fuzzy Information and Engineering",
+      "site": "SciOpen"
+    },
     "https://www.sciopen.com/journal/2096-0433": {
       "title": "Computational Visual Media",
+      "site": "SciOpen"
+    },
+    "https://www.sciopen.com/journal/2097-194X": {
+      "title": "CAAI Artificial Intelligence Research",
       "site": "SciOpen"
     },
     "https://www.scylladb.com/blog/": {
@@ -5256,6 +7146,11 @@
       "title": "SQL Teaching",
       "description": "The easiest way to learn SQL",
       "site": "SQL Teaching"
+    },
+    "https://www.sri.inf.ethz.ch/publications/": {
+      "title": "Publications",
+      "description": "SRI Group Website",
+      "site": "SRI Lab"
     },
     "https://www.statlearning.com/": {
       "title": "An Introduction to Statistical Learning",
@@ -5313,6 +7208,9 @@
       "description": "The Odin Project empowers aspiring web developers to learn together for free"
     },
     "https://www.thinkful.com/": null,
+    "https://www.thinkmind.org/": {
+      "title": "ThinkMind(TM) Digital Library"
+    },
     "https://www.thoughtworks.com/insights": {
       "title": "Insights",
       "description": "From deep technical topics to current business trends, our articles, blogs, report and podcasts have you covered.",
@@ -5348,6 +7246,11 @@
       "title": "TutorialsTeacher - Learn, Practice and Master Technologies",
       "description": "Learn, Practice and Master Technologies with step-by-step tutorials on tutorialsteacher.com. From programming languages to web development and beyond, our comprehensive guides cater to all skill…"
     },
+    "https://www.tweag.io/blog/": {
+      "title": "Blog Tweag",
+      "description": "Engineering blog from Tweag",
+      "site": "Tweag"
+    },
     "https://www.twilio.com/en-us/blog/developers": {
       "title": "Developers",
       "description": "Explore technical topics, solutions, and resources for building with Twilio – and beyond.",
@@ -5364,6 +7267,7 @@
       "description": "Learn online and advance your career with courses in programming, data science, artificial intelligence, digital marketing, and more. Gain in-demand technical skills. Join today!"
     },
     "https://www.udemy.com/": null,
+    "https://www.ukm.my/apjitm/": null,
     "https://www.usenix.org/blog": {
       "title": "USENIX Blog | USENIX"
     },
@@ -5405,6 +7309,16 @@
       "description": "Prepare for AWS, Azure, Google Cloud, DevOps and AI certifications with Whizlabs practice tests, video courses, hands-on labs and live cloud sandboxes.",
       "site": "Whizlabs"
     },
+    "https://www.wilfred.me.uk/": {
+      "title": "Wilfred Hughes::Blog",
+      "description": "programming, language design, and human factors",
+      "site": "Wilfred Hughes::Blog"
+    },
+    "https://www.windytan.com/": {
+      "title": "absorptions",
+      "description": "A blog about signals, programming, music, and other stuff.",
+      "site": "absorptions"
+    },
     "https://www.wireshark.org/resources": {
       "title": "Wireshark • Go Deep | Wireshark • Resources Page",
       "description": "Wireshark: The world's most popular network protocol analyzer",
@@ -5431,6 +7345,9 @@
     },
     "https://www.zachtronics.com/tis-100/": {
       "title": "Zachtronics | TIS-100"
+    },
+    "https://www.zephyrproject.org/blog/": {
+      "title": "Blog – Zephyr Project"
     },
     "https://www2.eecs.berkeley.edu/Pubs/TechRpts/": {
       "title": "Technical Reports | EECS at UC Berkeley"

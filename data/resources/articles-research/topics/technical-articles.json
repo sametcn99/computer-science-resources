@@ -529,6 +529,566 @@
       "description": "Read technical articles on programming languages, algorithms and formal reasoning.",
       "summary": "The written archive includes worked explanations of parsing, functional programming, type systems and program analysis. Readers can use examples to connect abstract language concepts with implementation.",
       "price": "free"
+    },
+    {
+      "name": "Stanford Artificial Intelligence Laboratory Blog",
+      "url": "https://ai.stanford.edu/blog/",
+      "description": "Written explanations of Stanford AI research.",
+      "summary": "The Stanford Artificial Intelligence Laboratory Blog translates research projects into illustrated posts. Explore the archive for accessible explanations of work on learning algorithms, robotics and the behavior of modern AI systems.",
+      "price": "free"
+    },
+    {
+      "name": "Raph Levien's Blog",
+      "url": "https://raphlinus.github.io/",
+      "description": "Text rendering, graphics and programming languages.",
+      "summary": "The articles at Raph Levien's Blog explore text rendering, graphics and programming languages. Read the posts to learn about firsthand implementation notes about typography and rendering pipelines.",
+      "price": "free"
+    },
+    {
+      "name": "Nathan Reed – Blog",
+      "url": "https://www.reedbeta.com/",
+      "description": "Rendering, geometry and shader mathematics.",
+      "summary": "Nathan Reed – Blog is an archive of technical writing on rendering, geometry and shader mathematics. Use the collection to investigate explanations that connect formulas to practical graphics programming.",
+      "price": "free"
+    },
+    {
+      "name": "Aras Pranckevičius – Blog",
+      "url": "https://aras-p.info/blog/",
+      "description": "Rendering and game-engine performance.",
+      "summary": "The articles at Aras Pranckevičius – Blog explore rendering and game-engine performance. Read the posts to learn about measurements and implementation notes on shaders, graphics APIs and asset processing.",
+      "price": "free"
+    },
+    {
+      "name": "Emil Persson – Graphics Articles",
+      "url": "https://www.humus.name/index.php?page=Articles",
+      "description": "Real-time rendering and graphics programming.",
+      "summary": "Browse Emil Persson – Graphics Articles for articles about real-time rendering and graphics programming. Its posts cover technical discussions of rendering methods and graphics experiments.",
+      "price": "free"
+    },
+    {
+      "name": "Piccalilli",
+      "url": "https://piccalil.li/blog/",
+      "description": "Front-end design and modern CSS.",
+      "summary": "Piccalilli collects written articles on front-end design and modern CSS. The archive includes discussions of written guidance on layout, design systems and accessible interfaces.",
+      "price": "free"
+    },
+    {
+      "name": "Ahmad Shadeed – Articles",
+      "url": "https://ishadeed.com/articles/",
+      "description": "CSS layout and responsive interface design.",
+      "summary": "Browse Ahmad Shadeed – Articles for articles about CSS layout and responsive interface design. Its posts cover illustrated breakdowns of how browser layout techniques behave in practice.",
+      "price": "free"
+    },
+    {
+      "name": "CSS in Real Life",
+      "url": "https://css-irl.info/",
+      "description": "Practical CSS and responsive layouts.",
+      "summary": "CSS in Real Life is an archive of technical writing on practical CSS and responsive layouts. Use the collection to investigate articles using concrete examples to explain alignment, grids and visual design.",
+      "price": "free"
+    },
+    {
+      "name": "Frontend Dogma",
+      "url": "https://dxsrc.org/",
+      "description": "CSS, JavaScript and open web standards.",
+      "summary": "Frontend Dogma collects written articles on CSS, JavaScript and open web standards. The archive includes discussions of written examples of styling and scripting for interoperable front ends.",
+      "price": "free"
+    },
+    {
+      "name": "Modern CSS Solutions",
+      "url": "https://moderncss.dev/",
+      "description": "Modern CSS layout and component patterns.",
+      "summary": "Browse Modern CSS Solutions for articles about modern CSS layout and component patterns. Its posts cover working examples covering responsive layouts, selectors and interaction states.",
+      "price": "free"
+    },
+    {
+      "name": "Rachel Andrew – Articles",
+      "url": "https://rachelandrew.co.uk/archives/",
+      "description": "CSS layout and browser standards.",
+      "summary": "Rachel Andrew – Articles is an archive of technical writing on CSS layout and browser standards. Use the collection to investigate explanations of grids, flow and modern layout features by a standards contributor.",
+      "price": "free"
+    },
+    {
+      "name": "Adrian Roselli – Written Articles",
+      "url": "https://adrianroselli.com/",
+      "description": "Web accessibility and inclusive interfaces.",
+      "summary": "The articles at Adrian Roselli – Written Articles explore web accessibility and inclusive interfaces. Read the posts to learn about practical articles on labels, focus, keyboard navigation and assistive-technology testing.",
+      "price": "free"
+    },
+    {
+      "name": "Deque Blog",
+      "url": "https://www.deque.com/blog/",
+      "description": "Accessibility testing and web implementation.",
+      "summary": "Deque Blog collects written articles on accessibility testing and web implementation. The archive includes discussions of engineering guidance for detecting barriers and correcting them in interfaces.",
+      "price": "free"
+    },
+    {
+      "name": "WebAIM Blog",
+      "url": "https://webaim.org/blog/",
+      "description": "Web accessibility and assistive technology.",
+      "summary": "Browse WebAIM Blog for articles about web accessibility and assistive technology. Its posts cover research findings and implementation notes on using and testing accessible sites.",
+      "price": "free"
+    },
+    {
+      "name": "A11Y Project Posts",
+      "url": "https://www.a11yproject.com/posts/",
+      "description": "Practical web accessibility and community guidance.",
+      "summary": "A11Y Project Posts is an archive of technical writing on practical web accessibility and community guidance. Use the collection to investigate written explanations of common barriers and accessible design techniques.",
+      "price": "free"
+    },
+    {
+      "name": "TPGi Blog",
+      "url": "https://vispero.com/resources/category/blog/",
+      "description": "Accessibility engineering and standards.",
+      "summary": "The articles at TPGi Blog explore accessibility engineering and standards. Read the posts to learn about analyses of assistive technologies, accessible components and evaluation methods.",
+      "price": "free"
+    },
+    {
+      "name": "Sara Soueidan – Articles",
+      "url": "https://www.sarasoueidan.com/blog/",
+      "description": "Inclusive front-end design and accessibility.",
+      "summary": "Browse Sara Soueidan – Articles for articles about inclusive front-end design and accessibility. Its posts cover articles combining semantic HTML, CSS and interaction patterns for accessible pages.",
+      "price": "free"
+    },
+    {
+      "name": "Ardan Labs Blog",
+      "url": "https://www.ardanlabs.com/blog/",
+      "description": "Go programming and software design.",
+      "summary": "Browse Ardan Labs Blog for articles about Go programming and software design. Its posts cover articles showing concurrency, error handling and other decisions through Go code.",
+      "price": "free"
+    },
+    {
+      "name": "Dave Cheney – Articles",
+      "url": "https://dave.cheney.net/",
+      "description": "Go runtime behavior and application design.",
+      "summary": "Dave Cheney – Articles is an archive of technical writing on Go runtime behavior and application design. Use the collection to investigate practical discussions of interfaces, testing and performance in Go.",
+      "price": "free"
+    },
+    {
+      "name": "Go Blog by Carl Johnson",
+      "url": "https://blog.carlana.net/",
+      "description": "Go programming and web development.",
+      "summary": "The articles at Go Blog by Carl Johnson explore Go programming and web development. Read the posts to learn about code-based articles on building, testing and understanding Go applications.",
+      "price": "free"
+    },
+    {
+      "name": "Foojay Today",
+      "url": "https://foojay.io/today/",
+      "description": "Java implementation and operations.",
+      "summary": "The articles at Foojay Today explore Java implementation and operations. Read the posts to learn about technical articles about the JVM, language features and deployments.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ Java Articles",
+      "url": "https://www.infoq.com/java/",
+      "description": "Java architecture and platform development.",
+      "summary": "Browse InfoQ Java Articles for articles about Java architecture and platform development. Its posts cover collection of written analyses and how-to articles on building and running JVM applications.",
+      "price": "free"
+    },
+    {
+      "name": "Pythonspeed Articles",
+      "url": "https://pythonspeed.com/",
+      "description": "Python performance and reliable deployment.",
+      "summary": "Pythonspeed Articles is an archive of technical writing on Python performance and reliable deployment. Use the collection to investigate measurements and examples for managing memory, using vectorization and packaging services.",
+      "price": "free"
+    },
+    {
+      "name": "Memfault Interrupt",
+      "url": "https://interrupt.memfault.com/blog/",
+      "description": "Embedded firmware and device reliability.",
+      "summary": "Memfault Interrupt is an archive of technical writing on embedded firmware and device reliability. Use the collection to investigate practical write-ups on debugging, updates, diagnostics and low-level design.",
+      "price": "free"
+    },
+    {
+      "name": "Embedded Artistry – Articles",
+      "url": "https://embeddedartistry.com/blog/",
+      "description": "Embedded software and engineering practice.",
+      "summary": "The articles at Embedded Artistry – Articles explore embedded software and engineering practice. Read the posts to learn about low-level examples about interfaces, hardware interaction and firmware design.",
+      "price": "free"
+    },
+    {
+      "name": "EmbeddedRelated Articles",
+      "url": "https://www.embeddedrelated.com/blogs.php",
+      "description": "Embedded programming and signal processing.",
+      "summary": "Browse EmbeddedRelated Articles for articles about embedded programming and signal processing. Its posts cover practitioner articles with code and reasoning about timing, peripherals and hardware.",
+      "price": "free"
+    },
+    {
+      "name": "Circuit Cellar",
+      "url": "https://circuitcellar.com/",
+      "description": "Embedded systems, electronics and firmware.",
+      "summary": "Circuit Cellar is an archive of technical writing on embedded systems, electronics and firmware. Use the collection to investigate magazine features on practical projects and engineering approaches.",
+      "price": "freemium"
+    },
+    {
+      "name": "FreeBSD Journal",
+      "url": "https://freebsdfoundation.org/our-work/journal/",
+      "description": "FreeBSD and operating system design.",
+      "summary": "The articles at FreeBSD Journal explore FreeBSD and operating system design. Read the posts to learn about written journal features on kernel subsystems, networking and practical administration.",
+      "price": "free"
+    },
+    {
+      "name": "DragonFly BSD Digest",
+      "url": "https://www.dragonflydigest.com/",
+      "description": "DragonFly BSD and Unix-like operating systems.",
+      "summary": "DragonFly BSD Digest is an archive of technical writing on DragonFly BSD and Unix-like operating systems. Use the collection to investigate an archive of project updates and links on storage, kernel work and BSD development.",
+      "price": "free"
+    },
+    {
+      "name": "OSNews",
+      "url": "https://www.osnews.com/",
+      "description": "Operating system history and development.",
+      "summary": "The articles at OSNews explore operating system history and development. Read the posts to learn about editorial coverage of platforms, ports and implementation decisions.",
+      "price": "free"
+    },
+    {
+      "name": "Packet Pushers Articles",
+      "url": "https://packetpushers.net/blog/",
+      "description": "Network architecture and infrastructure operations.",
+      "summary": "Packet Pushers Articles is an archive of technical writing on network architecture and infrastructure operations. Use the collection to investigate written case studies and explainers covering routing, automation and network design.",
+      "price": "free"
+    },
+    {
+      "name": "ipSpace Blog",
+      "url": "https://blog.ipspace.net/",
+      "description": "Data center networking and network automation.",
+      "summary": "The articles at ipSpace Blog explore data center networking and network automation. Read the posts to learn about technical essays on routing behavior, overlays and the operational trade-offs of network designs.",
+      "price": "free"
+    },
+    {
+      "name": "Addy Osmani's Blog",
+      "url": "https://addyosmani.com/blog/",
+      "description": "Front-end performance and engineering practices.",
+      "summary": "Addy Osmani's Blog collects written articles on front-end performance and engineering practices. The archive includes discussions of how developers measure web performance and choose approaches to deliver faster applications.",
+      "price": "free"
+    },
+    {
+      "name": "Infrequently Noted",
+      "url": "https://infrequently.org/",
+      "description": "Browser standards and performance.",
+      "summary": "Infrequently Noted is an archive of technical writing on browser standards and performance. Use the collection to investigate analyses that connect platform decisions with the experience of running websites and web applications.",
+      "price": "free"
+    },
+    {
+      "name": "Armin Ronacher's Writings",
+      "url": "https://lucumr.pocoo.org/",
+      "description": "Python, programming languages and software infrastructure.",
+      "summary": "Browse Armin Ronacher's Writings for articles about Python, programming languages and software infrastructure. Its posts cover firsthand essays about open-source projects, language behavior and developer tools.",
+      "price": "free"
+    },
+    {
+      "name": "Chen Hui Jing's Blog",
+      "url": "https://chenhuijing.com/blog/",
+      "description": "CSS, typography and web layouts.",
+      "summary": "Browse Chen Hui Jing's Blog for articles about CSS, typography and web layouts. Its posts cover illustrated examples that explain browser behaviors and design choices.",
+      "price": "free"
+    },
+    {
+      "name": "Dave Beazley's Blog",
+      "url": "https://www.dabeaz.com/blog.html",
+      "description": "Python, concurrency and language internals.",
+      "summary": "The articles at Dave Beazley's Blog explore Python, concurrency and language internals. Read the posts to learn about programming examples and experiments that explore how Python behaves.",
+      "price": "free"
+    },
+    {
+      "name": "Drew DeVault's Blog",
+      "url": "https://drewdevault.com/",
+      "description": "Unix software and open-source infrastructure.",
+      "summary": "Drew DeVault's Blog collects written articles on Unix software and open-source infrastructure. The archive includes discussions of engineering accounts of developer tooling, systems projects and software maintenance.",
+      "price": "free"
+    },
+    {
+      "name": "Fabulous Adventures in Coding",
+      "url": "https://ericlippert.com/",
+      "description": "C#, type systems and the art of programming.",
+      "summary": "Fabulous Adventures in Coding is an archive of technical writing on C#, type systems and the art of programming. Use the collection to investigate technical series that reason step by step about language features and their implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Evan Jones's Article Archive",
+      "url": "https://www.evanjones.ca/chronological.html",
+      "description": "Distributed systems and application infrastructure.",
+      "summary": "Browse Evan Jones's Article Archive for articles about distributed systems and application infrastructure. Its posts cover engineering notes on performance measurements, concurrency and systems trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Filippo Valsorda's Articles",
+      "url": "https://words.filippo.io/",
+      "description": "Applied cryptographic engineering and protocols.",
+      "summary": "Browse Filippo Valsorda's Articles for articles about applied cryptographic engineering and protocols. Its posts cover technical explanations of cryptographic implementations and library design choices.",
+      "price": "free"
+    },
+    {
+      "name": "Gleb Bahmutov's Blog",
+      "url": "https://glebbahmutov.com/blog/",
+      "description": "JavaScript applications and automated testing.",
+      "summary": "The articles at Gleb Bahmutov's Blog explore JavaScript applications and automated testing. Read the posts to learn about concrete examples for debugging tests and handling browser automation in development.",
+      "price": "free"
+    },
+    {
+      "name": "Henrik Warne's Blog",
+      "url": "https://henrikwarne.com/",
+      "description": "Software maintenance and debugging.",
+      "summary": "Henrik Warne's Blog is an archive of technical writing on software maintenance and debugging. Use the collection to investigate firsthand accounts of how developers investigate failures and improve software practices.",
+      "price": "free"
+    },
+    {
+      "name": "Jake Wharton's Posts",
+      "url": "https://jakewharton.com/blog/",
+      "description": "Android, Kotlin and library engineering.",
+      "summary": "Browse Jake Wharton's Posts for articles about Android, Kotlin and library engineering. Its posts cover developer explanations of how language and platform features influence mobile code.",
+      "price": "free"
+    },
+    {
+      "name": "Preshing on Programming",
+      "url": "https://preshing.com/",
+      "description": "C++, concurrency and memory ordering.",
+      "summary": "Browse Preshing on Programming for articles about C++, concurrency and memory ordering. Its posts cover illustrated walkthroughs of how compiler and hardware choices affect concurrent code.",
+      "price": "free"
+    },
+    {
+      "name": "Jessie Frazelle's Writings",
+      "url": "https://blog.jessfraz.com/",
+      "description": "Containers, systems and computing hardware.",
+      "summary": "Browse Jessie Frazelle's Writings for articles about containers, systems and computing hardware. Its posts cover technical articles on isolation, infrastructure and design decisions below the application layer.",
+      "price": "free"
+    },
+    {
+      "name": "Joel on Software",
+      "url": "https://www.joelonsoftware.com/",
+      "description": "Software development and the work of building products.",
+      "summary": "Joel on Software collects written articles on software development and the work of building products. The archive includes discussions of the archive of essays on design, engineering teams and long-lived software.",
+      "price": "free"
+    },
+    {
+      "name": "Performance is a Feature",
+      "url": "https://mattwarren.org/",
+      "description": ".NET internals and performance measurement.",
+      "summary": "The articles at Performance is a Feature explore .NET internals and performance measurement. Read the posts to learn about quantitative studies of runtime behavior, startup, garbage collection and compiler choices.",
+      "price": "free"
+    },
+    {
+      "name": "A Few Thoughts on Cryptographic Engineering",
+      "url": "https://blog.cryptographyengineering.com/",
+      "description": "Applied cryptography and protocol design.",
+      "summary": "A Few Thoughts on Cryptographic Engineering collects written articles on applied cryptography and protocol design. The archive includes discussions of critical explanations of how cryptographic choices affect privacy and security.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Ash's NSBlog",
+      "url": "https://www.mikeash.com/pyblog/",
+      "description": "MacOS, iOS and Objective-C internals.",
+      "summary": "Mike Ash's NSBlog collects written articles on macOS, iOS and Objective-C internals. The archive includes discussions of technical articles on runtime behavior, memory management and Cocoa APIs.",
+      "price": "free"
+    },
+    {
+      "name": "Nick Craver's Software Imagineering",
+      "url": "https://nickcraver.com/blog/",
+      "description": "Large-scale web performance and .NET infrastructure.",
+      "summary": "The articles at Nick Craver's Software Imagineering explore large-scale web performance and .NET infrastructure. Read the posts to learn about firsthand case studies of how Stack Overflow and related services were engineered.",
+      "price": "free"
+    },
+    {
+      "name": "NSHipster",
+      "url": "https://nshipster.com/",
+      "description": "Swift, Objective-C and Cocoa.",
+      "summary": "NSHipster collects written articles on Swift, Objective-C and Cocoa. The archive includes discussions of reference articles explaining lesser-known APIs and patterns for Apple platforms.",
+      "price": "free"
+    },
+    {
+      "name": "Ole Begemann's Articles",
+      "url": "https://oleb.net/blog/",
+      "description": "Swift and Apple-platform development.",
+      "summary": "The articles at Ole Begemann's Articles explore Swift and Apple-platform development. Read the posts to learn about language and API write-ups that explain how specific implementation choices behave.",
+      "price": "free"
+    },
+    {
+      "name": "Aerotwist Writing",
+      "url": "https://aerotwist.com/blog/",
+      "description": "Browser rendering and web performance.",
+      "summary": "Aerotwist Writing collects written articles on browser rendering and web performance. The archive includes discussions of developer essays about frame rendering, animation and how to diagnose slow interfaces.",
+      "price": "free"
+    },
+    {
+      "name": "Philip Walton's Articles",
+      "url": "https://philipwalton.com/",
+      "description": "Web APIs, performance and front-end architecture.",
+      "summary": "Philip Walton's Articles is an archive of technical writing on web APIs, performance and front-end architecture. Use the collection to investigate practical experiments and explanations from work on browser-based software.",
+      "price": "free"
+    },
+    {
+      "name": "Ruslan Spivak's Blog",
+      "url": "https://ruslanspivak.com/",
+      "description": "Interpreters, network servers and programming fundamentals.",
+      "summary": "Ruslan Spivak's Blog collects written articles on interpreters, network servers and programming fundamentals. The archive includes discussions of multi-part written tutorials that build language and protocol implementations from scratch.",
+      "price": "free"
+    },
+    {
+      "name": "Stephen Colebourne's Blog",
+      "url": "https://blog.joda.org/",
+      "description": "Java language design and date-time libraries.",
+      "summary": "Browse Stephen Colebourne's Blog for articles about Java language design and date-time libraries. Its posts cover engineering discussion of Java APIs, the JVM ecosystem and their evolution.",
+      "price": "free"
+    },
+    {
+      "name": "Vanilla Java",
+      "url": "https://blog.vanillajava.blog/",
+      "description": "JVM internals, concurrency and low-latency software.",
+      "summary": "Vanilla Java collects written articles on JVM internals, concurrency and low-latency software. The archive includes discussions of technical examples focused on the runtime effects of ordinary Java code.",
+      "price": "free"
+    },
+    {
+      "name": "Wilfred Hughes's Blog",
+      "url": "https://www.wilfred.me.uk/",
+      "description": "Programming tools, syntax and editors.",
+      "summary": "Wilfred Hughes's Blog is an archive of technical writing on programming tools, syntax and editors. Use the collection to investigate technical posts on structural diffs, language design and source code tooling.",
+      "price": "free"
+    },
+    {
+      "name": "Java, SQL and jOOQ",
+      "url": "https://blog.jooq.org/",
+      "description": "SQL querying and Java data access.",
+      "summary": "Java, SQL and jOOQ is an archive of technical writing on SQL querying and Java data access. Use the collection to investigate patterns and explanations for relational queries and their behavior in applications.",
+      "price": "free"
+    },
+    {
+      "name": "Kai Uwe's KDE Development Blog",
+      "url": "https://blog.broulik.de/",
+      "description": "Desktop application development in KDE Plasma.",
+      "summary": "Browse Kai Uwe's KDE Development Blog for articles about desktop application development in KDE Plasma. Its posts cover technical updates on user interface behavior, Qt and platform integration.",
+      "price": "free"
+    },
+    {
+      "name": "Advanced Web Machinery",
+      "url": "https://advancedweb.hu/",
+      "description": "Web infrastructure and application engineering.",
+      "summary": "Browse Advanced Web Machinery for articles about web infrastructure and application engineering. Its posts cover articles on deploying, integrating and operating web applications.",
+      "price": "free"
+    },
+    {
+      "name": "Nordic APIs Blog",
+      "url": "https://nordicapis.com/blog/",
+      "description": "API design, documentation and interoperability.",
+      "summary": "Browse Nordic APIs Blog for articles about API design, documentation and interoperability. Its posts cover written guidance on building, versioning and operating APIs.",
+      "price": "free"
+    },
+    {
+      "name": "Robert Elder's Software Articles",
+      "url": "https://blog.robertelder.org/",
+      "description": "Linux command-line tools and systems programming.",
+      "summary": "Robert Elder's Software Articles collects written articles on Linux command-line tools and systems programming. The archive includes discussions of worked examples of processes, data representation and common Unix tools.",
+      "price": "free"
+    },
+    {
+      "name": "Amit Merchant's Blog",
+      "url": "https://www.amitmerchant.com/",
+      "description": "PHP, JavaScript and web development.",
+      "summary": "The articles at Amit Merchant's Blog explore PHP, JavaScript and web development. Read the posts to learn about small worked examples for readers developing and maintaining web applications.",
+      "price": "free"
+    },
+    {
+      "name": "C++ Stories",
+      "url": "https://www.cppstories.com/",
+      "description": "Modern C++ language and libraries.",
+      "summary": "C++ Stories collects written articles on modern C++ language and libraries. The archive includes discussions of source examples explaining standard library features, templates and changes across C++ versions.",
+      "price": "free"
+    },
+    {
+      "name": "Dragan Djuric's Articles",
+      "url": "https://dragan.rocks/",
+      "description": "Clojure, numerical computing and machine learning.",
+      "summary": "Dragan Djuric's Articles is an archive of technical writing on Clojure, numerical computing and machine learning. Use the collection to investigate engineering notes on applying functional code to matrices, numerical libraries and data processing.",
+      "price": "free"
+    },
+    {
+      "name": "Evan Miller's Articles",
+      "url": "https://www.evanmiller.org/",
+      "description": "Applied statistics and software engineering.",
+      "summary": "Evan Miller's Articles is an archive of technical writing on applied statistics and software engineering. Use the collection to investigate tutorials and experiments involving A/B testing, measurement and data tools.",
+      "price": "free"
+    },
+    {
+      "name": "Jake Trent's Posts",
+      "url": "https://jaketrent.com/",
+      "description": "Front-end development and developer tools.",
+      "summary": "Jake Trent's Posts collects written articles on front-end development and developer tools. The archive includes discussions of worked solutions for debugging and implementing application behavior.",
+      "price": "free"
+    },
+    {
+      "name": "The Buckblog",
+      "url": "https://weblog.jamisbuck.org/",
+      "description": "Algorithms, mazes and procedural generation.",
+      "summary": "Browse The Buckblog for articles about algorithms, mazes and procedural generation. Its posts cover written walkthroughs of graph traversal, grid layouts and implementing maze generators.",
+      "price": "free"
+    },
+    {
+      "name": "Math ∩ Programming",
+      "url": "https://www.jeremykun.com/",
+      "description": "Mathematics, algorithms and programming.",
+      "summary": "Math ∩ Programming is an archive of technical writing on mathematics, algorithms and programming. Use the collection to investigate primers and examples that connect proofs and mathematical concepts to executable programs.",
+      "price": "free"
+    },
+    {
+      "name": "Justin Weiss's Articles",
+      "url": "https://www.justinweiss.com/articles/archives/",
+      "description": "Ruby and Rails application development.",
+      "summary": "The articles at Justin Weiss's Articles explore Ruby and Rails application development. Read the posts to learn about written techniques for debugging applications and using the language and framework effectively.",
+      "price": "free"
+    },
+    {
+      "name": "Marek Majkowski's Idea of the Day",
+      "url": "https://idea.popcount.org/",
+      "description": "Networks, Linux and systems programming.",
+      "summary": "Marek Majkowski's Idea of the Day is an archive of technical writing on networks, Linux and systems programming. Use the collection to investigate practical observations about packet handling, test setups and operating-system behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Mary Rose Cook's Blog",
+      "url": "https://maryrosecook.com/blog/",
+      "description": "Programming concepts and creative computing.",
+      "summary": "Mary Rose Cook's Blog collects written articles on programming concepts and creative computing. The archive includes discussions of written explanations and examples that work through how small software systems are built.",
+      "price": "free"
+    },
+    {
+      "name": "Absorptions by Oona Räisänen",
+      "url": "https://www.windytan.com/",
+      "description": "Digital signal processing and sound.",
+      "summary": "Absorptions by Oona Räisänen collects written articles on digital signal processing and sound. The archive includes discussions of demonstrations of finding patterns and extracting information from audio and radio signals.",
+      "price": "free"
+    },
+    {
+      "name": "Pat Shaughnessy's Articles",
+      "url": "https://patshaughnessy.net/",
+      "description": "Ruby, databases and runtime internals.",
+      "summary": "Pat Shaughnessy's Articles is an archive of technical writing on Ruby, databases and runtime internals. Use the collection to investigate technical articles that follow application behavior into the libraries and databases underneath.",
+      "price": "free"
+    },
+    {
+      "name": "Pony Foo",
+      "url": "https://ponyfoo.com/",
+      "description": "JavaScript, web platform APIs and application design.",
+      "summary": "The articles at Pony Foo explore JavaScript, web platform APIs and application design. Read the posts to learn about practical examples from the archive on browser behavior and the way interface code is organized.",
+      "price": "free"
+    },
+    {
+      "name": "Sam Saffron's Writings",
+      "url": "https://samsaffron.com/",
+      "description": "Ruby performance and application infrastructure.",
+      "summary": "Browse Sam Saffron's Writings for articles about Ruby performance and application infrastructure. Its posts cover measurements and engineering notes from maintaining the Discourse forum platform.",
+      "price": "free"
+    },
+    {
+      "name": "Tikhon Jelvis's Blog",
+      "url": "https://jelv.is/blog/",
+      "description": "Functional programming and software design.",
+      "summary": "Browse Tikhon Jelvis's Blog for articles about functional programming and software design. Its posts cover technical essays about reading and writing programs, type systems and program structure.",
+      "price": "free"
+    },
+    {
+      "name": "Laravel News Articles",
+      "url": "https://laravel-news.com/blog/",
+      "description": "Laravel and the PHP ecosystem.",
+      "summary": "The articles at Laravel News Articles explore Laravel and the PHP ecosystem. Read the posts to learn about practical written tutorials on application architecture, frameworks and developer tools.",
+      "price": "free"
     }
   ]
 }
