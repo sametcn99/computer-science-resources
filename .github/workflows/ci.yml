@@ -42,6 +42,9 @@ jobs:
       - name: Verify resource search
         run: bun run check:search
 
+      - name: Verify RSS parsing and snapshots
+        run: bun run check:rss
+
       - name: Build site
         run: bun run build
 

@@ -1,0 +1,137 @@
+import { Parser } from 'htmlparser2'
+import { SaxesParser } from 'saxes'
+import { domain, download } from './site-preview.mjs'
+
+export function safeUrl(value, base) {
+  if (!value?.trim()) return
+  try {
+    const url = new URL(value.trim(), base)
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || !domain(url))
+      return
+    return url
+  } catch {}
+}
+
+export function discover(html, page) {
+  const links = new Set()
+  let base = page
+  const parser = new Parser({
+    onopentag(tag, attrs) {
+      if (tag === 'base') base = safeUrl(attrs.href, page) ?? page
+      if (
+        tag !== 'link' ||
+        !attrs.rel?.toLowerCase().split(/\s+/).includes('alternate') ||
+        !/^application\/(rss|atom)\+xml\b/i.test(attrs.type)
+      )
+        return
+      const link = safeUrl(attrs.href, base)
+      if (
+        link &&
+        domain(link) === domain(page) &&
+        !/\bcomments?\b/i.test(link.pathname + ' ' + attrs.title)
+      )
+        links.add(link.href)
+    }
+  })
+  parser.end(html)
+  return [...links].slice(0, 3)
+}
+
+function plain(value, limit) {
+  let text = '',
+    skip = 0
+  const parser = new Parser({
+    onopentag(tag) {
+      if (['style', 'script', 'iframe'].includes(tag)) skip++
+    },
+    onclosetag(tag) {
+      if (['style', 'script', 'iframe'].includes(tag)) skip--
+      if (['p', 'br', 'li', 'div'].includes(tag)) text += ' '
+    },
+    ontext(chunk) {
+      if (!skip) text += chunk
+    }
+  })
+  parser.end(value ?? '')
+  return text.replace(/\s+/g, ' ').trim().slice(0, limit)
+}
+
+export function parseFeed(xml, base) {
+  const parser = new SaxesParser()
+  const stack = [],
+    posts = new Map()
+  let item, depth
+  parser.on('doctype', () => {
+    throw Error('DTD forbidden')
+  })
+  parser.on('opentag', ({ name, attributes }) => {
+    name = name.toLowerCase()
+    if (!stack.length) {
+      if (!['rss', 'feed', 'rdf:rdf'].includes(name)) throw Error('Unknown feed')
+    }
+    if (stack.length > 64) throw Error('Too deeply nested')
+    const parent = stack.at(-1)
+    const url = safeUrl(attributes['xml:base'], parent?.url ?? base) ?? parent?.url ?? base
+    stack.push({ name, url })
+    if (
+      !item &&
+      ((name === 'entry' && parent?.name === 'feed') ||
+        (name === 'item' && ['channel', 'rdf:rdf'].includes(parent?.name)))
+    ) {
+      item = {}
+      depth = stack.length
+    } else if (
+      item &&
+      stack.length === depth + 1 &&
+      name === 'link' &&
+      attributes.href &&
+      (!attributes.rel || attributes.rel === 'alternate')
+    ) {
+      item.link = safeUrl(attributes.href, url)?.href
+    }
+  })
+  function add(chunk) {
+    if (!item || stack.length <= depth) return
+    const field = stack[depth].name
+    if (
+      [
+        'title',
+        'link',
+        'description',
+        'summary',
+        'pubdate',
+        'published',
+        'updated',
+        'dc:date',
+        'guid'
+      ].includes(field)
+    )
+      item[field] = ((item[field] ?? '') + chunk).slice(0, 8192)
+  }
+  parser.on('text', add)
+  parser.on('cdata', add)
+  parser.on('closetag', () => {
+    const node = stack.pop()
+    if (!item || stack.length !== depth - 1) return
+    const title = plain(item.title, 300)
+    const url = safeUrl(item.link || (/^https:\/\//.test(item.guid) ? item.guid : ''), node.url)
+    const date = Date.parse(item.pubdate || item.published || item.updated || item['dc:date'])
+    const summary = plain(item.summary || item.description, 240)
+    item = undefined
+    if (!title || !url || url.href === base.href || date > Date.now()) return
+    for (const key of [...url.searchParams.keys()])
+      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key)
+    const published = Number.isFinite(date) ? new Date(date).toISOString() : null
+    posts.set(url.href, { title, url: url.href, published, summary })
+  })
+  parser.write(xml).close()
+  if (!posts.size) throw Error('No usable entries')
+  return [...posts.values()]
+    .sort((a, b) => (b.published ?? '').localeCompare(a.published ?? ''))
+    .slice(0, 20)
+}
+
+export async function fetchFeed(href) {
+  const { bytes, url } = await download(new URL(href), 'feed')
+  return { feed: url.href, posts: parseFeed(bytes.toString(), url) }
+}

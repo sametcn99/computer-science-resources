@@ -72,6 +72,15 @@ for (const [path, { collection: c, page }] of pages) {
     badge
   })
 }
+register('/rss', {
+  title: 'RSS Feed',
+  label: 'Articles & Research',
+  description:
+    'Recent engineering articles, technical writing and research from across the archive.',
+  category: 'articles-research',
+  footer: 'CS Resources',
+  badge: 'Latest posts'
+})
 for (const row of all) {
   const host = new URL(row.url).hostname.replace(/^www\./, '')
   register(resourcePath(row), {

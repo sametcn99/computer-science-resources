@@ -117,3 +117,13 @@ For a local browser regression check, run `bun x playwright install chromium` on
 Set `NEXT_PUBLIC_SITE_URL` before building to override the [default origin](../app/shared.ts). This sets canonical links, social image URLs, the sitemap, agent endpoints and the URL copied by the sidebar card. `SITE_URL` only selects the server used by verification scripts.
 
 [Vercel](../vercel.json) runs the ranking refresh before the regular build. Failed ranking downloads keep the previous snapshot. Local builds use the bundled snapshot unless you explicitly refresh it. Umami loads only when `VERCEL_ENV` is `production`. For a fork, review the repository links in [shared.ts](../app/shared.ts), GitHub forms and analytics settings in [layout.tsx](../app/layout.tsx).
+
+## RSS reader
+
+The `/rss` page lists recent posts from Articles & Research. The first 24 cards are rendered at build time. The browser fetches the static `/rss/posts.json` index for filtering. Read URLs and saved cards use the separate `cs-resources-rss` browser storage key.
+
+Run `bun run refresh:rss` to refresh known feeds and discover new catalog URLs. Use `bun run refresh:rss --retry` to revisit missing or failed feeds. Discovery checks same-domain RSS and Atom links and common feed paths. Requests use public HTTPS addresses, bounded redirects, timeouts and a 3 MiB feed limit. A failed refresh retains the last valid entries. The snapshot keeps up to 20 posts per feed. Only a changed post snapshot advances the displayed update time.
+
+The Refresh RSS workflow runs at minute 17 every six hours UTC. The Monday 00:17 run retries missing feeds. It validates both generated JSON files before committing changes to main. The repository must permit the workflow token to push to main and Vercel must deploy that branch. Check the first scheduled run and its production deployment after enabling the workflow.
+
+Run `bun run check:rss` offline to test parsing and snapshot integrity, then `bun run check:rss-ui` with Playwright Chromium against a running production preview. Neither command refreshes feeds.

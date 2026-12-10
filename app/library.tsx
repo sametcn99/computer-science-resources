@@ -17,6 +17,7 @@ import {
   Network,
   Newspaper,
   Plus,
+  Rss,
   School,
   Share2,
   ShieldCheck,
@@ -70,6 +71,9 @@ function Sidebar({ collection: c, sections, total }: Navigation) {
       <a href="/saved" aria-current={c.saved ? 'page' : undefined}>
         <Bookmark />
         Saved<span>{saved.length}</span>
+      </a>
+      <a href="/rss" aria-current={c.base === '/rss' ? 'page' : undefined}>
+        <Rss /> RSS Feed
       </a>
       <h2>Categories</h2>
       {sections.map((s) => {

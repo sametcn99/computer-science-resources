@@ -1,0 +1,320 @@
+'use client'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowUpRight, Bookmark, CheckCheck, Mail, MailOpen, Rss, Search, X } from 'lucide-react'
+import { Shell } from '../library'
+import { Mark } from '../mark'
+import { pageSize, type NavigationSection } from '../shared'
+import type { Post } from './posts'
+import { useReader } from './state'
+
+const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+function age(date: string, now: number) {
+  const minutes = Math.floor((Date.parse(date) - now) / 60000)
+  if (Math.abs(minutes) < 60) return relative.format(minutes, 'minute')
+  if (Math.abs(minutes) < 1440) return relative.format(Math.trunc(minutes / 60), 'hour')
+  if (Math.abs(minutes) < 43200) return relative.format(Math.trunc(minutes / 1440), 'day')
+  return date.slice(0, 10)
+}
+
+export default function Reader({
+  initial,
+  updated,
+  topics,
+  sections,
+  total
+}: {
+  initial: Post[]
+  updated: string
+  topics: string[]
+  sections: NavigationSection[]
+  total: number
+}) {
+  const [posts, setPosts] = useState(initial)
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [attempt, setAttempt] = useState(0)
+  const [now, setNow] = useState(Date.parse(updated))
+  const [tab, setTab] = useState('All')
+  const [query, setQuery] = useState('')
+  const [topic, setTopic] = useState('')
+  const [source, setSource] = useState('')
+  const [oldest, setOldest] = useState(false)
+  const [limit, setLimit] = useState(pageSize)
+  const input = useRef<HTMLInputElement>(null)
+  const { saved, read, mark, save } = useReader()
+  useEffect(() => {
+    useReader.persist?.rehydrate()
+    setNow(Date.now())
+    const timer = setInterval(() => setNow(Date.now()), 60000)
+    function shortcut(e: KeyboardEvent) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === 'k' &&
+        !document.querySelector('[role=dialog]')
+      ) {
+        e.preventDefault()
+        input.current?.focus()
+        input.current?.select()
+      }
+    }
+    document.addEventListener('keydown', shortcut)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('keydown', shortcut)
+    }
+  }, [])
+  useEffect(() => {
+    const controller = new AbortController()
+    setStatus('loading')
+    fetch('/rss/posts.json', { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw Error()
+        return response.json()
+      })
+      .then((data) => {
+        setPosts(data)
+        setStatus('ready')
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setStatus('error')
+      })
+    return () => controller.abort()
+  }, [attempt])
+  const readSet = useMemo(() => new Set(read), [read])
+  const savedSet = useMemo(() => new Set(saved.map((p) => p.url)), [saved])
+  const sources = useMemo(
+    () =>
+      [...new Map([...saved, ...posts].map((p) => [p.source.url, p.source.name]))].sort((a, b) =>
+        a[1].localeCompare(b[1], 'en')
+      ),
+    [posts, saved]
+  )
+  const active = useMemo(() => new Set(posts.map((p) => p.source.url)).size, [posts])
+  const filtered = useMemo(() => {
+    const term = query.trim().toLowerCase()
+    const rows = (tab === 'Saved' ? saved : posts).filter(
+      (p) =>
+        (tab !== 'Unread' || !readSet.has(p.url)) &&
+        (!topic || p.source.topic === topic) &&
+        (!source || p.source.url === source) &&
+        (!term || (p.title + ' ' + p.source.name).toLowerCase().includes(term))
+    )
+    return rows.sort((a, b) =>
+      !a.published
+        ? Number(!!b.published)
+        : !b.published
+          ? -1
+          : (oldest ? 1 : -1) * a.published.localeCompare(b.published)
+    )
+  }, [tab, saved, posts, readSet, topic, source, query, oldest])
+  function reset() {
+    setQuery('')
+    setSource('')
+    setTopic('')
+    setTab('All')
+    setLimit(pageSize)
+  }
+  function search(value: string) {
+    setQuery(value)
+    setLimit(pageSize)
+  }
+  return (
+    <Shell
+      collection={{ base: '/rss' }}
+      sections={sections}
+      total={total}
+      searchForm={
+        <div className="search">
+          <Search />
+          <input
+            type="search"
+            aria-label="Search articles"
+            ref={input}
+            placeholder="Search articles or sources…"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+          {query && (
+            <button
+              aria-label="Clear search"
+              onClick={() => {
+                search('')
+                input.current?.focus()
+              }}
+            >
+              <X />
+            </button>
+          )}
+        </div>
+      }
+    >
+      <div className="rss">
+        <div className="heading">
+          <Rss />
+          <h1>RSS Feed</h1>
+          <span className="count" aria-live="polite">
+            {status === 'loading' ? '…' : filtered.length.toLocaleString('en') + ' posts'}
+          </span>
+        </div>
+        <p className="collection-intro">
+          Articles &amp; Research {status === 'ready' && <> · {active} sources</>} · Updated{' '}
+          <time dateTime={updated} title={updated}>
+            {age(updated, now)}
+          </time>
+        </p>
+        <div className="toolbar">
+          <div className="filters">
+            {['All', 'Unread', 'Saved'].map((label) => (
+              <button
+                key={label}
+                aria-pressed={tab === label}
+                onClick={() => {
+                  setTab(label)
+                  setLimit(pageSize)
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button
+            className="rss-mark"
+            disabled={status === 'loading' || !filtered.some((p) => !readSet.has(p.url))}
+            onClick={() =>
+              mark(
+                filtered.map((p) => p.url),
+                true
+              )
+            }
+          >
+            <CheckCheck />
+            Mark all as read
+          </button>
+        </div>
+        <div className="rss-options">
+          <select
+            aria-label="Source"
+            value={source}
+            onChange={(e) => {
+              setSource(e.target.value)
+              setLimit(pageSize)
+            }}
+          >
+            <option value="">All sources</option>
+            {sources.map(([url, name]) => (
+              <option value={url} key={url}>
+                {name}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Topic"
+            value={topic}
+            onChange={(e) => {
+              setTopic(e.target.value)
+              setLimit(pageSize)
+            }}
+          >
+            <option value="">All topics</option>
+            {topics.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Sort posts"
+            value={oldest ? 'old' : 'new'}
+            onChange={(e) => {
+              setOldest(e.target.value === 'old')
+              setLimit(pageSize)
+            }}
+          >
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+          </select>
+        </div>
+        {status === 'error' && (
+          <div className="empty" role="alert">
+            Couldn’t load the full feed.{' '}
+            <button onClick={() => setAttempt(attempt + 1)}>Retry</button>
+          </div>
+        )}
+        <ul className="results grid">
+          {filtered.slice(0, limit).map((post) => {
+            const { url, title, source, published, summary } = post
+            const seen = readSet.has(url)
+            const marked = savedSet.has(url)
+            const action = seen ? 'Mark as unread' : 'Mark as read'
+            return (
+              <li className="card" key={url} data-read={seen}>
+                <div className="resource">
+                  <Mark row={source} />
+                  <div>
+                    <strong>{source.name}</strong>
+                    {published && (
+                      <time dateTime={published} title={published}>
+                        {age(published, now)}
+                      </time>
+                    )}
+                  </div>
+                </div>
+                <button
+                  className="bookmark"
+                  aria-label={'Save ' + title}
+                  title={marked ? 'Remove from saved' : 'Save post'}
+                  aria-pressed={marked}
+                  onClick={() => save(post)}
+                >
+                  <Bookmark />
+                </button>
+                <h2>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => mark([url], true)}
+                    onAuxClick={(e) => {
+                      if (e.button === 1) mark([url], true)
+                    }}
+                  >
+                    {title}
+                    <ArrowUpRight />
+                  </a>
+                </h2>
+                {summary && <p>{summary}</p>}
+                <div className="details">
+                  <span>{source.topic}</span>
+                  <button
+                    className="rss-toggle"
+                    aria-label={action + ' — ' + title}
+                    title={action}
+                    onClick={() => mark([url], !seen)}
+                  >
+                    {seen ? <MailOpen /> : <Mail />}
+                  </button>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+        {!filtered.length && status !== 'loading' && (
+          <div className="empty">
+            <h2>
+              {query || topic || source
+                ? 'No matching posts'
+                : tab === 'Saved'
+                  ? 'No saved posts yet'
+                  : tab === 'Unread'
+                    ? 'You’re all caught up'
+                    : 'No posts yet'}
+            </h2>
+            <button onClick={reset}>Show all posts</button>
+          </div>
+        )}
+        {filtered.length > limit && (
+          <button className="rss-more" onClick={() => setLimit(limit + pageSize)}>
+            Load more
+          </button>
+        )}
+      </div>
+    </Shell>
+  )
+}

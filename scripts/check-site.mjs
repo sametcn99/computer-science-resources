@@ -81,6 +81,17 @@ for (const url of [...urls, ...Array.from(aliases.keys(), (link) => new URL(link
     assert.equal(crumbs.at(-1).item, target, url.pathname)
     for (const [i, crumb] of crumbs.entries()) assert.equal(crumb.position, i + 1)
   }
+  if (url.pathname === '/rss') {
+    assert.equal(schema['@type'], 'CollectionPage')
+    const posts = JSON.parse(await get('/rss/posts.json'))
+    assert(posts.length && new Set(posts.map((post) => post.url)).size === posts.length)
+    assert.deepEqual(
+      schema.mainEntity.itemListElement.map((item) => item.url),
+      posts.slice(0, 24).map((post) => post.url)
+    )
+    assert(html.includes('target="_blank" rel="noopener noreferrer"'))
+    continue
+  }
   // Each card must lead to a page with an indexable canonical destination.
   const links = Array.from(
     html.matchAll(/<h[23]><a href="(\/resource\/[^"]+)"/g),

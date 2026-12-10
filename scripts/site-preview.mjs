@@ -25,10 +25,12 @@ export function domain(url) {
 // Resolve once, then pass only a public address to the TLS socket. Recheck each redirect.
 export async function download(
   url,
-  image = false,
+  mode = false,
   redirects = 3,
   signal = AbortSignal.timeout(5500)
 ) {
+  const image = mode === true
+  const feed = mode === 'feed'
   if (url.protocol !== 'https:' || url.username || url.password || url.port || !domain(url))
     throw Error('Invalid destination')
   const response = await new Promise((resolve, reject) => {
@@ -47,7 +49,11 @@ export async function download(
         headers: {
           'user-agent':
             'CSResourcesPreview/1.0 (+https://github.com/sametcn99/computer-science-resources)',
-          accept: image ? 'image/*' : 'text/html'
+          accept: feed
+            ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
+            : image
+              ? 'image/*'
+              : 'text/html'
         }
       },
       resolve
@@ -58,18 +64,19 @@ export async function download(
     response.destroy()
     if (redirects && [301, 302, 303, 307, 308].includes(statusCode) && headers.location) {
       const next = new URL(headers.location, url)
-      if (image || domain(next) === domain(url)) return download(next, image, redirects - 1, signal)
+      if (image || domain(next) === domain(url)) return download(next, mode, redirects - 1, signal)
     }
     throw Error('HTTP ' + statusCode)
   }
-  const limit = image ? 512 * 1024 : 192 * 1024
+  const limit = feed ? 3 * 1024 * 1024 : image ? 512 * 1024 : 192 * 1024
   const chunks = []
   let size = 0
   for await (const chunk of response) {
     size += chunk.length
+    if (feed && size > limit) throw Error('Large feed')
     if (size > limit && image) throw Error('Large icon')
     chunks.push(chunk)
-    if (size >= limit || (!image && /<\/head\s*>/i.test(chunk.toString()))) break
+    if (!feed && (size >= limit || (!image && /<\/head\s*>/i.test(chunk.toString())))) break
   }
   return { url, bytes: Buffer.concat(chunks).subarray(0, limit) }
 }

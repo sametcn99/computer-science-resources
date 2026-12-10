@@ -12,6 +12,9 @@
     "validate": "node scripts/validate.mjs",
     "merge:resources": "node scripts/merge_resources.mjs",
     "refresh:sites": "node scripts/refresh-sites.mjs --all",
+    "refresh:rss": "node scripts/refresh-rss.mjs",
+    "check:rss": "node scripts/check-rss.mjs",
+    "check:rss-ui": "node scripts/check-rss-ui.mjs",
     "refresh:ranks": "node scripts/refresh-ranks.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -47,6 +50,7 @@
     "markdownlint-cli2": "^0.23.2",
     "playwright": "^1.65.2",
     "prettier": "^3.9.6",
+    "saxes": "^6.0.0",
     "sharp": "0.35.6",
     "tldts": "^7.6.6",
     "typescript": "^7.0.2"

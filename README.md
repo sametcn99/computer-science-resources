@@ -11,6 +11,7 @@ CS Resources is a community-maintained archive of computer science courses, codi
 - **Choose how to browse.** Pages show 24 resources at a time. Turn on **Infinite scroll** beside the sorting controls for a continuous list. The browser remembers your choice.
 - **Compare options.** Filter by price, switch between grid and list views, or open a card to read the summary and explore similar resources. **Visit website** opens the original site in a new tab.
 - **Ask your AI agent.** Find the card below the sidebar categories. Copy the archive URL or [copy a ready-to-use prompt](docs/agent-access.md#share-the-archive) and paste it into your agent.
+- **[Follow the RSS feed](https://computer-science-resources.vercel.app/rss).** Search recent articles and research by title or publisher, filter by topic and open posts on their original sites. Read status and saved posts stay in this browser.
 - **Save a resource.** Bookmarks and view preferences stay in the current browser. No account is needed.
 
 See [keyboard controls and accessibility](ACCESSIBILITY.md) for search shortcuts, navigation and slideshow controls.

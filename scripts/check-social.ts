@@ -5,7 +5,7 @@ import { all, pages } from '../app/catalog'
 import { origin, resourcePath } from '../app/shared'
 
 const base = process.env.SITE_URL ?? 'http://127.0.0.1:3000'
-const paths = [...pages.keys(), ...all.map(resourcePath)]
+const paths = ['/rss', ...pages.keys(), ...all.map(resourcePath)]
 const images = new Set<string>()
 const digests = new Map<string, string>()
 
