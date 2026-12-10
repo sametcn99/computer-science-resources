@@ -20,7 +20,7 @@ const community = [
 
 export default function Footer() {
   return (
-    <footer>
+    <footer id="archive-footer" tabIndex={-1}>
       <div className="footer-inner">
         <div className="footer-grid">
           <div className="footer-about">

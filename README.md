@@ -8,6 +8,7 @@ CS Resources is a community-maintained archive of computer science courses, codi
 
 - **Browse by topic.** Expand a sidebar category to see its topics. The first page highlights popular resources when picks are available.
 - **Search within a collection.** Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a site URL. Choose **Search all resources** to carry a query beyond the current category, topic or saved list.
+- **Choose how to browse.** Pages show 24 resources at a time. Turn on **Infinite scroll** beside the sorting controls for a continuous list. The browser remembers your choice.
 - **Compare options.** Filter by price, switch between grid and list views, or open a card to read the summary and explore similar resources. **Visit website** opens the original site in a new tab.
 - **Ask your AI agent.** Find the card below the sidebar categories. Copy the archive URL or [copy a ready-to-use prompt](docs/agent-access.md#share-the-archive) and paste it into your agent.
 - **Save a resource.** Bookmarks and view preferences stay in the current browser. No account is needed.

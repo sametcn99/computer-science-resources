@@ -21,6 +21,7 @@ import { Shell, Card, label } from './library'
 import { SearchBox } from './search-box'
 import { createSearchIndex, searchRows, suggestName, maxQuery } from './search'
 import Carousel from './carousel'
+import { VirtualResults, rememberPosition } from './virtual-results'
 const sorts = ['Default', 'Name A–Z', 'Name Z–A']
 type Props = { collection: Collection; page: number; sections: NavigationSection[]; total: number }
 
@@ -96,12 +97,13 @@ function Pagination({
 }
 
 export default function Archive({ collection: c, sections, page, total }: Props) {
-  const { view, setView, saved } = usePreferences()
+  const { view, setView, saved, infinite, setInfinite } = usePreferences()
   const defaults = { query: '', price: c.price ?? 'all', sort: sorts[0], current: page }
   const [state, setState] = useState(defaults)
   const { query, price, sort, current } = state
   const main = useRef<HTMLHeadingElement>(null)
   const editing = useRef(false)
+  const focusVirtual = useRef<() => void>(null)
   useEffect(() => {
     function restore() {
       const params = new URLSearchParams(location.search)
@@ -150,7 +152,9 @@ export default function Archive({ collection: c, sections, page, total }: Props)
   const suggestion = term && !rows.length ? suggestName(scoped, term) : undefined
   const count = Math.ceil(rows.length / pageSize)
   const active = Math.min(current, count || 1)
-  const results = rows.slice((active - 1) * pageSize, active * pageSize)
+  const offset = (active - 1) * pageSize
+  const results = rows.slice(offset, active * pageSize)
+  const continuous = infinite && count > 1
   const globalSearch = '/?q=' + encodeURIComponent(term)
   function update(patch: Partial<typeof state>, typing = false) {
     const next = { ...state, current: 1, ...patch }
@@ -171,17 +175,22 @@ export default function Archive({ collection: c, sections, page, total }: Props)
     // One history entry per search, not per keystroke.
     if (url.href !== location.href) {
       if (typing && editing.current && next.query.trim()) history.replaceState(null, '', url)
-      else history.pushState(null, '', url)
+      else {
+        if (continuous) rememberPosition()
+        history.pushState(null, '', url)
+      }
     }
     editing.current = typing && !!next.query.trim()
     if (window.scrollY > 0) window.scrollTo(0, 0)
   }
   function focusResults() {
     editing.current = false
+    if (focusVirtual.current) return focusVirtual.current()
     const first = document.querySelector<HTMLAnchorElement>('.results .resource a')
     const target = first ?? main.current
     target?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
+    target?.scrollIntoView({ block: 'nearest' })
   }
   return (
     <Shell
@@ -298,6 +307,16 @@ export default function Archive({ collection: c, sections, page, total }: Props)
             )
           )}
         </div>
+        <button
+          type="button"
+          className="scroll-mode"
+          role="switch"
+          aria-checked={infinite}
+          onClick={() => setInfinite(!infinite)}
+        >
+          <span aria-hidden="true" />
+          Infinite scroll
+        </button>
         <SortMenu
           sort={sort}
           onChange={(v) => {
@@ -321,7 +340,23 @@ export default function Archive({ collection: c, sections, page, total }: Props)
           </Toggle.Item>
         </Toggle.Root>
       </div>
-      {results.length ? (
+      {continuous ? (
+        <>
+          {offset > 0 && (
+            <button className="from-start" onClick={() => update({ current: 1 })}>
+              Browse from the first result
+            </button>
+          )}
+          <VirtualResults
+            ref={focusVirtual}
+            key={JSON.stringify([term, price, sort, active, view])}
+            rows={rows}
+            offset={offset}
+            sections={sections}
+            view={view}
+          />
+        </>
+      ) : results.length ? (
         <ul className={'results ' + view}>
           {results.map((r) => (
             <Card key={r.url} row={r} section={sections.find((s) => s.id === r.category)!} />
@@ -372,17 +407,19 @@ export default function Archive({ collection: c, sections, page, total }: Props)
           )}
         </div>
       )}
-      <Pagination
-        base={c.base}
-        page={active}
-        count={count}
-        local={local}
-        onChange={(n) => {
-          update({ current: n })
-          main.current?.focus()
-          window.scrollTo(0, 0)
-        }}
-      />
+      {!continuous && (
+        <Pagination
+          base={c.base}
+          page={active}
+          count={count}
+          local={local}
+          onChange={(n) => {
+            update({ current: n })
+            main.current?.focus()
+            window.scrollTo(0, 0)
+          }}
+        />
+      )}
     </Shell>
   )
 }

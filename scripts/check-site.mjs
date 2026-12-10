@@ -135,7 +135,7 @@ async function checkPicks(path, resources) {
   return picks.length
 }
 const home = await get('/')
-const footer = home.match(/<footer>(.*?)<\/footer>/s)?.[1]
+const footer = home.match(/<footer id="archive-footer" tabindex="-1">(.*?)<\/footer>/s)?.[1]
 assert(footer, 'Missing server-rendered footer')
 for (const category of categories)
   assert(footer.includes('href="/resources/' + category.id + '"'), category.id)

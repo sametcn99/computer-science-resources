@@ -118,10 +118,14 @@ function Sidebar({ collection: c, sections, total }: Navigation) {
 export function Card({
   row: r,
   section,
+  position,
+  size,
   related = false
 }: {
   row: Entry
   section: Section
+  position?: number
+  size?: number
   related?: boolean
 }) {
   const { saved, toggle } = usePreferences()
@@ -129,7 +133,12 @@ export function Card({
   const Icon = icons[r.category] ?? FolderCode
   const Heading = related ? 'h3' : 'h2'
   return (
-    <li className="card">
+    <li
+      className="card"
+      role={position ? 'listitem' : undefined}
+      aria-posinset={position}
+      aria-setsize={size}
+    >
       <div className="resource">
         <Mark row={r} />
         <Heading>
@@ -168,31 +177,7 @@ export function Shell({
   children
 }: Navigation & { searchForm?: React.ReactNode; children: React.ReactNode }) {
   const sidebar = <Sidebar collection={c} sections={sections} total={total} />
-  const headerRef = useRef<HTMLElement>(null)
-  const sidebarRef = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    const header = headerRef.current
-    const aside = sidebarRef.current
-    const nav = aside?.querySelector('nav')
-    if (!header || !aside || !nav) return
-
-    // Keep the navigation sticky only while all its controls fit below the header.
-    const updateSticky = () => {
-      const available = document.documentElement.clientHeight - header.offsetHeight
-      aside.toggleAttribute('data-sticky', nav.offsetHeight > 0 && nav.offsetHeight <= available)
-    }
-
-    updateSticky()
-    const observer = new ResizeObserver(updateSticky)
-    observer.observe(nav)
-    observer.observe(header)
-    window.addEventListener('resize', updateSticky)
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', updateSticky)
-    }
-  }, [])
   useEffect(() => {
     usePreferences.persist?.rehydrate()
   }, [])
@@ -201,7 +186,7 @@ export function Shell({
       <a className="skip" href="#main">
         Skip to resources
       </a>
-      <header ref={headerRef}>
+      <header>
         <div className="top">
           <Dialog.Root>
             <Dialog.Trigger className="mobile" aria-label="Open navigation">
@@ -241,7 +226,7 @@ export function Shell({
         </div>
       </header>
       <div className="shell">
-        <aside ref={sidebarRef}>{sidebar}</aside>
+        <aside>{sidebar}</aside>
         <main id="main">{children}</main>
       </div>
     </>
