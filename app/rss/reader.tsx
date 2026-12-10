@@ -1,6 +1,19 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, Bookmark, CheckCheck, Mail, MailOpen, Rss, Search, X } from 'lucide-react'
+import * as Toggle from '@radix-ui/react-toggle-group'
+import {
+  AlignJustify,
+  ArrowUpRight,
+  Bookmark,
+  CheckCheck,
+  LayoutGrid,
+  List,
+  Mail,
+  MailOpen,
+  Rss,
+  Search,
+  X
+} from 'lucide-react'
 import { Shell } from '../library'
 import { Mark } from '../mark'
 import { pageSize, type NavigationSection } from '../shared'
@@ -40,7 +53,7 @@ export default function Reader({
   const [oldest, setOldest] = useState(false)
   const [limit, setLimit] = useState(pageSize)
   const input = useRef<HTMLInputElement>(null)
-  const { saved, read, mark, save } = useReader()
+  const { saved, read, mark, save, view, setView } = useReader()
   useEffect(() => {
     useReader.persist?.rehydrate()
     setNow(Date.now())
@@ -189,6 +202,25 @@ export default function Reader({
             <CheckCheck />
             Mark all as read
           </button>
+          <Toggle.Root
+            className="views"
+            type="single"
+            aria-label="Display"
+            value={view}
+            onValueChange={(value) => {
+              if (value === 'grid' || value === 'list' || value === 'compact') setView(value)
+            }}
+          >
+            <Toggle.Item value="grid" aria-label="Grid view" title="Grid view">
+              <LayoutGrid aria-hidden="true" />
+            </Toggle.Item>
+            <Toggle.Item value="list" aria-label="List view" title="List view">
+              <List aria-hidden="true" />
+            </Toggle.Item>
+            <Toggle.Item value="compact" aria-label="Compact view" title="Compact view">
+              <AlignJustify aria-hidden="true" />
+            </Toggle.Item>
+          </Toggle.Root>
         </div>
         <div className="rss-options">
           <select
@@ -237,7 +269,7 @@ export default function Reader({
             <button onClick={() => setAttempt(attempt + 1)}>Retry</button>
           </div>
         )}
-        <ul className="results grid">
+        <ul className={view === 'grid' ? 'results grid' : 'results'} data-view={view}>
           {filtered.slice(0, limit).map((post) => {
             const { url, title, source, published, summary } = post
             const seen = readSet.has(url)
@@ -256,15 +288,6 @@ export default function Reader({
                     )}
                   </div>
                 </div>
-                <button
-                  className="bookmark"
-                  aria-label={'Save ' + title}
-                  title={marked ? 'Remove from saved' : 'Save post'}
-                  aria-pressed={marked}
-                  onClick={() => save(post)}
-                >
-                  <Bookmark />
-                </button>
                 <h2>
                   <a
                     href={url}
@@ -279,17 +302,28 @@ export default function Reader({
                     <ArrowUpRight />
                   </a>
                 </h2>
-                {summary && <p>{summary}</p>}
+                {summary && view !== 'compact' && <p>{summary}</p>}
                 <div className="details">
-                  <span>{source.topic}</span>
-                  <button
-                    className="rss-toggle"
-                    aria-label={action + ' — ' + title}
-                    title={action}
-                    onClick={() => mark([url], !seen)}
-                  >
-                    {seen ? <MailOpen /> : <Mail />}
-                  </button>
+                  {view !== 'compact' && <span>{source.topic}</span>}
+                  <div className="rss-actions">
+                    <button
+                      className="bookmark"
+                      aria-label={'Save ' + title}
+                      title={marked ? 'Remove from saved' : 'Save post'}
+                      aria-pressed={marked}
+                      onClick={() => save(post)}
+                    >
+                      <Bookmark />
+                    </button>
+                    <button
+                      className="rss-toggle"
+                      aria-label={action + ' — ' + title}
+                      title={action}
+                      onClick={() => mark([url], !seen)}
+                    >
+                      {seen ? <MailOpen /> : <Mail />}
+                    </button>
+                  </div>
                 </div>
               </li>
             )

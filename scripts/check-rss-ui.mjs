@@ -11,9 +11,12 @@ try {
   await page.goto('/rss')
   const cards = page.locator('.rss .card')
   const first = cards.first()
+  const results = page.locator('.rss .results')
   const button = (name) => page.locator('.rss').getByRole('button', { name, exact: true })
+  const view = (name) => page.getByRole('radio', { name, exact: true })
   await button('Load more').waitFor()
   assert.equal(await cards.count(), 24)
+  assert.equal(await view('Grid view').getAttribute('aria-checked'), 'true')
   await button('Load more').click()
   assert.equal(await cards.count(), 48)
   const href = await first.locator('a').getAttribute('href')
@@ -24,6 +27,18 @@ try {
   await search.fill(title.slice(0, 25))
   assert.equal(await first.locator('a').getAttribute('href'), href)
   await search.clear()
+  await view('Grid view').press('ArrowRight')
+  await page.waitForFunction(
+    () => document.activeElement?.getAttribute('aria-label') === 'List view'
+  )
+  await page.keyboard.press('Space')
+  await page.locator('.rss .results[data-view="list"]').waitFor()
+  assert((await cards.locator('p').count()) > 0)
+  const listHeight = (await first.boundingBox()).height
+  await view('Compact view').click()
+  assert.equal(await results.getAttribute('data-view'), 'compact')
+  assert.equal(await cards.locator('p').count(), 0)
+  assert((await first.boundingBox()).height < listHeight)
   await first.locator('.bookmark').click()
   await page.context().route('https://**/*', (route) => route.fulfill({ body: 'Article' }))
   const popup = page.waitForEvent('popup')
@@ -34,11 +49,13 @@ try {
   await article.close()
   await page.reload()
   await button('Load more').waitFor()
+  await page.locator('.rss .results[data-view="compact"]').waitFor()
   await button('Saved').click()
   assert.equal(await cards.count(), 1)
   assert.equal(await first.getAttribute('data-read'), 'true')
   await first.locator('.rss-toggle').click()
   assert.equal(await first.getAttribute('data-read'), 'false')
+  await view('List view').click()
   await button('Unread').click()
   await page.getByLabel('Source', { exact: true }).selectOption({ index: 1 })
   const source = await first.locator('strong').innerText()
@@ -62,16 +79,21 @@ try {
     [320, 1]
   ]) {
     await page.setViewportSize({ width, height: 850 })
-    assert.equal(
-      await page
-        .locator('.rss .grid')
-        .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length),
-      columns
-    )
-    assert(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-      String(width)
-    )
+    for (const [name, expected] of [
+      ['Grid view', columns],
+      ['List view', 1],
+      ['Compact view', 1]
+    ]) {
+      await view(name).click()
+      assert.equal(
+        await results.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length),
+        expected
+      )
+      assert(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        `${name} at ${width}px`
+      )
+    }
   }
   await page.getByLabel('Open navigation').click()
   await page.getByRole('dialog').getByRole('link', { name: 'RSS Feed' }).waitFor()

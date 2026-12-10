@@ -2,9 +2,13 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Post } from './posts'
 
+type View = 'grid' | 'list' | 'compact'
+
 type ReaderState = {
   saved: Post[]
   read: string[]
+  view: View
+  setView: (view: View) => void
   save: (post: Post) => void
   mark: (urls: string[], read: boolean) => void
 }
@@ -13,6 +17,8 @@ export const useReader = create<ReaderState>()(
     (set) => ({
       saved: [],
       read: [],
+      view: 'grid',
+      setView: (view) => set({ view }),
       save: (post) =>
         set((state) => ({
           saved: state.saved.some((p) => p.url === post.url)
