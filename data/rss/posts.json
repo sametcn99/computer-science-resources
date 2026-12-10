@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T17:03:01.447Z",
+  "updated": "2026-12-10T18:29:34.072Z",
   "posts": {
     "https://00f.net/rss.xml": [
       {
@@ -3001,6 +3001,12 @@
     ],
     "https://aws.amazon.com/blogs/compute/feed/": [
       {
+        "title": "Deploy Java apps from source to Elastic Beanstalk Cluster Mode",
+        "url": "https://aws.amazon.com/blogs/compute/deploy-java-apps-from-source-to-elastic-beanstalk-cluster-mode/",
+        "published": "2026-12-10T18:08:47.000Z",
+        "summary": "AWS Elastic Beanstalk Cluster Mode takes over the operational work beneath your applications. In this post, we deploy a Java application to Cluster Mode from source code and turn on built-in logs, metrics, and traces in Amazon CloudWatch, w"
+      },
+      {
         "title": "Verifying mobile app integrity at the API layer using AWS serverless",
         "url": "https://aws.amazon.com/blogs/compute/verifying-mobile-app-integrity-at-the-api-layer-using-aws-serverless/",
         "published": "2026-12-07T16:43:15.000Z",
@@ -3113,15 +3119,21 @@
         "url": "https://aws.amazon.com/blogs/compute/implementing-postgresql-logical-replication-between-amazon-rds-for-postgresql-instances-on-separate-aws-outposts/",
         "published": "2026-11-04T22:02:23.000Z",
         "summary": "Learn how to configure PostgreSQL logical replication between two Amazon RDS for PostgreSQL instances on separate AWS Outposts racks, keeping all replication traffic and backups within your on-premises environment by using Customer-owned IP"
-      },
-      {
-        "title": "Plan and measure EC2 flexibility with Amazon EC2 Capacity Manager",
-        "url": "https://aws.amazon.com/blogs/compute/plan-and-measure-ec2-flexibility-with-amazon-ec2-capacity-manager/",
-        "published": "2026-11-04T18:11:34.000Z",
-        "summary": "Amazon EC2 Capacity Manager offers real-time supportability checks and capacity fulfillment metrics for large EC2 fleets. This post shows how to measure how well your instance type and Availability Zone flexibility performs, find where capa"
       }
     ],
     "https://aws.amazon.com/blogs/database/feed/": [
+      {
+        "title": "Configure MSDTC for Amazon RDS for SQL Server in hybrid architectures using self-managed Active Directory",
+        "url": "https://aws.amazon.com/blogs/database/configure-msdtc-for-amazon-rds-for-sql-server-in-hybrid-architectures-using-self-managed-active-directory/",
+        "published": "2026-12-10T18:26:23.000Z",
+        "summary": "Learn how to configure Microsoft Distributed Transaction Coordinator (MSDTC) for Amazon RDS for SQL Server when the application host and the DB instance share one self-managed Active Directory domain. This post covers the Mutual authenticat"
+      },
+      {
+        "title": "Converting SQL Server hierarchyid to Aurora PostgreSQL: A migration guide with integrity verification",
+        "url": "https://aws.amazon.com/blogs/database/converting-sql-server-hierarchyid-to-aurora-postgresql-a-migration-guide-with-integrity-verification/",
+        "published": "2026-12-10T18:23:09.000Z",
+        "summary": "AWS DMS Schema Conversion flags the SQL Server hierarchyid type as a CRITICAL action item with no PostgreSQL equivalent. This post migrates dbo.uspGetEmployeeManagers to Amazon Aurora PostgreSQL: derive each node's parent, enforce the hiera"
+      },
       {
         "title": "Rethink what’s possible with AWS open source relational databases: Our 2026 innovations",
         "url": "https://aws.amazon.com/blogs/database/rethink-whats-possible-with-aws-open-source-relational-databases-our-2026-innovations/",
@@ -3229,21 +3241,21 @@
         "url": "https://aws.amazon.com/blogs/database/amazon-rds-for-mysql-lts-version-9-7-is-now-generally-available/",
         "published": "2026-11-18T20:52:19.000Z",
         "summary": "Amazon RDS for MySQL now supports MySQL 9.7, the latest community LTS version, alongside 8.0 and 8.4. This post covers what’s new in 9.7, the key breaking changes, and how to upgrade safely from MySQL 8.4 using Amazon RDS Blue/Green deploym"
-      },
-      {
-        "title": "Which AWS Database should you use?",
-        "url": "https://aws.amazon.com/blogs/database/which-aws-database-should-you-use/",
-        "published": "2026-11-18T17:10:51.000Z",
-        "summary": "Database selection is a foundational decision when building an application. Choosing the right database enables you to focus effort on building customer value while the database scales with demand. AWS offers several fully managed database "
-      },
-      {
-        "title": "Accelerate your DynamoDB workloads with DynamoDB caching with Amazon ElastiCache Serverless for Valkey",
-        "url": "https://aws.amazon.com/blogs/database/accelerate-your-dynamodb-workloads-with-dynamodb-caching-with-amazon-elasticache-serverless-for-valkey/",
-        "published": "2026-11-17T23:39:18.000Z",
-        "summary": "DynamoDB caching with Amazon ElastiCache Serverless for Valkey brings write-through caching to Amazon DynamoDB with sub-millisecond reads and minimal application changes. Serve hot keys from cache, reduce read throttling, and lower read cos"
       }
     ],
     "https://aws.amazon.com/blogs/machine-learning/feed/": [
+      {
+        "title": "Accelerate data preparation with the Amazon SageMaker AI optimizer",
+        "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+        "published": "2026-12-10T17:09:29.000Z",
+        "summary": "Amazon SageMaker AI optimizer is an agent-guided experience that takes you from a task description to training-ready data. This post walks through the data preparation stage: generating synthetic labeled data, scoring its quality, labeling "
+      },
+      {
+        "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
+        "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+        "published": "2026-12-10T17:02:23.000Z",
+        "summary": "Hyland and AWS built and tested a prototype on Amazon Bedrock AgentCore that gives each AI agent version a signed, committee-approved passport and checks it on every call. See what a passport is, how a call passes two governance checkpoints"
+      },
       {
         "title": "How GUESS builds shoppable looks with Amazon Bedrock",
         "url": "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
@@ -3351,18 +3363,6 @@
         "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
         "published": "2026-12-07T16:19:03.000Z",
         "summary": "Prompt caching is a property of the inference engine, not only a managed-API feature. This post shows how to turn on SGLang prefix caching for open-weight LLMs on Amazon SageMaker AI, and measures the time-to-first-token, throughput, and co"
-      },
-      {
-        "title": "Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore",
-        "url": "https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/",
-        "published": "2026-12-07T16:16:39.000Z",
-        "summary": "Nasuni built AI Activate to give AI agents governed, permission-aware access to petabytes of enterprise file data. It uses Amazon Bedrock AgentCore to host Model Context Protocol (MCP) servers that enforce each file's existing permissions b"
-      },
-      {
-        "title": "Optimize biomedical database agents on AgentCore with reinforcement learning",
-        "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
-        "published": "2026-12-07T16:15:32.000Z",
-        "summary": "AWS and Phylo used Amazon Bedrock AgentCore and the AgentCore RL Toolkit to train two biomedical database agents with reinforcement learning, then exposed them as MCP tools for frontier agents. Reinforcement learning raised accuracy from 47"
       }
     ],
     "https://aws.amazon.com/blogs/networking-and-content-delivery/feed/": [
@@ -8721,6 +8721,12 @@
     ],
     "https://blogs.nvidia.com/feed/": [
       {
+        "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+        "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+        "published": "2026-12-10T17:00:35.000Z",
+        "summary": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to "
+      },
+      {
         "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
         "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
         "published": "2026-12-08T16:12:03.000Z",
@@ -8821,12 +8827,6 @@
         "url": "https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/",
         "published": "2026-12-01T10:00:26.000Z",
         "summary": "NVIDIA and U.S. life sciences leaders are using AI to advance biomedical research, develop potential treatments and bring specialized care closer to patients. Being showcased at GTC Washington, D.C., the projects connect biological data, sc"
-      },
-      {
-        "title": "From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies",
-        "url": "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/",
-        "published": "2026-12-01T10:00:08.000Z",
-        "summary": "Robots are expanding what American workers can accomplish, with advancements in physical AI — and a focus on safety engineered into every layer — helping these machines take on demanding work and offload dangerous tasks. For developers buil"
       }
     ],
     "https://blogs.perl.org/atom.xml": [
@@ -11139,6 +11139,12 @@
     ],
     "https://developer.android.com/static/blog/atom.xml": [
       {
+        "title": "Start building audio experiences for intelligent eyewear today",
+        "url": "https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today",
+        "published": "2026-12-10T00:00:00.000Z",
+        "summary": "Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase."
+      },
+      {
         "title": "Migrate your Views UI to Jetpack Compose with Android Studio",
         "url": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose",
         "published": "2026-12-09T00:00:00.000Z",
@@ -11251,12 +11257,6 @@
         "url": "https://developer.android.com/blog/posts/building-apps-developer-sessions",
         "published": "2026-11-02T00:00:00.000Z",
         "summary": "Over 900 attendees joined our event spaces for a keynote about our outlook on the future, demo sessions, dozens of workshops, a hackathon, and for community discussions focused on ideas and feedback on Android platform."
-      },
-      {
-        "title": "Agentic and Flexible: A next era of Android development",
-        "url": "https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development",
-        "published": "2026-10-28T00:00:00.000Z",
-        "summary": "Today, at the Android Dev Summit, we are announcing the broad availability of many tools and APIs designed to remove everyday friction and give you more flexibility to build great Android apps."
       }
     ],
     "https://developer.mozilla.org/en-US/blog/rss.xml": [
@@ -11627,16 +11627,22 @@
     ],
     "https://developers.googleblog.com/feed/": [
       {
-        "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-        "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+        "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+        "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
         "published": null,
-        "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside wo"
+        "summary": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Ga"
       },
       {
         "title": "What's new in TensorFlow 2.22",
         "url": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
         "published": null,
         "summary": "TensorFlow 2.22 has been released! Highlights include Python 3.14 support, NVIDIA tensorflow-cuda13 ..."
+      },
+      {
+        "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+        "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+        "published": null,
+        "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside wo"
       },
       {
         "title": "On-device structured decisions in Google AI Edge Gallery",
@@ -11651,16 +11657,16 @@
         "summary": "This post explains how to secure machine-to-machine access to Gemini Enterprise agents using a two-layer Cloud IAM architecture to enforce least-privilege isolation. It outlines three keyless authentication patterns—Direct Google Identity, "
       },
       {
-        "title": "Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)",
-        "url": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/",
-        "published": null,
-        "summary": "This post explores how to optimize Splash Attention on Ironwood (TPU v7x) using standard JAX primitives and targeted XLA compiler co-design instead of custom low-level kernels. By leveraging declarative layout constraints, user-guided fusio"
-      },
-      {
         "title": "Bringing Health AI to the Edge with MedGemma 2",
         "url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/",
         "published": null,
         "summary": "MedGemma 2 E4B is now available for Google AI Edge, enabling developers to run multimodal, tool-enabled health AI models 100% offline with mixed-precision INT4 quantization (~4–5 GB active RAM). Developers can quickly prototype using pre-co"
+      },
+      {
+        "title": "Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)",
+        "url": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/",
+        "published": null,
+        "summary": "This post explores how to optimize Splash Attention on Ironwood (TPU v7x) using standard JAX primitives and targeted XLA compiler co-design instead of custom low-level kernels. By leveraging declarative layout constraints, user-guided fusio"
       },
       {
         "title": "Longitudinal simulations for evaluating AI health agents",
@@ -11669,16 +11675,16 @@
         "summary": "This post explores an evaluation framework for personal AI health agents that runs unmodified production code across simulated weeks and months using virtual clocks and stateful simulated users. Developers can leverage code-blind agentic ju"
       },
       {
-        "title": "Catch token misuse with Agent Anomaly Detection",
-        "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/",
-        "published": null,
-        "summary": "This post introduces the Token Misuse detector in Agent Anomaly Detection, designed to identify runaway AI agent token waste without flagging legitimate power users. It details three common abuse patterns—token spikes, recursive meta-summar"
-      },
-      {
         "title": "Bringing Google Antigravity to Your Eclipse IDE!",
         "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/",
         "published": null,
         "summary": "Google Antigravity is now available on the Eclipse Marketplace, bringing autonomous Gemini-powered AI agents directly into your enterprise Eclipse workspace. The extension integrates with native Eclipse features like the Compare editor and "
+      },
+      {
+        "title": "Catch token misuse with Agent Anomaly Detection",
+        "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/",
+        "published": null,
+        "summary": "This post introduces the Token Misuse detector in Agent Anomaly Detection, designed to identify runaway AI agent token waste without flagging legitimate power users. It details three common abuse patterns—token spikes, recursive meta-summar"
       },
       {
         "title": "How PayerMax lifted checkout conversion by 6.3% and Payment Success Rate by 3.8% with the dynamic Google Pay button",
@@ -11739,12 +11745,6 @@
         "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/",
         "published": null,
         "summary": "This post walks developers through training a multi-turn, tool-using LLM agent using Tunix and Gemma 4 on Cloud TPUs. By leveraging agentic Group Relative Policy Optimization (GRPO) and asynchronous vLLM rollouts, the approach significantly"
-      },
-      {
-        "title": "Distributed LLM Training Across Metros: Streaming DiLoCo in MaxText",
-        "url": "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/",
-        "published": null,
-        "summary": "Streaming DiLoCo in MaxText enables developers to efficiently train large language models across geographically distributed TPU slices by streaming parameter fragments instead of synchronizing full models at every step. This approach slashe"
       }
     ],
     "https://dfrlab.org/feed/": [
@@ -11811,6 +11811,12 @@
     ],
     "https://diff.wikimedia.org/feed/": [
       {
+        "title": "Preserving Endangered Manuscripts: How the 1st Newa Transcribathon 2025 Brought Three Generations to Wikisource",
+        "url": "https://diff.wikimedia.org/2026/12/10/preserving-endangered-manuscripts-how-the-1st-newa-transcribathon-2025-brought-three-generations-to-wikisource/",
+        "published": "2026-12-10T18:00:00.000Z",
+        "summary": "Over the past year, Archive Nepal has hosted a series of hands-on transcribathons mobilizing community volunteers to digitize endangered Newa manuscripts onto Wikisource, and in..."
+      },
+      {
         "title": "Beyond Presentations: Bringing Local Languages and Community Knowledge to Bangla WikiConference 2026",
         "url": "https://diff.wikimedia.org/2026/12/10/beyond-presentations-bringing-local-languages-and-community-knowledge-to-bangla-wikiconference-2026/",
         "published": "2026-12-10T16:00:00.000Z",
@@ -11863,12 +11869,6 @@
         "url": "https://diff.wikimedia.org/2026/12/09/call-for-expressions-of-interest-increasing-fulfulde-wikipedia-readership-through-linguistic-research-and-content-optimization/",
         "published": "2026-12-09T08:00:00.000Z",
         "summary": "The Fulfulde Wikimedia Community is inviting expressions of interest from linguists, researchers, Wikimedia contributors, translators, writers, students, and Fulfulde language enthusiasts to participate in an..."
-      },
-      {
-        "title": "14 Wikidata Years Forward, SKAP Launches a New Chapter for Philippine Schools",
-        "url": "https://diff.wikimedia.org/2026/12/09/14-wikidata-years-forward-skap-launches-a-new-chapter-for-philippine-schools/",
-        "published": "2026-12-09T07:00:00.000Z",
-        "summary": "Fourteen years ago, Wikidata began an ambitious undertaking to build a free, open and collaboratively maintained knowledge base that connects information about the world. Fourteen..."
       }
     ],
     "https://digitalcommons.kennesaw.edu/jcerp/recent.rss": [
@@ -13087,12 +13087,6 @@
         "url": "https://dspace.library.uu.nl/handle/1874/494578",
         "published": "2022-12-12T00:00:00.000Z",
         "summary": "dc.title: Mapping Missions: New Data for the Study of African History: Social and Economic History dc.contributor.author: Westernhagen, Christine Hedde-von; Becker, Bastian dc.description.abstract: The study of societal and institutional ch"
-      },
-      {
-        "title": "Exploring Assessment Approaches for Student Group Projects in Undergraduate Computing Education",
-        "url": "https://dspace.library.uu.nl/handle/1874/494576",
-        "published": null,
-        "summary": "dc.title: Exploring Assessment Approaches for Student Group Projects in Undergraduate Computing Education dc.contributor.author: Scott, Michael James; Garcia, Rita; Lovellette, Ellie; Russell, Seán; Wu, Xi; Alshaigy, Bedour; Keuning, Hieke;"
       }
     ],
     "https://dxsrc.org/feed/": [
@@ -14635,6 +14629,12 @@
     ],
     "https://engineering.fb.com/feed/": [
       {
+        "title": "Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta",
+        "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+        "published": "2026-12-10T18:00:32.000Z",
+        "summary": "As part of our ongoing commitment to enhancing privacy across our products and services, we use Oblivious HTTP (OHTTP) for select features in WhatsApp and Messenger. OHTTP is used to separate a user’s identity from the requests they make on"
+      },
+      {
         "title": "Battery Life Engineering for AI Glasses",
         "url": "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
         "published": "2026-12-09T18:45:05.000Z",
@@ -14681,12 +14681,6 @@
         "url": "https://engineering.fb.com/2026/11/13/android/cuttlefish-on-mac/",
         "published": "2026-11-13T17:00:39.000Z",
         "summary": "How Meta's Reality Labs brought Cuttlefish and its QEMU backend to macOS and Apple silicon. [...] Read More... The post Cuttlefish on Mac: Running Android’s Virtual Device Framework Natively on Apple Silicon appeared first on Engineering at"
-      },
-      {
-        "title": "Intelligent Delivery: Making Every Unit of Compute Serve Better Ads",
-        "url": "https://engineering.fb.com/2026/11/11/ml-applications/intelligent-delivery-serve-better-ads/",
-        "published": "2026-11-11T17:00:38.000Z",
-        "summary": "Ads ranking models are growing toward LLM scale faster than the hardware to run them can keep up. An extra unit of compute has more impact on some ad requests, models, and chips than on others. The challenge is deciding where to allocate it"
       }
     ],
     "https://engineering.grab.com/feed.xml": [
@@ -20115,6 +20109,12 @@
     ],
     "https://feed.itsfoss.com/": [
       {
+        "title": "A Year After Its Debut, Collabora Office for Desktop Has Enterprise Support",
+        "url": "https://feed.itsfoss.com/link/24361/17567312/collabora-office-desktop-enterprise",
+        "published": "2026-12-10T15:16:00.000Z",
+        "summary": "Each major release is covered for three years, with monthly security and bug-fix updates, as well as support from Collabora engineers."
+      },
+      {
         "title": "Red Hat Fixed 1,000+ Hidden Java Flaws. The Rest Now Depends on Upstream",
         "url": "https://feed.itsfoss.com/link/24361/17567209/red-hat-lightwell-1000-java-vulnerabilities",
         "published": "2026-12-10T15:09:37.000Z",
@@ -20197,12 +20197,6 @@
         "url": "https://feed.itsfoss.com/link/24361/17559171/ashy-terminal",
         "published": "2026-12-06T13:11:14.000Z",
         "summary": "If you remember or use MobaXterm, here is a free and open source alternative terminal for Linux users."
-      },
-      {
-        "title": "This UK-based Company is Giving Us Hope for an Open Source GPS Watch for Builders",
-        "url": "https://feed.itsfoss.com/link/24361/17557784/una-gps-watch-builders",
-        "published": "2026-12-05T07:24:49.000Z",
-        "summary": "GPS Watch company Una says people want to build their own software, and have put the watch's kernel, SDK, and hardware files on GitHub."
       }
     ],
     "https://jacm.scu.ac.ir/ju.rss": [
@@ -23521,42 +23515,6 @@
     ],
     "https://journals.mmupress.com/index.php/ijoras/gateway/plugin/WebFeedGatewayPlugin/atom": [
       {
-        "title": "Design, Internet of Things Architecture, and Empirical Mobility Benchmarking of a Rocker-Bogie Autonomous Mobile Robot Across Diverse Terrain",
-        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4196",
-        "published": "2026-11-29T16:00:00.000Z",
-        "summary": "Autonomous Mobile Robots (AMRs) have gained significant attention in recent years due to their ability to perform tasks independently in various environments. This paper presents the development of an Internet of Things (IoT)-based smart co"
-      },
-      {
-        "title": "AgentTwinGuard: An Agentic AI-Driven Digital Twin Framework for Predictive Cyber Defense and Autonomous Edge Intelligence",
-        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4425",
-        "published": "2026-11-29T16:00:00.000Z",
-        "summary": "The widespread use of cyber-physical systems (CPS) at the edge, sophisticated and adaptive cyber threats have necessitated mechanisms to address them in advance and enable proactive security management. Traditional cybersecurity systems str"
-      },
-      {
-        "title": "EdgePilot: An Agentic AI Framework for Autonomous Resource Allocation and Real-Time Task Scheduling in Edge Computing",
-        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4426",
-        "published": "2026-11-29T16:00:00.000Z",
-        "summary": "Edge computing is now a key paradigm for addressing the low-latency requirements of IoT-based services, smart transportation, industrial automation, and smart health care applications. Dynamic workloads, varying resource availability, and d"
-      },
-      {
-        "title": "Decentralized Agentic Edge Intelligence for Real-Time Urban Resource Management Using Digital Twins",
-        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4471",
-        "published": "2026-11-29T16:00:00.000Z",
-        "summary": "This article proposes an Agentic Edge Artificial Intelligence (AI) – UrbanMind framework that combines Digital Twin (DT) technology to optimize urban resources and enable intelligent decision-making in smart cities. Internet of Things (IoT)"
-      },
-      {
-        "title": "Agentic AI for Autonomous Threat Hunting and Adaptive Cyber Defense in Edge Networks",
-        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4613",
-        "published": "2026-11-29T16:00:00.000Z",
-        "summary": "Edge computing has played a key role in enhancing the deployment of Internet of Things (IoT) and Industrial Internet of Things (IIoT) applications by providing real-time service delivery and low-latency data processing. The distributed desi"
-      },
-      {
-        "title": "An Agentic Digital Twin Framework for Autonomous Fault Prediction and Production Optimization in Smart Manufacturing",
-        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4625",
-        "published": "2026-11-29T16:00:00.000Z",
-        "summary": "The information output of the sensors and production data in smart manufacturing systems is large, and it is hard to make predictions on its own to detect production faults and optimize the production process. Current use of digital twin te"
-      },
-      {
         "title": "A Comprehensive Review and Advanced Framework for Thermoelectric Generator Design and Simulation in Waste-to-Energy Incinerator Exhaust Heat Recovery",
         "url": "https://journals.mmupress.com/index.php/ijoras/article/view/3331",
         "published": "2026-11-29T16:00:00.000Z",
@@ -23615,6 +23573,42 @@
         "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4108",
         "published": "2026-11-29T16:00:00.000Z",
         "summary": "Internet-based educational robot laboratories extend access to physical equipment, but variable network delay can weaken closed-loop control and operator performance. This review examines which deep learning architecture is most practical a"
+      },
+      {
+        "title": "Design, Internet of Things Architecture, and Empirical Mobility Benchmarking of a Rocker-Bogie Autonomous Mobile Robot Across Diverse Terrain",
+        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4196",
+        "published": "2026-11-29T16:00:00.000Z",
+        "summary": "Autonomous Mobile Robots (AMRs) have gained significant attention in recent years due to their ability to perform tasks independently in various environments. This paper presents the development of an Internet of Things (IoT)-based smart co"
+      },
+      {
+        "title": "AgentTwinGuard: An Agentic AI-Driven Digital Twin Framework for Predictive Cyber Defense and Autonomous Edge Intelligence",
+        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4425",
+        "published": "2026-11-29T16:00:00.000Z",
+        "summary": "The widespread use of cyber-physical systems (CPS) at the edge, sophisticated and adaptive cyber threats have necessitated mechanisms to address them in advance and enable proactive security management. Traditional cybersecurity systems str"
+      },
+      {
+        "title": "EdgePilot: An Agentic AI Framework for Autonomous Resource Allocation and Real-Time Task Scheduling in Edge Computing",
+        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4426",
+        "published": "2026-11-29T16:00:00.000Z",
+        "summary": "Edge computing is now a key paradigm for addressing the low-latency requirements of IoT-based services, smart transportation, industrial automation, and smart health care applications. Dynamic workloads, varying resource availability, and d"
+      },
+      {
+        "title": "Decentralized Agentic Edge Intelligence for Real-Time Urban Resource Management Using Digital Twins",
+        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4471",
+        "published": "2026-11-29T16:00:00.000Z",
+        "summary": "This article proposes an Agentic Edge Artificial Intelligence (AI) – UrbanMind framework that combines Digital Twin (DT) technology to optimize urban resources and enable intelligent decision-making in smart cities. Internet of Things (IoT)"
+      },
+      {
+        "title": "Agentic AI for Autonomous Threat Hunting and Adaptive Cyber Defense in Edge Networks",
+        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4613",
+        "published": "2026-11-29T16:00:00.000Z",
+        "summary": "Edge computing has played a key role in enhancing the deployment of Internet of Things (IoT) and Industrial Internet of Things (IIoT) applications by providing real-time service delivery and low-latency data processing. The distributed desi"
+      },
+      {
+        "title": "An Agentic Digital Twin Framework for Autonomous Fault Prediction and Production Optimization in Smart Manufacturing",
+        "url": "https://journals.mmupress.com/index.php/ijoras/article/view/4625",
+        "published": "2026-11-29T16:00:00.000Z",
+        "summary": "The information output of the sensors and production data in smart manufacturing systems is large, and it is hard to make predictions on its own to detect production faults and optimize the production process. Current use of digital twin te"
       }
     ],
     "https://journals.mmupress.com/index.php/jiwe/gateway/plugin/WebFeedGatewayPlugin/atom": [
@@ -28335,6 +28329,12 @@
     ],
     "https://neon.com/blog/rss.xml": [
       {
+        "title": "Post-quantum TLS for Postgres: Measures to take, and how Neon is secured",
+        "url": "https://neon.com/blog/post-quantum-tls-for-postgres",
+        "published": "2026-12-10T12:00:00.000Z",
+        "summary": "Last week the NSA, CISA and the Office of the National Cyber Director said US AI companies had privately reported weaknesses in some cryptographic algorithms in use today. If RSA or elliptic curve cryptography gets weaker sooner than planne"
+      },
+      {
         "title": "Encore just shipped its Cloud SDK for agents",
         "url": "https://neon.com/blog/encore-cloud-sdk-for-agents",
         "published": "2026-12-09T15:00:00.000Z",
@@ -28447,15 +28447,15 @@
         "url": "https://neon.com/blog/lakebase-postgres-reads-never-touch-object-storage",
         "published": "2026-11-05T12:00:00.000Z",
         "summary": "The most common argument against running Postgres on object storage is that a Postgres backed by object storage must be a slow Postgres. The premise is right, but the conclusion isn't."
-      },
-      {
-        "title": "Save tokens with Neon Function templates",
-        "url": "https://neon.com/blog/save-tokens-with-neon-function-templates",
-        "published": "2026-11-05T12:00:00.000Z",
-        "summary": "Agents can already bootstrap a Neon Function on their own, but they spend tokens researching best practices first. A template from the Neon Function Registry lets them skip that and start from working code."
       }
     ],
     "https://nextjs.org/feed.xml": [
+      {
+        "title": "How Next.js makes your apps safer, faster, and better with every release",
+        "url": "https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release",
+        "published": "2026-12-10T18:00:00.000Z",
+        "summary": "Learn how we invest in security hardening, daily canary benchmarks, and full-app agent evals across Next.js releases."
+      },
       {
         "title": "Native Languages in Next.js",
         "url": "https://nextjs.org/blog/native-languages-in-nextjs",
@@ -28569,12 +28569,6 @@
         "url": "https://nextjs.org/blog/nextjs-security-release-august-2026-update",
         "published": "2026-08-25T15:00:00.000Z",
         "summary": "Next.js is moving the August security release forward to August 25, 2026."
-      },
-      {
-        "title": "Upcoming Next.js August Security Release",
-        "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-august-2026",
-        "published": "2026-08-20T18:00:00.000Z",
-        "summary": "Next.js is preparing a scheduled August security release for August 26, 2026."
       }
     ],
     "https://nicholas.carlini.com/writing/feed.xml": [
@@ -34001,9 +33995,93 @@
     ],
     "https://publications.rwth-aachen.de/rss": [
       {
+        "title": "Modeling Endurance Degradation of VCM-based 1T1R ReRAM Cell for Circuit Simulations27. International Symposium on Quality Electronic Design",
+        "url": "https://publications.rwth-aachen.de/record/1048393",
+        "published": "2026-12-10T15:53:24.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Tool Temperature Analysis in Face Milling Using an ESP32-C3-Based Measurement Approach",
+        "url": "https://publications.rwth-aachen.de/record/1048392",
+        "published": "2026-12-10T15:43:45.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Still Valid: Clearance of Pseudocapillaroides xenopi from a Xenopus laevis Colony Using the 1997 Levamisole Immersion Protocol",
+        "url": "https://publications.rwth-aachen.de/record/1048391",
+        "published": "2026-12-10T15:40:10.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Ambulatory Monitoring of Swallowing in Healthy Adults During Daily Activities",
+        "url": "https://publications.rwth-aachen.de/record/1048390",
+        "published": "2026-12-10T15:35:27.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Synthetic Data Generation for Gear Defect Detection: A Case Study31. International Conference on Emerging Technologies and Factory Automation",
+        "url": "https://publications.rwth-aachen.de/record/1048386",
+        "published": "2026-12-10T15:14:07.000Z",
+        "summary": ""
+      },
+      {
+        "title": "High-speed X-ray imaging of borehole geometry formation during deep ultrafast laser percussion drilling using spatially shaped beams",
+        "url": "https://publications.rwth-aachen.de/record/1048383",
+        "published": "2026-12-10T14:41:32.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Additive manufacturing of the hard-to-weld alloy CM247LC: enabling crack-free processing through hardware innovations",
+        "url": "https://publications.rwth-aachen.de/record/1048381",
+        "published": "2026-12-10T14:27:49.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Influence of Image Quantization on the Sim-to-Real Gap of Synthetically Trained Deep Learning Models31. International Conference on Emerging Technologies and Factory Automation",
+        "url": "https://publications.rwth-aachen.de/record/1048380",
+        "published": "2026-12-10T14:19:26.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Synthetic Data-Driven Deep Learning for Industrial Surface Inspection: Advancing Beyond Classical Computer Vision31. International Conference on Emerging Technologies and Factory Automation",
+        "url": "https://publications.rwth-aachen.de/record/1048375",
+        "published": "2026-12-10T13:47:13.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Multigrid Method for Nonlocal Conservation Laws",
+        "url": "https://publications.rwth-aachen.de/record/1048374",
+        "published": "2026-12-10T13:47:12.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Mining Bureaucracy Debt: Process Intelligence for Evidence-Based Deregulation21. Conference on Computer Science and Intelligence Systems",
+        "url": "https://publications.rwth-aachen.de/record/1048371",
+        "published": "2026-12-10T13:13:15.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Measurements of Density and Viscosity for Methyl Dodecanoate and Ethyl Tetradecanoate and Speed of Sound in Ethyl Tetradecanoate at Temperatures from (298 to 423) K and Pressures from (0.1 to 100) MPa",
+        "url": "https://publications.rwth-aachen.de/record/1048370",
+        "published": "2026-12-10T13:05:39.000Z",
+        "summary": ""
+      },
+      {
         "title": "Measurement of the Top-Quark Production Cross Section and Charge Asymmetry at LHCb",
         "url": "https://publications.rwth-aachen.de/record/1048365",
         "published": "2026-12-10T11:34:20.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Heritage transitions in Eastern Europe: urban conservation from late state socialism into its aftermath",
+        "url": "https://publications.rwth-aachen.de/record/1048362",
+        "published": "2026-12-10T10:53:22.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Urban heritage in Romania after 1989: conceptual roots, instruments and actors in area-based conservation",
+        "url": "https://publications.rwth-aachen.de/record/1048361",
+        "published": "2026-12-10T10:51:34.000Z",
         "summary": ""
       },
       {
@@ -34034,90 +34112,6 @@
         "title": "Exploiting Automated Similarity Analysis of Synthetic Data for Performance Improvements of Object Detection Models31. International Conference on Emerging Technologies and Factory Automation",
         "url": "https://publications.rwth-aachen.de/record/1048346",
         "published": "2026-12-10T09:32:22.000Z",
-        "summary": ""
-      },
-      {
-        "title": "A general spectral boundary-element framework for viscoelastic and hereditary shakedown analysis of multilayer pavement systems",
-        "url": "https://publications.rwth-aachen.de/record/1048344",
-        "published": "2026-12-10T09:19:39.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Applying Data-Enabled Predictive Control to Voltage Control in Low-Voltage Distribution Grids8. International Conference on Smart Energy Systems and Technologies",
-        "url": "https://publications.rwth-aachen.de/record/1048342",
-        "published": "2026-12-10T09:13:31.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Dual-Input 0.9/2.4 GHz Concurrent Dualband Rectifier2026 IEEE Wireless Power Technology Conference and Expo",
-        "url": "https://publications.rwth-aachen.de/record/1048339",
-        "published": "2026-12-10T08:55:33.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Dynamic Grid Tariff Design for Battery Energy Storage Systems in Distribution Grids8. International Conference on Smart Energy Systems and Technologies",
-        "url": "https://publications.rwth-aachen.de/record/1048338",
-        "published": "2026-12-10T08:54:02.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Industrial Asset Administration Shells in Practice: A Graph-Based Corpus Analysis of Nine Manufacturers31. International Conference on Emerging Technologies and Factory Automation",
-        "url": "https://publications.rwth-aachen.de/record/1048333",
-        "published": "2026-12-10T08:36:45.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Voltage Control at the TSO-DSO Interface with Online Feedback Optimization8. International Conference on Smart Energy Systems and Technologies",
-        "url": "https://publications.rwth-aachen.de/record/1048332",
-        "published": "2026-12-10T08:34:59.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Object-Centric Conformance Checking on Object-Centric Causal Nets38. International Conference on Advanced Information Systems Engineering",
-        "url": "https://publications.rwth-aachen.de/record/1048331",
-        "published": "2026-12-10T08:24:53.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Mixed-Integer Linear Programming Model for Distance Zone Reach Setting Based on Apparent Fault Impedance Samples8. International Conference on Smart Energy Systems and Technologies",
-        "url": "https://publications.rwth-aachen.de/record/1048330",
-        "published": "2026-12-10T08:18:53.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Influence of Training Data Selection on Data-Driven Power Quality Disturbance Classification Models8. International Conference on Smart Energy Systems and Technologies",
-        "url": "https://publications.rwth-aachen.de/record/1048325",
-        "published": "2026-12-09T15:44:55.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Assessment of Wind Turbine Grid Connection Points Based on Hosting Capacity Including Topology Measures8. International Conference on Smart Energy Systems and Technologies",
-        "url": "https://publications.rwth-aachen.de/record/1048323",
-        "published": "2026-12-09T15:33:44.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Umbau ohne Ende: das Museum",
-        "url": "https://publications.rwth-aachen.de/record/1048318",
-        "published": "2026-12-09T15:01:46.000Z",
-        "summary": ""
-      },
-      {
-        "title": "„Die Angst ist das Prinzip der Tyrannei“ : Helmut König über Lev Gudkovs „Theorie der Angst“",
-        "url": "https://publications.rwth-aachen.de/record/1048317",
-        "published": "2026-12-09T14:16:48.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Progress in high-resolution paleoclimatic and paleoenvironmental reconstructions at two Upper Pleistocene key localities in the loess type region of the Upper and Middle Rhine area (Germany)",
-        "url": "https://publications.rwth-aachen.de/record/1048310",
-        "published": "2026-12-09T13:40:03.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Seeking differences between architects' and acousticians' concert hall assessments",
-        "url": "https://publications.rwth-aachen.de/record/1048308",
-        "published": "2026-12-09T13:34:17.000Z",
         "summary": ""
       }
     ],
@@ -35725,12 +35719,6 @@
         "summary": "This study evaluates machine learning paradigms for photovoltaic power generation forecasting, focusing on the impact of architectural structures and feature selection on predictive stability. Using data from Portugal, we tested multiple co"
       },
       {
-        "title": "A Non-Compensatory Multimetric Framework for Technology Assessment in Regulated Environments",
-        "url": "https://revistas.usal.es/cinco/index.php/2255-2863/en/article/view/34224",
-        "published": "2026-11-04T00:00:00.000Z",
-        "summary": "Evaluating emerging technologies in regulated environments requires decision frameworks that integrate technical maturity, risk management and compliance. Traditional multi-criteria decision analysis (MCDA) relies on compensatory logic, in "
-      },
-      {
         "title": "Federated and GAN-Augmented Deep Learning Frameworks for Brain Tumor Diagnosis: A Comprehensive Survey",
         "url": "https://revistas.usal.es/cinco/index.php/2255-2863/en/article/view/33514",
         "published": "2026-11-04T00:00:00.000Z",
@@ -35741,6 +35729,12 @@
         "url": "https://revistas.usal.es/cinco/index.php/2255-2863/en/article/view/33523",
         "published": "2026-11-04T00:00:00.000Z",
         "summary": "Early detection of fetal cardiac arrhythmia remains a challenging problem due to the complex and non-stationary nature of fetal electrocardiogram (fECG) signals. Traditional approaches often fail to effectively capture both morphological an"
+      },
+      {
+        "title": "A Non-Compensatory Multimetric Framework for Technology Assessment in Regulated Environments",
+        "url": "https://revistas.usal.es/cinco/index.php/2255-2863/en/article/view/34224",
+        "published": "2026-11-04T00:00:00.000Z",
+        "summary": "Evaluating emerging technologies in regulated environments requires decision frameworks that integrate technical maturity, risk management and compliance. Traditional multi-criteria decision analysis (MCDA) relies on compensatory logic, in "
       },
       {
         "title": "Artificial Intelligence for Digital Marketing Strategies (AI4DMS): An Explanatory PLS-SEM Study of Higher Education",
@@ -37993,6 +37987,12 @@
     ],
     "https://stackoverflow.blog/feed/": [
       {
+        "title": "No Dumb Questions: What is local AI? Isn't ChatGPT already on my laptop?",
+        "url": "https://stackoverflow.blog/2026/12/10/no-dumb-questions-local-ai/",
+        "published": "2026-12-10T18:00:00.000Z",
+        "summary": "Welcome back to No Dumb Questions, a column where our least technical writer asks technical experts the simple, basic tech questions people are afraid to ask. In this installment, Parth Sareen, a member of technical staff at Ollama, teaches"
+      },
+      {
         "title": "The real economics of AI inference",
         "url": "https://stackoverflow.blog/2026/12/08/the-real-economics-of-ai-inference/",
         "published": "2026-12-08T08:40:00.000Z",
@@ -38105,12 +38105,6 @@
         "url": "https://stackoverflow.blog/2026/11/17/coding-tricks-that-built-doom-and-quake/",
         "published": "2026-11-17T08:40:00.000Z",
         "summary": "Ryan chats with John Romero, creator of the WAD file and the video game Doom, about the self-modifying code and blitting techniques that made Wolfenstein run so fast on early PCs, the mod-friendly architecture that turned Doom into a cultur"
-      },
-      {
-        "title": "Your coding agent shouldn't grade its own homework",
-        "url": "https://stackoverflow.blog/2026/11/13/your-coding-agent-shouldn-t-grade-its-own-homework/",
-        "published": "2026-11-13T17:27:39.000Z",
-        "summary": "AI coding agents can now write design docs, mock up frontends, and implement entire projects end to end. But can they be trusted to verify that their own code actually works?"
       }
     ],
     "https://stars.library.ucf.edu/hmc/recent.rss": [
@@ -40411,6 +40405,42 @@
     ],
     "https://thenewstack.io/feed": [
       {
+        "title": "Amazon ECR Public: One registry for free and premium container content",
+        "url": "https://thenewstack.io/ecr-public-premium-repositories/",
+        "published": "2026-12-10T17:50:21.000Z",
+        "summary": "Developers rely on container images from third-party software publishers throughout the application development lifecycle. Teams need access to trusted container The post Amazon ECR Public: One registry for free and premium container conten"
+      },
+      {
+        "title": "A few lines of Go made a payment outage worse. The clue was in the timing.",
+        "url": "https://thenewstack.io/ai-go-payment-outage/",
+        "published": "2026-12-10T17:30:00.000Z",
+        "summary": "We used AI to help write code that lets our software resume processing payments after an interruption. During an outage, The post A few lines of Go made a payment outage worse. The clue was in the timing. appeared first on The New Stack."
+      },
+      {
+        "title": "Grafana’s new AI model is built to catch agents that quietly fail",
+        "url": "https://thenewstack.io/grafana-observability-ai-models/",
+        "published": "2026-12-10T17:23:00.000Z",
+        "summary": "Small, dedicated AI models can be cheaper to run than general-purpose frontier models, especially when a company needs a model The post Grafana’s new AI model is built to catch agents that quietly fail appeared first on The New Stack."
+      },
+      {
+        "title": "One question, many searches. It’s the economics of agentic retrieval.",
+        "url": "https://thenewstack.io/ai-agent-search-economics/",
+        "published": "2026-12-10T17:19:35.000Z",
+        "summary": "For most of search’s history, one question meant one query. A person typed something, scanned the top ten results, and The post One question, many searches. It’s the economics of agentic retrieval. appeared first on The New Stack."
+      },
+      {
+        "title": "AI agents now drive 80% of documentation traffic — and it’s changing how developers write",
+        "url": "https://thenewstack.io/mintlify-autopilot-docs-agents/",
+        "published": "2026-12-10T17:18:26.000Z",
+        "summary": "Engineering teams have spent much of the past year figuring out how to ship code faster with AI agents, but The post AI agents now drive 80% of documentation traffic — and it’s changing how developers write appeared first on The New Stack."
+      },
+      {
+        "title": "AI is rewriting the rules of open source. Here’s what 10 tech leaders told us.",
+        "url": "https://thenewstack.io/ai-rewriting-open-source/",
+        "published": "2026-12-10T17:00:00.000Z",
+        "summary": "Over the past month, The New Stack recorded podcast interviews at two conferences: AGNTCon + MCPCon in San Jose, California, The post AI is rewriting the rules of open source. Here’s what 10 tech leaders told us. appeared first on The New S"
+      },
+      {
         "title": "Relevance is your moat. Why limit AI agents to vector search?",
         "url": "https://thenewstack.io/relevance-is-your-moat/",
         "published": "2026-12-10T16:30:00.000Z",
@@ -40493,42 +40523,6 @@
         "url": "https://thenewstack.io/mergers-acquisitions-cloud-inventory/",
         "published": "2026-12-09T14:30:00.000Z",
         "summary": "Verizon learned about Yahoo’s breaches after it signed the deal, bringing the price down by $350 million. Marriott was ultimately The post Your acquisition closed. Its cloud accounts are now your problem. appeared first on The New Stack."
-      },
-      {
-        "title": "The 5 levels of AI coding agent autonomy end at verification",
-        "url": "https://thenewstack.io/ai-coding-agent-autonomy/",
-        "published": "2026-12-09T14:00:00.000Z",
-        "summary": "Every team running AI coding agents ends up asking the same question: how much can we let this thing do The post The 5 levels of AI coding agent autonomy end at verification appeared first on The New Stack."
-      },
-      {
-        "title": "ServiceNow launches an open protocol for sharing AI agent lessons",
-        "url": "https://thenewstack.io/servicenow-craft-sharing-protocol/",
-        "published": "2026-12-09T14:00:00.000Z",
-        "summary": "With the advent of agents, people are increasingly creating skills and using agent memory to teach their agents how they The post ServiceNow launches an open protocol for sharing AI agent lessons appeared first on The New Stack."
-      },
-      {
-        "title": "Anthropic wants to kill shared API keys — and give AI agents their own identities",
-        "url": "https://thenewstack.io/anthropic-agent-identity-wag/",
-        "published": "2026-12-08T22:55:44.000Z",
-        "summary": "Revoking a compromised API key can take an entire fleet of AI agents offline when they share credentials to access The post Anthropic wants to kill shared API keys — and give AI agents their own identities appeared first on The New Stack."
-      },
-      {
-        "title": "This $3 billion AI startup scaled to 200 employees without a single product manager",
-        "url": "https://thenewstack.io/serval-no-product-managers/",
-        "published": "2026-12-08T19:05:13.000Z",
-        "summary": "When a customer requests a new feature, Jack Gaul can put a coding agent to work while the customer is The post This $3 billion AI startup scaled to 200 employees without a single product manager appeared first on The New Stack."
-      },
-      {
-        "title": "How InfluxDB takes physical AI to the cloud — and into the future",
-        "url": "https://thenewstack.io/influxdata-ceo-evan-kaplan-interview/",
-        "published": "2026-12-08T17:58:11.000Z",
-        "summary": "Knowing what happened inside a piece of industrial equipment 30 minutes ago is useful. Knowing what is likely to happen The post How InfluxDB takes physical AI to the cloud — and into the future appeared first on The New Stack."
-      },
-      {
-        "title": "Vercel CTO: The container is dying",
-        "url": "https://thenewstack.io/the-container-is-dying-says-vercels-cto-blame-the-flood-of-ai-found-cves/",
-        "published": "2026-12-08T17:30:00.000Z",
-        "summary": "The container is on its way out, at least according to Vercel CTO Malte Ubl. Vercel, Ubl tells The New The post Vercel CTO: The container is dying appeared first on The New Stack."
       }
     ],
     "https://api.episciences.org/api/feed/rss/theoretics": [
@@ -41317,7 +41311,7 @@
       {
         "title": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited",
         "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
-        "published": "2026-12-09T22:30:29.000Z",
+        "published": "2026-12-10T18:07:29.000Z",
         "summary": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Activel"
       },
       {
@@ -50205,7 +50199,7 @@
         "summary": ""
       }
     ],
-    "https://www.nature.com/npjqi.rss": [
+    "https://www.nature.com/npjqi.rss?error=cookies_not_supported&code=96f98e29-77b7-4617-9e8c-7be98c5c8304": [
       {
         "title": "Efficient direct quantum state tomography using fan-out couplings",
         "url": "https://www.nature.com/articles/s41534-026-01419-4",
@@ -50255,7 +50249,7 @@
         "summary": ""
       }
     ],
-    "https://www.nature.com/npjrobot.rss": [
+    "https://www.nature.com/npjrobot.rss?error=cookies_not_supported&code=b83a4140-85df-4c82-b89f-dfc0f844ee5c": [
       {
         "title": "Biohybrid actuation of yeast silicone living materials for fermentation powered untethered soft robots",
         "url": "https://www.nature.com/articles/s44182-026-00121-z",
@@ -50319,6 +50313,18 @@
         "summary": ""
       },
       {
+        "title": "A Current Drug-drug Interaction Dataset Derived from FDA 2026 DailyMed Drug Labels",
+        "url": "https://www.nature.com/articles/s41597-026-08878-6",
+        "published": "2026-12-10T00:00:00.000Z",
+        "summary": ""
+      },
+      {
+        "title": "Reference-grade chromosome-level genome of atemoya (Annona × atemoya Mabb.)",
+        "url": "https://www.nature.com/articles/s41597-026-08968-5",
+        "published": "2026-12-10T00:00:00.000Z",
+        "summary": ""
+      },
+      {
         "title": "Linked source-record timestamps from inpatient electronic health records in central China",
         "url": "https://www.nature.com/articles/s41597-026-09072-4",
         "published": "2026-12-10T00:00:00.000Z",
@@ -50331,26 +50337,14 @@
         "summary": ""
       },
       {
-        "title": "A Comprehensive Dataset for Improved Reforestation Monitoring",
-        "url": "https://www.nature.com/articles/s41597-026-08972-9",
+        "title": "Foliar trait and spectroscopy data from the megadiverse Greater Cape Floristic Region",
+        "url": "https://www.nature.com/articles/s41597-026-09008-y",
         "published": "2026-12-10T00:00:00.000Z",
         "summary": ""
       },
       {
-        "title": "Housing-Dimensional Visual Inspection Image Dataset towards Aging Residential Buildings in Chinese Urban Physical Examinations",
-        "url": "https://www.nature.com/articles/s41597-026-09049-3",
-        "published": "2026-12-10T00:00:00.000Z",
-        "summary": ""
-      },
-      {
-        "title": "Chromosome-level genome assembly of female Acrossocheilus parallens",
-        "url": "https://www.nature.com/articles/s41597-026-09007-z",
-        "published": "2026-12-10T00:00:00.000Z",
-        "summary": ""
-      },
-      {
-        "title": "A nationwide dataset of energy consumption and operational characteristics for South Korean medical institutions",
-        "url": "https://www.nature.com/articles/s41597-026-08908-3",
+        "title": "A literature-derived dataset of experimental gasification studies from laboratory to commercial scale",
+        "url": "https://www.nature.com/articles/s41597-026-09015-z",
         "published": "2026-12-10T00:00:00.000Z",
         "summary": ""
       }
@@ -50727,6 +50721,12 @@
     ],
     "https://www.oreilly.com/radar/feed/": [
       {
+        "title": "Generative AI in the Real World: Neal Ford and Mark Richards on Architecture as Code with GenAI",
+        "url": "https://www.oreilly.com/radar/podcast/generative-ai-in-the-real-world-neal-ford-and-mark-richards-on-architecture-as-code-with-genai/",
+        "published": "2026-12-10T17:54:29.000Z",
+        "summary": "This post was created with the assistance of AI, based on a transcript of the conversation. The original version of Twitter was written in Ruby on Rails, which helped the team ship quickly. But then the site got so popular so fast that it s"
+      },
+      {
         "title": "Beyond the Book: An Illustrated Guide to AI Agents",
         "url": "https://www.oreilly.com/radar/beyond-the-book-an-illustrated-guide-to-ai-agents/",
         "published": "2026-12-10T14:00:54.000Z",
@@ -50809,12 +50809,6 @@
         "url": "https://www.oreilly.com/radar/this-week-in-ai-the-stakes-keep-rising/",
         "published": "2026-11-30T17:55:22.000Z",
         "summary": "AI companies are spending billions to develop more powerful models, with little certainty about when those investments will pay off. Research into models that can modify their own weights adds another challenge as developers work out how to"
-      },
-      {
-        "title": "The Monday Morning Agent: The Pundit Audit",
-        "url": "https://www.oreilly.com/radar/the-monday-morning-agent-the-pundit-audit/",
-        "published": "2026-11-30T14:54:31.000Z",
-        "summary": "“Win the turnover battle, win the game” is the kind of claim football commentators repeat every season. Our audience chose it for the November 23 episode of The Monday Morning Agent. Across five seasons, teams with fewer turnovers won about"
       }
     ],
     "https://www.osnews.com/feed/": [
@@ -51639,121 +51633,121 @@
       {
         "title": "Design and experimental assessment of flexible HTS cable coils for stellarators",
         "url": "https://www.researchsquare.com/article/rs-11783626/latest",
-        "published": "2026-12-10T12:49:40.000Z",
+        "published": "2026-12-10T15:49:40.000Z",
         "summary": "An article created on 2026-12-10 15:49:40"
       },
       {
         "title": "SSW-Seg: State-Space Structural Enhancement and Wavelet Multi-Scale Fusion for Medical Image Segmentation",
         "url": "https://www.researchsquare.com/article/rs-11843560/latest",
-        "published": "2026-12-10T12:48:00.000Z",
+        "published": "2026-12-10T15:48:00.000Z",
         "summary": "An article created on 2026-12-10 15:48:00"
       },
       {
         "title": "SCOUT: A Unified Transformer Approach for Change-Aware Scene Graph Generation in Chest Radiography",
         "url": "https://www.researchsquare.com/article/rs-11909991/latest",
-        "published": "2026-12-10T12:47:23.000Z",
+        "published": "2026-12-10T15:47:23.000Z",
         "summary": "An article created on 2026-12-10 15:47:23"
       },
       {
         "title": "Aquablation vs HoLEP vs Robotic-Assisted Simple Prostatectomy for Large-Volume BPH (&gt;80 mL): Comparative Perioperative and Functional Outcomes",
         "url": "https://www.researchsquare.com/article/rs-11874915/latest",
-        "published": "2026-12-10T12:43:36.000Z",
+        "published": "2026-12-10T15:43:36.000Z",
         "summary": "An article created on 2026-12-10 15:43:36"
       },
       {
         "title": "Don’t make me look bad: CEO narcissism and audit opinion shopping",
         "url": "https://www.researchsquare.com/article/rs-11324581/latest",
-        "published": "2026-12-10T12:42:23.000Z",
+        "published": "2026-12-10T15:42:23.000Z",
         "summary": "An article created on 2026-12-10 15:42:23"
       },
       {
         "title": "Temperature-aware, risk-informed smart bracing and adaptive isolation for seismic functional recovery of high-rise buildings and bridges",
         "url": "https://www.researchsquare.com/article/rs-11386013/latest",
-        "published": "2026-12-10T12:41:43.000Z",
+        "published": "2026-12-10T15:41:43.000Z",
         "summary": "An article created on 2026-12-10 15:41:43"
       },
       {
         "title": "Suspending Short-Term Rental Entry: The Portuguese Registration Ban and Its Reversal",
         "url": "https://www.researchsquare.com/article/rs-11132896/latest",
-        "published": "2026-12-10T12:41:26.000Z",
+        "published": "2026-12-10T15:41:26.000Z",
         "summary": "An article created on 2026-12-10 15:41:26"
       },
       {
         "title": "Private Equity, Life Insurers, and the Rise of Residential Mortgage Lending",
         "url": "https://www.researchsquare.com/article/rs-11972150/latest",
-        "published": "2026-12-10T12:35:35.000Z",
+        "published": "2026-12-10T15:35:35.000Z",
         "summary": "An article created on 2026-12-10 15:35:35"
       },
       {
         "title": "Reaction Kinetics and Product Selectivity of Chlorobenzene Nitration in Concentrated Sulfuric Acid",
         "url": "https://www.researchsquare.com/article/rs-11991452/latest",
-        "published": "2026-12-10T12:35:10.000Z",
+        "published": "2026-12-10T15:35:10.000Z",
         "summary": "An article created on 2026-12-10 15:35:10"
       },
       {
         "title": "White dwarf pulsations drive rapid heating and cooling of a debris disk",
         "url": "https://www.researchsquare.com/article/rs-11236130/latest",
-        "published": "2026-12-10T12:34:33.000Z",
+        "published": "2026-12-10T15:34:33.000Z",
         "summary": "An article created on 2026-12-10 15:34:33"
       },
       {
         "title": "Religious Migration Infrastructure and Migrant Settlement in the Syro Malabar Eparchy of Great Britain",
         "url": "https://www.researchsquare.com/article/rs-11654273/latest",
-        "published": "2026-12-10T12:34:13.000Z",
+        "published": "2026-12-10T15:34:13.000Z",
         "summary": "An article created on 2026-12-10 15:34:13"
       },
       {
         "title": "Variational and Neural Network Predictive Modelling of Aggregated Viscoelastic Nanofluid through Convergent-Divergent Porous Channel",
         "url": "https://www.researchsquare.com/article/rs-11691917/latest",
-        "published": "2026-12-10T12:33:19.000Z",
+        "published": "2026-12-10T15:33:19.000Z",
         "summary": "An article created on 2026-12-10 15:33:19"
       },
       {
         "title": "Material-Aware Differential Terahertz Modulation with Graphene Metasurfaces",
         "url": "https://www.researchsquare.com/article/rs-11921567/latest",
-        "published": "2026-12-10T12:33:18.000Z",
+        "published": "2026-12-10T15:33:18.000Z",
         "summary": "An article created on 2026-12-10 15:33:18"
       },
       {
         "title": "ATP7B knockdown alters the clonogenic response to β-caryophyllene in Huh7 cells",
         "url": "https://www.researchsquare.com/article/rs-11929264/latest",
-        "published": "2026-12-10T12:31:09.000Z",
+        "published": "2026-12-10T15:31:09.000Z",
         "summary": "An article created on 2026-12-10 15:31:09"
       },
       {
         "title": "CXCR3-dependent effector amplification drives the transition from brain resident immune activation to pathogenic neuroinflammation during cryptococcal meningoencephalitis",
         "url": "https://www.researchsquare.com/article/rs-11947052/latest",
-        "published": "2026-12-10T12:30:48.000Z",
+        "published": "2026-12-10T15:30:48.000Z",
         "summary": "An article created on 2026-12-10 15:30:48"
       },
       {
         "title": "Gravity to Gains: An Empirical Gravity Model of India–China Trade Relations",
         "url": "https://www.researchsquare.com/article/rs-11738703/latest",
-        "published": "2026-12-10T12:29:30.000Z",
+        "published": "2026-12-10T15:29:30.000Z",
         "summary": "An article created on 2026-12-10 15:29:30"
       },
       {
         "title": "Learning to predict and persist under decoherence in a spin-qubit quantum reservoir",
         "url": "https://www.researchsquare.com/article/rs-11886983/latest",
-        "published": "2026-12-10T12:28:49.000Z",
+        "published": "2026-12-10T15:28:49.000Z",
         "summary": "An article created on 2026-12-10 15:28:49"
       },
       {
         "title": "Enantioselective Differentiation of Rigid Triptycene Skeletons via NHC-Catalyzed Desymmetrization",
         "url": "https://www.researchsquare.com/article/rs-11701013/latest",
-        "published": "2026-12-10T12:24:47.000Z",
+        "published": "2026-12-10T15:24:47.000Z",
         "summary": "An article created on 2026-12-10 15:24:47"
       },
       {
         "title": "Bridging Sensor Hydrometry and Bathymetric Sediment Yield: Integrating Shear Velocity and Median Grain Size for Seasonal Sediment Load Estimation in a Tropical Bird-Feather-Type Watersheds",
         "url": "https://www.researchsquare.com/article/rs-11894514/latest",
-        "published": "2026-12-10T12:24:13.000Z",
+        "published": "2026-12-10T15:24:13.000Z",
         "summary": "An article created on 2026-12-10 15:24:13"
       },
       {
         "title": "Do Chile's youth and women's employment subsidies reach the mining workforce? Evidence on coverage, 2013–2022",
         "url": "https://www.researchsquare.com/article/rs-11930658/latest",
-        "published": "2026-12-10T12:23:34.000Z",
+        "published": "2026-12-10T15:23:34.000Z",
         "summary": "An article created on 2026-12-10 15:23:34"
       }
     ],
@@ -53259,6 +53253,18 @@
     ],
     "https://zapier.com/blog/feeds/latest/": [
       {
+        "title": "The 16 best AI video generators in 2026",
+        "url": "https://zapier.com/blog/best-ai-video-generator",
+        "published": "2026-12-10T06:00:00.000Z",
+        "summary": "Consuming video is easy. Producing good video is not. Putting together a script, getting all the footage, and editing everything to perfection—or as close as possible—can eat up enormous chunks of your time. As it does for everything right "
+      },
+      {
+        "title": "The best AI writing generators in 2027",
+        "url": "https://zapier.com/blog/best-ai-writing-generator",
+        "published": "2026-12-10T05:00:00.000Z",
+        "summary": "Almost any modern AI tool can generate writing: it's how we communicate with them. But if you've landed on this article, you presumably want more of an answer than that. So, I'm going to look at the best AI writing generators that make the "
+      },
+      {
         "title": "Inside the FLG AI Lab: how The Fine Living Group closed its open loops with Zapier",
         "url": "https://zapier.com/blog/fine-living-group-next-gen-zaps",
         "published": "2026-12-09T14:00:00.000Z",
@@ -53277,16 +53283,16 @@
         "summary": "Here's the quick version: to pull data from another sheet in Excel, have both spreadsheets open. Type = into the destination cell, click the cell you want to copy, and press Enter. That links the two, so the value updates when the source ch"
       },
       {
-        "title": "How to make a phone call from your computer (on Mac and Windows)",
-        "url": "https://zapier.com/blog/call-from-computer",
-        "published": "2026-12-09T04:00:00.000Z",
-        "summary": "I bury my phone in inconvenient-to-reach hiding places during the day—it's the only method that keeps me from absentmindedly reaching for it and scrolling when I should be working. If friends and family really need to get a hold of me, they"
-      },
-      {
         "title": "15 iPhone home screen layout ideas to organize your apps",
         "url": "https://zapier.com/blog/ios-home-screen-ideas",
         "published": "2026-12-09T04:00:00.000Z",
         "summary": "When I switched to an iPhone, the biggest thing I missed from my Android days was how expressive I could be with my home screen. So when Apple initially started allowing users to customize their home screens, I dove right in. And with more "
+      },
+      {
+        "title": "How to make a phone call from your computer (on Mac and Windows)",
+        "url": "https://zapier.com/blog/call-from-computer",
+        "published": "2026-12-09T04:00:00.000Z",
+        "summary": "I bury my phone in inconvenient-to-reach hiding places during the day—it's the only method that keeps me from absentmindedly reaching for it and scrolling when I should be working. If friends and family really need to get a hold of me, they"
       },
       {
         "title": "The 6 best MCP servers for OpenAI Codex in 2027",
@@ -53313,16 +53319,10 @@
         "summary": "OpenAI is rolling out new models all the time, and you can see the improvements and power even in a quick back-and-forth with ChatGPT. But as much as we all love shooting the breeze with an AI chatbot, the real question is how you can put t"
       },
       {
-        "title": "The 6 best AI image generators in 2027",
-        "url": "https://zapier.com/blog/best-ai-image-generator",
+        "title": "The 4 best ChatGPT alternatives in 2027",
+        "url": "https://zapier.com/blog/chatgpt-alternatives",
         "published": "2026-12-07T06:00:00.000Z",
-        "summary": "AI image generators have been brewing (generating?) up a storm for the last few years. If you've been on social media, watched prime time news shows, or ordered from GrubHub, AI-generated images have been impossible to miss. These kinds of "
-      },
-      {
-        "title": "Behind the scenes on AutomationBench 1.5",
-        "url": "https://zapier.com/blog/behind-the-scenes-automationbench-1-5",
-        "published": "2026-12-07T06:00:00.000Z",
-        "summary": "Today we’re excited to release an updated version of AutomationBench: AutomationBench 1.5. AutomationBench has benchmarked over a hundred models, is featured on model cards from Anthropic, OpenAI, Google DeepMind, and more, and is a key ben"
+        "summary": "ChatGPT is the biggest name in AI chatbots, but it's far from the only one around. And depending on what you're trying to do, it might not even be the best option for you. ChatGPT is a great general-purpose chatbot, but like most jacks-of-a"
       },
       {
         "title": "The 5 best AI app builders in 2026",
@@ -53331,10 +53331,10 @@
         "summary": "Even using no-code, building a new app can take a big chunk of your time. Setting up data sources requires smart planning and foresight. Building an intuitive user interface takes multiple tries until you find the perfect layout. And tying "
       },
       {
-        "title": "The 5 best no-code app builders in 2027",
-        "url": "https://zapier.com/blog/best-no-code-app-builder",
+        "title": "The 6 best Pipedream alternatives in 2027",
+        "url": "https://zapier.com/blog/pipedream-alternatives",
         "published": "2026-12-07T06:00:00.000Z",
-        "summary": "You're vibing with your AI coding agent, and your prototype is working well in the preview window. Brimming with excitement, you hit publish to share your creation with the world. Everything is great for one or two days, but then the proble"
+        "summary": "Pipedream Workflows, Pipedream's workflow builder, is shutting down on March 31, 2027. But Pipedream Connect, the embedded integration SDK, isn't affected. So if you're here, you're probably looking for one of two things: a workflow builder"
       },
       {
         "title": "Introducing AutomationBench 1.5: which AI models can you actually rely on?",
@@ -53343,16 +53343,22 @@
         "summary": "Every business using AI eventually hits the same question: which model should we use, and for what? A leaderboard tells you which model scored highest once. What you need to know is whether it gets the job right on the 500th run, at 2 AM on"
       },
       {
-        "title": "The 6 best Pipedream alternatives in 2027",
-        "url": "https://zapier.com/blog/pipedream-alternatives",
+        "title": "The 5 best no-code app builders in 2027",
+        "url": "https://zapier.com/blog/best-no-code-app-builder",
         "published": "2026-12-07T06:00:00.000Z",
-        "summary": "Pipedream Workflows, Pipedream's workflow builder, is shutting down on March 31, 2027. But Pipedream Connect, the embedded integration SDK, isn't affected. So if you're here, you're probably looking for one of two things: a workflow builder"
+        "summary": "You're vibing with your AI coding agent, and your prototype is working well in the preview window. Brimming with excitement, you hit publish to share your creation with the world. Everything is great for one or two days, but then the proble"
       },
       {
-        "title": "The 4 best ChatGPT alternatives in 2027",
-        "url": "https://zapier.com/blog/chatgpt-alternatives",
+        "title": "Behind the scenes on AutomationBench 1.5",
+        "url": "https://zapier.com/blog/behind-the-scenes-automationbench-1-5",
         "published": "2026-12-07T06:00:00.000Z",
-        "summary": "ChatGPT is the biggest name in AI chatbots, but it's far from the only one around. And depending on what you're trying to do, it might not even be the best option for you. ChatGPT is a great general-purpose chatbot, but like most jacks-of-a"
+        "summary": "Today we’re excited to release an updated version of AutomationBench: AutomationBench 1.5. AutomationBench has benchmarked over a hundred models, is featured on model cards from Anthropic, OpenAI, Google DeepMind, and more, and is a key ben"
+      },
+      {
+        "title": "The 6 best AI image generators in 2027",
+        "url": "https://zapier.com/blog/best-ai-image-generator",
+        "published": "2026-12-07T06:00:00.000Z",
+        "summary": "AI image generators have been brewing (generating?) up a storm for the last few years. If you've been on social media, watched prime time news shows, or ordered from GrubHub, AI-generated images have been impossible to miss. These kinds of "
       },
       {
         "title": "The 8 best enterprise workflow automation platforms in 2027",
@@ -53365,18 +53371,6 @@
         "url": "https://zapier.com/blog/best-url-shorteners",
         "published": "2026-12-04T06:00:00.000Z",
         "summary": "A good URL shortener doesn't just take a long and unwieldy URL and turn it into a shorter link anymore. That's a problem that was solved years ago. Instead, link shorteners allow you to create branded links and QR codes that are easier for "
-      },
-      {
-        "title": "Workers spend less time fixing AI workslop than a year ago, but fewer say AI boosts their productivity",
-        "url": "https://zapier.com/blog/ai-workslop",
-        "published": "2026-12-04T05:00:00.000Z",
-        "summary": "My standard for a self-cleaning appliance is embarrassingly literal: I would like it to clean itself. If I have to scrub it afterward, we'll be negotiating the meaning of \"self.\" AI productivity tools have spent a lot of time in that negoti"
-      },
-      {
-        "title": "Meta Muse automation: How to use the Zapier Muse integration (Muse Spark 1.3, Muse Wonder 1.0, and more)",
-        "url": "https://zapier.com/blog/automate-muse",
-        "published": "2026-12-04T05:00:00.000Z",
-        "summary": "The concept of \"less is more\" doesn't seem to have made it to Silicon Valley. Every time I blink, it seems like there's yet another AI agent available on the market. And right on cue, another AI bombshell has entered the villa: Muse is a pe"
       }
     ],
     "https://zerodha.tech/blog/index.xml": [
