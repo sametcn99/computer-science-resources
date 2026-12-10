@@ -223,6 +223,7 @@ aside > nav {
   top: var(--header-height);
   max-height: calc(100dvh - var(--header-height));
   overflow-y: auto;
+  scrollbar-width: none;
 }
 :is(aside, .drawer) h2 {
   font-size: 11px;
