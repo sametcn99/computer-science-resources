@@ -130,6 +130,405 @@
       "description": "Read essays and research reports on computing interfaces and tools for creative work.",
       "summary": "The independent lab's publication archive documents experiments with collaborative editing, local-first software and programming interfaces. Articles combine written arguments with prototype explanations and examples, showing how ideas are tested.",
       "price": "free"
+    },
+    {
+      "name": "Google Research Blog",
+      "url": "https://research.google/blog/",
+      "description": "Read written explanations of experiments, publications and projects from Google Research.",
+      "summary": "Posts describe the research question, the approach and what researchers observed, often linking to the full paper. The archive is useful when a reader wants context before examining the complete study.",
+      "price": "free"
+    },
+    {
+      "name": "Game AI Pro – Chapter Archive",
+      "url": "https://www.gameaipro.com/",
+      "description": "Read freely available chapters on artificial intelligence in games.",
+      "summary": "The series contains written contributions from practitioners on navigation, behavior, decision-making and production constraints. Browse chapter indexes across volumes to compare how different teams tackle similar game AI problems.",
+      "price": "free"
+    },
+    {
+      "name": "The Architecture of Open Source Applications",
+      "url": "https://aosabook.org/en/",
+      "description": "Read chapter-length accounts of how open-source applications are designed internally.",
+      "summary": "Developers explain components, data flow and design decisions for a range of software projects. The collection helps readers compare system designs using concrete examples across databases, interpreters, infrastructure and applications.",
+      "price": "free"
+    },
+    {
+      "name": "OpenAI Research Archive",
+      "url": "https://openai.com/research/",
+      "description": "Browse written research reports and technical explanations of AI systems.",
+      "summary": "The archive collects articles that describe methods, evaluations and technical findings. Individual reports can link to supporting papers or evaluations, allowing readers to follow a research result beyond a short announcement.",
+      "price": "free"
+    },
+    {
+      "name": "Anthropic Research",
+      "url": "https://www.anthropic.com/research",
+      "description": "Read written research reports on language models, evaluations and model behavior.",
+      "summary": "The publication archive includes work on interpreting models, understanding capabilities and measuring their behavior. Articles describe experimental setups and frequently link to papers so readers can examine supporting detail.",
+      "price": "free"
+    },
+    {
+      "name": "Anthropic Alignment Science Blog",
+      "url": "https://alignment.anthropic.com/",
+      "description": "Read technical reports and written research notes on AI alignment experiments.",
+      "summary": "Browse articles that focus on research questions about models and their evaluations. The writing explains what investigators tested, the results they observed and how those results inform further research.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Research Blog",
+      "url": "https://www.microsoft.com/en-us/research/blog/",
+      "description": "Browse written explanations of research projects, methods and results from Microsoft Research.",
+      "summary": "Posts cover computing, language models, interaction and other research areas in a more accessible format than a paper alone. Use article links to find the projects and published work described in each story.",
+      "price": "free"
+    },
+    {
+      "name": "Amazon Science Blog",
+      "url": "https://www.amazon.science/blog",
+      "description": "Read written research stories and technical posts from Amazon science teams.",
+      "summary": "The articles explain research questions in areas such as prediction, search, optimization and robotics. Most pieces provide context about the experiments or practical problems behind the research, with links for deeper reading.",
+      "price": "free"
+    },
+    {
+      "name": "Stack Overflow Blog",
+      "url": "https://stackoverflow.blog/",
+      "description": "Browse written articles about software development, engineering communities and developer work.",
+      "summary": "Technical essays and reports discuss programming, software practices and how developers learn. Its written archive lets readers explore explanations and survey findings alongside accounts from practitioners.",
+      "price": "free"
+    },
+    {
+      "name": "FreeBSD Status Reports",
+      "url": "https://www.freebsd.org/status/",
+      "description": "Read recurring written reports about development across the FreeBSD project.",
+      "summary": "Each edition collects reports about the kernel, ports, drivers, networking and related infrastructure. The archives let readers follow how operating system projects progress across reporting periods.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Journal",
+      "url": "https://www.linuxjournal.com/",
+      "description": "Browse an archive of written articles on Linux, open source and Unix computing.",
+      "summary": "The publication covers system administration, software development and technical practices across the Linux ecosystem. Older articles offer historical insight, while readers can compare newer guidance with their current operating environment.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Magazine",
+      "url": "https://www.linux-magazine.com/",
+      "description": "Read coverage of Linux systems, administration, programming and open-source applications.",
+      "summary": "The publication combines editorial news with written technical articles on configuring and using Linux software. Some articles are available on the site, while full magazine access can require payment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Fedora Magazine",
+      "url": "https://fedoramagazine.org/",
+      "description": "Browse written tutorials and articles for working with Fedora Linux.",
+      "summary": "Community authors explain system features, developer tools and practical administration tasks. The archive helps readers learn how to apply Linux concepts in a widely used distribution.",
+      "price": "free"
+    },
+    {
+      "name": "It's FOSS",
+      "url": "https://itsfoss.com/",
+      "description": "Browse written guides and articles on Linux and open-source software.",
+      "summary": "The site includes explanations of Linux concepts, distribution features, terminal tasks and application setup. Many guides are publicly available, alongside additional offerings for supporters.",
+      "price": "freemium"
+    },
+    {
+      "name": "Opensource.com",
+      "url": "https://opensource.com/",
+      "description": "Read the public archive of articles about open-source software and practice.",
+      "summary": "The publication contains community-written technical tutorials and articles on Linux, development and project collaboration. Its archive preserves practical examples and perspectives across several years of open-source work.",
+      "price": "free"
+    },
+    {
+      "name": "The New Stack",
+      "url": "https://thenewstack.io/",
+      "description": "Browse written reporting and technical analysis of software infrastructure.",
+      "summary": "The publication covers cloud-native systems, data services, developer tooling and changes in software engineering. Articles explain technical trends and provide examples that readers can follow into more specialized sources.",
+      "price": "free"
+    },
+    {
+      "name": "USENIX Blog",
+      "url": "https://www.usenix.org/blog",
+      "description": "Read written coverage of systems research, conference papers and practitioner experiences.",
+      "summary": "The blog includes articles highlighting results from computing conferences and groups in systems research. It supplies accessible context and pointers to original materials for readers exploring topics beyond a paper index.",
+      "price": "free"
+    },
+    {
+      "name": "Boot.dev Blog",
+      "url": "https://www.boot.dev/blog",
+      "description": "Browse written articles on backend development, computer science and software tooling.",
+      "summary": "The archive includes introductory explanations and examples in topics such as Go, Python and DevOps. Technical posts help learners connect programming concepts with practical backend and software development tasks.",
+      "price": "free"
+    },
+    {
+      "name": "Hillel Wayne – Articles",
+      "url": "https://www.hillelwayne.com/post/",
+      "description": "Read essays about formal methods, software specifications and engineering practice.",
+      "summary": "The archive explores ways of modeling software and finding problems before implementation. Many articles introduce a method with small worked examples or show what happens when specification ideas are applied to an actual system.",
+      "price": "free"
+    },
+    {
+      "name": "Fred Hébert's Blog",
+      "url": "https://ferd.ca/",
+      "description": "Read technical essays on reliable systems, operational practice and Erlang.",
+      "summary": "The written archive examines how software and the people operating it respond to errors and change. Articles illustrate trade-offs in logging, system design and building services that can recover from failures.",
+      "price": "free"
+    },
+    {
+      "name": "John D. Cook's Blog",
+      "url": "https://www.johndcook.com/blog/",
+      "description": "Browse written articles about applied mathematics, programming and computational methods.",
+      "summary": "Short essays explain a mathematical result or how it relates to algorithms, numerical computing or software. Examples give readers a practical path from a formula to its implementation or interpretation.",
+      "price": "free"
+    },
+    {
+      "name": "Metadata – Murat Demirbas",
+      "url": "https://muratbuffalo.blogspot.com/",
+      "description": "Read written distributed systems discussions and reviews of research papers.",
+      "summary": "The archive covers coordination, transactions, cloud infrastructure and research results in distributed computing. Posts identify assumptions and summarize the practical questions raised by a system or paper.",
+      "price": "free"
+    },
+    {
+      "name": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/",
+      "description": "Read written articles on data tooling, web development and language-model experiments.",
+      "summary": "The archive combines long-form explainers with implementation notes and report links. Written examples show how the author evaluates behavior, builds small prototypes and documents practical results.",
+      "price": "free"
+    },
+    {
+      "name": "Joseph Gentle's Blog",
+      "url": "https://josephg.com/blog/",
+      "description": "Read technical essays about software design, programming languages and collaborative editing.",
+      "summary": "The archive discusses issues such as data synchronization and what happens when interfaces are designed differently. Articles often include small models or working examples that make the problem concrete.",
+      "price": "free"
+    },
+    {
+      "name": "matklad – Articles",
+      "url": "https://matklad.github.io/",
+      "description": "Read technical writing on compilers, systems, Rust and developer tools.",
+      "summary": "The archive focuses on the internals of tools and software design decisions. Articles frequently use code, measurements or comparisons to explain why an implementation technique works.",
+      "price": "free"
+    },
+    {
+      "name": "Orlp.net Blog Archive",
+      "url": "https://orlp.net/blog/",
+      "description": "Browse articles on algorithms, data structures and implementation performance.",
+      "summary": "The written archive covers subjects such as arithmetic, hashing and low-level software. Posts use code and practical reasoning to connect algorithmic choices with measurable behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Fabien Sanglard's Website",
+      "url": "https://fabiensanglard.net/",
+      "description": "Read written explorations of game engines, computer graphics and historical hardware.",
+      "summary": "Articles walk through source code, hardware constraints and architecture of real systems. The illustrations and code investigations let readers see how designers solved problems within practical limits.",
+      "price": "free"
+    },
+    {
+      "name": "The ryg Blog",
+      "url": "https://fgiesen.wordpress.com/",
+      "description": "Read technical articles on graphics, low-level programming and software performance.",
+      "summary": "Fabian Giesen's archive explains topics in rendering, compression and processor behavior. Detailed diagrams and implementation notes connect engineering ideas to the costs that determine performance.",
+      "price": "free"
+    },
+    {
+      "name": "Erik Rigtorp – Systems Programming Articles",
+      "url": "https://rigtorp.se/",
+      "description": "Read articles on latency, concurrent programming and Linux performance.",
+      "summary": "The archive includes implementation notes about queues, scheduling and reading performance measurements. Code examples show how low-level design choices affect software that needs predictable behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Lemire's Blog",
+      "url": "https://lemire.me/blog/",
+      "description": "Browse written analysis of software performance, data processing and algorithms.",
+      "summary": "Posts use measurements and small programs to examine assumptions about how code runs. Readers can compare techniques involving parsing, memory access and processor features across practical examples.",
+      "price": "free"
+    },
+    {
+      "name": "Eli Bendersky's Article Archive",
+      "url": "https://eli.thegreenplace.net/archives/all",
+      "description": "Read deep dives on programming languages, algorithms and software internals.",
+      "summary": "The archive covers topics from interpreters and compilers to libraries and language tooling. Detailed examples allow readers to follow an implementation and examine the reasoning behind it.",
+      "price": "free"
+    },
+    {
+      "name": "null program",
+      "url": "https://nullprogram.com/",
+      "description": "Browse Chris Wellons's articles on systems programming, algorithms and tools.",
+      "summary": "The archive uses small programs and detailed commentary to investigate how lower-level software works. Articles expose practical details about data representation, performance and software design.",
+      "price": "free"
+    },
+    {
+      "name": "zserge's Blog",
+      "url": "https://zserge.com/",
+      "description": "Read written software engineering articles and small implementation projects.",
+      "summary": "The archive explores topics such as programming languages, parsers, systems and developer tools through example-driven writing. Readers can see the building blocks of an idea in concise code and diagrams.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Klabnik's Writing",
+      "url": "https://steveklabnik.com/writing/",
+      "description": "Browse written articles on Rust, programming languages and open-source development.",
+      "summary": "The archive includes explanations of language concepts and discussions of maintaining software projects. Articles give developers context on both language design and the practical work surrounding it.",
+      "price": "free"
+    },
+    {
+      "name": "Baby Steps – Niko Matsakis",
+      "url": "https://smallcultfollowing.com/babysteps/",
+      "description": "Read technical writing on Rust design, type systems and compiler work.",
+      "summary": "The articles explain questions around ownership, concurrency and language ergonomics from a language designer's perspective. Examples show how a proposed change might affect Rust code and compiler behavior.",
+      "price": "free"
+    },
+    {
+      "name": "fasterthanlime – Articles",
+      "url": "https://fasterthanli.me/articles",
+      "description": "Browse long-form written articles about Rust, systems software and developer tools.",
+      "summary": "The archive explores technical problems with executable examples and detailed investigations. Readers can follow how the author builds, debugs or profiles software and see which implementation details matter.",
+      "price": "free"
+    },
+    {
+      "name": "Jérôme Petazzoni's Technical Blog",
+      "url": "https://jpetazzo.github.io/",
+      "description": "Read hands-on articles about containers, Kubernetes and infrastructure operations.",
+      "summary": "The archive contains practical explorations of configuring and diagnosing containerized environments. Posts use commands and examples to explain how different components behave together.",
+      "price": "free"
+    },
+    {
+      "name": "Micah Lerner's Writing",
+      "url": "https://www.micahlerner.com/",
+      "description": "Read written research-paper reviews focused on distributed systems and infrastructure.",
+      "summary": "The archive summarizes work on scheduling, storage and networking and discusses why the systems were designed as described. Each review helps readers decide which aspects to investigate in the original paper.",
+      "price": "free"
+    },
+    {
+      "name": "Made of Bugs",
+      "url": "https://blog.nelhage.com/",
+      "description": "Read Nelson Elhage's articles about software internals, performance and debugging.",
+      "summary": "The written archive investigates issues ranging from runtimes and build systems to operating services. Articles show how careful experiments or reading implementation code can explain surprising behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Embedded in Academia",
+      "url": "https://blog.regehr.org/",
+      "description": "Read John Regehr's writing on compilers, program correctness and computer science research.",
+      "summary": "The archive discusses optimizing compilers, testing methods and source-language behavior. Technical posts explain how program properties can be studied with concrete examples and measurements.",
+      "price": "free"
+    },
+    {
+      "name": "Random ASCII",
+      "url": "https://randomascii.wordpress.com/",
+      "description": "Browse technical articles on Windows, performance investigation and debugging.",
+      "summary": "Bruce Dawson's archive explains real software issues using profiles, traces and small experiments. The articles show how an initial performance symptom can be traced back to its underlying system behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Bartosz Ciechanowski – Article Archives",
+      "url": "https://ciechanow.ski/archives/",
+      "description": "Read interactive written explanations of computational and engineering concepts.",
+      "summary": "Articles pair detailed prose with illustrations and adjustable simulations. The archive includes topics such as encoding, graphics and physical models, letting readers test a concept instead of only seeing a static diagram.",
+      "price": "free"
+    },
+    {
+      "name": "Aphyr – Technical Posts",
+      "url": "https://aphyr.com/posts",
+      "description": "Browse written articles about distributed systems, consistency and reliability.",
+      "summary": "The archive contains accounts of testing how systems behave when nodes or networks fail, plus explanations of distributed computing concepts. The write-ups connect observed results with the guarantees a system claims.",
+      "price": "free"
+    },
+    {
+      "name": "Game Developer – Programming Articles",
+      "url": "https://www.gamedeveloper.com/programming",
+      "description": "Read written practitioner articles about programming and engineering for games.",
+      "summary": "The archive includes technical discussions of engines, graphics, optimization and production tools. Game developers explain implementation choices and how those choices fit the constraints of shipping a game.",
+      "price": "free"
+    },
+    {
+      "name": "Chris Siebenmann's Wandering Thoughts",
+      "url": "https://utcc.utoronto.ca/~cks/space/blog/",
+      "description": "Read written notes on Unix systems, infrastructure and operational experience.",
+      "summary": "The archive documents day-to-day questions arising while using and maintaining computing systems. Articles explain the observations behind practices in networking, storage and system administration.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Stenberg's Blog",
+      "url": "https://daniel.haxx.se/blog/",
+      "description": "Read technical writing about curl, internet protocols and open-source maintenance.",
+      "summary": "The archive covers how network software implements protocols such as HTTP, along with decisions about compatibility and releases. Articles offer both technical background and examples from a long-running software project.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Edwards – Blog Articles",
+      "url": "https://www.alexedwards.net/blog",
+      "description": "Read written articles and walkthroughs about Go, HTTP services and backend development.",
+      "summary": "The technical archive discusses building and operating Go applications, using example programs and implementation detail. Articles help developers connect the standard library and service design with the concerns of real projects.",
+      "price": "free"
+    },
+    {
+      "name": "Gunnar Morling's Blog",
+      "url": "https://www.morling.dev/blog/",
+      "description": "Read technical writing about Java, data systems and software infrastructure.",
+      "summary": "Articles explain topics such as database changes, stream processing and language features using examples. Readers can see how low-level software choices affect data movement and maintaining applications.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Kleppmann's Writing Archive",
+      "url": "https://martin.kleppmann.com/archive.html",
+      "description": "Read written articles about distributed data systems, replication and collaboration.",
+      "summary": "The archive combines technical essays with research-oriented writing, including how shared data is synchronized. Readers can follow discussions of consistency and local-first software through examples and references to papers.",
+      "price": "free"
+    },
+    {
+      "name": "Lil'Log",
+      "url": "https://lilianweng.github.io/",
+      "description": "Browse written machine learning surveys and technical notes by Lilian Weng.",
+      "summary": "The archive explains reinforcement learning, generative models and model evaluation through diagrams, mathematical context and references. Articles serve as a starting point for following full papers on a topic.",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian Raschka – Blog and Notes",
+      "url": "https://sebastianraschka.com/blog/",
+      "description": "Read technical articles about machine learning, deep learning and model implementations.",
+      "summary": "Posts use worked examples and commentary to connect papers with code and measurements. The archive helps readers find explanations of architectures and techniques before attempting their own implementations.",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian Ruder's NLP and ML Blog",
+      "url": "https://www.ruder.io/",
+      "description": "Browse written research explanations on natural language processing and machine learning.",
+      "summary": "The archive covers training methods, multilingual modeling and evaluation, often linking back to original work. Articles synthesize literature around a question so readers can compare several approaches.",
+      "price": "free"
+    },
+    {
+      "name": "Jay Alammar – Visualizing Machine Learning",
+      "url": "https://jalammar.github.io/",
+      "description": "Browse illustrated written explanations of language models and machine learning methods.",
+      "summary": "The archive uses diagrams to show how information moves through model components. Written walkthroughs help readers connect equations and concepts with familiar inputs and model outputs.",
+      "price": "free"
+    },
+    {
+      "name": "Chip Huyen's Blog",
+      "url": "https://huyenchip.com/blog/",
+      "description": "Read written articles about building machine learning and AI systems.",
+      "summary": "The archive discusses deploying models, processing data and measuring application behavior. Practical accounts explain where an implementation can break down and what readers can compare when choosing a design.",
+      "price": "free"
+    },
+    {
+      "name": "Mitchell Hashimoto – Writing",
+      "url": "https://mitchellh.com/writing",
+      "description": "Browse written articles about developer tools, systems software and software design.",
+      "summary": "The archive covers topics such as terminals, infrastructure and maintaining tools people use daily. Posts describe decisions made while implementing systems and what the author learned from those choices.",
+      "price": "free"
+    },
+    {
+      "name": "Adrian Sampson's Blog",
+      "url": "https://www.cs.cornell.edu/~asampson/blog/",
+      "description": "Read written articles on compilers, programming languages and computer systems.",
+      "summary": "The archive includes technical investigations, research context and explanations for systems students. Posts connect ideas about hardware and software design with concrete implementation problems.",
+      "price": "free"
+    },
+    {
+      "name": "Matt Might's Technical Article Archive",
+      "url": "https://matt.might.net/articles/",
+      "description": "Read technical articles on programming languages, algorithms and formal reasoning.",
+      "summary": "The written archive includes worked explanations of parsing, functional programming, type systems and program analysis. Readers can use examples to connect abstract language concepts with implementation.",
+      "price": "free"
     }
   ]
 }

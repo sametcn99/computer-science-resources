@@ -193,6 +193,237 @@
       "description": "Browse written research from NVIDIA labs on computing, graphics, robotics and AI.",
       "summary": "Search the publication list or browse research areas to find papers with author and venue details. Records often link to public manuscripts or project pages where readers can examine the research methods and results.",
       "price": "free"
+    },
+    {
+      "name": "Cornell eCommons",
+      "url": "https://ecommons.cornell.edu/home",
+      "description": "Browse open research articles, reports and theses deposited at Cornell University.",
+      "summary": "Use institutional collections or keyword search to locate work from computer science and related departments. Records identify publication information and expose downloadable manuscripts when the authors have deposited them.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard DASH",
+      "url": "https://dash.harvard.edu/home",
+      "description": "Search Harvard's digital collection of open scholarly articles and manuscripts.",
+      "summary": "The archive lets readers browse across Harvard departments or search by subject, author or title. For computing topics it can surface accessible author copies of work published elsewhere.",
+      "price": "free"
+    },
+    {
+      "name": "University of Maryland DRUM",
+      "url": "https://drum.lib.umd.edu/",
+      "description": "Read theses, technical reports and scholarly papers in Maryland's open repository.",
+      "summary": "The repository organizes deposits by institutional community. It helps readers find technical material from computer science and engineering, including detailed theses and reports with supporting context.",
+      "price": "free"
+    },
+    {
+      "name": "Waterloo UWSpace",
+      "url": "https://uwspace.uwaterloo.ca/",
+      "description": "Find open theses, dissertations and research articles from the University of Waterloo.",
+      "summary": "Use Waterloo's collections and search tools to find work in areas such as software engineering, cryptography and systems. Dissertation records often supply long-form explanations and experiments beyond what appears in short papers.",
+      "price": "free"
+    },
+    {
+      "name": "University of Toronto TSpace",
+      "url": "https://utoronto.scholaris.ca/",
+      "description": "Search publicly deposited publications and graduate research from Toronto.",
+      "summary": "The repository covers departments and research groups across the university. Computing readers can filter by subject or author and open deposited files such as theses, reports and manuscripts.",
+      "price": "free"
+    },
+    {
+      "name": "Utrecht University Repository",
+      "url": "https://dspace.library.uu.nl/",
+      "description": "Browse institutional research, dissertations and publications from Utrecht.",
+      "summary": "The open catalog contains items from across university disciplines, including computing and information science. Records include citation details and often downloads, allowing readers to locate written research by author or keyword.",
+      "price": "free"
+    },
+    {
+      "name": "Oxford Research Archive",
+      "url": "https://ora.ox.ac.uk/",
+      "description": "Explore theses, articles, conference papers and other Oxford research outputs.",
+      "summary": "Use search and filtering to locate computing work published by university researchers. Records distinguish bibliographic listings from available full text and direct readers to public manuscripts where permitted.",
+      "price": "free"
+    },
+    {
+      "name": "TU Delft Repository",
+      "url": "https://repository.tudelft.nl/",
+      "description": "Browse engineering and computer science papers, theses and institutional reports.",
+      "summary": "Search Delft's digital collections for work on computing systems, robotics and related engineering subjects. The records include abstracts and often public files, allowing readers to inspect detailed methodology and project evaluations.",
+      "price": "free"
+    },
+    {
+      "name": "mediaTUM",
+      "url": "https://mediatum.ub.tum.de/",
+      "description": "Search research publications and theses from the Technical University of Munich.",
+      "summary": "The digital catalog groups material by collection and publication type, including research from informatics and engineering. Browse metadata and public files to locate long-form work and identify its research group.",
+      "price": "free"
+    },
+    {
+      "name": "RWTH Publications",
+      "url": "https://publications.rwth-aachen.de/",
+      "description": "Find papers, theses and reports from RWTH Aachen University.",
+      "summary": "Browse the institutional bibliography by publication type and discipline or search for specific computing topics. Many records contain open manuscripts, which let readers follow a result back to its full technical description.",
+      "price": "free"
+    },
+    {
+      "name": "Inria HAL Research Archive",
+      "url": "https://inria.hal.science/",
+      "description": "Read deposited research articles, reports and preprints from Inria teams.",
+      "summary": "The institutional collection focuses on digital science, including programming, computer systems, mathematics and intelligent systems. Readers can search by author or topic and select versions with publicly deposited papers.",
+      "price": "free"
+    },
+    {
+      "name": "Cambridge Computer Science Technical Reports",
+      "url": "https://www.cl.cam.ac.uk/techreports/",
+      "description": "Read technical reports from Cambridge's Department of Computer Science and Technology.",
+      "summary": "The catalog lists departmental reports by identifier, title and date and usually provides public PDF downloads. It is useful for locating detailed accounts of software systems, algorithms and studies carried out by Cambridge researchers.",
+      "price": "free"
+    },
+    {
+      "name": "Wisconsin Computer Science Technical Reports",
+      "url": "https://research.cs.wisc.edu/techreports/",
+      "description": "Browse archived computer science reports and technical manuscripts from UW–Madison.",
+      "summary": "Use report indexes to find written work in subjects such as storage, operating systems and programming. The archive preserves departmental manuscripts for tracing research ideas to reports with fuller context.",
+      "price": "free"
+    },
+    {
+      "name": "Brown Computer Science Technical Reports",
+      "url": "https://cs.brown.edu/research/pubs/techreports/",
+      "description": "Read the archive of computer science technical reports published by Brown researchers.",
+      "summary": "The departmental collection links to public reports with bibliographic metadata and written technical details. It is useful for following work on software, data, computer systems and algorithms across earlier research projects.",
+      "price": "free"
+    },
+    {
+      "name": "Zenodo – Open Research Repository",
+      "url": "https://zenodo.org/",
+      "description": "Search publicly deposited research papers, reports and supplementary material across fields.",
+      "summary": "Filter records by resource type to focus on written publications instead of datasets or software. Each record can provide a downloadable file, citation details and a persistent identifier for a particular version.",
+      "price": "free"
+    },
+    {
+      "name": "Research Square Preprints",
+      "url": "https://www.researchsquare.com/",
+      "description": "Browse public preprints and associated research manuscripts.",
+      "summary": "Search the platform for computing-related work and open the available full text and revisions. Preprint records help readers follow early results and establish which document version they are citing.",
+      "price": "free"
+    },
+    {
+      "name": "OSTI.GOV",
+      "url": "https://www.osti.gov/",
+      "description": "Find US Department of Energy research papers and technical reports.",
+      "summary": "The scientific repository includes written work about high-performance computing, numerical methods and research software. Search by topic and filter by publication type to find full reports with citations and project information.",
+      "price": "free"
+    },
+    {
+      "name": "NASA Technical Reports Server",
+      "url": "https://ntrs.nasa.gov/",
+      "description": "Search NASA's archive of technical reports, conference papers and written research.",
+      "summary": "Browse computing-related subjects such as simulation, autonomy and software used in engineering. Records provide metadata and public documents where released, giving readers access to detailed studies beyond journal abstracts.",
+      "price": "free"
+    },
+    {
+      "name": "SciPy Proceedings",
+      "url": "https://proceedings.scipy.org/",
+      "description": "Read papers about scientific computing with Python from the SciPy conference.",
+      "summary": "The proceedings archive contains articles on libraries, numerical methods, visualization and software used for research. Conference volumes preserve written papers with authors and source information for following up on each project.",
+      "price": "free"
+    },
+    {
+      "name": "Oxford Visual Geometry Group Publications",
+      "url": "https://www.robots.ox.ac.uk/~vgg/publications/",
+      "description": "Browse the Oxford VGG research papers on computer vision and machine learning.",
+      "summary": "The lab's publication index groups works by year and links to papers or project pages. Readers can trace the development of visual recognition and related methods across several projects and time periods.",
+      "price": "free"
+    },
+    {
+      "name": "Max Planck Institute – Computer Vision and Machine Learning Publications",
+      "url": "https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/publications",
+      "description": "Read the department's paper index for vision, graphics and machine learning.",
+      "summary": "Browse the publication list for conference and journal research across the lab's projects. Records connect authors and publication venues with public copies or project pages when available.",
+      "price": "free"
+    },
+    {
+      "name": "Samsung Research Publications",
+      "url": "https://research.samsung.com/publications",
+      "description": "Browse articles and conference papers by Samsung researchers across computing and engineering.",
+      "summary": "The publication section groups written research by focus area, which helps readers find work on networks, AI or multimedia. Listings supply authors and links to the published work or its supporting project.",
+      "price": "free"
+    },
+    {
+      "name": "Adobe Research Publications",
+      "url": "https://research.adobe.com/publications/",
+      "description": "Explore papers about graphics, vision, media, interaction and applied machine learning.",
+      "summary": "Use research-area and author filters to locate papers from Adobe labs. The records point to manuscripts, presentations or project material, helping readers follow the technical work behind methods used in visual software.",
+      "price": "free"
+    },
+    {
+      "name": "Snap Research Publications",
+      "url": "https://research.snap.com/publications",
+      "description": "Browse papers from Snap researchers on vision, graphics and human-computer interaction.",
+      "summary": "The written catalog lists conference and journal work with links to papers and related resources. Readers can compare projects by subject and see published research supporting interfaces and visual computing systems.",
+      "price": "free"
+    },
+    {
+      "name": "Honda Research Institute USA Publications",
+      "url": "https://usa.honda-ri.com/publications",
+      "description": "Find written research on robotics, intelligent systems and human-machine collaboration.",
+      "summary": "Browse publication records from the institute by year or keyword. The papers document approaches and evaluations for perception, planning and interactions involving people and autonomous machines.",
+      "price": "free"
+    },
+    {
+      "name": "Robotics: Science and Systems Proceedings",
+      "url": "https://roboticsproceedings.org/",
+      "description": "Read open robotics conference papers by year, title or author.",
+      "summary": "Conference volumes cover perception, navigation, control, learning and related robotics subjects. Full articles describe algorithms and provide experiments that readers can compare across research groups.",
+      "price": "free"
+    },
+    {
+      "name": "Dagstuhl – Open Access Series in Informatics",
+      "url": "https://drops.dagstuhl.de/entities/series/OASIcs",
+      "description": "Browse volumes of open-access computer science proceedings and workshop publications.",
+      "summary": "OASIcs records list collections by venue and year and supply downloadable articles. The archive lets readers locate full work from specialized events and follow citations beyond the most prominent conference series.",
+      "price": "free"
+    },
+    {
+      "name": "AAAI AIIDE Proceedings",
+      "url": "https://ojs.aaai.org/index.php/AIIDE/issue/archive",
+      "description": "Read conference papers on artificial intelligence for interactive digital entertainment.",
+      "summary": "Volumes cover topics such as game AI, character behavior, and generating game content. The archive provides full articles on how research ideas are implemented and tested in interactive media.",
+      "price": "free"
+    },
+    {
+      "name": "AAAI HCOMP Proceedings",
+      "url": "https://ojs.aaai.org/index.php/HCOMP/issue/archive",
+      "description": "Browse open conference papers on human computation and crowdsourcing.",
+      "summary": "Read studies on systems that incorporate contributions or judgments from people. Papers explore task design, collective decision-making and how researchers evaluate the quality of human-computer workflows.",
+      "price": "free"
+    },
+    {
+      "name": "AAAI ICWSM Proceedings",
+      "url": "https://ojs.aaai.org/index.php/ICWSM/issue/archive",
+      "description": "Read papers on computational research into online communities and social media.",
+      "summary": "The proceedings cover methods for studying information flow, social networks and online behavior. Full texts describe data sources, analysis techniques and empirical findings.",
+      "price": "free"
+    },
+    {
+      "name": "AAAI ICAPS Proceedings",
+      "url": "https://ojs.aaai.org/index.php/ICAPS/issue/archive",
+      "description": "Browse research on automated planning, search and scheduling.",
+      "summary": "The archive contains conference papers on finding plans and allocating actions or resources under constraints. Articles describe algorithms and experimental comparisons with applications in domains such as robotics and operations.",
+      "price": "free"
+    },
+    {
+      "name": "Papers We Love – Paper Library",
+      "url": "https://github.com/papers-we-love/papers-we-love",
+      "description": "Browse a community-maintained collection of computer science papers organized by subject.",
+      "summary": "The repository groups papers about systems, programming, distributed computing and other computing fields. Read available copies or follow publisher links and use the category indexes to find related research.",
+      "price": "free"
+    },
+    {
+      "name": "Transformer Circuits Thread",
+      "url": "https://transformer-circuits.pub/",
+      "description": "Read a series of technical reports on interpreting the internal behavior of transformer models.",
+      "summary": "The project archive collects written work on representations, model components and interpretability methods. Articles include diagrams and experiments that explain what each analysis can and cannot establish.",
+      "price": "free"
     }
   ]
 }

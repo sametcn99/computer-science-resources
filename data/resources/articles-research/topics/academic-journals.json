@@ -158,6 +158,335 @@
       "description": "Read open papers on the theory, design and practice of programming.",
       "summary": "Browse published issues for peer-reviewed articles that connect computer science research to how software is written. The journal covers topics such as language design, systems and programming methods and provides the written full text.",
       "price": "free"
+    },
+    {
+      "name": "Knowledge and Information Systems",
+      "url": "https://link.springer.com/journal/10115",
+      "description": "Research papers on managing information and extracting knowledge from data.",
+      "summary": "The journal covers information systems, data mining and knowledge discovery. Its issues let readers compare how methods represent data, find patterns and evaluate results on different datasets.",
+      "price": "freemium"
+    },
+    {
+      "name": "Mathematical Programming",
+      "url": "https://link.springer.com/journal/10107",
+      "description": "Journal articles on optimization theory, algorithms and numerical methods.",
+      "summary": "Explore research on linear and nonlinear programming, integer models and optimization under uncertainty. The journal helps readers study the mathematical machinery and convergence arguments behind solvers.",
+      "price": "freemium"
+    },
+    {
+      "name": "Algorithmica",
+      "url": "https://link.springer.com/journal/453",
+      "description": "Peer-reviewed research on algorithms, complexity and computational geometry.",
+      "summary": "Read algorithm analyses and results across practical and theoretical problems. Papers typically describe the problem model, prove guarantees and relate a new method to prior bounds.",
+      "price": "freemium"
+    },
+    {
+      "name": "Annals of Mathematics and Artificial Intelligence",
+      "url": "https://link.springer.com/journal/10472",
+      "description": "Articles on mathematical foundations of AI, reasoning and decision methods.",
+      "summary": "The issues bring together research on logic, complexity, search and uncertainty. Readers can follow formal models and proofs behind problems that also appear in AI applications.",
+      "price": "freemium"
+    },
+    {
+      "name": "Real-Time Systems",
+      "url": "https://link.springer.com/journal/11241",
+      "description": "Research on scheduling and software whose behavior must meet timing constraints.",
+      "summary": "Browse papers on schedulability analysis, predictability and resource allocation in real-time computing. The archive helps readers analyze the difference between average performance and guarantees under a deadline.",
+      "price": "freemium"
+    },
+    {
+      "name": "Computer Supported Cooperative Work",
+      "url": "https://link.springer.com/journal/10606",
+      "description": "Research on how people collaborate using software and connected systems.",
+      "summary": "The journal examines collaboration tools from technical and social perspectives. Studies use observations, design prototypes and evaluation methods to explain how software changes group work.",
+      "price": "freemium"
+    },
+    {
+      "name": "Machine Learning – Springer Nature",
+      "url": "https://link.springer.com/journal/10994",
+      "description": "Scholarly articles on learning algorithms, theory and experimental evaluation.",
+      "summary": "Read issue archives to compare machine learning methods and their assumptions. Research often pairs a formal account with experiments that show where an algorithm succeeds or fails.",
+      "price": "freemium"
+    },
+    {
+      "name": "Discover Computing",
+      "url": "https://link.springer.com/journal/10791",
+      "description": "Open journal spanning computer science and information retrieval.",
+      "summary": "The journal publishes research across computing topics, including methods for retrieving and modeling information. Its open archive includes full articles with methods and references for further reading.",
+      "price": "free"
+    },
+    {
+      "name": "Automated Software Engineering",
+      "url": "https://link.springer.com/journal/10515",
+      "description": "Research on automating software construction, analysis, testing and maintenance.",
+      "summary": "Read papers about tools and techniques that support the software life cycle. Studies distinguish what a method automates from the evidence that it makes engineering tasks more reliable or efficient.",
+      "price": "freemium"
+    },
+    {
+      "name": "Empirical Software Engineering",
+      "url": "https://link.springer.com/journal/10664",
+      "description": "Studies of software engineering based on observations, data and experiments.",
+      "summary": "The journal publishes investigations of developers, software repositories and engineering processes. Articles describe research designs, measurements and limitations, making it useful for learning how empirical claims are supported.",
+      "price": "freemium"
+    },
+    {
+      "name": "Software Quality Journal",
+      "url": "https://link.springer.com/journal/11219",
+      "description": "Research on software quality assurance, testing and development processes.",
+      "summary": "Browse studies on assessing and improving software quality, including how teams measure defects or maintainability. Issue pages connect theoretical proposals to evaluations in software projects.",
+      "price": "freemium"
+    },
+    {
+      "name": "Software and Systems Modeling",
+      "url": "https://link.springer.com/journal/10270",
+      "description": "Research and experience reports on model-driven software and systems engineering.",
+      "summary": "The archive covers modeling languages, tools and approaches for designing complex software. Papers can help readers see how an abstract system model supports analysis, verification or implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "International Journal on Document Analysis and Recognition",
+      "url": "https://link.springer.com/journal/10032",
+      "description": "Research on analyzing written and graphical documents with computing methods.",
+      "summary": "Browse papers on handwriting, optical character recognition, layout analysis and recognizing document structure. Technical articles discuss methods and evaluations that help readers compare approaches across datasets.",
+      "price": "freemium"
+    },
+    {
+      "name": "International Journal of Information Security",
+      "url": "https://link.springer.com/journal/10207",
+      "description": "Open articles on computing security, privacy and assurance.",
+      "summary": "The journal publishes technical studies across information security, including system design and privacy-preserving methods. Its archive provides full text so readers can inspect assumptions, evaluations and mitigations in context.",
+      "price": "free"
+    },
+    {
+      "name": "Cluster Computing",
+      "url": "https://link.springer.com/journal/10586",
+      "description": "Research on software and systems for parallel, distributed and cloud computing.",
+      "summary": "Browse issues for work on running applications across clusters and managing compute resources. Papers often evaluate how scheduling, communication and storage decisions affect scaling.",
+      "price": "freemium"
+    },
+    {
+      "name": "International Journal of Parallel Programming",
+      "url": "https://link.springer.com/journal/10766",
+      "description": "Articles on parallel execution, programming models and implementation techniques.",
+      "summary": "The journal serves readers studying concurrent and parallel programs, including compiler and runtime support. Papers explain how different designs coordinate work and measure effects on performance or correctness.",
+      "price": "freemium"
+    },
+    {
+      "name": "Autonomous Robots",
+      "url": "https://link.springer.com/journal/10514",
+      "description": "Research on robots that perceive, plan and act with limited external control.",
+      "summary": "Read issues covering robot perception, motion planning, coordination and field applications. Articles describe physical or simulated experiments supporting claims about autonomy and reliability.",
+      "price": "freemium"
+    },
+    {
+      "name": "Journal of Intelligent & Robotic Systems",
+      "url": "https://link.springer.com/journal/10846",
+      "description": "Open research on intelligent machines, control and robotic systems.",
+      "summary": "Browse full-text work on control, sensing and planning as applied to intelligent systems. Articles often report experiments or simulations that help readers compare the strengths of different designs.",
+      "price": "free"
+    },
+    {
+      "name": "Progress in Artificial Intelligence",
+      "url": "https://link.springer.com/journal/13748",
+      "description": "Research on reasoning, learning, perception and practical AI methods.",
+      "summary": "The issues cover AI concepts and applications alongside descriptions of their evaluation. Readers can compare how methods are framed and tested across different problem areas.",
+      "price": "freemium"
+    },
+    {
+      "name": "Data Science and Engineering",
+      "url": "https://link.springer.com/journal/41019",
+      "description": "Open research on data management, processing and data-driven systems.",
+      "summary": "Browse papers on algorithms and techniques for collecting, organizing and extracting information from data. Publications connect method design with analysis of data sizes, processing costs and experimental quality.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Cloud Computing",
+      "url": "https://link.springer.com/journal/13677",
+      "description": "Open articles on distributed cloud systems, orchestration and services.",
+      "summary": "The archive includes studies of applications, scheduling, performance and infrastructure. Full papers help readers compare proposed techniques with the resource and deployment conditions used to evaluate them.",
+      "price": "free"
+    },
+    {
+      "name": "Design Automation for Embedded Systems",
+      "url": "https://link.springer.com/journal/10617",
+      "description": "Research on methods for designing and validating embedded hardware and software.",
+      "summary": "Read about tools for synthesis, modeling and analysis of embedded designs. The published work examines how decisions about hardware and software jointly affect timing, resource use and system behavior.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Visual Computer",
+      "url": "https://link.springer.com/journal/371",
+      "description": "Journal articles on computer graphics, visualization and related algorithms.",
+      "summary": "Read research on rendering, simulation, graphics and visual representation. Studies explain the proposed technique and provide figures or experiments that let readers judge its results.",
+      "price": "freemium"
+    },
+    {
+      "name": "Journal of Combinatorial Optimization",
+      "url": "https://link.springer.com/journal/10878",
+      "description": "Research on designing and analyzing optimization methods over discrete structures.",
+      "summary": "The journal covers topics such as graph optimization, scheduling and approximation algorithms. Its written papers are useful for understanding problem formulations and the guarantees an algorithm can achieve.",
+      "price": "freemium"
+    },
+    {
+      "name": "Acta Informatica",
+      "url": "https://link.springer.com/journal/236",
+      "description": "Research articles on theoretical computer science and formal computing models.",
+      "summary": "Browse papers on algorithms, semantics, concurrency and formal methods. The archive offers proofs and models that help readers explore the foundations of software and systems.",
+      "price": "freemium"
+    },
+    {
+      "name": "Theory of Computing Systems",
+      "url": "https://link.springer.com/journal/224",
+      "description": "Scholarly research on algorithms, complexity and theoretical aspects of computation.",
+      "summary": "Use the issues to find papers on models of computation and algorithm analysis. Results often formulate precise questions and show their connection to computability or resource bounds.",
+      "price": "freemium"
+    },
+    {
+      "name": "Journal of Real-Time Image Processing",
+      "url": "https://link.springer.com/journal/11554",
+      "description": "Research on image algorithms that must operate under practical speed and latency constraints.",
+      "summary": "Articles consider both the quality of image results and the computing resources required to produce them. The archive helps readers compare implementations for constrained or high-throughput environments.",
+      "price": "freemium"
+    },
+    {
+      "name": "Network Science",
+      "url": "https://www.cambridge.org/core/journals/network-science",
+      "description": "Research on interpreting complex systems through network models and measurements.",
+      "summary": "The journal spans methods for analyzing relationships and applying them to empirical settings. Its papers include computational approaches to describing structure, dynamics and patterns in networks.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Knowledge Engineering Review",
+      "url": "https://www.cambridge.org/core/journals/knowledge-engineering-review",
+      "description": "Surveys and articles on knowledge representation and applied artificial intelligence.",
+      "summary": "Browse review research that puts methods for reasoning and intelligent systems in context. The archive helps readers compare terminology, assumptions and approaches before going deeper into individual papers.",
+      "price": "freemium"
+    },
+    {
+      "name": "Mathematical Structures in Computer Science",
+      "url": "https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science",
+      "description": "Research connecting mathematics and formal foundations with computing.",
+      "summary": "Read articles on mathematical structures underlying program semantics, logic and related computational models. The journal is useful for studying formal languages and methods at a proof-oriented level.",
+      "price": "freemium"
+    },
+    {
+      "name": "Theory and Practice of Logic Programming",
+      "url": "https://www.cambridge.org/core/journals/theory-and-practice-of-logic-programming",
+      "description": "Open research on logic programs, knowledge representation and programming tools.",
+      "summary": "The issues cover theoretical results and practical methods for logic-based programming. Articles describe formal languages and systems and explain how they support reasoning about tasks or data.",
+      "price": "free"
+    },
+    {
+      "name": "Data-Centric Engineering",
+      "url": "https://www.cambridge.org/core/journals/data-centric-engineering",
+      "description": "Open papers on computational and data methods for engineering systems.",
+      "summary": "The publication connects methods such as statistical modeling and machine learning with design and operational engineering questions. Full-text articles explain how data is gathered, used and evaluated in a specific setting.",
+      "price": "free"
+    },
+    {
+      "name": "AI EDAM",
+      "url": "https://www.cambridge.org/core/journals/ai-edam",
+      "description": "Open articles about AI methods for engineering design, analysis and manufacturing.",
+      "summary": "Browse papers on representing engineering decisions and using computing to support design tasks. The archive includes studies that connect intelligent modeling to human designers and practical outcomes.",
+      "price": "free"
+    },
+    {
+      "name": "Nonlinear Theory and Its Applications, IEICE",
+      "url": "https://www.jstage.jst.go.jp/browse/nolta",
+      "description": "Open research on nonlinear dynamics, computation and signal processing.",
+      "summary": "The issues examine dynamic systems through analysis, simulations and applications, including networked and computational models. Articles give readers access to experimental results and the equations behind their behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
+      "url": "https://www.jstage.jst.go.jp/browse/jaciii",
+      "description": "Articles on computational intelligence and the design of intelligent systems.",
+      "summary": "Browse issues on learning methods, optimization and related approaches as applied to computing and engineering. Documents include figures and experimental reports that let readers see how new methods are compared.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Robotics and Mechatronics",
+      "url": "https://www.jstage.jst.go.jp/browse/jrobomech",
+      "description": "Open articles on robotics, control, sensors and connected mechanisms.",
+      "summary": "The archive includes research on movement, perception and human-robot interaction. Full articles let readers inspect prototypes and evaluations to understand how design decisions affect behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Cybersecurity Education, Research and Practice",
+      "url": "https://digitalcommons.kennesaw.edu/jcerp/",
+      "description": "Read open articles about education and professional practice in cybersecurity.",
+      "summary": "The collection includes research on teaching, training and the evaluation of cybersecurity curricula. It helps educators and readers compare courses, teaching methods and ways to assess what students learn.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Communications Software and Systems",
+      "url": "https://jcoms.fesb.unist.hr/",
+      "description": "Open articles on communications software, networking and computing systems.",
+      "summary": "Browse research involving communication protocols, signal processing and software at the intersection of networks and systems. The issues provide written articles with methods, results and references for further reading.",
+      "price": "free"
+    },
+    {
+      "name": "Computer Science and Information Systems",
+      "url": "https://www.comsis.org/",
+      "description": "Open research across applied computing, computer science and information systems.",
+      "summary": "The journal's issue archive contains papers about algorithms, data and software, among other topics. Articles are grouped by volume with downloadable text and citations for follow-up work.",
+      "price": "free"
+    },
+    {
+      "name": "PeerJ Computer Science",
+      "url": "https://peerj.com/journals/computer-science/",
+      "description": "Read open articles in software, data, computing systems and artificial intelligence.",
+      "summary": "Browse the journal's collection by subject or article type to find research and surveys. Papers include full text and supporting references so readers can study how the research was carried out.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Statistical Software",
+      "url": "https://www.jstatsoft.org/index",
+      "description": "Open papers describing statistical implementations, software and computational methods.",
+      "summary": "The journal pairs technical explanations with runnable software or reproduction materials when available. It is useful for readers comparing statistical methods in real programming environments.",
+      "price": "free"
+    },
+    {
+      "name": "The R Journal",
+      "url": "https://journal.r-project.org/",
+      "description": "Open research and practical papers about computing with R.",
+      "summary": "Browse issues on statistical methods, package design, data analysis and graphics. Articles explain code or methods in depth and often link to supplementary files readers can use to reproduce examples.",
+      "price": "free"
+    },
+    {
+      "name": "Scientific Data",
+      "url": "https://www.nature.com/sdata/",
+      "description": "Open articles describing scientific datasets and reproducible data methods.",
+      "summary": "Data descriptors explain how datasets were collected, processed and validated. This journal is useful for researchers studying what makes a dataset reusable or comparing documentation practices across disciplines.",
+      "price": "free"
+    },
+    {
+      "name": "npj Quantum Information",
+      "url": "https://www.nature.com/npjqi/",
+      "description": "Open research on quantum computing, communication and information theory.",
+      "summary": "Browse written papers about algorithms, physical computing systems and methods for manipulating quantum information. Articles include formal analysis or experimental results and describe the assumptions behind reported performance.",
+      "price": "free"
+    },
+    {
+      "name": "Nature Machine Intelligence",
+      "url": "https://www.nature.com/natmachintell/",
+      "description": "Research and commentary on machine learning, AI systems and societal implications.",
+      "summary": "The journal publishes articles across model development, robotics and computational methods alongside perspectives. Abstracts and open articles are public, while some written content requires a subscription.",
+      "price": "freemium"
+    },
+    {
+      "name": "Quantum – Papers",
+      "url": "https://quantum-journal.org/papers/",
+      "description": "Open papers on quantum computing, quantum information and related theory.",
+      "summary": "The paper archive contains articles on algorithms, resource requirements and quantum information models. Readers can open full reports with proofs or experiments and obtain bibliographic metadata.",
+      "price": "free"
+    },
+    {
+      "name": "Distill",
+      "url": "https://distill.pub/",
+      "description": "Read the archived interactive journal of machine learning research and explanations.",
+      "summary": "Distill published peer-reviewed articles whose graphics and interactive figures explain concepts such as optimization and model behavior. Its archive remains available even though regular publication has ended.",
+      "price": "free"
     }
   ]
 }
