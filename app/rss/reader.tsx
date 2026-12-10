@@ -17,6 +17,7 @@ import {
 import { Shell } from '../library'
 import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
+import { ResultsSkeleton, Skeleton } from '../skeleton'
 import type { Post, ReaderFeed } from './posts'
 import { useReader } from './state'
 
@@ -132,6 +133,10 @@ export default function Reader({
   const unread = tab === 'Unread' ? readSet : undefined
   const term = query.trim().toLowerCase()
   const searching = !!term
+  const waitingForFilter =
+    status === 'loading' &&
+    tab !== 'Saved' &&
+    (tab !== 'All' || searching || topic || source || oldest)
   const labels = useMemo(
     () => searching && candidates.map((p) => (p.title + ' ' + p.source.name).toLowerCase()),
     [candidates, searching]
@@ -195,11 +200,27 @@ export default function Reader({
           <Rss />
           <h1>RSS Feed</h1>
           <span className="count" aria-live="polite">
-            {status === 'loading' ? '…' : filtered.length.toLocaleString('en') + ' posts'}
+            {status === 'loading' && tab !== 'Saved' ? (
+              <>
+                <Skeleton className="js-skeleton" width={54} />
+                <noscript>{rssCount.toLocaleString('en')} posts</noscript>
+              </>
+            ) : (
+              filtered.length.toLocaleString('en') + ' posts'
+            )}
           </span>
         </div>
         <p className="collection-intro">
-          Articles &amp; Research {status === 'ready' && <> · {active} sources</>} · Updated{' '}
+          Articles &amp; Research
+          {status === 'ready' ? (
+            <> · {active} sources</>
+          ) : status === 'loading' ? (
+            <span className="js-skeleton">
+              {' '}
+              · <Skeleton className="rss-source-skeleton" width={72} />
+            </span>
+          ) : null}
+          {' · Updated '}
           <time dateTime={updated} title={updated}>
             {age(updated, now)}
           </time>
@@ -220,81 +241,88 @@ export default function Reader({
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="rss-mark"
-            disabled={status === 'loading' || !filtered.some((p) => !readSet.has(p.url))}
-            onClick={() =>
-              mark(
-                filtered.map((p) => p.url),
-                true
-              )
-            }
-          >
-            <CheckCheck />
-            Mark all as read
-          </button>
-          <Toggle.Root
-            className="views"
-            type="single"
-            aria-label="Display"
-            value={view}
-            onValueChange={(value) => {
-              if (value === 'grid' || value === 'list' || value === 'compact') setView(value)
-            }}
-          >
-            <Toggle.Item value="grid" aria-label="Grid view" title="Grid view">
-              <LayoutGrid aria-hidden="true" />
-            </Toggle.Item>
-            <Toggle.Item value="list" aria-label="List view" title="List view">
-              <List aria-hidden="true" />
-            </Toggle.Item>
-            <Toggle.Item value="compact" aria-label="Compact view" title="Compact view">
-              <AlignJustify aria-hidden="true" />
-            </Toggle.Item>
-          </Toggle.Root>
+          <div className="rss-options">
+            <select
+              aria-label="Source"
+              value={source}
+              onChange={(e) => {
+                setSource(e.target.value)
+                setLimit(pageSize)
+              }}
+            >
+              <option value="">All sources</option>
+              {sources.map(([url, name]) => (
+                <option value={url} key={url}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Topic"
+              value={topic}
+              onChange={(e) => {
+                setTopic(e.target.value)
+                setLimit(pageSize)
+              }}
+            >
+              <option value="">All topics</option>
+              {topics.map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+            <select
+              aria-label="Sort posts"
+              value={oldest ? 'old' : 'new'}
+              onChange={(e) => {
+                setOldest(e.target.value === 'old')
+                setLimit(pageSize)
+              }}
+            >
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+            </select>
+          </div>
+          <div className="rss-tools">
+            <button
+              type="button"
+              className="rss-mark"
+              disabled={status === 'loading' || !filtered.some((p) => !readSet.has(p.url))}
+              onClick={() =>
+                mark(
+                  filtered.map((p) => p.url),
+                  true
+                )
+              }
+            >
+              <CheckCheck />
+              Mark all as read
+            </button>
+            <Toggle.Root
+              className="views"
+              type="single"
+              aria-label="Display"
+              value={view}
+              onValueChange={(value) => {
+                if (value === 'grid' || value === 'list' || value === 'compact') setView(value)
+              }}
+            >
+              <Toggle.Item value="grid" aria-label="Grid view" title="Grid view">
+                <LayoutGrid aria-hidden="true" />
+              </Toggle.Item>
+              <Toggle.Item value="list" aria-label="List view" title="List view">
+                <List aria-hidden="true" />
+              </Toggle.Item>
+              <Toggle.Item value="compact" aria-label="Compact view" title="Compact view">
+                <AlignJustify aria-hidden="true" />
+              </Toggle.Item>
+            </Toggle.Root>
+          </div>
         </div>
-        <div className="rss-options">
-          <select
-            aria-label="Source"
-            value={source}
-            onChange={(e) => {
-              setSource(e.target.value)
-              setLimit(pageSize)
-            }}
-          >
-            <option value="">All sources</option>
-            {sources.map(([url, name]) => (
-              <option value={url} key={url}>
-                {name}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Topic"
-            value={topic}
-            onChange={(e) => {
-              setTopic(e.target.value)
-              setLimit(pageSize)
-            }}
-          >
-            <option value="">All topics</option>
-            {topics.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-          <select
-            aria-label="Sort posts"
-            value={oldest ? 'old' : 'new'}
-            onChange={(e) => {
-              setOldest(e.target.value === 'old')
-              setLimit(pageSize)
-            }}
-          >
-            <option value="new">Newest first</option>
-            <option value="old">Oldest first</option>
-          </select>
-        </div>
+        {status === 'loading' && tab !== 'Saved' && !waitingForFilter && (
+          <span className="sr js-skeleton" role="status">
+            Loading the full feed…
+          </span>
+        )}
         {status === 'error' && (
           <div className="empty" role="alert">
             Couldn’t load the full feed.{' '}
@@ -303,69 +331,73 @@ export default function Reader({
             </button>
           </div>
         )}
-        <ul className={view === 'grid' ? 'results grid' : 'results'} data-view={view}>
-          {filtered.slice(0, limit).map((post) => {
-            const { url, title, source, published, summary } = post
-            const seen = readSet.has(url)
-            const marked = savedSet.has(url)
-            const action = seen ? 'Mark as unread' : 'Mark as read'
-            return (
-              <li className="card" key={url} data-read={seen}>
-                <div className="resource">
-                  <Mark row={source} />
-                  <div>
-                    <strong>{source.name}</strong>
-                    {published && (
-                      <time dateTime={published} title={published}>
-                        {age(published, now)}
-                      </time>
-                    )}
+        {waitingForFilter ? (
+          <ResultsSkeleton feed view={view} />
+        ) : (
+          <ul className={view === 'grid' ? 'results grid' : 'results'} data-view={view}>
+            {filtered.slice(0, limit).map((post) => {
+              const { url, title, source, published, summary } = post
+              const seen = readSet.has(url)
+              const marked = savedSet.has(url)
+              const action = seen ? 'Mark as unread' : 'Mark as read'
+              return (
+                <li className="card" key={url} data-read={seen}>
+                  <div className="resource">
+                    <Mark row={source} />
+                    <div>
+                      <strong>{source.name}</strong>
+                      {published && (
+                        <time dateTime={published} title={published}>
+                          {age(published, now)}
+                        </time>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <h2>
-                  <a
-                    href={referralUrl(url)}
-                    target="_blank"
-                    rel="noopener"
-                    onClick={() => mark([url], true)}
-                    onAuxClick={(e) => {
-                      if (e.button === 1) mark([url], true)
-                    }}
-                  >
-                    {title}
-                    <ArrowUpRight />
-                  </a>
-                </h2>
-                {summary && view !== 'compact' && <p>{summary}</p>}
-                <div className="details">
-                  {view !== 'compact' && <span>{source.topic}</span>}
-                  <div className="rss-actions">
-                    <button
-                      type="button"
-                      className="bookmark"
-                      aria-label={'Save ' + title}
-                      title={marked ? 'Remove from saved' : 'Save post'}
-                      aria-pressed={marked}
-                      onClick={() => save(post)}
+                  <h2>
+                    <a
+                      href={referralUrl(url)}
+                      target="_blank"
+                      rel="noopener"
+                      onClick={() => mark([url], true)}
+                      onAuxClick={(e) => {
+                        if (e.button === 1) mark([url], true)
+                      }}
                     >
-                      <Bookmark />
-                    </button>
-                    <button
-                      type="button"
-                      className="rss-toggle"
-                      aria-label={action + ' — ' + title}
-                      title={action}
-                      onClick={() => mark([url], !seen)}
-                    >
-                      {seen ? <MailOpen /> : <Mail />}
-                    </button>
+                      {title}
+                      <ArrowUpRight />
+                    </a>
+                  </h2>
+                  {summary && view !== 'compact' && <p>{summary}</p>}
+                  <div className="details">
+                    {view !== 'compact' && <span>{source.topic}</span>}
+                    <div className="rss-actions">
+                      <button
+                        type="button"
+                        className="bookmark"
+                        aria-label={'Save ' + title}
+                        title={marked ? 'Remove from saved' : 'Save post'}
+                        aria-pressed={marked}
+                        onClick={() => save(post)}
+                      >
+                        <Bookmark />
+                      </button>
+                      <button
+                        type="button"
+                        className="rss-toggle"
+                        aria-label={action + ' — ' + title}
+                        title={action}
+                        onClick={() => mark([url], !seen)}
+                      >
+                        {seen ? <MailOpen /> : <Mail />}
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-        {!filtered.length && status !== 'loading' && (
+                </li>
+              )
+            })}
+          </ul>
+        )}
+        {!filtered.length && (status !== 'loading' || tab === 'Saved') && (
           <div className="empty">
             <h2>
               {query || topic || source
@@ -385,6 +417,9 @@ export default function Reader({
           <button type="button" className="rss-more" onClick={() => setLimit(limit + pageSize)}>
             Load more
           </button>
+        )}
+        {status === 'loading' && !waitingForFilter && tab === 'All' && rssCount > limit && (
+          <Skeleton className="rss-more-skeleton js-skeleton" width={118} />
         )}
       </div>
     </Shell>

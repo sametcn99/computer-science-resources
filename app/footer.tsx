@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake, ImagePlus } from 'lucide-react'
 import { all, sections } from './catalog'
+import { SiteLink } from './navigation'
 import { repo, siteLogoPath, siteName } from './shared'
 
 // Single-topic collections already have a link in the category list.
@@ -46,24 +47,24 @@ export default function Footer() {
         </section>
         <div className="footer-grid">
           <div className="footer-about">
-            <a href="/" className="footer-brand">
+            <SiteLink href="/" className="footer-brand">
               <img src={siteLogoPath} width="28" height="28" alt="" />
               {siteName}
-            </a>
+            </SiteLink>
             <p>
               A community-maintained archive of computer science courses, coding exercises, labs and
               research papers.
             </p>
-            <a className="footer-browse" href="/">
+            <SiteLink className="footer-browse" href="/">
               Browse all {all.length} resources <ArrowRight aria-hidden="true" />
-            </a>
+            </SiteLink>
           </div>
           <nav className="footer-categories" aria-labelledby="footer-categories">
             <h2 id="footer-categories">Categories</h2>
             <ul>
               {sections.map((section) => (
                 <li key={section.id}>
-                  <a href={'/resources/' + section.id}>{section.name}</a>
+                  <SiteLink href={'/resources/' + section.id}>{section.name}</SiteLink>
                 </li>
               ))}
             </ul>
@@ -74,7 +75,7 @@ export default function Footer() {
               <ul>
                 {topics.map((topic) => (
                   <li key={topic.path}>
-                    <a href={topic.path}>{topic.name}</a>
+                    <SiteLink href={topic.path}>{topic.name}</SiteLink>
                   </li>
                 ))}
               </ul>

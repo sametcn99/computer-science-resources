@@ -4,6 +4,8 @@ import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { ArrowRight, Search, X } from 'lucide-react'
 import { maxQuery } from './search'
 import { Mark } from './mark'
+import { SiteLink, useSiteNavigation } from './navigation'
+import { Skeleton } from './skeleton'
 import { pageSize, resourcePath, type Entry } from './shared'
 
 type ArchiveSearch = {
@@ -18,6 +20,7 @@ type ArchiveSearch = {
 }
 
 export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
+  const { go } = useSiteNavigation()
   const input = useRef<HTMLInputElement>(null)
   const [draft, setDraft] = useState('')
   const [open, setOpen] = useState(false)
@@ -92,10 +95,13 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
         )
       return
     }
-    if (archive || !term || selected) event.preventDefault()
+    event.preventDefault()
     if (!term) return
-    if (selected) location.assign(resourcePath(selected))
-    else archive?.onSubmit()
+    if (archive) archive.onSubmit()
+    else {
+      setOpen(false)
+      go(selected ? resourcePath(selected) : '/?q=' + encodeURIComponent(term))
+    }
   }
   return (
     <form
@@ -197,15 +203,25 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
       )}
       {show && (
         <div className="quick-search">
-          {!options.length && (
+          {!current ? (
+            <>
+              <span className="sr" role="status">
+                Searching…
+              </span>
+              <div aria-hidden="true">
+                {['64%', '53%', '71%'].map((width) => (
+                  <div className="skeleton-option" key={width}>
+                    <Skeleton className="skeleton-icon" />
+                    <Skeleton width={width} />
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : !options.length ? (
             <p role="status">
-              {current?.rows === null
-                ? 'Press Enter to search the archive.'
-                : current
-                  ? 'No quick matches'
-                  : 'Searching…'}
+              {current.rows === null ? 'Press Enter to search the archive.' : 'No quick matches'}
             </p>
-          )}
+          ) : null}
           <ul role="listbox" aria-label="Matching resources" id="quick-results">
             {options.map((r, i) => (
               <li
@@ -214,7 +230,10 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
                 id={'quick-' + i}
                 aria-selected={active === i}
                 onMouseDown={(e) => e.preventDefault()}
-                onClick={() => location.assign(resourcePath(r))}
+                onClick={() => {
+                  setOpen(false)
+                  go(resourcePath(r))
+                }}
               >
                 <Mark row={r} />
                 <span>
@@ -225,9 +244,9 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
               </li>
             ))}
           </ul>
-          <a href={'/?q=' + encodeURIComponent(term)}>
+          <SiteLink href={'/?q=' + encodeURIComponent(term)} beforeNavigate={() => setOpen(false)}>
             Search all resources <ArrowRight />
-          </a>
+          </SiteLink>
         </div>
       )}
     </form>

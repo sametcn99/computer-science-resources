@@ -32,8 +32,11 @@ import { Shell, Card, label } from './library'
 import { SearchBox } from './search-box'
 import { createSearchIndex, searchRows, suggestName, maxQuery } from './search'
 import Carousel from './carousel'
-import { VirtualResults, rememberPosition } from './virtual-results'
+import { VirtualResults } from './virtual-results'
+import { rememberPosition } from './archive-position'
 import { loadResourceRows } from './load-resource-rows'
+import { SiteLink } from './navigation'
+import { ResultsSkeleton, Skeleton } from './skeleton'
 const sorts = ['Default', 'Name A–Z', 'Name Z–A']
 type Props = {
   collection: Omit<Collection, 'rows'>
@@ -113,9 +116,9 @@ function Pagination({
         {content}
       </button>
     ) : (
-      <a key={title} {...props} href={pagePath(base, n)}>
+      <SiteLink key={title} {...props} href={pagePath(base, n)}>
         {content}
-      </a>
+      </SiteLink>
     )
   }
   const items = []
@@ -144,6 +147,7 @@ export default function Archive({
   const { view, setView, saved, infinite, setInfinite } = usePreferences()
   const defaults = { query: '', price: c.price ?? 'all', sort: sorts[0], current: page }
   const [state, setState] = useState(defaults)
+  const [restored, setRestored] = useState(!c.saved)
   const [fullRows, setFullRows] = useState<Entry[]>()
   const [searchPage, setSearchPage] = useState<SearchPage>()
   const [failed, setFailed] = useState(false)
@@ -173,6 +177,7 @@ export default function Archive({
       editing.current = false
     }
     restore()
+    setRestored(true)
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
   }, [c, page])
@@ -194,7 +199,7 @@ export default function Archive({
   const quick = remoteSearch && searchPage?.key === searchKey ? searchPage : undefined
   const needsRows =
     !remoteSearch && (c.saved ? saved.length > 0 : local || (infinite && rowCount > pageSize))
-  const waiting = (needsRows && !fullRows) || (remoteSearch && !quick)
+  const waiting = !restored || (needsRows && !fullRows) || (remoteSearch && !quick)
   // biome-ignore lint/correctness/useExhaustiveDependencies: Retry repeats the request for the same query.
   useEffect(() => {
     if (!remoteSearch || quick) return
@@ -339,13 +344,13 @@ export default function Archive({
       {' '}
       {c.category && !term && (
         <nav className="crumbs" aria-label="Breadcrumb">
-          <a href="/">All resources</a>
+          <SiteLink href="/">All resources</SiteLink>
           <ChevronRight />
           {c.topic && (
             <>
-              <a href={'/resources/' + c.category}>
+              <SiteLink href={'/resources/' + c.category}>
                 {sections.find((s) => s.id === c.category)?.name}
-              </a>
+              </SiteLink>
               <ChevronRight />
             </>
           )}
@@ -370,10 +375,17 @@ export default function Archive({
             </>
           )}
         </h1>
-        <span className="count" role="status">
-          {waiting ? '…' : resultCount}
-          <span className="sr"> results</span>
-        </span>
+        {waiting ? (
+          <Skeleton
+            className={restored ? 'skeleton-pill' : 'skeleton-pill js-skeleton'}
+            width={44}
+          />
+        ) : (
+          <span className="count" role="status">
+            {resultCount}
+            <span className="sr"> results</span>
+          </span>
+        )}
       </div>
       {!term && c.category && !c.price && active === 1 && (
         <p className="collection-intro">{c.description}</p>
@@ -384,18 +396,18 @@ export default function Archive({
             {c.base === '/' ? 'All resources' : c.title} · <strong>“{term}”</strong>
           </span>
           {(c.category || c.saved) && (
-            <a href={globalSearch}>
+            <SiteLink href={globalSearch}>
               Search all resources <ArrowRight />
-            </a>
+            </SiteLink>
           )}
         </div>
       )}
       {!term && c.topics && !c.topic && (
         <nav className="topics" aria-label="Topics">
           {c.topics.map((t) => (
-            <a key={t.id} href={'/resources/' + c.category + '/' + t.id}>
+            <SiteLink key={t.id} href={'/resources/' + c.category + '/' + t.id}>
               {t.name}
-            </a>
+            </SiteLink>
           ))}
         </nav>
       )}
@@ -434,7 +446,7 @@ export default function Archive({
         <div className="filters" role="group" aria-label="Pricing">
           {['all', ...prices].map((p) =>
             c.topic ? (
-              <a
+              <SiteLink
                 key={p}
                 href={
                   topicBase +
@@ -444,7 +456,7 @@ export default function Archive({
                 aria-current={price === p ? 'page' : undefined}
               >
                 {label(p)}
-              </a>
+              </SiteLink>
             ) : (
               <button
                 type="button"
@@ -492,19 +504,28 @@ export default function Archive({
           </Toggle.Item>
         </Toggle.Root>
       </div>
+      {!restored && (
+        <noscript>
+          <div className="empty">
+            <h2>No saved resources yet</h2>
+            <p>Enable JavaScript to view resources saved in this browser.</p>
+            <SiteLink href="/">Browse all resources</SiteLink>
+          </div>
+        </noscript>
+      )}
       {waiting ? (
-        <div className="empty" role={failed ? 'alert' : 'status'}>
-          {failed ? (
-            <>
-              <p>Couldn’t load resources.</p>
-              <button type="button" onClick={() => setAttempt(attempt + 1)}>
-                Retry
-              </button>
-            </>
-          ) : (
-            <p>Loading resources…</p>
-          )}
-        </div>
+        failed ? (
+          <div className="empty" role="alert">
+            <p>Couldn’t load resources.</p>
+            <button type="button" onClick={() => setAttempt(attempt + 1)}>
+              Retry
+            </button>
+          </div>
+        ) : (
+          <div className={restored ? undefined : 'js-skeleton'}>
+            <ResultsSkeleton view={view} />
+          </div>
+        )
       ) : continuous ? (
         <>
           {offset > 0 && (
@@ -534,7 +555,7 @@ export default function Archive({
               <Bookmark />
               <h2>No saved resources yet</h2>
               <p>Use the bookmark on a resource to save it in this browser.</p>
-              <a href="/">Browse all resources</a>
+              <SiteLink href="/">Browse all resources</SiteLink>
             </>
           ) : (
             <>
@@ -555,9 +576,9 @@ export default function Archive({
               )}
               {price !== 'all' &&
                 (c.topic ? (
-                  <a href={topicBase + (topicParams.size ? '?' + topicParams : '')}>
+                  <SiteLink href={topicBase + (topicParams.size ? '?' + topicParams : '')}>
                     Remove price filter
-                  </a>
+                  </SiteLink>
                 ) : (
                   <button type="button" onClick={() => update({ price: 'all' })}>
                     Remove price filter

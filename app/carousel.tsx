@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, TrendingUp } from 'lucide-react'
 import { Mark } from './mark'
 import { label } from './library'
+import { SiteLink } from './navigation'
 import { resourcePath, type Entry } from './shared'
 import './carousel.css'
 
@@ -125,7 +126,7 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
             aria-hidden={i !== index}
           >
             <h2>
-              <a
+              <SiteLink
                 ref={i === index ? activeLink : undefined}
                 className="pick-link"
                 href={resourcePath(row)}
@@ -133,7 +134,7 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
               >
                 {row.name}
                 <ArrowRight />
-              </a>
+              </SiteLink>
             </h2>
             <p>{row.description}</p>
             <div className="pick-meta">

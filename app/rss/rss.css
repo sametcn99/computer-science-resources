@@ -5,22 +5,31 @@
 }
 .rss .toolbar {
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  gap: 8px 12px;
+  margin: 18px 0 16px;
 }
 .rss .filters {
+  gap: 2px;
   width: auto;
+  margin-right: 0;
 }
-.rss .views button {
-  width: 34px;
-  height: 32px;
+.rss .filters > button {
+  height: 34px;
+  padding-inline: 10px;
 }
-.rss-mark,
-.rss-more {
+.rss-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-inline-start: auto;
+}
+.rss-mark {
   font-size: 13px;
   font-weight: 550;
-  gap: 7px;
-  min-height: 36px;
+  gap: 6px;
+  min-height: 34px;
   color: var(--soft);
+  white-space: nowrap;
 }
 .rss-mark:disabled {
   opacity: 0.6;
@@ -28,11 +37,11 @@
 }
 .rss-options {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: 12px;
-  margin-bottom: 20px;
+  grid-template-columns: minmax(0, 160px) minmax(0, 132px) 112px;
+  gap: 6px;
+  max-width: 100%;
 }
-.rss select,
+.rss-options select,
 .rss-more {
   font: inherit;
   font-size: 13px;
@@ -49,6 +58,22 @@
 .rss-more {
   margin: 26px auto 0;
   padding-inline: 24px;
+}
+.rss-source-skeleton {
+  display: inline-block;
+  vertical-align: -1px;
+}
+.rss-more-skeleton {
+  margin: 26px auto 0;
+  height: 40px;
+  border-radius: 8px;
+}
+.rss-options select {
+  height: 34px;
+  padding-inline: 8px 4px;
+}
+.rss-options select:hover {
+  border-color: var(--slate-8);
 }
 .rss-mark:enabled:hover,
 .rss-more:hover,
@@ -199,13 +224,6 @@
   height: 32px;
 }
 @media (max-width: 700px) {
-  .rss-options {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-  }
-  .rss-options select:first-child {
-    grid-column: 1 / -1;
-  }
   .rss .heading {
     gap: 9px;
   }
@@ -222,9 +240,18 @@
 }
 @media (max-width: 440px) {
   .rss .filters {
-    flex-basis: 100%;
+    gap: 0;
   }
-  .rss .views {
-    margin-left: auto;
+  .rss-options {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 100px;
+    gap: 4px;
+    width: min(100%, 364px);
+  }
+  .rss-options select {
+    padding-inline: 5px 1px;
+    font-size: 12px;
+  }
+  .rss-tools {
+    margin-inline-start: 0;
   }
 }

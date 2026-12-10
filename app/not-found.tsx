@@ -1,4 +1,6 @@
 import { siteName } from './shared'
+import { SiteLink } from './navigation'
+import { PageContent } from './library'
 
 export const metadata = {
   title: 'Page not found | ' + siteName,
@@ -7,9 +9,9 @@ export const metadata = {
 }
 export default function Missing() {
   return (
-    <main className="empty">
+    <PageContent className="empty">
       <h1>Page not found</h1>
-      <a href="/">Browse all resources</a>
-    </main>
+      <SiteLink href="/">Browse all resources</SiteLink>
+    </PageContent>
   )
 }

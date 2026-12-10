@@ -17,6 +17,7 @@
     "refresh:rss": "bun scripts/refresh-rss.ts",
     "check:rss": "bun scripts/check-rss.ts",
     "check:rss-ui": "bun scripts/check-rss-ui.ts",
+    "check:loading-ui": "bun scripts/check-loading-ui.ts",
     "refresh:ranks": "bun scripts/refresh-ranks.ts",
     "format": "bun --bun biome format --write .",
     "format:check": "bun --bun biome format .",

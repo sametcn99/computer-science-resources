@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import Footer from './footer'
+import { NavigationProvider } from './navigation'
 import { agentSearch, origin, siteLogoPath, siteName } from './shared'
 import '@radix-ui/colors/slate-dark.css'
 import '@radix-ui/colors/mint-dark.css'
@@ -8,6 +9,7 @@ import '@radix-ui/colors/green-dark.css'
 import '@radix-ui/colors/amber-dark.css'
 import '@radix-ui/colors/violet-dark.css'
 import './style.css'
+import './skeleton.css'
 
 const inter = localFont({
   src: '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
@@ -36,8 +38,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`dark ${inter.variable}`}>
       <body id="top">
-        {children}
-        <Footer />
+        <NavigationProvider>
+          {children}
+          <Footer />
+        </NavigationProvider>
         {umami.url && umami.siteId && (
           <script defer src={umami.url} data-website-id={umami.siteId} />
         )}

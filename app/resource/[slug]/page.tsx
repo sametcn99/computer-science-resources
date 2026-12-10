@@ -8,6 +8,7 @@ import { resourcePath, canonicalResourcePath, origin } from '../../shared'
 import { Mark } from '../../mark'
 import { Card, Shell, DetailActions } from '../../library'
 import { posts } from '../../rss/posts'
+import { SiteLink } from '../../navigation'
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
@@ -73,10 +74,10 @@ export default async function Detail(props: Props) {
       />
       <nav className="crumbs" aria-label="Breadcrumb">
         {crumbs.slice(0, -1).map((crumb) => (
-          <a key={crumb.path} href={crumb.path}>
+          <SiteLink key={crumb.path} href={crumb.path}>
             {crumb.name}
             <ChevronRight />
-          </a>
+          </SiteLink>
         ))}
         <span aria-current="page">{row.name}</span>
       </nav>
@@ -117,10 +118,10 @@ export default async function Detail(props: Props) {
         )}
         <nav className="topics" aria-label="Topics">
           {topics.map((t) => (
-            <a href={t.path} key={t.path}>
+            <SiteLink href={t.path} key={t.path}>
               {t.name}
               <ChevronRight />
-            </a>
+            </SiteLink>
           ))}
         </nav>
       </article>
@@ -128,9 +129,9 @@ export default async function Detail(props: Props) {
         <section aria-labelledby="similar">
           <div className="similar-heading">
             <h2 id="similar">Similar resources</h2>
-            <a href={topics[0].path}>
+            <SiteLink href={topics[0].path}>
               View topic <ArrowRight />
-            </a>
+            </SiteLink>
           </div>
           <ul className="results grid">
             {related.map((r) => (

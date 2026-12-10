@@ -518,7 +518,8 @@ h1 {
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: 16px;
 }
-.card {
+.card,
+.skeleton-card {
   display: flex;
   position: relative;
   flex-direction: column;
@@ -647,7 +648,8 @@ h1 {
 .list {
   gap: 9px;
 }
-.list .card {
+.list .card,
+.list .skeleton-card {
   display: grid;
   grid-template-columns: 1fr auto;
   column-gap: 20px;
@@ -993,7 +995,8 @@ footer nav svg {
   .actions {
     gap: 18px;
   }
-  .list .card {
+  .list .card,
+  .list .skeleton-card {
     display: flex;
     padding: 17px;
   }

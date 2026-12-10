@@ -1,0 +1,79 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useTransition,
+  type ComponentProps,
+  type ReactNode
+} from 'react'
+import { rememberPosition } from './archive-position'
+import type { Screen } from './skeleton'
+
+const Navigation = createContext<{
+  go: (href: string) => void
+  screen?: Screen
+}>(null!)
+
+export const useSiteNavigation = () => useContext(Navigation)
+
+export function NavigationProvider({ children }: { children: ReactNode }) {
+  const router = useRouter()
+  const pathname = usePathname()
+  const [pending, startTransition] = useTransition()
+  const [target, setTarget] = useState<{ screen: Screen; from: string }>()
+  const [visible, setVisible] = useState<typeof target>()
+  const go = useCallback(
+    (href: string) => {
+      const url = new URL(href, location.href)
+      if (url.href === location.href) return
+      rememberPosition()
+      setTarget({
+        from: location.pathname,
+        screen: url.pathname.startsWith('/resource/')
+          ? 'resource'
+          : url.pathname === '/rss'
+            ? 'rss'
+            : 'archive'
+      })
+      startTransition(() => router.push(href))
+    },
+    [router]
+  )
+  useEffect(() => {
+    if (!pending || !target) return
+    const timer = setTimeout(() => setVisible(target), 120)
+    return () => clearTimeout(timer)
+  }, [pending, target])
+  const screen =
+    pending && visible === target && target?.from === pathname ? target.screen : undefined
+  const navigation = useMemo(() => ({ go, screen }), [go, screen])
+  return <Navigation.Provider value={navigation}>{children}</Navigation.Provider>
+}
+
+type SiteLinkProps = Omit<ComponentProps<typeof Link>, 'href' | 'onNavigate' | 'scroll'> & {
+  href: string
+  beforeNavigate?: () => void
+}
+
+export function SiteLink({ href, beforeNavigate, prefetch = false, ...props }: SiteLinkProps) {
+  const { go } = useSiteNavigation()
+  return (
+    <Link
+      {...props}
+      href={href}
+      prefetch={prefetch}
+      onNavigate={(event) => {
+        event.preventDefault()
+        beforeNavigate?.()
+        go(href)
+      }}
+    />
+  )
+}

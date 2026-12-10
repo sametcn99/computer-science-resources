@@ -183,8 +183,9 @@ await Promise.all(
 )
 async function checkPicks(path: string, resources: Set<string>) {
   const html = await get(path)
-  const picks = Array.from(html.matchAll(/<a class="pick-link" href="([^"]+)"/g), (m) =>
-    details.get(urls[0].origin + m[1])
+  const picks = Array.from(
+    html.matchAll(/<a\b(?=[^>]*\bclass="pick-link")(?=[^>]*\bhref="([^"]+)")/g),
+    (m) => details.get(urls[0].origin + m[1])
   )
   if (picks.length) {
     const invitation = html.indexOf(

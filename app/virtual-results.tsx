@@ -2,19 +2,8 @@ import { type Ref, useImperativeHandle, useLayoutEffect, useRef, useState } from
 import { defaultRangeExtractor, useWindowVirtualizer } from '@tanstack/react-virtual'
 import { ArrowUp } from 'lucide-react'
 import { Card } from './library'
+import { rememberPosition } from './archive-position'
 import type { Entry, Section } from './shared'
-
-// A pixel offset alone drifts as estimated rows are replaced by measured ones.
-export function rememberPosition() {
-  const top = document.querySelector('header')!.getBoundingClientRect().bottom
-  const visible = Array.from(document.querySelectorAll<HTMLElement>('.virtual-results .card')).find(
-    (card) => card.getBoundingClientRect().bottom > top
-  )
-  const index = Number(visible?.getAttribute('aria-posinset')) - 1
-  const archivePosition =
-    visible && scrollY > 0 ? { index, top: visible.getBoundingClientRect().top } : null
-  history.replaceState({ ...history.state, archivePosition }, '')
-}
 
 type Props = {
   ref: Ref<() => void>

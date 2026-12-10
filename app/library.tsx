@@ -29,6 +29,8 @@ import type { Collection } from './catalog'
 import { AgentCard } from './agent-card'
 import { SearchBox } from './search-box'
 import { Mark } from './mark'
+import { SiteLink, useSiteNavigation } from './navigation'
+import { RouteSkeleton } from './skeleton'
 import {
   origin,
   referralUrl,
@@ -41,6 +43,7 @@ import {
   type Section
 } from './shared'
 import { usePreferences } from './store'
+import { useReader } from './rss/state'
 
 type Navigation = {
   collection: Pick<Collection, 'base' | 'category' | 'saved' | 'topic'>
@@ -62,23 +65,33 @@ const icons: Record<string, LucideIcon> = {
   'practice-projects': FolderCode,
   'articles-research': Newspaper
 }
-function Sidebar({ collection: c, sections, total, rssCount }: Navigation) {
+function Sidebar({
+  collection: c,
+  sections,
+  total,
+  rssCount,
+  close
+}: Navigation & { close?: () => void }) {
   const categoryGroup = useId()
   const saved = usePreferences((s) => s.saved)
   return (
     <nav aria-label="Resource library">
       <h2>Library</h2>
-      <a href="/" aria-current={c.base === '/' ? 'page' : undefined}>
+      <SiteLink href="/" aria-current={c.base === '/' ? 'page' : undefined} beforeNavigate={close}>
         <LibraryBig />
         All resources<span>{total}</span>
-      </a>
-      <a href="/saved" aria-current={c.saved ? 'page' : undefined}>
+      </SiteLink>
+      <SiteLink href="/saved" aria-current={c.saved ? 'page' : undefined} beforeNavigate={close}>
         <Bookmark />
         Saved<span>{saved.length}</span>
-      </a>
-      <a href="/rss" aria-current={c.base === '/rss' ? 'page' : undefined}>
+      </SiteLink>
+      <SiteLink
+        href="/rss"
+        aria-current={c.base === '/rss' ? 'page' : undefined}
+        beforeNavigate={close}
+      >
         <Rss /> RSS Feed<span>{rssCount}</span>
-      </a>
+      </SiteLink>
       <h2>Categories</h2>
       {sections.map((s) => {
         const Icon = icons[s.id] ?? FolderCode
@@ -86,11 +99,15 @@ function Sidebar({ collection: c, sections, total, rssCount }: Navigation) {
         const active = c.category === s.id
         return (
           <div className="nav-category" key={s.id}>
-            <a href={base} aria-current={active && !c.topic ? 'page' : undefined}>
+            <SiteLink
+              href={base}
+              aria-current={active && !c.topic ? 'page' : undefined}
+              beforeNavigate={close}
+            >
               <Icon />
               {s.name}
               <span>{s.count}</span>
-            </a>
+            </SiteLink>
             <details name={categoryGroup} open={active}>
               <summary aria-label={s.name + ' subcategories'}>
                 <ChevronRight aria-hidden="true" />
@@ -101,15 +118,16 @@ function Sidebar({ collection: c, sections, total, rssCount }: Navigation) {
                   const selected = active && c.topic === topic.id
                   return (
                     <li key={topic.id}>
-                      <a
+                      <SiteLink
                         href={path}
+                        beforeNavigate={close}
                         aria-current={
                           selected ? (c.base === path ? 'page' : 'location') : undefined
                         }
                       >
                         {topic.name}
                         <span>{topic.count}</span>
-                      </a>
+                      </SiteLink>
                     </li>
                   )
                 })}
@@ -150,10 +168,10 @@ export function Card({
       <div className="resource">
         <Mark row={r} />
         <Heading>
-          <a href={resourcePath(r)}>
+          <SiteLink href={resourcePath(r)}>
             {r.name}
             <ChevronRight />
-          </a>
+          </SiteLink>
         </Heading>
       </div>
       <button
@@ -168,10 +186,10 @@ export function Card({
       </button>
       <p>{r.description}</p>
       <div className="details">
-        <a href={'/resources/' + r.category}>
+        <SiteLink href={'/resources/' + r.category}>
           <Icon />
           {section.name}
-        </a>
+        </SiteLink>
         <span className={'badge ' + r.price}>{label(r.price)}</span>
       </div>
     </li>
@@ -186,7 +204,7 @@ export function Shell({
   searchForm,
   children
 }: Navigation & { searchForm?: React.ReactNode; children: React.ReactNode }) {
-  const sidebar = <Sidebar collection={c} sections={sections} total={total} rssCount={rssCount} />
+  const [drawer, setDrawer] = useState(false)
 
   useEffect(() => {
     usePreferences.persist?.rehydrate()
@@ -198,7 +216,7 @@ export function Shell({
       </a>
       <header>
         <div className="top">
-          <Dialog.Root>
+          <Dialog.Root open={drawer} onOpenChange={setDrawer}>
             <Dialog.Trigger className="mobile" aria-label="Open navigation">
               <Menu />
             </Dialog.Trigger>
@@ -209,14 +227,20 @@ export function Shell({
                 <Dialog.Close aria-label="Close navigation">
                   <X />
                 </Dialog.Close>
-                {sidebar}
+                <Sidebar
+                  collection={c}
+                  sections={sections}
+                  total={total}
+                  rssCount={rssCount}
+                  close={() => setDrawer(false)}
+                />
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
-          <a className="logo" href="/">
+          <SiteLink className="logo" href="/">
             <img alt="" width="30" height="30" src={siteLogoPath} />
             {siteName}
-          </a>
+          </SiteLink>
 
           {searchForm ?? <SearchBox />}
           <div className="actions">
@@ -230,10 +254,33 @@ export function Shell({
         </div>
       </header>
       <div className="shell">
-        <aside>{sidebar}</aside>
-        <main id="main">{children}</main>
+        <aside>
+          <Sidebar collection={c} sections={sections} total={total} rssCount={rssCount} />
+        </aside>
+        <PageContent>{children}</PageContent>
       </div>
     </>
+  )
+}
+
+export function PageContent({
+  children,
+  className
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  const { screen } = useSiteNavigation()
+  const view = usePreferences((s) => s.view)
+  const feedView = useReader((s) => s.view)
+  useEffect(() => {
+    if (screen) window.scrollTo(0, 0)
+  }, [screen])
+  return (
+    <main id="main" className={screen ? undefined : className}>
+      <div hidden={!!screen}>{children}</div>
+      {screen && <RouteSkeleton screen={screen} view={screen === 'rss' ? feedView : view} />}
+    </main>
   )
 }
 
