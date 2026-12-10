@@ -6,8 +6,8 @@ import { all, sections, previews } from '../../catalog'
 import { resources, similarResources } from '../../recommendations'
 import { resourcePath, canonicalResourcePath, origin } from '../../shared'
 import { Mark } from '../../mark'
-import { Card, Shell, DetailActions } from '../../library'
-import { posts } from '../../rss/posts'
+import { Related } from '../../related'
+import { Shell, DetailActions } from '../../library'
 import { SiteLink } from '../../navigation'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -36,7 +36,8 @@ export default async function Detail(props: Props) {
   const sourceTitle =
     preview?.title.toLowerCase() !== row.name.toLowerCase() ? preview?.title : undefined
   const sourceText = preview?.description !== row.description ? preview?.description : undefined
-  const related = similarResources(resource)
+  const matches = similarResources(resource, 7)
+  const related = matches.slice(0, 6)
   const section = sections.find((s) => s.id === row.category)!
   const path = resourcePath(row)
   const crumbs = [
@@ -65,7 +66,6 @@ export default async function Detail(props: Props) {
       collection={{ base: path, category: row.category, topic: topics[0].id }}
       sections={sections}
       total={all.length}
-      rssCount={posts.length}
     >
       <script
         type="application/ld+json"
@@ -133,16 +133,13 @@ export default async function Detail(props: Props) {
               View topic <ArrowRight />
             </SiteLink>
           </div>
-          <ul className="results grid">
-            {related.map((r) => (
-              <Card
-                related
-                row={r}
-                section={sections.find((s) => s.id === r.category)!}
-                key={r.url}
-              />
-            ))}
-          </ul>
+          <Related
+            key={row.slug}
+            slug={row.slug}
+            initial={related}
+            sections={sections}
+            hasMore={matches.length > 6}
+          />
         </section>
       )}
     </Shell>

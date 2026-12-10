@@ -2,8 +2,7 @@
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "ignoreUnknown": true,
-    "includes": ["**", "!!data/rss", "!data/sites.json"]
+    "ignoreUnknown": true
   },
   "formatter": {
     "indentStyle": "space",

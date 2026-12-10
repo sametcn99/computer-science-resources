@@ -1,5 +1,5 @@
 import { expect } from 'bun:test'
-import { discover, parseFeed, safeUrl, type FeedPosts } from './rss'
+import { discover, parseFeed, safeUrl } from './rss'
 
 const base = new URL('https://example.org/journal/')
 const html = `
@@ -53,27 +53,4 @@ for (const invalid of [
 ])
   expect(() => parseFeed(invalid, base)).toThrow()
 
-const feeds: Record<string, string | null> = await Bun.file('data/rss/feeds.json').json()
-const { updated, posts }: { updated: string; posts: Record<string, FeedPosts> } =
-  await Bun.file('data/rss/posts.json').json()
-expect(Number.isFinite(Date.parse(updated))).toBeTruthy()
-const links = new Set(Object.values(feeds).filter(Boolean))
-expect(links.size > 0).toBeTruthy()
-expect(links).toStrictEqual(new Set(Object.keys(posts)))
-const urls = new Set()
-for (const [feed, items] of Object.entries(posts)) {
-  expect(safeUrl(feed)).toBeTruthy()
-  expect(items.length && items.length <= 20).toBeTruthy()
-  expect(new Set(items.map((p) => p.url)).size).toBe(items.length)
-  for (const post of items) {
-    expect(
-      safeUrl(post.url) &&
-        post.title.trim() &&
-        post.title.length <= 300 &&
-        post.summary.length <= 240
-    ).toBeTruthy()
-    expect(post.published === null || Number.isFinite(Date.parse(post.published))).toBeTruthy()
-    urls.add(post.url)
-  }
-}
-console.log('Verified RSS and Atom parsing,', links.size, 'feeds and', urls.size, 'unique posts.')
+console.log('Verified RSS and Atom parsing and feed URL validation.')

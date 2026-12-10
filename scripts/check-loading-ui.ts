@@ -75,7 +75,7 @@ try {
 
   await page.setViewportSize({ width: 390, height: 844 })
   const releaseRss = await hold(page, '/rss')
-  const releaseFeed = await hold(page, '/rss/reader.json')
+  const releaseFeed = await hold(page, '/rss/search.json')
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await page
     .getByRole('dialog')
@@ -106,7 +106,7 @@ try {
 
   await page.goto('/')
   await page.locator('main .results .card .bookmark').first().click()
-  const releaseSaved = await hold(page, '/search-index.json')
+  const releaseSaved = await hold(page, '/collection-search.json')
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await page.getByRole('dialog').getByRole('link', { name: /Saved/ }).click()
   await page.waitForURL('**/saved')

@@ -1,0 +1,36 @@
+name: Report an AI agent integration issue
+description: Report a problem with the CSBuddy MCP server, Markdown pages or agent search.
+title: '[AI Agent] '
+labels: [bug]
+body:
+  - type: dropdown
+    id: integration
+    attributes:
+      label: Which integration is affected?
+      options:
+        - MCP connection or tool call
+        - Agent search endpoint
+        - Markdown page or llms.txt
+        - Tool or skill discovery
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: AI client and version (optional)
+      placeholder: Desktop client name and version
+  - type: textarea
+    id: steps
+    attributes:
+      label: What request can we reproduce?
+      description: Share the public page or endpoint, the tool name if relevant, and a short example query.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the relevant error or result excerpt without private conversation details.
+    validations:
+      required: true

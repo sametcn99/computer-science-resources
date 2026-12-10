@@ -1,0 +1,79 @@
+import { expect } from 'bun:test'
+import { all, pages } from '../app/catalog'
+import { pageSize, type Entry } from '../app/shared'
+import type { Post } from '../app/rss/posts'
+
+const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
+async function get(path: string, status = 200) {
+  const response = await fetch(new URL(path, base))
+  expect(response.status, path).toBe(status)
+  return status === 200 ? response.json() : null
+}
+const catalog = '/collection-search.json?'
+const feed = '/rss/search.json?'
+for (const [path, { collection, page }] of pages) {
+  if (page !== 1 || collection.saved) continue
+  const data = await get(catalog + new URLSearchParams({ collection: path, page: '2' }))
+  const offset = collection.rows.length > pageSize ? pageSize : 0
+  expect(data.total).toBe(collection.rows.length)
+  expect(data.rows).toEqual(collection.rows.slice(offset, offset + pageSize))
+}
+const python = await get(catalog + 'q=python&price=free&sort=1')
+const second = await get(catalog + 'q=python&price=free&sort=1&page=2')
+const combined: Entry[] = [...python.rows, ...second.rows]
+expect(new Set(combined.map((r) => r.url)).size).toBe(48)
+expect(combined.every((r) => r.price === 'free')).toBe(true)
+expect(combined).toEqual(combined.toSorted((a, b) => a.name.localeCompare(b.name, 'en')))
+expect((await get(catalog + 'q=leet%20code')).rows[0].name).toBe('LeetCode')
+expect((await get(catalog + 'q=leetcdoe')).suggestion).toBe('LeetCode')
+expect((await get(catalog + 'q=k8s')).total).toBeGreaterThan(0)
+expect((await get(catalog + 'q=C%2B%2B')).total).toBeGreaterThan(0)
+expect((await get(catalog + 'q=C%23')).total).toBeGreaterThan(0)
+expect((await get(catalog + 'page=999999')).rows.at(-1).url).toBe(all.at(-1)!.url)
+expect((await get('/suggestions.json?q=python')).length).toBe(5)
+const related = await get('/related.json?slug=leetcode.com&page=2')
+expect(related.rows.length).toBe(6)
+expect(related.rows.every((r: Entry) => r.slug !== 'leetcode.com')).toBe(true)
+for (const path of [
+  catalog + 'page=0',
+  catalog + 'sort=7',
+  catalog + 'q=' + 'a'.repeat(201),
+  feed + 'after=-1',
+  feed + 'sort=x',
+  feed + 'pick=' + Array(25).fill(1).join(',')
+])
+  await get(path, 400)
+await get(feed + 'version=expired', 409)
+await get(catalog + 'collection=missing', 404)
+const { version, count, initial } = await get(feed + 'mode=initial')
+const posts: Post[] = await get('/rss/posts.json')
+expect(initial).toEqual(posts.slice(0, pageSize))
+let after = 0
+const urls: string[] = []
+do {
+  const result = await get(feed + 'version=' + version + '&after=' + after)
+  expect(result.total).toBe(count)
+  expect(result.rows.length).toBeLessThanOrEqual(pageSize)
+  urls.push(...result.rows.map((p: Post) => p.url))
+  if (!result.next) break
+  expect(result.next).toBeGreaterThan(after)
+  after = result.next
+} while (after < count)
+expect(urls).toEqual(posts.map((p) => p.url))
+const old = await get(feed + 'sort=old')
+expect(old.rows[0].published).toBe(posts.filter((p) => p.published).at(-1)!.published)
+const publisher = posts[0].source
+const filtered = await get(
+  feed + new URLSearchParams({ source: publisher.url, topic: publisher.topic })
+)
+expect(filtered.total).toBe(posts.filter((p) => p.source.url === publisher.url).length)
+const keys = await get(feed + 'mode=keys&q=python')
+const pick = keys.slice(0, 3).map(([id]: [number]) => id)
+expect((await get(feed + 'pick=' + pick.join(','))).rows.map((p: Post) => p.url)).toEqual(
+  keys.slice(0, 3).map(([, url]: [number, string]) => url)
+)
+console.log(
+  'Verified collection scopes, filters, ranking, suggestions, related pages and all',
+  urls.length,
+  'RSS positions.'
+)

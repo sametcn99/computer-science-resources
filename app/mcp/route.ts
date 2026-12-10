@@ -16,7 +16,7 @@ export async function POST(request: Request) {
       inputSchema: { q: z.string().trim().min(1).max(maxQuery) },
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
-    async ({ q }) => ({ content: [{ type: 'text', text: search(q) }] })
+    async ({ q }) => ({ content: [{ type: 'text', text: await search(q) }] })
   )
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,

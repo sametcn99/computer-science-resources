@@ -1,6 +1,7 @@
 'use client'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, TrendingUp } from 'lucide-react'
+import { animate } from 'motion/mini'
 import { Mark } from './mark'
 import { label } from './library'
 import { SiteLink } from './navigation'
@@ -37,9 +38,11 @@ function Wave() {
 }
 
 export default function Carousel({ picks }: { picks: Entry[] }) {
-  const [index, setIndex] = useState(0)
+  const [{ index, direction }, setSlide] = useState({ index: 0, direction: 0 })
   const [running, setRunning] = useState(false)
   const [hover, setHover] = useState(false)
+  const slides = useRef<HTMLDivElement>(null)
+  const emblem = useRef<HTMLDivElement>(null)
   const activeLink = useRef<HTMLAnchorElement>(null)
   const refocus = useRef(false)
   const touch = useRef<{ x: number; y: number } | null>(null)
@@ -57,10 +60,44 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
   useEffect(() => {
     if (!playing) return
     const id = window.setInterval(() => {
-      if (!document.hidden) setIndex((i) => (i + 1) % picks.length)
+      if (!document.hidden) {
+        setSlide(({ index }) => ({ index: (index + 1) % picks.length, direction: 1 }))
+      }
     }, slideInterval)
     return () => window.clearInterval(id)
   }, [playing, picks.length])
+  useLayoutEffect(() => {
+    const slide = slides.current?.children[index]
+    const mark = emblem.current
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!direction || preference.matches || !slide?.animate || !mark) return
+
+    const text = animate(
+      slide.querySelectorAll('.pick-title, p, .pick-meta'),
+      { opacity: [0.55, 1], transform: [`translateX(${direction * 15}px)`, 'translateX(0)'] },
+      { duration: 0.24, ease: [0.2, 0.7, 0.3, 1] }
+    )
+    const logo = animate(
+      mark,
+      {
+        opacity: [0.6, 1],
+        transform: [
+          `translateX(${direction * 12}px) rotate(${direction * 6}deg) scale(0.88)`,
+          'translateX(0) rotate(0deg) scale(1)'
+        ]
+      },
+      { duration: 0.31, ease: [0.16, 1, 0.3, 1] }
+    )
+    function cancel() {
+      text.cancel()
+      logo.cancel()
+    }
+    preference.addEventListener('change', cancel)
+    return () => {
+      preference.removeEventListener('change', cancel)
+      cancel()
+    }
+  }, [index, direction])
   // biome-ignore lint/correctness/useExhaustiveDependencies: Restore focus after the active slide changes.
   useEffect(() => {
     if (refocus.current) activeLink.current?.focus({ preventScroll: true })
@@ -68,7 +105,10 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
   }, [index])
   function select(n: number) {
     setRunning(false)
-    setIndex((n + picks.length) % picks.length)
+    setSlide((slide) => {
+      const next = (n + picks.length) % picks.length
+      return next === slide.index ? slide : { index: next, direction: n < slide.index ? -1 : 1 }
+    })
   }
   return (
     <section
@@ -107,7 +147,7 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
     >
       <div className="spotlight-art" aria-hidden="true">
         <Wave />
-        <div className="emblem" key={current.slug}>
+        <div className="emblem" key={current.slug} ref={emblem}>
           <Mark row={current} />
         </div>
       </div>
@@ -115,7 +155,12 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
         <TrendingUp />
         Popular picks
       </div>
-      <div className="slides" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+      <div
+        className="slides"
+        ref={slides}
+        aria-live={playing ? 'off' : 'polite'}
+        aria-atomic="true"
+      >
         {picks.map((row, i) => (
           <div
             className="slide"
@@ -132,8 +177,10 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
                 href={resourcePath(row)}
                 tabIndex={i === index ? 0 : -1}
               >
-                {row.name}
-                <ArrowRight />
+                <span className="pick-title">
+                  {row.name}
+                  <ArrowRight aria-hidden="true" />
+                </span>
               </SiteLink>
             </h2>
             <p>{row.description}</p>

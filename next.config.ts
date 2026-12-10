@@ -52,6 +52,9 @@ export default {
       }
     ]
   },
+  async rewrites() {
+    return [{ source: '/rss/posts.json', destination: '/api/rss/posts' }]
+  },
   async redirects() {
     return [
       { source: '/resources', destination: '/', permanent: true },

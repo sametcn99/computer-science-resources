@@ -1,16 +1,19 @@
-import { all, sections } from '../catalog'
+import { all, categories, sections } from '../catalog'
 import { metadataFor, schemaPage } from '../seo'
-import { pageSize, siteName } from '../shared'
-import { posts, topics, updated } from './posts'
+import { siteName } from '../shared'
+import { connection } from 'next/server'
+import { current } from './publication'
 import Reader from './reader'
 import './rss.css'
 
+const topics = categories.find((c) => c.id === 'articles-research')!.topics.map((t) => t.name)
 const title = 'RSS Feed | ' + siteName
 const description =
   'Follow the latest computer science articles, engineering publications and research papers. Filter by source or topic and save posts for later.'
 export const metadata = metadataFor({ path: '/rss', canonical: '/rss', title, description })
-export default function Page() {
-  const initial = posts.slice(0, pageSize)
+export default async function Page() {
+  await connection()
+  const { initial, updated, count, version } = await current()
   const schema = {
     ...schemaPage('/rss', '/rss', title, description, [
       { name: 'All resources', path: '/' },
@@ -36,11 +39,12 @@ export default function Page() {
       />
       <Reader
         initial={initial}
+        version={version}
         updated={updated}
         topics={topics}
         sections={sections}
         total={all.length}
-        rssCount={posts.length}
+        rssCount={count}
       />
     </>
   )

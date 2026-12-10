@@ -1,0 +1,23 @@
+name: Improve the documentation
+description: Report missing, unclear or outdated instructions in the project docs.
+title: '[Docs] '
+labels: [documentation]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page or section
+      placeholder: docs/maintenance.md, Deployment
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What needs clarification or correction?
+      description: Share what you were trying to do and which part of the instructions was unclear.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording or example (optional)

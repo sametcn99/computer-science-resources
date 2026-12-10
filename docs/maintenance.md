@@ -5,9 +5,9 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 ## From a topic file to a page
 
 1. [The catalog reader](../data/catalog.ts) discovers each category folder and its topic files. `bun run validate` checks the [schemas](../data/schemas), folder names and summaries across topics.
-2. [The site catalog](../app/catalog.ts) builds collections in display order. Within each collection the first listing for a URL wins. One detail page collects all topic memberships for that exact URL.
-3. Next.js App Router renders static collection and resource pages. The short description feeds cards and search. Detail metadata uses complete sentences from the summary when they fit, with the short description as a fallback. The longer summary appears in the detail body, its `LearningResource` structured data and [Markdown](agent-access.md). The client search index excludes summaries.
-4. Collection pages send the visible page and its total count. Initial search results come from the server while the browser warms the collection for filters, sorting and infinite scrolling. Detail-page suggestions return up to five results from the server. Radix UI supplies controls and the dark palette. Zustand persists saved URLs and the chosen view in local storage.
+2. [The site catalog](../app/catalog-source.ts) builds collections in display order. Within each collection the first listing for a URL wins. One detail page collects all topic memberships for that exact URL.
+3. Next.js App Router renders static collection and resource pages. The short description feeds cards and search. Detail metadata uses complete sentences from the summary when they fit, with the short description as a fallback. The longer summary appears in the detail body, its `LearningResource` structured data and [Markdown](agent-access.md). Search results omit the longer summaries.
+4. Collection pages send the visible page and its total count. SQLite FTS5 handles resource search, price filters and sorting. Infinite scrolling requests visible pages and keeps up to 12 pages in memory. Detail pages show five search suggestions at most and load similar resources six at a time. Radix UI supplies controls and the dark palette. Zustand persists saved URLs and the chosen view in local storage.
 
 ### Routes and SEO
 
@@ -22,7 +22,7 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 
 A plain HTTPS root URL uses the hostname as its slug. Other URLs include a digest to distinguish paths, queries and fragments. Renaming a resource keeps its detail path stable. Changing its original URL can invalidate saved links and the old detail path.
 
-A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. When two source URLs redirect to the same material, the verified aliases in [the catalog](../app/catalog.ts) preserve both detail paths and point to a single canonical URL. Saved and empty collections use `noindex`. The site checks also cover legacy paths.
+A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. When two source URLs redirect to the same material, the verified aliases in [the catalog](../app/catalog-source.ts) preserve both detail paths and point to a single canonical URL. Saved and empty collections use `noindex`. The site checks also cover legacy paths.
 
 Page titles and descriptions, Open Graph tags, Twitter cards and structured data share the [SEO helpers](../app/seo.ts). Price filters and subsequent pages use examples from the current result set. The optional `searchTitle` on a category, topic or resource gives editors control over ambiguous names. Topic descriptions appear above the results and in page metadata. Category pages interleave topics so their first results cover more than one subject.
 
@@ -36,18 +36,20 @@ The server-rendered [footer](../app/footer.tsx) links to every category. For cat
 
 ## Site previews and icons
 
-The build runs [refresh-sites.ts](../scripts/refresh-sites.ts) before compiling Next.js. It looks up new URLs over HTTPS, extracts optional page metadata and stores previews in [data/sites.json](../data/sites.json). It reuses cached entries on ordinary builds. New previews never replace the editorial description or summary.
+The editable catalog lives in `data/resources`. Run `bun run build:metadata` to populate the local SQLite database at `.cache/metadata.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_METADATA_DB` to use a different database. Only use a trusted local cache. A fresh checkout works offline with editorial descriptions, catalog order, bundled brand marks and initials.
 
-For hosts without a bundled brand mark, the script tries site icons and then a Google favicon lookup using the public hostname. It stores optimized 64 × 64 WebP files in [public/favicons](../public/favicons) and removes unused generated icons. Readers load icons locally. An initial covers missing icons.
+[Site discovery](../scripts/refresh-sites.ts) visits new URLs first, retries older entries after 30 days and keeps previous previews on network errors. It tries publisher icons and then a Google favicon lookup using only the public hostname. The compiler exports the 64 × 64 WebP files to `public/favicons/` under content hashes. Readers load them locally. [Tranco refresh](../scripts/refresh-ranks.ts) checks for a new list daily when the metadata step runs and replaces ranks only after reading a complete list.
 
 | Task | Command |
 | --- | --- |
+| Refresh the cache with a shared 30-second network budget | `bun run build:metadata` |
 | Retry missing icons | `bun scripts/refresh-sites.ts --missing` |
-| Revisit all catalog URLs | `bun run refresh:sites` |
+| Revisit all catalog URLs without the build deadline | `bun run refresh:sites` |
 | Check preview parsing, destination restrictions and local icons | `bun run check:previews` |
-| Update the [ranking snapshot](../data/tranco.json) | `bun run refresh:ranks` |
+| Refresh Tranco rankings | `bun run refresh:ranks` |
+| Rebuild the production artifacts from local data | `bun run build:catalog` |
 
-Refresh commands can make network requests and modify the working tree. Review changed titles, redirects, icons and removed files together before committing a snapshot. Report dangerous destinations [privately](../SECURITY.md). A valid snapshot alone cannot establish that a destination still teaches the advertised material.
+Keep generated databases and WebP exports out of Git. Cache loss removes optional enrichment until a later refresh. Report dangerous destinations [privately](../SECURITY.md).
 
 ### Social sharing images
 
@@ -86,7 +88,7 @@ git diff -- data/resources
 
 ## Run the project checks
 
-Use `bun run format` to apply the [Biome configuration](../biome.json). `bun run format:check` verifies formatting, and `bun run lint` runs Biome lint, TypeScript and Markdownlint. Generated RSS and site-preview snapshots are excluded from Biome.
+Use `bun run format` to apply the [Biome configuration](../biome.json). `bun run format:check` verifies formatting, and `bun run lint` runs Biome lint, TypeScript and Markdownlint.
 
 Use Bun 1.4.5 or later. Stop any development server sharing the same build directory. From the repository root, run the following in one terminal.
 
@@ -114,7 +116,7 @@ For a local browser regression check, run `bun --bun x playwright install chromi
 
 [CI](../.github/workflows/ci.yml) runs the checks on GitHub. The separate [overlap workflow](../.github/workflows/open-pr-overlap.yml) warns about files or new resource URLs shared with other open pull requests. Review these warnings for conflicts.
 
-CI runs format, lint and snapshot checks before compiling. It restores the Turbopack cache and runs `bun run build:site` against the committed previews. Use `bun run build` to refresh previews before a local build. The sitemap check uses eight concurrent requests. Set `SITE_CHECK_CONCURRENCY=1` to run them serially when debugging.
+CI checks formatting, lint, discovery and search before running `bun run build:site` without publisher requests. A local `bun run build` refreshes metadata and RSS seeds first. The sitemap check uses eight concurrent requests. Set `SITE_CHECK_CONCURRENCY=1` to run them serially when debugging.
 
 ## Performance benchmarks
 
@@ -135,11 +137,11 @@ The benchmark opens each page in a fresh Chromium context. It measures the home 
 1. In the DNS provider for `csbuddy.dev`, point the apex `A` record at the VPS. Add an `AAAA` record if the VPS serves public IPv6.
 2. In Coolify, create an application from this repository with the **Docker Compose** build pack. Set **Base Directory** to `/` and **Docker Compose Location** to `/compose.yaml`.
 3. Under **Domains**, assign `https://csbuddy.dev:3000` to the `app` service. Coolify uses `3000` as the internal port and serves the site publicly at `https://csbuddy.dev`.
-4. Deploy and check the home page, `/rss`, and `/sitemap.xml`. Enable **Deploy on push (webhooks)** for the `main` branch so refreshed RSS snapshots are picked up. After verifying the new site, configure permanent, path-preserving redirects on the old Vercel deployment if it is still active.
+4. Deploy and check the home page, `/rss`, and `/sitemap.xml`. Keep one `rss-worker` replica on the same host as `app`. The worker needs no domain, cron job or webhook. Verify that both services mount the same persistent `rss-data` volume and that `/rss/meta.json` reports a content hash. After verifying the new site, configure permanent, path-preserving redirects on the old Vercel deployment if it is still active.
 
 The container health check requests `/robots.txt` on the internal port. [Coolify Docker Compose documentation](https://coolify.io/docs/applications/builds/docker-compose) · [Automatic deployments](https://coolify.io/docs/applications/deployments/automatic-deployments)
 
-Docker builds validate and use the committed ranking, preview and RSS snapshots by default. Set `CSBUDDY_REFRESH_SNAPSHOTS=1` as a build-time variable to refresh Tranco rankings and discover missing site previews during deployment. Tranco refreshes fall back to the committed snapshot if the download fails.
+The app and RSS worker share a Docker build stage for metadata. BuildKit keeps SQLite caches on the builder across builds. These caches are disposable and separate from the persistent RSS volume. Set `CSBUDDY_METADATA_SECONDS` and `RSS_BUILD_SECONDS` as Compose build arguments to adjust the network budgets (30 seconds each by default, 0 for offline builds). When Docker reuses an entire layer, discovery does not run again. A cold builder may ship partial previews and icons. Rebuild with a longer budget for wider coverage. RSS discovery continues in the running worker.
 
 Docker uses up to two Next.js prerender workers by default, each rendering up to four pages concurrently. On hosts with one or two available CPUs it uses one worker. Set `CSBUDDY_BUILD_WORKERS` to change the upper limit. BuildKit reuses Bun downloads and Turbopack's compilation cache on the same builder.
 
@@ -147,14 +149,38 @@ The default public origin is `https://csbuddy.dev`. To use a different domain, s
 
 CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and `UMAMI_WEBSITE_ID` at build time to use a different Umami site. Set either value to an empty string to disable analytics.
 
+## Search and pagination
+
+`bun run build:site` runs the [catalog compiler](../scripts/build-catalog.ts) before Next.js. It serializes the ordered catalog, shared entries, aliases, previews, popular picks and page map into `.search/catalog.zst` and creates `.search/resources.sqlite` for FTS5. The compiler checks the decompressed catalog against the source. Use the pinned Bun version for both compilation and runtime. Rebuild both artifacts together after changes. The production app reads these files without scanning resource JSON. Development reads editable files and uses an in-memory search index. The static collection pages still include 24 cards, pagination links and JSON-LD for crawlers and browsers without JavaScript.
+
+- `/collection-search.json?collection=/&q=python&price=free&sort=1&page=2` returns up to 24 rows, the matching count and the effective page. Collection paths scope the search to a category, topic or price. Sort values 0, 1 and 2 select relevance or catalog order, name ascending and name descending.
+- The catalog indexes names, categories, topics, search titles, descriptions, summaries and URLs. It boosts exact links and names, then ranks by weighted BM25. Language names such as C++ and C# retain punctuation. Search terms are quoted before FTS evaluation.
+- `/rss/search.json?q=python&sort=new` matches titles, publishers, topics and summaries. Send the returned `version` and `next` as `version` and `after` on the next request. A null cursor ends the list. An expired version returns 409 and the reader restarts against the new publication. Use `sort=old`, `topic` and `source` for additional filtering.
+- Saved resources, unread filtering and bulk read actions can request the matching public IDs and URLs with `mode=keys`. The browser intersects them with local state and requests up to 24 public IDs per page. Saved RSS articles are filtered locally so older saved content remains accessible after it leaves the feed.
+- `/related.json?slug=leetcode.com&page=2` returns the next six similar resources. The full RSS export remains available at `/rss/posts.json`.
+
+After `bun run build:catalog`, run `bun run benchmark:catalog` to compare source and compiled imports across 15 fresh Bun processes per mode. Run `bun run check:pagination` against a production preview with a fixed snapshot to verify ordering, counts, filters, invalid parameters and cursor traversal. The benchmark records transferred data for two RSS pages and for catalog search followed by deep scrolling. These counters cover the relevant data requests and exclude HTML and scripts.
+
 ## RSS reader
 
-The `/rss` page lists recent posts from Articles & Research. The first 24 cards are rendered at build time. The browser loads `/rss/reader.json`, which stores each publisher once. The full post objects remain available at `/rss/posts.json`. Read URLs and saved cards use the separate `cs-resources-rss` browser storage key.
+`bun run build:rss` creates `.search/feeds.sqlite` with every Articles & Research source and its discovered feed URL when available. Cached checks expire after a week. The worker image includes this file at `/app/feeds.sqlite` outside the volume. On startup the worker reconciles it with `/storage/rss.sqlite`, fills missing links and preserves existing feed URLs, posts, validators, failures and retry schedules. On a new volume it schedules up to eight feeds immediately and spreads the rest over ten minutes. Unresolved sources enter the discovery queue immediately. Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
 
-Run `bun run refresh:rss` to refresh known feeds and discover new catalog URLs. Use `bun run refresh:rss --retry` to revisit missing or failed feeds. Discovery checks same-domain RSS and Atom links and common feed paths. Requests use public HTTPS addresses, bounded redirects, timeouts and a 3 MiB feed limit. A failed refresh retains the last valid entries. The snapshot keeps up to 20 posts per feed. Only a changed post snapshot advances the displayed update time.
+Every minute after the previous batch finishes, the worker checks up to 100 due feeds and 8 discovery candidates. Set `RSS_REFRESH_CONCURRENCY` from 1 to 48 (default 8). Jobs with the same hostname run sequentially. HTTPS requests validate public addresses on each redirect and limit feeds to 3 MiB. Publication frequency and age set the next interval between 10 minutes and one day. Conditional requests reuse ETag and Last-Modified. Failures retain the last 20 entries at most, back off from 15 minutes to one day and respect longer Retry-After values. Missing feeds and persistently failing sources are eligible for weekly rediscovery.
 
-The Refresh RSS workflow runs at minute 17 every six hours UTC. The Monday 00:17 run retries missing feeds. It validates both generated JSON files before committing changes to `main`. The repository must permit the workflow token to push to `main`. Check that the first scheduled update triggers a Coolify deployment and changes the displayed update time.
+The worker writes a read-only FTS5 index, JSON and gzip files before atomically switching `public/current.json`. It retains the preceding generation for in-flight requests. The app mounts the volume read-only. The first 24 cards and JSON-LD are rendered on request. The reader uses `/rss/search.json` for subsequent pages and keeps saved and read state in `cs-resources-rss`. The worker generates `/rss/posts.json` with gzip and ETag support for bulk consumers. Static catalog pages refresh the sidebar count from `/rss/meta.json` with a 60-second browser cache.
 
-GitHub Actions uses 36 RSS workers. Requests for sources with the same hostname remain sequential. Local runs default to 24 workers, and `RSS_REFRESH_CONCURRENCY` accepts values from 1 to 48.
+### Local verification
 
-Run `bun run check:rss` offline to test parsing and snapshot integrity, then `bun run check:rss-ui` with Playwright Chromium against a running production preview. Neither command refreshes feeds.
+```sh
+bun run check:rss
+export RSS_STORAGE="$(mktemp -d)"
+bun scripts/rss-fixture.ts
+bun run build:site
+RSS_PUBLIC_DIR="$RSS_STORAGE/public" bun run start
+```
+
+Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `RSS_STORAGE` before running the live worker. Run `bun run refresh:rss --watch` for continuous live updates or omit `--watch` for one due batch. The default worker directory is `.rss`. To relocate it, set `RSS_STORAGE` for the worker and point the app's `RSS_PUBLIC_DIR` at its `public` subdirectory. The app defaults to `.rss/public`. The `--init` flag creates or reconciles the store without contacting publishers.
+
+### Operations
+
+Use `docker compose logs rss-worker` to check discovery, failures, unchanged responses and publication times. A heartbeat older than 15 minutes fails the worker health check. A healthy worker can have an old publication date when no posts changed. For a consistent volume backup, stop only the worker, snapshot the entire volume including SQLite side files, then restart the worker. Restore with both services stopped. Keep the volume across deployments. Removing the volume loses feed history. The worker will start fetching again from the known addresses.

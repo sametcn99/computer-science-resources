@@ -51,7 +51,7 @@ for (const { host, topics } of profiles) {
 }
 export const resources = new Map(profiles.map((p) => [p.row.slug, p]))
 if (resources.size !== all.length) throw new Error('Duplicate resource path')
-export function similarResources(source: (typeof profiles)[number]) {
+export function similarResources(source: (typeof profiles)[number], limit = 6) {
   const topics = new Set(source.topics.map((t) => t.path))
   const groups = new Set(source.topics.map((t) => t.category))
   const candidates = []
@@ -85,7 +85,7 @@ export function similarResources(source: (typeof profiles)[number]) {
     if (hosts.has(other.host)) continue
     hosts.add(other.host)
     rows.push(other.row)
-    if (rows.length === 6) break
+    if (rows.length === limit) break
   }
   return rows
 }

@@ -49,7 +49,7 @@ type Navigation = {
   collection: Pick<Collection, 'base' | 'category' | 'saved' | 'topic'>
   sections: NavigationSection[]
   total: number
-  rssCount: number
+  rssCount?: number
 }
 const labels: Record<string, string> = { all: 'All', ...priceLabels }
 export const label = (s: string) => labels[s] ?? s
@@ -73,6 +73,18 @@ function Sidebar({
   close
 }: Navigation & { close?: () => void }) {
   const categoryGroup = useId()
+  const [liveCount, setLiveCount] = useState(rssCount)
+  useEffect(() => {
+    if (c.base === '/rss') return
+    const controller = new AbortController()
+    fetch('/rss/meta.json', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((meta) => {
+        if (Number.isSafeInteger(meta?.count)) setLiveCount(meta.count)
+      })
+      .catch(() => {}) // Retain the build-time count when offline.
+    return () => controller.abort()
+  }, [c.base])
   const saved = usePreferences((s) => s.saved)
   return (
     <nav aria-label="Resource library">
@@ -90,7 +102,7 @@ function Sidebar({
         aria-current={c.base === '/rss' ? 'page' : undefined}
         beforeNavigate={close}
       >
-        <Rss /> RSS Feed<span>{rssCount}</span>
+        <Rss /> RSS Feed<span>{c.base === '/rss' ? rssCount : liveCount}</span>
       </SiteLink>
       <h2>Categories</h2>
       {sections.map((s) => {
@@ -136,7 +148,6 @@ function Sidebar({
           </div>
         )
       })}
-      <AgentCard />
     </nav>
   )
 }
@@ -242,12 +253,24 @@ export function Shell({
             {siteName}
           </SiteLink>
 
-          {searchForm ?? <SearchBox />}
+          <div className="header-search">
+            {searchForm ?? <SearchBox />}
+            <AgentCard />
+          </div>
           <div className="actions">
-            <a className="add" href={repo + '/issues/new?template=resource.yml'}>
-              <Plus />{' '}
-              <span>
-                Suggest<span> a resource</span>
+            <a
+              className="suggest-resource"
+              href={repo + '/issues/new?template=resource.yml'}
+              aria-label="Suggest a resource"
+            >
+              <span className="suggest-icon">
+                <Plus aria-hidden="true" />
+              </span>
+              <span className="header-action-label" aria-hidden="true">
+                <span className="suggest-label">
+                  Suggest<span> a resource</span>
+                </span>
+                <ArrowUpRight className="suggest-arrow" aria-hidden="true" />
               </span>
             </a>
           </div>

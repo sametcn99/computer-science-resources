@@ -30,11 +30,11 @@ import {
 import { usePreferences } from './store'
 import { Shell, Card, label } from './library'
 import { SearchBox } from './search-box'
-import { createSearchIndex, searchRows, suggestName, maxQuery } from './search'
+import { maxQuery } from './search'
 import Carousel from './carousel'
 import { VirtualResults } from './virtual-results'
 import { rememberPosition } from './archive-position'
-import { loadResourceRows } from './load-resource-rows'
+import { resourcePages, type ResourcePage } from './load-resource-rows'
 import { SiteLink } from './navigation'
 import { ResultsSkeleton, Skeleton } from './skeleton'
 const sorts = ['Default', 'Name A–Z', 'Name Z–A']
@@ -45,25 +45,7 @@ type Props = {
   page: number
   sections: NavigationSection[]
   total: number
-  rssCount: number
 }
-type SearchPage = { key: string; rows: Entry[]; total: number; suggestion?: string }
-
-function scopeRows(rows: Entry[], price: string, saved?: string[]) {
-  if (!saved && price === 'all') return rows
-  const bookmarks = saved && new Set(saved)
-  return rows.filter(
-    (row) => (!bookmarks || bookmarks.has(row.url)) && (price === 'all' || price === row.price)
-  )
-}
-
-function sortRows(rows: Entry[], sort: string) {
-  if (sort === sorts[0]) return rows
-  const direction = sort === sorts[1] ? 1 : -1
-  const names = new Intl.Collator('en')
-  return rows.toSorted((a, b) => names.compare(a.name, b.name) * direction)
-}
-
 function SortMenu({ sort, onChange }: { sort: string; onChange: (value: string) => void }) {
   return (
     <Select.Root value={sort} onValueChange={onChange}>
@@ -141,15 +123,17 @@ export default function Archive({
   rowCount,
   sections,
   page,
-  total,
-  rssCount
+  total
 }: Props) {
   const { view, setView, saved, infinite, setInfinite } = usePreferences()
   const defaults = { query: '', price: c.price ?? 'all', sort: sorts[0], current: page }
   const [state, setState] = useState(defaults)
   const [restored, setRestored] = useState(!c.saved)
-  const [fullRows, setFullRows] = useState<Entry[]>()
-  const [searchPage, setSearchPage] = useState<SearchPage>()
+  const [searchPage, setSearchPage] = useState<{
+    load: ReturnType<typeof resourcePages>
+    requested: number
+    data: ResourcePage
+  }>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const { query, price, sort, current } = state
@@ -184,92 +168,50 @@ export default function Archive({
   const term = query.trim()
   const local = !!(c.saved || term || price !== (c.price ?? 'all') || sort !== sorts[0])
   const savedUrls = c.saved ? saved : undefined
-  const remoteSearch =
-    !!term &&
-    !fullRows &&
-    !c.saved &&
-    !infinite &&
-    price === (c.price ?? 'all') &&
-    sort === sorts[0]
-  const searchKey = new URLSearchParams({
-    collection: c.base,
+  const key = new URLSearchParams({
+    collection: c.saved ? '/' : c.base,
     q: term,
-    page: String(current)
+    price,
+    sort: String(sorts.indexOf(sort))
   }).toString()
-  const quick = remoteSearch && searchPage?.key === searchKey ? searchPage : undefined
-  const needsRows =
-    !remoteSearch && (c.saved ? saved.length > 0 : local || (infinite && rowCount > pageSize))
-  const waiting = !restored || (needsRows && !fullRows) || (remoteSearch && !quick)
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry repeats the request for the same query.
+  const load = useMemo(() => resourcePages(key, savedUrls), [key, savedUrls])
+  const remote = local || current !== page
+  const quick =
+    remote && searchPage?.load === load && searchPage.requested === current
+      ? searchPage.data
+      : undefined
+  const waiting = !restored || (remote && !quick)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry repeats the same page request.
   useEffect(() => {
-    if (!remoteSearch || quick) return
+    if (!restored || !remote || quick) return
     const controller = new AbortController()
     setFailed(false)
-    fetch('/collection-search.json?' + searchKey, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error('Could not search resources')
-        return response.json()
-      })
+    load(current, controller.signal)
       .then((data) => {
-        if (controller.signal.aborted) return
-        setSearchPage({ ...data, key: searchKey })
-        // Warm advanced controls after the first result page is available.
-        void loadResourceRows(c.base).catch(() => {})
+        if (!controller.signal.aborted) setSearchPage({ load, requested: current, data })
       })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true)
       })
     return () => controller.abort()
-  }, [remoteSearch, quick, searchKey, c.base, attempt])
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry repeats the request for the same collection.
-  useEffect(() => {
-    if (!needsRows || fullRows) return
-    let current = true
-    setFailed(false)
-    loadResourceRows(c.base).then(
-      (data) => {
-        if (current) setFullRows(data)
-      },
-      () => {
-        if (current) setFailed(true)
-      }
-    )
-    return () => {
-      current = false
-    }
-  }, [c.base, needsRows, fullRows, attempt])
+  }, [restored, remote, quick, load, current, attempt])
   const topicBase = '/resources/' + c.category + '/' + c.topic
   const topicParams = new URLSearchParams()
   if (term) topicParams.set('q', term)
   if (sort !== sorts[0]) topicParams.set('sort', String(sorts.indexOf(sort)))
-  const scoped = useMemo(
-    () => fullRows && scopeRows(fullRows, price, savedUrls),
-    [fullRows, price, savedUrls]
-  )
-  const searching = !!term
-  const index = useMemo(
-    () => scoped && searching && createSearchIndex(scoped, sections),
-    [scoped, searching, sections]
-  )
-  const rows = useMemo(() => {
-    if (!needsRows || !scoped) return
-    return sortRows(index ? searchRows(index, term) : scoped, sort)
-  }, [needsRows, scoped, index, term, sort])
   async function matchingRows(value: string) {
-    const available = scoped ?? scopeRows(await loadResourceRows(c.base), price, savedUrls)
-    const matches = value.trim()
-      ? searchRows(index || createSearchIndex(available, sections), value)
-      : available
-    return sortRows(matches, sort)
+    const params = new URLSearchParams(key)
+    params.set('q', value.trim())
+    const { rows, total } = await resourcePages(params.toString(), savedUrls)(1)
+    return { resources: rows, total }
   }
-  const suggestion =
-    quick?.suggestion ?? (index && rows?.length === 0 ? suggestName(index, term) : undefined)
-  const resultCount = quick?.total ?? rows?.length ?? (c.saved ? 0 : rowCount)
+  const suggestion = quick?.suggestion
+  const resultCount = quick?.total ?? (c.saved ? 0 : rowCount)
   const count = Math.ceil(resultCount / pageSize)
-  const active = Math.min(current, count || 1)
+  const active = quick?.page ?? Math.min(current, count || 1)
   const offset = (active - 1) * pageSize
-  const results = quick?.rows ?? rows?.slice(offset, active * pageSize) ?? initialRows
-  const continuous = infinite && count > 1 && rows
+  const results = quick?.rows ?? initialRows
+  const continuous = infinite && count > 1
   const globalSearch = '/?q=' + encodeURIComponent(term)
   function update(patch: Partial<typeof state>, typing = false) {
     const next = { ...state, current: 1, ...patch }
@@ -322,7 +264,6 @@ export default function Archive({
       collection={c}
       sections={sections}
       total={total}
-      rssCount={rssCount}
       searchForm={
         <SearchBox
           archive={{
@@ -535,8 +476,10 @@ export default function Archive({
           )}
           <VirtualResults
             ref={focusVirtual}
-            key={JSON.stringify([term, price, sort, active, view])}
-            rows={continuous}
+            key={JSON.stringify([key, active, view, savedUrls])}
+            rows={results}
+            total={resultCount}
+            load={load}
             offset={offset}
             sections={sections}
             view={view}

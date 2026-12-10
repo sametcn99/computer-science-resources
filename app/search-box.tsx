@@ -6,7 +6,7 @@ import { maxQuery } from './search'
 import { Mark } from './mark'
 import { SiteLink, useSiteNavigation } from './navigation'
 import { Skeleton } from './skeleton'
-import { pageSize, resourcePath, type Entry } from './shared'
+import { resourcePath, type Entry } from './shared'
 
 type ArchiveSearch = {
   title: string
@@ -16,7 +16,7 @@ type ArchiveSearch = {
   onChange: (value: string) => void
   onSubmit: () => void
   onBlur: () => void
-  matches: (value: string) => Promise<Entry[]>
+  matches: (value: string) => Promise<{ resources: Entry[]; total: number }>
 }
 
 export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
@@ -84,11 +84,7 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
       const q = String(new FormData(event.currentTarget).get('q') ?? '')
       if (archive) {
         archive.onChange(q)
-        request.respondWith(
-          archive
-            .matches(q)
-            .then((rows) => ({ total: rows.length, resources: rows.slice(0, pageSize) }))
-        )
+        request.respondWith(archive.matches(q))
       } else
         request.respondWith(
           fetch('/.well-known/search?q=' + encodeURIComponent(q)).then((r) => r.text())

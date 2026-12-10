@@ -48,7 +48,7 @@ jobs:
       - name: Verify resource search
         run: bun run check:search
 
-      - name: Verify RSS parsing and snapshots
+      - name: Verify RSS parsing, SQLite seeds and worker
         run: bun run check:rss
 
       - name: Verify site previews and favicon files
@@ -58,17 +58,21 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .next/cache/turbopack
-          key: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'next.config.ts', 'tsconfig.json') }}-${{ hashFiles('app/**', 'data/**', 'public/*.svg', 'proxy.ts') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'next.config.ts', 'tsconfig.json') }}-${{ hashFiles('app/**', 'pages/**', 'data/**', 'public/*.svg', 'proxy.ts') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'next.config.ts', 'tsconfig.json') }}-
 
-      - name: Build and type-check site from committed snapshots
+      - name: Compile the catalog and type-check the site offline
         run: bun run build:site
 
       - name: Verify sitemap, legacy routes and agent access
         run: |
+          export RSS_STORAGE="$RUNNER_TEMP/csbuddy-rss"
+          export RSS_PUBLIC_DIR="$RSS_STORAGE/public"
+          bun scripts/rss-fixture.ts
           bun node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3000/robots.txt
           bun run check:site
+          bun run check:pagination
           bun run check:agents

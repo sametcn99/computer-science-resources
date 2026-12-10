@@ -1,5 +1,6 @@
 import { expect } from 'bun:test'
-import { createSearchIndex, searchRows, suggestName } from '../app/search'
+import { buildCatalog } from '../app/search-db/build'
+import { queryCatalog } from '../app/search-db/catalog'
 import type { Entry } from '../app/shared'
 
 function row(name: string, description: string, price = 'free'): Entry {
@@ -14,17 +15,19 @@ function row(name: string, description: string, price = 'free'): Entry {
     topic: 'Programming'
   }
 }
-const index = createSearchIndex(
-  [
-    row('Daily', 'LeetCode and Python practice'),
-    row('LeetCode', 'Python and JavaScript challenges', 'freemium'),
-    row('Google Learn', 'Artificial intelligence, C++ and Java'),
-    row('Gophercises', 'Go coding exercises'),
-    row('Café', 'C# courses')
-  ],
-  [{ id: 'courses', name: 'Online courses', count: 5 }]
+const rows = [
+  row('Daily', 'LeetCode and Python practice'),
+  row('LeetCode', 'Python and JavaScript challenges', 'freemium'),
+  row('Google Learn', 'Artificial intelligence, C++ and Java'),
+  row('Gophercises', 'Go coding exercises'),
+  row('Café', 'C# courses')
+]
+const db = buildCatalog(
+  undefined,
+  [{ page: 1, collection: { base: '/', rows } }],
+  new Map([['courses', 'Online courses']])
 )
-const names = (q: string) => searchRows(index, q).map((r) => r.name)
+const names = (q: string) => queryCatalog(db, q.trim())!.rows.map((r) => r.name)
 expect(names('leet code')[0]).toStrictEqual('LeetCode')
 expect(names(' PYTHON   free ')).toStrictEqual(['Daily'])
 expect(names('free python')).toStrictEqual(names('python free'))
@@ -36,8 +39,9 @@ expect(names('Go')).toStrictEqual(['Gophercises'])
 expect(names('ai')).toStrictEqual(['Google Learn'])
 expect(names('C++')).toStrictEqual(['Google Learn'])
 expect(names('C#')).toStrictEqual(['Café'])
-expect(names(index[1].row.url)[0]).toBe('LeetCode')
+expect(names(rows[1].url)[0]).toBe('LeetCode')
 expect(names('leetcdoe')).toStrictEqual([])
-expect(suggestName(index, 'leetcdoe')).toBe('LeetCode')
-expect(suggestName(index, 'unknown')).toBe(undefined)
+expect(queryCatalog(db, 'leetcdoe')?.suggestion).toBe('LeetCode')
+expect(queryCatalog(db, 'unknown')?.suggestion).toBe(undefined)
+db.close()
 console.log('Verified search ranking, aliases, filters, URL matching and spelling suggestions.')

@@ -18,7 +18,9 @@ import { Shell } from '../library'
 import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
 import { ResultsSkeleton, Skeleton } from '../skeleton'
-import type { Post, ReaderFeed } from './posts'
+import type { Post } from './posts'
+import { useFeed } from './use-feed'
+import { maxQuery, normalize } from '../search'
 import { useReader } from './state'
 
 const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
@@ -43,7 +45,8 @@ function orderPosts(posts: Post[], oldest: boolean) {
 
 export default function Reader({
   initial,
-  updated,
+  updated: initialUpdated,
+  version,
   topics,
   sections,
   total,
@@ -51,15 +54,13 @@ export default function Reader({
 }: {
   initial: Post[]
   updated: string
+  version: string
   topics: string[]
   sections: NavigationSection[]
   total: number
   rssCount: number
 }) {
-  const [posts, setPosts] = useState(initial)
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
-  const [attempt, setAttempt] = useState(0)
-  const [now, setNow] = useState(Date.parse(updated))
+  const [now, setNow] = useState(Date.parse(initialUpdated) || 0)
   const [tab, setTab] = useState('All')
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('')
@@ -89,69 +90,60 @@ export default function Reader({
       document.removeEventListener('keydown', shortcut)
     }
   }, [])
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry requests the same feed again.
-  useEffect(() => {
-    const controller = new AbortController()
-    setStatus('loading')
-    fetch('/rss/reader.json', { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw Error()
-        return response.json()
-      })
-      .then(({ sources, posts }: ReaderFeed) => {
-        if (controller.signal.aborted) return
-        setPosts(
-          posts.map(([id, title, url, published, summary]) => ({
-            source: sources[id],
-            title,
-            url,
-            published,
-            summary
-          }))
-        )
-        setStatus('ready')
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setStatus('error')
-      })
-    return () => controller.abort()
-  }, [attempt])
   const readSet = useMemo(() => new Set(read), [read])
   const savedSet = useMemo(() => new Set(saved.map((p) => p.url)), [saved])
+  const params = new URLSearchParams()
+  if (query.trim()) params.set('q', query.trim())
+  if (topic) params.set('topic', topic)
+  if (source) params.set('source', source)
+  if (oldest) params.set('sort', 'old')
+  const isSaved = tab === 'Saved'
+  const feed = useFeed(
+    initial,
+    version,
+    rssCount,
+    params.toString(),
+    limit,
+    tab === 'Unread' && read.length ? readSet : undefined,
+    isSaved
+  )
+  const updated = feed.latest.updated || initialUpdated
   const sources = useMemo(
     () =>
-      [...new Map([...saved, ...posts].map((p) => [p.source.url, p.source.name]))].sort((a, b) =>
-        a[1].localeCompare(b[1], 'en')
-      ),
-    [posts, saved]
+      [
+        ...new Map([
+          ...saved.map((p) => [p.source.url, p.source.name] as const),
+          ...(feed.facets?.sources ?? [])
+        ])
+      ].sort((a, b) => a[1].localeCompare(b[1], 'en')),
+    [saved, feed.facets]
   )
-  const active = useMemo(() => new Set(posts.map((p) => p.source.url)).size, [posts])
-  const candidates = useMemo(
-    () => (tab === 'Saved' ? orderPosts(saved, oldest) : oldest ? orderPosts(posts, true) : posts),
-    [tab, posts, saved, oldest]
-  )
-  const unread = tab === 'Unread' ? readSet : undefined
-  const term = query.trim().toLowerCase()
-  const searching = !!term
-  const waitingForFilter =
-    status === 'loading' &&
-    tab !== 'Saved' &&
-    (tab !== 'All' || searching || topic || source || oldest)
-  const labels = useMemo(
-    () => searching && candidates.map((p) => (p.title + ' ' + p.source.name).toLowerCase()),
-    [candidates, searching]
-  )
-  const filtered = useMemo(
+  const options = useMemo(
     () =>
-      candidates.filter(
-        (p, i) =>
-          !unread?.has(p.url) &&
-          (!topic || p.source.topic === topic) &&
-          (!source || p.source.url === source) &&
-          (!labels || labels[i].includes(term))
-      ),
-    [candidates, unread, topic, source, term, labels]
+      sources.map(([url, name]) => (
+        <option value={url} key={url}>
+          {name}
+        </option>
+      )),
+    [sources]
   )
+  const active = feed.facets?.sources.length ?? 0
+  const local = useMemo(() => {
+    if (!isSaved) return []
+    const words = normalize(query).split(' ')
+    return orderPosts(
+      saved.filter((p) => {
+        if ((topic && p.source.topic !== topic) || (source && p.source.url !== source)) return false
+        const text = normalize([p.title, p.summary, p.source.name, p.source.topic].join(' '))
+        return words.every((word) => text.includes(word))
+      }),
+      oldest
+    )
+  }, [saved, isSaved, topic, source, query, oldest])
+  const filtered = isSaved ? local : (feed.page?.rows ?? [])
+  const matches = isSaved ? local.length : (feed.page?.total ?? 0)
+  const status = isSaved ? 'ready' : feed.error ? 'error' : feed.loading ? 'loading' : 'ready'
+  const waitingForFilter = status === 'loading' && !feed.page
   function reset() {
     setQuery('')
     setSource('')
@@ -168,7 +160,7 @@ export default function Reader({
       collection={{ base: '/rss' }}
       sections={sections}
       total={total}
-      rssCount={rssCount}
+      rssCount={feed.latest.count}
       searchForm={
         <div className="search">
           <Search />
@@ -177,6 +169,7 @@ export default function Reader({
             aria-label="Search articles"
             ref={input}
             placeholder="Search articles or sources…"
+            maxLength={maxQuery}
             value={query}
             onChange={(e) => search(e.target.value)}
           />
@@ -206,7 +199,7 @@ export default function Reader({
                 <noscript>{rssCount.toLocaleString('en')} posts</noscript>
               </>
             ) : (
-              filtered.length.toLocaleString('en') + ' posts'
+              matches.toLocaleString('en') + ' posts'
             )}
           </span>
         </div>
@@ -220,10 +213,17 @@ export default function Reader({
               · <Skeleton className="rss-source-skeleton" width={72} />
             </span>
           ) : null}
-          {' · Updated '}
-          <time dateTime={updated} title={updated}>
-            {age(updated, now)}
-          </time>
+          {updated ? (
+            <>
+              {' '}
+              · Updated{' '}
+              <time dateTime={updated} title={updated}>
+                {age(updated, now)}
+              </time>
+            </>
+          ) : (
+            ' · Waiting for the first feed update'
+          )}
         </p>
         <div className="toolbar">
           <div className="filters">
@@ -251,11 +251,7 @@ export default function Reader({
               }}
             >
               <option value="">All sources</option>
-              {sources.map(([url, name]) => (
-                <option value={url} key={url}>
-                  {name}
-                </option>
-              ))}
+              {options}
             </select>
             <select
               aria-label="Topic"
@@ -286,12 +282,19 @@ export default function Reader({
             <button
               type="button"
               className="rss-mark"
-              disabled={status === 'loading' || !filtered.some((p) => !readSet.has(p.url))}
+              disabled={
+                status !== 'ready' ||
+                feed.marking ||
+                !matches ||
+                (matches === filtered.length && filtered.every((p) => readSet.has(p.url)))
+              }
               onClick={() =>
-                mark(
-                  filtered.map((p) => p.url),
-                  true
-                )
+                isSaved || matches === filtered.length
+                  ? mark(
+                      filtered.map((p) => p.url),
+                      true
+                    )
+                  : void feed.markAll(mark)
               }
             >
               <CheckCheck />
@@ -320,13 +323,13 @@ export default function Reader({
         </div>
         {status === 'loading' && tab !== 'Saved' && !waitingForFilter && (
           <span className="sr js-skeleton" role="status">
-            Loading the full feed…
+            Loading articles…
           </span>
         )}
         {status === 'error' && (
           <div className="empty" role="alert">
-            Couldn’t load the full feed.{' '}
-            <button type="button" onClick={() => setAttempt(attempt + 1)}>
+            Couldn’t load articles.{' '}
+            <button type="button" onClick={feed.retry}>
               Retry
             </button>
           </div>
@@ -397,7 +400,7 @@ export default function Reader({
             })}
           </ul>
         )}
-        {!filtered.length && (status !== 'loading' || tab === 'Saved') && (
+        {!filtered.length && status === 'ready' && (
           <div className="empty">
             <h2>
               {query || topic || source
@@ -413,12 +416,12 @@ export default function Reader({
             </button>
           </div>
         )}
-        {filtered.length > limit && (
+        {matches > limit && status === 'ready' && (
           <button type="button" className="rss-more" onClick={() => setLimit(limit + pageSize)}>
             Load more
           </button>
         )}
-        {status === 'loading' && !waitingForFilter && tab === 'All' && rssCount > limit && (
+        {status === 'loading' && !waitingForFilter && matches > filtered.length && (
           <Skeleton className="rss-more-skeleton js-skeleton" width={118} />
         )}
       </div>

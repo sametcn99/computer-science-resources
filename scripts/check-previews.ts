@@ -1,3 +1,7 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { exportIcons } from './export-icons'
+import { openMetadata, readMetadata, saveRanks } from '../data/metadata'
 import { expect } from 'bun:test'
 import sharp from 'sharp'
 import { download, fallbackIcon, optimizeIcon, parseHead, publicAddress } from './site-preview'
@@ -58,9 +62,43 @@ const blank = await sharp({ create: { width: 32, height: 32, channels: 4, backgr
   .png()
   .toBuffer()
 await expect(optimizeIcon(blank)).rejects.toThrow(/Invisible/)
-const snapshot = (await Bun.file(new URL('../data/sites.json', import.meta.url)).json()) as {
-  icons: Record<string, string>
+// Exercise the SQLite -> public asset path even on a checkout without cached publisher data.
+const root = mkdtempSync(tmpdir() + '/csbuddy-metadata-')
+try {
+  const path = root + '/metadata.sqlite'
+  expect(Object.keys(readMetadata(path).pages)).toEqual([])
+  const db = openMetadata(path)
+  const webp = await sharp({
+    create: { width: 64, height: 64, channels: 3, background: '#208080' }
+  })
+    .webp()
+    .toBuffer()
+  const id = Bun.SHA256.hash(webp, 'hex').slice(0, 20)
+  try {
+    db.run('INSERT INTO images VALUES(?,?)', [id, webp])
+    for (const host of ['example.org', 'www.example.org'])
+      db.run('INSERT INTO icons VALUES(?,?)', [host, id])
+    db.run('INSERT INTO previews VALUES(?,?,?)', [
+      url.href,
+      JSON.stringify(head.preview),
+      Date.now()
+    ])
+    saveRanks(db, 'TEST', { 'example.org': 10 })
+    expect(() => saveRanks(db, 'BAD', { 'example.org': Number.NaN })).toThrow()
+  } finally {
+    db.close()
+  }
+  const cached = readMetadata(path)
+  expect(cached.pages[url.href]).toEqual(head.preview)
+  expect(cached.ranks['example.org']).toBe(10)
+  expect(new Set(Object.values(cached.icons)).size).toBe(1)
+  exportIcons(path, root + '/icons')
+  expect(await Bun.file(root + '/icons/' + id + '.webp').bytes()).toEqual(new Uint8Array(webp))
+} finally {
+  rmSync(root, { recursive: true, force: true })
 }
+
+const snapshot = readMetadata()
 const ids = new Set(Object.values(snapshot.icons))
 for (const id of ids) {
   expect(id).toMatch(/^[0-9a-f]{20}$/)

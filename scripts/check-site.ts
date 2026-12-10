@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
 import { validateSummaries } from './catalog-validation'
 import { readCatalog } from '../data/catalog'
-import type { Entry } from '../app/shared'
+import { all as searchIndex } from '../app/catalog'
 import type { Post } from '../app/rss/posts'
 
 type PageSchema = {
@@ -34,7 +34,6 @@ const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => new
 expect(urls.length > 0).toBeTruthy()
 expect(new Set(urls.map((u) => u.href)).size).toBe(urls.length)
 expect((await get('/robots.txt')).includes(urls[0].origin + '/sitemap.xml')).toBeTruthy()
-const searchIndex: Entry[] = JSON.parse(await get('/search-index.json'))
 const summaries = validateSummaries(
   categories.flatMap((category) => category.subcategories.flatMap((topic) => topic.resources))
 )
@@ -124,9 +123,21 @@ async function checkPage(url: URL) {
   if (url.pathname === '/rss') {
     expect(schema['@type']).toBe('CollectionPage')
     const posts: Post[] = JSON.parse(await get('/rss/posts.json'))
-    expect(
-      posts.length && new Set(posts.map((post) => post.url)).size === posts.length
-    ).toBeTruthy()
+    const meta = JSON.parse(await get('/rss/meta.json'))
+    expect(meta.count).toBe(posts.length)
+    if (meta.count) {
+      const url = new URL('/rss/posts.json', base)
+      const gzip = await fetch(url, { headers: { 'Accept-Encoding': 'gzip' } })
+      const plain = await fetch(url, { headers: { 'Accept-Encoding': 'identity' } })
+      expect(gzip.headers.get('content-encoding')).toBe('gzip')
+      expect(plain.headers.get('content-encoding')).toBeNull()
+      const body = await gzip.text()
+      expect(body).toBe(await plain.text())
+      const etag = gzip.headers.get('etag')
+      expect(etag).toBeTruthy()
+      expect((await fetch(url, { headers: { 'If-None-Match': etag! } })).status).toBe(304)
+    }
+    expect(new Set(posts.map((post) => post.url)).size === posts.length).toBeTruthy()
     expect(schema.mainEntity.itemListElement.map((item) => item.url)).toStrictEqual(
       posts.slice(0, 24).map((post) => post.url)
     )

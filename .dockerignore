@@ -7,3 +7,7 @@ node_modules
 .env.*
 *.tsbuildinfo
 *.log
+.rss/
+.search/
+.cache/
+public/favicons/

@@ -1,83 +1,15 @@
 import { parse } from 'tldts'
-import ipaddr from 'ipaddr.js'
 import { Parser } from 'htmlparser2'
 import decodeIco from 'decode-ico'
 import sharp, { type Sharp } from 'sharp'
 
-export function publicAddress(address: string) {
-  return ipaddr.IPv4.isValid(address) && ipaddr.parse(address).range() === 'unicast'
-}
+export { domain, download, publicAddress } from './download'
 
 export function fallbackIcon(host: string) {
   // Only public catalog hostnames go to the fallback provider, never paths or queries.
   const { domain, isIcann } = parse(host)
   if (isIcann && domain)
     return 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(host)
-}
-
-export function domain(url: URL) {
-  const { domain, isIcann, isPrivate } = parse(url.hostname, { allowPrivateDomains: true })
-  return isIcann || isPrivate ? domain : null
-}
-
-// Resolve once, then pass only a public address to the TLS socket. Recheck each redirect.
-export async function download(
-  url: URL,
-  mode: boolean | 'feed' = false,
-  redirects = 3,
-  signal = AbortSignal.timeout(5500)
-): Promise<{ url: URL; bytes: Uint8Array }> {
-  const image = mode === true
-  const feed = mode === 'feed'
-  if (url.protocol !== 'https:' || url.username || url.password || url.port || !domain(url))
-    throw Error('Invalid destination')
-
-  signal.throwIfAborted()
-  const [resolved] = await Bun.dns.lookup(url.hostname, { family: 4, backend: 'system' })
-  if (!resolved || !publicAddress(resolved.address)) throw Error('Non-public address')
-  const address = new URL(url)
-  address.hostname = resolved.address
-  const response = await fetch(address, {
-    signal,
-    redirect: 'manual',
-    proxy: false,
-    tls: { serverName: url.hostname },
-    headers: {
-      host: url.hostname,
-      'user-agent': 'CSBuddyPreview/1.0 (+https://github.com/sametcn99/computer-science-resources)',
-      accept: feed
-        ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
-        : image
-          ? 'image/*'
-          : 'text/html'
-    }
-  })
-  const location = response.headers.get('location')
-  if (response.status !== 200 || !response.body) {
-    await response.body?.cancel()
-    if (redirects && [301, 302, 303, 307, 308].includes(response.status) && location) {
-      const next = new URL(location, url)
-      if (image || domain(next) === domain(url)) return download(next, mode, redirects - 1, signal)
-    }
-    throw Error('HTTP ' + response.status)
-  }
-  const limit = feed ? 3 * 1024 * 1024 : image ? 512 * 1024 : 192 * 1024
-  const chunks: Uint8Array[] = []
-  const decoder = new TextDecoder()
-  let size = 0
-  let tail = ''
-  for await (const chunk of response.body) {
-    size += chunk.byteLength
-    if (size > limit && (feed || image)) throw Error(feed ? 'Large feed' : 'Large icon')
-    chunks.push(chunk)
-    if (!feed && size >= limit) break
-    if (!feed && !image) {
-      const text = tail + decoder.decode(chunk, { stream: true })
-      if (/<\/head\s*>/i.test(text)) break
-      tail = text.slice(-32)
-    }
-  }
-  return { url, bytes: new Uint8Array(Bun.concatArrayBuffers(chunks)).subarray(0, limit) }
 }
 
 function clean(text: string | undefined, limit: number) {

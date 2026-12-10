@@ -1,7 +1,5 @@
-import snapshot from '../data/tranco.json'
 import type { Entry } from './shared'
 
-const ranks: Record<string, number> = snapshot.ranks
 // A hosting platform's global traffic says little about an individual post or repository.
 const sharedHosts = new Set([
   'youtube.com',
@@ -16,7 +14,7 @@ const sharedHosts = new Set([
   'dev.to'
 ])
 
-export function popularPicks(rows: Entry[], global = false) {
+export function popularPicks(rows: Entry[], ranks: Record<string, number>, global = false) {
   const positions = new Map<string, number>()
   const candidates = rows
     .map((row, index) => {

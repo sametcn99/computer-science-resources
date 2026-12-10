@@ -1,0 +1,31 @@
+name: Report a performance issue
+description: Report slow loading, laggy search, uneven scrolling or slow RSS rendering.
+title: '[Performance] '
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Affected page or feature
+      placeholder: Search on the homepage
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: When does it slow down?
+      description: Include the action, how often it happens and any query, filter or view involved.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      placeholder: Chrome on an Android phone
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Measurements or recording (optional)
+      description: A rough loading time, screen recording or benchmark result helps us compare.

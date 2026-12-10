@@ -140,3 +140,7 @@ next-env.d.ts
 
 # Local audit results
 .lighthouse/
+.rss/
+.search/
+
+/public/favicons/

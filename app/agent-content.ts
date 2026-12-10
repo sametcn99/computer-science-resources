@@ -1,4 +1,5 @@
-import { createSearchIndex, searchRows, suggestName, maxQuery } from './search'
+import { catalogDatabase, queryCatalog } from './search-db/catalog'
+import { maxQuery } from './search'
 import { pages, sections } from './catalog'
 import { agentSearch, origin, repo, resourcePath, siteName, type Entry } from './shared'
 
@@ -56,21 +57,14 @@ export function frontMatter() {
     '---'
   ].join('\n')
 }
-const index = createSearchIndex(archive.rows, sections)
-export function resourceMatches(query: string) {
-  return searchRows(index, query)
-}
-export function resourceSuggestion(query: string) {
-  return suggestName(index, query)
-}
-export function search(query: string) {
-  const matches = resourceMatches(query)
+export async function search(query: string) {
+  const { rows, total } = queryCatalog(await catalogDatabase(), query)!
   return [
     `# Search results for: "${plain(query)}"`,
-    matches.length
-      ? `Showing ${Math.min(20, matches.length)} of ${matches.length} matches.`
+    total
+      ? `Showing ${Math.min(20, total)} of ${total} matches.`
       : 'No matches. Try a shorter keyword.',
-    links(matches.slice(0, 20)),
+    links(rows.slice(0, 20)),
     `[Full archive](${origin}/llms-full.txt)`
   ].join('\n\n')
 }

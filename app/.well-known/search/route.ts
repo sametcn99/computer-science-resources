@@ -1,9 +1,9 @@
 import { search, maxQuery, markdown } from '../../agent-content'
-export function GET(request: Request) {
+export async function GET(request: Request) {
   const query = new URL(request.url).searchParams.get('q')?.trim()
   if (!query || query.length > maxQuery)
     return new Response('Provide q with 1–' + maxQuery + ' characters.', { status: 400 })
-  return markdown(search(query), {
+  return markdown(await search(query), {
     'Accept-Query': 'q',
     'Access-Control-Allow-Origin': '*',
     'Cache-Control': 'no-store'

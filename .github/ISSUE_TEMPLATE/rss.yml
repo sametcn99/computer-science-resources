@@ -1,0 +1,32 @@
+name: Report an RSS feed issue
+description: Report missing, outdated or duplicate posts from an RSS or Atom source.
+title: '[RSS] '
+labels: [bug]
+body:
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher name or feed URL
+      placeholder: https://example.org/engineering/feed.xml
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong with the feed?
+      options:
+        - The feed is missing for a listed source
+        - Recent posts are missing
+        - Posts are duplicated
+        - Posts appear under the wrong publisher
+        - Post dates or links are incorrect
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: What did you find?
+      description: Include a public post URL and its publication date if you have them.
+    validations:
+      required: true

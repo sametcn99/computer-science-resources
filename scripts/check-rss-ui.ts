@@ -8,6 +8,14 @@ try {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.setDefaultTimeout(15000)
+  const bulk: string[] = []
+  page.on('request', (req) => {
+    if (['/rss/reader.json', '/rss/posts.json'].includes(new URL(req.url()).pathname))
+      bulk.push(req.url())
+  })
+  await page.goto('/resource/leetcode.com')
+  await page.getByRole('button', { name: 'Load more similar resources' }).click()
+  await page.locator('.results .card').nth(11).waitFor()
   await page.goto('/rss')
   const cards = page.locator('.rss .card')
   const first = cards.first()
@@ -21,7 +29,11 @@ try {
   expect(await page.locator('aside a[href="/rss"] span').innerText()).toBe(String(rssCount))
   expect(await cards.count()).toBe(24)
   expect(await view('Grid view').getAttribute('aria-checked')).toBe('true')
+  await page.route('**/rss/search.json?*after=*', (route) => route.fulfill({ status: 409 }), {
+    times: 1
+  })
   await button('Load more').click()
+  await cards.nth(47).waitFor()
   expect(await cards.count()).toBe(48)
   const href = await first.locator('a').getAttribute('href')
   if (!href) throw new Error('Missing article link')
@@ -47,7 +59,10 @@ try {
   const compactBox = await first.boundingBox()
   expect(compactBox && compactBox.height < listBox.height).toBeTruthy()
   await first.locator('.bookmark').click()
-  await page.context().route('https://**/*', (route) => route.fulfill({ body: 'Article' }))
+  await page.context().route(
+    (url) => url.href === href,
+    (route) => route.fulfill({ contentType: 'text/html', body: 'Article' })
+  )
   const popup = page.waitForEvent('popup')
   await first.locator('a').click()
   const article = await popup
@@ -74,6 +89,7 @@ try {
   await page.getByLabel('Source', { exact: true }).selectOption({ index: 0 })
   await button('All').click()
   await page.getByLabel('Topic', { exact: true }).selectOption({ index: 1 })
+  await first.waitFor()
   const topic = await page.locator('.rss-options select:nth-child(2) option:checked').innerText()
   expect((await cards.count()) > 0).toBeTruthy()
   expect(
@@ -81,6 +97,7 @@ try {
   ).toBeTruthy()
   await page.getByLabel('Topic', { exact: true }).selectOption({ index: 0 })
   await page.getByLabel('Sort posts').selectOption('old')
+  await first.waitFor()
   const dates = await cards
     .locator('time')
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('datetime')))
@@ -111,21 +128,21 @@ try {
   const mobileCount = page.getByRole('dialog').locator('a[href="/rss"] span')
   expect(await mobileCount.innerText()).toBe(String(rssCount))
   // Older saved articles must survive even when the live feed is unavailable.
-  await page.route('**/rss/reader.json', (route) => route.abort(), { times: 1 })
+  await page.route('**/rss/search.json?*mode=sources*', (route) => route.abort(), { times: 1 })
   await page.reload()
   await button('Retry').waitFor()
   expect(await cards.count()).toBe(24)
   await button('Retry').click()
   await button('Load more').waitFor()
-  await page.route('**/rss/reader.json', (route) =>
-    route.fulfill({ json: { sources: [], posts: [] } })
-  )
-  await page.reload()
-  await page.getByText('No posts yet').waitFor()
+  await page.route('**/rss/search.json?*after=*', (route) => route.abort())
+  await button('Load more').click()
+  await button('Retry').waitFor()
+  expect(await cards.count()).toBe(24)
   await button('Saved').click()
   expect(await first.locator('a').getAttribute('href')).toBe(href)
   await first.locator('.bookmark').click()
   await page.getByText('No saved posts yet').waitFor()
+  expect(bulk).toStrictEqual([])
   expect(errors).toStrictEqual([])
   console.log(
     'Verified RSS reader navigation, filters, external links, persistence and responsive layouts.'

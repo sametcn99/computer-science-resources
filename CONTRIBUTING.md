@@ -9,6 +9,11 @@ You can suggest a link, correct a listing or edit the catalog directly on GitHub
 | Recommend learning material | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) |
 | Fix a link, price, summary, category or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) |
 | Report an interface or search problem | [Report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) |
+| Suggest a new feature or improvement | [Request a feature](https://github.com/sametcn99/computer-science-resources/issues/new?template=feature.yml) |
+| Improve project documentation | [Report a documentation issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=documentation.yml) |
+| Report slowness or lag | [Report a performance issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=performance.yml) |
+| Report missing or incorrect feed posts | [Report an RSS feed issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss.yml) |
+| Report a problem with MCP or agent endpoints | [Report an AI agent integration issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=agent-integration.yml) |
 | Describe an accessibility barrier | [Accessibility guide](ACCESSIBILITY.md#report-a-barrier) |
 | Report a vulnerability or harmful destination | [Private security report](SECURITY.md) |
 

@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import { pages, sections } from '../catalog'
 import { origin, resourcePath } from '../shared'
 import Archive from '../archive'
-import { posts } from '../rss/posts'
 
 type Props = { params: Promise<{ path?: string[] }> }
 export const dynamicParams = false
@@ -76,7 +75,6 @@ export default async function Page(props: Props) {
         page={page}
         sections={sections}
         total={pages.get('/')!.collection.rows.length}
-        rssCount={posts.length}
       />
     </>
   )

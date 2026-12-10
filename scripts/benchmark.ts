@@ -108,6 +108,21 @@ async function search(page: Page, query: string, href: string) {
   await page.locator(`.results h2 a[href="${href}"]`).first().waitFor()
   await painted(page)
 }
+async function transfers(page: Page) {
+  return page.evaluate(() => {
+    const data = (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).filter(
+      (entry) =>
+        /^(\/collection-search\.json|\/rss\/.*\.json|\/suggestions\.json)/.test(
+          new URL(entry.name).pathname
+        )
+    )
+    return {
+      data_requests: data.length,
+      data_transfer_bytes: data.reduce((sum, item) => sum + item.transferSize, 0),
+      data_body_bytes: data.reduce((sum, item) => sum + item.decodedBodySize, 0)
+    }
+  })
+}
 async function api(name: string, path: string) {
   const start = performance.now()
   const response = await fetch(new URL(path, baseURL))
@@ -146,6 +161,7 @@ try {
         await painted(page)
       })
       return {
+        ...(await transfers(page)),
         cold_search_ms: cold,
         warm_search_ms: warm,
         enable_scroll_ms: enable,
@@ -169,14 +185,19 @@ try {
         await page.getByRole('button', { name: 'Load more' }).waitFor()
         await painted(page)
       })
+      await page.getByRole('button', { name: 'Load more' }).click()
+      await page.locator('.rss .card').nth(47).waitFor()
+      const firstTwo = await transfers(page)
+      record('rss_two_pages', firstTwo)
       const filter = await timed(async () => {
         await page.getByRole('searchbox').fill('missing-post-benchmark-0x21')
         await page.getByText('No matching posts').waitFor()
         await painted(page)
       })
-      return { ready_after_load_ms: ready, filter_ms: filter }
+      return { ...(await transfers(page)), ready_after_load_ms: ready, filter_ms: filter }
     })
-    await api('search_index', '/search-index.json')
+    await api('resource_page', '/collection-search.json?q=python')
+    await api('rss_page', '/rss/search.json?q=python')
     await api('rss_index', '/rss/posts.json')
     await api('agent_search', '/.well-known/search?q=free%20sql')
   }

@@ -1,6 +1,6 @@
 import { Parser } from 'htmlparser2'
 import { SaxesParser } from 'saxes'
-import { domain, download } from './site-preview'
+import { domain, download, type Validators } from './download'
 
 export function safeUrl(value: string | undefined, base?: URL) {
   if (!value?.trim()) return
@@ -142,7 +142,43 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
     .slice(0, 20)
 }
 
-export async function fetchFeed(href: string) {
-  const { bytes, url } = await download(new URL(href), 'feed')
-  return { feed: url.href, posts: parseFeed(new TextDecoder().decode(bytes), url) }
+export async function fetchFeed(href: string, previous?: Validators, signal?: AbortSignal) {
+  const { bytes, url, validators, unchanged } = await download(
+    new URL(href),
+    'feed',
+    3,
+    signal,
+    previous
+  )
+  return {
+    validators,
+    posts: unchanged ? undefined : parseFeed(new TextDecoder().decode(bytes), url)
+  }
+}
+
+export async function discoverFeed(href: string, single: boolean, signal?: AbortSignal) {
+  const timeout = () => (signal ? AbortSignal.any([signal, AbortSignal.timeout(5500)]) : undefined)
+  const page = new URL(href)
+  page.protocol = 'https:'
+  let links: string[] = []
+  try {
+    const { url, bytes } = await download(page, false, 3, timeout())
+    links = discover(new TextDecoder().decode(bytes), url)
+  } catch {}
+  // Never assign a shared publisher's site-wide feed to individual journals.
+  if (!page.search && (page.pathname === '/' || single)) {
+    for (const path of ['feed', 'rss.xml', 'rss', 'atom.xml', 'feed.xml']) {
+      const root = new URL(page)
+      root.search = root.hash = ''
+      root.pathname = root.pathname.replace(/\/?$/, '/') + path
+      links.push(root.href)
+    }
+  }
+  for (const link of new Set(links)) {
+    if (signal?.aborted) break
+    try {
+      const result = await fetchFeed(link, undefined, timeout())
+      if (result.posts) return { link, posts: result.posts, validators: result.validators }
+    } catch {}
+  }
 }

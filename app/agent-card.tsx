@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Bot, Check, ChevronRight, Copy, Link2 } from 'lucide-react'
+import * as Dialog from '@radix-ui/react-dialog'
+import { Bot, Check, ChevronRight, Copy, Link2, X } from 'lucide-react'
 import { origin } from './shared'
 
 const archiveUrl = origin + '/'
@@ -29,7 +30,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   const Icon = state === 'copied' ? Check : value === archiveUrl ? Link2 : Copy
   return (
     <>
-      <button type="button" onClick={copy}>
+      <button className="agent-copy" type="button" onClick={copy}>
         <Icon aria-hidden="true" />
         {state === 'copied' ? 'Copied' : label}
       </button>
@@ -56,28 +57,43 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 
 export function AgentCard() {
   return (
-    <section className="agent-card" aria-label="Ask your AI agent">
-      <strong>
-        <Bot aria-hidden="true" />
-        Ask your AI agent
-      </strong>
-      <p>
-        This archive is optimized for AI agents. Share the URL and tell your agent what you want to
-        learn.
-      </p>
-      <CopyButton value={archiveUrl} label="Copy archive URL" />
-      <details
-        onToggle={(event) => {
-          if (event.currentTarget.open) event.currentTarget.scrollIntoView({ block: 'nearest' })
-        }}
-      >
-        <summary>
-          <ChevronRight aria-hidden="true" />
-          Example prompt
-        </summary>
-        <p>“{example}”</p>
-        <CopyButton value={prompt} label="Copy prompt with URL" />
-      </details>
-    </section>
+    <div className="agent-control">
+      <Dialog.Root>
+        <Dialog.Trigger className="agent-trigger" aria-label="Ask your AI agent">
+          <Bot aria-hidden="true" />
+          <span className="header-action-label" aria-hidden="true">
+            <span>Ask your AI agent</span>
+          </span>
+        </Dialog.Trigger>
+        <Dialog.Overlay className="overlay" />
+        <Dialog.Content className="agent-card">
+          <div className="agent-card-header">
+            <Dialog.Title>
+              <Bot aria-hidden="true" />
+              Ask your AI agent
+            </Dialog.Title>
+            <Dialog.Close className="agent-close" aria-label="Close AI agent card">
+              <X aria-hidden="true" />
+            </Dialog.Close>
+          </div>
+          <Dialog.Description>
+            Share the archive URL with your AI agent and tell it what you want to learn.
+          </Dialog.Description>
+          <CopyButton value={archiveUrl} label="Copy archive URL" />
+          <details
+            onToggle={(event) => {
+              if (event.currentTarget.open) event.currentTarget.scrollIntoView({ block: 'nearest' })
+            }}
+          >
+            <summary>
+              <ChevronRight aria-hidden="true" />
+              Example prompt
+            </summary>
+            <p>“{example}”</p>
+            <CopyButton value={prompt} label="Copy prompt with URL" />
+          </details>
+        </Dialog.Content>
+      </Dialog.Root>
+    </div>
   )
 }
