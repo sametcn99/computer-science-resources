@@ -541,6 +541,258 @@
       "description": "Free scenario-based workshop with labs on Snowflake tasks, pipes, and data workflows.",
       "summary": "Snowflake’s Data Engineering Workshop teaches data pipeline concepts through a workplace scenario and hands-on labs. Learners work with date and time types, tasks, pipes, and merge statements, then complete exercises checked automatically. It assumes prior Snowflake familiarity or completion of earlier Hands-On Essentials workshops and is available free online.",
       "price": "free"
+    },
+    {
+      "name": "Android Basics with Compose",
+      "url": "https://developer.android.com/courses/android-basics-compose/course",
+      "description": "A self-paced course for building Android apps with Kotlin and Compose.",
+      "summary": "The course is organized into units that progress from Kotlin fundamentals and basic layouts to app architecture, navigation, networking, and persistence. Learners build working apps through videos, readings, and practice tasks, making it a structured entry point for Android development.",
+      "price": "free"
+    },
+    {
+      "name": "Develop in Swift tutorials",
+      "url": "https://developer.apple.com/tutorials/develop-in-swift",
+      "description": "Apple tutorials for learning Swift and app development.",
+      "summary": "The collection introduces Swift, SwiftUI, and app development through guided lessons and code projects, including building interfaces and working with app data. It is aimed at students and new Apple platform developers who want a sequenced path into iOS and related apps.",
+      "price": "free"
+    },
+    {
+      "name": ".NET MAUI learning path",
+      "url": "https://learn.microsoft.com/en-us/training/paths/build-apps-with-dotnet-maui/",
+      "description": "Learn to build mobile and desktop apps with .NET MAUI.",
+      "summary": "This sequence of Microsoft Learn modules covers creating a MAUI application, building interfaces, working with data, and using platform features. It helps C# developers explore a shared codebase for Android, iOS, Windows, and macOS apps through guided exercises.",
+      "price": "free"
+    },
+    {
+      "name": "Build web apps with Blazor",
+      "url": "https://learn.microsoft.com/en-us/training/paths/build-web-apps-with-blazor/",
+      "description": "A learning path for building interactive web apps with Blazor.",
+      "summary": "The modules introduce Blazor components, routing, forms, and data handling through practical coding tasks. It is suited to C# developers who want to build browser-based interfaces using .NET and practice each concept in a structured sequence.",
+      "price": "free"
+    },
+    {
+      "name": "Unity Junior Programmer pathway",
+      "url": "https://learn.unity.com/pathway/junior-programmer",
+      "description": "A guided Unity learning path focused on programming skills.",
+      "summary": "The pathway combines tutorials and projects covering C# fundamentals, debugging, version control, and creating gameplay systems. It suits aspiring game programmers who want a broader sequence of practice beyond a single introductory game.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Next.js",
+      "url": "https://nextjs.org/learn",
+      "description": "A hands-on course for building a full-stack Next.js application.",
+      "summary": "The lessons guide learners through building a dashboard app, covering pages and layouts, styling, database setup, data fetching, mutations, and authentication. It is designed for developers with React basics who want a practical introduction to Next.js by completing a cohesive product-like project.",
+      "price": "free"
+    },
+    {
+      "name": "Scrimba Learn React",
+      "url": "https://scrimba.com/learn-react-c0e",
+      "description": "An interactive React course with in-browser coding practice.",
+      "summary": "The course introduces components, props, state, and event handling through guided screencasts where students can edit the instructor’s code. It is aimed at JavaScript learners ready to build their first interactive React interfaces in small, testable steps.",
+      "price": "freemium"
+    },
+    {
+      "name": "Scrimba Advanced React",
+      "url": "https://scrimba.com/advanced-react-c02h",
+      "description": "An interactive course on advanced React patterns and features.",
+      "summary": "This course explores more complex React techniques through instructor-led coding sessions that learners can modify in the browser. It benefits developers who already understand components and state and want practice with maintainable patterns for larger frontend applications.",
+      "price": "freemium"
+    },
+    {
+      "name": "Svelte Tutorial",
+      "url": "https://svelte.dev/tutorial/svelte/welcome-to-svelte",
+      "description": "An interactive tutorial for learning Svelte by writing code.",
+      "summary": "The lessons introduce Svelte syntax, reactivity, components, events, and application structure through editable examples and exercises. It helps web developers learn the framework by changing working code in the browser and seeing results immediately.",
+      "price": "free"
+    },
+    {
+      "name": "Vue.js Tutorial",
+      "url": "https://vuejs.org/tutorial/",
+      "description": "An interactive introduction to Vue through guided coding exercises.",
+      "summary": "The tutorial walks through Vue templates, reactivity, event handling, components, and more using an in-browser playground. It is suited to JavaScript developers who want a direct, low-friction way to build their first Vue interfaces and understand the framework’s core ideas.",
+      "price": "free"
+    },
+    {
+      "name": "web.dev Learn HTML",
+      "url": "https://web.dev/learn/html/",
+      "description": "A structured guide to HTML concepts and accessible page markup.",
+      "summary": "The course-like chapters cover document structure, semantic elements, links, forms, and other essential HTML topics with examples and checks for understanding. It benefits beginners and frontend developers who want a clear reference-backed learning sequence for building robust page content.",
+      "price": "free"
+    },
+    {
+      "name": "web.dev Learn JavaScript",
+      "url": "https://web.dev/learn/javascript/",
+      "description": "A guided course covering modern JavaScript for web developers.",
+      "summary": "The chapters explain core language concepts such as variables, functions, objects, arrays, control flow, and asynchronous code with concise examples. It is useful for new programmers and web developers who want a well-organized foundation they can apply to interactive sites.",
+      "price": "free"
+    },
+    {
+      "name": "OpenIntro – Introduction to Modern Statistics",
+      "url": "https://openintro-ims.netlify.app/",
+      "description": "Study inference, simulation and regression through the second edition's open exercises and examples.",
+      "summary": "Develop statistical reasoning by starting with exploratory data analysis and moving to models and inference. The text uses simulation to explain uncertainty and provides exercises that can be worked through independently.",
+      "price": "free"
+    },
+    {
+      "name": "Computational and Inferential Thinking",
+      "url": "https://inferentialthinking.com/",
+      "description": "Learn to analyze data in Python by combining tables, probability, simulation and inference.",
+      "summary": "This textbook from Berkeley's Data 8 curriculum uses tables and visualizations to investigate questions in real datasets. In later chapters, readers use randomization and resampling to reason about uncertainty, then practice prediction with regression and classification.",
+      "price": "free"
+    },
+    {
+      "name": "Data Science – A First Introduction",
+      "url": "https://datasciencebook.ca/",
+      "description": "Follow a first data science course through R examples on visualization, classification, regression and clustering.",
+      "summary": "Use notebooks and data examples to import, tidy and visualize datasets before building simple models. Exercises help learners compare model choices and tie predictions back to the original question, with no advanced statistics expected at the start.",
+      "price": "free"
+    },
+    {
+      "name": "R for Data Science",
+      "url": "https://r4ds.hadley.nz/",
+      "description": "Practice data transformation, visualization and reporting with the tidyverse and Quarto.",
+      "summary": "Follow the second edition's examples on transforming tables with dplyr, building plots with ggplot2 and working with strings, dates and missing values. The chapters include exercises and show how the individual steps fit into a reproducible analysis.",
+      "price": "free"
+    },
+    {
+      "name": "Advanced R",
+      "url": "https://adv-r.hadley.nz/",
+      "description": "Study R's objects, functions, environments, metaprogramming and performance with exercises.",
+      "summary": "Work through examples on R's evaluation rules, functional programming and object systems. Exercises are aimed at readers who already write R and want to understand why functions and data structures behave as they do.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard – Introduction to Data Science",
+      "url": "https://rafalab.dfci.harvard.edu/dsbook/",
+      "description": "Learn data analysis in R through exercises on probability, inference, wrangling and machine learning.",
+      "summary": "Work through a textbook that introduces analytical ideas using datasets and R examples. Chapters progress from visualization and statistical reasoning to model building and culminate in a case study that brings several techniques together.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Statistical Learning",
+      "url": "https://www.statlearning.com/",
+      "description": "Study regression, classification, resampling, trees and unsupervised learning with R or Python labs.",
+      "summary": "Use either the R or Python edition to connect statistical learning concepts to executable lab examples. The exercises give readers practice comparing predictors and assessing how approaches such as regularization or tree ensembles generalize.",
+      "price": "free"
+    },
+    {
+      "name": "Dive into Deep Learning",
+      "url": "https://d2l.ai/",
+      "description": "Learn deep learning with runnable notebooks, mathematical explanations and practical exercises.",
+      "summary": "Work from foundational building blocks such as linear models and multilayer networks to convolutional models, attention and modern architectures. Chapters let readers implement and train models, inspect results and compare alternative designs.",
+      "price": "free"
+    },
+    {
+      "name": "Full Stack Deep Learning – 2022 Course",
+      "url": "https://fullstackdeeplearning.com/course/2022/",
+      "description": "Build and operate deep learning systems with labs on tooling, deployment and monitoring.",
+      "summary": "Follow a project from model experiments toward a usable deployed application. Lectures and labs discuss data management, experiment tracking, testing and observability so practitioners can see what happens outside the training notebook.",
+      "price": "free"
+    },
+    {
+      "name": "mlcourse.ai – Open Machine Learning Course",
+      "url": "https://mlcourse.ai/book/index.html",
+      "description": "Practice applied machine learning through notebooks, assignments and tabular data problems.",
+      "summary": "Work through lessons on exploratory analysis, linear models, trees, gradient boosting and features. The exercises and assignments help Python users develop a habit of testing models against held-out data.",
+      "price": "free"
+    },
+    {
+      "name": "Deep Learning by Goodfellow, Bengio and Courville",
+      "url": "https://www.deeplearningbook.org/",
+      "description": "Read the open online textbook on foundations, optimization and architectures for deep neural networks.",
+      "summary": "Follow the mathematics of linear algebra and probability into feedforward networks, regularization and optimization. The text is designed for readers who want to understand the assumptions and algorithms beneath deep learning implementations.",
+      "price": "free"
+    },
+    {
+      "name": "Patterns, Predictions, and Actions",
+      "url": "https://mlstory.org/",
+      "description": "Study the foundations of machine learning and how predictions inform decisions through an open book.",
+      "summary": "Read across supervised learning, optimization, statistical inference and sequential decision-making. The book relates mathematical models to the way people use predictions, including trade-offs in decisions based on data.",
+      "price": "free"
+    },
+    {
+      "name": "Probabilistic Machine Learning",
+      "url": "https://probml.github.io/pml-book/",
+      "description": "Study machine learning through probability with companion notebooks, exercises and open book material.",
+      "summary": "Kevin Murphy's book series develops models and inference from probability and statistics, then revisits them in modern machine learning. Use the code and supporting material to compare theoretical predictions with numerical examples.",
+      "price": "free"
+    },
+    {
+      "name": "Mathematics for Machine Learning",
+      "url": "https://mml-book.github.io/",
+      "description": "Study linear algebra, vector calculus, probability and optimization in a mathematical introduction to machine learning.",
+      "summary": "Use the freely available book to work through matrix decompositions, probability and optimization before applying them to regression and dimensionality reduction. Exercises help connect calculation and geometry to the behavior of learning algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "Hugging Face – LLM Course",
+      "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+      "description": "Study transformer models, tokenization, dataset preparation and language-model fine-tuning in Python.",
+      "summary": "Follow hands-on chapters using Transformers, Datasets and Tokenizers. Work from applying a pretrained model through inspecting its inputs and preparing data for your own training, with exercises that make individual steps observable.",
+      "price": "free"
+    },
+    {
+      "name": "Hugging Face – Community Computer Vision Course",
+      "url": "https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome",
+      "description": "Follow public lessons on image models, vision tasks and datasets.",
+      "summary": "Use the course's vision examples to learn how images are represented for model training and evaluation. The units introduce different families of vision problems so Python learners can distinguish activities such as classification from localization.",
+      "price": "free"
+    },
+    {
+      "name": "Hugging Face – Audio Course",
+      "url": "https://huggingface.co/learn/audio-course/chapter0/introduction",
+      "description": "Process audio in Python and work through pretrained models for speech and audio tasks.",
+      "summary": "Inspect audio signals and feature representations before trying models for tasks such as speech recognition and audio classification. The accompanying exercises let learners compare input formats and see how the pipeline shapes model output.",
+      "price": "free"
+    },
+    {
+      "name": "Hugging Face – Deep Reinforcement Learning Course",
+      "url": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+      "description": "Train reinforcement learning agents in simulated environments with every stage explained.",
+      "summary": "Work through units on value-based methods and policy learning, then use implementations to train agents and inspect the results. The format combines explanations, notebooks and assignments for learners comfortable with Python.",
+      "price": "free"
+    },
+    {
+      "name": "Hugging Face – Diffusion Models Course",
+      "url": "https://huggingface.co/learn/diffusion-course/unit0/1",
+      "description": "Explore image generation, noise schedules and custom diffusion pipelines through hands-on notebooks.",
+      "summary": "Use PyTorch and diffusion examples to investigate how denoising reconstructs an image from noise. Later units connect the basic mechanism to conditional generation and show how schedulers and pipeline components affect outputs.",
+      "price": "free"
+    },
+    {
+      "name": "Hugging Face – AI Agents Course",
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "description": "Build and evaluate task-oriented agents that use language models and tools.",
+      "summary": "Study how tools, messages and planning fit into an agent, then apply those concepts in guided projects using several frameworks. Assignments let Python developers inspect an agent's decisions and practice evaluating behavior on tasks.",
+      "price": "free"
+    },
+    {
+      "name": "DataTalksClub – LLM Zoomcamp",
+      "url": "https://github.com/DataTalksClub/llm-zoomcamp",
+      "description": "Build an LLM application with search, retrieval, evaluation and monitoring through a guided curriculum.",
+      "summary": "Follow workshops and homework that progress from a simple searchable knowledge base to a retrieval-augmented application. A final project lets learners put retrieval and evaluation decisions together in their own codebase.",
+      "price": "free"
+    },
+    {
+      "name": "Beej's Guide to C Programming",
+      "url": "https://beej.us/guide/bgc/",
+      "description": "Study C from basic control flow to pointers, memory allocation, structs and file operations.",
+      "summary": "Work through annotated examples and learn how to manually reason about addresses, arrays and lifetime. The open book is intended for readers who want to move beyond syntax to writing and reading actual C programs.",
+      "price": "free"
+    },
+    {
+      "name": "Beej's Guide to Python Programming",
+      "url": "https://beej.us/guide/bgpython/",
+      "description": "Learn Python with short examples and exercises on variables, functions, collections and file handling.",
+      "summary": "Work through small programs that gradually combine control flow with lists, dictionaries and functions. The guide emphasizes reading errors, experimenting with examples and writing programs that process real inputs.",
+      "price": "free"
+    },
+    {
+      "name": "Learn You a Haskell for Great Good",
+      "url": "https://learnyouahaskell.github.io/",
+      "description": "Practice Haskell through examples on recursive functions, type classes, modules and monads.",
+      "summary": "The open online edition uses small problems to introduce functional idioms such as composing functions and mapping over lists. Later chapters connect those foundations to effects and error handling in programs.",
+      "price": "free"
     }
   ]
 }

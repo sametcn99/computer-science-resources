@@ -547,6 +547,139 @@
       "description": "Practice array, string and SQL problems with hidden test cases for technical screenings.",
       "summary": "Work through placement-style Python, JavaScript and SQL problems in a browser, using sample runs, hidden tests, hints and solutions. Tasks include rotating arrays, finding the most frequent values, checking anagrams and counting subarrays with a target sum. The set is suited to learners preparing for technical screenings.",
       "price": "free"
+    },
+    {
+      "name": "Python Arena",
+      "url": "https://pythonarena.org/",
+      "description": "A browser-based Python course provides runnable exercises from first programs through algorithms.",
+      "summary": "Learners complete short coding steps and drills in a local browser runtime, following a path from basic syntax to classes, recursion, regular expressions and games. Extra data structures and algorithms modules make it suitable for beginners and learners building fluency without installing Python.",
+      "price": "free"
+    },
+    {
+      "name": "CodePrax",
+      "url": "https://olegzemtsov.com/codeprax/en/",
+      "description": "Interactive Python lessons let learners run code and solve exercises in the browser.",
+      "summary": "Each lesson introduces a concept and then asks learners to solve executable exercises, with support for Python and JavaScript. It is designed for beginners who want immediate practice alongside explanations rather than passive reading.",
+      "price": "free"
+    },
+    {
+      "name": "Codington JavaScript Course",
+      "url": "https://codington.io/javascript",
+      "description": "A stepwise JavaScript course contains browser exercises with immediate feedback.",
+      "summary": "Learners practice expressions, functions, arrays, objects and control flow through short exercises that can be solved directly in the browser. The progression is aimed at beginners who want repeated coding attempts and clear feedback while learning core JavaScript.",
+      "price": "free"
+    },
+    {
+      "name": "Codington Python Course",
+      "url": "https://codington.io/python",
+      "description": "A practical Python course teaches programming through in-browser exercises.",
+      "summary": "Learners write and run Python while progressing from calculations to lists, dictionaries and processing records, with instant feedback on each task. Its beginner-friendly sequence suits people learning programming fundamentals through hands-on practice.",
+      "price": "free"
+    },
+    {
+      "name": "Codington TypeScript Course",
+      "url": "https://codington.io/typescript",
+      "description": "Interactive TypeScript modules cover static typing, inference, unions and generics.",
+      "summary": "Learners edit TypeScript solutions to exercises on annotations, typed functions and data shapes, receiving feedback in the browser. The course is intended for JavaScript programmers who want practical repetitions with TypeScript’s type system.",
+      "price": "free"
+    },
+    {
+      "name": "CodeChef Python Practice",
+      "url": "https://www.codechef.com/practice/python",
+      "description": "A curated beginner path contains more than 190 Python coding exercises.",
+      "summary": "Learners write and submit Python solutions to problems arranged as a practice course, with tasks designed to reinforce programming basics. It works for newcomers who want a sizable sequence of short coding challenges and automatic evaluation.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeChef Java Practice",
+      "url": "https://www.codechef.com/practice/java",
+      "description": "A beginner Java practice course offers more than 180 coding problems and challenges.",
+      "summary": "Learners solve Java problems through a structured online path, submitting code for evaluation as they work through language concepts. It is suited to students learning Java fundamentals who want regular practice beyond reading examples.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeChef C++ Practice",
+      "url": "https://www.codechef.com/practice/cpp",
+      "description": "A beginner-oriented C++ practice path mixes coding challenges with concept questions.",
+      "summary": "Learners answer exercises and write C++ solutions across a curated set of problems, using automated judging to check their work. It is aimed at people learning C++ basics who want both short knowledge checks and practical coding tasks.",
+      "price": "freemium"
+    },
+    {
+      "name": "PyChallenge",
+      "url": "https://pychallenge.com/",
+      "description": "A browser-based Python exercise bank spans beginner drills, interview problems and data tasks.",
+      "summary": "Learners write Python in an online editor and work through graded exercises organized by level and theme, including fundamentals, interview preparation, data analysis and automation. The broad progression supports beginners building fluency as well as programmers looking for focused practice.",
+      "price": "free"
+    },
+    {
+      "name": "CodeHS JavaScript Practice Problems",
+      "url": "https://codehs.com/practice/javascript",
+      "description": "Autograded JavaScript practice problems are organized by language skills and difficulty.",
+      "summary": "Learners solve JavaScript coding problems in the browser, where automated tests check whether their programs meet each exercise’s goals. The categorized practice set helps students build problem-solving skills and is particularly suited to classroom learners using a structured programming curriculum.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeHS Python Practice Problems",
+      "url": "https://codehs.com/practice/python",
+      "description": "A collection of autograded Python coding problems supports skill-by-skill practice.",
+      "summary": "Learners write Python solutions to exercises and submit them for automated checks against test cases. Problems are organized by language skill and level, making the page useful for students who want targeted practice and immediate validation of their code.",
+      "price": "freemium"
+    },
+    {
+      "name": "HackerRank Python Challenges",
+      "url": "https://www.hackerrank.com/domains/python",
+      "description": "A topic-based collection of judged Python challenges covers fundamentals and problem solving.",
+      "summary": "Learners submit Python solutions to short tasks on conditionals, operators, loops, functions, lists and other fundamentals, with an online judge checking results. The progression suits people learning Python syntax and those who want a structured set of coding repetitions.",
+      "price": "freemium"
+    },
+    {
+      "name": "Carpentries – Programming with Julia",
+      "url": "https://carpentries-incubator.github.io/julia-novice/",
+      "description": "Practice the basics of Julia through exercises with arrays, functions and data.",
+      "summary": "Use a scientific programming setting to learn Julia syntax and work with collections and files. The lesson is approachable for programmers coming from another language and makes the connection between new syntax and familiar computing concepts.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Take Your First Steps with F#",
+      "url": "https://learn.microsoft.com/en-us/training/paths/fsharp-first-steps/",
+      "description": "Write small F# programs with typed values, pattern matching and function composition.",
+      "summary": "Work through modules on storing and converting values, managing control flow and using collections. The exercises introduce F# to developers who want to practice functional programming using short examples.",
+      "price": "free"
+    },
+    {
+      "name": "The Gleam Language Tour",
+      "url": "https://tour.gleam.run/",
+      "description": "Edit and run Gleam examples directly in an interactive tour of the language.",
+      "summary": "Explore functions, pattern matching, custom types, lists and error handling in a browser editor. The tour compiles changes as you type and displays output and diagnostics, so developers can test their understanding with small modifications.",
+      "price": "free"
+    },
+    {
+      "name": "Go by Example",
+      "url": "https://gobyexample.com/",
+      "description": "Explore practical Go examples on functions, collections, errors and concurrent programs.",
+      "summary": "Read and run small annotated programs that isolate one concept at a time. The examples progress from basic syntax through interfaces, goroutines, channels and standard-library activities such as working with files and HTTP.",
+      "price": "free"
+    },
+    {
+      "name": "Ziglings",
+      "url": "https://codeberg.org/ziglings/exercises/#ziglings",
+      "description": "Learn Zig by fixing a series of small programs in a local exercise repository.",
+      "summary": "Read a short program, use its diagnostics and hints, and repair it before moving to the next task. The sequence starts with everyday syntax and adds language features such as error unions and pointers as learners gain confidence.",
+      "price": "free"
+    },
+    {
+      "name": "Brown University – The Rust Programming Language Interactive Edition",
+      "url": "https://rust-book.cs.brown.edu/",
+      "description": "Study Rust with embedded quizzes and visual explanations of ownership and borrowing.",
+      "summary": "Follow an annotated edition of the Rust book that lets readers predict what happens to values through an interactive ownership model. Quizzes reinforce the difference between runtime behavior and what the borrow checker permits.",
+      "price": "free"
+    },
+    {
+      "name": "Rust by Example",
+      "url": "https://doc.rust-lang.org/stable/rust-by-example/",
+      "description": "Run compact Rust programs and explore language features through annotated examples.",
+      "summary": "Start with simple expressions and control flow before working through lifetimes, traits, error handling and concurrency. The examples are short enough to modify and run, which suits learners who prefer checking behavior directly.",
+      "price": "free"
     }
   ]
 }

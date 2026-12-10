@@ -117,6 +117,27 @@
       "description": "Generate networking exercises on transmission delay, throughput, switching and protocol behavior.",
       "summary": "Choose a chapter problem, calculate your answer and reveal the worked solution. Generate a fresh set of values to see how changing a link speed or packet size affects the result. These exercises accompany Computer Networking: A Top-Down Approach and work well for independent exam practice.",
       "price": "free"
+    },
+    {
+      "name": "Mininet Walkthrough",
+      "url": "https://mininet.org/walkthrough/",
+      "description": "Simulate network topologies and inspect traffic with Mininet and Wireshark.",
+      "summary": "Start with a small virtual network and run commands on its hosts to test connectivity and measure throughput. The walkthrough shows how custom topologies and packet inspection help explain what happens in a software-defined network.",
+      "price": "free"
+    },
+    {
+      "name": "P4 Language Tutorials",
+      "url": "https://github.com/p4lang/tutorials",
+      "description": "Write and test programmable packet-forwarding behavior in a simulated P4 network.",
+      "summary": "Complete exercises that start with IPv4 forwarding and build toward measurement and programmable network abstractions. Each exercise supplies files and a reproducible environment so learners can compare their switch behavior against the expected result.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkAcademy CCNA Learning Path",
+      "url": "https://www.networkacademy.io/ccna",
+      "description": "A hands-on learning path covering networking, routing, switching, IPv6, wireless, and security fundamentals.",
+      "summary": "The CCNA path combines networking lessons with practice across addressing, switching, routing, wireless, and security topics. Learners progress through a structured sequence and use hands-on activities to apply configuration concepts. Introductory material is available free, with additional paid options.",
+      "price": "freemium"
     }
   ]
 }

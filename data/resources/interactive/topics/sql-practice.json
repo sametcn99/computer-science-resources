@@ -270,6 +270,83 @@
       "description": "Investigate business questions through guided SQL missions on orders, deliveries and customers.",
       "summary": "Work through staged SQL missions based on business questions, such as investigating late and refunded deliveries or comparing customer purchasing patterns. Each mission breaks the task into several steps and uses sample data, while SQL lessons build toward more advanced querying. It suits aspiring data analysts who prefer applied scenarios.",
       "price": "freemium"
+    },
+    {
+      "name": "siteql SQL Exercises",
+      "url": "https://site-ql.com/en/questions",
+      "description": "Interactive PostgreSQL questions span SELECT, joins, aggregates, subqueries, windows, indexes and normalization.",
+      "summary": "Learners can choose a topic or random set, write queries against PostgreSQL exercises and check results with immediate feedback. The collection ranges from basic retrieval to advanced analytics and schema design, making it useful for structured practice after introductory lessons.",
+      "price": "freemium"
+    },
+    {
+      "name": "DBSchema Learn SQL",
+      "url": "https://dbschema.com/learn-sql/",
+      "description": "A browser-based SQL course pairs concise lessons with runnable examples and checked exercises.",
+      "summary": "Learners work through SQL concepts in short slides, run each example and complete exercises that the page evaluates. It is suited to beginners who want guided practice and to PostgreSQL users who want to run the examples against a local database.",
+      "price": "free"
+    },
+    {
+      "name": "Postgres Lab",
+      "url": "https://learn-sql.pranitdaphale.com/",
+      "description": "An interactive PostgreSQL course with editable examples, exercises and a browser playground.",
+      "summary": "Learners run editable SQL against a real PostgreSQL 16 database and receive database output and error messages while solving exercises. Its 27 lessons move from fundamentals into practical querying, and the free course needs no account or local installation.",
+      "price": "free"
+    },
+    {
+      "name": "KillSQL",
+      "url": "https://www.killsql.org/",
+      "description": "A browser-based SQL practice library with tracks, interview problems and instant query checks.",
+      "summary": "Learners select from hundreds of SQL problems, write queries against provided tables and compare results with expected output. Hints help when they get stuck. Topic tracks cover joins, window functions and other common query patterns for self-study and interview preparation.",
+      "price": "free"
+    },
+    {
+      "name": "SQLab Hub Challenges",
+      "url": "https://sqlabhub.com/challenges",
+      "description": "A free collection of interview-style SQL challenges with query execution and a timed skill test.",
+      "summary": "Learners solve SQL tasks against a shared practice database, spanning beginner through advanced interview patterns, and can take a timed assessment to check readiness. It is aimed at students and analysts who want realistic query-writing repetitions and progress checks.",
+      "price": "free"
+    },
+    {
+      "name": "SqlInt SQL Practice",
+      "url": "https://sqlint.com/sql-practice",
+      "description": "Interactive SQL drills use curated business datasets and provide hints and reference solutions.",
+      "summary": "Learners query employee, retail and finance datasets in a browser, then check their answers against curated exercises with hints and solutions. The practice page also supports free exploration and uploaded data, making it useful for analysts learning query patterns on business-like tables.",
+      "price": "free"
+    },
+    {
+      "name": "QueryU SQL Challenges",
+      "url": "https://query-u.com/",
+      "description": "An interactive SQL learning site offers a graduated set of real-world query challenges.",
+      "summary": "Learners solve SQL challenges in a browser, beginning with free introductory questions and progressing into more involved data tasks. The site targets aspiring analysts who want structured practice on realistic datasets rather than only syntax drills.",
+      "price": "freemium"
+    },
+    {
+      "name": "SQLQuokka",
+      "url": "https://sqlquokka.in/",
+      "description": "Free SQL interview practice pairs query questions with an interactive visualizer.",
+      "summary": "Learners inspect a scenario and its schema, write a query, and use the visualizer to understand how rows change through joins, ranking or date operations. The question sets are designed for people preparing for analytics interviews and are available without payment.",
+      "price": "free"
+    },
+    {
+      "name": "PySpark.in SQL Practice",
+      "url": "https://pyspark.in/sql-practice/",
+      "description": "A free library of graded SQL problems for analytics and data engineering interviews.",
+      "summary": "Each exercise provides sample tables and an expected result so learners can write and compare queries across easy, medium and hard levels. The collection includes practical patterns such as day-over-day comparisons, making it useful for interview preparation and data engineering practice.",
+      "price": "free"
+    },
+    {
+      "name": "Rabbit Hole SQL",
+      "url": "https://rabbithole.you/sql",
+      "description": "SQL interview questions are organized by company, difficulty and target solving time.",
+      "summary": "Learners choose an analytics or data science interview problem, inspect its tables and requirements, and solve within a suggested time. The focused question sets suit candidates who want interview-style SQL practice and a sense of expected pacing.",
+      "price": "free"
+    },
+    {
+      "name": "SQLPractice.in Practice",
+      "url": "https://www.sqlpractice.in/practice",
+      "description": "A free practice area offers interactive SQL exercises on realistic schemas with instant grading.",
+      "summary": "Learners write SQL against realistic schemas and submit queries for immediate grading, using exercises that range from basic statements to interview-oriented problems. It suits beginners and analysts who want hands-on practice in a browser without setting up a database.",
+      "price": "freemium"
     }
   ]
 }

@@ -298,6 +298,27 @@
       "description": "Test programming knowledge with daily questions and themed practice rounds.",
       "summary": "Answer short daily multiple-choice questions about programming concepts, then try practice rounds or join longer streak challenges. A sample round covers Boolean logic, loops and computing history, while themed tasks can ask participants to build a tiny web page. It fits casual learners seeking a low-pressure knowledge check.",
       "price": "free"
+    },
+    {
+      "name": "MCQ Guru Programming Quizzes",
+      "url": "https://mcqguru.com/programming-mcqs",
+      "description": "Interactive quizzes check programming knowledge across languages, SQL and core concepts.",
+      "summary": "Learners answer short multiple-choice sets on topics such as Python, JavaScript, C++ and SQL, then use the checks to identify knowledge gaps. The library is suited to students preparing for coursework, placement tests or technical certifications.",
+      "price": "free"
+    },
+    {
+      "name": "Dev Learning Apps Programming Quiz",
+      "url": "https://www.devlearningapps.com/en/quiz",
+      "description": "A quiz catalog tests programming language and software development fundamentals.",
+      "summary": "Learners take online quizzes covering Python, SQL, JavaScript, TypeScript, Java, C#, React and related topics, using the results as a quick knowledge check. It suits learners who want short assessments to guide what they should review next.",
+      "price": "free"
+    },
+    {
+      "name": "Tixpapa Java Quiz",
+      "url": "https://tixpapa.com/tools/quiz/java-quiz",
+      "description": "A self-scoring multiple-choice quiz offers a quick check of Java knowledge.",
+      "summary": "Learners answer Java questions and receive a score that can help reveal topics to revisit. Its short, standalone format is suitable for beginners reviewing language basics or students preparing for a class assessment.",
+      "price": "free"
     }
   ]
 }

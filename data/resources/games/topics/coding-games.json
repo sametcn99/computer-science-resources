@@ -396,6 +396,104 @@
       "description": "Identify a five-character computing term from letter clues in a daily guessing game.",
       "summary": "Guess a five-character programming or technology term in six tries, using color feedback to narrow each answer. Daily words can come from languages, databases, frameworks, developer tools, Git and data structures, and an archive provides past puzzles. It offers a light vocabulary check for programmers and computing students.",
       "price": "free"
+    },
+    {
+      "name": "Codewilds",
+      "url": "https://codewilds.dev/",
+      "description": "Game-like programming courses turn JavaScript, Python and other coding lessons into quests, tests and boss battles.",
+      "summary": "Learners pick a language realm, read short lessons, write code in an in-browser editor and pass automated challenges to earn progress and rewards. The courses range from beginner material to advanced topics, so it works for learners who prefer structured practice with game progression.",
+      "price": "freemium"
+    },
+    {
+      "name": "KidsCode",
+      "url": "https://kidscode.dev/",
+      "description": "A browser learning playground combines robot missions, block coding, pixel art and Python activities for children.",
+      "summary": "Children can guide a robot with code, experiment with block-based puzzles and move toward writing Python in the browser. The short activities and beginner explanations are aimed at young learners who want hands-on coding practice without setup.",
+      "price": "free"
+    },
+    {
+      "name": "PyQuest",
+      "url": "https://pyquest.run/",
+      "description": "A browser Python quest teaches programming through missions, challenges and game-style rewards.",
+      "summary": "Players learn a small concept, write Python in the editor and run it in the browser to complete each mission. The sequence covers beginner topics such as loops, collections and functions, with XP and achievements for learners who want a guided game format.",
+      "price": "free"
+    },
+    {
+      "name": "Regexle",
+      "url": "https://regexle.com/",
+      "description": "A daily hexagonal crossword challenges players to fill cells so every row matches its regular expression.",
+      "summary": "Players enter letters or numbers in a shared grid and use intersecting regex clues to satisfy each whole line. The puzzles train pattern reading and constraint solving, making them best for learners who already know basic regular-expression syntax.",
+      "price": "free"
+    },
+    {
+      "name": "Simten Circuit Game",
+      "url": "https://play.simten.dev/",
+      "description": "A browser puzzle game teaches digital logic by having players build circuits from gates.",
+      "summary": "Players assemble and test logic circuits against level goals, progressing from basic gates toward more complex digital systems. The visual wiring and immediate simulation feedback help beginners explore Boolean logic and computer architecture through experimentation.",
+      "price": "free"
+    },
+    {
+      "name": "Logic City",
+      "url": "https://mahmoud-teacher.itch.io/logic-city",
+      "description": "A calm 3D puzzle game introduces digital electronics by wiring logic gates around a neon city.",
+      "summary": "Players explore small stages, place gates and flip switches to route signals that light up targets. The gradual progression and visual cause-and-effect are intended for newcomers to logic circuits and digital electronics. The game can be played in a browser.",
+      "price": "free"
+    },
+    {
+      "name": "Johdota",
+      "url": "https://johdota.fi/en/",
+      "description": "A browser game teaches relay, motor-control and PLC ladder logic through interactive wiring puzzles.",
+      "summary": "Players connect switches, relays, timers and sensors to make circuits behave as requested, with later challenges introducing interlocks and motor control. It is suited to learners of electrical control systems who want to experiment with circuit logic in a game-like setting.",
+      "price": "free"
+    },
+    {
+      "name": "Pragma Twice",
+      "url": "https://www.bryanpg.com/pragma_twice/",
+      "description": "A browser JavaScript puzzle game lets players improve a character by editing its kernel code.",
+      "summary": "Players inspect and modify real JavaScript to change how their character behaves across a sequence of challenges. The narrative puzzle format suits programmers comfortable with basic JavaScript who want to apply code reading and debugging skills.",
+      "price": "free"
+    },
+    {
+      "name": "LearnPy",
+      "url": "https://davidcanarnt.github.io/learnpy/",
+      "description": "A self-contained browser game teaches Python through an island adventure with levels, stars and a built-in interpreter.",
+      "summary": "Players guide Pip through themed worlds by writing Python that runs directly in the page, earning stars and achievements for solving each level. The lessons cover beginner concepts and include a sandbox for experimenting, making it useful for independent learners who want immediate feedback.",
+      "price": "free"
+    },
+    {
+      "name": "Program Booly",
+      "url": "https://algocademy.com/play/booly/",
+      "description": "A beginner Python game asks players to write commands that help Booly reach food in a maze.",
+      "summary": "Players start with movement commands, then use loops, conditions and functions to navigate changing rooms and collect treats efficiently. Line-by-line animation and star ratings make the 21-level game approachable for people who have never coded.",
+      "price": "free"
+    },
+    {
+      "name": "Ershov Computer",
+      "url": "https://ershovcomputer.ru/en/",
+      "description": "A browser-based learning game guides players from logic gates to building an 8-bit computer and programming it in assembly.",
+      "summary": "Players complete circuit construction levels, test their designs and gradually assemble processor components before writing programs for the result. The progression suits learners interested in digital logic and computer architecture, from introductory gates to low-level concepts.",
+      "price": "free"
+    },
+    {
+      "name": "Peeko",
+      "url": "https://peeko.whitebeard.blog/",
+      "description": "A browser toy computer teaches 6502-style assembly through guided challenges and a visible memory model.",
+      "summary": "Players write assembly instructions or enter bytes, run their program and inspect how memory changes. Fourteen challenges introduce the machine's instruction set and lead toward simple programs, making it useful for beginners curious about low-level computing.",
+      "price": "free"
+    },
+    {
+      "name": "Blackbox Protocol",
+      "url": "https://crambite.github.io/Integrated-Project/",
+      "description": "A story-driven browser game teaches Python by having players program a robot through maze missions.",
+      "summary": "Players write Python to control movement and actions, then replay levels to refine solutions as the narrative introduces new mechanics. Its mission-based progression and real code execution suit beginners who want a game setting for programming fundamentals.",
+      "price": "free"
+    },
+    {
+      "name": "Llwybr",
+      "url": "https://llwybr.co.uk/play",
+      "description": "A bilingual browser maze game helps learners move from block coding to typed Python one concept at a time.",
+      "summary": "Players guide a character through ten levels using either blocks or Python, with the blocks generating equivalent code and line-by-line execution feedback. Its sequencing, loops and conditionals challenges are aimed at school-age beginners who are ready to move beyond visual programming.",
+      "price": "free"
     }
   ]
 }

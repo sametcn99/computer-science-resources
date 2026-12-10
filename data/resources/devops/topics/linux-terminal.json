@@ -277,6 +277,69 @@
       "description": "Practice basic Linux commands inside a live virtual machine in your browser.",
       "summary": "Use the terminal beside each lesson to navigate directories, inspect files and try basic system configuration tasks. The virtual machine lets you check command output as you progress without setting up Linux on your own computer. The course starts with no prior shell experience.",
       "price": "free"
+    },
+    {
+      "name": "GitHub Skills – Introduction to GitHub",
+      "url": "https://github.com/skills/introduction-to-github",
+      "description": "Create a branch, commit a change, and open and merge a GitHub pull request in a guided practice repository.",
+      "summary": "Start from an exercise repository and follow automated instructions through GitHub's branch and pull request workflow. The tasks trace a small change from a separate branch into the main branch, giving new contributors a safe place to learn the interface.",
+      "price": "free"
+    },
+    {
+      "name": "GitHub Skills – Review Pull Requests",
+      "url": "https://github.com/skills/review-pull-requests",
+      "description": "Practice leaving review comments and responding to changes in a sample GitHub pull request.",
+      "summary": "Use a practice repository to review a proposed change, leave comments and work through feedback. The exercise introduces the review interface and helps contributors see how a pull request moves from discussion to approval.",
+      "price": "free"
+    },
+    {
+      "name": "GitHub Skills – Resolve Merge Conflicts",
+      "url": "https://github.com/skills/resolve-merge-conflicts",
+      "description": "Recognize and resolve a Git merge conflict in a guided GitHub exercise.",
+      "summary": "Make incompatible changes on separate branches and inspect the resulting conflict in a sample pull request. Edit the conflicting file, verify the resolution and finish the merge without touching a real project.",
+      "price": "free"
+    },
+    {
+      "name": "GitHub Skills – Change Commit History",
+      "url": "https://github.com/skills/change-commit-history",
+      "description": "Practice using Git to revise the commits on a branch in a sample repository.",
+      "summary": "Work through tasks that edit commit history and compare the revised log with the original sequence of changes. The disposable repository lets you practice rebasing and reorganizing commits before using those operations on a shared project.",
+      "price": "free"
+    },
+    {
+      "name": "GitHub Skills – Introduction to Repository Management",
+      "url": "https://github.com/skills/introduction-to-repository-management",
+      "description": "Configure a practice repository to support collaboration and consistent contributions.",
+      "summary": "Explore the repository settings and files that guide people through opening and reviewing a change. The exercises connect collaboration rules and contribution instructions to the experience of people working in the repository.",
+      "price": "free"
+    },
+    {
+      "name": "Ubuntu – The Linux Command Line for Beginners",
+      "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+      "description": "Work through a terminal tutorial on Linux paths, files, shell commands and elevated privileges.",
+      "summary": "Create a practice directory and learn to navigate it, move files and combine commands in a terminal. The guide explains how relative paths and shell conventions work and introduces when a command may require administrative privileges.",
+      "price": "free"
+    },
+    {
+      "name": "GNU Group Learning Academy – Linux Engineering",
+      "url": "https://learn.gnugroup.org/linux/",
+      "description": "Follow a sequence of Linux workbenches on operations, administration and troubleshooting.",
+      "summary": "Use terminal examples and knowledge checks to study files, editors, processes and system operations. The workbenches start with navigation and build toward understanding how administrators diagnose and automate routine work.",
+      "price": "free"
+    },
+    {
+      "name": "NDG – Linux Essentials",
+      "url": "https://www.netdevgroup.com/online/courses/open-source/linux-essentials",
+      "description": "Study shell navigation, permissions, user management and other Linux fundamentals through guided labs.",
+      "summary": "Follow an entry-level syllabus that introduces files, commands, users and software on a Linux system. Lab activities reinforce the lessons in an actual Linux environment and provide practice before moving to system administration.",
+      "price": "freemium"
+    },
+    {
+      "name": "CodeRefinery – Collaborative Distributed Version Control",
+      "url": "https://coderefinery.github.io/git-collaborative/",
+      "description": "Practice branching, reviewing changes and collaborating on Git repositories.",
+      "summary": "Follow exercises that separate a local workflow from coordination through a remote repository. Learners use contributions and reviews to see why versioning matters when several people work on the same files.",
+      "price": "free"
     }
   ]
 }

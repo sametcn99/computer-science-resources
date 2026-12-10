@@ -221,6 +221,55 @@
       "description": "Free browser playground with guided Linux, Git, Docker, Kubernetes, and Terraform tasks.",
       "summary": "AkOps Labs provides browser-based terminals and task sequences for Linux, Git, Docker, CI/CD, Kubernetes, and Terraform. Learners start with basic commands, then move through practical challenge levels and troubleshooting scenarios without setting up a lab. The ordered path is useful for beginners building day-to-day DevOps command-line skills.",
       "price": "free"
+    },
+    {
+      "name": "GitHub Skills – Hello GitHub Actions",
+      "url": "https://github.com/skills/hello-github-actions",
+      "description": "Write and run an initial workflow in a practice repository using GitHub Actions.",
+      "summary": "Add a workflow file to a practice GitHub repository and trigger it with a repository event. Inspect job output in the Actions interface to connect the YAML configuration to the steps that actually run.",
+      "price": "free"
+    },
+    {
+      "name": "GitHub Skills – Test with Actions",
+      "url": "https://github.com/skills/test-with-actions",
+      "description": "Set up continuous integration for a sample project and read the results of an automated run.",
+      "summary": "Create GitHub Actions workflows that run checks in response to repository activity. Follow a test from the workflow file to its run output and use pull request checks to see whether a change meets expectations.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Well-Architected Labs",
+      "url": "https://www.wellarchitectedlabs.com/",
+      "description": "Use hands-on AWS labs to practice monitoring, reliability, performance and cost management.",
+      "summary": "Work through architecture exercises grouped by pillars such as operational excellence, reliability and sustainability. The guides explain the design goal behind each lab and show how to evaluate a configuration. Running labs in your own AWS account can incur usage costs.",
+      "price": "free"
+    },
+    {
+      "name": "HashiCorp – Get Started with Terraform on AWS",
+      "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started",
+      "description": "Provision and modify cloud infrastructure through a sequence of Terraform CLI tutorials.",
+      "summary": "Create an AWS configuration, inspect the plan and apply and change an instance from the command line. The sequence introduces Terraform state and cleanup, with AWS account charges possible while infrastructure runs.",
+      "price": "free"
+    },
+    {
+      "name": "HashiCorp – Write Terraform Configuration",
+      "url": "https://developer.hashicorp.com/terraform/tutorials/configuration-language",
+      "description": "Practice Terraform modules, input variables, outputs and configuration expressions with examples.",
+      "summary": "Move from isolated resource declarations to configuration that can be parameterized and reused. The lessons explain the syntax in the context of concrete infrastructure changes and show what Terraform derives from each declaration.",
+      "price": "free"
+    },
+    {
+      "name": "Ansible Automation Platform Workshops",
+      "url": "https://github.com/ansible/workshops",
+      "description": "Follow hands-on Ansible workshops for reusable playbooks and system administration workflows.",
+      "summary": "Work from an inventory and tasks to structured playbooks that configure managed machines. The workshop repository provides exercise instructions and setup material for learners or instructors preparing a practice environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement a Data Warehouse with Microsoft Fabric",
+      "url": "https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/",
+      "description": "Learn to load, query and monitor a Fabric warehouse through a guided training path.",
+      "summary": "Work through modules on warehouse setup, loading data, analytical queries and operational concerns. The exercises connect transformation and storage decisions to how an analyst consumes a dataset.",
+      "price": "free"
     }
   ]
 }

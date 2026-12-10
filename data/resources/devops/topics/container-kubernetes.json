@@ -208,6 +208,62 @@
       "description": "Free CKA preparation curriculum with labs, timed mock exams, and a local Kind cluster.",
       "summary": "This repository structures Certified Kubernetes Administrator preparation into seven modules with hands-on lessons, practice tasks, and timed mock exams. Learners use a local Kind environment configured to resemble exam workflows and review solutions after attempting tasks. It suits Kubernetes users who want focused practice with cluster administration and exam pacing.",
       "price": "free"
+    },
+    {
+      "name": "GitHub Skills – Publish Docker Images",
+      "url": "https://github.com/skills/publish-docker-images",
+      "description": "Use GitHub Actions to build a Docker image and publish it to a container registry.",
+      "summary": "Follow repository exercises that connect a Docker build to an automated publishing workflow. Compare the status of the workflow with the resulting image package to see how source changes become deployable artifacts.",
+      "price": "free"
+    },
+    {
+      "name": "Docker 101 Tutorial",
+      "url": "https://www.docker.com/101-tutorial/",
+      "description": "Build, run and share a containerized application through Docker's starter tutorial.",
+      "summary": "Package a sample application as an image and run it in a container to see how the code and its environment move together. The self-paced tasks walk through local Docker commands and introduce the workflow for sharing images.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes – Learn Kubernetes Basics",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+      "description": "Deploy, explore, expose, scale and update an application through six Kubernetes tutorials.",
+      "summary": "Work with a running Kubernetes cluster and use a small application to understand deployments and services. Each step introduces one cluster operation, so newcomers can tie a command to changes in application availability.",
+      "price": "free"
+    },
+    {
+      "name": "HashiCorp – Get Started with Terraform and Docker",
+      "url": "https://developer.hashicorp.com/terraform/tutorials/docker-get-started",
+      "description": "Create, change and remove local Docker infrastructure through Terraform exercises.",
+      "summary": "Run the first Terraform planning and application cycle against a Docker container on your own machine. The setup gives infrastructure beginners a way to learn state and teardown without provisioning a cloud account.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Microservices Demo",
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "description": "Sample cloud-first application with ten microservices showcasing Kubernetes, Istio, and gRPC.",
+      "summary": "Deploy Online Boutique, a sample storefront whose services communicate over gRPC and can run on Kubernetes. The repository includes deployment manifests and guidance for exploring service mesh, observability, and cloud native operations across a realistic multi-service application.",
+      "price": "free"
+    },
+    {
+      "name": "Terraform Kubernetes Tutorials",
+      "url": "https://developer.hashicorp.com/terraform/tutorials/kubernetes",
+      "description": "Provision and manage Kubernetes clusters with Terraform on AWS, Azure, or Google Cloud.",
+      "summary": "HashiCorp's tutorials guide learners through provisioning managed Kubernetes clusters and using Terraform providers to interact with them. The hands-on sequence connects infrastructure configuration to cluster operations and shows how to manage cloud resources as reproducible code.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes for Developers (Linux Foundation)",
+      "url": "https://training.linuxfoundation.org/training/kubernetes-for-developers/",
+      "description": "Learn to containerize, host, deploy, and configure an application in a multi-node cluster.",
+      "summary": "The course focuses on the developer workflow for getting an application running in Kubernetes, from containerization through configuration and deployment. Exercises cover working with application resources in a multi-node cluster, making it useful for practicing the steps between local code and a managed workload. Enrollment is paid.",
+      "price": "paid"
+    },
+    {
+      "name": "Bank of Anthos",
+      "url": "https://github.com/GoogleCloudPlatform/bank-of-anthos",
+      "description": "Retail banking sample application showcasing Kubernetes and Google Cloud.",
+      "summary": "This sample implements a small online banking application as a set of services and deploys it on Kubernetes. Its source, manifests, and deployment instructions let learners inspect service interactions and try cloud native concerns such as configuration, scaling, and observability in a coherent project.",
+      "price": "free"
     }
   ]
 }

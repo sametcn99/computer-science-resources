@@ -305,6 +305,48 @@
       "description": "Solve functional programming problems involving lists, combinatorics, coding theory, trees and graphs.",
       "summary": "Begin by reversing or flattening a list, then try packing repeated elements into a run-length encoding. The problem collection progresses to balanced trees, graph algorithms and logic puzzles. It works well for programmers practicing recursion and pattern matching in OCaml.",
       "price": "free"
+    },
+    {
+      "name": "AtCoder Educational DP Contest",
+      "url": "https://atcoder.jp/contests/dp/tasks",
+      "description": "A curated set of dynamic programming problems progresses through classic recurrence patterns.",
+      "summary": "Learners implement solutions to tasks ranging from introductory frog jumps to knapsack, longest common subsequence and tree DP, then submit them to an online judge. The sequence suits programmers with basic coding skills who want a systematic introduction to dynamic programming.",
+      "price": "free"
+    },
+    {
+      "name": "USACO Guide Bronze Intro Problems",
+      "url": "https://usaco.guide/bronze/intro-complete",
+      "description": "A guided Bronze-level track combines algorithm explanations with selected practice problems.",
+      "summary": "Learners study beginner competitive programming topics and then solve curated problems with links to judges and solution discussions. It is designed for newcomers who want a structured route into algorithms and contest problem solving.",
+      "price": "free"
+    },
+    {
+      "name": "HackerEarth Dynamic Programming Problems",
+      "url": "https://www.hackerearth.com/practice/algorithms/dynamic-programming/introduction-to-dynamic-programming-1/practice-problems/",
+      "description": "A focused set of judge-tested problems accompanies an introduction to dynamic programming.",
+      "summary": "Learners apply recurrence relations and state-based reasoning by coding solutions to a set of progressively challenging problems. The track is for programmers who know basic data structures and want hands-on practice with dynamic programming.",
+      "price": "free"
+    },
+    {
+      "name": "HackerEarth Graph Representation Problems",
+      "url": "https://www.hackerearth.com/practice/algorithms/graphs/graph-representation/practice-problems/",
+      "description": "Practice problems reinforce graph representation and traversal fundamentals.",
+      "summary": "Learners write code for tasks that require representing graphs and reasoning about their connections, with submissions checked by an online judge. This focused set helps beginners bridge graph concepts and actual algorithm implementations.",
+      "price": "free"
+    },
+    {
+      "name": "CodeChef Array Practice",
+      "url": "https://www.codechef.com/practice/arrays",
+      "description": "A curated set of beginner problems introduces array-based algorithmic thinking.",
+      "summary": "Learners solve coding tasks involving array traversal and common operations, with problems organized for progressive practice. This track is useful for students strengthening data structure fundamentals before moving on to more advanced algorithms.",
+      "price": "freemium"
+    },
+    {
+      "name": "Sam Rose – Memory Allocation",
+      "url": "https://samwho.dev/memory-allocation/",
+      "description": "Interactively compare how allocators place, free and reuse chunks of memory.",
+      "summary": "Step through diagrams of heap allocation and explore how fragmentation and placement rules affect results. The visual examples help programmers reason about why different allocation strategies produce different layouts.",
+      "price": "free"
     }
   ]
 }

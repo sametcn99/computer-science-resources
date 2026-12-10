@@ -217,6 +217,27 @@
       "description": "Analyze partitioning, consistency and failure recovery through case studies of large distributed systems.",
       "summary": "Study how systems such as Kafka, Bigtable and HDFS divide work across machines and respond to failed nodes. The lessons and assessments ask you to defend a design under changing constraints. This paid course assumes familiarity with basic distributed systems concepts.",
       "price": "paid"
+    },
+    {
+      "name": "ByteByteGo System Design 101",
+      "url": "https://github.com/ByteByteGoHq/system-design-101",
+      "description": "Explain complex systems using visuals and simple terms while preparing for system design interviews.",
+      "summary": "This illustrated repository explains common components and architectures, from load balancers and databases to distributed services. Readers can follow the diagrams as concise lessons, then use the examples to structure system design interview discussions around scaling and tradeoffs.",
+      "price": "free"
+    },
+    {
+      "name": "Google SRE Workbook",
+      "url": "https://sre.google/workbook/table-of-contents/",
+      "description": "Practical strategies for building reliable, scalable systems using site reliability engineering.",
+      "summary": "The workbook turns SRE practices into applied chapters on service level objectives, monitoring, alerting, and incident response. Readers can work through examples and exercises for setting reliability targets and improving operational processes, then adapt the methods to production services.",
+      "price": "free"
+    },
+    {
+      "name": "Patterns of Distributed Systems",
+      "url": "https://martinfowler.com/articles/patterns-of-distributed-systems/",
+      "description": "A catalog of patterns used to build and operate distributed systems.",
+      "summary": "This evolving collection describes recurring design solutions for distributed systems, including replication, logs, leases, and consistency. Each entry explains the problem a pattern addresses and its tradeoffs, giving readers concrete concepts to apply when designing or reviewing service architectures.",
+      "price": "free"
     }
   ]
 }

@@ -172,6 +172,27 @@
       "description": "Check IPv6 address notation and practice identifying valid addresses with immediate explanations.",
       "summary": "Examine a set of candidate IPv6 addresses and identify which follows the rules for hexadecimal groups and compression. Submit an answer or reveal the reasoning behind each option. A new question lets you test the same rule against different addresses.",
       "price": "free"
+    },
+    {
+      "name": "Beej's Guide to Network Programming",
+      "url": "https://beej.us/guide/bgnet/",
+      "description": "Study C socket programming with examples of TCP, UDP, address resolution and client-server communication.",
+      "summary": "Follow small C programs that open sockets, exchange messages and handle addresses. The guide explains conventions such as network byte order and provides contrasting connection-oriented and datagram examples for learners who already know basic C.",
+      "price": "free"
+    },
+    {
+      "name": "Computer Networks – A Systems Approach",
+      "url": "https://book.systemsapproach.org/",
+      "description": "Study network design from direct links and routing to congestion control and application protocols.",
+      "summary": "Read the open sixth edition by Larry Peterson and Bruce Davie and follow how layers cooperate to deliver a network application. Diagrams, code examples and exercises connect networking mechanisms with the design problems that motivated them.",
+      "price": "free"
+    },
+    {
+      "name": "Loyola University Chicago – An Introduction to Computer Networks",
+      "url": "https://intronetworks.cs.luc.edu/",
+      "description": "Learn LANs, IP, transport protocols and congestion through an open textbook with exercises.",
+      "summary": "Peter Dordal traces communication from local links to Internet routing and reliable transport. The examples and exercises let learners work through addressing and TCP behavior while keeping the textbook available for independent study.",
+      "price": "free"
     }
   ]
 }

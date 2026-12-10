@@ -363,6 +363,286 @@
       "description": "Free 26-step course that builds a full-stack app with React, Express, Prisma, and SQL Server.",
       "summary": "This repository guides learners through 26 small steps, each leaving behind a working version of a development-log application. The project adds React, Express, Prisma, SQL Server, Tailwind, authentication, testing, and deployment incrementally, with a beginner-friendly README for each stage. It is suited to learners who want to understand a full-stack app by building it piece by piece.",
       "price": "free"
+    },
+    {
+      "name": "Flutter: Your first app",
+      "url": "https://codelabs.developers.google.com/codelabs/flutter-codelab-first",
+      "description": "Build a Flutter app in a guided Google Codelab.",
+      "summary": "This hands-on lab walks learners through setting up Flutter and building a small first app, with code checkpoints and explanations along the way. It suits developers who want to try Flutter’s cross-platform workflow before taking on a larger mobile project.",
+      "price": "free"
+    },
+    {
+      "name": "Create your first Android app",
+      "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app",
+      "description": "Create an Android app with Kotlin and Jetpack Compose.",
+      "summary": "The codelab guides learners through creating and running a simple Android application with Kotlin and Compose, introducing the project structure and UI code as they go. It is useful for beginners who want a concrete first build in Android Studio.",
+      "price": "free"
+    },
+    {
+      "name": "MDN Django tutorial",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django",
+      "description": "A project-oriented introduction to Django using Python.",
+      "summary": "The tutorial series builds a local library web application while introducing Django models, views, templates, forms, and deployment considerations. It benefits Python learners who want to understand how a full server-rendered site is assembled through incremental exercises.",
+      "price": "free"
+    },
+    {
+      "name": "MDN Express and Node.js tutorial",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs",
+      "description": "Build a local library site with Express and Node.js.",
+      "summary": "This multi-part tutorial develops a library catalog application and explains routing, database models, templates, forms, and deployment. It works well for JavaScript developers who want a guided introduction to server-side web development and the parts of a small production-style app.",
+      "price": "free"
+    },
+    {
+      "name": "MDN Your first website",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website",
+      "description": "A beginner guide to making a first website with HTML, CSS, and JavaScript.",
+      "summary": "The lessons take beginners from planning a simple site through writing page structure, styling it, adding interactivity, and publishing the result. The small, connected steps are a good fit for people who want to make a complete first web page rather than study syntax in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Godot: Your first 2D game",
+      "url": "https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html",
+      "description": "Create a complete 2D game in Godot with step-by-step guidance.",
+      "summary": "This tutorial builds a playable 2D game and introduces scenes, nodes, scripts, player movement, enemies, and a basic game loop. It is designed for newcomers to Godot who want to learn the engine by making a small game from start to finish.",
+      "price": "free"
+    },
+    {
+      "name": "Godot: Your first 3D game",
+      "url": "https://docs.godotengine.org/en/stable/getting_started/first_3d_game/index.html",
+      "description": "Create a 3D game in Godot while learning core engine concepts.",
+      "summary": "The guided project creates a simple 3D game, covering scene setup, player movement, spawning objects, collision, and a user interface. It benefits learners who already know basic programming and want a practical first look at Godot’s 3D workflow.",
+      "price": "free"
+    },
+    {
+      "name": "AWS: Build a full-stack React application",
+      "url": "https://docs.aws.amazon.com/hands-on/latest/build-react-app-amplify-graphql/build-react-app-amplify-graphql.html",
+      "description": "Build and deploy a React app with AWS Amplify and GraphQL.",
+      "summary": "The hands-on guide creates a React application, connects it to an Amplify backend and GraphQL API, and deploys it to the web. It helps frontend developers learn how cloud services fit into a working full-stack application, with each stage demonstrated in the AWS console and code.",
+      "price": "free"
+    },
+    {
+      "name": "AWS: Build a basic web application",
+      "url": "https://docs.aws.amazon.com/hands-on/latest/build-web-app-s3-lambda-api-gateway-dynamodb/build-web-app-s3-lambda-api-gateway-dynamodb.html",
+      "description": "Create a web app using S3, Lambda, API Gateway, and DynamoDB.",
+      "summary": "This tutorial assembles a serverless web application from a static frontend, API endpoint, function, and database table. It is useful for developers learning how cloud components communicate in a small deployable project, with setup steps and code examples.",
+      "price": "free"
+    },
+    {
+      "name": "Firebase Android Friendly Chat codelab",
+      "url": "https://firebase.google.com/codelabs/firebase-android",
+      "description": "Build an Android chat app integrated with Firebase.",
+      "summary": "The codelab develops a basic chat application and demonstrates connecting Android UI code to Firebase services for user and message workflows. It benefits Android developers who want a guided sample of adding backend features to a mobile app.",
+      "price": "free"
+    },
+    {
+      "name": "Get to know Firebase for web",
+      "url": "https://firebase.google.com/codelabs/firebase-get-to-know-web",
+      "description": "Build a small web app while exploring Firebase features.",
+      "summary": "The codelab introduces Firebase in a browser application through a sequence of setup and implementation steps, demonstrating how a client app can use hosted backend services. It is a useful first exercise for web developers evaluating Firebase for an interactive project.",
+      "price": "free"
+    },
+    {
+      "name": "GameMaker Tutorials",
+      "url": "https://gamemaker.io/en/tutorials",
+      "description": "Guided tutorials for creating games with GameMaker.",
+      "summary": "The tutorial library includes step-by-step game projects and lessons on GameMaker features, from getting started to building playable mechanics. It serves aspiring 2D game developers who prefer learning the editor and scripting by following practical examples.",
+      "price": "free"
+    },
+    {
+      "name": "Go: Accessing a relational database",
+      "url": "https://go.dev/doc/tutorial/database-access",
+      "description": "Build a Go application that queries a relational database.",
+      "summary": "The official tutorial creates a small Go program that connects to a database, retrieves records, and handles database operations using the standard database/sql approach. It helps Go learners move from language basics to a realistic data-backed application task.",
+      "price": "free"
+    },
+    {
+      "name": "Go: RESTful API with Gin",
+      "url": "https://go.dev/doc/tutorial/web-service-gin",
+      "description": "Create a REST API in Go using the Gin framework.",
+      "summary": "The walkthrough builds a small web service with routes and JSON responses, then expands it to handle common API operations. It suits Go developers who want a direct, guided start to HTTP service development using a popular framework.",
+      "price": "free"
+    },
+    {
+      "name": "Getting Started with Rails",
+      "url": "https://guides.rubyonrails.org/getting_started.html",
+      "description": "Build a basic web application with Ruby on Rails.",
+      "summary": "The official guide creates a small Rails application and introduces models, controllers, views, routes, and persistence in context. Beginners can follow the complete build to understand how Rails conventions connect the pieces of a server-rendered web app.",
+      "price": "free"
+    },
+    {
+      "name": "The Big Book of Small Python Projects",
+      "url": "https://inventwithpython.com/bigbookpython/",
+      "description": "A collection of small Python programs with complete source code.",
+      "summary": "The book presents many compact programs, including games, simulations, and utilities, and explains how each one works alongside runnable code. It is useful for novice Python programmers who learn well by modifying finished examples and gradually recognizing reusable patterns.",
+      "price": "free"
+    },
+    {
+      "name": "Making Games with Python & Pygame",
+      "url": "https://inventwithpython.com/pygame/",
+      "description": "Learn game programming by building projects with Pygame.",
+      "summary": "This free-to-read book teaches Pygame through complete games, explaining event handling, animation, collision, sound, and other core techniques. It benefits Python learners who want to apply programming fundamentals to playable desktop projects and can follow code examples at their own pace.",
+      "price": "free"
+    },
+    {
+      "name": "ASP.NET Core: Get started with Razor Pages",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/tutorials/razor-pages/razor-pages-start",
+      "description": "Create a web application using ASP.NET Core Razor Pages.",
+      "summary": "This tutorial builds a small Razor Pages application and introduces page handlers, data models, and the application’s request flow. It gives C# learners a guided path to a working server-rendered web app using Microsoft’s current framework.",
+      "price": "free"
+    },
+    {
+      "name": "ASP.NET Core SignalR tutorial",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/tutorials/signalr",
+      "description": "Build a real-time web app with ASP.NET Core SignalR.",
+      "summary": "The tutorial creates a simple real-time application and demonstrates hubs, server-to-client messaging, and a browser client. It is useful for developers who want to understand how to add live updates and interactive features to an ASP.NET Core site.",
+      "price": "free"
+    },
+    {
+      "name": "Unity Roll-a-Ball project",
+      "url": "https://learn.unity.com/project/roll-a-ball",
+      "description": "Build a simple 3D collecting game in Unity.",
+      "summary": "The project tutorial teaches the Unity editor and introductory C# by creating a rolling player, collectible objects, a camera, and a score display. It is a focused first exercise for learners who want to complete a playable 3D game while getting familiar with scenes and components.",
+      "price": "free"
+    },
+    {
+      "name": "React Native Learn the Basics",
+      "url": "https://reactnative.dev/docs/tutorial",
+      "description": "An interactive introduction to building interfaces with React Native.",
+      "summary": "The tutorial explains core components, styling, text input, and state while learners work through an example app. It benefits React developers who want to translate their skills into native mobile interfaces and understand the platform-specific building blocks.",
+      "price": "free"
+    },
+    {
+      "name": "Supabase Flutter user management app",
+      "url": "https://supabase.com/docs/guides/getting-started/tutorials/with-flutter",
+      "description": "Build a Flutter application with Supabase authentication and data.",
+      "summary": "The guide sets up a Flutter project and implements a small user management experience using Supabase services. It benefits Flutter developers who want a concrete full-stack mobile sample and can follow the integration steps in their own app.",
+      "price": "free"
+    },
+    {
+      "name": "Supabase Next.js user management app",
+      "url": "https://supabase.com/docs/guides/getting-started/tutorials/with-nextjs",
+      "description": "Build a Next.js application with Supabase authentication.",
+      "summary": "The tutorial creates a user management app and demonstrates connecting Next.js routes and UI to Supabase authentication and database features. It suits frontend developers who want a practical starter for adding backend functionality to a modern React framework project.",
+      "price": "free"
+    },
+    {
+      "name": "GitHub Skills – GitHub Pages",
+      "url": "https://github.com/skills/github-pages",
+      "description": "Publish a small website from a GitHub repository in a guided exercise.",
+      "summary": "Set up GitHub Pages, add starter content and watch the published site update with new commits. The exercise introduces the repository-based publishing workflow for learners who want to host a simple project page.",
+      "price": "free"
+    },
+    {
+      "name": "Carpentries – Python Testing and Continuous Integration",
+      "url": "https://carpentries-incubator.github.io/python-testing/",
+      "description": "Write pytest tests for Python functions and learn how to run them automatically.",
+      "summary": "Use small Python examples to distinguish expected results from regressions and put those expectations in tests. The lesson connects the local test run to continuous integration so research code can be checked after a change.",
+      "price": "free"
+    },
+    {
+      "name": "Carpentries – Parallel Programming in Python",
+      "url": "https://carpentries-incubator.github.io/lesson-parallel-python/",
+      "description": "Learn to divide Python computations into concurrent tasks and compare their runtime.",
+      "summary": "Start with a workload that can be split into smaller jobs and explore where parallel execution helps. The examples help Python users connect the organization of a program to the cost of running it across several processors.",
+      "price": "free"
+    },
+    {
+      "name": "Hands-On Programming with R",
+      "url": "https://rstudio-education.github.io/hopr/",
+      "description": "Learn to code in R through examples involving dice, playing cards and a slot machine simulation.",
+      "summary": "Build small simulations that introduce vectors, functions, environments and control flow. The examples give newcomers a way to check their reasoning by running the code and comparing observed results with expectations.",
+      "price": "free"
+    },
+    {
+      "name": "TensorFlow – Classify Images of Clothing",
+      "url": "https://www.tensorflow.org/tutorials/keras/classification",
+      "description": "Train and evaluate a Keras classifier on Fashion-MNIST images in a guided notebook.",
+      "summary": "Load small grayscale images, prepare their pixel values and fit a neural network to predict clothing classes. The tutorial plots predictions and compares confidence with correct labels, giving newcomers a concrete example of a classification workflow.",
+      "price": "free"
+    },
+    {
+      "name": "CodeRefinery – Automated Testing",
+      "url": "https://coderefinery.github.io/testing/",
+      "description": "Add executable checks to a project and practice running them locally and in continuous integration.",
+      "summary": "Start with small functions, then learn to write tests that protect working behavior when code changes. Examples show how to organize a test suite and give collaborators a consistent way to run it after a commit.",
+      "price": "free"
+    },
+    {
+      "name": "CodeRefinery – Reproducible Research",
+      "url": "https://coderefinery.github.io/reproducible-research/",
+      "description": "Record the code, software environment and execution steps needed to rerun a computational study.",
+      "summary": "Use concrete examples to explore where computational results stop being reproducible, then try workflows that document dependencies and steps. The material links package managers, containers and version control to sharing a result.",
+      "price": "free"
+    },
+    {
+      "name": "CodeRefinery – Jupyter Notebooks",
+      "url": "https://coderefinery.github.io/jupyter/",
+      "description": "Use notebooks for exploratory computing and practice making their results reproducible.",
+      "summary": "Follow activities that combine code cells, narrative and visual output in one document. The lesson discusses execution order and reuse, helping learners make notebooks that other people can run and understand.",
+      "price": "free"
+    },
+    {
+      "name": "CodeRefinery – Modular Code Development",
+      "url": "https://coderefinery.github.io/modular-type-along/",
+      "description": "Refactor a notebook example into smaller pieces of code that can be reused and tested.",
+      "summary": "Work from an example that mixes logic and results, then identify repeated steps and separate them into functions. The exercise shows how modular code can preserve a working analysis while making later changes easier.",
+      "price": "free"
+    },
+    {
+      "name": "Data Carpentry – Data Analysis and Visualization in Python for Ecologists",
+      "url": "https://datacarpentry.github.io/python-ecology-lesson/",
+      "description": "Explore ecological survey data with pandas, joins, aggregation and plots through hands-on exercises.",
+      "summary": "Work with field data containing observations and species information, select and combine records, then use summaries and plots to inspect patterns. The example ties Python code to questions about a dataset rather than presenting methods as isolated commands.",
+      "price": "free"
+    },
+    {
+      "name": "Data Carpentry – Data Analysis and Visualization in R for Ecologists",
+      "url": "https://datacarpentry.github.io/R-ecology-lesson/",
+      "description": "Analyze ecological survey data in R with tidy tables, grouping, joins and ggplot2.",
+      "summary": "Follow a set of activities that takes downloaded research data through organization and analysis to visual summaries. The course is aimed at learners who want to use R to develop a repeatable workflow for field or laboratory data.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft – IoT for Beginners",
+      "url": "https://github.com/microsoft/IoT-For-Beginners",
+      "description": "Build projects with sensors, edge devices and cloud services in a project-based IoT curriculum.",
+      "summary": "Work through lessons that connect readings from sensors to decisions made on a device or in a cloud service. The projects introduce real hardware and simulated alternatives and help learners separate data collection, messaging and actions.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Database From Scratch in Go",
+      "url": "https://build-your-own.org/database/",
+      "description": "Implement a small database with Go, from B+ trees to durable storage and relational queries.",
+      "summary": "Start with a data structure that can search and update keys, then add disk pages, durable commits and transactions. The book gives systems programmers a way to study the layers of a database by writing each layer in turn.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Redis with C/C++",
+      "url": "https://build-your-own.org/redis/",
+      "description": "Create a networked key-value server through exercises on sockets, event loops and data structures.",
+      "summary": "Build a request-response server and progress from a basic key store to concurrency, expiration and sorted sets. The free web text and source code help C or C++ learners connect networking choices with service behavior.",
+      "price": "free"
+    },
+    {
+      "name": "From Source Code to Machine Code",
+      "url": "https://build-your-own.org/compiler/",
+      "description": "Build a compiler for a small typed language and produce executable x64 programs.",
+      "summary": "Follow the stages that turn source text into a program, including interpretation, bytecode and native machine code. The book connects language semantics to actual instruction sequences through a small, complete implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Writing an OS in Rust",
+      "url": "https://os.phil-opp.com/",
+      "description": "Walk through creating a small operating system kernel in Rust from a freestanding executable.",
+      "summary": "Follow tutorials on booting a kernel, showing output, handling interrupts and managing memory. Each article supplies code so readers can reproduce the current stage and see how a system grows from simple components.",
+      "price": "free"
+    },
+    {
+      "name": "Coding Challenges",
+      "url": "https://codingchallenges.fyi/challenges/intro/",
+      "description": "Build programming projects from detailed coding challenge specifications.",
+      "summary": "The site presents implementation challenges such as building a command-line tool or a small network protocol, with specifications that help turn ideas into working programs. Developers implement each project in their preferred language and can compare their approach with published walkthroughs. The core challenges are available without charge.",
+      "price": "freemium"
     }
   ]
 }

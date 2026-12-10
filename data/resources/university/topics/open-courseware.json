@@ -684,6 +684,272 @@
       "description": "Systems programming homework on C, UTF-8, logic gates, RISC-V, and deques.",
       "summary": "Work through a sequence of systems assignments covering C, UTF-8 strings, logic gates and RISC-V. The setup guides and homework build toward implementing data structures and a small compiler, connecting low-level representations to higher-level programs.",
       "price": "free"
+    },
+    {
+      "name": "Princeton COS 316 Principles of Computer System Design",
+      "url": "https://www.cs.princeton.edu/courses/archive/spring26/cos316/lectures.html",
+      "description": "Princeton course lectures on operating systems, networks, and system design.",
+      "summary": "This Princeton course publishes lecture slides and readings covering operating systems, networking, storage, and distributed systems. Its schedule links to downloadable PDFs and presentation files, giving independent learners a structured path through practical system design topics.",
+      "price": "free"
+    },
+    {
+      "name": "Princeton COS 518 Advanced Computer Systems",
+      "url": "https://www.cs.princeton.edu/courses/archive/spring19/cos518/",
+      "description": "Advanced systems course focused on research papers, design, and implementation.",
+      "summary": "The course introduces computer systems research through classic and current papers, lectures, and system building exercises. Public materials include course notes and assignments on systems architecture, distributed services, and performance evaluation.",
+      "price": "free"
+    },
+    {
+      "name": "Princeton COS 516 Automated Reasoning about Software",
+      "url": "https://www.cs.princeton.edu/courses/archive/fall24/cos516/",
+      "description": "Course materials on automated reasoning and formal methods for software.",
+      "summary": "This course studies techniques for proving properties of software with automated reasoning tools. Its public page provides lecture resources and assignments that connect logic, program analysis, and verification practice.",
+      "price": "free"
+    },
+    {
+      "name": "Princeton COS 240 Reasoning About Computation",
+      "url": "https://www.cs.princeton.edu/courses/archive/fall24/cos240/",
+      "description": "Princeton course on the mathematical and logical foundations of computation.",
+      "summary": "COS 240 develops formal reasoning skills for computer science, including logic, proofs, and models of computation. The archived course site provides structured class resources for learners interested in the foundations behind algorithms and software correctness.",
+      "price": "free"
+    },
+    {
+      "name": "Brown CSCI 0300 Fundamentals of Computer Systems",
+      "url": "https://cs.brown.edu/courses/csci0300/s25/",
+      "description": "Hands-on systems course covering machine organization, operating systems, and concurrency.",
+      "summary": "Brown's CSCI 0300 combines lectures, labs, and programming projects to teach how computers work from machine organization through operating system abstractions. Public course materials cover C/C++, performance, isolation, virtualization, concurrency, and introductory distributed systems.",
+      "price": "free"
+    },
+    {
+      "name": "Brown CSCI 1380 Distributed Computer Systems",
+      "url": "https://cs.brown.edu/courses/csci1380/",
+      "description": "Course on distributed systems concepts, architectures, and implementation.",
+      "summary": "CSCI 1380 explores how networked computers coordinate and provide reliable services. Its course resources cover distributed algorithms, consistency, fault tolerance, and the design of real systems, supported by a laboratory component.",
+      "price": "free"
+    },
+    {
+      "name": "Brown CSCI 1570 Design and Analysis of Algorithms",
+      "url": "https://csci1570.github.io/",
+      "description": "Algorithms course with public lecture notes and problem-solving materials.",
+      "summary": "This course develops methods for designing and analyzing algorithms, with emphasis on proof and efficiency. The site offers course materials for topics such as graph algorithms, divide and conquer, dynamic programming, and complexity analysis.",
+      "price": "free"
+    },
+    {
+      "name": "Brown CSCI 1730 Design and Implementation of Programming Languages",
+      "url": "https://cs.brown.edu/courses/csci1730/2026/",
+      "description": "Programming languages course on language design, semantics, and interpreters.",
+      "summary": "This course examines how programming languages are designed and implemented. Its public materials include lectures and assignments on language semantics, interpreters, type systems, and implementation trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "UT Austin CS 439 Principles of Computer Systems",
+      "url": "https://www.cs.utexas.edu/~dahlin/Classes/439/index.html",
+      "description": "Systems course linking low-level software abstractions to computer hardware.",
+      "summary": "CS 439 teaches the structure of computer systems through operating system concepts and their relationship to hardware. The public site provides a lecture schedule, notes, readings, and exercises on processes, threads, synchronization, memory, storage, and distributed systems.",
+      "price": "free"
+    },
+    {
+      "name": "UT Austin CS 380L Advanced Operating Systems",
+      "url": "https://www.cs.utexas.edu/~witchel/S25-380L/index.html",
+      "description": "Advanced operating systems course with research readings and system projects.",
+      "summary": "This graduate course surveys classic and current operating systems research. Public materials address OS design, virtual memory, virtualization, concurrency, file systems, cloud systems, and security, alongside assignments and a system evaluation project.",
+      "price": "free"
+    },
+    {
+      "name": "University of Washington CSE 331 Software Design and Implementation",
+      "url": "https://courses.cs.washington.edu/courses/cse331/25sp/",
+      "description": "Software engineering course on design, testing, and reliable implementation.",
+      "summary": "CSE 331 teaches practical software design through lectures and programming assignments. Public materials cover specifications, abstraction, testing, object-oriented design, and techniques for building maintainable software.",
+      "price": "free"
+    },
+    {
+      "name": "Wisconsin CS 537 Operating Systems Lecture Notes",
+      "url": "https://pages.cs.wisc.edu/~bart/537/lecturenotes/index.html",
+      "description": "University of Wisconsin lecture notes for an operating systems course.",
+      "summary": "These lecture notes organize core operating systems material into concise topic sections. They cover processes, threads, concurrency, memory management, file systems, storage, and crash recovery, with diagrams and explanations suitable for self-study.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell CS 4410 Operating Systems",
+      "url": "https://www.cs.cornell.edu/courses/cs4410/2026su/",
+      "description": "Operating systems course with public notes, assignments, and systems projects.",
+      "summary": "Cornell CS 4410 covers systems programming and introductory operating system design and implementation. Its public course site provides lectures and assignments on processes, concurrency, memory, file systems, and kernel mechanisms.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell CS 6110 Advanced Programming Languages",
+      "url": "https://www.cs.cornell.edu/courses/cs6110/2025sp/",
+      "description": "Advanced programming languages course with formal models and research materials.",
+      "summary": "CS 6110 explores advanced programming language concepts through formal models and selected research topics. The public course page provides lecture resources and assignments for studying semantics, types, and language design.",
+      "price": "free"
+    },
+    {
+      "name": "UIUC CS 425 Distributed Systems",
+      "url": "https://courses.grainger.illinois.edu/cs425/fa2025/",
+      "description": "Distributed systems course covering design principles and real-world systems.",
+      "summary": "CS 425 introduces distributed computing through lectures, readings, and programming assignments. Public resources cover communication, time and ordering, replication, consistency, fault tolerance, and the design of scalable services.",
+      "price": "free"
+    },
+    {
+      "name": "UIUC CS 433 Computer System Organization",
+      "url": "https://courses.grainger.illinois.edu/cs433/sp2025/",
+      "description": "Computer architecture course on processor organization and system design.",
+      "summary": "This course introduces the organization of computer systems, from instruction sets through processor implementation. Public course resources provide lecture materials and exercises on datapaths, pipelining, memory hierarchy, and performance.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS 242 Programming Languages",
+      "url": "https://web.stanford.edu/class/cs242/",
+      "description": "Course resources on programming language concepts and implementation.",
+      "summary": "CS 242 surveys programming language paradigms and the principles behind their design. The public course site includes lecture materials and assignments that examine language semantics, types, functional programming, and implementation choices.",
+      "price": "free"
+    },
+    {
+      "name": "University of Waterloo CS 348 Introduction to Database Systems",
+      "url": "https://cs.uwaterloo.ca/~smaiyya/cs348/",
+      "description": "Database systems course with public slides and exercises.",
+      "summary": "This course introduces database management systems and their use in applications. The current public site provides lecture material and exercises on relational models, SQL, query processing, transactions, and database design.",
+      "price": "free"
+    },
+    {
+      "name": "University of Waterloo CS 442 Principles of Programming Languages",
+      "url": "https://student.cs.uwaterloo.ca/~cs442/",
+      "description": "Programming languages course with public lecture and assignment materials.",
+      "summary": "CS 442 explores programming language design and implementation, including language paradigms and formal properties. The public site offers course notes and assignments for topics such as semantics, types, functional programming, and interpreters.",
+      "price": "free"
+    },
+    {
+      "name": "University of Waterloo CS 343 Concurrent and Parallel Programming",
+      "url": "https://www.student.cs.uwaterloo.ca/~cs343/W26/",
+      "description": "Course on concurrency, parallel programming, and synchronization.",
+      "summary": "CS 343 teaches concurrent and parallel programming through lectures and programming exercises. The materials address threads, synchronization, monitors, mutual exclusion, and techniques for structuring parallel programs.",
+      "price": "free"
+    },
+    {
+      "name": "University of Toronto CSC110 Foundations of Computer Science",
+      "url": "https://www.teach.cs.toronto.edu/~csc110y/fall/notes/index.html",
+      "description": "Open course notes covering programming foundations, logic, and proof.",
+      "summary": "These course notes introduce programming with Python and the mathematical foundations used in computer science. Chapters cover functions, data representation, propositional and predicate logic, specifications, testing, and proofs of correctness.",
+      "price": "free"
+    },
+    {
+      "name": "University of Toronto CSC369 Operating Systems",
+      "url": "https://mcs.utm.utoronto.ca/~369/",
+      "description": "Operating systems course materials with public notes and programming work.",
+      "summary": "CSC369 covers operating system abstractions and implementation, including processes, threads, synchronization, memory, and file systems. The public course site provides a structured syllabus and learning materials for systems programming and performance evaluation.",
+      "price": "free"
+    },
+    {
+      "name": "University of Maryland CMSC 412 Operating Systems",
+      "url": "https://www.cs.umd.edu/class/fall2023/cmsc412/",
+      "description": "Project-oriented operating systems course with kernel implementation materials.",
+      "summary": "CMSC 412 teaches operating system concepts through a substantial kernel programming project. Public materials cover processes, pipes, signals, semaphores, scheduling, memory paging, and file systems, with course organization and assignment guidance.",
+      "price": "free"
+    },
+    {
+      "name": "University of Maryland CMSC 430 Introduction to Compilers",
+      "url": "https://www.cs.umd.edu/class/fall2025/cmsc430/",
+      "description": "Compiler construction course with public lecture notes and programming assignments.",
+      "summary": "CMSC 430 teaches compiler construction by guiding students through a sequence of language implementation stages. Public materials include notes and assignments on parsing, type checking, intermediate languages, and code generation.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-210 Parallel and Sequential Data Structures and Algorithms",
+      "url": "https://www.cs.cmu.edu/~15210/",
+      "description": "Course on parallel algorithms, data structures, and work-span analysis.",
+      "summary": "CMU 15-210 teaches algorithmic thinking for both parallel and sequential computation. Public materials include lecture notes and assignments on sequence and tree structures, parallel primitives, work-span analysis, and algorithm design.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-414 Bug Catching: Automated Program Verification and Testing",
+      "url": "https://www.cs.cmu.edu/~15414/",
+      "description": "Formal verification course on program specifications, testing, and proof tools.",
+      "summary": "This course introduces formal methods for finding and preventing software errors. Public lectures and assignments cover specifications, program verification, automated reasoning, and testing techniques applied to small programs and systems.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-251 Great Ideas in Theoretical Computer Science",
+      "url": "https://www.cs.cmu.edu/~15251/",
+      "description": "Theory course on logic, algorithms, automata, and computational complexity.",
+      "summary": "15-251 introduces core ideas in theoretical computer science through proof-focused lectures and problem sets. Public resources explore logic, computability, automata, algorithms, and complexity, building mathematical tools for reasoning about computation.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-440 Distributed Systems",
+      "url": "https://www.andrew.cmu.edu/course/15-440/",
+      "description": "Distributed systems course on communication, coordination, and reliability.",
+      "summary": "CMU 15-440 studies how distributed services coordinate across unreliable networks and machines. The public course site provides lecture resources and programming projects on communication, synchronization, replication, and fault tolerance.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard CS 152 Programming Languages",
+      "url": "https://groups.seas.harvard.edu/courses/cs152/2023sp/schedule.html",
+      "description": "Programming languages course with public notes, exercises, and assignments.",
+      "summary": "Harvard CS 152 introduces the theory, design, and implementation of programming languages. The public schedule links lecture notes, practice problems, and assignments on operational semantics, lambda calculus, type systems, logic programming, and language implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Cambridge Databases",
+      "url": "https://www.cl.cam.ac.uk/teaching/2627/Databases/",
+      "description": "Cambridge course materials on data modeling, SQL, and database trade-offs.",
+      "summary": "This course introduces database systems from an application designer's perspective. The public page provides a syllabus and lecture materials on relational, document, and graph data models, SQL, transactions, normalization, and choosing systems for different workloads.",
+      "price": "free"
+    },
+    {
+      "name": "Cambridge Operating Systems",
+      "url": "https://www.cl.cam.ac.uk/teaching/2627/OpSystems/materials/",
+      "description": "Operating systems slides and examples from the University of Cambridge.",
+      "summary": "The course materials introduce operating system structure and core resource management tasks. Public lecture slides and example sheets cover protection, processes, scheduling, memory, paging, I/O, storage, and Unix systems.",
+      "price": "free"
+    },
+    {
+      "name": "Cambridge Concurrent and Distributed Systems",
+      "url": "https://www.cl.cam.ac.uk/teaching/2627/ConcDisSys/",
+      "description": "Course on shared-memory concurrency and distributed computing models.",
+      "summary": "This course studies concurrency in shared-memory programs and distributed systems built around message passing. Its public syllabus and course materials cover coordination, synchronization, and the additional difficulty of partial failures in distributed environments.",
+      "price": "free"
+    },
+    {
+      "name": "Northeastern CS 5600 Computer Systems",
+      "url": "https://course.ccs.neu.edu/cs5600f21/",
+      "description": "Computer systems course covering operating systems and distributed systems.",
+      "summary": "CS 5600 surveys computer systems with emphasis on operating system structure and implementation. Public materials cover hardware, memory, device management, file systems, concurrency, interprocess communication, resource allocation, and distributed systems through programming exercises.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell CS 4780 – Machine Learning for Intelligent Systems",
+      "url": "https://www.cs.cornell.edu/courses/cs4780/2018fa/",
+      "description": "Use Cornell lectures and programming assignments to study statistical models, trees and kernel methods.",
+      "summary": "Follow course topics ranging from nearest-neighbor classification to more advanced learning methods. Lecture materials and practical work connect the mathematics to decisions about how to represent data and evaluate predictions.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 10-708 – Probabilistic Graphical Models",
+      "url": "https://www.cs.cmu.edu/~epxing/Class/10708-20/",
+      "description": "Study inference, learning and graphical representations of probability with lectures and homework.",
+      "summary": "Read lecture materials on models that express conditional dependencies and methods for making predictions with them. Homework and project guidance support learners with a background in probability and machine learning.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell CS 3110 – OCaml Programming",
+      "url": "https://cs3110.github.io/textbook/cover.html",
+      "description": "Study functional programming, data structures and semantics using Cornell's open OCaml textbook.",
+      "summary": "Work through examples and exercises on pattern matching, modules, trees, evaluation and program correctness. The material combines formal reasoning with software engineering practices so readers can apply both while implementing data structures.",
+      "price": "free"
+    },
+    {
+      "name": "Distributed Systems Class Materials",
+      "url": "https://github.com/aphyr/distsys-class",
+      "description": "Class materials for a distributed systems lecture series.",
+      "summary": "These course materials introduce distributed systems through lectures and practical assignments about concurrency, consistency, and failure. Learners can follow the sequence and implement or analyze systems concepts, building a stronger foundation for architecture discussions and reliability work.",
+      "price": "free"
+    },
+    {
+      "name": "University of Maryland CMSC 417 Computer Networks",
+      "url": "https://www.cs.umd.edu/class/fall2024/cmsc417/",
+      "description": "Computer networks course with lecture resources on protocols and network design.",
+      "summary": "CMSC 417 examines the architecture and protocols that make computer networks work. Its public course page provides lectures and assignments covering routing, transport, congestion control, and network applications.",
+      "price": "free"
     }
   ]
 }
