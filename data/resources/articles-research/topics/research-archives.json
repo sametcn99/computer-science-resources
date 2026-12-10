@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 10,
+  "name": "Research Archives",
+  "searchTitle": "Computer Science Research Archives & Proceedings",
+  "description": "Find computer science papers in open repositories, conference proceedings and institutional publication archives.",
+  "resources": [
+    {
+      "name": "Eurographics Digital Library",
+      "url": "https://diglib.eg.org/",
+      "description": "Browse computer graphics research from Eurographics conferences, workshops and journals.",
+      "summary": "Search by event, community or keyword for work on rendering, geometry and visualization. Where open files are available the library hosts them directly. Some collections limit access to individual texts.",
+      "price": "freemium"
+    },
+    {
+      "name": "arXiv – Computer Science",
+      "url": "https://arxiv.org/list/cs/recent",
+      "description": "Browse openly available computer science preprints by subject and submission date.",
+      "summary": "The computer science index links to full-text preprints across computing research, including algorithms, software engineering and machine learning. Subject filters make it useful for scanning recent work. Check each record for its version and publication status because submissions can precede peer review.",
+      "price": "free"
+    },
+    {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/",
+      "description": "Read papers from computational linguistics journals, conferences and workshops in an open archive.",
+      "summary": "Browse proceedings for ACL, EMNLP, NAACL and other venues or look up an author, title or subject. Paper records link to full text and citation details, making the archive useful for following research across several years.",
+      "price": "free"
+    },
+    {
+      "name": "Proceedings of Machine Learning Research",
+      "url": "https://proceedings.mlr.press/",
+      "description": "Access full-text machine learning conference and workshop papers by volume.",
+      "summary": "Volumes organize accepted papers by event and year, with abstracts and downloadable articles for each entry. The archive makes it easy to compare methods across meetings such as ICML and AISTATS and to trace how a technique developed.",
+      "price": "free"
+    },
+    {
+      "name": "NeurIPS Proceedings",
+      "url": "https://papers.nips.cc/",
+      "description": "Browse accepted NeurIPS papers and datasets-and-benchmarks contributions by year.",
+      "summary": "Read abstracts and full papers on topics such as optimization, representation learning and evaluating machine learning systems. Year-based proceedings help researchers find a known paper or compare related work from the same conference.",
+      "price": "free"
+    },
+    {
+      "name": "Computer Vision Foundation Open Access",
+      "url": "https://openaccess.thecvf.com/menu",
+      "description": "Read open conference papers on vision, imagery and related machine learning methods.",
+      "summary": "The foundation hosts full-text proceedings for meetings such as CVPR, ICCV and WACV. Conference and workshop indexes make it easy to find papers, read their experimental sections and follow links to any supplemental material the authors provided.",
+      "price": "free"
+    },
+    {
+      "name": "USENIX Papers",
+      "url": "https://www.usenix.org/publications/proceedings",
+      "description": "Discover public papers on computing systems, storage, infrastructure and security research.",
+      "summary": "Filter or browse the paper collection from USENIX events to find studies of operating systems, distributed services and storage. Many records include a PDF and identify the venue and year so readers can connect conclusions to their research context.",
+      "price": "free"
+    },
+    {
+      "name": "Proceedings of the VLDB Endowment",
+      "url": "https://www.vldb.org/pvldb/volumes/",
+      "description": "Read research papers on databases, data management, query processing and storage.",
+      "summary": "The volume archive groups peer-reviewed PVLDB papers with links to their full text. Database students and engineers can compare different approaches to query optimization, transactions and handling large datasets across issues.",
+      "price": "free"
+    },
+    {
+      "name": "Dagstuhl – Leibniz International Proceedings in Informatics",
+      "url": "https://drops.dagstuhl.de/entities/series/LIPIcs",
+      "description": "Browse open-access computing conference proceedings from the LIPIcs series.",
+      "summary": "Each volume collects complete papers and citation information from a named conference. Readers can explore fields such as algorithms, logic and programming languages or locate a contribution by following its series record.",
+      "price": "free"
+    },
+    {
+      "name": "CORE",
+      "url": "https://core.ac.uk/",
+      "description": "Search open-access research papers collected from repositories and journals worldwide.",
+      "summary": "Enter a title or topic to find scholarly works and inspect links to underlying repositories or free full text. It is useful for locating public copies of papers and exploring literature across disciplines relevant to computing.",
+      "price": "free"
+    },
+    {
+      "name": "HAL Open Science",
+      "url": "https://hal.science/",
+      "description": "Browse research articles and preprints in an institutional open archive.",
+      "summary": "Use subject and publication-type filters to find computing publications alongside work from related disciplines. Records give citation details and link to deposited files or publisher pages, making it useful for finding open versions where available.",
+      "price": "free"
+    },
+    {
+      "name": "MIT Open Access Articles",
+      "url": "https://dspace.mit.edu/communities/1c9595f0-b35f-4077-adec-796247a2fb2f",
+      "description": "Read open scholarly articles from MIT researchers through the university repository.",
+      "summary": "Search the institutional collection for full-text papers and accepted manuscripts across fields, including computer science and engineering. Each record identifies the source publication and provides downloadable files when available.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Research Publications",
+      "url": "https://www.microsoft.com/en-us/research/publications/",
+      "description": "Browse written research from Microsoft teams in computing, systems and machine learning.",
+      "summary": "Search or filter publications by research area to find manuscripts, conference papers and reports. Entries often connect papers to projects or authors and link to open copies or the original venue, so external availability can vary.",
+      "price": "free"
+    },
+    {
+      "name": "Google Research Publications",
+      "url": "https://research.google/pubs/",
+      "description": "Explore papers and technical reports from Google Research across computer science.",
+      "summary": "The publication index can be filtered by research area or searched by title. It helps readers browse work on methods and real computing systems and follow records to PDFs, public preprints or the venue that published them.",
+      "price": "free"
+    },
+    {
+      "name": "IBM Research Publications",
+      "url": "https://research.ibm.com/publications",
+      "description": "Browse IBM Research papers on computing systems, software, AI and related fields.",
+      "summary": "Search or filter the collection to find articles from different research labs and years. Records summarize each work and link to the original publication, with open full text available for many items.",
+      "price": "free"
+    },
+    {
+      "name": "Amazon Science Publications",
+      "url": "https://www.amazon.science/publications",
+      "description": "Discover papers from Amazon researchers in machine learning, systems and applied science.",
+      "summary": "Browse by research area or use search to find papers on topics such as retrieval, optimization and robotics. Each listing gives context about a publication and usually points to the venue or an accessible manuscript.",
+      "price": "free"
+    },
+    {
+      "name": "Apple Machine Learning Research Publications",
+      "url": "https://machinelearning.apple.com/research/",
+      "description": "Read research articles from Apple on machine learning and its applications.",
+      "summary": "Browse written papers covering topics such as speech, vision, personalization and model efficiency. Entries include publication credits and links to the original research, making it easy to follow a topic across multiple projects.",
+      "price": "free"
+    },
+    {
+      "name": "Google DeepMind Publications",
+      "url": "https://deepmind.google/research/publications/",
+      "description": "Explore papers and reports by Google DeepMind researchers.",
+      "summary": "Filter the public catalog by research area or look up a paper by title. Entries lead to full-text papers or venue pages and cover methods and evaluations across machine learning and computing.",
+      "price": "free"
+    },
+    {
+      "name": "Princeton Computer Science Technical Reports",
+      "url": "https://www.cs.princeton.edu/research/techreps",
+      "description": "Find Princeton research reports in a public departmental archive.",
+      "summary": "The collection lists technical reports by number and year on areas such as theory, programming languages and systems. Reports often include a downloadable manuscript that can provide detail beyond the eventual conference publication.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley EECS Technical Reports",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/",
+      "description": "Read technical reports and theses from Berkeley's electrical engineering and computer science departments.",
+      "summary": "Browse by year or search report titles and authors for primary material on networking, systems, theory and software. Individual entries provide abstracts and full-text files where archived, making the collection useful for historical and current research.",
+      "price": "free"
+    },
+    {
+      "name": "ISCA Archive",
+      "url": "https://www.isca-archive.org/",
+      "description": "Read written proceedings from research meetings on speech and language.",
+      "summary": "Use conference indexes and a paper search to explore Interspeech and related workshops. Records link to public PDFs and bibliographic details for topics such as speech synthesis, speech recognition and spoken interaction.",
+      "price": "free"
+    },
+    {
+      "name": "IJCAI Proceedings",
+      "url": "https://ijcai.org/all_proceedings/",
+      "description": "Find full-text papers from the International Joint Conference on Artificial Intelligence.",
+      "summary": "The year-by-year proceedings give access to research on reasoning, search, machine learning and multi-agent systems. Readers can browse a conference and open individual articles with citation details.",
+      "price": "free"
+    },
+    {
+      "name": "AAAI Conference Proceedings",
+      "url": "https://ojs.aaai.org/index.php/AAAI/issue/archive",
+      "description": "Browse published AI papers by conference volume and track.",
+      "summary": "Use the issue archive to find full-text research from the annual AAAI conference, including papers on learning, planning and reasoning. Entries show the authors and downloads for follow-up reading and citation.",
+      "price": "free"
+    },
+    {
+      "name": "NDSS Papers Archive",
+      "url": "https://www.ndss-symposium.org/ndss-paper/",
+      "description": "Browse peer-reviewed research on networked systems security with public text downloads.",
+      "summary": "Use the symposium archive to find papers and related bibliographic details by topic or event. The collection supports research reading on network defenses, privacy and measurement in computing systems.",
+      "price": "free"
+    },
+    {
+      "name": "EPFL Infoscience",
+      "url": "https://infoscience.epfl.ch/home",
+      "description": "Search EPFL research publications, theses and technical reports in an institutional repository.",
+      "summary": "The archive collects work from engineering and science labs, including computing and communication systems. Records identify publication versions and provide public downloads when the authors or publishers permit sharing.",
+      "price": "free"
+    },
+    {
+      "name": "ETH Zurich Research Collection",
+      "url": "https://www.research-collection.ethz.ch/",
+      "description": "Explore papers, dissertations and institutional publications from ETH Zurich.",
+      "summary": "Search by author or keyword and narrow results to publications related to computer science. Records supply bibliographic data and often link to deposited full text, which is helpful when looking beyond publisher indexes.",
+      "price": "free"
+    },
+    {
+      "name": "NVIDIA Research Publications",
+      "url": "https://research.nvidia.com/publications",
+      "description": "Browse written research from NVIDIA labs on computing, graphics, robotics and AI.",
+      "summary": "Search the publication list or browse research areas to find papers with author and venue details. Records often link to public manuscripts or project pages where readers can examine the research methods and results.",
+      "price": "free"
+    }
+  ]
+}

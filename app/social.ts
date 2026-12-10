@@ -40,7 +40,7 @@ for (const [path, { collection: c, page }] of pages) {
   let badge = c.topic ? 'Topic' : 'Collection'
   if (home) {
     label = 'All resources'
-    description = 'Coding practice, open courses, interview prep and hands-on labs.'
+    description = 'Coding practice, open courses, hands-on labs and research papers.'
     footer += ' / ' + categories.length + ' categories'
   }
   if (c.price) {

@@ -154,7 +154,7 @@ function add(collection: Collection) {
 add({
   base: '/',
   title: 'All resources',
-  description: `Explore ${all.length} computer science resources for coding practice, online courses, interview preparation, cybersecurity labs and hands-on projects.`,
+  description: `Explore ${all.length} computer science resources, including coding exercises, courses, labs, interview prep, technical articles and research papers.`,
   rows: all
 })
 add({

@@ -40,7 +40,8 @@ const glyphs: Record<string, string> = {
   security: 'M16 2 4 7v7q0 10 12 16 12-6 12-16V7z M10 15l4 4 8-8',
   games: 'M10 7h12q6 0 8 15t-10-1h-8Q0 37 2 22T10 7Z M7 14h6 M10 11v6 M21 16h.2 M25 12h.2',
   university: 'M2 10l14-8 14 8z M6 14v10 M13 14v10 M19 14v10 M26 14v10 M2 29h28',
-  'practice-projects': 'M2 6h11l3 4h14v17H2z M12 15l-4 4 4 4 M20 15l4 4-4 4'
+  'practice-projects': 'M2 6h11l3 4h14v17H2z M12 15l-4 4 4 4 M20 15l4 4-4 4',
+  'articles-research': 'M5 3h22v26H5z M10 9h12 M10 15h12 M10 21h7'
 }
 const colors: Record<string, string> = {
   interactive: '#89d9ff',
@@ -51,7 +52,8 @@ const colors: Record<string, string> = {
   security: '#ff969e',
   games: '#f7a4d7',
   university: '#ffda80',
-  'practice-projects': '#a8defa'
+  'practice-projects': '#a8defa',
+  'articles-research': '#c6e7a2'
 }
 function svg(
   width: number,

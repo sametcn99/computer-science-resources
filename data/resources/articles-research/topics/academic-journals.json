@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 20,
+  "name": "Academic Journals",
+  "searchTitle": "Peer-Reviewed Computer Science Journals",
+  "description": "Browse full-text research and journal issues on programming, algorithms, AI, data and computer systems.",
+  "resources": [
+    {
+      "name": "Logical Methods in Computer Science",
+      "url": "https://lmcs.episciences.org/",
+      "description": "Read open papers on logic, formal methods and the foundations of computing.",
+      "summary": "The journal publishes peer-reviewed articles across mathematical logic and computer science, including program semantics and verification. Its browse and search views lead to full-text papers and the history of recent publications.",
+      "price": "free"
+    },
+    {
+      "name": "IEICE Transactions on Information and Systems",
+      "url": "https://www.jstage.jst.go.jp/browse/transinf",
+      "description": "Browse computing and information-systems research in the journal's J-STAGE archive.",
+      "summary": "Editions cover areas such as information processing, software systems and signal analysis. Readers can navigate issues and inspect abstracts and paper records, with full-text access indicated per article.",
+      "price": "freemium"
+    },
+    {
+      "name": "Journal of Information Processing",
+      "url": "https://www.jstage.jst.go.jp/browse/ipsjjip",
+      "description": "Read articles from the Information Processing Society of Japan's English-language journal.",
+      "summary": "Browse J-STAGE volumes for research on software, networks, computation and information systems. Records provide abstracts and accessible article text, making them useful for following research outside the most widely indexed venues.",
+      "price": "free"
+    },
+    {
+      "name": "Informatica – An International Journal of Computing and Informatics",
+      "url": "https://www.informatica.si/index.php/informatica/issue/archive",
+      "description": "Read an open journal covering computing, information systems and AI.",
+      "summary": "Browse published issues to find articles that present methods, experiments and case studies across applied computing. Paper pages provide citation data and links to the written text.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Functional Programming",
+      "url": "https://www.cambridge.org/core/journals/journal-of-functional-programming",
+      "description": "Read research on functional languages, programming techniques and type systems.",
+      "summary": "Browse issues for papers and surveys on language implementation, type systems, semantics and practical functional programming. The journal's articles serve readers investigating the design and reasoning behind programming languages.",
+      "price": "free"
+    },
+    {
+      "name": "Robotica",
+      "url": "https://www.cambridge.org/core/journals/robotica",
+      "description": "Browse research articles on robotics, control and autonomous systems.",
+      "summary": "The journal publishes technical papers on how robots sense, plan and move, with written results and references. The issue archive is searchable and includes open-access work alongside subscription material.",
+      "price": "freemium"
+    },
+    {
+      "name": "Natural Language Processing – Cambridge Core",
+      "url": "https://www.cambridge.org/core/journals/natural-language-processing",
+      "description": "Find research on computational approaches to language and language technology.",
+      "summary": "Browse issues for application-oriented and methodological work using computational techniques for language tasks. The site provides abstracts and complete text for open articles, with subscription access for some items.",
+      "price": "freemium"
+    },
+    {
+      "name": "Transactions on Machine Learning Research",
+      "url": "https://www.jmlr.org/tmlr/",
+      "description": "Read machine learning papers and follow their public peer-review records.",
+      "summary": "The journal's paper index leads to articles and their OpenReview threads. Its public review model lets readers see exchanges about experimental design, evaluation and how authors addressed feedback.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Machine Learning Research",
+      "url": "https://jmlr.org/papers/",
+      "description": "Read open peer-reviewed research on machine learning theory, methods and evaluation.",
+      "summary": "Browse volumes for full papers, abstracts and citation details, with research ranging from statistical learning to practical optimization. The journal serves readers who want a complete account of a method and its supporting experiments.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Artificial Intelligence Research",
+      "url": "https://jair.org/index.php/jair/issue/archive",
+      "description": "Access open research across artificial intelligence, from planning and reasoning to machine learning.",
+      "summary": "The issue archive groups peer-reviewed work and links to full articles. It is useful for reading complete problem formulations and evaluation methods across different areas of AI.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Open Source Software",
+      "url": "https://joss.theoj.org/",
+      "description": "Read research software papers with links to repositories and public reviews.",
+      "summary": "Each short, peer-reviewed paper explains a software project's purpose, its intended research use and how it relates to existing work. Paper records link to the source and review history, helping readers investigate software alongside its publication.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Object Technology",
+      "url": "https://www.jot.fm/",
+      "description": "Browse open articles on software engineering, modeling and language implementation.",
+      "summary": "The journal archive includes research and practice articles on topics such as model-driven engineering and program analysis. Readers can look up papers by issue and open the written contributions for technical details.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Universal Computer Science",
+      "url": "https://lib.jucs.org/",
+      "description": "Browse open computing research articles spanning several areas of computer science.",
+      "summary": "The archives and search tools organize papers on subjects such as software, information systems and computing methods. Issue pages link to abstracts, full texts and citation details for each article.",
+      "price": "free"
+    },
+    {
+      "name": "Computational Visual Media",
+      "url": "https://www.sciopen.com/journal/2096-0433",
+      "description": "Read scholarly articles on computer graphics, image processing and visual computing.",
+      "summary": "The journal brings together research on representing, generating and understanding visual content. Its archive provides papers and review articles with method descriptions, figures and experimental evidence.",
+      "price": "free"
+    },
+    {
+      "name": "Theory of Computing",
+      "url": "https://theoryofcomputing.org/",
+      "description": "Read open-access papers in theoretical computer science and related mathematics.",
+      "summary": "The journal covers topics such as computational complexity, algorithms and combinatorics. The articles index leads to full PDFs and bibliographic information for readers who want to study proofs and theoretical results.",
+      "price": "free"
+    },
+    {
+      "name": "Electronic Journal of Combinatorics",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/issue/archive",
+      "description": "Explore open research on discrete mathematics and its algorithmic applications.",
+      "summary": "The issue archive contains peer-reviewed papers on graphs, counting and related structures. It is suitable for readers who want formal results underlying areas such as algorithm design and discrete models.",
+      "price": "free"
+    },
+    {
+      "name": "Cybersecurity – SpringerOpen",
+      "url": "https://link.springer.com/journal/42400",
+      "description": "Read open research papers on computing security, privacy and defensive systems.",
+      "summary": "Browse articles on topics such as evaluating risks, understanding system behavior and designing privacy protections. The journal provides full text and references so readers can compare proposed methods with previous studies.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Big Data",
+      "url": "https://link.springer.com/journal/40537",
+      "description": "Read open research on large-scale data processing, analytics and machine learning.",
+      "summary": "Explore articles that describe methods and evaluations for extracting information from large datasets. The archive is useful for readers comparing models or studying how storage and computation affect analysis.",
+      "price": "free"
+    },
+    {
+      "name": "Data Mining and Knowledge Discovery",
+      "url": "https://link.springer.com/journal/10618",
+      "description": "Browse peer-reviewed research on discovering patterns and structure in data.",
+      "summary": "The journal covers data mining methods, statistical modeling and applications, with issues and a searchable article index. Abstracts are public, while full-text access varies by article.",
+      "price": "freemium"
+    },
+    {
+      "name": "Frontiers in Computer Science",
+      "url": "https://www.frontiersin.org/journals/computer-science",
+      "description": "Read open papers in computing, from software development to human-centered research.",
+      "summary": "Browse the journal by sections and article type to find original research and reviews. Full-text papers describe the methods and findings behind a result and provide references for further reading.",
+      "price": "free"
+    },
+    {
+      "name": "Nature Computational Science",
+      "url": "https://www.nature.com/natcomputsci",
+      "description": "Browse research and commentary on computational methods, tools and their scientific applications.",
+      "summary": "Read abstracts and available full articles on topics such as simulation, numerical methods and machine learning for scientific work. Some articles require a subscription, while open-access articles can be read in full.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Programming Journal",
+      "url": "https://programming-journal.org/",
+      "description": "Read open papers on the theory, design and practice of programming.",
+      "summary": "Browse published issues for peer-reviewed articles that connect computer science research to how software is written. The journal covers topics such as language design, systems and programming methods and provides the written full text.",
+      "price": "free"
+    }
+  ]
+}

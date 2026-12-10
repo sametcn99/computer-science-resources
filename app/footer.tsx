@@ -30,7 +30,7 @@ export default function Footer() {
             </a>
             <p>
               A community-maintained archive of computer science courses, coding exercises, labs and
-              projects.
+              research papers.
             </p>
             <a className="footer-browse" href="/">
               Browse all {all.length} resources <ArrowRight aria-hidden="true" />

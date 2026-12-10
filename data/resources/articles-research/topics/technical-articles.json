@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 40,
+  "name": "Technical Articles",
+  "searchTitle": "Technical Articles on Computing & Software",
+  "description": "Browse technical publications and essay archives for written explanations of computing research, software design and systems.",
+  "resources": [
+    {
+      "name": "Computer History Museum Blog",
+      "url": "https://computerhistory.org/blogs/",
+      "description": "Read researched articles and essays about computing history and the people behind it.",
+      "summary": "The museum's written archive uses its collections and oral histories to explain the development of computers, software and networks. Articles connect historical artifacts and personal accounts to the technical and social decisions that shaped computing.",
+      "price": "free"
+    },
+    {
+      "name": "Thoughtworks Insights",
+      "url": "https://www.thoughtworks.com/insights",
+      "description": "Browse written perspectives on software delivery, architecture and technology practice.",
+      "summary": "Read practitioner articles on areas such as continuous delivery, platform engineering and technical strategy. The collection is useful for comparing engineering practices with the organizational choices that influence them.",
+      "price": "free"
+    },
+    {
+      "name": "O’Reilly Radar",
+      "url": "https://www.oreilly.com/radar/",
+      "description": "Browse written analysis of software engineering, data, architecture and emerging technical practice.",
+      "summary": "The public Radar archive contains essays and reports that place new tools and approaches in a wider context. It helps practicing developers track how engineering techniques evolve without needing an O’Reilly learning subscription for these articles.",
+      "price": "free"
+    },
+    {
+      "name": "A List Apart – Articles",
+      "url": "https://alistapart.com/articles/",
+      "description": "Read long-form articles about web design, standards, accessibility and development.",
+      "summary": "The editorial archive brings together practitioners writing about technical and design problems on the web. Topic pages make it easy to compare approaches to semantic markup, layout, accessibility and how teams build websites.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Programming Tutorials",
+      "url": "https://www.freecodecamp.org/news/",
+      "description": "Browse written tutorials and articles on programming, web development and developer workflows.",
+      "summary": "Search the publication's text tutorials or browse topics such as Python, JavaScript, Git and data. Many guides show example commands or code and explain how to follow them through a project.",
+      "price": "free"
+    },
+    {
+      "name": "Brendan Gregg's Performance Blog",
+      "url": "https://www.brendangregg.com/blog/",
+      "description": "Read technical articles on systems performance, profiling and observability.",
+      "summary": "The archive explains how to investigate Linux and application performance using measurement techniques and diagnostic tools. Readers can learn to formulate hypotheses, read profiler output and interpret diagrams that summarize where time is spent.",
+      "price": "free"
+    },
+    {
+      "name": "Increment",
+      "url": "https://increment.com/",
+      "description": "Explore an editorial archive of written issues on building and operating software.",
+      "summary": "The magazine groups practitioner essays and reporting by themes such as on-call work, programming languages and reliability. It is useful for comparing how teams approach similar engineering problems in different organizations.",
+      "price": "free"
+    },
+    {
+      "name": "IEEE Spectrum – Computing",
+      "url": "https://spectrum.ieee.org/topic/computing/",
+      "description": "Browse written reporting and technical features about computing and its applications.",
+      "summary": "The computing section includes articles on advances in software, hardware, AI and digital infrastructure. Reporting and features provide technical context for readers who want to understand why an approach matters beyond a paper or product launch.",
+      "price": "free"
+    },
+    {
+      "name": "Quanta Magazine – Computer Science",
+      "url": "https://www.quantamagazine.org/computer-science/",
+      "description": "Read reported articles and interviews about theoretical computer science and computing research.",
+      "summary": "Quanta's computer science archive covers algorithms, complexity, computation and related mathematics. It explains the questions driving research and uses expert interviews and accessible examples to put new results in context.",
+      "price": "free"
+    },
+    {
+      "name": "LWN.net",
+      "url": "https://lwn.net/",
+      "description": "Follow written reporting on Linux kernel development and the open-source software ecosystem.",
+      "summary": "Read technical coverage of the Linux kernel, distributions and community decisions along with an archive of older writing. Subscriptions provide early access to some material, with many articles publicly readable.",
+      "price": "freemium"
+    },
+    {
+      "name": "research!rsc",
+      "url": "https://research.swtch.com/",
+      "description": "Browse Russ Cox's articles on programming languages, algorithms and software development.",
+      "summary": "The archive includes long-form explanations of implementation techniques and the history of computing ideas, including regular expressions and programming tools. It connects design ideas to code and traces how different approaches behave.",
+      "price": "free"
+    },
+    {
+      "name": "Red Blob Games",
+      "url": "https://www.redblobgames.com/",
+      "description": "Read interactive written articles about algorithms for games, maps and graphics.",
+      "summary": "Amit Patel's archive explains topics such as hex grids, pathfinding and procedural generation. Diagrams and interactive examples let readers vary inputs and connect explanations of an algorithm to its behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Julia Evans' Blog",
+      "url": "https://jvns.ca/",
+      "description": "Read illustrated explanations of Linux, networks, Git and software debugging.",
+      "summary": "The written archive covers practical questions about development tools and operating systems. Many articles reconstruct a confusing observation and show how a small experiment or diagram can make the behavior understandable.",
+      "price": "free"
+    },
+    {
+      "name": "Dan Luu's Writing",
+      "url": "https://danluu.com/",
+      "description": "Browse essays on software performance, hardware, reliability and engineering practice.",
+      "summary": "The archive contains long-form analyses that draw on measurements and published sources to examine common engineering claims. It is useful for readers who want to compare what a system actually does with how it is usually described.",
+      "price": "free"
+    },
+    {
+      "name": "The Morning Paper",
+      "url": "https://blog.acolyer.org/",
+      "description": "Browse written explanations of computer science research papers with links to the originals.",
+      "summary": "Adrian Colyer's archive summarizes papers on distributed systems, software engineering, databases and related areas. It helps readers discover work beyond their own specialty and decide which papers to read in full.",
+      "price": "free"
+    },
+    {
+      "name": "APNIC Blog",
+      "url": "https://blog.apnic.net/",
+      "description": "Read written analyses of internet measurement, routing and network operations.",
+      "summary": "The archive includes contributions about how networks adopt protocols, manage addresses and maintain connectivity. Articles use measurements and practitioner accounts to explain developments in the internet's underlying infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "RIPE Labs",
+      "url": "https://labs.ripe.net/",
+      "description": "Browse technical writing on internet operations, routing, addressing and network measurement.",
+      "summary": "The publication collects field reports and research-oriented articles from network operators and researchers. It is useful for comparing observations across networks and learning how Internet infrastructure is measured in practice.",
+      "price": "free"
+    },
+    {
+      "name": "Ink & Switch",
+      "url": "https://www.inkandswitch.com/",
+      "description": "Read essays and research reports on computing interfaces and tools for creative work.",
+      "summary": "The independent lab's publication archive documents experiments with collaborative editing, local-first software and programming interfaces. Articles combine written arguments with prototype explanations and examples, showing how ideas are tested.",
+      "price": "free"
+    }
+  ]
+}

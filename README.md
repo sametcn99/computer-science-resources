@@ -2,7 +2,7 @@
 
 [Browse the archive](https://computer-science-resources.vercel.app/) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml)
 
-CS Resources is a community-maintained archive of computer science courses, coding exercises, labs, interview practice and projects. Each resource has a page with a summary, pricing, topics and related resources.
+CS Resources is a community-maintained archive of computer science courses, coding exercises, labs, interview practice, projects and [written articles and research](https://computer-science-resources.vercel.app/resources/articles-research). Each resource has a page with a summary, pricing, topics and related resources.
 
 ## Find a resource
 

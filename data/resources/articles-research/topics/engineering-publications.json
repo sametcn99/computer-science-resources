@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 30,
+  "name": "Engineering Publications",
+  "searchTitle": "Software Engineering Publications & Case Studies",
+  "description": "Read engineering teams’ reports and articles on how they build, measure and operate software and infrastructure.",
+  "resources": [
+    {
+      "name": "Engineering at Meta",
+      "url": "https://engineering.fb.com/",
+      "description": "Browse engineering case studies on software infrastructure, developer tooling and large-scale systems.",
+      "summary": "Meta engineers document changes to production systems, from storage and scheduling to support for machine learning workloads. The articles are useful for comparing the constraints teams faced, the alternatives they considered and how they measured improvements.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/",
+      "description": "Read technical articles on internet infrastructure, networking and performance.",
+      "summary": "The archive includes engineering analyses of routing, DNS, caches and edge computing. Long-form posts often combine measurements and diagrams with explanations of how teams addressed an operational problem.",
+      "price": "free"
+    },
+    {
+      "name": "Stripe Developer Blog – Engineering",
+      "url": "https://stripe.dev/blog/topic/engineering",
+      "description": "Read Stripe's written engineering articles on APIs, infrastructure and developer experience.",
+      "summary": "Browse the engineering topic to find explanations of internal design and practical choices for running services. These posts show how API behavior, deployment and reliability decisions affect both engineers and people integrating the service.",
+      "price": "free"
+    },
+    {
+      "name": "GitHub Blog – Engineering",
+      "url": "https://blog.github.com/engineering/",
+      "description": "Browse written case studies about GitHub's infrastructure, developer tools and software practices.",
+      "summary": "The engineering section contains articles on Git, platform operations and developer workflows. It gives contributors and tool builders context on design choices behind features they use and reliability considerations at repository scale.",
+      "price": "free"
+    },
+    {
+      "name": "Spotify Engineering",
+      "url": "https://engineering.atspotify.com/",
+      "description": "Read engineering articles on audio platforms, experimentation and infrastructure.",
+      "summary": "The archive includes case studies on the services and tooling that support a streaming product, as well as analysis of experiments and data. It is useful for comparing how platform teams make trade-offs between latency, developer efficiency and operating cost.",
+      "price": "free"
+    },
+    {
+      "name": "Dropbox Tech",
+      "url": "https://dropbox.tech/",
+      "description": "Browse engineering articles on storage, synchronization, collaboration and infrastructure.",
+      "summary": "Dropbox's team explains design changes behind file sync and other production services. Articles often include operational context and measurements, helping readers understand how decisions play out at scale.",
+      "price": "free"
+    },
+    {
+      "name": "Figma Blog – Engineering",
+      "url": "https://www.figma.com/blog/engineering/",
+      "description": "Read about browser-based graphics, collaboration and performance in Figma's engineering archive.",
+      "summary": "Written case studies explain how teams make a design application responsive while supporting large documents and collaborators. The posts provide examples of decisions at the intersection of rendering, distributed state and web performance.",
+      "price": "free"
+    },
+    {
+      "name": "Shopify Engineering",
+      "url": "https://shopify.engineering/",
+      "description": "Browse engineering articles on ecommerce systems, infrastructure and software development.",
+      "summary": "The archive covers topics such as data pipelines, back-end performance, application architecture and developer tooling. Articles describe changes made on a production platform and the performance or maintenance goals behind them.",
+      "price": "free"
+    },
+    {
+      "name": "Engineering at Slack",
+      "url": "https://slack.engineering/",
+      "description": "Read technical articles on messaging infrastructure, frontend performance and reliable software delivery.",
+      "summary": "Slack engineers document changes to clients and services and explain how they measured results. Use the archive to investigate workload scaling, build performance and how engineers roll out changes in a collaboration product.",
+      "price": "free"
+    },
+    {
+      "name": "LinkedIn Engineering Blog",
+      "url": "https://www.linkedin.com/blog/engineering",
+      "description": "Explore written engineering case studies on data infrastructure, search and large-scale digital services.",
+      "summary": "The archive brings together work on distributed systems, data processing, platform reliability and machine learning. Articles explain what was measured or changed, making it useful for understanding how architecture evolves on an active product.",
+      "price": "free"
+    },
+    {
+      "name": "Grab Tech Blog – Engineering",
+      "url": "https://engineering.grab.com/",
+      "description": "Read case studies on building payment, transport and delivery services across markets.",
+      "summary": "The engineering collection covers service architecture, reliability, data processing and mobile development. The articles show how infrastructure decisions vary with product requirements and operating environments.",
+      "price": "free"
+    },
+    {
+      "name": "Zalando Engineering Blog",
+      "url": "https://engineering.zalando.com/",
+      "description": "Browse written case studies on platform engineering, ecommerce and distributed data systems.",
+      "summary": "Read practitioners' accounts of running services and infrastructure for an online retailer, including event streaming and deployment practices. Posts include implementation detail and the operational considerations that motivated changes.",
+      "price": "free"
+    },
+    {
+      "name": "Datadog Engineering Blog",
+      "url": "https://www.datadoghq.com/blog/engineering/",
+      "description": "Explore technical articles on observability, production infrastructure and platform development.",
+      "summary": "Datadog engineers publish write-ups on measurement, software design and reliability. The articles are useful for readers studying how to gather signals, interpret service behavior and operate systems under changing workloads.",
+      "price": "free"
+    },
+    {
+      "name": "Databricks Engineering Blog",
+      "url": "https://www.databricks.com/blog/category/engineering",
+      "description": "Browse articles on data processing, storage, distributed execution and machine learning infrastructure.",
+      "summary": "The engineering archive explains methods used in products and open projects, including improvements to runtimes and data workflows. Many posts include diagrams or examples that show how a design affects throughput or usability.",
+      "price": "free"
+    },
+    {
+      "name": "ClickHouse Blog",
+      "url": "https://clickhouse.com/blog",
+      "description": "Read articles on analytical databases, query performance and production data workloads.",
+      "summary": "The archive contains case studies and technical explanations of storage, indexes, compression and execution in column-oriented databases. Worked queries and benchmark discussions help readers see how design choices affect analytic workloads.",
+      "price": "free"
+    },
+    {
+      "name": "Cockroach Labs Blog",
+      "url": "https://www.cockroachlabs.com/blog/",
+      "description": "Read technical articles on distributed SQL, transactions and database operations.",
+      "summary": "The article collection discusses how distributed databases handle replication, schema changes and consistency. Engineering posts and deployment accounts give readers examples of the trade-offs behind database behavior.",
+      "price": "free"
+    },
+    {
+      "name": "PlanetScale Blog",
+      "url": "https://planetscale.com/blog",
+      "description": "Browse written articles on relational databases, indexing and operating a database service.",
+      "summary": "The archive spans MySQL, Postgres, query analysis and practical scaling problems. Many technical posts explain the cause of a performance issue and show how to investigate it using a specific query or metric.",
+      "price": "free"
+    },
+    {
+      "name": "Neon Blog",
+      "url": "https://neon.com/blog",
+      "description": "Read engineering articles about serverless Postgres, storage architecture and database workflows.",
+      "summary": "The text archive includes case studies and explanations of features such as branching and separating storage from compute. The articles link database ideas to the operational challenges of supporting applications with different traffic patterns.",
+      "price": "free"
+    },
+    {
+      "name": "Temporal Blog",
+      "url": "https://temporal.io/blog",
+      "description": "Read technical articles about durable execution, application workflows and distributed coordination.",
+      "summary": "The archive includes written walkthroughs and engineering posts on retries, state, scheduling and how services recover from partial failures. Examples show why long-running workflows need a different execution model from short requests.",
+      "price": "free"
+    },
+    {
+      "name": "Grafana Labs Blog",
+      "url": "https://grafana.com/blog/",
+      "description": "Browse articles on logs, metrics, traces and operating observable systems.",
+      "summary": "The archive includes engineering explanations and examples using Grafana, Prometheus and related projects. Read measurement and operations posts to see how teams build dashboards, reason about service health and configure observability pipelines.",
+      "price": "free"
+    },
+    {
+      "name": "PyTorch Blog",
+      "url": "https://pytorch.org/blog/",
+      "description": "Read written articles on deep learning software, accelerators and runtime performance.",
+      "summary": "Explore the project archive for technical details on model training, compilation and deployment. Posts often include example code or measurements illustrating how changes affect memory use, compatibility or speed.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Blog",
+      "url": "https://kubernetes.io/blog/",
+      "description": "Read written technical articles on container orchestration, scheduling and cluster operation.",
+      "summary": "Browse by year for feature explanations and community engineering notes. The technical posts explain why behavior changes and how operators and application developers can use newer capabilities.",
+      "price": "free"
+    },
+    {
+      "name": "The Go Blog",
+      "url": "https://go.dev/blog/",
+      "description": "Read articles from the Go project about language design, runtime behavior and coding practice.",
+      "summary": "The archive includes explanations of language changes, standard library design and engineering tools such as diagnostics and testing. Examples complement the reference documentation by showing why particular patterns work.",
+      "price": "free"
+    },
+    {
+      "name": "The Rust Programming Language Blog",
+      "url": "https://blog.rust-lang.org/",
+      "description": "Browse technical notes and articles from the teams that develop Rust.",
+      "summary": "Read posts about compiler and language evolution, tooling and library changes. The collection helps Rust users understand decisions about compatibility, safety and developer experience as the language develops.",
+      "price": "free"
+    },
+    {
+      "name": "Chrome for Developers Blog",
+      "url": "https://developer.chrome.com/blog/",
+      "description": "Read engineering articles and explanations about browser features, performance and web standards.",
+      "summary": "Browse written posts on platform APIs and browser behavior alongside release updates. Technical articles often include code snippets and compatibility context that help web developers decide when and how to use a feature.",
+      "price": "free"
+    },
+    {
+      "name": "WebKit Blog",
+      "url": "https://webkit.org/blog/",
+      "description": "Read written technical updates about WebKit and the web platform.",
+      "summary": "The archive includes explanations of rendering features, privacy protections, developer tooling and browser standards. Code samples and feature descriptions connect implementation behavior to what a web developer can test.",
+      "price": "free"
+    },
+    {
+      "name": "Mozilla Hacks",
+      "url": "https://hacks.mozilla.org/",
+      "description": "Browse Mozilla's written technical archive on web development and browser engineering.",
+      "summary": "Read articles on Firefox internals, web APIs, Rust and other open-source engineering topics. Posts frequently describe implementation decisions or provide examples, making the archive useful for understanding the platform behind a web application.",
+      "price": "free"
+    },
+    {
+      "name": "V8 Blog",
+      "url": "https://v8.dev/blog",
+      "description": "Explore engineering articles on the V8 JavaScript and WebAssembly engine.",
+      "summary": "The text archive covers runtime optimization, garbage collection, compilation and language features. Posts use examples and benchmarks to help readers see how code gets represented and executed by an engine.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft .NET Blog",
+      "url": "https://devblogs.microsoft.com/dotnet/",
+      "description": "Read engineering articles about .NET, C#, ASP.NET Core and the runtime.",
+      "summary": "Browse posts by topic for written coverage of language features, runtime performance and library design. Engineering deep dives and examples give developers context they can apply when upgrading or profiling a project.",
+      "price": "free"
+    },
+    {
+      "name": "The Old New Thing",
+      "url": "https://devblogs.microsoft.com/oldnewthing/",
+      "description": "Read Raymond Chen's archive of Windows internals and software compatibility articles.",
+      "summary": "Short articles explain behaviors that arise from history, API design and maintaining compatibility with older applications. The examples help readers reason about operating-system conventions and debugging beyond what a reference page says.",
+      "price": "free"
+    },
+    {
+      "name": "JetBrains Research Blog",
+      "url": "https://blog.jetbrains.com/research/",
+      "description": "Browse technical articles from JetBrains researchers about programming tools and software engineering.",
+      "summary": "Read accounts of experiments on programming languages, developer behavior and tools that analyze or generate code. The blog explains research questions and results in a format that can complement the underlying papers.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Architecture Blog",
+      "url": "https://aws.amazon.com/blogs/architecture/",
+      "description": "Read AWS architecture articles and written case studies about designing and operating cloud systems.",
+      "summary": "Browse posts on trade-offs around reliability, networking, scaling and cost. Diagrams and example architectures help readers understand the design of a workload and identify which choices depend on the operating context.",
+      "price": "free"
+    },
+    {
+      "name": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/",
+      "description": "Browse written engineering articles on accelerated computing and GPU software.",
+      "summary": "The archive covers performance, libraries, model training and applications that use parallel hardware. Technical posts mix explanations with code, visualizations and measurements for readers comparing implementation approaches.",
+      "price": "free"
+    }
+  ]
+}

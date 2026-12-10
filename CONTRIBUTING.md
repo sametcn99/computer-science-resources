@@ -18,7 +18,9 @@ For a suggestion, share the direct URL, what someone can learn and the price. A 
 
 Look for English-language courses, exercises, hands-on labs, interview practice, educational games, university materials and guided projects. Open the link and check what a learner can actually do, which parts require an account and what is free.
 
-Link to the learning material directly. For example, an interactive SQL course with sample tables and exercises fits the archive. Standalone database clients, query optimizers, editors and diagramming tools fall outside its scope. Please skip product homepages, general documentation, API references, blogs, newsletters, podcasts and video channels.
+Link to the learning material directly. For example, an interactive SQL course with sample tables and exercises fits the archive. Standalone database clients, query optimizers, editors and diagramming tools fall outside its scope. Please skip product homepages, general documentation, API references, newsletters, podcasts and video channels.
+
+For [Articles & Research](https://computer-science-resources.vercel.app/resources/articles-research), link to a journal, proceedings archive, research repository or curated technical publication with multiple written articles. An engineering blog fits if its archive contains substantive technical writing. Link to the collection or its topical index so readers can browse several pieces. Use `free` for an open collection and `freemium` if some full text requires a subscription.
 
 ## Add a resource on GitHub
 

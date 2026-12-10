@@ -15,6 +15,7 @@ import {
   LibraryBig,
   Menu,
   Network,
+  Newspaper,
   Plus,
   School,
   Share2,
@@ -53,7 +54,8 @@ const icons: Record<string, LucideIcon> = {
   security: ShieldCheck,
   games: Gamepad2,
   university: School,
-  'practice-projects': FolderCode
+  'practice-projects': FolderCode,
+  'articles-research': Newspaper
 }
 function Sidebar({ collection: c, sections, total }: Navigation) {
   const categoryGroup = useId()
