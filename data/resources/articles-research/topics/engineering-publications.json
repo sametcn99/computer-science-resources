@@ -1516,6 +1516,363 @@
       "description": "Marketplace engineering and software infrastructure.",
       "summary": "Vinted Engineering Blog is an archive of technical writing on marketplace engineering and software infrastructure. Use the collection to investigate operational reports on running services, handling workloads and improving developer tools.",
       "price": "free"
+    },
+    {
+      "name": "Microsoft Visual Studio Engineering Blog",
+      "url": "https://devblogs.microsoft.com/visualstudio/",
+      "description": "Read engineering articles about the Visual Studio toolchain.",
+      "summary": "Use Microsoft Visual Studio Engineering Blog to read engineering articles about the Visual Studio toolchain. Use blog posts to trace changes in debugging, build tooling and developer workflows for different programming languages.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft C++ Team Blog",
+      "url": "https://devblogs.microsoft.com/cppblog/",
+      "description": "Read technical articles on C++ tooling and compilation.",
+      "summary": "Use Microsoft C++ Team Blog to read technical articles on C++ tooling and compilation. Browse posts about compiler behavior, standard-library support and implementing or diagnosing C++ code.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft DirectX Developer Blog",
+      "url": "https://devblogs.microsoft.com/directx/",
+      "description": "Read engineering notes on graphics APIs and hardware support.",
+      "summary": "Use Microsoft DirectX Developer Blog to read engineering notes on graphics APIs and hardware support. Find technical articles about graphics features and performance and trace how API changes affect client applications and tooling.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft PowerShell Team Blog",
+      "url": "https://devblogs.microsoft.com/powershell/",
+      "description": "Read technical writing on PowerShell development and operations.",
+      "summary": "Use Microsoft PowerShell Team Blog to read technical writing on PowerShell development and operations. Browse articles about language behavior, cross-platform support, automation and the evolution of PowerShell tooling.",
+      "price": "free"
+    },
+    {
+      "name": "Google Research Blog – Algorithms and Theory",
+      "url": "https://research.google/blog/?category=algorithms-and-theory",
+      "description": "Read explanations of original work in algorithms and theory.",
+      "summary": "Use Google Research Blog – Algorithms and Theory to read explanations of original work in algorithms and theory. Browse research articles that explain what problem was studied, the approach used and how to locate the underlying paper.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Database Blog",
+      "url": "https://aws.amazon.com/blogs/database/",
+      "description": "Read engineering case studies about managed database systems.",
+      "summary": "Use AWS Database Blog to read engineering case studies about managed database systems. Explore technical articles about query performance, migration, availability and the choices involved in operating databases.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Storage Blog",
+      "url": "https://aws.amazon.com/blogs/storage/",
+      "description": "Read technical articles about storing and moving data in the cloud.",
+      "summary": "Use AWS Storage Blog to read technical articles about storing and moving data in the cloud. Use case studies and written examples about replication, backup, data transfer and selecting storage for different workloads.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Networking and Content Delivery Blog",
+      "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/",
+      "description": "Read engineering articles on building and operating cloud networks.",
+      "summary": "Use AWS Networking and Content Delivery Blog to read engineering articles on building and operating cloud networks. Browse written pieces about routing, DNS, connectivity and traffic delivery and compare how engineers use the features in practice.",
+      "price": "free"
+    },
+    {
+      "name": "Azure SQL Devs' Corner",
+      "url": "https://devblogs.microsoft.com/azure-sql/",
+      "description": "Read engineering articles about relational databases in Azure.",
+      "summary": "Use Azure SQL Devs' Corner to read engineering articles about relational databases in Azure. Find examples of query behavior, application integration and deployment, with explanations of how SQL services support real workloads.",
+      "price": "free"
+    },
+    {
+      "name": "Platform Engineering Blog by Humanitec",
+      "url": "https://humanitec.com/blog",
+      "description": "Read engineering articles about internal developer platforms.",
+      "summary": "Use Platform Engineering Blog by Humanitec to read engineering articles about internal developer platforms. Explore written cases on deployment automation, platform interfaces and the trade-offs of building shared developer infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Rust Foundation Project News",
+      "url": "https://rustfoundation.org/media/",
+      "description": "Read engineering reports about the Rust ecosystem and its infrastructure.",
+      "summary": "Use Rust Foundation Project News to read engineering reports about the Rust ecosystem and its infrastructure. Browse written updates about compiler support, distribution infrastructure and improving the processes behind a programming language.",
+      "price": "free"
+    },
+    {
+      "name": "NGINX Technical Blog",
+      "url": "https://www.f5.com/company/blog/pillar/nginx",
+      "description": "Read technical articles about web service and proxy operation.",
+      "summary": "Use NGINX Technical Blog to read technical articles about web service and proxy operation. Browse written explainers about load balancing, routing, application infrastructure and the configuration choices behind those behaviors.",
+      "price": "free"
+    },
+    {
+      "name": "Asana Engineering",
+      "url": "https://asana.com/inside-asana/engineering-spotlight",
+      "description": "Written articles on collaboration software and systems engineering.",
+      "summary": "Asana Engineering collects articles on collaboration software and systems engineering. Browse its archive for how a product team works on data systems, web infrastructure and performance.",
+      "price": "free"
+    },
+    {
+      "name": "Avenue Code Technology Blog",
+      "url": "https://blog.avenuecode.com/",
+      "description": "Written articles on software delivery and application architecture.",
+      "summary": "Avenue Code Technology Blog collects articles on software delivery and application architecture. Browse its archive for technical examples about building, testing and operating software.",
+      "price": "free"
+    },
+    {
+      "name": "Cerner Engineering Blog",
+      "url": "https://engineering.cerner.com/",
+      "description": "Written articles on health software engineering and infrastructure.",
+      "summary": "Cerner Engineering Blog collects articles on health software engineering and infrastructure. Browse its archive for implementation reports about building, testing and operating software for healthcare workloads.",
+      "price": "free"
+    },
+    {
+      "name": "Clever Engineering Blog",
+      "url": "https://engineering.clever.com/",
+      "description": "Written articles on education infrastructure and application engineering.",
+      "summary": "Clever Engineering Blog collects articles on education infrastructure and application engineering. Browse its archive for hands-on accounts of operating identity systems and learning-software integrations.",
+      "price": "free"
+    },
+    {
+      "name": "Codename One Technical Blog",
+      "url": "https://www.codenameone.com/blog/",
+      "description": "Written articles on cross-platform Java application engineering.",
+      "summary": "Codename One Technical Blog collects articles on cross-platform Java application engineering. Browse its archive for tutorials and release write-ups about mobile APIs, build tooling and application development.",
+      "price": "free"
+    },
+    {
+      "name": "Curalate Engineering Blog",
+      "url": "https://engineering.curalate.com/",
+      "description": "Written articles on data systems and web product architecture.",
+      "summary": "Curalate Engineering Blog collects articles on data systems and web product architecture. Browse its archive for engineering accounts of handling visual content, organizing data and scaling product services.",
+      "price": "free"
+    },
+    {
+      "name": "Discord Engineering Posts",
+      "url": "https://discord.com/blog/",
+      "description": "Written articles on real-time communication and large distributed services.",
+      "summary": "Discord Engineering Posts collects articles on real-time communication and large distributed services. Browse its archive for engineering accounts of scaling message delivery, data storage and operational systems.",
+      "price": "free"
+    },
+    {
+      "name": "eBay Tech Blog",
+      "url": "https://innovation.ebayinc.com/stories/",
+      "description": "Written articles on online marketplace systems and applied research.",
+      "summary": "eBay Tech Blog collects articles on online marketplace systems and applied research. Browse its archive for engineering articles about search, data management and development at marketplace scale.",
+      "price": "free"
+    },
+    {
+      "name": "Findmypast Tech Blog",
+      "url": "https://tech.findmypast.com/",
+      "description": "Written articles on software engineering for an online records platform.",
+      "summary": "Findmypast Tech Blog collects articles on software engineering for an online records platform. Browse its archive for case studies about data, testing, infrastructure and working with historical records.",
+      "price": "free"
+    },
+    {
+      "name": "FINN Engineering Archives",
+      "url": "https://tech.finn.no/",
+      "description": "Written articles on software systems behind a marketplace.",
+      "summary": "FINN Engineering Archives collects articles on software systems behind a marketplace. Browse its archive for engineering accounts of maintaining systems, serving requests and evolving a product over time.",
+      "price": "free"
+    },
+    {
+      "name": "Freeletics Engineering Blog",
+      "url": "https://freeletics.engineering/",
+      "description": "Written articles on mobile applications and software systems.",
+      "summary": "Freeletics Engineering Blog collects articles on mobile applications and software systems. Browse its archive for technical posts about the architecture, release workflows and data processing of an interactive product.",
+      "price": "free"
+    },
+    {
+      "name": "GoDaddy Engineering Blog",
+      "url": "https://godaddy.github.io/engineering/",
+      "description": "Written articles on engineering domain and hosting infrastructure.",
+      "summary": "GoDaddy Engineering Blog collects articles on engineering domain and hosting infrastructure. Browse its archive for how teams build and operate services for domains, websites and application deployment.",
+      "price": "free"
+    },
+    {
+      "name": "GoSquared Engineering Blog",
+      "url": "https://www.gosquared.com/blog/category/engineering",
+      "description": "Written articles on analytics infrastructure and developer workflows.",
+      "summary": "GoSquared Engineering Blog collects articles on analytics infrastructure and developer workflows. Browse its archive for engineering discussion of collecting, serving and displaying application data.",
+      "price": "free"
+    },
+    {
+      "name": "Haptik Technical Blog",
+      "url": "https://www.haptik.ai/tech",
+      "description": "Written articles on conversational software systems.",
+      "summary": "Haptik Technical Blog collects articles on conversational software systems. Browse its archive for engineering write-ups about dialogue tools, integrations and operating services that respond to users.",
+      "price": "free"
+    },
+    {
+      "name": "Hashrocket Articles",
+      "url": "https://hashrocket.com/blog",
+      "description": "Written articles on Ruby, Elixir and full-stack application engineering.",
+      "summary": "Hashrocket Articles collects articles on Ruby, Elixir and full-stack application engineering. Browse its archive for practical examples of queries, tests and application behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Honeybadger Developer Blog",
+      "url": "https://www.honeybadger.io/blog/",
+      "description": "Written articles on application reliability and web engineering.",
+      "summary": "Honeybadger Developer Blog collects articles on application reliability and web engineering. Browse its archive for tutorials on deploying, debugging and testing web services.",
+      "price": "free"
+    },
+    {
+      "name": "Hostinger Engineering Blog",
+      "url": "https://www.hostinger.com/blog/engineering/",
+      "description": "Written articles on hosting infrastructure and web service engineering.",
+      "summary": "Hostinger Engineering Blog collects articles on hosting infrastructure and web service engineering. Browse its archive for technical accounts of maintaining services and measuring performance at scale.",
+      "price": "free"
+    },
+    {
+      "name": "HubSpot Product and Engineering",
+      "url": "https://hubspot.engineering/blog/",
+      "description": "Written articles on service architecture and developer infrastructure.",
+      "summary": "HubSpot Product and Engineering collects articles on service architecture and developer infrastructure. Browse its archive for case studies about scaling data systems and making changes to live products.",
+      "price": "free"
+    },
+    {
+      "name": "Kinvolk Engineering Blog",
+      "url": "https://kinvolk.io/blog/",
+      "description": "Written articles on Linux and container infrastructure.",
+      "summary": "Kinvolk Engineering Blog collects articles on Linux and container infrastructure. Browse its archive for technical write-ups on Kubernetes, system tooling and how container workloads run.",
+      "price": "free"
+    },
+    {
+      "name": "Kogan Engineering Blog",
+      "url": "https://devblog.kogan.com/",
+      "description": "Written articles on online retail software engineering.",
+      "summary": "Kogan Engineering Blog collects articles on online retail software engineering. Browse its archive for articles about building and operating application features, test systems and infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Kolosek Engineering Blog",
+      "url": "https://kolosek.com/blog/",
+      "description": "Written articles on web application development.",
+      "summary": "Kolosek Engineering Blog collects articles on web application development. Browse its archive for worked examples of software architecture, Ruby, and building maintainable services.",
+      "price": "free"
+    },
+    {
+      "name": "Localytics Engineering Blog",
+      "url": "https://eng.localytics.com/",
+      "description": "Written articles on event-processing and analytics infrastructure.",
+      "summary": "Localytics Engineering Blog collects articles on event-processing and analytics infrastructure. Browse its archive for technical accounts of collecting, processing and serving usage data.",
+      "price": "free"
+    },
+    {
+      "name": "MapTiler Technical Blog",
+      "url": "https://www.maptiler.com/news/",
+      "description": "Written articles on web mapping and geospatial systems.",
+      "summary": "MapTiler Technical Blog collects articles on web mapping and geospatial systems. Browse its archive for articles explaining map tiles, related data formats, rendering and processing workflows.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft for Python Developers Blog",
+      "url": "https://devblogs.microsoft.com/python/",
+      "description": "Written articles on Python application tooling and runtime support.",
+      "summary": "Microsoft for Python Developers Blog collects articles on Python application tooling and runtime support. Browse its archive for engineering updates on Python versions, editor integrations and building Python applications.",
+      "price": "free"
+    },
+    {
+      "name": "Mozilla Release Engineering",
+      "url": "https://planet.mozilla.org/releng/",
+      "description": "Written articles on browser delivery and automation.",
+      "summary": "Mozilla Release Engineering collects articles on browser delivery and automation. Browse its archive for historical engineering articles about build systems, release processes and validating deployments.",
+      "price": "free"
+    },
+    {
+      "name": "NPR Visuals and Editorial Graphics",
+      "url": "https://blog.apps.npr.org/",
+      "description": "Written articles on data journalism and web graphics.",
+      "summary": "NPR Visuals and Editorial Graphics collects articles on data journalism and web graphics. Browse its archive for write-ups on building visual stories, data-driven web applications and editorial tooling.",
+      "price": "free"
+    },
+    {
+      "name": "Okta Developer Blog",
+      "url": "https://developer.okta.com/blog/",
+      "description": "Written articles on identity and web application engineering.",
+      "summary": "Okta Developer Blog collects articles on identity and web application engineering. Browse its archive for technical articles on authentication protocols and designing applications around identity.",
+      "price": "free"
+    },
+    {
+      "name": "PubNub Developer Blog",
+      "url": "https://www.pubnub.com/blog/",
+      "description": "Written articles on real-time applications and event delivery.",
+      "summary": "PubNub Developer Blog collects articles on real-time applications and event delivery. Browse its archive for tutorials for building software that uses message streams and live user interactions.",
+      "price": "free"
+    },
+    {
+      "name": "REA Group Tech Blog",
+      "url": "https://www.rea-group.com/category/tech/",
+      "description": "Written articles on engineering marketplace applications and infrastructure.",
+      "summary": "REA Group Tech Blog collects articles on engineering marketplace applications and infrastructure. Browse its archive for case studies about supporting application data, search and engineering workflows.",
+      "price": "free"
+    },
+    {
+      "name": "Remind Engineering Blog",
+      "url": "https://engineering.remind.com/",
+      "description": "Written articles on real-time communication systems.",
+      "summary": "Remind Engineering Blog collects articles on real-time communication systems. Browse its archive for technical accounts of delivering messages and operating infrastructure used at school scale.",
+      "price": "free"
+    },
+    {
+      "name": "RisingStack Engineering Blog",
+      "url": "https://blog.risingstack.com/",
+      "description": "Written articles on Node.js services and distributed systems.",
+      "summary": "RisingStack Engineering Blog collects articles on Node.js services and distributed systems. Browse its archive for technical examples of building, observing and operating JavaScript applications.",
+      "price": "free"
+    },
+    {
+      "name": "Serverless Framework Engineering Blog",
+      "url": "https://www.serverless.com/blog",
+      "description": "Written articles on event-driven applications and infrastructure as code.",
+      "summary": "Serverless Framework Engineering Blog collects articles on event-driven applications and infrastructure as code. Browse its archive for technical posts about packaging, deploying and monitoring serverless workloads.",
+      "price": "free"
+    },
+    {
+      "name": "Small Improvements Engineering Blog",
+      "url": "https://tech.small-improvements.com/",
+      "description": "Written articles on application engineering and product infrastructure.",
+      "summary": "Small Improvements Engineering Blog collects articles on application engineering and product infrastructure. Browse its archive for technical accounts of maintaining a service, testing changes and making design choices.",
+      "price": "free"
+    },
+    {
+      "name": "Target Tech Blog",
+      "url": "https://target.github.io/",
+      "description": "Written articles on retail engineering and infrastructure.",
+      "summary": "Target Tech Blog collects articles on retail engineering and infrastructure. Browse its archive for engineering articles about building, operating and maintaining systems across retail workloads.",
+      "price": "free"
+    },
+    {
+      "name": "theScore Engineering Blog",
+      "url": "https://techblog.thescore.com/",
+      "description": "Written articles on software for sports information systems.",
+      "summary": "theScore Engineering Blog collects articles on software for sports information systems. Browse its archive for technical posts about building data services and applications that respond to live events.",
+      "price": "free"
+    },
+    {
+      "name": "Wealthfront Engineering Blog",
+      "url": "https://eng.wealthfront.com/",
+      "description": "Written articles on application infrastructure and product development.",
+      "summary": "Wealthfront Engineering Blog collects articles on application infrastructure and product development. Browse its archive for engineering write-ups about managing services and communicating design choices.",
+      "price": "free"
+    },
+    {
+      "name": "Wingify Engineering Blog",
+      "url": "https://engineering.wingify.com/",
+      "description": "Written articles on experimentation and web application infrastructure.",
+      "summary": "Wingify Engineering Blog collects articles on experimentation and web application infrastructure. Browse its archive for written accounts of application design, performance and delivery.",
+      "price": "free"
+    },
+    {
+      "name": "WyeWorks Technical Blog",
+      "url": "https://www.wyeworks.com/blog/",
+      "description": "Written articles on Ruby, Elixir and software delivery.",
+      "summary": "WyeWorks Technical Blog collects articles on Ruby, Elixir and software delivery. Browse its archive for examples of developing and maintaining applications with practical language patterns.",
+      "price": "free"
+    },
+    {
+      "name": "Bootstrap Blog",
+      "url": "https://blog.getbootstrap.com/",
+      "description": "Written articles on CSS frameworks and interface development.",
+      "summary": "Bootstrap Blog collects articles on CSS frameworks and interface development. Browse its archive for written releases and implementation notes about responsive components, styling and compatibility.",
+      "price": "free"
     }
   ]
 }

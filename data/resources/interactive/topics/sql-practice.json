@@ -347,6 +347,377 @@
       "description": "A free practice area offers interactive SQL exercises on realistic schemas with instant grading.",
       "summary": "Learners write SQL against realistic schemas and submit queries for immediate grading, using exercises that range from basic statements to interview-oriented problems. It suits beginners and analysts who want hands-on practice in a browser without setting up a database.",
       "price": "freemium"
+    },
+    {
+      "name": "SQLSimplified Practice",
+      "url": "https://sqlsimplified.online/practice",
+      "description": "Write SQL against practice databases in the browser.",
+      "summary": "Use SQLSimplified Practice to write SQL against practice databases in the browser. Each prompt describes the requested result and exposes its table schema. Run queries against the accompanying DuckDB database to check your approach.",
+      "price": "free"
+    },
+    {
+      "name": "LocalSysAdmin SQL Practice",
+      "url": "https://www.localsysadmin.com/sql-practice",
+      "description": "Query sample data from a browser-based SQL lab.",
+      "summary": "Use LocalSysAdmin SQL Practice to query sample data from a browser-based SQL lab. Read a task and inspect the available tables before writing a query. Run the statement in the lab to see the returned rows.",
+      "price": "free"
+    },
+    {
+      "name": "The Work Gym SQL Practice",
+      "url": "https://theworkgym.com/sql/",
+      "description": "Practice SQL with checked exercises.",
+      "summary": "Use The Work Gym SQL Practice to practice SQL with checked exercises. Work from small query drills to larger tasks in which filters, aggregates or joins have to produce a specific result.",
+      "price": "free"
+    },
+    {
+      "name": "SQL for Data Science – UC Davis Course Materials",
+      "url": "https://www.coursera.org/learn/sql-for-data-science",
+      "description": "Practice SQL for analytical work.",
+      "summary": "Use SQL for Data Science – UC Davis Course Materials to practice SQL for analytical work. Start with relational data and write queries that filter, combine and aggregate records in the course assignments.",
+      "price": "freemium"
+    },
+    {
+      "name": "University of Washington SQL Practice",
+      "url": "https://courses.cs.washington.edu/courses/cse414/",
+      "description": "Query relational databases in course assignments.",
+      "summary": "Use University of Washington SQL Practice to query relational databases in course assignments. Use the schedule to find sections on SQL and work through assignments that require translating questions into relational queries.",
+      "price": "free"
+    },
+    {
+      "name": "Data Carpentry SQL for Social Scientists",
+      "url": "https://datacarpentry.github.io/sql-socialsci/",
+      "description": "Write SQL queries about social-science data.",
+      "summary": "Use Data Carpentry SQL for Social Scientists to write SQL queries about social-science data. Use the lesson datasets to practice filtering, grouping and joining tables while connecting results to research questions.",
+      "price": "free"
+    },
+    {
+      "name": "Library Carpentry SQL",
+      "url": "https://librarycarpentry.github.io/lc-sql/",
+      "description": "Learn SQL using library-related example data.",
+      "summary": "Use Library Carpentry SQL to learn SQL using library-related example data. Work through examples with structured records and practice extracting, grouping and joining them to answer collection questions.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Bun",
+      "url": "https://sqlbun.fyi/",
+      "description": "Practice SQL with an animated view of query execution.",
+      "summary": "Use SQL Bun to practice SQL with an animated view of query execution. Run statements on the training data and use the step-by-step display to understand how a query transforms its input rows.",
+      "price": "free"
+    },
+    {
+      "name": "LearningSQL Interactive Course",
+      "url": "https://learningsql.org/",
+      "description": "Practice SQL with guided lessons and a query playground.",
+      "summary": "Use LearningSQL Interactive Course to practice SQL with guided lessons and a query playground. Write statements against sample tables and compare the returned results with the task you are trying to solve.",
+      "price": "free"
+    },
+    {
+      "name": "SQLab Hub Lessons",
+      "url": "https://sqlabhub.com/learn",
+      "description": "Query sample databases through structured SQL lessons.",
+      "summary": "Use SQLab Hub Lessons to query sample databases through structured SQL lessons. Read the prompt, inspect the dataset and run a query to see where its output differs from the expected result.",
+      "price": "free"
+    },
+    {
+      "name": "ReliaDB Interactive MySQL Training",
+      "url": "https://reliadb.com/training/",
+      "description": "Learn MySQL through interactive tutorials.",
+      "summary": "Use ReliaDB Interactive MySQL Training to learn MySQL through interactive tutorials. Work through sample queries and change the statements to see how filters, ordering and joins affect the result.",
+      "price": "free"
+    },
+    {
+      "name": "LearnWithSQL",
+      "url": "https://www.learnwithsql.com/",
+      "description": "Practice PostgreSQL on in-browser exercises.",
+      "summary": "Use LearnWithSQL to practice PostgreSQL on in-browser exercises. Write SQL for the supplied schema and use the grader to improve the result before moving on to a different query pattern.",
+      "price": "free"
+    },
+    {
+      "name": "Schema School PostgreSQL",
+      "url": "https://schemaschools.in/",
+      "description": "Take a PostgreSQL course with browser-based practice.",
+      "summary": "Use Schema School PostgreSQL to take a PostgreSQL course with browser-based practice. Follow the lesson sequence and experiment with queries before moving on to more advanced operations.",
+      "price": "free"
+    },
+    {
+      "name": "SQLZoo SELECT Quiz",
+      "url": "https://sqlzoo.net/wiki/SELECT_Quiz",
+      "description": "Test basic query interpretation and result reasoning.",
+      "summary": "Use SQLZoo SELECT Quiz to test basic query interpretation and result reasoning. Predict the rows or values a query returns and use the quiz to identify where filtering and expression evaluation are unclear.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Write advanced T-SQL code",
+      "url": "https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/",
+      "description": "Hands-on Microsoft Learn module. Write advanced T-SQL code.",
+      "summary": "Microsoft Learn – Write advanced T-SQL code is a 146-minute intermediate module. Study its steps, then use the exercise to work with JSON functions and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Sort and filter results in T-SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/sort-filter-queries/",
+      "description": "Hands-on Microsoft Learn module. Sort and filter results in T-SQL.",
+      "summary": "Microsoft Learn – Sort and filter results in T-SQL is a 57-minute beginner module. Study its steps, then use the exercise to sort and filter query results and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Combine multiple tables with JOINs in T-SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/query-multiple-tables-with-joins/",
+      "description": "Hands-on Microsoft Learn module. Combine multiple tables with JOINs in T-SQL.",
+      "summary": "Microsoft Learn – Combine multiple tables with JOINs in T-SQL is a 62-minute beginner module. Study its steps, then use the exercise to query multiple tables with joins and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Get started with Transact-SQL programming",
+      "url": "https://learn.microsoft.com/en-us/training/modules/get-started-transact-sql-programming/",
+      "description": "Hands-on Microsoft Learn module. Get started with Transact-SQL programming.",
+      "summary": "Microsoft Learn – Get started with Transact-SQL programming is a 58-minute advanced module. Study its steps, then use the exercise to program with Transact-SQL and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Introduction to Transact-SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-transact-sql/",
+      "description": "Hands-on Microsoft Learn module. Introduction to Transact-SQL.",
+      "summary": "Microsoft Learn – Introduction to Transact-SQL is a 61-minute beginner module. Study its steps, then use the exercise to work with SELECT statements and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Use built-in functions and GROUP BY in Transact-SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/use-built-functions-transact-sql/",
+      "description": "Hands-on Microsoft Learn module. Use built-in functions and GROUP BY in Transact-SQL.",
+      "summary": "Microsoft Learn – Use built-in functions and GROUP BY in Transact-SQL is a 59-minute beginner module. Study its steps, then use the exercise to use built-in functions and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Write Subqueries in T-SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/write-subqueries/",
+      "description": "Hands-on Microsoft Learn module. Write Subqueries in T-SQL.",
+      "summary": "Microsoft Learn – Write Subqueries in T-SQL is a 50-minute beginner module. Study its steps, then use the exercise to use subqueries and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Understand PostgreSQL query processing",
+      "url": "https://learn.microsoft.com/en-us/training/modules/understand-postgresql-query-process/",
+      "description": "Hands-on Microsoft Learn module. Understand PostgreSQL query processing.",
+      "summary": "Microsoft Learn – Understand PostgreSQL query processing is a 20-minute intermediate module. Study its steps, then use the exercise to execute the EXPLAIN statement and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement error handling with Transact-SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-error-handling-transact-sql/",
+      "description": "Hands-on Microsoft Learn module. Implement error handling with Transact-SQL.",
+      "summary": "Microsoft Learn – Implement error handling with Transact-SQL is a 45-minute advanced module. Study its steps, then use the exercise to implement error handling with Transact-SQL and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Modify data with T-SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/modify-data-with-transact-sql/",
+      "description": "Hands-on Microsoft Learn module. Modify data with T-SQL.",
+      "summary": "Microsoft Learn – Modify data with T-SQL is a 56-minute beginner module. Study its steps, then use the exercise to modify data and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement transactions with Transact-SQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-transactions-transact-sql/",
+      "description": "Hands-on Microsoft Learn module. Implement transactions with Transact-SQL.",
+      "summary": "Microsoft Learn – Implement transactions with Transact-SQL is a 55-minute advanced module. Study its steps, then use the exercise to implement transactions with Transact-SQL and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "MySQL Tutorial",
+      "url": "https://www.mysqltutorial.org/",
+      "description": "Practice SQL with MySQL Tutorial.",
+      "summary": "MySQL Tutorial is a practice resource for SQL. Translate the practice prompts into queries and inspect the rows to check that the result answers the original question.",
+      "price": "free"
+    },
+    {
+      "name": "SQL at Codecademy",
+      "url": "https://www.codecademy.com/learn/learn-sql",
+      "description": "Practice SQL with SQL at Codecademy.",
+      "summary": "SQL at Codecademy is a practice resource for SQL. Translate the practice prompts into queries and inspect the rows to check that the result answers the original question.",
+      "price": "freemium"
+    },
+    {
+      "name": "SQL Terminal Simulator",
+      "url": "https://devops-daily.com/games/sql-terminal-simulator",
+      "description": "Practice SQL with SQL Terminal Simulator.",
+      "summary": "SQL Terminal Simulator is a practice resource for SQL. Translate the practice prompts into queries and inspect the rows to check that the result answers the original question.",
+      "price": "free"
+    },
+    {
+      "name": "SQLMaxx Learn",
+      "url": "https://sqlmaxx.com/learn-sql/",
+      "description": "Practice SQL with SQLMaxx Learn.",
+      "summary": "SQLMaxx Learn is a practice resource for SQL. Translate the practice prompts into queries and inspect the rows to check that the result answers the original question.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Interview Preparation by Data Engineers",
+      "url": "https://github.com/rohanmistry231/SQL-Interview-Preparation",
+      "description": "Practice SQL with written tasks with practical SQL interview prompts using data schemas.",
+      "summary": "SQL Interview Preparation by Data Engineers provides learning material on practical SQL interview prompts using data schemas. Work against the sample schema and compare the output of your query with what the task asks you to return.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Learning Journey",
+      "url": "https://github.com/Madhuarvind/SQL-Learning-Journey",
+      "description": "Practice SQL with written tasks with sequenced exercises in SQL data filtering and query composition.",
+      "summary": "SQL Learning Journey provides learning material on sequenced exercises in SQL data filtering and query composition. Work against the sample schema and compare the output of your query with what the task asks you to return.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Case Files",
+      "url": "https://github.com/darpanbhadra/sqlcasefiles",
+      "description": "Practice SQL with written tasks with SQL exercises presented as data investigations.",
+      "summary": "SQL Case Files provides learning material on SQL exercises presented as data investigations. Work against the sample schema and compare the output of your query with what the task asks you to return.",
+      "price": "free"
+    },
+    {
+      "name": "SQL and PL/SQL Exercises",
+      "url": "https://github.com/arelisuleima/SQL-and-PL-SQL",
+      "description": "Practice SQL with written tasks with SQL querying and procedural database programming exercises.",
+      "summary": "SQL and PL/SQL Exercises provides learning material on SQL querying and procedural database programming exercises. Work against the sample schema and compare the output of your query with what the task asks you to return.",
+      "price": "free"
+    },
+    {
+      "name": "DB Labs",
+      "url": "https://github.com/GourangaDasSamrat/db-labs",
+      "description": "Practice SQL with written tasks with database lab exercises with scripts and written tasks.",
+      "summary": "DB Labs provides learning material on database lab exercises with scripts and written tasks. Work against the sample schema and compare the output of your query with what the task asks you to return.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Retail Practice",
+      "url": "https://github.com/leogodin217/sql-practice-retail",
+      "description": "Practice SQL with written tasks with retail data queries and analysis exercises.",
+      "summary": "SQL Retail Practice provides learning material on retail data queries and analysis exercises. Work against the sample schema and compare the output of your query with what the task asks you to return.",
+      "price": "free"
+    },
+    {
+      "name": "Northwind Database Practice",
+      "url": "https://github.com/sloweyyy/NORTHWIND-DB-Practice",
+      "description": "Practice SQL with written tasks with queries and relational database exercises using Northwind data.",
+      "summary": "Northwind Database Practice provides learning material on queries and relational database exercises using Northwind data. Work against the sample schema and compare the output of your query with what the task asks you to return.",
+      "price": "free"
+    },
+    {
+      "name": "30 Days of SQL",
+      "url": "https://github.com/mahirtantod/30-Days-of-SQL",
+      "description": "Practice SQL with written tasks with a sequence of SQL practice exercises.",
+      "summary": "30 Days of SQL provides learning material on a sequence of SQL practice exercises. Work against the sample schema and compare the output of your query with what the task asks you to return.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Celestial Bodies Database",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-celestial-bodies-database/lab-celestial-bodies-database",
+      "description": "Practical freeCodeCamp exercise. Build a Celestial Bodies Database.",
+      "summary": "Build a Celestial Bodies Database uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a World Cup Database",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-world-cup-database/lab-world-cup-database",
+      "description": "Practical freeCodeCamp exercise. Build a World Cup Database.",
+      "summary": "Build a World Cup Database uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Salon Appointment Scheduler",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-salon-appointment-scheduler/lab-salon-appointment-scheduler",
+      "description": "Practical freeCodeCamp exercise. Build a Salon Appointment Scheduler.",
+      "summary": "Build a Salon Appointment Scheduler uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Periodic Table Database",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-periodic-table-database/lab-periodic-table-database",
+      "description": "Practical freeCodeCamp exercise. Build a Periodic Table Database.",
+      "summary": "Build a Periodic Table Database uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Number Guessing Game",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-number-guessing-game/lab-number-guessing-game",
+      "description": "Practical freeCodeCamp exercise. Build a Number Guessing Game.",
+      "summary": "Build a Number Guessing Game uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Google Codelabs – Build a Fraud Detection model on Cloud AI Platform with TensorFlow Enterprise and BigQuery",
+      "url": "https://codelabs.developers.google.com/codelabs/fraud-detection-with-bigquery-and-tensorflow-enterprise",
+      "description": "Guided Google Cloud lab. Build a Fraud Detection model on Cloud AI Platform with TensorFlow Enterprise and BigQuery.",
+      "summary": "Google Codelabs – Build a Fraud Detection model on Cloud AI Platform with TensorFlow Enterprise and BigQuery is a practical lab with steps such as “Analyze the data in BigQuery” and “Access the BigQuery public dataset”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Connect a Spring Boot app to Cloud SQL",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spring-petclinic-cloudsql",
+      "description": "Guided Google Cloud lab. Connect a Spring Boot app to Cloud SQL.",
+      "summary": "Google Codelabs – Connect a Spring Boot app to Cloud SQL is a practical lab with steps such as “Set up a Cloud SQL for MySQL instance” and “Clone and test the Petclinic app locally”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Getting Started with BigQuery ML",
+      "url": "https://codelabs.developers.google.com/codelabs/bqml-intro",
+      "description": "Guided Google Cloud lab. Getting Started with BigQuery ML.",
+      "summary": "Google Codelabs – Getting Started with BigQuery ML is a practical lab with steps such as “What you'll build” and “Open BigQuery Console”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Ingest CSV (Comma-separated values) data to BigQuery using Cloud Data Fusion - Real time ingestion",
+      "url": "https://codelabs.developers.google.com/codelabs/real-time-csv-cdf-bq",
+      "description": "Guided Google Cloud lab. Ingest CSV (Comma-separated values) data to BigQuery using Cloud Data Fusion - Real time ingestion.",
+      "summary": "Google Codelabs – Ingest CSV (Comma-separated values) data to BigQuery using Cloud Data Fusion - Real time ingestion is a practical lab with steps such as “Create a GCS bucket to store input data and error logs using gsutil tool” and “Create a BigQuery dataset”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Ingest CSV data to BigQuery using Cloud Data Fusion - Batch ingestion",
+      "url": "https://codelabs.developers.google.com/codelabs/batch-csv-cdf-bq",
+      "description": "Guided Google Cloud lab. Ingest CSV data to BigQuery using Cloud Data Fusion - Batch ingestion.",
+      "summary": "Google Codelabs – Ingest CSV data to BigQuery using Cloud Data Fusion - Batch ingestion is a practical lab with steps such as “Create GCS bucket to store input data and error logs using gsutil tool” and “Create a BigQuery Dataset”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Introduction to Query Insights for Cloud SQL",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-sql-insights-intro",
+      "description": "Guided Google Cloud lab. Introduction to Query Insights for Cloud SQL.",
+      "summary": "Google Codelabs – Introduction to Query Insights for Cloud SQL is a practical lab with steps such as “Create a service account to use with the app” and “Create a service account in the Console”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Load and query data with the bq command-line tool for BigQuery",
+      "url": "https://codelabs.developers.google.com/codelabs/bigquery-cli",
+      "description": "Guided Google Cloud lab. Load and query data with the bq command-line tool for BigQuery.",
+      "summary": "Google Codelabs – Load and query data with the bq command-line tool for BigQuery is a practical lab with steps such as “Create a dataset” and “Create the data file”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Partitioning and Clustering in BigQuery",
+      "url": "https://codelabs.developers.google.com/codelabs/gcp-bq-partitioning-and-clustering",
+      "description": "Guided Google Cloud lab. Partitioning and Clustering in BigQuery.",
+      "summary": "Google Codelabs – Partitioning and Clustering in BigQuery is a practical lab with steps such as “Getting set up” and “Create a project”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Preprocessing BigQuery Data with PySpark on Dataproc",
+      "url": "https://codelabs.developers.google.com/codelabs/pyspark-bigquery",
+      "description": "Guided Google Cloud lab. Preprocessing BigQuery Data with PySpark on Dataproc.",
+      "summary": "Google Codelabs – Preprocessing BigQuery Data with PySpark on Dataproc is a practical lab with steps such as “Accessing BigQuery through the BigQuery Storage API” and “Using the BigQuery Web UI”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Query the Wikipedia dataset in BigQuery",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-bigquery-wikipedia",
+      "description": "Guided Google Cloud lab. Query the Wikipedia dataset in BigQuery.",
+      "summary": "Google Codelabs – Query the Wikipedia dataset in BigQuery is a practical lab with steps such as “Create a dataset” and “Load data into BigQuery”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Transform and Load Google Forms Survey Responses into BigQuery",
+      "url": "https://codelabs.developers.google.com/codelabs/survey-data-warehouse",
+      "description": "Guided Google Cloud lab. Transform and Load Google Forms Survey Responses into BigQuery.",
+      "summary": "Google Codelabs – Transform and Load Google Forms Survey Responses into BigQuery is a practical lab with steps such as “What you'll build” and “Manage Google Forms Responses”. Run the statements in sequence and check how changing the query changes the data returned.",
+      "price": "freemium"
     }
   ]
 }

@@ -680,6 +680,916 @@
       "description": "Run compact Rust programs and explore language features through annotated examples.",
       "summary": "Start with simple expressions and control flow before working through lifetimes, traits, error handling and concurrency. The examples are short enough to modify and run, which suits learners who prefer checking behavior directly.",
       "price": "free"
+    },
+    {
+      "name": "ICPC U Mapped Starter Set",
+      "url": "https://u.icpc.global/problems/",
+      "description": "Follow a structured sequence of contest programming problems.",
+      "summary": "Use ICPC U Mapped Starter Set to follow a structured sequence of contest programming problems. Choose a band and work through attributed tasks by algorithmic topic. Open each problem on its judge when you are ready to test your solution.",
+      "price": "free"
+    },
+    {
+      "name": "Programming Praxis",
+      "url": "https://programmingpraxis.com/contents/",
+      "description": "Solve written programming exercises with worked solutions.",
+      "summary": "Use Programming Praxis to solve written programming exercises with worked solutions. Find practice problems on strings, numbers and data structures, attempt them in the language of your choice, and compare with the solution.",
+      "price": "free"
+    },
+    {
+      "name": "Rosetta Code Tasks",
+      "url": "https://rosettacode.org/wiki/Category:Programming_Tasks",
+      "description": "Implement the same programming tasks in different languages.",
+      "summary": "Use Rosetta Code Tasks to implement the same programming tasks in different languages. Pick a task, write your own solution and compare it with implementations that use a different language or different data structures.",
+      "price": "free"
+    },
+    {
+      "name": "SICP Distilled Exercises",
+      "url": "https://www.sicpdistilled.com/",
+      "description": "Practice functional and recursive programming through SICP problems.",
+      "summary": "Use SICP Distilled Exercises to practice functional and recursive programming through SICP problems. Work through the exercises alongside concise summaries and compare how different evaluation and abstraction techniques change a solution.",
+      "price": "free"
+    },
+    {
+      "name": "The Weekly Challenge",
+      "url": "https://theweeklychallenge.org/",
+      "description": "Solve weekly problems in Perl, Raku or another language.",
+      "summary": "Use The Weekly Challenge to solve weekly problems in Perl, Raku or another language. Choose a past or current task, implement a solution and compare the published submissions to see different approaches.",
+      "price": "free"
+    },
+    {
+      "name": "Python Morsels Exercise List",
+      "url": "https://www.pythonmorsels.com/exercises/library/",
+      "description": "Practice idiomatic Python with exercises and test cases.",
+      "summary": "Use Python Morsels Exercise List to practice idiomatic Python with exercises and test cases. Write solutions to small tasks before reading the notes and compare how alternative implementations handle the same inputs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Learn C#",
+      "url": "https://www.codecademy.com/learn/learn-c-sharp",
+      "description": "Practice <a id=\"csharp\"></a>C with Learn C#.",
+      "summary": "Learn C# is a practice resource for <a id=\"csharp\"></a>C. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "freemium"
+    },
+    {
+      "name": "CppKoans",
+      "url": "https://github.com/torbjoernk/CppKoans",
+      "description": "Practice <a id=\"cpp\"></a>C++ with CppKoans.",
+      "summary": "CppKoans is a practice resource for <a id=\"cpp\"></a>C++. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Learn C++ - Free Interactive C++ Tutorial",
+      "url": "https://www.learn-cpp.org/",
+      "description": "Practice <a id=\"cpp\"></a>C++ with Learn C++ - Free Interactive C++ Tutorial.",
+      "summary": "Learn C++ - Free Interactive C++ Tutorial is a practice resource for <a id=\"cpp\"></a>C++. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Smooth CoffeeScript, Interactive Edition",
+      "url": "https://autotelicum.github.io/Smooth-CoffeeScript/interactive/interactive-coffeescript.html",
+      "description": "Practice CoffeeScript with Smooth CoffeeScript, Interactive Edition.",
+      "summary": "Smooth CoffeeScript, Interactive Edition is a practice resource for CoffeeScript. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Go",
+      "url": "https://www.codecademy.com/learn/learn-go",
+      "description": "Practice Go with Learn Go.",
+      "summary": "Learn Go is a practice resource for Go. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Learn Go Full Course",
+      "url": "https://www.boot.dev/courses/learn-golang",
+      "description": "Practice Go with Learn Go Full Course.",
+      "summary": "Learn Go Full Course is a practice resource for Go. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "freemium"
+    },
+    {
+      "name": "TCP Servers in Go",
+      "url": "https://app.codecrafters.io/concepts/go-tcp-server",
+      "description": "Practice Go with TCP Servers in Go.",
+      "summary": "TCP Servers in Go is a practice resource for Go. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Apollo Odyssey",
+      "url": "https://www.apollographql.com/tutorials/",
+      "description": "Practice GraphQL with Apollo Odyssey.",
+      "summary": "Apollo Odyssey is a practice resource for GraphQL. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Prototyping a professional website",
+      "url": "https://www.codecademy.com/learn/make-a-website",
+      "description": "Practice HTML and CSS with Prototyping a professional website.",
+      "summary": "Prototyping a professional website is a practice resource for HTML and CSS. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Learn Java",
+      "url": "https://www.learnjavaonline.org/",
+      "description": "Practice Java with Learn Java.",
+      "summary": "Learn Java is a practice resource for Java. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Learneroo Java tutorial",
+      "url": "https://www.learneroo.com/modules/11",
+      "description": "Practice Java with Learneroo Java tutorial.",
+      "summary": "Learneroo Java tutorial is a practice resource for Java. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Codecademy jquery track",
+      "url": "https://www.codecademy.com/learn/learn-jquery",
+      "description": "Practice JavaScript with Codecademy jquery track.",
+      "summary": "Codecademy jquery track is a practice resource for JavaScript. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Functional Programming in Javascript",
+      "url": "https://github.com/ReactiveX/learnrx",
+      "description": "Practice JavaScript with Functional Programming in Javascript.",
+      "summary": "Functional Programming in Javascript is a practice resource for JavaScript. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "JavaScript interactive tutorial on CodeCademy",
+      "url": "https://www.codecademy.com/learn/introduction-to-javascript",
+      "description": "Practice JavaScript with JavaScript interactive tutorial on CodeCademy.",
+      "summary": "JavaScript interactive tutorial on CodeCademy is a practice resource for JavaScript. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Javascripting",
+      "url": "https://github.com/workshopper/javascripting",
+      "description": "Practice JavaScript with Javascripting.",
+      "summary": "Javascripting is a practice resource for JavaScript. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Learn JavaScript: Online Course for Free",
+      "url": "https://code-basics.com/languages/javascript",
+      "description": "Practice JavaScript with Learn JavaScript: Online Course for Free.",
+      "summary": "Learn JavaScript: Online Course for Free is a practice resource for JavaScript. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "React Tutorial",
+      "url": "https://react-tutorial.app/",
+      "description": "Practice React with React Tutorial.",
+      "summary": "React Tutorial is a practice resource for React. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Libre Academy",
+      "url": "https://libre.academy/",
+      "description": "Practice programming with Libre Academy.",
+      "summary": "Libre Academy is a practice resource for programming. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Lisp Koans",
+      "url": "https://github.com/google/lisp-koans",
+      "description": "Practice Lisp with Lisp Koans.",
+      "summary": "Lisp Koans is a practice resource for Lisp. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Markdown Tutorial",
+      "url": "https://www.markdowntutorial.com/",
+      "description": "Practice Markdown with Markdown Tutorial.",
+      "summary": "Markdown Tutorial is a practice resource for Markdown. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "CodeBasics PHP",
+      "url": "https://code-basics.com/languages/php",
+      "description": "Practice PHP with CodeBasics PHP.",
+      "summary": "CodeBasics PHP is a practice resource for PHP. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Free Online Python Course for Beginners",
+      "url": "https://code-basics.com/languages/python",
+      "description": "Practice Python with Free Online Python Course for Beginners.",
+      "summary": "Free Online Python Course for Beginners is a practice resource for Python. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "futurecoder",
+      "url": "https://futurecoder.io/",
+      "description": "Practice Python with futurecoder.",
+      "summary": "futurecoder is a practice resource for Python. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Python Step by Step",
+      "url": "https://techbeamers.com/python-tutorial-step-by-step/",
+      "description": "Practice Python with Learn Python Step by Step.",
+      "summary": "Learn Python Step by Step is a practice resource for Python. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Python Foundations",
+      "url": "https://beginnercoder.net/learn/python-foundations",
+      "description": "Practice Python with Python Foundations.",
+      "summary": "Python Foundations is a practice resource for Python. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Python Koans",
+      "url": "https://github.com/gregmalcolm/python_koans",
+      "description": "Practice Python with Python Koans.",
+      "summary": "Python Koans is a practice resource for Python. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Python Programming Language",
+      "url": "https://www.geeksforgeeks.org/python/python-programming-language-tutorial/",
+      "description": "Practice Python with Python Programming Language.",
+      "summary": "Python Programming Language is a practice resource for Python. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Python Tutorial",
+      "url": "https://www.pythontutorial.net/",
+      "description": "Practice Python with Python Tutorial.",
+      "summary": "Python Tutorial is a practice resource for Python. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Pythonlings",
+      "url": "https://pythonlings.abhik.ai/",
+      "description": "Practice Python with Pythonlings.",
+      "summary": "Pythonlings is a practice resource for Python. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "CodeCademy Ruby",
+      "url": "https://www.codecademy.com/learn/learn-ruby",
+      "description": "Practice Ruby with CodeCademy Ruby.",
+      "summary": "CodeCademy Ruby is a practice resource for Ruby. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Rust-101",
+      "url": "https://www.ralfj.de/projects/rust-101/main.html",
+      "description": "Practice Rust with Rust-101.",
+      "summary": "Rust-101 is a practice resource for Rust. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Rust Primer",
+      "url": "https://app.codecrafters.io/collections/rust-primer",
+      "description": "Practice Rust with Rust Primer.",
+      "summary": "Rust Primer is a practice resource for Rust. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "TCP Servers in Rust",
+      "url": "https://app.codecrafters.io/concepts/rust-tcp-server",
+      "description": "Practice Rust with TCP Servers in Rust.",
+      "summary": "TCP Servers in Rust is a practice resource for Rust. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "LearnScala.org",
+      "url": "https://www.learnscala.org/",
+      "description": "Practice Scala with LearnScala.org.",
+      "summary": "LearnScala.org is a practice resource for Scala. Implement a solution before looking at any examples. Try a boundary case and adjust your code when it produces a different result from your expectation.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – C Track",
+      "url": "https://exercism.org/tracks/c",
+      "description": "Practice C on a dedicated track with submission tests.",
+      "summary": "The Exercism C track includes 84 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Clojure Track",
+      "url": "https://exercism.org/tracks/clojure",
+      "description": "Practice Clojure on a dedicated track with submission tests.",
+      "summary": "The Exercism Clojure track includes 105 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Common Lisp Track",
+      "url": "https://exercism.org/tracks/common-lisp",
+      "description": "Practice Common Lisp on a dedicated track with submission tests.",
+      "summary": "The Exercism Common Lisp track includes 92 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Crystal Track",
+      "url": "https://exercism.org/tracks/crystal",
+      "description": "Practice Crystal on a dedicated track with submission tests.",
+      "summary": "The Exercism Crystal track includes 142 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Dart Track",
+      "url": "https://exercism.org/tracks/dart",
+      "description": "Practice Dart on a dedicated track with submission tests.",
+      "summary": "The Exercism Dart track includes 78 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Elixir Track",
+      "url": "https://exercism.org/tracks/elixir",
+      "description": "Practice Elixir on a dedicated track with submission tests.",
+      "summary": "The Exercism Elixir track includes 168 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Elm Track",
+      "url": "https://exercism.org/tracks/elm",
+      "description": "Practice Elm on a dedicated track with submission tests.",
+      "summary": "The Exercism Elm track includes 110 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Erlang Track",
+      "url": "https://exercism.org/tracks/erlang",
+      "description": "Practice Erlang on a dedicated track with submission tests.",
+      "summary": "The Exercism Erlang track includes 85 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – F# Track",
+      "url": "https://exercism.org/tracks/fsharp",
+      "description": "Practice F# on a dedicated track with submission tests.",
+      "summary": "The Exercism F# track includes 148 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Fortran Track",
+      "url": "https://exercism.org/tracks/fortran",
+      "description": "Practice Fortran on a dedicated track with submission tests.",
+      "summary": "The Exercism Fortran track includes 45 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Go Track",
+      "url": "https://exercism.org/tracks/go",
+      "description": "Practice Go on a dedicated track with submission tests.",
+      "summary": "The Exercism Go track includes 168 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Groovy Track",
+      "url": "https://exercism.org/tracks/groovy",
+      "description": "Practice Groovy on a dedicated track with submission tests.",
+      "summary": "The Exercism Groovy track includes 66 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Haskell Track",
+      "url": "https://exercism.org/tracks/haskell",
+      "description": "Practice Haskell on a dedicated track with submission tests.",
+      "summary": "The Exercism Haskell track includes 110 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Java Track",
+      "url": "https://exercism.org/tracks/java",
+      "description": "Practice Java on a dedicated track with submission tests.",
+      "summary": "The Exercism Java track includes 160 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – JavaScript Track",
+      "url": "https://exercism.org/tracks/javascript",
+      "description": "Practice JavaScript on a dedicated track with submission tests.",
+      "summary": "The Exercism JavaScript track includes 160 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Julia Track",
+      "url": "https://exercism.org/tracks/julia",
+      "description": "Practice Julia on a dedicated track with submission tests.",
+      "summary": "The Exercism Julia track includes 135 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Kotlin Track",
+      "url": "https://exercism.org/tracks/kotlin",
+      "description": "Practice Kotlin on a dedicated track with submission tests.",
+      "summary": "The Exercism Kotlin track includes 88 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Lua Track",
+      "url": "https://exercism.org/tracks/lua",
+      "description": "Practice Lua on a dedicated track with submission tests.",
+      "summary": "The Exercism Lua track includes 117 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Nim Track",
+      "url": "https://exercism.org/tracks/nim",
+      "description": "Practice Nim on a dedicated track with submission tests.",
+      "summary": "The Exercism Nim track includes 71 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – OCaml Track",
+      "url": "https://exercism.org/tracks/ocaml",
+      "description": "Practice OCaml on a dedicated track with submission tests.",
+      "summary": "The Exercism OCaml track includes 60 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – PHP Track",
+      "url": "https://exercism.org/tracks/php",
+      "description": "Practice PHP on a dedicated track with submission tests.",
+      "summary": "The Exercism PHP track includes 122 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – PowerShell Track",
+      "url": "https://exercism.org/tracks/powershell",
+      "description": "Practice PowerShell on a dedicated track with submission tests.",
+      "summary": "The Exercism PowerShell track includes 136 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Prolog Track",
+      "url": "https://exercism.org/tracks/prolog",
+      "description": "Practice Prolog on a dedicated track with submission tests.",
+      "summary": "The Exercism Prolog track includes 109 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Python Track",
+      "url": "https://exercism.org/tracks/python",
+      "description": "Practice Python on a dedicated track with submission tests.",
+      "summary": "The Exercism Python track includes 146 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – R Track",
+      "url": "https://exercism.org/tracks/r",
+      "description": "Practice R on a dedicated track with submission tests.",
+      "summary": "The Exercism R track includes 111 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Racket Track",
+      "url": "https://exercism.org/tracks/racket",
+      "description": "Practice Racket on a dedicated track with submission tests.",
+      "summary": "The Exercism Racket track includes 84 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Ruby Track",
+      "url": "https://exercism.org/tracks/ruby",
+      "description": "Practice Ruby on a dedicated track with submission tests.",
+      "summary": "The Exercism Ruby track includes 121 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Rust Track",
+      "url": "https://exercism.org/tracks/rust",
+      "description": "Practice Rust on a dedicated track with submission tests.",
+      "summary": "The Exercism Rust track includes 99 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Scala Track",
+      "url": "https://exercism.org/tracks/scala",
+      "description": "Practice Scala on a dedicated track with submission tests.",
+      "summary": "The Exercism Scala track includes 96 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Scheme Track",
+      "url": "https://exercism.org/tracks/scheme",
+      "description": "Practice Scheme on a dedicated track with submission tests.",
+      "summary": "The Exercism Scheme track includes 73 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Swift Track",
+      "url": "https://exercism.org/tracks/swift",
+      "description": "Practice Swift on a dedicated track with submission tests.",
+      "summary": "The Exercism Swift track includes 116 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – TypeScript Track",
+      "url": "https://exercism.org/tracks/typescript",
+      "description": "Practice TypeScript on a dedicated track with submission tests.",
+      "summary": "The Exercism TypeScript track includes 110 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – Zig Track",
+      "url": "https://exercism.org/tracks/zig",
+      "description": "Practice Zig on a dedicated track with submission tests.",
+      "summary": "The Exercism Zig track includes 105 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Debug Type Coercion Errors in a Buggy App",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-debug-type-coercion-errors/debug-type-coercion-errors-in-a-buggy-app",
+      "description": "Practical freeCodeCamp exercise. Debug Type Coercion Errors in a Buggy App.",
+      "summary": "Debug Type Coercion Errors in a Buggy App uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Debug Increment and Decrement Operator Errors in a Buggy App",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-debug-increment-and-decrement-operator-errors/debug-increment-and-decrement-operator-errors-in-a-buggy-app",
+      "description": "Practical freeCodeCamp exercise. Debug Increment and Decrement Operator Errors in a Buggy App.",
+      "summary": "Debug Increment and Decrement Operator Errors in a Buggy App uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Fortune Teller",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-fortune-teller/build-a-fortune-teller",
+      "description": "Practical freeCodeCamp exercise. Build a Fortune Teller.",
+      "summary": "Build a Fortune Teller uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Boolean Check Function",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-boolean-check/build-a-boolean-check-function",
+      "description": "Practical freeCodeCamp exercise. Build a Boolean Check Function.",
+      "summary": "Build a Boolean Check Function uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build an Email Masker",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-email-masker/build-an-email-masker",
+      "description": "Practical freeCodeCamp exercise. Build an Email Masker.",
+      "summary": "Build an Email Masker uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Celsius to Fahrenheit Converter",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-celsius-to-fahrenheit-converter/build-a-celsius-to-fahrenheit-converter",
+      "description": "Practical freeCodeCamp exercise. Build a Celsius to Fahrenheit Converter.",
+      "summary": "Build a Celsius to Fahrenheit Converter uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Leap Year Calculator",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-leap-year-calculator/build-a-leap-year-calculator",
+      "description": "Practical freeCodeCamp exercise. Build a Leap Year Calculator.",
+      "summary": "Build a Leap Year Calculator uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Confirm the Ending Tool",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-string-ending-checker/implement-a-string-ending-checker-function",
+      "description": "Practical freeCodeCamp exercise. Build a Confirm the Ending Tool.",
+      "summary": "Build a Confirm the Ending Tool uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Lunch Picker Program",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-lunch-picker-program/build-a-lunch-picker-program",
+      "description": "Practical freeCodeCamp exercise. Build a Lunch Picker Program.",
+      "summary": "Build a Lunch Picker Program uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Golf Score Translator",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-golf-score-translator/build-a-golf-score-translator",
+      "description": "Practical freeCodeCamp exercise. Build a Golf Score Translator.",
+      "summary": "Build a Golf Score Translator uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Cargo Manifest Validator",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-cargo-manifest-validator/lab-cargo-manifest-validator",
+      "description": "Practical freeCodeCamp exercise. Build a Cargo Manifest Validator.",
+      "summary": "Build a Cargo Manifest Validator uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Quiz Game",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-quiz-game/lab-quiz-game",
+      "description": "Practical freeCodeCamp exercise. Build a Quiz Game.",
+      "summary": "Build a Quiz Game uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Record Collection",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-record-collection/build-a-record-collection",
+      "description": "Practical freeCodeCamp exercise. Build a Record Collection.",
+      "summary": "Build a Record Collection uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Factorial Calculator",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-factorial-calculator/build-a-factorial-calculator",
+      "description": "Practical freeCodeCamp exercise. Build a Factorial Calculator.",
+      "summary": "Build a Factorial Calculator uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a String Repeating Function",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-repeat-a-string/build-a-string-repeating-function",
+      "description": "Practical freeCodeCamp exercise. Build a String Repeating Function.",
+      "summary": "Build a String Repeating Function uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Longest Word Finder App",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-longest-word-in-a-string/build-a-longest-word-finder-app",
+      "description": "Practical freeCodeCamp exercise. Build a Longest Word Finder App.",
+      "summary": "Build a Longest Word Finder App uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Implement the Mutations Algorithm",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-mutations/implement-the-mutations-algorithm",
+      "description": "Practical freeCodeCamp exercise. Implement the Mutations Algorithm.",
+      "summary": "Implement the Mutations Algorithm uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Profile Lookup",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/lab-profile-lookup/lab-profile-lookup",
+      "description": "Practical freeCodeCamp exercise. Build a Profile Lookup.",
+      "summary": "Build a Profile Lookup uses JavaScript code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build an Apply Discount Function",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-discount-calculator/build-a-discount-calculator",
+      "description": "Practical freeCodeCamp exercise. Build an Apply Discount Function.",
+      "summary": "Build an Apply Discount Function uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build an RPG Character",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-rpg-character/build-an-rpg-character",
+      "description": "Practical freeCodeCamp exercise. Build an RPG Character.",
+      "summary": "Build an RPG Character uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Number Pattern Generator",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-number-pattern-generator/build-a-number-pattern-generator",
+      "description": "Practical freeCodeCamp exercise. Build a Number Pattern Generator.",
+      "summary": "Build a Number Pattern Generator uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a User Configuration Manager",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-user-configuration-manager/build-a-user-configuration-manager",
+      "description": "Practical freeCodeCamp exercise. Build a User Configuration Manager.",
+      "summary": "Build a User Configuration Manager uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Debug an ISBN Validator",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-isbn-validator/debug-an-isbn-validator",
+      "description": "Practical freeCodeCamp exercise. Debug an ISBN Validator.",
+      "summary": "Debug an ISBN Validator uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Planet Class",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-planet-class/build-a-planet-class",
+      "description": "Practical freeCodeCamp exercise. Build a Planet Class.",
+      "summary": "Build a Planet Class uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Budget App",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-budget-app/build-a-budget-app",
+      "description": "Practical freeCodeCamp exercise. Build a Budget App.",
+      "summary": "Build a Budget App uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Game Character Stats Tracker",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-game-character-stats/lab-game-character-stats",
+      "description": "Practical freeCodeCamp exercise. Build a Game Character Stats Tracker.",
+      "summary": "Build a Game Character Stats Tracker uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Player Interface",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-player-interface/build-a-player-interface",
+      "description": "Practical freeCodeCamp exercise. Build a Player Interface.",
+      "summary": "Build a Player Interface uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Polygon Area Calculator",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-polygon-area-calculator/build-a-polygon-area-calculator",
+      "description": "Practical freeCodeCamp exercise. Build a Polygon Area Calculator.",
+      "summary": "Build a Polygon Area Calculator uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Hash Table",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-hash-table/build-a-hash-table",
+      "description": "Practical freeCodeCamp exercise. Build a Hash Table.",
+      "summary": "Build a Hash Table uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Range of Numbers Generator",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-range-of-numbers-python/build-a-range-of-numbers-generator",
+      "description": "Practical freeCodeCamp exercise. Build a Range of Numbers Generator.",
+      "summary": "Build a Range of Numbers Generator uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Implement the Bisection Method",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-bisection-method/implement-the-bisection-method",
+      "description": "Practical freeCodeCamp exercise. Implement the Bisection Method.",
+      "summary": "Implement the Bisection Method uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Implement the Quicksort Algorithm",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-quicksort/implement-the-quicksort-algorithm",
+      "description": "Practical freeCodeCamp exercise. Implement the Quicksort Algorithm.",
+      "summary": "Implement the Quicksort Algorithm uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Implement the Selection Sort Algorithm",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-selection-sort/implement-selection-sort-algorithm",
+      "description": "Practical freeCodeCamp exercise. Implement the Selection Sort Algorithm.",
+      "summary": "Implement the Selection Sort Algorithm uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Implement the Tower of Hanoi Algorithm",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-tower-of-hanoi/implement-the-tower-of-hanoi-algorithm",
+      "description": "Practical freeCodeCamp exercise. Implement the Tower of Hanoi Algorithm.",
+      "summary": "Implement the Tower of Hanoi Algorithm uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Implement the Depth-First Search Algorithm",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-depth-first-search/lab-depth-first-search",
+      "description": "Practical freeCodeCamp exercise. Implement the Depth-First Search Algorithm.",
+      "summary": "Implement the Depth-First Search Algorithm uses Python code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Debug Camperbot's Profile Page",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-debug-camperbots-profile-page/lab-debug-camperbots-profile-page",
+      "description": "Practical freeCodeCamp exercise. Debug Camperbot's Profile Page.",
+      "summary": "Debug Camperbot's Profile Page uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Recipe Page",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-recipe-page/build-a-recipe-page",
+      "description": "Practical freeCodeCamp exercise. Build a Recipe Page.",
+      "summary": "Build a Recipe Page uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Travel Agency Page",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-travel-agency-page/build-a-travel-agency-page",
+      "description": "Practical freeCodeCamp exercise. Build a Travel Agency Page.",
+      "summary": "Build a Travel Agency Page uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build an HTML Audio and Video Player",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-html-audio-and-video-player/build-an-html-audio-and-video-player",
+      "description": "Practical freeCodeCamp exercise. Build an HTML Audio and Video Player.",
+      "summary": "Build an HTML Audio and Video Player uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Video Compilation Page",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-video-compilation-page/build-a-video-compilation-page",
+      "description": "Practical freeCodeCamp exercise. Build a Video Compilation Page.",
+      "summary": "Build a Video Compilation Page uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build an Event Hub",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-event-hub/lab-event-hub",
+      "description": "Practical freeCodeCamp exercise. Build an Event Hub.",
+      "summary": "Build an Event Hub uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Book Catalog Table",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-book-catalog-table/build-a-book-catalog-table",
+      "description": "Practical freeCodeCamp exercise. Build a Book Catalog Table.",
+      "summary": "Build a Book Catalog Table uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Survey Form",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-survey-form/build-a-survey-form",
+      "description": "Practical freeCodeCamp exercise. Build a Survey Form.",
+      "summary": "Build a Survey Form uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Debug a Donation Form",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-debug-donation-form/debug-donation-form",
+      "description": "Practical freeCodeCamp exercise. Debug a Donation Form.",
+      "summary": "Debug a Donation Form uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Checkout Page",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-checkout-page/build-a-checkout-page",
+      "description": "Practical freeCodeCamp exercise. Build a Checkout Page.",
+      "summary": "Build a Checkout Page uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Design a Movie Review Page",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-movie-review-page/design-a-movie-review-page",
+      "description": "Practical freeCodeCamp exercise. Design a Movie Review Page.",
+      "summary": "Design a Movie Review Page uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Multimedia Player",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-multimedia-player/lab-multimedia-player",
+      "description": "Practical freeCodeCamp exercise. Build a Multimedia Player.",
+      "summary": "Build a Multimedia Player uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Design a Business Card",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-business-card/design-a-business-card",
+      "description": "Practical freeCodeCamp exercise. Design a Business Card.",
+      "summary": "Design a Business Card uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Stylized To-Do list",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-stylized-to-do-list/build-a-stylized-to-do-list",
+      "description": "Practical freeCodeCamp exercise. Build a Stylized To-Do list.",
+      "summary": "Build a Stylized To-Do list uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Design a Blog Post Card",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-blog-post-card/lab-blog-post-card",
+      "description": "Practical freeCodeCamp exercise. Design a Blog Post Card.",
+      "summary": "Design a Blog Post Card uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build an Event Flyer Page",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-event-flyer-page/build-an-event-flyer-page",
+      "description": "Practical freeCodeCamp exercise. Build an Event Flyer Page.",
+      "summary": "Build an Event Flyer Page uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Job Application Form",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-job-application-form/lab-job-application-form",
+      "description": "Practical freeCodeCamp exercise. Build a Job Application Form.",
+      "summary": "Build a Job Application Form uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Design a Set of Colored Boxes",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-colored-boxes/set-of-colored-boxes",
+      "description": "Practical freeCodeCamp exercise. Design a Set of Colored Boxes.",
+      "summary": "Design a Set of Colored Boxes uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Design a Contact Form",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-contact-form/design-a-contact-form",
+      "description": "Practical freeCodeCamp exercise. Design a Contact Form.",
+      "summary": "Design a Contact Form uses HTML and CSS code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build a Reusable Footer",
+      "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/lab-reusable-footer/build-a-reusable-footer",
+      "description": "Practical freeCodeCamp exercise. Build a Reusable Footer.",
+      "summary": "Build a Reusable Footer uses frontend libraries code that satisfies the lab requirements. Read the expected behavior before writing the code, and use the test feedback to see which examples or edge cases are still missing.",
+      "price": "free"
+    },
+    {
+      "name": "SIGCSE Nifty Assignments – Recursive Turtle Graphics",
+      "url": "https://nifty.stanford.edu/2013/roberts-turtlegraphics/",
+      "description": "Classroom coding assignment on recursive turtle graphics.",
+      "summary": "This SIGCSE Nifty Assignments resource gives you written requirements for Recursive Turtle Graphics. Implement recursive drawing rules and use the generated images to test the relationship between the base case and repeated patterns.",
+      "price": "free"
+    },
+    {
+      "name": "SIGCSE Nifty Assignments – Backtracking Search Assignment",
+      "url": "https://nifty.stanford.edu/2003/backtracking/",
+      "description": "Classroom coding assignment on backtracking search assignment.",
+      "summary": "This SIGCSE Nifty Assignments resource gives you written requirements for Backtracking Search Assignment. Work through the provided problem and design a search that abandons an intermediate state when it cannot reach a valid result.",
+      "price": "free"
     }
   ]
 }

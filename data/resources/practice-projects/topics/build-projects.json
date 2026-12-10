@@ -643,6 +643,1406 @@
       "description": "Build programming projects from detailed coding challenge specifications.",
       "summary": "The site presents implementation challenges such as building a command-line tool or a small network protocol, with specifications that help turn ideas into working programs. Developers implement each project in their preferred language and can compare their approach with published walkthroughs. The core challenges are available without charge.",
       "price": "freemium"
+    },
+    {
+      "name": "Android Dice Roller App",
+      "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-build-a-dice-roller-app",
+      "description": "Build an interactive Android app with Jetpack Compose.",
+      "summary": "Use Android Dice Roller App to build an interactive Android app with Jetpack Compose. Create a button-driven interface and connect it to generated data so you can see recomposition when the displayed die changes.",
+      "price": "free"
+    },
+    {
+      "name": "Android Room Inventory App",
+      "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-persisting-data-room",
+      "description": "Build local persistence into a Compose inventory app.",
+      "summary": "Use Android Room Inventory App to build local persistence into a Compose inventory app. Model stored records and connect the data access layer with the interface as you follow a sequence of persistence steps.",
+      "price": "free"
+    },
+    {
+      "name": "Android Cupcake Navigation Project",
+      "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-navigation",
+      "description": "Build navigation between multiple Compose app screens.",
+      "summary": "Use Android Cupcake Navigation Project to build navigation between multiple Compose app screens. Connect the order screens, pass state and test what happens with forward and backward navigation.",
+      "price": "free"
+    },
+    {
+      "name": "Android Mars Photos Networking Project",
+      "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-getting-data-internet",
+      "description": "Connect an Android app to a network service.",
+      "summary": "Use Android Mars Photos Networking Project to connect an Android app to a network service. Follow the project to retrieve structured data and use application state to display the results from the service.",
+      "price": "free"
+    },
+    {
+      "name": "Android WorkManager Blur App",
+      "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-workmanager",
+      "description": "Build an Android project that performs background work.",
+      "summary": "Use Android WorkManager Blur App to build an Android project that performs background work. Create and run a task for image processing and reason about how the app schedules and observes its completion.",
+      "price": "free"
+    },
+    {
+      "name": "Android Compose Accessibility Workshop",
+      "url": "https://developer.android.com/codelabs/jetpack-compose-accessibility",
+      "description": "Make a sample Compose app more accessible.",
+      "summary": "Use Android Compose Accessibility Workshop to make a sample Compose app more accessible. Work through accessibility issues in a sample project and use semantics and assistive-technology checks to verify your changes.",
+      "price": "free"
+    },
+    {
+      "name": "Flutter Layouts App Design",
+      "url": "https://docs.flutter.dev/ui/layout/tutorial",
+      "description": "Construct a complete page layout with Flutter widgets.",
+      "summary": "Use Flutter Layouts App Design to construct a complete page layout with Flutter widgets. Build a sample interface from rows, columns and reusable widgets and run it to see how the chosen layout constraints affect the display.",
+      "price": "free"
+    },
+    {
+      "name": "Phoenix LiveView Getting Started",
+      "url": "https://phoenix-live-view.hexdocs.pm/welcome.html",
+      "description": "Build an interactive server-rendered experience in Elixir.",
+      "summary": "Use Phoenix LiveView Getting Started to build an interactive server-rendered experience in Elixir. Use the introductory project and examples to connect state and events to view updates while the application is running.",
+      "price": "free"
+    },
+    {
+      "name": "React Tic-Tac-Toe Tutorial",
+      "url": "https://react.dev/learn/tutorial-tic-tac-toe",
+      "description": "Build a React game with component state and move history.",
+      "summary": "Use React Tic-Tac-Toe Tutorial to build a React game with component state and move history. Render the board, record moves and use stored snapshots to revisit earlier states as the game progresses.",
+      "price": "free"
+    },
+    {
+      "name": "MDN Web Development Image Gallery Challenge",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Image_gallery",
+      "description": "Implement an interactive image gallery with browser APIs.",
+      "summary": "Use MDN Web Development Image Gallery Challenge to implement an interactive image gallery with browser APIs. Use the starter files and requirements to practice attaching event handlers, changing displayed images and manipulating the DOM.",
+      "price": "free"
+    },
+    {
+      "name": "MDN Structuring a Page of Content Challenge",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_a_page_of_content",
+      "description": "Build a complete HTML page using semantic structure.",
+      "summary": "Use MDN Structuring a Page of Content Challenge to build a complete HTML page using semantic structure. Turn supplied content into an organized page and check how headings, navigation and meaningful elements describe the result.",
+      "price": "free"
+    },
+    {
+      "name": "MDN Accessible Website Challenge",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/Accessibility_troubleshooting",
+      "description": "Repair accessibility problems on a practical web project.",
+      "summary": "Use MDN Accessible Website Challenge to repair accessibility problems on a practical web project. Use the provided page to find barriers and improve labels, text and markup before checking behavior with relevant browser tools.",
+      "price": "free"
+    },
+    {
+      "name": "MDN Three.js Basic Demo",
+      "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Three.js",
+      "description": "Build a basic 3D scene in a browser.",
+      "summary": "Use MDN Three.js Basic Demo to build a basic 3D scene in a browser. Create a scene, camera and renderer, then change the objects and animation to understand the rendering loop.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Guided project - Debug and handle exceptions in a C# console application using Visual Studio Code",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-debug-handle-exceptions-c-sharp-console-application/",
+      "description": "Hands-on Microsoft Learn module. Guided project - Debug and handle exceptions in a C# console application using Visual Studio Code.",
+      "summary": "Microsoft Learn – Guided project - Debug and handle exceptions in a C# console application using Visual Studio Code is a 50-minute beginner module. Study its steps, then use the exercise to introduction and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Guided project - Develop conditional branching and looping structures in C#",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-develop-conditional-branching-looping/",
+      "description": "Hands-on Microsoft Learn module. Guided project - Develop conditional branching and looping structures in C#.",
+      "summary": "Microsoft Learn – Guided project - Develop conditional branching and looping structures in C# is a 100-minute beginner module. Study its steps, then use the exercise to build sample data and menu selection loops and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Guided project - Work with variable data in C#",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-work-variable-data-c-sharp/",
+      "description": "Hands-on Microsoft Learn module. Guided project - Work with variable data in C#.",
+      "summary": "Microsoft Learn – Guided project - Work with variable data in C# is a 38-minute beginner module. Study its steps, then use the exercise to review starter code and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Guided project - Develop foreach and if-elseif-else structures to process array data in C#",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-arrays-iteration-selection/",
+      "description": "Hands-on Microsoft Learn module. Guided project - Develop foreach and if-elseif-else structures to process array data in C#.",
+      "summary": "Microsoft Learn – Guided project - Develop foreach and if-elseif-else structures to process array data in C# is a 93-minute beginner module. Study its steps, then use the exercise to create arrays and foreach loops and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Write a Shell in C",
+      "url": "https://brennan.io/2015/01/16/write-a-shell-in-c/",
+      "description": "Guided project to write a Shell in C.",
+      "summary": "Follow Write a Shell in C as a hands-on project. Try a short command against the program and check how it handles input, output and process completion.",
+      "price": "free"
+    },
+    {
+      "name": "Write a FUSE Filesystem",
+      "url": "https://www.cs.nmsu.edu/~pfeiffer/fuse-tutorial/",
+      "description": "Guided project to write a FUSE Filesystem.",
+      "summary": "Follow Write a FUSE Filesystem as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Text Editor",
+      "url": "https://viewsourcecode.org/snaptoken/kilo/",
+      "description": "Guided project to build Your Own Text Editor.",
+      "summary": "Follow Build Your Own Text Editor as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Write an OS from scratch",
+      "url": "https://github.com/tuhdo/os01",
+      "description": "Guided project to write an OS from scratch.",
+      "summary": "Follow Write an OS from scratch as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "create an OS from scratch",
+      "url": "https://github.com/cfenollosa/os-tutorial",
+      "description": "Guided project to create an OS from scratch.",
+      "summary": "Follow create an OS from scratch as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Implementing a Key-Value Store",
+      "url": "https://codecapsule.com/2012/11/07/ikvs-implementing-a-key-value-store-table-of-contents/",
+      "description": "Follow a practical tutorial for Implementing a Key-Value Store.",
+      "summary": "Follow Implementing a Key-Value Store as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Live Code-reloader Library for C++",
+      "url": "https://howistart.org/posts/cpp/1/index.html",
+      "description": "Guided project to build a Live Code-reloader Library for C++.",
+      "summary": "Follow Build a Live Code-reloader Library for C++ as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Write a hash table in C",
+      "url": "https://github.com/jamesroutley/write-a-hash-table",
+      "description": "Guided project to write a hash table in C.",
+      "summary": "Follow Write a hash table in C as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Let's Build a Simple Database",
+      "url": "https://cstack.github.io/db_tutorial/",
+      "description": "Guided project to let's Build a Simple Database.",
+      "summary": "Follow Let's Build a Simple Database as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Write a Bootloader in C",
+      "url": "https://parkermakes.uk/2017/10/13/writing-a-bootloader/",
+      "description": "Guided project to write a Bootloader in C.",
+      "summary": "Follow Write a Bootloader in C as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Write Your Own Virtual Machine",
+      "url": "https://www.jmeiners.com/lc3-vm/",
+      "description": "Guided project to write Your Own Virtual Machine.",
+      "summary": "Follow Write Your Own Virtual Machine as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Implementing a Language with LLVM",
+      "url": "https://llvm.org/docs/tutorial/#kaleidoscope-implementing-a-language-with-llvm",
+      "description": "Follow a practical tutorial for Implementing a Language with LLVM.",
+      "summary": "Follow Implementing a Language with LLVM as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "freemium"
+    },
+    {
+      "name": "Create a Rogue-like game in C#",
+      "url": "https://roguesharp.wordpress.com/",
+      "description": "Guided project to create a Rogue-like game in C#.",
+      "summary": "Follow Create a Rogue-like game in C# as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Twitter Bot with Clojure",
+      "url": "https://howistart.org/posts/clojure/1/index.html",
+      "description": "Guided project to build a Twitter Bot with Clojure.",
+      "summary": "Follow Build a Twitter Bot with Clojure as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Write your own Excel in 100 lines of F#",
+      "url": "https://tomasp.net/blog/2018/write-your-own-excel/",
+      "description": "Guided project to write your own Excel in 100 lines of F#.",
+      "summary": "Follow Write your own Excel in 100 lines of F# as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Simple HTTP Server with Java",
+      "url": "https://javarevisited.blogspot.com/2015/06/how-to-create-http-server-in-java-serversocket-example.html",
+      "description": "Guided project to build a Simple HTTP Server with Java.",
+      "summary": "Follow Build a Simple HTTP Server with Java as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Spring Boot App with User Authentication",
+      "url": "https://spring.io/guides/gs/securing-web/",
+      "description": "Guided project to build a Spring Boot App with User Authentication.",
+      "summary": "Follow Build a Spring Boot App with User Authentication as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Simple Weather App With Vanilla JavaScript",
+      "url": "https://webdesign.tutsplus.com/build-a-simple-weather-app-with-vanilla-javascript--cms-33893t",
+      "description": "Guided project to build a Simple Weather App With Vanilla JavaScript.",
+      "summary": "Follow Build a Simple Weather App With Vanilla JavaScript as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build an HTML Calculator with JS",
+      "url": "https://www.freecodecamp.org/news/how-to-build-an-html-calculator-app-from-scratch-using-javascript-4454b8714b98",
+      "description": "Guided project to build an HTML Calculator with JS.",
+      "summary": "Follow Build an HTML Calculator with JS as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build Snake using only JavaScript, HTML & CSS",
+      "url": "https://www.freecodecamp.org/news/think-like-a-programmer-how-to-build-snake-using-only-javascript-html-and-css-7b1479c3339e/",
+      "description": "Guided project to build Snake using only JavaScript, HTML & CSS.",
+      "summary": "Follow Build Snake using only JavaScript, HTML & CSS as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Full Stack Movie Voting App with Test-First Development using Mocha, React, Redux and Immutable",
+      "url": "https://teropa.info/blog/2015/09/10/full-stack-redux-tutorial.html",
+      "description": "Guided project to build a Full Stack Movie Voting App with Test-First Development using Mocha, React, Redux and Immutable.",
+      "summary": "Follow Build a Full Stack Movie Voting App with Test-First Development using Mocha, React, Redux and Immutable as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Chrome Extension with React + Parcel",
+      "url": "https://www.freecodecamp.org/news/building-chrome-extensions-in-react-parcel-79d0240dd58f",
+      "description": "Guided project to build A Chrome Extension with React + Parcel.",
+      "summary": "Follow Build A Chrome Extension with React + Parcel as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build A ToDo App With React Native",
+      "url": "https://hasura.io/blog/tutorial-fullstack-react-native-with-graphql-and-authentication-18183d13373a",
+      "description": "Guided project to build A ToDo App With React Native.",
+      "summary": "Follow Build A ToDo App With React Native as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Make a Chat Application",
+      "url": "https://www.freecodecamp.org/news/how-to-build-a-chat-application-using-react-redux-redux-saga-and-web-sockets-47423e4bc21a",
+      "description": "Guided project to make a Chat Application.",
+      "summary": "Follow Make a Chat Application as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Create a News App with React Native",
+      "url": "https://www.freecodecamp.org/news/create-a-news-app-using-react-native-ced249263627",
+      "description": "Guided project to create a News App with React Native.",
+      "summary": "Follow Create a News App with React Native as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own React Boilerplate",
+      "url": "https://www.freecodecamp.org/news/how-to-build-your-own-react-boilerplate-2f8cbbeb9b3f",
+      "description": "Guided project to build Your Own React Boilerplate.",
+      "summary": "Follow Build Your Own React Boilerplate as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build an Appointment Scheduler",
+      "url": "https://hackernoon.com/build-an-appointment-scheduler-using-react-twilio-and-cosmic-js-95377f6d1040",
+      "description": "Guided project to build an Appointment Scheduler.",
+      "summary": "Follow Build an Appointment Scheduler as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Vue.js Application Tutorial – Creating a Simple Budgeting App with Vue",
+      "url": "https://matthiashager.com/complete-vuejs-application-tutorial/",
+      "description": "Follow a practical tutorial for Vue.js Application Tutorial – Creating a Simple Budgeting App with Vue.",
+      "summary": "Follow Vue.js Application Tutorial – Creating a Simple Budgeting App with Vue as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Blog with Vue, GraphQL and Apollo",
+      "url": "https://www.digitalocean.com/community/tutorials/how-to-build-a-blog-with-vue-graphql-and-apollo-client",
+      "description": "Guided project to build a Blog with Vue, GraphQL and Apollo.",
+      "summary": "Follow Build a Blog with Vue, GraphQL and Apollo as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Native Desktop App with JS",
+      "url": "https://www.freecodecamp.org/news/build-native-desktop-apps-with-javascript-a49ede90d8e9",
+      "description": "Guided project to build A Native Desktop App with JS.",
+      "summary": "Follow Build A Native Desktop App with JS as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Make 2D Breakout Game using Phaser",
+      "url": "https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_Phaser",
+      "description": "Guided project to make 2D Breakout Game using Phaser.",
+      "summary": "Follow Make 2D Breakout Game using Phaser as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Desktop Chat App with React and Electron",
+      "url": "https://www.freecodecamp.org/news/build-a-desktop-chat-app-with-react-electron-and-chatkit-744d168e6f2f",
+      "description": "Guided project to build A Desktop Chat App with React and Electron.",
+      "summary": "Follow Build A Desktop Chat App with React and Electron as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Web Framework in Less Than 20 Lines of Code",
+      "url": "https://www.pubnub.com/blog/build-yourself-a-web-framework-in-less-than-20-lines-of-code/",
+      "description": "Guided project to build a Web Framework in Less Than 20 Lines of Code.",
+      "summary": "Follow Build a Web Framework in Less Than 20 Lines of Code as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build Yourself a Redux",
+      "url": "https://zapier.com/blog/how-to-build-redux/",
+      "description": "Guided project to build Yourself a Redux.",
+      "summary": "Follow Build Yourself a Redux as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Realtime Serverless GraphQL API with WebSockets on AWS",
+      "url": "https://andrewgriffithsonline.com/blog/serverless-websockets-on-aws/",
+      "description": "Guided project to build A Realtime Serverless GraphQL API with WebSockets on AWS.",
+      "summary": "Follow Build A Realtime Serverless GraphQL API with WebSockets on AWS as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Todo List with Django and Test-Driven Development",
+      "url": "https://www.obeythetestinggoat.com/",
+      "description": "Guided project to build a Todo List with Django and Test-Driven Development.",
+      "summary": "Follow Build a Todo List with Django and Test-Driven Development as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a RESTful Microservice in Python",
+      "url": "https://www.skybert.net/python/developing-a-restful-micro-service-in-python/",
+      "description": "Guided project to build a RESTful Microservice in Python.",
+      "summary": "Follow Build a RESTful Microservice in Python as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Simple Web App With Flask",
+      "url": "https://pythonspot.com/flask-web-app-with-python/",
+      "description": "Guided project to build A Simple Web App With Flask.",
+      "summary": "Follow Build A Simple Web App With Flask as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your First Streamlit Data App",
+      "url": "https://docs.streamlit.io/get-started/tutorials/create-an-app",
+      "description": "Guided project to build Your First Streamlit Data App.",
+      "summary": "Follow Build Your First Streamlit Data App as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Reddit Bot",
+      "url": "https://pythonforengineers.com/blog/build-a-reddit-bot-part-1/",
+      "description": "Guided project to build a Reddit Bot.",
+      "summary": "Follow Build a Reddit Bot as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Create a Twitter Bot In Python",
+      "url": "https://www.freecodecamp.org/news/creating-a-twitter-bot-in-python-with-tweepy-ac524157a607",
+      "description": "Guided project to create a Twitter Bot In Python.",
+      "summary": "Follow Create a Twitter Bot In Python as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Document Scanner",
+      "url": "https://pyimagesearch.com/2014/09/01/build-kick-ass-mobile-document-scanner-just-5-minutes/",
+      "description": "Guided project to build A Document Scanner.",
+      "summary": "Follow Build A Document Scanner as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Face Detector using OpenCV and Deep Learning",
+      "url": "https://pyimagesearch.com/2018/02/26/face-detection-with-opencv-and-deep-learning/",
+      "description": "Guided project to build A Face Detector using OpenCV and Deep Learning.",
+      "summary": "Follow Build A Face Detector using OpenCV and Deep Learning as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Face Recognition System using OpenCV, Python and Deep Learning",
+      "url": "https://pyimagesearch.com/2018/06/18/face-recognition-with-opencv-python-and-deep-learning/",
+      "description": "Guided project to build a Face Recognition System using OpenCV, Python and Deep Learning.",
+      "summary": "Follow Build a Face Recognition System using OpenCV, Python and Deep Learning as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Barcode Scanner",
+      "url": "https://pyimagesearch.com/2018/05/21/an-opencv-barcode-and-qr-code-scanner-with-zbar/",
+      "description": "Guided project to build A Barcode Scanner.",
+      "summary": "Follow Build A Barcode Scanner as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Create your first CNN",
+      "url": "https://hackernoon.com/deep-learning-cnns-in-tensorflow-with-gpus-cba6efe0acc2",
+      "description": "Guided project to create your first CNN.",
+      "summary": "Follow Create your first CNN as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Facial Recognition Pipeline",
+      "url": "https://hackernoon.com/building-a-facial-recognition-pipeline-with-deep-learning-in-tensorflow-66e7645015b8",
+      "description": "Guided project to build A Facial Recognition Pipeline.",
+      "summary": "Follow Build A Facial Recognition Pipeline as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build An Image Caption Generator",
+      "url": "https://www.freecodecamp.org/news/building-an-image-caption-generator-with-deep-learning-in-tensorflow-a142722e9b1f",
+      "description": "Guided project to build An Image Caption Generator.",
+      "summary": "Follow Build An Image Caption Generator as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Simple Interpreter",
+      "url": "https://ruslanspivak.com/lsbasi-part1/",
+      "description": "Guided project to build a Simple Interpreter.",
+      "summary": "Follow Build a Simple Interpreter as a hands-on project. Evaluate a small input program after each change and compare the result with the expected meaning of its expressions.",
+      "price": "free"
+    },
+    {
+      "name": "Build the Game of Life",
+      "url": "https://robertheaton.com/2018/07/20/project-2-game-of-life/",
+      "description": "Guided project to build the Game of Life.",
+      "summary": "Follow Build the Game of Life as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Create terminal ASCII art",
+      "url": "https://robertheaton.com/2018/06/12/programming-projects-for-advanced-beginners-ascii-art/",
+      "description": "Guided project to create terminal ASCII art.",
+      "summary": "Follow Create terminal ASCII art as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Write a Tic-Tac-Toe AI",
+      "url": "https://robertheaton.com/2018/10/09/programming-projects-for-advanced-beginners-3-a/",
+      "description": "Guided project to write a Tic-Tac-Toe AI.",
+      "summary": "Follow Write a Tic-Tac-Toe AI as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Create photomosaic art",
+      "url": "https://robertheaton.com/2018/11/03/programming-project-4-photomosaics/",
+      "description": "Guided project to create photomosaic art.",
+      "summary": "Follow Create photomosaic art as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build the game \"Snake\" in the terminal",
+      "url": "https://robertheaton.com/2018/12/02/programming-project-5-snake/",
+      "description": "Guided project to build the game \"Snake\" in the terminal.",
+      "summary": "Follow Build the game \"Snake\" in the terminal as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Write yourself a Git",
+      "url": "https://wyag.thb.lt/",
+      "description": "Guided project to write yourself a Git.",
+      "summary": "Follow Write yourself a Git as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Make Your Own Blog (in Pure PHP)",
+      "url": "https://ilovephp.jondh.me.uk/en/tutorial/make-your-own-blog",
+      "description": "Guided project to make Your Own Blog (in Pure PHP).",
+      "summary": "Follow Make Your Own Blog (in Pure PHP) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Laravel CRUD Application From Scratch",
+      "url": "https://www.codewall.co.uk/laravel-crud-demo-with-resource-controller-tutorial/",
+      "description": "Guided project to build a Laravel CRUD Application From Scratch.",
+      "summary": "Follow Build a Laravel CRUD Application From Scratch as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Implement a Language with LLVM in OCaml",
+      "url": "https://llvm.org/docs/tutorial/#kaleidoscope-implementing-a-language-with-llvm-in-objective-caml",
+      "description": "Guided project to implement a Language with LLVM in OCaml.",
+      "summary": "Follow Implement a Language with LLVM in OCaml as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "freemium"
+    },
+    {
+      "name": "Writing a Game Boy Emulator in OCaml",
+      "url": "https://linoscope.github.io/writing-a-game-boy-emulator-in-ocaml/",
+      "description": "Follow a practical tutorial for Writing a Game Boy Emulator in OCaml.",
+      "summary": "Follow Writing a Game Boy Emulator in OCaml as a hands-on project. Run a small input program to track instructions and verify that register or memory state changes as expected.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Ruby on Rails Application",
+      "url": "https://www.digitalocean.com/community/tutorials/how-to-build-a-ruby-on-rails-application",
+      "description": "Guided project to build a Ruby on Rails Application.",
+      "summary": "Follow Build a Ruby on Rails Application as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Write Yourself a Scheme in 48 hours",
+      "url": "https://en.wikibooks.org/wiki/Write_Yourself_a_Scheme_in_48_Hours",
+      "description": "Guided project to write Yourself a Scheme in 48 hours.",
+      "summary": "Follow Write Yourself a Scheme in 48 hours as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Write You A Scheme, Version 2",
+      "url": "https://github.com/adamwespiser/scheme",
+      "description": "Guided project to write You A Scheme, Version 2.",
+      "summary": "Follow Write You A Scheme, Version 2 as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Making Movie Monad",
+      "url": "https://lettier.github.io/posts/2016-08-15-making-movie-monad.html",
+      "description": "Follow a practical tutorial for Making Movie Monad.",
+      "summary": "Follow Making Movie Monad as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a browser engine in Rust",
+      "url": "https://limpet.net/mbrubeck/2014/08/08/toy-layout-engine-1.html",
+      "description": "Guided project to build a browser engine in Rust.",
+      "summary": "Follow Build a browser engine in Rust as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Write a Microservice in Rust",
+      "url": "https://www.goldsborough.me/rust/web/tutorial/2018/01/20/17-01-11-writing_a_microservice_in_rust/",
+      "description": "Guided project to write a Microservice in Rust.",
+      "summary": "Follow Write a Microservice in Rust as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a Rust Roguelike for the Desktop and the Web",
+      "url": "https://aimlesslygoingforward.com/blog/2019/02/09/writing-a-rust-roguelike-for-the-desktop-and-the-web/",
+      "description": "Follow a practical tutorial for Writing a Rust Roguelike for the Desktop and the Web.",
+      "summary": "Follow Writing a Rust Roguelike for the Desktop and the Web as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing NES Emulator in Rust",
+      "url": "https://bugzmanov.github.io/nes_ebook/",
+      "description": "Follow a practical tutorial for Writing NES Emulator in Rust.",
+      "summary": "Follow Writing NES Emulator in Rust as a hands-on project. Run a small input program to track instructions and verify that register or memory state changes as expected.",
+      "price": "free"
+    },
+    {
+      "name": "hecto: Build your own text editor in Rust",
+      "url": "https://philippflenker.com/hecto/",
+      "description": "Guided project to hecto: Build your own text editor in Rust.",
+      "summary": "Follow hecto: Build your own text editor in Rust as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Retro first-person shooter from scratch",
+      "url": "https://github.com/nicklockwood/RetroRampage",
+      "description": "Follow a practical tutorial for Retro first-person shooter from scratch.",
+      "summary": "Follow Retro first-person shooter from scratch as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build an iOS App with SwiftUI",
+      "url": "https://www.swift.org/getting-started/swiftui/",
+      "description": "Guided project to build an iOS App with SwiftUI.",
+      "summary": "Follow Build an iOS App with SwiftUI as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Introduction to Ray Tracing: a Simple Method for Creating 3D Images (C++)",
+      "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/introduction-to-ray-tracing/how-does-it-work.html",
+      "description": "Follow a practical tutorial for Introduction to Ray Tracing: a Simple Method for Creating 3D Images (C++).",
+      "summary": "Follow Introduction to Ray Tracing: a Simple Method for Creating 3D Images (C++) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build your own 3D renderer (Java / JavaScript)",
+      "url": "https://avikdas.com/build-your-own-raytracer/",
+      "description": "Guided project to build your own 3D renderer (Java / JavaScript).",
+      "summary": "Follow Build your own 3D renderer (Java / JavaScript) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Building a Coding Agent From Scratch (Python)",
+      "url": "https://github.com/itsdecodingai/building-a-coding-agent-from-scratch-course",
+      "description": "Follow a practical tutorial for Building a Coding Agent From Scratch (Python).",
+      "summary": "Follow Building a Coding Agent From Scratch (Python) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Building a BitTorrent client from scratch in C# (C#)",
+      "url": "https://www.seanjoflynn.com/research/bittorrent.html",
+      "description": "Follow a practical tutorial for Building a BitTorrent client from scratch in C# (C#).",
+      "summary": "Follow Building a BitTorrent client from scratch in C# (C#) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a Bencode Parser (Nim)",
+      "url": "https://xmonader.github.io/nimdays/day02_bencode.html",
+      "description": "Follow a practical tutorial for Writing a Bencode Parser (Nim).",
+      "summary": "Follow Writing a Bencode Parser (Nim) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Write your own bittorrent client (Node.js)",
+      "url": "https://allenkim67.github.io/programming/2016/05/04/how-to-make-your-own-bittorrent-client.html",
+      "description": "Guided project to write your own bittorrent client (Node.js).",
+      "summary": "Follow Write your own bittorrent client (Node.js) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "make a responsive telegram bot (Node.js)",
+      "url": "https://www.sohamkamani.com/nodejs/telegram-bot/",
+      "description": "Guided project to make a responsive telegram bot (Node.js).",
+      "summary": "Follow make a responsive telegram bot (Node.js) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Create a Discord bot (Node.js)",
+      "url": "https://discordjs.guide/legacy",
+      "description": "Guided project to create a Discord bot (Node.js).",
+      "summary": "Follow Create a Discord bot (Node.js) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your First Slack Bot with Python (Python)",
+      "url": "https://www.fullstackpython.com/blog/build-first-slack-bot-python.html",
+      "description": "Guided project to build Your First Slack Bot with Python (Python).",
+      "summary": "Follow Build Your First Slack Bot with Python (Python) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a command line app with Go: lolcat (Go)",
+      "url": "https://flaviocopes.com/go-tutorial-lolcat/",
+      "description": "Guided project to build a command line app with Go: lolcat (Go).",
+      "summary": "Follow Build a command line app with Go: lolcat (Go) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Go CLI tutorial: fortune clone (Go)",
+      "url": "https://flaviocopes.com/go-tutorial-fortune/",
+      "description": "Follow a practical tutorial for Go CLI tutorial: fortune clone (Go).",
+      "summary": "Follow Go CLI tutorial: fortune clone (Go) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a stow alternative to manage dotfiles (Nim)",
+      "url": "https://xmonader.github.io/nimdays/day06_nistow.html",
+      "description": "Follow a practical tutorial for Writing a stow alternative to manage dotfiles (Nim).",
+      "summary": "Follow Writing a stow alternative to manage dotfiles (Nim) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a Command Line Tool in Rust (Rust)",
+      "url": "https://mattgathu.dev/2017/08/29/writing-cli-app-rust.html",
+      "description": "Follow a practical tutorial for Writing a Command Line Tool in Rust (Rust).",
+      "summary": "Follow Writing a Command Line Tool in Rust (Rust) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Write your own miniature Redis with Python (Python)",
+      "url": "https://charlesleifer.com/blog/building-a-simple-redis-server-with-python/",
+      "description": "Guided project to write your own miniature Redis with Python (Python).",
+      "summary": "Follow Write your own miniature Redis with Python (Python) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build your own fast, persistent KV store in Ruby (Ruby)",
+      "url": "https://dineshgowda.com/posts/build-your-own-persistent-kv-store/",
+      "description": "Guided project to build your own fast, persistent KV store in Ruby (Ruby).",
+      "summary": "Follow Build your own fast, persistent KV store in Ruby (Ruby) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Mini-LSM: Build a Database Storage Engine in Rust (Rust)",
+      "url": "https://skyzh.github.io/mini-lsm/",
+      "description": "Guided project to mini-LSM: Build a Database Storage Engine in Rust (Rust).",
+      "summary": "Follow Mini-LSM: Build a Database Storage Engine in Rust (Rust) as a hands-on project. Trace how the implementation places records and reads them back, then use a test data set to check the code.",
+      "price": "free"
+    },
+    {
+      "name": "Build your own Redis client and server (Rust)",
+      "url": "https://tokio.rs/tokio/tutorial/setup",
+      "description": "Guided project to build your own Redis client and server (Rust).",
+      "summary": "Follow Build your own Redis client and server (Rust) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Vector Database from Scratch (Rust)",
+      "url": "https://skyzh.github.io/vector-db-from-scratch/",
+      "description": "Follow a practical tutorial for Vector Database from Scratch (Rust).",
+      "summary": "Follow Vector Database from Scratch (Rust) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Container Using Less than 100 Lines of Go (Go)",
+      "url": "https://www.infoq.com/articles/build-a-container-golang/",
+      "description": "Guided project to build Your Own Container Using Less than 100 Lines of Go (Go).",
+      "summary": "Follow Build Your Own Container Using Less than 100 Lines of Go (Go) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "A workshop on Linux containers: Rebuild Docker from Scratch (Python)",
+      "url": "https://github.com/Fewbytes/rubber-docker",
+      "description": "Guided project to a workshop on Linux containers: Rebuild Docker from Scratch (Python).",
+      "summary": "Follow A workshop on Linux containers: Rebuild Docker from Scratch (Python) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a Game Boy emulator, Cinoop (C)",
+      "url": "https://cturt.github.io/cinoop.html",
+      "description": "Follow a practical tutorial for Writing a Game Boy emulator, Cinoop (C).",
+      "summary": "Follow Writing a Game Boy emulator, Cinoop (C) as a hands-on project. Run a small input program to track instructions and verify that register or memory state changes as expected.",
+      "price": "free"
+    },
+    {
+      "name": "write an emulator (CHIP-8 interpreter) (C++)",
+      "url": "https://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/",
+      "description": "Guided project to write an emulator (CHIP-8 interpreter) (C++).",
+      "summary": "Follow write an emulator (CHIP-8 interpreter) (C++) as a hands-on project. Evaluate a small input program after each change and compare the result with the expected meaning of its expressions.",
+      "price": "free"
+    },
+    {
+      "name": "WTF is JSX (Let's Build a JSX Renderer) (JavaScript)",
+      "url": "https://jasonformat.com/wtf-is-jsx/",
+      "description": "Guided project to wTF is JSX (Let's Build a JSX Renderer) (JavaScript).",
+      "summary": "Follow WTF is JSX (Let's Build a JSX Renderer) (JavaScript) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "A DIY guide to build your own React (JavaScript)",
+      "url": "https://github.com/pomber/didact",
+      "description": "Guided project to a DIY guide to build your own React (JavaScript).",
+      "summary": "Follow A DIY guide to build your own React (JavaScript) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Let’s Write Redux! (JavaScript)",
+      "url": "https://www.jamasoftware.com/blog/lets-write-redux/",
+      "description": "Guided project to let’s Write Redux! (JavaScript).",
+      "summary": "Follow Let’s Write Redux! (JavaScript) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Build Your own Simplified AngularJS in 200 Lines of JavaScript (JavaScript)",
+      "url": "https://blog.mgechev.com/2015/03/09/build-learn-your-own-light-lightweight-angularjs/",
+      "description": "Guided project to build Your own Simplified AngularJS in 200 Lines of JavaScript (JavaScript).",
+      "summary": "Follow Build Your own Simplified AngularJS in 200 Lines of JavaScript (JavaScript) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Make Your Own AngularJS (JavaScript)",
+      "url": "https://teropa.info/blog/2013/11/03/make-your-own-angular-part-1-scopes-and-digest.html",
+      "description": "Guided project to make Your Own AngularJS (JavaScript).",
+      "summary": "Follow Make Your Own AngularJS (JavaScript) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Space Invaders from Scratch (C++)",
+      "url": "https://nicktasios.nl/posts/space-invaders-from-scratch-part-1.html",
+      "description": "Follow a practical tutorial for Space Invaders from Scratch (C++).",
+      "summary": "Follow Space Invaders from Scratch (C++) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Make Flappy Bird in HTML5 With Phaser (JavaScript)",
+      "url": "https://www.lessmilk.com/phaser-game-tutorial/",
+      "description": "Guided project to make Flappy Bird in HTML5 With Phaser (JavaScript).",
+      "summary": "Follow Make Flappy Bird in HTML5 With Phaser (JavaScript) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Developing Games with React, Redux, and SVG (JavaScript)",
+      "url": "https://auth0.com/blog/developing-games-with-react-redux-and-svg-part-1/",
+      "description": "Follow a practical tutorial for Developing Games with React, Redux, and SVG (JavaScript).",
+      "summary": "Follow Developing Games with React, Redux, and SVG (JavaScript) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Make Your First Roguelike (JavaScript)",
+      "url": "https://code.tutsplus.com/how-to-make-your-first-roguelike--gamedev-13677t",
+      "description": "Guided project to make Your First Roguelike (JavaScript).",
+      "summary": "Follow Make Your First Roguelike (JavaScript) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Developing Games With PyGame (Python)",
+      "url": "https://pythonprogramming.net/pygame-python-3-part-1-intro/",
+      "description": "Follow a practical tutorial for Developing Games With PyGame (Python).",
+      "summary": "Follow Developing Games With PyGame (Python) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Developing Games With Ruby (Ruby)",
+      "url": "https://leanpub.com/read/developing-games-with-ruby",
+      "description": "Follow a practical tutorial for Developing Games With Ruby (Ruby).",
+      "summary": "Follow Developing Games With Ruby (Ruby) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Reimplementing “git clone” in Haskell from the bottom up (Haskell)",
+      "url": "https://stefan.saasen.me/articles/git-clone-in-haskell-from-the-bottom-up/",
+      "description": "Follow a practical tutorial for Reimplementing “git clone” in Haskell from the bottom up (Haskell).",
+      "summary": "Follow Reimplementing “git clone” in Haskell from the bottom up (Haskell) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build GIT - Learn GIT (JavaScript)",
+      "url": "https://kushagra.dev/blog/build-git-learn-git/",
+      "description": "Guided project to build GIT - Learn GIT (JavaScript).",
+      "summary": "Follow Build GIT - Learn GIT (JavaScript) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Just enough of a Git client to create a repo, commit, and push itself to GitHub (Python)",
+      "url": "https://benhoyt.com/writings/pygit/",
+      "description": "Guided project to just enough of a Git client to create a repo, commit, and push itself to GitHub (Python).",
+      "summary": "Follow Just enough of a Git client to create a repo, commit, and push itself to GitHub (Python) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build your own VPN/Virtual Switch (C / Python)",
+      "url": "https://github.com/peiyuanix/build-your-own-zerotier",
+      "description": "Guided project to build your own VPN/Virtual Switch (C / Python).",
+      "summary": "Follow Build your own VPN/Virtual Switch (C / Python) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "build a simple artificial neural network with Go (Go)",
+      "url": "https://sausheong.github.io/posts/how-to-build-a-simple-artificial-neural-network-with-go/",
+      "description": "Guided project to build a simple artificial neural network with Go (Go).",
+      "summary": "Follow build a simple artificial neural network with Go (Go) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Building a Neural Net from Scratch in Go (Go)",
+      "url": "https://datadan.io/blog/neural-net-with-go",
+      "description": "Follow a practical tutorial for Building a Neural Net from Scratch in Go (Go).",
+      "summary": "Follow Building a Neural Net from Scratch in Go (Go) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build Deep Learning From Scratch (reimplement PyTorch internals across 34 stages) (Python)",
+      "url": "https://github.com/roiamiel1/Build-Deep-Learning-From-Scratch",
+      "description": "Guided project to build Deep Learning From Scratch (reimplement PyTorch internals across 34 stages) (Python).",
+      "summary": "Follow Build Deep Learning From Scratch (reimplement PyTorch internals across 34 stages) (Python) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a minimal multi-tasking kernel for ARM from scratch (C)",
+      "url": "https://github.com/jserv/mini-arm-os",
+      "description": "Guided project to build a minimal multi-tasking kernel for ARM from scratch (C).",
+      "summary": "Follow Build a minimal multi-tasking kernel for ARM from scratch (C) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Linux from scratch ((any))",
+      "url": "https://linuxfromscratch.org/lfs/",
+      "description": "Follow a practical tutorial for Linux from scratch ((any)).",
+      "summary": "Follow Linux from scratch ((any)) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a simple 2D physics engine for JavaScript games (JavaScript)",
+      "url": "https://developer.ibm.com/tutorials/wa-build2dphysicsengine/?mhsrc=ibmsearch_a&mhq=2dphysic",
+      "description": "Guided project to build a simple 2D physics engine for JavaScript games (JavaScript).",
+      "summary": "Follow Build a simple 2D physics engine for JavaScript games (JavaScript) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a Simple Garbage Collector in C (C)",
+      "url": "https://maplant.com/2020-04-25-Writing-a-Simple-Garbage-Collector-in-C.html",
+      "description": "Follow a practical tutorial for Writing a Simple Garbage Collector in C (C).",
+      "summary": "Follow Writing a Simple Garbage Collector in C (C) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "A C & x86 version of the \"Let's Build a Compiler\" by Jack Crenshaw (C)",
+      "url": "https://github.com/lotabout/Let-s-build-a-compiler",
+      "description": "Guided project to a C & x86 version of the \"Let's Build a Compiler\" by Jack Crenshaw (C).",
+      "summary": "Follow A C & x86 version of the \"Let's Build a Compiler\" by Jack Crenshaw (C) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    },
+    {
+      "name": "A journey explaining how to build a compiler from scratch (C)",
+      "url": "https://github.com/DoctorWkt/acwj",
+      "description": "Guided project to a journey explaining how to build a compiler from scratch (C).",
+      "summary": "Follow A journey explaining how to build a compiler from scratch (C) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    },
+    {
+      "name": "Writing Your Own Toy Compiler Using Flex (C++)",
+      "url": "https://gnuu.org/2009/09/18/writing-your-own-toy-compiler/",
+      "description": "Follow a practical tutorial for Writing Your Own Toy Compiler Using Flex (C++).",
+      "summary": "Follow Writing Your Own Toy Compiler Using Flex (C++) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    },
+    {
+      "name": "Kaleidoscope: Implementing a Language with LLVM (C++)",
+      "url": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html",
+      "description": "Follow a practical tutorial for Kaleidoscope: Implementing a Language with LLVM (C++).",
+      "summary": "Follow Kaleidoscope: Implementing a Language with LLVM (C++) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Let's Build a Compiler (Haskell)",
+      "url": "https://g-ford.github.io/cradle/",
+      "description": "Guided project to let's Build a Compiler (Haskell).",
+      "summary": "Follow Let's Build a Compiler (Haskell) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    },
+    {
+      "name": "Creating JVM Language (Java)",
+      "url": "https://jakubdziworski.github.io/categories.html#Enkel-ref",
+      "description": "Follow a practical tutorial for Creating JVM Language (Java).",
+      "summary": "Follow Creating JVM Language (Java) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "implement a programming language in JavaScript (JavaScript)",
+      "url": "https://lisperator.net/pltut/",
+      "description": "Guided project to implement a programming language in JavaScript (JavaScript).",
+      "summary": "Follow implement a programming language in JavaScript (JavaScript) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a C Compiler (OCaml)",
+      "url": "https://norasandler.com/2017/11/29/Write-a-Compiler.html",
+      "description": "Follow a practical tutorial for Writing a C Compiler (OCaml).",
+      "summary": "Follow Writing a C Compiler (OCaml) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    },
+    {
+      "name": "Write a Lisp Interpreter in Python (Python)",
+      "url": "https://www.norvig.com/lispy.html",
+      "description": "Guided project to write a Lisp Interpreter in Python (Python).",
+      "summary": "Follow Write a Lisp Interpreter in Python (Python) as a hands-on project. Evaluate a small input program after each change and compare the result with the expected meaning of its expressions.",
+      "price": "free"
+    },
+    {
+      "name": "Beautiful Racket: How to make your own programming languages with Racket (Racket)",
+      "url": "https://beautifulracket.com/",
+      "description": "Guided project to beautiful Racket: How to make your own programming languages with Racket (Racket).",
+      "summary": "Follow Beautiful Racket: How to make your own programming languages with Racket (Racket) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "A Compiler From Scratch (Ruby)",
+      "url": "https://www.destroyallsoftware.com/screencasts/catalog/a-compiler-from-scratch",
+      "description": "Follow a practical tutorial for A Compiler From Scratch (Ruby).",
+      "summary": "Follow A Compiler From Scratch (Ruby) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    },
+    {
+      "name": "Markdown compiler from scratch in Ruby (Ruby)",
+      "url": "https://blog.beezwax.net/writing-a-markdown-compiler/",
+      "description": "Follow a practical tutorial for Markdown compiler from scratch in Ruby (Ruby).",
+      "summary": "Follow Markdown compiler from scratch in Ruby (Ruby) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    },
+    {
+      "name": "Building a LISP from scratch with Swift (Swift)",
+      "url": "https://www.uraimo.com/2017/02/05/building-a-lisp-from-scratch-with-swift/",
+      "description": "Follow a practical tutorial for Building a LISP from scratch with Swift (Swift).",
+      "summary": "Follow Building a LISP from scratch with Swift (Swift) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build your own WebAssembly Compiler (TypeScript)",
+      "url": "https://blog.scottlogic.com/2019/05/17/webassembly-compiler.html",
+      "description": "Guided project to build your own WebAssembly Compiler (TypeScript).",
+      "summary": "Follow Build your own WebAssembly Compiler (TypeScript) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Regex Engine in Less than 40 Lines of Code (JavaScript)",
+      "url": "https://nickdrane.com/build-your-own-regex/",
+      "description": "Guided project to build a Regex Engine in Less than 40 Lines of Code (JavaScript).",
+      "summary": "Follow Build a Regex Engine in Less than 40 Lines of Code (JavaScript) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "implement regular expressions in functional javascript using derivatives (JavaScript)",
+      "url": "https://dpk.land/io/dregs/toydregs",
+      "description": "Guided project to implement regular expressions in functional javascript using derivatives (JavaScript).",
+      "summary": "Follow implement regular expressions in functional javascript using derivatives (JavaScript) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Implementing a Regular Expression Engine (JavaScript)",
+      "url": "https://deniskyashif.com/2019/02/17/implementing-a-regular-expression-engine/",
+      "description": "Follow a practical tutorial for Implementing a Regular Expression Engine (JavaScript).",
+      "summary": "Follow Implementing a Regular Expression Engine (JavaScript) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Regular Expression Engines: Backtracking, NFA, DFA (Python)",
+      "url": "https://build-your-own.org/b2a/r0_intro",
+      "description": "Guided project to build Your Own Regular Expression Engines: Backtracking, NFA, DFA (Python).",
+      "summary": "Follow Build Your Own Regular Expression Engines: Backtracking, NFA, DFA (Python) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build your own Search Engine from Scratch in Java (Java)",
+      "url": "https://www.0xkishan.com/blogs/build-your-own-search-engine-from-scratch-in-java",
+      "description": "Guided project to build your own Search Engine from Scratch in Java (Java).",
+      "summary": "Follow Build your own Search Engine from Scratch in Java (Java) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Let's build a shell! (C)",
+      "url": "https://github.com/kamalmarhubi/shell-workshop",
+      "description": "Guided project to let's build a shell! (C).",
+      "summary": "Follow Let's build a shell! (C) as a hands-on project. Try a short command against the program and check how it handles input, output and process completion.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a UNIX Shell (C)",
+      "url": "https://igupta.in/blog/writing-a-unix-shell-part-1/",
+      "description": "Follow a practical tutorial for Writing a UNIX Shell (C).",
+      "summary": "Follow Writing a UNIX Shell (C) as a hands-on project. Try a short command against the program and check how it handles input, output and process completion.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Shell (C)",
+      "url": "https://github.com/tokenrove/build-your-own-shell",
+      "description": "Guided project to build Your Own Shell (C).",
+      "summary": "Follow Build Your Own Shell (C) as a hands-on project. Try a short command against the program and check how it handles input, output and process completion.",
+      "price": "free"
+    },
+    {
+      "name": "C: Write a shell in C",
+      "url": "https://danishpraka.sh/posts/write-a-shell/",
+      "description": "Guided project to c: Write a shell in C.",
+      "summary": "Follow C: Write a shell in C as a hands-on project. Try a short command against the program and check how it handles input, output and process completion.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Shell using Rust (Rust)",
+      "url": "https://www.joshmcguigan.com/blog/build-your-own-shell-rust/",
+      "description": "Guided project to build Your Own Shell using Rust (Rust).",
+      "summary": "Follow Build Your Own Shell using Rust (Rust) as a hands-on project. Try a short command against the program and check how it handles input, output and process completion.",
+      "price": "free"
+    },
+    {
+      "name": "write a template engine in less than 30 lines of code (Ruby)",
+      "url": "https://www.monkstechservices.com/insights/how-to-write-a-template-library",
+      "description": "Guided project to write a template engine in less than 30 lines of code (Ruby).",
+      "summary": "Follow write a template engine in less than 30 lines of code (Ruby) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a Collaborative Text Editor Using Rails (Ruby)",
+      "url": "https://www.aha.io/blog/text-editor",
+      "description": "Guided project to build a Collaborative Text Editor Using Rails (Ruby).",
+      "summary": "Follow Build a Collaborative Text Editor Using Rails (Ruby) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "freemium"
+    },
+    {
+      "name": "Build Your Own Web Server From Scratch In JavaScript (Node.js)",
+      "url": "https://build-your-own.org/webserver/",
+      "description": "Guided project to build Your Own Web Server From Scratch In JavaScript (Node.js).",
+      "summary": "Follow Build Your Own Web Server From Scratch In JavaScript (Node.js) as a hands-on project. Send a sample request to the running implementation and inspect whether the status and body match the expected response.",
+      "price": "free"
+    },
+    {
+      "name": "Let's code a web server from scratch with NodeJS Streams (Node.js)",
+      "url": "https://www.codementor.io/@ziad-saab/let-s-code-a-web-server-from-scratch-with-nodejs-streams-h4uc9utji",
+      "description": "Follow a practical tutorial for Let's code a web server from scratch with NodeJS Streams (Node.js).",
+      "summary": "Follow Let's code a web server from scratch with NodeJS Streams (Node.js) as a hands-on project. Send a sample request to the running implementation and inspect whether the status and body match the expected response.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a webserver in pure PHP (PHP)",
+      "url": "https://station.clancats.com/writing-a-webserver-in-pure-php/",
+      "description": "Follow a practical tutorial for Writing a webserver in pure PHP (PHP).",
+      "summary": "Follow Writing a webserver in pure PHP (PHP) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Let’s Build A Web Server. (Python)",
+      "url": "https://ruslanspivak.com/lsbaws-part1/",
+      "description": "Guided project to let’s Build A Web Server. (Python).",
+      "summary": "Follow Let’s Build A Web Server. (Python) as a hands-on project. Send a sample request to the running implementation and inspect whether the status and body match the expected response.",
+      "price": "free"
+    },
+    {
+      "name": "Web application from scratch (Python)",
+      "url": "https://defn.io/2018/02/25/web-app-from-scratch-01/",
+      "description": "Follow a practical tutorial for Web application from scratch (Python).",
+      "summary": "Follow Web application from scratch (Python) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Implementing a RESTful Web API with Python & Flask (Python)",
+      "url": "https://blog.luisrei.com/articles/flaskrest.html",
+      "description": "Follow a practical tutorial for Implementing a RESTful Web API with Python & Flask (Python).",
+      "summary": "Follow Implementing a RESTful Web API with Python & Flask (Python) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Building a simple websockets server from scratch in Ruby (Ruby)",
+      "url": "https://www.honeybadger.io/blog/building-a-simple-websockets-server-from-scratch-in-ruby/",
+      "description": "Follow a practical tutorial for Building a simple websockets server from scratch in Ruby (Ruby).",
+      "summary": "Follow Building a simple websockets server from scratch in Ruby (Ruby) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "freemium"
+    },
+    {
+      "name": "Write a System Call (C)",
+      "url": "https://brennan.io/2016/11/14/kernel-dev-ep3/",
+      "description": "Guided project to write a System Call (C).",
+      "summary": "Follow Write a System Call (C) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Sol - An MQTT broker from scratch (C)",
+      "url": "https://codepr.github.io/posts/sol-mqtt-broker/",
+      "description": "Follow a practical tutorial for Sol - An MQTT broker from scratch (C).",
+      "summary": "Follow Sol - An MQTT broker from scratch (C) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build your own VR headset for $200 (C++)",
+      "url": "https://github.com/relativty/Relativty",
+      "description": "Guided project to build your own VR headset for $200 (C++).",
+      "summary": "Follow Build your own VR headset for $200 (C++) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build A Simple Terminal Emulator In 100 Lines of Golang (Go)",
+      "url": "https://ishuah.com/2021/03/10/build-a-terminal-emulator-in-100-lines-of-go/",
+      "description": "Guided project to build A Simple Terminal Emulator In 100 Lines of Golang (Go).",
+      "summary": "Follow Build A Simple Terminal Emulator In 100 Lines of Golang (Go) as a hands-on project. Run a small input program to track instructions and verify that register or memory state changes as expected.",
+      "price": "free"
+    },
+    {
+      "name": "Let's Create a Simple Load Balancer (Go)",
+      "url": "https://kasvith.me/posts/lets-create-a-simple-lb-go/",
+      "description": "Guided project to let's Create a Simple Load Balancer (Go).",
+      "summary": "Follow Let's Create a Simple Load Balancer (Go) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Module Bundler - Minipack (JavaScript)",
+      "url": "https://github.com/ronami/minipack",
+      "description": "Guided project to build Your Own Module Bundler - Minipack (JavaScript).",
+      "summary": "Follow Build Your Own Module Bundler - Minipack (JavaScript) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Implementing promises from scratch (TDD way) (JavaScript)",
+      "url": "https://www.mauriciopoppe.com/notes/computer-science/computation/promises/",
+      "description": "Follow a practical tutorial for Implementing promises from scratch (TDD way) (JavaScript).",
+      "summary": "Follow Implementing promises from scratch (TDD way) (JavaScript) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a ride hailing app with React Native (JavaScript)",
+      "url": "https://pusher.com/tutorials/ride-hailing-react-native/",
+      "description": "Guided project to build a ride hailing app with React Native (JavaScript).",
+      "summary": "Follow Build a ride hailing app with React Native (JavaScript) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build Your Own Cache (Kotlin)",
+      "url": "https://github.com/kezhenxu94/cache-lite",
+      "description": "Guided project to build Your Own Cache (Kotlin).",
+      "summary": "Follow Build Your Own Cache (Kotlin) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a Build system (Nim)",
+      "url": "https://xmonader.github.io/nimdays/day11_buildsystem.html",
+      "description": "Guided project to writing a Build system (Nim).",
+      "summary": "Follow Writing a Build system (Nim) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a MiniTest Framework (Nim)",
+      "url": "https://xmonader.github.io/nimdays/day08_minitest.html",
+      "description": "Follow a practical tutorial for Writing a MiniTest Framework (Nim).",
+      "summary": "Follow Writing a MiniTest Framework (Nim) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a DMIDecode Parser (Nim)",
+      "url": "https://xmonader.github.io/nimdays/day01_dmidecode.html",
+      "description": "Follow a practical tutorial for Writing a DMIDecode Parser (Nim).",
+      "summary": "Follow Writing a DMIDecode Parser (Nim) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a Link Checker (Nim)",
+      "url": "https://xmonader.github.io/nimdays/day04_asynclinkschecker.html",
+      "description": "Follow a practical tutorial for Writing a Link Checker (Nim).",
+      "summary": "Follow Writing a Link Checker (Nim) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing a URL Shortening Service (Nim)",
+      "url": "https://xmonader.github.io/nimdays/day07_shorturl.html",
+      "description": "Follow a practical tutorial for Writing a URL Shortening Service (Nim).",
+      "summary": "Follow Writing a URL Shortening Service (Nim) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Build a static site generator in 40 lines with Node.js (Node.js)",
+      "url": "https://www.webdevdrops.com/build-static-site-generator-nodejs-8969ebe34b22",
+      "description": "Guided project to build a static site generator in 40 lines with Node.js (Node.js).",
+      "summary": "Follow Build a static site generator in 40 lines with Node.js (Node.js) as a hands-on project. Begin with the listed prerequisites and reproduce the setup before working through the implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Build a DNS Server in Node.js (Node.js)",
+      "url": "https://engineerhead.github.io/dns-server/",
+      "description": "Guided project to build a DNS Server in Node.js (Node.js).",
+      "summary": "Follow Build a DNS Server in Node.js (Node.js) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Write your own MVC from scratch in PHP (PHP)",
+      "url": "https://chaitya62.github.io/2018/04/29/Writing-your-own-MVC-from-Scratch-in-PHP.html",
+      "description": "Guided project to write your own MVC from scratch in PHP (PHP).",
+      "summary": "Follow Write your own MVC from scratch in PHP (PHP) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Writing Scalable Chat Service from Scratch (Rust)",
+      "url": "https://nbaksalyar.github.io/2015/07/10/writing-chat-in-rust.html",
+      "description": "Follow a practical tutorial for Writing Scalable Chat Service from Scratch (Rust).",
+      "summary": "Follow Writing Scalable Chat Service from Scratch (Rust) as a hands-on project. Follow the implementation steps and use the example code to compare the result with your own build.",
+      "price": "free"
+    },
+    {
+      "name": "Project Management",
+      "url": "https://www.theodinproject.com/lessons/ruby-project-management",
+      "description": "Guided software project. Project Management.",
+      "summary": "Project Management provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Library",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-library",
+      "description": "Guided software project. Library.",
+      "summary": "The Odin Project – Library provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Restaurant Page",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page",
+      "description": "Guided software project. Restaurant Page.",
+      "summary": "The Odin Project – Restaurant Page provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Todo List",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-todo-list",
+      "description": "Guided software project. Todo List.",
+      "summary": "The Odin Project – Todo List provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Weather App",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-weather-app",
+      "description": "Guided software project. Weather App.",
+      "summary": "The Odin Project – Weather App provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Testing Practice",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice",
+      "description": "Guided software project. Testing Practice.",
+      "summary": "The Odin Project – Testing Practice provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Recursion",
+      "url": "https://www.theodinproject.com/lessons/javascript-recursion",
+      "description": "Guided software project. Recursion.",
+      "summary": "The Odin Project – Recursion provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Linked Lists",
+      "url": "https://www.theodinproject.com/lessons/javascript-linked-lists",
+      "description": "Guided software project. Linked Lists.",
+      "summary": "The Odin Project – Linked Lists provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – HashMap",
+      "url": "https://www.theodinproject.com/lessons/javascript-hashmap",
+      "description": "Guided software project. HashMap.",
+      "summary": "The Odin Project – HashMap provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Binary Search Trees",
+      "url": "https://www.theodinproject.com/lessons/javascript-binary-search-trees",
+      "description": "Guided software project. Binary Search Trees.",
+      "summary": "The Odin Project – Binary Search Trees provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Knights Travails",
+      "url": "https://www.theodinproject.com/lessons/javascript-knights-travails",
+      "description": "Guided software project. Knights Travails.",
+      "summary": "The Odin Project – Knights Travails provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Basic Informational Site",
+      "url": "https://www.theodinproject.com/lessons/nodejs-basic-informational-site",
+      "description": "Guided software project. Basic Informational Site.",
+      "summary": "The Odin Project – Basic Informational Site provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Mini Message Board",
+      "url": "https://www.theodinproject.com/lessons/node-path-nodejs-mini-message-board",
+      "description": "Guided software project. Mini Message Board.",
+      "summary": "The Odin Project – Mini Message Board provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Inventory Application",
+      "url": "https://www.theodinproject.com/lessons/node-path-nodejs-inventory-application",
+      "description": "Guided software project. Inventory Application.",
+      "summary": "The Odin Project – Inventory Application provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Members Only",
+      "url": "https://www.theodinproject.com/lessons/node-path-nodejs-members-only",
+      "description": "Guided software project. Members Only.",
+      "summary": "The Odin Project – Members Only provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – File Uploader",
+      "url": "https://www.theodinproject.com/lessons/nodejs-file-uploader",
+      "description": "Guided software project. File Uploader.",
+      "summary": "The Odin Project – File Uploader provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Blog API",
+      "url": "https://www.theodinproject.com/lessons/node-path-nodejs-blog-api",
+      "description": "Guided software project. Blog API.",
+      "summary": "The Odin Project – Blog API provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
+    },
+    {
+      "name": "The Odin Project – Where's Waldo (A Photo Tagging App)",
+      "url": "https://www.theodinproject.com/lessons/nodejs-where-s-waldo-a-photo-tagging-app",
+      "description": "Guided software project. Where's Waldo (A Photo Tagging App).",
+      "summary": "The Odin Project – Where's Waldo (A Photo Tagging App) provides a project brief, learning goals and implementation steps. Build the project from the requirements, then use the accompanying instructions to test or extend your work.",
+      "price": "free"
     }
   ]
 }

@@ -950,6 +950,1105 @@
       "description": "Computer networks course with lecture resources on protocols and network design.",
       "summary": "CMSC 417 examines the architecture and protocols that make computer networks work. Its public course page provides lectures and assignments covering routing, transport, congestion control, and network applications.",
       "price": "free"
+    },
+    {
+      "name": "Stanford CS111 Operating Systems Principles",
+      "url": "https://web.stanford.edu/class/cs111/",
+      "description": "Study operating systems through Stanford course materials.",
+      "summary": "Use Stanford CS111 Operating Systems Principles to study operating systems through Stanford course materials. Work through reading, assignment and class material on processes, storage, execution and concurrency.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie Mellon Computer Systems Course",
+      "url": "https://www.cs.cmu.edu/~213/",
+      "description": "Study the computer systems interfaces used by programmers.",
+      "summary": "Use Carnegie Mellon Computer Systems Course to study the computer systems interfaces used by programmers. Use course material on machine code, memory and operating systems to investigate what happens below a running program.",
+      "price": "free"
+    },
+    {
+      "name": "Berkeley CS 168 Introduction to the Internet",
+      "url": "https://textbook.cs168.io/",
+      "description": "Study Internet architecture with an open network textbook.",
+      "summary": "Use Berkeley CS 168 Introduction to the Internet to study Internet architecture with an open network textbook. Use the course text and worked examples to understand routing, congestion, transport and sharing a network across applications.",
+      "price": "free"
+    },
+    {
+      "name": "University of Washington Distributed Systems Labs",
+      "url": "https://ellismichael.com/dslabs/",
+      "description": "Use classroom labs to implement distributed system components.",
+      "summary": "Use University of Washington Distributed Systems Labs to use classroom labs to implement distributed system components. Work through structured tasks involving servers, replication and consistency with a test framework for reasoning about executions.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard CS61 Systems Programming",
+      "url": "https://cs61.seas.harvard.edu/site/2026/",
+      "description": "Study systems programming and machine behavior.",
+      "summary": "Use Harvard CS61 Systems Programming to study systems programming and machine behavior. Use written lecture material, problem sets and practice to connect C and C++ programs with memory and operating-system services.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS 329S Machine Learning Systems Design",
+      "url": "https://stanford-cs329s.github.io/",
+      "description": "Learn how machine learning systems are designed for operation.",
+      "summary": "Use Stanford CS 329S Machine Learning Systems Design to learn how machine learning systems are designed for operation. Read the course schedule and written materials on data, evaluation, deployment and monitoring to compare entire system designs.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley CS 285 Deep Reinforcement Learning",
+      "url": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+      "description": "Study reinforcement learning methods and their implementation.",
+      "summary": "Use UC Berkeley CS 285 Deep Reinforcement Learning to study reinforcement learning methods and their implementation. Use the syllabus and hands-on homework to compare methods for choosing actions and learning from feedback across environments.",
+      "price": "free"
+    },
+    {
+      "name": "Princeton COS 226 Algorithms",
+      "url": "https://www.cs.princeton.edu/courses/archive/spring24/cos226/",
+      "description": "Study algorithms and data structures with Princeton materials.",
+      "summary": "Use Princeton COS 226 Algorithms to study algorithms and data structures with Princeton materials. Use the written exercises and programming assignments to practice observing performance and checking algorithm correctness.",
+      "price": "free"
+    },
+    {
+      "name": "UW CSE 452 Distributed Systems",
+      "url": "https://courses.cs.washington.edu/courses/cse452/",
+      "description": "Study distributed systems design and implementation.",
+      "summary": "Use UW CSE 452 Distributed Systems to study distributed systems design and implementation. Follow course material and labs covering messages, replication and how to reason about failure and consistency.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Operating Systems",
+      "url": "https://web.stanford.edu/~ouster/cgi-bin/cs140-spring14/lectures.php",
+      "description": "Stanford course materials for Operating Systems.",
+      "summary": "Stanford – Operating Systems covers processes and memory management. Use the published lecture notes or slides to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Computation Structures",
+      "url": "https://6191.mit.edu/fall26",
+      "description": "MIT course materials for Computation Structures.",
+      "summary": "MIT – Computation Structures provides lecture notes or slides and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "UIUC – Systems Programming (Spring 2016)",
+      "url": "https://courses.grainger.illinois.edu/cs241/sp2016/index.html",
+      "description": "UIUC course materials for Systems Programming (Spring 2016).",
+      "summary": "UIUC – Systems Programming (Spring 2016) covers system organization and component behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "UIUC – Distributed Systems",
+      "url": "https://courses.grainger.illinois.edu/cs425/fa2016/index.html",
+      "description": "UIUC course materials for Distributed Systems.",
+      "summary": "UIUC – Distributed Systems covers system organization. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Unix Tools & Scripting",
+      "url": "https://www.cs.cornell.edu/courses/cs2043/2014sp/",
+      "description": "Cornell course materials for Unix Tools & Scripting.",
+      "summary": "Cornell – Unix Tools & Scripting provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Computer System Organization and Programming",
+      "url": "https://www.cs.cornell.edu/courses/cs3410/2016fa/",
+      "description": "Cornell course materials for Computer System Organization and Programming.",
+      "summary": "Cornell – Computer System Organization and Programming covers system organization. Use the published exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Operating Systems",
+      "url": "https://www.cs.cornell.edu/courses/cs4410/2014fa/",
+      "description": "Cornell course materials for Operating Systems.",
+      "summary": "Cornell – Operating Systems provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Cloud Computing",
+      "url": "https://www.cs.cornell.edu/courses/cs5412/2014sp/",
+      "description": "Cornell course materials for Cloud Computing.",
+      "summary": "Cornell – Cloud Computing provides exams and project or lab work for independent study. Use the study material before attempting the exam questions under time constraints.",
+      "price": "free"
+    },
+    {
+      "name": "NYU – Operating Systems",
+      "url": "https://cs.nyu.edu/~mwalfish/classes/15sp/index.html",
+      "description": "NYU course materials for Operating Systems.",
+      "summary": "NYU – Operating Systems covers memory management. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "SUNY University at Buffalo, NY – Introduction to Operating Systems",
+      "url": "https://ops-class.org/",
+      "description": "SUNY University at Buffalo, NY course materials for Introduction to Operating Systems.",
+      "summary": "SUNY University at Buffalo, NY – Introduction to Operating Systems provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "ETH-Zurich – Principles of Distributed Computing",
+      "url": "https://disco.ethz.ch/courses/podc_allstars/",
+      "description": "ETH-Zurich course materials for Principles of Distributed Computing.",
+      "summary": "ETH-Zurich – Principles of Distributed Computing provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "Univ of Washington – Parallelism and Concurrency",
+      "url": "https://homes.cs.washington.edu/~djg/teachingMaterials/spac/",
+      "description": "Univ of Washington course materials for Parallelism and Concurrency.",
+      "summary": "Univ of Washington – Parallelism and Concurrency provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Operating Systems",
+      "url": "https://pdos.csail.mit.edu/6.828/2014/",
+      "description": "MIT course materials for Operating Systems.",
+      "summary": "MIT – Operating Systems provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie-Mellon University – Distributed Systems",
+      "url": "https://www.cs.cmu.edu/~dga/15-440/F12/index.html",
+      "description": "Carnegie-Mellon University course materials for Distributed Systems.",
+      "summary": "Carnegie-Mellon University – Distributed Systems covers system organization and component behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie-Mellon University – Database Systems",
+      "url": "https://15445.courses.cs.cmu.edu/fall2017/",
+      "description": "Carnegie-Mellon University course materials for Database Systems.",
+      "summary": "Carnegie-Mellon University – Database Systems covers system organization and engineering trade-offs. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "CMU – Introduction to Computer Architecture",
+      "url": "https://users.ece.cmu.edu/~jhoe/doku/doku.php?id=18-447_introduction_to_computer_architecture",
+      "description": "CMU course materials for Introduction to Computer Architecture.",
+      "summary": "CMU – Introduction to Computer Architecture covers memory and hardware organization. Use the published lecture notes or slides and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "UPenn – Rust Programming",
+      "url": "https://cis198-2016s.github.io/",
+      "description": "UPenn course materials for Rust Programming.",
+      "summary": "UPenn – Rust Programming provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Princeton – Functional Programming",
+      "url": "https://www.cs.princeton.edu/~dpw/courses/cos326-12/info.php",
+      "description": "Princeton course materials for Functional Programming.",
+      "summary": "Princeton – Functional Programming provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Brown University – Programming Languages",
+      "url": "https://cs.brown.edu/courses/cs173/2014/",
+      "description": "Brown University course materials for Programming Languages.",
+      "summary": "Brown University – Programming Languages covers language constructs and program behavior. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Functional Systems in Haskell",
+      "url": "https://www.scs.stanford.edu/14sp-cs240h/",
+      "description": "Stanford course materials for Functional Systems in Haskell.",
+      "summary": "Stanford – Functional Systems in Haskell covers system organization. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "UIUC – Programming Languages and Compilers",
+      "url": "https://courses.grainger.illinois.edu/cs421/fa2014/",
+      "description": "UIUC course materials for Programming Languages and Compilers.",
+      "summary": "UIUC – Programming Languages and Compilers covers language constructs and program behavior. Use the published assignments and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Data Structures and Functional Programming",
+      "url": "https://www.cs.cornell.edu/courses/cs3110/2014fa/course_info.php",
+      "description": "Cornell course materials for Data Structures and Functional Programming.",
+      "summary": "Cornell – Data Structures and Functional Programming covers design choices. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Introduction to Compilers",
+      "url": "https://www.cs.cornell.edu/courses/cs4120/2013fa/",
+      "description": "Cornell course materials for Introduction to Compilers.",
+      "summary": "Cornell – Introduction to Compilers provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Scripting Languages",
+      "url": "https://www.cs.cornell.edu/courses/cs5142/2013fa/",
+      "description": "Cornell course materials for Scripting Languages.",
+      "summary": "Cornell – Scripting Languages covers language constructs and program behavior. Use the published assignments and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "University of Utah – Compilers",
+      "url": "https://matt.might.net/teaching/compilers/spring-2015/",
+      "description": "University of Utah course materials for Compilers.",
+      "summary": "University of Utah – Compilers provides lecture notes or slides and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Types and Semantics",
+      "url": "https://www.cs.cornell.edu/courses/cs6118/2012fa/",
+      "description": "Cornell course materials for Types and Semantics.",
+      "summary": "Cornell – Types and Semantics provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Wheaton College – Discrete Mathematics and Functional Programming",
+      "url": "https://cs.wheaton.edu/~tvandrun/dmfp/",
+      "description": "Wheaton College course materials for Discrete Mathematics and Functional Programming.",
+      "summary": "Wheaton College – Discrete Mathematics and Functional Programming provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Adventures in Advanced Symbolic Programming",
+      "url": "https://groups.csail.mit.edu/mac/users/gjs/6.945/index.html",
+      "description": "MIT course materials for Adventures in Advanced Symbolic Programming.",
+      "summary": "MIT – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "University of Cambridge – Advanced Functional Programming",
+      "url": "https://www.cl.cam.ac.uk/teaching/1516/L28/",
+      "description": "University of Cambridge course materials for Advanced Functional Programming.",
+      "summary": "University of Cambridge – Advanced Functional Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – A Second Course in Algorithms",
+      "url": "https://theory.stanford.edu/~tim/w16/w16.html",
+      "description": "Stanford course materials for A Second Course in Algorithms.",
+      "summary": "Stanford – A Second Course in Algorithms covers algorithm design. Use the published assignments and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "University of Virginia – Program & Data Representation",
+      "url": "https://github.com/aaronbloomfield/pdr",
+      "description": "University of Virginia course materials for Program & Data Representation.",
+      "summary": "University of Virginia – Program & Data Representation provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Introduction to Analysis of Algorithms",
+      "url": "https://www.cs.cornell.edu/courses/cs4820/2015sp/",
+      "description": "Cornell course materials for Introduction to Analysis of Algorithms.",
+      "summary": "Cornell – Introduction to Analysis of Algorithms covers algorithm design and time complexity. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Stony Brook University – Analysis of Algorithms",
+      "url": "https://www3.cs.stonybrook.edu/~skiena/373/",
+      "description": "Stony Brook University course materials for Analysis of Algorithms.",
+      "summary": "Stony Brook University – Analysis of Algorithms covers algorithm design. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "UC Davis – Algorithm Design and Analysis",
+      "url": "https://web.cs.ucdavis.edu/~gusfield/cs122f10/",
+      "description": "UC Davis course materials for Algorithm Design and Analysis.",
+      "summary": "UC Davis – Algorithm Design and Analysis covers algorithm design, time complexity, and correctness arguments. Use the published assignments and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "UC Davis – Graduate Level Algorithm Design and Analysis",
+      "url": "https://web.cs.ucdavis.edu/~gusfield/cs222w11/",
+      "description": "UC Davis course materials for Graduate Level Algorithm Design and Analysis.",
+      "summary": "UC Davis – Graduate Level Algorithm Design and Analysis covers algorithm design, time complexity, and correctness arguments. Use the published assignments and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Advanced Data Structures",
+      "url": "https://courses.csail.mit.edu/6.851/spring21/index.html",
+      "description": "MIT course materials for Advanced Data Structures.",
+      "summary": "MIT – Advanced Data Structures covers operation costs. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Advanced Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/",
+      "description": "MIT course materials for Advanced Algorithms.",
+      "summary": "MIT – Advanced Algorithms covers algorithm design. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie Mellon – Algorithms",
+      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15451-f10/www/",
+      "description": "Carnegie Mellon course materials for Algorithms.",
+      "summary": "Carnegie Mellon – Algorithms covers algorithm design and time complexity. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Univ of Illinois Urbana-Champaign – Discrete Structures",
+      "url": "https://courses.grainger.illinois.edu/cs173/fa2014/A-lecture/index.html",
+      "description": "Univ of Illinois Urbana-Champaign course materials for Discrete Structures.",
+      "summary": "Univ of Illinois Urbana-Champaign – Discrete Structures provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Introduction to Scientific Computing",
+      "url": "https://www.cs.cornell.edu/~bindel/class/cs3220-s12/",
+      "description": "Cornell course materials for Introduction to Scientific Computing.",
+      "summary": "Cornell – Introduction to Scientific Computing provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Introduction to Theory of Computing",
+      "url": "https://www.dsteurer.org/toc13/",
+      "description": "Cornell course materials for Introduction to Theory of Computing.",
+      "summary": "Cornell – Introduction to Theory of Computing provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Theory of Computing",
+      "url": "https://complexity16.dsteurer.org/",
+      "description": "Cornell course materials for Theory of Computing.",
+      "summary": "Cornell – Theory of Computing provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley – Structure & Interpretation of Computer Programs [Racket]",
+      "url": "https://berkeley-cs61as.github.io/",
+      "description": "UC Berkeley course materials for Structure & Interpretation of Computer Programs [Racket].",
+      "summary": "UC Berkeley – Structure & Interpretation of Computer Programs [Racket] provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Programming Methodology",
+      "url": "https://see.stanford.edu/Course/CS106A",
+      "description": "Stanford course materials for Programming Methodology.",
+      "summary": "Stanford – Programming Methodology provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Programming Abstractions",
+      "url": "https://see.stanford.edu/Course/CS106B",
+      "description": "Stanford course materials for Programming Abstractions.",
+      "summary": "Stanford – Programming Abstractions provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Programming Paradigms",
+      "url": "https://see.stanford.edu/Course/CS107",
+      "description": "Stanford course materials for Programming Paradigms.",
+      "summary": "Stanford – Programming Paradigms provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Structure and Interpretation of Computer Programs",
+      "url": "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/",
+      "description": "MIT course materials for Structure and Interpretation of Computer Programs.",
+      "summary": "MIT – Structure and Interpretation of Computer Programs provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Software Construction, Fall 2016",
+      "url": "https://web.mit.edu/6.005/www/fa16/",
+      "description": "MIT course materials for Software Construction, Fall 2016.",
+      "summary": "MIT – Software Construction, Fall 2016 provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Tensorflow for Deep Learning Research",
+      "url": "https://web.stanford.edu/class/cs20si/index.html",
+      "description": "Stanford course materials for Tensorflow for Deep Learning Research.",
+      "summary": "Stanford – Tensorflow for Deep Learning Research provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "Columbia University – Machine Learning",
+      "url": "https://www.cs.columbia.edu/~jebara/4771/index.html",
+      "description": "Columbia University course materials for Machine Learning.",
+      "summary": "Columbia University – Machine Learning covers learning algorithms. Use the published assignments and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Caltech – Learning from Data",
+      "url": "https://work.caltech.edu/telecourse.html",
+      "description": "Caltech course materials for Learning from Data.",
+      "summary": "Caltech – Learning from Data provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Deep Learning for Natural Language Processing",
+      "url": "https://cs224d.stanford.edu/",
+      "description": "Stanford course materials for Deep Learning for Natural Language Processing.",
+      "summary": "Stanford – Deep Learning for Natural Language Processing covers language constructs and program behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley – Advanced Robotics",
+      "url": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/",
+      "description": "UC Berkeley course materials for Advanced Robotics.",
+      "summary": "UC Berkeley – Advanced Robotics covers control and robotic decision-making. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Columbia University – Deep Learning for Computer Vision and Natural Language Processing",
+      "url": "https://llcao.net/cu-deeplearning15/index.html",
+      "description": "Columbia University course materials for Deep Learning for Computer Vision and Natural Language Processing.",
+      "summary": "Columbia University – Deep Learning for Computer Vision and Natural Language Processing covers image representations, visual measurements, and recognition. Use the published assignments and readings to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie Mellon – Machine Learning",
+      "url": "https://www.cs.cmu.edu/~ninamf/courses/601sp15/",
+      "description": "Carnegie Mellon course materials for Machine Learning.",
+      "summary": "Carnegie Mellon – Machine Learning covers statistical modeling and learning algorithms. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Carnegie Mellon – Probabilistic Graphical Models",
+      "url": "https://www.cs.cmu.edu/~epxing/Class/10708-14/index.html",
+      "description": "Carnegie Mellon course materials for Probabilistic Graphical Models.",
+      "summary": "Carnegie Mellon – Probabilistic Graphical Models provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Information Retrieval and Web Search",
+      "url": "https://web.stanford.edu/class/cs276/index.html",
+      "description": "Stanford course materials for Information Retrieval and Web Search.",
+      "summary": "Stanford – Information Retrieval and Web Search provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Yandex SDA – Reinforcement Learning in the Wild",
+      "url": "https://github.com/yandexdataschool/Practical_RL",
+      "description": "Yandex SDA course materials for Reinforcement Learning in the Wild.",
+      "summary": "Yandex SDA – Reinforcement Learning in the Wild provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley – Internet/Network Security",
+      "url": "https://www.icir.org/vern/cs261n-Sp14/",
+      "description": "UC Berkeley course materials for Internet/Network Security.",
+      "summary": "UC Berkeley – Internet/Network Security covers communication protocols, traffic behavior, and network design. Use the published assignments and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "University of Michigan – Computer & Network Security",
+      "url": "https://www.eecs.umich.edu/courses/eecs588/",
+      "description": "University of Michigan course materials for Computer & Network Security.",
+      "summary": "University of Michigan – Computer & Network Security covers communication protocols and network design. Use the published exams and readings to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Computer Systems Security",
+      "url": "https://css.csail.mit.edu/6.858/2014/",
+      "description": "MIT course materials for Computer Systems Security.",
+      "summary": "MIT – Computer Systems Security covers system organization. Use the published project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – The Society of Mind",
+      "url": "https://ocw.mit.edu/courses/6-868j-the-society-of-mind-fall-2011/",
+      "description": "MIT course materials for The Society of Mind.",
+      "summary": "MIT – The Society of Mind provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "University of Central Florida – Computer Vision",
+      "url": "https://www.crcv.ucf.edu/courses/cap5415-fall-2012/",
+      "description": "University of Central Florida course materials for Computer Vision.",
+      "summary": "University of Central Florida – Computer Vision covers image representations and recognition. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "UTexas – 3D Reconstruction with Computer Vision",
+      "url": "https://github.com/ut-cs378-vision-2014fall/course-info",
+      "description": "UTexas course materials for 3D Reconstruction with Computer Vision.",
+      "summary": "UTexas – 3D Reconstruction with Computer Vision covers image representations and recognition. Use the published assignments and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "New York University – Graduate Computer Graphics",
+      "url": "https://mrl.cs.nyu.edu/~perlin/courses/fall2015/",
+      "description": "New York University course materials for Graduate Computer Graphics.",
+      "summary": "New York University – Graduate Computer Graphics covers rendering. Use the published assignments and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard – Monte Carlo Methods and Stochastic Optimization",
+      "url": "https://am207.github.io/2016/index.html",
+      "description": "Harvard course materials for Monte Carlo Methods and Stochastic Optimization.",
+      "summary": "Harvard – Monte Carlo Methods and Stochastic Optimization provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "UC Riverside – Open Source Software Construction",
+      "url": "https://github.com/mikeizbicki/ucr-cs100",
+      "description": "UC Riverside course materials for Open Source Software Construction.",
+      "summary": "UC Riverside – Open Source Software Construction provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Object Oriented System Design",
+      "url": "https://web.stanford.edu/class/archive/cs/cs108/cs108.1092/",
+      "description": "Stanford course materials for Object Oriented System Design.",
+      "summary": "Stanford – Object Oriented System Design provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Android App Development, Spring 2016",
+      "url": "https://web.stanford.edu/class/cs193a/lectures.shtml",
+      "description": "Stanford course materials for Android App Development, Spring 2016.",
+      "summary": "Stanford – Android App Development, Spring 2016 provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Introduction to Robotics",
+      "url": "https://see.stanford.edu/Course/CS223A",
+      "description": "Stanford course materials for Introduction to Robotics.",
+      "summary": "Stanford – Introduction to Robotics covers control and robotic decision-making. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "UC Berkeley – Advanced Topics in Computer Systems",
+      "url": "https://people.eecs.berkeley.edu/~brewer/cs262/",
+      "description": "UC Berkeley course materials for Advanced Topics in Computer Systems.",
+      "summary": "UC Berkeley – Advanced Topics in Computer Systems covers system organization. Use the published lecture notes or slides and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "Cornell – Quantum Information Processing",
+      "url": "https://courses.cit.cornell.edu/physics4481-7681_2018fa/",
+      "description": "Cornell course materials for Quantum Information Processing.",
+      "summary": "Cornell – Quantum Information Processing provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "University of Hawaii – Software Engineering",
+      "url": "https://philipmjohnson.org/ics314f13/",
+      "description": "University of Hawaii course materials for Software Engineering.",
+      "summary": "University of Hawaii – Software Engineering provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Smith College – Applied Regression Methods",
+      "url": "https://andrewpbray.github.io/reg/index.html",
+      "description": "Smith College course materials for Applied Regression Methods.",
+      "summary": "Smith College – Applied Regression Methods provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Computer Science and Programming in Python",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Computer Science and Programming in Python.",
+      "summary": "MIT OpenCourseWare – Introduction to Computer Science and Programming in Python provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Computational Thinking and Data Science",
+      "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Computational Thinking and Data Science.",
+      "summary": "MIT OpenCourseWare – Introduction to Computational Thinking and Data Science provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Signals and Systems",
+      "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/",
+      "description": "MIT OpenCourseWare course materials for Signals and Systems.",
+      "summary": "MIT OpenCourseWare – Signals and Systems covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Software Construction",
+      "url": "https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/",
+      "description": "MIT OpenCourseWare course materials for Software Construction.",
+      "summary": "MIT OpenCourseWare – Software Construction provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Signals, Systems and Inference",
+      "url": "https://ocw.mit.edu/courses/6-011-signals-systems-and-inference-spring-2018/",
+      "description": "MIT OpenCourseWare course materials for Signals, Systems and Inference.",
+      "summary": "MIT OpenCourseWare – Signals, Systems and Inference covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Electrical Engineering and Computer Science I",
+      "url": "https://ocw.mit.edu/courses/6-01sc-introduction-to-electrical-engineering-and-computer-science-i-spring-2011/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Electrical Engineering and Computer Science I.",
+      "summary": "MIT OpenCourseWare – Introduction to Electrical Engineering and Computer Science I provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to EECS II: Digital Communication Systems",
+      "url": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/",
+      "description": "MIT OpenCourseWare course materials for Introduction to EECS II: Digital Communication Systems.",
+      "summary": "MIT OpenCourseWare – Introduction to EECS II: Digital Communication Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Computer Language Engineering",
+      "url": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/",
+      "description": "MIT OpenCourseWare course materials for Computer Language Engineering.",
+      "summary": "MIT OpenCourseWare – Computer Language Engineering covers language constructs, program behavior, and implementation. Use the published lecture notes or slides and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Automata, Computability, and Complexity",
+      "url": "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/",
+      "description": "MIT OpenCourseWare course materials for Automata, Computability, and Complexity.",
+      "summary": "MIT OpenCourseWare – Automata, Computability, and Complexity provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Electric Power Systems",
+      "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Electric Power Systems.",
+      "summary": "MIT OpenCourseWare – Introduction to Electric Power Systems covers system organization and engineering trade-offs. Use the published assignments and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Electronics, Signals, and Measurement",
+      "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Electronics, Signals, and Measurement.",
+      "summary": "MIT OpenCourseWare – Introduction to Electronics, Signals, and Measurement covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Convex Optimization",
+      "url": "https://ocw.mit.edu/courses/6-079-introduction-to-convex-optimization-fall-2009/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Convex Optimization.",
+      "summary": "MIT OpenCourseWare – Introduction to Convex Optimization provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Great Ideas in Theoretical Computer Science",
+      "url": "https://ocw.mit.edu/courses/6-080-great-ideas-in-theoretical-computer-science-spring-2008/",
+      "description": "MIT OpenCourseWare course materials for Great Ideas in Theoretical Computer Science.",
+      "summary": "MIT OpenCourseWare – Great Ideas in Theoretical Computer Science provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Practical Programming in C",
+      "url": "https://ocw.mit.edu/courses/6-087-practical-programming-in-c-january-iap-2010/",
+      "description": "MIT OpenCourseWare course materials for Practical Programming in C.",
+      "summary": "MIT OpenCourseWare – Practical Programming in C provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Building Programming Experience: A Lead-In to 6.001",
+      "url": "https://ocw.mit.edu/courses/6-090-building-programming-experience-a-lead-in-to-6-001-january-iap-2005/",
+      "description": "MIT OpenCourseWare course materials for Building Programming Experience: A Lead-In to 6.001.",
+      "summary": "MIT OpenCourseWare – Building Programming Experience: A Lead-In to 6.001 provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Programming in Java",
+      "url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Programming in Java.",
+      "summary": "MIT OpenCourseWare – Introduction to Programming in Java provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introductory Digital Systems Laboratory",
+      "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/",
+      "description": "MIT OpenCourseWare course materials for Introductory Digital Systems Laboratory.",
+      "summary": "MIT OpenCourseWare – Introductory Digital Systems Laboratory covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Software Studio",
+      "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/",
+      "description": "MIT OpenCourseWare course materials for Software Studio.",
+      "summary": "MIT OpenCourseWare – Software Studio provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Software Engineering for Web Applications",
+      "url": "https://ocw.mit.edu/courses/6-171-software-engineering-for-web-applications-fall-2003/",
+      "description": "MIT OpenCourseWare course materials for Software Engineering for Web Applications.",
+      "summary": "MIT OpenCourseWare – Software Engineering for Web Applications provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Mobile Autonomous Systems Laboratory",
+      "url": "https://ocw.mit.edu/courses/6-186-mobile-autonomous-systems-laboratory-january-iap-2005/",
+      "description": "MIT OpenCourseWare course materials for Mobile Autonomous Systems Laboratory.",
+      "summary": "MIT OpenCourseWare – Mobile Autonomous Systems Laboratory covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – A Gentle Introduction to Programming Using Python",
+      "url": "https://ocw.mit.edu/courses/6-189-a-gentle-introduction-to-programming-using-python-january-iap-2011/",
+      "description": "MIT OpenCourseWare course materials for A Gentle Introduction to Programming Using Python.",
+      "summary": "MIT OpenCourseWare – A Gentle Introduction to Programming Using Python provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Dynamic Programming and Stochastic Control",
+      "url": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/",
+      "description": "MIT OpenCourseWare course materials for Dynamic Programming and Stochastic Control.",
+      "summary": "MIT OpenCourseWare – Dynamic Programming and Stochastic Control provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Dynamic Systems and Control",
+      "url": "https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/",
+      "description": "MIT OpenCourseWare course materials for Dynamic Systems and Control.",
+      "summary": "MIT OpenCourseWare – Dynamic Systems and Control covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Dynamics of Nonlinear Systems",
+      "url": "https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/",
+      "description": "MIT OpenCourseWare course materials for Dynamics of Nonlinear Systems.",
+      "summary": "MIT OpenCourseWare – Dynamics of Nonlinear Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Multivariable Control Systems",
+      "url": "https://ocw.mit.edu/courses/6-245-multivariable-control-systems-spring-2004/",
+      "description": "MIT OpenCourseWare course materials for Multivariable Control Systems.",
+      "summary": "MIT OpenCourseWare – Multivariable Control Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Mathematical Programming",
+      "url": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Mathematical Programming.",
+      "summary": "MIT OpenCourseWare – Introduction to Mathematical Programming provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Nonlinear Programming",
+      "url": "https://ocw.mit.edu/courses/6-252j-nonlinear-programming-spring-2003/",
+      "description": "MIT OpenCourseWare course materials for Nonlinear Programming.",
+      "summary": "MIT OpenCourseWare – Nonlinear Programming provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Convex Analysis and Optimization",
+      "url": "https://ocw.mit.edu/courses/6-253-convex-analysis-and-optimization-spring-2012/",
+      "description": "MIT OpenCourseWare course materials for Convex Analysis and Optimization.",
+      "summary": "MIT OpenCourseWare – Convex Analysis and Optimization provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Data Communication Networks",
+      "url": "https://ocw.mit.edu/courses/6-263j-data-communication-networks-fall-2002/",
+      "description": "MIT OpenCourseWare course materials for Data Communication Networks.",
+      "summary": "MIT OpenCourseWare – Data Communication Networks covers communication protocols and network design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Autonomous Robot Design Competition",
+      "url": "https://ocw.mit.edu/courses/6-270-autonomous-robot-design-competition-january-iap-2005/",
+      "description": "MIT OpenCourseWare course materials for Autonomous Robot Design Competition.",
+      "summary": "MIT OpenCourseWare – Autonomous Robot Design Competition covers control and robotic decision-making. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Feedback Systems",
+      "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/",
+      "description": "MIT OpenCourseWare course materials for Feedback Systems.",
+      "summary": "MIT OpenCourseWare – Feedback Systems covers system organization and engineering trade-offs. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Discrete-Time Signal Processing",
+      "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/",
+      "description": "MIT OpenCourseWare course materials for Discrete-Time Signal Processing.",
+      "summary": "MIT OpenCourseWare – Discrete-Time Signal Processing covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Analysis and Design of Digital Integrated Circuits",
+      "url": "https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/",
+      "description": "MIT OpenCourseWare course materials for Analysis and Design of Digital Integrated Circuits.",
+      "summary": "MIT OpenCourseWare – Analysis and Design of Digital Integrated Circuits provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Robotic Manipulation",
+      "url": "https://ocw.mit.edu/courses/6-4210-robotic-manipulation-fall-2022/",
+      "description": "MIT OpenCourseWare course materials for Robotic Manipulation.",
+      "summary": "MIT OpenCourseWare – Robotic Manipulation covers control and robotic decision-making. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Stochastic Processes, Detection, and Estimation",
+      "url": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/",
+      "description": "MIT OpenCourseWare course materials for Stochastic Processes, Detection, and Estimation.",
+      "summary": "MIT OpenCourseWare – Stochastic Processes, Detection, and Estimation provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – System Identification",
+      "url": "https://ocw.mit.edu/courses/6-435-system-identification-spring-2005/",
+      "description": "MIT OpenCourseWare course materials for System Identification.",
+      "summary": "MIT OpenCourseWare – System Identification covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Algorithms for Inference",
+      "url": "https://ocw.mit.edu/courses/6-438-algorithms-for-inference-fall-2014/",
+      "description": "MIT OpenCourseWare course materials for Algorithms for Inference.",
+      "summary": "MIT OpenCourseWare – Algorithms for Inference covers algorithm design. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Principles of Digital Communication I",
+      "url": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communication-i-fall-2009/",
+      "description": "MIT OpenCourseWare course materials for Principles of Digital Communication I.",
+      "summary": "MIT OpenCourseWare – Principles of Digital Communication I provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Principles of Digital Communication II",
+      "url": "https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/",
+      "description": "MIT OpenCourseWare course materials for Principles of Digital Communication II.",
+      "summary": "MIT OpenCourseWare – Principles of Digital Communication II provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Optical Signals, Devices, and Systems",
+      "url": "https://ocw.mit.edu/courses/6-637-optical-signals-devices-and-systems-spring-2003/",
+      "description": "MIT OpenCourseWare course materials for Optical Signals, Devices, and Systems.",
+      "summary": "MIT OpenCourseWare – Optical Signals, Devices, and Systems covers signal representations, signal analysis, and system behavior. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Receivers, Antennas, and Signals",
+      "url": "https://ocw.mit.edu/courses/6-661-receivers-antennas-and-signals-spring-2003/",
+      "description": "MIT OpenCourseWare course materials for Receivers, Antennas, and Signals.",
+      "summary": "MIT OpenCourseWare – Receivers, Antennas, and Signals covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Seminar in Electric Power Systems",
+      "url": "https://ocw.mit.edu/courses/6-691-seminar-in-electric-power-systems-spring-2006/",
+      "description": "MIT OpenCourseWare course materials for Seminar in Electric Power Systems.",
+      "summary": "MIT OpenCourseWare – Seminar in Electric Power Systems covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Machine Vision",
+      "url": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/",
+      "description": "MIT OpenCourseWare course materials for Machine Vision.",
+      "summary": "MIT OpenCourseWare – Machine Vision provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – The Human Intelligence Enterprise",
+      "url": "https://ocw.mit.edu/courses/6-803-the-human-intelligence-enterprise-spring-2019/",
+      "description": "MIT OpenCourseWare course materials for The Human Intelligence Enterprise.",
+      "summary": "MIT OpenCourseWare – The Human Intelligence Enterprise provides assignments and readings for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Programming Languages",
+      "url": "https://ocw.mit.edu/courses/6-821-programming-languages-fall-2002/",
+      "description": "MIT OpenCourseWare course materials for Programming Languages.",
+      "summary": "MIT OpenCourseWare – Programming Languages covers language constructs and program behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Computer System Architecture",
+      "url": "https://ocw.mit.edu/courses/6-823-computer-system-architecture-fall-2005/",
+      "description": "MIT OpenCourseWare course materials for Computer System Architecture.",
+      "summary": "MIT OpenCourseWare – Computer System Architecture covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Distributed Computer Systems Engineering",
+      "url": "https://ocw.mit.edu/courses/6-824-distributed-computer-systems-engineering-spring-2006/",
+      "description": "MIT OpenCourseWare course materials for Distributed Computer Systems Engineering.",
+      "summary": "MIT OpenCourseWare – Distributed Computer Systems Engineering covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Techniques in Artificial Intelligence (SMA 5504)",
+      "url": "https://ocw.mit.edu/courses/6-825-techniques-in-artificial-intelligence-sma-5504-fall-2002/",
+      "description": "MIT OpenCourseWare course materials for Techniques in Artificial Intelligence (SMA 5504).",
+      "summary": "MIT OpenCourseWare – Techniques in Artificial Intelligence (SMA 5504) provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Principles of Computer Systems",
+      "url": "https://ocw.mit.edu/courses/6-826-principles-of-computer-systems-spring-2002/",
+      "description": "MIT OpenCourseWare course materials for Principles of Computer Systems.",
+      "summary": "MIT OpenCourseWare – Principles of Computer Systems covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Multithreaded Parallelism: Languages and Compilers",
+      "url": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/",
+      "description": "MIT OpenCourseWare course materials for Multithreaded Parallelism: Languages and Compilers.",
+      "summary": "MIT OpenCourseWare – Multithreaded Parallelism: Languages and Compilers covers language constructs and program behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Operating System Engineering",
+      "url": "https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/",
+      "description": "MIT OpenCourseWare course materials for Operating System Engineering.",
+      "summary": "MIT OpenCourseWare – Operating System Engineering covers memory management. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Computer Networks",
+      "url": "https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/",
+      "description": "MIT OpenCourseWare course materials for Computer Networks.",
+      "summary": "MIT OpenCourseWare – Computer Networks covers network design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Advances in Computer Vision",
+      "url": "https://ocw.mit.edu/courses/6-8300-advances-in-computer-vision-spring-2025/",
+      "description": "MIT OpenCourseWare course materials for Advances in Computer Vision.",
+      "summary": "MIT OpenCourseWare – Advances in Computer Vision covers image representations. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Computability Theory of and with Scheme",
+      "url": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/",
+      "description": "MIT OpenCourseWare course materials for Computability Theory of and with Scheme.",
+      "summary": "MIT OpenCourseWare – Computability Theory of and with Scheme provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Geometric Folding Algorithms: Linkages, Origami, Polyhedra",
+      "url": "https://ocw.mit.edu/courses/6-849-geometric-folding-algorithms-linkages-origami-polyhedra-fall-2012/",
+      "description": "MIT OpenCourseWare course materials for Geometric Folding Algorithms: Linkages, Origami, Polyhedra.",
+      "summary": "MIT OpenCourseWare – Geometric Folding Algorithms: Linkages, Origami, Polyhedra covers algorithm design. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Advanced Data Structures",
+      "url": "https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/",
+      "description": "MIT OpenCourseWare course materials for Advanced Data Structures.",
+      "summary": "MIT OpenCourseWare – Advanced Data Structures provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Distributed Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/",
+      "description": "MIT OpenCourseWare course materials for Distributed Algorithms.",
+      "summary": "MIT OpenCourseWare – Distributed Algorithms covers algorithm design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Randomized Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/",
+      "description": "MIT OpenCourseWare course materials for Randomized Algorithms.",
+      "summary": "MIT OpenCourseWare – Randomized Algorithms covers algorithm design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Network and Computer Security",
+      "url": "https://ocw.mit.edu/courses/6-857-network-and-computer-security-spring-2014/",
+      "description": "MIT OpenCourseWare course materials for Network and Computer Security.",
+      "summary": "MIT OpenCourseWare – Network and Computer Security covers network design. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Computer Systems Security",
+      "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/",
+      "description": "MIT OpenCourseWare course materials for Computer Systems Security.",
+      "summary": "MIT OpenCourseWare – Computer Systems Security covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Natural Language and the Computer Representation of Knowledge",
+      "url": "https://ocw.mit.edu/courses/6-863j-natural-language-and-the-computer-representation-of-knowledge-spring-2003/",
+      "description": "MIT OpenCourseWare course materials for Natural Language and the Computer Representation of Knowledge.",
+      "summary": "MIT OpenCourseWare – Natural Language and the Computer Representation of Knowledge covers language constructs. Use the published lecture notes or slides and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Advanced Natural Language Processing",
+      "url": "https://ocw.mit.edu/courses/6-864-advanced-natural-language-processing-fall-2005/",
+      "description": "MIT OpenCourseWare course materials for Advanced Natural Language Processing.",
+      "summary": "MIT OpenCourseWare – Advanced Natural Language Processing covers language constructs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Machine Learning",
+      "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+      "description": "MIT OpenCourseWare course materials for Machine Learning.",
+      "summary": "MIT OpenCourseWare – Machine Learning covers statistical modeling and learning algorithms. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Knowledge-Based Applications Systems",
+      "url": "https://ocw.mit.edu/courses/6-871-knowledge-based-applications-systems-spring-2005/",
+      "description": "MIT OpenCourseWare course materials for Knowledge-Based Applications Systems.",
+      "summary": "MIT OpenCourseWare – Knowledge-Based Applications Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Cryptography and Cryptanalysis",
+      "url": "https://ocw.mit.edu/courses/6-875-cryptography-and-cryptanalysis-spring-2005/",
+      "description": "MIT OpenCourseWare course materials for Cryptography and Cryptanalysis.",
+      "summary": "MIT OpenCourseWare – Cryptography and Cryptanalysis covers formal security goals and cryptographic constructions. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Advanced Topics in Cryptography",
+      "url": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/",
+      "description": "MIT OpenCourseWare course materials for Advanced Topics in Cryptography.",
+      "summary": "MIT OpenCourseWare – Advanced Topics in Cryptography covers formal security goals. Use the published lecture notes or slides to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Representation and Modeling for Image Analysis",
+      "url": "https://ocw.mit.edu/courses/6-881-representation-and-modeling-for-image-analysis-spring-2005/",
+      "description": "MIT OpenCourseWare course materials for Representation and Modeling for Image Analysis.",
+      "summary": "MIT OpenCourseWare – Representation and Modeling for Image Analysis provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Pervasive Human Centric Computing (SMA 5508)",
+      "url": "https://ocw.mit.edu/courses/6-883-pervasive-human-centric-computing-sma-5508-spring-2006/",
+      "description": "MIT OpenCourseWare course materials for Pervasive Human Centric Computing (SMA 5508).",
+      "summary": "MIT OpenCourseWare – Pervasive Human Centric Computing (SMA 5508) provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Complex Digital Systems",
+      "url": "https://ocw.mit.edu/courses/6-884-complex-digital-systems-spring-2005/",
+      "description": "MIT OpenCourseWare course materials for Complex Digital Systems.",
+      "summary": "MIT OpenCourseWare – Complex Digital Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Algorithmic Lower Bounds: Fun with Hardness Proofs",
+      "url": "https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/",
+      "description": "MIT OpenCourseWare course materials for Algorithmic Lower Bounds: Fun with Hardness Proofs.",
+      "summary": "MIT OpenCourseWare – Algorithmic Lower Bounds: Fun with Hardness Proofs covers algorithm design and time complexity. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Computational Models of Discourse",
+      "url": "https://ocw.mit.edu/courses/6-892-computational-models-of-discourse-spring-2004/",
+      "description": "MIT OpenCourseWare course materials for Computational Models of Discourse.",
+      "summary": "MIT OpenCourseWare – Computational Models of Discourse provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Theory of Parallel Systems (SMA 5509)",
+      "url": "https://ocw.mit.edu/courses/6-895-theory-of-parallel-systems-sma-5509-fall-2003/",
+      "description": "MIT OpenCourseWare course materials for Theory of Parallel Systems (SMA 5509).",
+      "summary": "MIT OpenCourseWare – Theory of Parallel Systems (SMA 5509) covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Selected Topics in Cryptography",
+      "url": "https://ocw.mit.edu/courses/6-897-selected-topics-in-cryptography-spring-2004/",
+      "description": "MIT OpenCourseWare course materials for Selected Topics in Cryptography.",
+      "summary": "MIT OpenCourseWare – Selected Topics in Cryptography covers formal security goals and cryptographic constructions. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Adventures in Advanced Symbolic Programming",
+      "url": "https://ocw.mit.edu/courses/6-945-adventures-in-advanced-symbolic-programming-spring-2009/",
+      "description": "MIT OpenCourseWare course materials for Adventures in Advanced Symbolic Programming.",
+      "summary": "MIT OpenCourseWare – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
     }
   ]
 }

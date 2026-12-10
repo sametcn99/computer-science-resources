@@ -271,6 +271,272 @@
       "description": "Europe's ethical hacking and bug bounty platform for security researchers.",
       "summary": "Intigriti is a crowdsourced security platform connecting organizations with ethical hackers through bug bounty, penetration testing, and vulnerability disclosure programs. Researchers participate in authorized programs and report issues under defined scopes, while companies coordinate security testing. It is intended for experienced researchers and organizations, rather than a general beginner course.",
       "price": "free"
+    },
+    {
+      "name": "Google Cloud Security Learning Path",
+      "url": "https://www.skills.google/paths/15",
+      "description": "Study how to secure and monitor cloud environments.",
+      "summary": "Use Google Cloud Security Learning Path to study how to secure and monitor cloud environments. Follow cloud security courses and labs focused on access management, secure network controls and interpreting operational signals.",
+      "price": "freemium"
+    },
+    {
+      "name": "OpenSSF Developing Secure Software",
+      "url": "https://training.linuxfoundation.org/training/developing-secure-software-lfd121/",
+      "description": "Learn to build software with safer development practices.",
+      "summary": "Use OpenSSF Developing Secure Software to learn to build software with safer development practices. Work through the course on software risk, design and verification to understand how secure defaults and reviews reduce avoidable weaknesses.",
+      "price": "free"
+    },
+    {
+      "name": "NCSC Exercise in a Box",
+      "url": "https://www.ncsc.gov.uk/section/exercise-in-a-box/overview",
+      "description": "Rehearse defensive incident scenarios with a team.",
+      "summary": "Use NCSC Exercise in a Box to rehearse defensive incident scenarios with a team. Use facilitated tabletop exercises to decide what to communicate, what to investigate and how to coordinate the response under time pressure.",
+      "price": "free"
+    },
+    {
+      "name": "CISA Cybersecurity Training Catalog",
+      "url": "https://www.cisa.gov/resources-tools/training",
+      "description": "Find guided defensive security and incident-management training.",
+      "summary": "Use CISA Cybersecurity Training Catalog to find guided defensive security and incident-management training. Choose a published course or exercise to practice monitoring, response planning or related duties in a structured learning environment.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Security Checklist",
+      "url": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+      "description": "Practice auditing security settings for a Kubernetes cluster.",
+      "summary": "Use Kubernetes Security Checklist to practice auditing security settings for a Kubernetes cluster. Use the checklist on a test cluster to review access, workload isolation and configuration, then track what needs strengthening.",
+      "price": "free"
+    },
+    {
+      "name": "Google Foundations of Cybersecurity",
+      "url": "https://www.coursera.org/learn/foundations-of-cybersecurity",
+      "description": "Learn how defensive security teams organize their work.",
+      "summary": "Use Google Foundations of Cybersecurity to learn how defensive security teams organize their work. Study common frameworks and controls, then use the course activities to practice identifying risks and reasoning about defensive responsibilities.",
+      "price": "freemium"
+    },
+    {
+      "name": "NCSC Netherlands Cyber Incident Exercises",
+      "url": "https://www.ncsc.nl/en/practise/how-do-you-practise-for-a-cyber-incident",
+      "description": "Practice coordinating an incident response with your team.",
+      "summary": "Use NCSC Netherlands Cyber Incident Exercises to practice coordinating an incident response with your team. Use the published exercise process to prepare a defensive scenario and evaluate how decisions and communications would work during a real event.",
+      "price": "free"
+    },
+    {
+      "name": "NCSC New Zealand Rolls and Responders",
+      "url": "https://www.ncsc.govt.nz/protect-your-organisation/rolls-and-responders/",
+      "description": "Practice cybersecurity decision-making in a tabletop exercise.",
+      "summary": "Use NCSC New Zealand Rolls and Responders to practice cybersecurity decision-making in a tabletop exercise. Work through a fictional scenario with assigned responsibilities and discuss what to prioritize or communicate as new events are introduced.",
+      "price": "free"
+    },
+    {
+      "name": "NIST Incident Response Preparation Resources",
+      "url": "https://csrc.nist.gov/Projects/incident-response/preparation-resources",
+      "description": "Find practice and preparation resources for incident response teams.",
+      "summary": "Use NIST Incident Response Preparation Resources to find practice and preparation resources for incident response teams. Read the preparation material and use the examples to connect triage, investigation and coordination with actual defensive responsibilities.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Cybersecurity Essentials (LFC108)",
+      "url": "https://training.linuxfoundation.org/training/cybersecurity-essentials-lfc108/",
+      "description": "Linux Foundation training in Cybersecurity Essentials.",
+      "summary": "Linux Foundation – Cybersecurity Essentials (LFC108) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Introduction to DevSecOps for Managers (LFS180)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-devsecops-for-managers-lfs180/",
+      "description": "Linux Foundation training in Introduction to DevSecOps for Managers.",
+      "summary": "Linux Foundation – Introduction to DevSecOps for Managers (LFS180) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Introduction to JavaScript Security (LFS184)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-javascript-security-lfs184/",
+      "description": "Linux Foundation training in Introduction to JavaScript Security.",
+      "summary": "Linux Foundation – Introduction to JavaScript Security (LFS184) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Security for Software Development Managers (LFD125)",
+      "url": "https://training.linuxfoundation.org/training/security-for-software-development-managers-lfd125/",
+      "description": "Linux Foundation training in Security for Software Development Managers.",
+      "summary": "Linux Foundation – Security for Software Development Managers (LFD125) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Securing Your Software Supply Chain with Sigstore (LFS182)",
+      "url": "https://training.linuxfoundation.org/training/securing-your-software-supply-chain-with-sigstore-lfs182/",
+      "description": "Linux Foundation training in Securing Your Software Supply Chain with Sigstore.",
+      "summary": "Linux Foundation – Securing Your Software Supply Chain with Sigstore (LFS182) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Implementing DevSecOps (LFS262)",
+      "url": "https://training.linuxfoundation.org/training/implementing-devsecops-lfs262/",
+      "description": "Linux Foundation training in Implementing DevSecOps.",
+      "summary": "Linux Foundation – Implementing DevSecOps (LFS262) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Query, visualize, and monitor data in Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/training/modules/query-data-sentinel/",
+      "description": "Hands-on Microsoft Learn module. Query, visualize, and monitor data in Microsoft Sentinel.",
+      "summary": "Microsoft Learn – Query, visualize, and monitor data in Microsoft Sentinel is a 48-minute intermediate module. Apply the lesson to query and visualize data with Microsoft Sentinel Workbooks in the guided exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure and manage threat protection by using Microsoft Defender for Cloud",
+      "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-defender-cloud-threat-protection/",
+      "description": "Hands-on Microsoft Learn module. Configure and manage threat protection by using Microsoft Defender for Cloud.",
+      "summary": "Microsoft Learn – Configure and manage threat protection by using Microsoft Defender for Cloud is a 200-minute intermediate module. Study its steps, then use the exercise to log Analytics workspace and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure SIEM security operations using Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-siem-security-operations-using-microsoft-sentinel/",
+      "description": "Hands-on Microsoft Learn module. Configure SIEM security operations using Microsoft Sentinel.",
+      "summary": "Microsoft Learn – Configure SIEM security operations using Microsoft Sentinel is a 90-minute intermediate module. Apply the lesson to configure SIEM operations using Microsoft Sentinel in the guided exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Set up Microsoft Defender for Cloud",
+      "url": "https://learn.microsoft.com/en-us/training/modules/set-up-microsoft-defender-cloud/",
+      "description": "Hands-on Microsoft Learn module. Set up Microsoft Defender for Cloud.",
+      "summary": "Microsoft Learn – Set up Microsoft Defender for Cloud is a 248-minute intermediate module. Study its steps, then use the exercise to enable Defender for Cloud on your Azure subscription and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Threat detection with Microsoft Sentinel analytics",
+      "url": "https://learn.microsoft.com/en-us/training/modules/analyze-data-in-sentinel/",
+      "description": "Hands-on Microsoft Learn module. Threat detection with Microsoft Sentinel analytics.",
+      "summary": "Microsoft Learn – Threat detection with Microsoft Sentinel analytics is a 70-minute intermediate module. Apply the lesson to detect threats with Microsoft Sentinel analytics in the guided exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Introductory Defensive Log Analysis Labs",
+      "url": "https://github.com/0xrajneesh/Log-Analysis-Projects-for-Beginners",
+      "description": "Follow a defensive training scenario with writing queries against sample logs in guided exercises.",
+      "summary": "Introductory Defensive Log Analysis Labs provides learning material on writing queries against sample logs in guided exercises. Use the scenario prompts to reason about evidence, prioritize work and document what a defender should do next.",
+      "price": "free"
+    },
+    {
+      "name": "PowerShell Fundamentals Labs for Defenders",
+      "url": "https://github.com/Mustangrim/PowerShell-Fundamentals-Labs",
+      "description": "Follow a defensive training scenario with practicing defensive administration and investigation with PowerShell.",
+      "summary": "PowerShell Fundamentals Labs for Defenders provides learning material on practicing defensive administration and investigation with PowerShell. Use the scenario prompts to reason about evidence, prioritize work and document what a defender should do next.",
+      "price": "free"
+    },
+    {
+      "name": "Incident Commander Exercise",
+      "url": "https://github.com/ankan00V/Incident-Commander",
+      "description": "Follow a defensive training scenario with practicing communication and coordination in an incident simulation.",
+      "summary": "Incident Commander Exercise provides learning material on practicing communication and coordination in an incident simulation. Use the scenario prompts to reason about evidence, prioritize work and document what a defender should do next.",
+      "price": "free"
+    },
+    {
+      "name": "Incident Response Training Cases",
+      "url": "https://github.com/stumpsyn/incident-response",
+      "description": "Follow a defensive training scenario with defensive exercises for handling incidents.",
+      "summary": "Incident Response Training Cases provides learning material on defensive exercises for handling incidents. Use the scenario prompts to reason about evidence, prioritize work and document what a defender should do next.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Workshop – Amazon Cognito Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/137bc34c-33d9-43a8-bf8f-2d4f6c22c333",
+      "description": "Hands-on AWS workshop using Amazon Cognito.",
+      "summary": "AWS Workshop – Amazon Cognito Workshop is a guided lab using Amazon Cognito. Work through “Create the Cognito User Pool” and then use “Managed Login Authentication” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – ANT402 - Build an end-to-end fraud detection solution with Amazon SageMaker",
+      "url": "https://catalog.workshops.aws/workshops/4568d5d9-8381-4746-9858-0d0a606223ed",
+      "description": "Hands-on AWS workshop using Amazon Elastic Map Reduce (Amazon EMR) and Amazon SageMaker.",
+      "summary": "AWS Workshop – ANT402 - Build an end-to-end fraud detection solution with Amazon SageMaker is a guided lab using Amazon Elastic Map Reduce (Amazon EMR) and Amazon SageMaker. Work through “Check your workshop deployment” and then use “Logging in as users and switching users” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Payments Security",
+      "url": "https://catalog.workshops.aws/workshops/b85843d4-a5e4-40fc-9a96-de0a99312a4b",
+      "description": "Hands-on AWS workshop using AWS PrivateLink and AWS Payment Cryptography.",
+      "summary": "AWS Payments Security is a guided lab using AWS PrivateLink and AWS Payment Cryptography. Work through “Create a Infrastructure” and then use “Create VPC Endpoint” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – IAM Core Workshop (Formerly: IAM Immersion Day)",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/18b3622c-5d4c-45c9-9834-6a7091109072",
+      "description": "Hands-on AWS workshop using AWS Identity & Access Management (IAM).",
+      "summary": "AWS Workshop – IAM Core Workshop (Formerly: IAM Immersion Day) is a guided lab using AWS Identity & Access Management (IAM). Work through “Introduction to Identity and Access Management (IAM)” and then use “Policies and Permissions in IAM” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – IAM Identity Center: Empowering Secure Access to Generative AI Applications",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/d6323be2-38f4-457e-aaf5-08af211f3681",
+      "description": "Hands-on AWS workshop using Amazon Q and AWS IAM Identity Center.",
+      "summary": "AWS Workshop – IAM Identity Center: Empowering Secure Access to Generative AI Applications is a guided lab using Amazon Q and AWS IAM Identity Center. Work through “Configure access to Amazon Q Developer” and then use “Create an Amazon Q Business application” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Integrating IAM Access Analyzer into a CI/CD Pipeline",
+      "url": "https://catalog.workshops.aws/workshops/fff8e490-f397-43d2-ae26-737a6dc4ac68",
+      "description": "Hands-on AWS workshop using AWS CodePipeline and AWS Identity & Access Management (IAM).",
+      "summary": "AWS Workshop – Integrating IAM Access Analyzer into a CI/CD Pipeline is a guided lab using AWS CodePipeline and AWS Identity & Access Management (IAM). Work through “AWS IAM Access Analyzer” and then use “Validate Policy” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Serverless Security Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/026f84fd-f589-4a59-a4d1-81dc543fcd30",
+      "description": "Hands-on AWS workshop using AWS Lambda and Amazon API Gateway.",
+      "summary": "AWS Workshop – Serverless Security Workshop is a guided lab using AWS Lambda and Amazon API Gateway. Work through “A: Scoped down permission using IAM Access Analyzer” and then use “C: Permission Boundary” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Armor and TCP/SSL Proxy Load Balancers - Rate limiting and IP Deny list Codelab",
+      "url": "https://codelabs.developers.google.com/codelabs/tcp-proxylb-ssl-proxylb",
+      "description": "Guided Google Cloud lab. Cloud Armor and TCP/SSL Proxy Load Balancers - Rate limiting and IP Deny list Codelab.",
+      "summary": "Google Codelabs – Cloud Armor and TCP/SSL Proxy Load Balancers - Rate limiting and IP Deny list Codelab is a practical lab with steps such as “Create backend services” and “Configuring the load balancer”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Armor for NLB/VM with User Defined Rules",
+      "url": "https://codelabs.developers.google.com/codelabs/ca4nlb-phase2",
+      "description": "Guided Google Cloud lab. Cloud Armor for NLB/VM with User Defined Rules.",
+      "summary": "Google Codelabs – Cloud Armor for NLB/VM with User Defined Rules is a practical lab with steps such as “Create Target VPC Network” and “Create Target VM Instances”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Armor NamedIP List",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-cloudarmor",
+      "description": "Guided Google Cloud lab. Cloud Armor NamedIP List.",
+      "summary": "Google Codelabs – Cloud Armor NamedIP List is a practical lab with steps such as “Simplifying configuration and management by using pre configured rules” and “Create VPC network”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Defending Edge Cache with Cloud Armor",
+      "url": "https://codelabs.developers.google.com/codelabs/edgesecuritypolicy-ca",
+      "description": "Guided Google Cloud lab. Defending Edge Cache with Cloud Armor.",
+      "summary": "Google Codelabs – Defending Edge Cache with Cloud Armor is a practical lab with steps such as “Create a Cloud Storage Bucket” and “Create a Load Balancer”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Rate Limiting with Cloud Armor",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-armor-rate-limiting",
+      "description": "Guided Google Cloud lab. Rate Limiting with Cloud Armor.",
+      "summary": "Google Codelabs – Rate Limiting with Cloud Armor is a practical lab with steps such as “Configure firewall rules to allow HTTP traffic to backends” and “Configure instance templates and create managed instance groups”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Retrieving Credentials/Secrets from Secret Manager with Spring Boot",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spring-cloud-gcp-secret-manager",
+      "description": "Guided Google Cloud lab. Retrieving Credentials/Secrets from Secret Manager with Spring Boot.",
+      "summary": "Google Codelabs – Retrieving Credentials/Secrets from Secret Manager with Spring Boot is a practical lab with steps such as “Configure a Secret” and “Create a new Spring Boot REST Service”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Using Secret Manager with Python",
+      "url": "https://codelabs.developers.google.com/codelabs/secret-manager-python",
+      "description": "Guided Google Cloud lab. Using Secret Manager with Python.",
+      "summary": "Google Codelabs – Using Secret Manager with Python is a practical lab with steps such as “Create a secret” and “Using Secret Manager with Cloud Functions”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
     }
   ]
 }

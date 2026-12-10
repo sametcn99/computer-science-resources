@@ -347,6 +347,153 @@
       "description": "Interactively compare how allocators place, free and reuse chunks of memory.",
       "summary": "Step through diagrams of heap allocation and explore how fragmentation and placement rules affect results. The visual examples help programmers reason about why different allocation strategies produce different layouts.",
       "price": "free"
+    },
+    {
+      "name": "International Olympiad in Informatics Tasks",
+      "url": "https://ioinformatics.org/page/ioi-competition/26",
+      "description": "Practice official programming olympiad problems.",
+      "summary": "Use International Olympiad in Informatics Tasks to practice official programming olympiad problems. Use the linked competition materials to work through problems that reward efficient designs, careful handling of constraints and correctness arguments.",
+      "price": "free"
+    },
+    {
+      "name": "Canadian Computing Competition Past Contests",
+      "url": "https://cemc.uwaterloo.ca/resources/past-contests",
+      "description": "Solve algorithmic problems from Canadian competitions.",
+      "summary": "Use Canadian Computing Competition Past Contests to solve algorithmic problems from Canadian competitions. Find junior and senior computing contest sets to practice progressively harder tasks using the original statements and corresponding materials.",
+      "price": "free"
+    },
+    {
+      "name": "NWERC Contest Archive",
+      "url": "https://2026.nwerc.eu/",
+      "description": "Solve programming competition problem sets.",
+      "summary": "Use NWERC Contest Archive to solve programming competition problem sets. Use the event's archive to find statements from the Northwestern Europe Regional Contest and practice designing efficient solutions with your team.",
+      "price": "free"
+    },
+    {
+      "name": "CEOI Past Problems",
+      "url": "https://ceoi.elte.hu/",
+      "description": "Find archived Central European Olympiad in Informatics tasks.",
+      "summary": "Use CEOI Past Problems to find archived Central European Olympiad in Informatics tasks. Choose an edition and read the task statements to practice programming problem solving across algorithms and data structures.",
+      "price": "free"
+    },
+    {
+      "name": "Baltic Olympiad in Informatics Tasks",
+      "url": "https://boi.cses.fi/contests.php",
+      "description": "Practice problems from the Baltic Informatics Olympiad.",
+      "summary": "Use Baltic Olympiad in Informatics Tasks to practice problems from the Baltic Informatics Olympiad. Find past task sets and use the stated constraints to compare straightforward and more efficient algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "Kattis ICPC World Finals Archive",
+      "url": "https://icpc.kattis.com/",
+      "description": "Solve algorithmic problems from ICPC world finals.",
+      "summary": "Use Kattis ICPC World Finals Archive to solve algorithmic problems from ICPC world finals. Attempt official past problems on the judge and use the submission results to test your implementation under the original constraints.",
+      "price": "free"
+    },
+    {
+      "name": "Eolymp Basecamp Problem Sets",
+      "url": "https://eolymp.com/problems",
+      "description": "Solve algorithm problems in a searchable online judge.",
+      "summary": "Use Eolymp Basecamp Problem Sets to solve algorithm problems in a searchable online judge. Select problems by topic or difficulty and submit code to check correctness on the platform's tests.",
+      "price": "free"
+    },
+    {
+      "name": "Advent of Code Archive",
+      "url": "https://adventofcode.com/events",
+      "description": "Practice algorithms through annual sets of puzzles.",
+      "summary": "Use Advent of Code Archive to practice algorithms through annual sets of puzzles. Pick a past edition and implement solutions in your language of choice, using the sample cases to test your approach.",
+      "price": "free"
+    },
+    {
+      "name": "Algorithm Visualizer",
+      "url": "https://github.com/algorithm-visualizer/algorithm-visualizer",
+      "description": "Explore algorithm behavior with browser-based step-through visualizations of algorithms.",
+      "summary": "Algorithm Visualizer provides learning material on browser-based step-through visualizations of algorithms. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "Pathfinding Visualizer",
+      "url": "https://github.com/clementmihailescu/Pathfinding-Visualizer",
+      "description": "Explore algorithm behavior with graph pathfinding and heuristic search visualizations.",
+      "summary": "Pathfinding Visualizer provides learning material on graph pathfinding and heuristic search visualizations. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "The Sound of Sorting",
+      "url": "https://github.com/bingmann/sound-of-sorting",
+      "description": "Explore algorithm behavior with visual and audio comparisons of sorting algorithms.",
+      "summary": "The Sound of Sorting provides learning material on visual and audio comparisons of sorting algorithms. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "Algo Visualizers",
+      "url": "https://github.com/sadanandpai/algo-visualizers",
+      "description": "Explore algorithm behavior with interactive visual explanations of algorithm execution.",
+      "summary": "Algo Visualizers provides learning material on interactive visual explanations of algorithm execution. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "AIMA JavaScript Demos",
+      "url": "https://aima.cs.berkeley.edu/",
+      "description": "Explore algorithm behavior with interactive examples of search and artificial intelligence algorithms.",
+      "summary": "AIMA JavaScript Demos provides learning material on interactive examples of search and artificial intelligence algorithms. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "TSP Visualizer",
+      "url": "https://tspvis.com/",
+      "description": "Explore algorithm behavior with route optimization algorithms on a concrete graph.",
+      "summary": "TSP Visualizer provides learning material on route optimization algorithms on a concrete graph. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "Play with Algorithm Visualization",
+      "url": "https://github.com/liuyubobobo/Play-with-Algorithm-Visualization",
+      "description": "Explore algorithm behavior with visualizations for understanding algorithms and data structures.",
+      "summary": "Play with Algorithm Visualization provides learning material on visualizations for understanding algorithms and data structures. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "Alg0.dev Algorithm Visualizations",
+      "url": "https://alg0.dev/",
+      "description": "Explore algorithm behavior with step-by-step explanations of data structures and algorithms.",
+      "summary": "Alg0.dev Algorithm Visualizations provides learning material on step-by-step explanations of data structures and algorithms. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "GraphAV",
+      "url": "https://github.com/KarimElghamry/GraphAV",
+      "description": "Explore algorithm behavior with interactive diagrams for graph algorithms.",
+      "summary": "GraphAV provides learning material on interactive diagrams for graph algorithms. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "Visualize Optimization Algorithms",
+      "url": "https://github.com/jiupinjia/Visualize-Optimization-Algorithms",
+      "description": "Explore algorithm behavior with visual comparisons of numerical optimization algorithms.",
+      "summary": "Visualize Optimization Algorithms provides learning material on visual comparisons of numerical optimization algorithms. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "Ukkonen Algorithm Animation",
+      "url": "https://github.com/brenden/ukkonen-animation",
+      "description": "Explore algorithm behavior with an interactive walkthrough of suffix tree construction.",
+      "summary": "Ukkonen Algorithm Animation provides learning material on an interactive walkthrough of suffix tree construction. Use the examples to trace changes in the input or working state and compare what happens when you try a different case.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Implement the Luhn Algorithm",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-luhn-algorithm/implement-the-luhn-algorithm",
+      "description": "Practical freeCodeCamp exercise. Implement the Luhn Algorithm.",
+      "summary": "Implement the Luhn Algorithm uses Python and an algorithm with a testable interface. Implement a candidate algorithm and use the checks to verify how it handles the specified inputs and edge cases.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Build an Adjacency List to Matrix Converter",
+      "url": "https://www.freecodecamp.org/learn/python-v9/lab-adjacency-list-to-matrix-converter/build-an-adjacency-list-to-matrix-converter",
+      "description": "Practical freeCodeCamp exercise. Build an Adjacency List to Matrix Converter.",
+      "summary": "Build an Adjacency List to Matrix Converter uses Python and an algorithm with a testable interface. Implement a candidate algorithm and use the checks to verify how it handles the specified inputs and edge cases.",
+      "price": "free"
     }
   ]
 }

@@ -279,6 +279,440 @@
       "description": "Practice JavaScript implementations, React components, TypeScript puzzles and front-end quizzes.",
       "summary": "Choose a coding prompt or predict the behavior of a JavaScript snippet. The problem sets separate language fundamentals from React and TypeScript questions, making it easy to rehearse one kind of interview task at a time. Community solutions are available alongside optional paid material.",
       "price": "freemium"
+    },
+    {
+      "name": "JobsMoi Interview Questions",
+      "url": "https://jobsmoi.com/",
+      "description": "Practice interview questions grouped by employer and theme.",
+      "summary": "Use JobsMoi Interview Questions to practice interview questions grouped by employer and theme. Choose a role-specific topic and rehearse explaining an answer, then use the question bank to identify gaps before the interview.",
+      "price": "freemium"
+    },
+    {
+      "name": "Tech Interview Flashcards",
+      "url": "https://github.com/jwasham/computer-science-flash-cards",
+      "description": "Review computer science concepts as interview flashcards.",
+      "summary": "Use Tech Interview Flashcards to review computer science concepts as interview flashcards. Use spaced repetition to rehearse definitions, edge cases and performance trade-offs before writing implementations or doing a mock interview.",
+      "price": "free"
+    },
+    {
+      "name": "Front End Interview Handbook Questions",
+      "url": "https://www.frontendinterviewhandbook.com/html-questions",
+      "description": "Practice explaining HTML behavior in technical interviews.",
+      "summary": "Use Front End Interview Handbook Questions to practice explaining HTML behavior in technical interviews. Answer the prompts aloud and check the notes about semantic markup, accessibility and browser behavior before rehearsing related questions.",
+      "price": "free"
+    },
+    {
+      "name": "Front End Interview Handbook JavaScript Questions",
+      "url": "https://www.frontendinterviewhandbook.com/javascript-questions",
+      "description": "Practice JavaScript reasoning for frontend interviews.",
+      "summary": "Use Front End Interview Handbook JavaScript Questions to practice JavaScript reasoning for frontend interviews. Try explaining behavior around functions, objects or asynchronous code, then compare what you said with the question notes.",
+      "price": "free"
+    },
+    {
+      "name": "Frontend Lead Interview Questions",
+      "url": "https://frontendlead.com/",
+      "description": "Work through practical questions for front-end interviews.",
+      "summary": "Use Frontend Lead Interview Questions to work through practical questions for front-end interviews. Use code prompts and technical explanations to practice articulating browser and JavaScript behavior in an interview.",
+      "price": "freemium"
+    },
+    {
+      "name": "Interview Practice for Engineers – Formation",
+      "url": "https://formation.dev/",
+      "description": "Practice interviewing with engineering mentorship.",
+      "summary": "Use Interview Practice for Engineers – Formation to practice interviewing with engineering mentorship. Use the structured practice and mentoring program to work on technical reasoning, communication and feedback for engineering interviews.",
+      "price": "paid"
+    },
+    {
+      "name": "Amazon Software Development Interview Preparation",
+      "url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-engineer-ii#origurl=https%3A%2F%2Fwww.amazon.jobs%2Fcontent%2Fen%2Fhow-we-hire%2Fsde-ii-interview-prep",
+      "description": "Prepare for a software development interview from employer guidance.",
+      "summary": "Use Amazon Software Development Interview Preparation to prepare for a software development interview from employer guidance. Use the sample expectations to rehearse discussing a solution, testing edge cases and explaining why your approach works.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Technical Interview Tips",
+      "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing",
+      "description": "Prepare to explain technical solutions in an engineering interview.",
+      "summary": "Use Microsoft Technical Interview Tips to prepare to explain technical solutions in an engineering interview. Use the employer's topics and advice to practice clarifying a problem, sharing a design and testing your answer aloud.",
+      "price": "free"
+    },
+    {
+      "name": "Data Interview Questions",
+      "url": "https://datalemur.com/questions",
+      "description": "Rehearse technical interviews involving data analysis.",
+      "summary": "Use Data Interview Questions to rehearse technical interviews involving data analysis. Work through SQL, statistics or data concepts in an interview-style problem bank and compare your reasoning with supplied explanations.",
+      "price": "freemium"
+    },
+    {
+      "name": "Frontend Interview Questions by H5BP",
+      "url": "https://h5bp.org/Front-end-Developer-Interview-Questions/",
+      "description": "Review frontend engineering with open interview question sets.",
+      "summary": "Use Frontend Interview Questions by H5BP to review frontend engineering with open interview question sets. Select a group of questions about markup, browser features, performance or testing and practice explaining answers aloud.",
+      "price": "free"
+    },
+    {
+      "name": "React Interview Questions",
+      "url": "https://github.com/sudheerj/reactjs-interview-questions",
+      "description": "Review React programming through a structured interview question bank.",
+      "summary": "Use React Interview Questions to review React programming through a structured interview question bank. Practice explaining state, hooks, rendering and component behavior, then consult examples and written answers for topics you need to revisit.",
+      "price": "free"
+    },
+    {
+      "name": "JavaScript Interview Questions by Sudheer Jonna",
+      "url": "https://github.com/sudheerj/javascript-interview-questions",
+      "description": "Rehearse JavaScript language questions with code examples.",
+      "summary": "Use JavaScript Interview Questions by Sudheer Jonna to rehearse JavaScript language questions with code examples. Predict snippet behavior before opening the explanation and use the archive to focus on relevant language concepts.",
+      "price": "free"
+    },
+    {
+      "name": "LeetCode Patterns Practice List",
+      "url": "https://github.com/seanprashad/leetcode-patterns",
+      "description": "Rehearse technical interview questions with coding interview problems grouped by solving technique.",
+      "summary": "LeetCode Patterns Practice List provides learning material on coding interview problems grouped by solving technique. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "FAQGURU Technical Interview Questions",
+      "url": "https://github.com/FAQGURU/FAQGURU",
+      "description": "Rehearse technical interview questions with technical interview questions grouped by engineering technology.",
+      "summary": "FAQGURU Technical Interview Questions provides learning material on technical interview questions grouped by engineering technology. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Machine Learning Interview Questions",
+      "url": "https://github.com/andrewekhalel/MLQuestions",
+      "description": "Rehearse technical interview questions with practice explaining machine learning concepts and trade-offs.",
+      "summary": "Machine Learning Interview Questions provides learning material on practice explaining machine learning concepts and trade-offs. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Go Interview Practice Questions",
+      "url": "https://github.com/shomali11/go-interview",
+      "description": "Rehearse technical interview questions with Go language mechanics and programming interview reasoning.",
+      "summary": "Go Interview Practice Questions provides learning material on Go language mechanics and programming interview reasoning. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Backend Software Engineering Interview Questions",
+      "url": "https://github.com/tamhoang1412/backend-swe-interview-questions",
+      "description": "Rehearse technical interview questions with backend concepts such as API design, storage and concurrency.",
+      "summary": "Backend Software Engineering Interview Questions provides learning material on backend concepts such as API design, storage and concurrency. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Node.js Interview Questions",
+      "url": "https://github.com/Devinterview-io/node-interview-questions",
+      "description": "Rehearse technical interview questions with the runtime, asynchronous programming and server-side JavaScript.",
+      "summary": "Node.js Interview Questions provides learning material on the runtime, asynchronous programming and server-side JavaScript. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Object-Oriented Programming Interview Questions",
+      "url": "https://github.com/Devinterview-io/oop-interview-questions",
+      "description": "Rehearse technical interview questions with object modeling, encapsulation and design concepts.",
+      "summary": "Object-Oriented Programming Interview Questions provides learning material on object modeling, encapsulation and design concepts. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Java Interview Questions",
+      "url": "https://github.com/Devinterview-io/java-interview-questions",
+      "description": "Rehearse technical interview questions with Java collections, objects and language behavior.",
+      "summary": "Java Interview Questions provides learning material on Java collections, objects and language behavior. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Python Interview Questions",
+      "url": "https://github.com/Devinterview-io/python-interview-questions",
+      "description": "Rehearse technical interview questions with Python language concepts and coding explanations.",
+      "summary": "Python Interview Questions provides learning material on Python language concepts and coding explanations. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "React Coding Interview Questions",
+      "url": "https://github.com/shrutikapoor08/react-coding-interview-questions",
+      "description": "Rehearse technical interview questions with React component behavior and practical frontend code questions.",
+      "summary": "React Coding Interview Questions provides learning material on React component behavior and practical frontend code questions. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "TypeScript Interview Questions",
+      "url": "https://github.com/Devinterview-io/typescript-interview-questions",
+      "description": "Rehearse technical interview questions with TypeScript type-system concepts and code examples.",
+      "summary": "TypeScript Interview Questions provides learning material on TypeScript type-system concepts and code examples. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "CSS Interview Questions",
+      "url": "https://github.com/Devinterview-io/css-interview-questions",
+      "description": "Rehearse technical interview questions with CSS layout, selectors, rendering and browser behavior.",
+      "summary": "CSS Interview Questions provides learning material on CSS layout, selectors, rendering and browser behavior. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "MongoDB Interview Questions",
+      "url": "https://github.com/Devinterview-io/mongodb-interview-questions",
+      "description": "Rehearse technical interview questions with document data models, queries and indexing concepts.",
+      "summary": "MongoDB Interview Questions provides learning material on document data models, queries and indexing concepts. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": ".NET Core Interview Questions",
+      "url": "https://github.com/Devinterview-io/net-core-interview-questions",
+      "description": "Rehearse technical interview questions with .NET runtime and server-side application development.",
+      "summary": ".NET Core Interview Questions provides learning material on .NET runtime and server-side application development. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Express Interview Questions",
+      "url": "https://github.com/Devinterview-io/express-interview-questions",
+      "description": "Rehearse technical interview questions with server-side routing, middleware and application structure.",
+      "summary": "Express Interview Questions provides learning material on server-side routing, middleware and application structure. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Concurrency Interview Questions",
+      "url": "https://github.com/narcizocfs-prog/concurrency-interview-questions",
+      "description": "Rehearse technical interview questions with concurrent programming and synchronization reasoning.",
+      "summary": "Concurrency Interview Questions provides learning material on concurrent programming and synchronization reasoning. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Django Interview Questions",
+      "url": "https://github.com/Devinterview-io/django-interview-questions",
+      "description": "Rehearse technical interview questions with Django architecture, data models and web behavior.",
+      "summary": "Django Interview Questions provides learning material on Django architecture, data models and web behavior. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "React Native Interview Questions",
+      "url": "https://github.com/Devinterview-io/react-native-interview-questions",
+      "description": "Rehearse technical interview questions with React Native interface and application architecture.",
+      "summary": "React Native Interview Questions provides learning material on React Native interface and application architecture. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Flutter Interview Questions",
+      "url": "https://github.com/Nada-gaber/flutter_interview_questions",
+      "description": "Rehearse technical interview questions with Flutter UI and Dart concepts for interviews.",
+      "summary": "Flutter Interview Questions provides learning material on Flutter UI and Dart concepts for interviews. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Laravel Interview Questions",
+      "url": "https://github.com/Devinterview-io/laravel-interview-questions",
+      "description": "Rehearse technical interview questions with Laravel application patterns and framework behavior.",
+      "summary": "Laravel Interview Questions provides learning material on Laravel application patterns and framework behavior. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Git Interview Questions",
+      "url": "https://github.com/Devinterview-io/git-interview-questions",
+      "description": "Rehearse technical interview questions with version-control concepts and repository workflows.",
+      "summary": "Git Interview Questions provides learning material on version-control concepts and repository workflows. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Spring Interview Questions",
+      "url": "https://github.com/Devinterview-io/spring-interview-questions",
+      "description": "Rehearse technical interview questions with Spring framework design and Java service concepts.",
+      "summary": "Spring Interview Questions provides learning material on Spring framework design and Java service concepts. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Developer Mike JavaScript Interview Lab",
+      "url": "https://github.com/MiguelCovarrubiasdaiz/devbymike-js-interview-lab",
+      "description": "Rehearse technical interview questions with practical JavaScript coding prompts.",
+      "summary": "Developer Mike JavaScript Interview Lab provides learning material on practical JavaScript coding prompts. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "SQL Interview Questions Collection",
+      "url": "https://github.com/jaimin-bariya/Awesome-SQL-Interview",
+      "description": "Rehearse technical interview questions with relational reasoning and SQL query prompts.",
+      "summary": "SQL Interview Questions Collection provides learning material on relational reasoning and SQL query prompts. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "ASP.NET Web API Interview Questions",
+      "url": "https://github.com/Devinterview-io/asp-net-web-api-interview-questions",
+      "description": "Rehearse technical interview questions with HTTP service concepts and .NET application behavior.",
+      "summary": "ASP.NET Web API Interview Questions provides learning material on HTTP service concepts and .NET application behavior. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "DevOps Interview Questions",
+      "url": "https://github.com/Devinterview-io/devops-interview-questions",
+      "description": "Rehearse technical interview questions with deployment, automation and operations topics.",
+      "summary": "DevOps Interview Questions provides learning material on deployment, automation and operations topics. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Kotlin Interview Questions",
+      "url": "https://github.com/Devinterview-io/kotlin-interview-questions",
+      "description": "Rehearse technical interview questions with Kotlin syntax, types and language behavior.",
+      "summary": "Kotlin Interview Questions provides learning material on Kotlin syntax, types and language behavior. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "GraphQL Interview Questions",
+      "url": "https://github.com/Devinterview-io/graphql-interview-questions",
+      "description": "Rehearse technical interview questions with GraphQL schema and request execution concepts.",
+      "summary": "GraphQL Interview Questions provides learning material on GraphQL schema and request execution concepts. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Redis Interview Questions",
+      "url": "https://github.com/Devinterview-io/redis-interview-questions",
+      "description": "Rehearse technical interview questions with data structures, persistence and operations in Redis.",
+      "summary": "Redis Interview Questions provides learning material on data structures, persistence and operations in Redis. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Android Interview Questions",
+      "url": "https://github.com/Devinterview-io/android-interview-questions",
+      "description": "Rehearse technical interview questions with Android components and application architecture.",
+      "summary": "Android Interview Questions provides learning material on Android components and application architecture. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Angular Interview Questions",
+      "url": "https://github.com/Devinterview-io/angular-interview-questions",
+      "description": "Rehearse technical interview questions with Angular component and dependency behavior.",
+      "summary": "Angular Interview Questions provides learning material on Angular component and dependency behavior. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Software Testing Interview Questions",
+      "url": "https://github.com/Devinterview-io/testing-interview-questions",
+      "description": "Rehearse technical interview questions with test design, automation and quality practices.",
+      "summary": "Software Testing Interview Questions provides learning material on test design, automation and quality practices. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Ruby Interview Questions",
+      "url": "https://github.com/Devinterview-io/ruby-interview-questions",
+      "description": "Rehearse technical interview questions with Ruby semantics and language concepts.",
+      "summary": "Ruby Interview Questions provides learning material on Ruby semantics and language concepts. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "WebSocket Interview Questions",
+      "url": "https://github.com/Devinterview-io/websocket-interview-questions",
+      "description": "Rehearse technical interview questions with WebSocket communication and application design.",
+      "summary": "WebSocket Interview Questions provides learning material on WebSocket communication and application design. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Backend Interview Questions",
+      "url": "https://github.com/ahmed-bermawy/backend-interview-questions",
+      "description": "Rehearse technical interview questions with practical backend engineering and systems questions.",
+      "summary": "Backend Interview Questions provides learning material on practical backend engineering and systems questions. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Play with Algorithm Interview",
+      "url": "https://github.com/liuyubobobo/Play-with-Algorithm-Interview",
+      "description": "Rehearse technical interview questions with coding interview exercises and algorithm explanations.",
+      "summary": "Play with Algorithm Interview provides learning material on coding interview exercises and algorithm explanations. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Computer Vision Interview Preparation",
+      "url": "https://github.com/rohanmistry231/Computer-Vision-Interview-Preparation",
+      "description": "Rehearse technical interview questions with written questions about images, models and evaluation.",
+      "summary": "Computer Vision Interview Preparation provides learning material on written questions about images, models and evaluation. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Codility Coding Challenges Practice",
+      "url": "https://github.com/AlbatrossRepresent/codility-coding-challenges",
+      "description": "Rehearse technical interview questions with coding exercises organized for assessment preparation.",
+      "summary": "Codility Coding Challenges Practice provides learning material on coding exercises organized for assessment preparation. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "NumPy Interview Preparation",
+      "url": "https://github.com/rohanmistry231/Numpy-Interview-Preparation",
+      "description": "Rehearse technical interview questions with questions about array semantics, indexing and numerical operations.",
+      "summary": "NumPy Interview Preparation provides learning material on questions about array semantics, indexing and numerical operations. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Pandas Interview Preparation",
+      "url": "https://github.com/rohanmistry231/Pandas-Interview-Preparation",
+      "description": "Rehearse technical interview questions with questions about dataframes, grouping and data transformations.",
+      "summary": "Pandas Interview Preparation provides learning material on questions about dataframes, grouping and data transformations. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Python Interview Guide",
+      "url": "https://github.com/sinha-19/Python-Interview-Guide",
+      "description": "Rehearse technical interview questions with written Python questions and coding exercises.",
+      "summary": "Python Interview Guide provides learning material on written Python questions and coding exercises. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Natural Language Processing Interview Preparation",
+      "url": "https://github.com/rohanmistry231/NLP-Interview-Preparation",
+      "description": "Rehearse technical interview questions with NLP concepts, model evaluation and language data.",
+      "summary": "Natural Language Processing Interview Preparation provides learning material on NLP concepts, model evaluation and language data. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free"
+    },
+    {
+      "name": "Exponent – Machine Learning",
+      "url": "https://www.aced.io/questions?role=ml-engineer&type=machine-learning&type=concept",
+      "description": "Role-based technical interview questions. Machine Learning.",
+      "summary": "Exponent – Machine Learning is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exponent – Data Engineering",
+      "url": "https://www.aced.io/questions?role=data-engineer&type=data-pipeline-design&type=system-design&type=sql&type=data-modeling",
+      "description": "Role-based technical interview questions. Data Engineering.",
+      "summary": "Exponent – Data Engineering is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exponent – Software Engineer",
+      "url": "https://www.aced.io/questions?role=swe",
+      "description": "Role-based technical interview questions. Software Engineer.",
+      "summary": "Exponent – Software Engineer is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exponent – Machine Learning Engineer",
+      "url": "https://www.aced.io/questions?role=ml-engineer",
+      "description": "Role-based technical interview questions. Machine Learning Engineer.",
+      "summary": "Exponent – Machine Learning Engineer is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exponent – Data Engineer",
+      "url": "https://www.aced.io/questions?role=data-engineer",
+      "description": "Role-based technical interview questions. Data Engineer.",
+      "summary": "Exponent – Data Engineer is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exponent – Engineering Manager",
+      "url": "https://www.aced.io/questions?role=em",
+      "description": "Role-based technical interview questions. Engineering Manager.",
+      "summary": "Exponent – Engineering Manager is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exponent – Forward Deployed Engineering Interview Questions",
+      "url": "https://www.aced.io/questions?role=forward-deployed-engineer",
+      "description": "Role-based technical interview questions. Forward Deployed Engineering Interview Questions.",
+      "summary": "Exponent – Forward Deployed Engineering Interview Questions is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exponent – Data Science Interview Questions",
+      "url": "https://www.aced.io/questions?role=data-science",
+      "description": "Role-based technical interview questions. Data Science Interview Questions.",
+      "summary": "Exponent – Data Science Interview Questions is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "price": "freemium"
     }
   ]
 }

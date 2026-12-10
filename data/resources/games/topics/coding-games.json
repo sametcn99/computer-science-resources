@@ -494,6 +494,580 @@
       "description": "A bilingual browser maze game helps learners move from block coding to typed Python one concept at a time.",
       "summary": "Players guide a character through ten levels using either blocks or Python, with the blocks generating equivalent code and line-by-line execution feedback. Its sequencing, loops and conditionals challenges are aimed at school-age beginners who are ready to move beyond visual programming.",
       "price": "free"
+    },
+    {
+      "name": "Baba Is You",
+      "url": "https://www.hempuli.com/baba/",
+      "description": "Solve puzzles by changing formal rules in the level.",
+      "summary": "Use Baba Is You to solve puzzles by changing formal rules in the level. Move words to rewrite which objects are controllable or what counts as a win. The puzzles exercise rule composition and reasoning about state.",
+      "price": "paid"
+    },
+    {
+      "name": "Regex Tuesday",
+      "url": "https://callumacrae.github.io/regex-tuesday/",
+      "description": "Solve pattern-matching challenges in a sequence.",
+      "summary": "Use Regex Tuesday to solve pattern-matching challenges in a sequence. Write a regular expression that accepts the passing examples and rejects the others, then refine it around edge cases.",
+      "price": "free"
+    },
+    {
+      "name": "Scalatron",
+      "url": "https://scalatron.github.io/",
+      "description": "Program bots to react to a multiplayer simulation.",
+      "summary": "Use Scalatron to program bots to react to a multiplayer simulation. Write Scala code that observes the virtual board, chooses an action and adapts to changing state across rounds.",
+      "price": "free"
+    },
+    {
+      "name": "Vindinium",
+      "url": "https://vindinium.org/",
+      "description": "Write a bot for a turn-based strategy game.",
+      "summary": "Use Vindinium to write a bot for a turn-based strategy game. Implement a program that reads state and chooses moves to navigate hazards, collect resources and compete with other bots.",
+      "price": "free"
+    },
+    {
+      "name": "The Farmer Was Replaced",
+      "url": "https://store.steampowered.com/app/2060160/The_Farmer_Was_Replaced/",
+      "description": "Optimize automated farming with Python-like code.",
+      "summary": "Use The Farmer Was Replaced to optimize automated farming with Python-like code. Write scripts that control a drone and refine loops, movement and scheduling to improve a simulated farm's output.",
+      "price": "paid"
+    },
+    {
+      "name": "SIC-1",
+      "url": "https://store.steampowered.com/app/2124440/SIC1/",
+      "description": "Solve programming puzzles on a one-instruction computer.",
+      "summary": "Use SIC-1 to solve programming puzzles on a one-instruction computer. Design programs using the provided operation, then compare size or speed as you pass a sequence of data-processing tests.",
+      "price": "paid"
+    },
+    {
+      "name": "Gladiabots",
+      "url": "https://gladiabots.com/",
+      "description": "Construct visual programs for tournament robots.",
+      "summary": "Use Gladiabots to construct visual programs for tournament robots. Build behavior rules, run a match and adjust conditions or priorities after seeing how the robots respond to the game state.",
+      "price": "freemium"
+    },
+    {
+      "name": "Nimbatus",
+      "url": "https://nimbatus.ch/",
+      "description": "Program logic for autonomous drones.",
+      "summary": "Use Nimbatus to program logic for autonomous drones. Build a drone from components and connect logic and sensors that decide how it moves or uses tools as the environment changes.",
+      "price": "paid"
+    },
+    {
+      "name": "while True: learn()",
+      "url": "https://luden.io/wtl/",
+      "description": "Solve puzzles with machine-learning pipeline concepts.",
+      "summary": "Use while True: learn() to solve puzzles with machine-learning pipeline concepts. Arrange processing units and tune data flow to meet goals for prediction quality, throughput or resource use.",
+      "price": "paid"
+    },
+    {
+      "name": "kOS Kerbal Operating System Tutorials",
+      "url": "https://ksp-kos.github.io/KOS/tutorials.html",
+      "description": "Program flight control in Kerbal Space Program.",
+      "summary": "Use kOS Kerbal Operating System Tutorials to program flight control in Kerbal Space Program. Use the guided scripting tutorials to control a simulated vehicle and practice sensor feedback, input and sequential automation.",
+      "price": "free"
+    },
+    {
+      "name": "A = B",
+      "url": "https://store.steampowered.com/app/1720850/A_B/",
+      "description": "Solve programming puzzles using string replacement rules.",
+      "summary": "Use A = B to solve programming puzzles using string replacement rules. Construct a short program from substitution rules and test how the order of replacements transforms inputs into the required results.",
+      "price": "paid"
+    },
+    {
+      "name": "Replicube",
+      "url": "https://store.steampowered.com/app/3401490/Replicube/",
+      "description": "Write code that reproduces three-dimensional shapes.",
+      "summary": "Use Replicube to write code that reproduces three-dimensional shapes. Use coordinates and control flow to generate voxel patterns, then compare the simulated shape with the target for the puzzle.",
+      "price": "paid"
+    },
+    {
+      "name": "ChipWits",
+      "url": "https://chipwits.com/",
+      "description": "Build behavior programs for a puzzle-solving robot.",
+      "summary": "Use ChipWits to build behavior programs for a puzzle-solving robot. Combine graphical instructions with sensor conditions to guide your robot through levels and refine how it reacts to its surroundings.",
+      "price": "paid"
+    },
+    {
+      "name": "Prime Mover",
+      "url": "https://store.steampowered.com/app/693700/Prime_Mover/",
+      "description": "Solve computational puzzles through circuit construction.",
+      "summary": "Use Prime Mover to solve computational puzzles through circuit construction. Connect simulated components to implement a transformation and test the circuit against the input and output patterns for each puzzle.",
+      "price": "paid"
+    },
+    {
+      "name": "Comet 64",
+      "url": "https://store.steampowered.com/app/1397290/Comet_64/",
+      "description": "Program a fictional computer and validate its outputs.",
+      "summary": "Use Comet 64 to program a fictional computer and validate its outputs. Use the game's instruction set to transform test inputs into expected outputs, then refine the programs for its performance goals.",
+      "price": "paid"
+    },
+    {
+      "name": "Super Markup Man",
+      "url": "https://store.steampowered.com/app/502210/Super_Markup_Man/",
+      "description": "Solve HTML and CSS challenges by arranging markup.",
+      "summary": "Use Super Markup Man to solve HTML and CSS challenges by arranging markup. Use tags and styles as puzzle pieces to reproduce layouts and learn to reason about how content sits inside elements.",
+      "price": "paid"
+    },
+    {
+      "name": "Craftomation 101",
+      "url": "https://store.steampowered.com/app/1724140/Craftomation_101_Programming__Craft/",
+      "description": "Program crafting robots using a visual language.",
+      "summary": "Use Craftomation 101 to program crafting robots using a visual language. Assemble conditional and repeating logic to coordinate production and keep robots working while their environment and goals change.",
+      "price": "paid"
+    },
+    {
+      "name": "Stone Story RPG Programming",
+      "url": "https://stonestoryrpg.com/stonescript/",
+      "description": "Write scripts that automate behavior inside a role-playing game.",
+      "summary": "Use Stone Story RPG Programming to write scripts that automate behavior inside a role-playing game. Use the game's scripting features to react to state, choose items and plan repeatable actions while testing how the script affects play.",
+      "price": "freemium"
+    },
+    {
+      "name": "Retro Gadgets",
+      "url": "https://store.steampowered.com/app/1730260/Retro_Gadgets/",
+      "description": "Build and program simulated electronic gadgets.",
+      "summary": "Use Retro Gadgets to build and program simulated electronic gadgets. Connect virtual components and write Lua code to coordinate displays, controls and other hardware in devices that you can test.",
+      "price": "paid"
+    },
+    {
+      "name": "Githug",
+      "url": "https://github.com/Gazler/githug",
+      "description": "Solve a sequence of Git challenges in a terminal.",
+      "summary": "Use Githug to solve a sequence of Git challenges in a terminal. Read each level's repository problem and apply Git commands to achieve the requested state before advancing.",
+      "price": "free"
+    },
+    {
+      "name": "vim-be-good",
+      "url": "https://github.com/ThePrimeagen/vim-be-good",
+      "description": "Practice Vim movements and editing commands in minigames.",
+      "summary": "Use vim-be-good to practice Vim movements and editing commands in minigames. Run exercises inside the editor to improve navigation and editing accuracy, and choose drills that isolate unfamiliar commands.",
+      "price": "free"
+    },
+    {
+      "name": "PacVim",
+      "url": "https://github.com/jmoon018/PacVim",
+      "description": "Practice Vim movement keys in a maze game.",
+      "summary": "Use PacVim to practice Vim movement keys in a maze game. Navigate tile-based levels with editor motions and build fluency with directional movement and jumps through repeated play.",
+      "price": "free"
+    },
+    {
+      "name": "Quantum Odyssey",
+      "url": "https://store.steampowered.com/app/2802710/Quantum_Odyssey/",
+      "description": "Solve puzzles by building quantum circuits.",
+      "summary": "Use Quantum Odyssey to solve puzzles by building quantum circuits. Arrange gates, inspect the circuit's output and use exercises to explore how operations change quantum states.",
+      "price": "paid"
+    },
+    {
+      "name": "CSS Grid Attack",
+      "url": "https://codingfantasy.com/games/css-grid-attack",
+      "description": "Complete puzzles using CSS Grid layout properties.",
+      "summary": "Use CSS Grid Attack to complete puzzles using CSS Grid layout properties. Write grid declarations to arrange the game elements and see immediately how placement and track rules affect the result.",
+      "price": "free"
+    },
+    {
+      "name": "CSS Speedrun",
+      "url": "https://css-speedrun.netlify.app/",
+      "description": "Write CSS selectors under timed puzzle conditions.",
+      "summary": "Use CSS Speedrun to write CSS selectors under timed puzzle conditions. Look at the supplied markup, identify which elements must match and test a selector before moving to the next challenge.",
+      "price": "free"
+    },
+    {
+      "name": "Grid Critters",
+      "url": "https://gridcritters.com/",
+      "description": "Learn CSS Grid through visual programming levels.",
+      "summary": "Use Grid Critters to learn CSS Grid through visual programming levels. Use spacing, track definitions and placement rules to get scenario elements into the right positions, checking the result as you play.",
+      "price": "paid"
+    },
+    {
+      "name": "Service Workies",
+      "url": "https://serviceworkies.com/",
+      "description": "Learn service worker concepts through guided puzzles.",
+      "summary": "Use Service Workies to learn service worker concepts through guided puzzles. Use exercises to reason about caching, requests and offline behavior as browser-controlled events change game state.",
+      "price": "freemium"
+    },
+    {
+      "name": "Code Hero",
+      "url": "https://codeherogame.wordpress.com/",
+      "description": "A playable game based on programming challenges.",
+      "summary": "Code Hero asks players to use code or programmable logic to reach the objectives. Run your solution and use what happens in the simulation to decide which instructions should change.",
+      "price": "free"
+    },
+    {
+      "name": "Minecraft Hour of Code",
+      "url": "https://code.org/en-US/minecraft",
+      "description": "A playable game based on programming challenges.",
+      "summary": "Minecraft Hour of Code asks players to use code or programmable logic to reach the objectives. Run your solution and use what happens in the simulation to decide which instructions should change.",
+      "price": "free"
+    },
+    {
+      "name": "Cube Composer",
+      "url": "https://github.com/sharkdp/cube-composer",
+      "description": "Learn through a programming game with programming puzzles based on composing functions.",
+      "summary": "Cube Composer provides learning material on programming puzzles based on composing functions. Use the game’s instructions and examples to build a solution, then run it to see how your code changes what happens.",
+      "price": "free"
+    },
+    {
+      "name": "Consomaton",
+      "url": "https://github.com/abagames/consomaton",
+      "description": "Learn through a programming game with programming puzzles for building abstract machines.",
+      "summary": "Consomaton provides learning material on programming puzzles for building abstract machines. Use the game’s instructions and examples to build a solution, then run it to see how your code changes what happens.",
+      "price": "free"
+    },
+    {
+      "name": "Robot Recharge",
+      "url": "https://github.com/TheLogicMaster/robot-recharge",
+      "description": "Learn through a programming game with puzzle-solving with a programming robot.",
+      "summary": "Robot Recharge provides learning material on puzzle-solving with a programming robot. Use the game’s instructions and examples to build a solution, then run it to see how your code changes what happens.",
+      "price": "free"
+    },
+    {
+      "name": "Erase All Kittens",
+      "url": "https://github.com/drumrollhq/E.A.K.",
+      "description": "Learn through a programming game with HTML and CSS puzzles built into a browser game.",
+      "summary": "Erase All Kittens provides learning material on HTML and CSS puzzles built into a browser game. Use the game’s instructions and examples to build a solution, then run it to see how your code changes what happens.",
+      "price": "free"
+    },
+    {
+      "name": "Reactive Programming Training Games",
+      "url": "https://github.com/julienmoumne/rx-training-games",
+      "description": "Learn through a programming game with interactive puzzles that use reactive-programming concepts.",
+      "summary": "Reactive Programming Training Games provides learning material on interactive puzzles that use reactive-programming concepts. Use the game’s instructions and examples to build a solution, then run it to see how your code changes what happens.",
+      "price": "free"
+    },
+    {
+      "name": "Codemancer",
+      "url": "https://importantlittlegames.itch.io/codemancer-ch-1",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Codemancer is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "maelstrom.exe",
+      "url": "https://wintrmut3.itch.io/maelstromexe",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "maelstrom.exe is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Golem Quest",
+      "url": "https://celia14.itch.io/golemquest",
+      "description": "Solve programming puzzles using programmable movement and actions.",
+      "summary": "Golem Quest is a game built around programmable movement and actions. Run a sequence of instructions, watch how the character or machine responds, and refine the program around the level’s constraints.",
+      "price": "free"
+    },
+    {
+      "name": "CHIPCODE",
+      "url": "https://ratking.itch.io/chipcode",
+      "description": "Solve programming puzzles using logic circuits.",
+      "summary": "CHIPCODE is a game built around logic circuits. Connect the components and test the circuit with different signals to check whether its outputs match the level objective.",
+      "price": "free"
+    },
+    {
+      "name": "Path of Aratron",
+      "url": "https://nusan.itch.io/path-of-aratron",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Path of Aratron is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Semi-Automated Shipping Company",
+      "url": "https://kypello.itch.io/semi-automated-shipping-company",
+      "description": "Solve programming puzzles using programmable movement and actions.",
+      "summary": "Semi-Automated Shipping Company is a game built around programmable movement and actions. Run a sequence of instructions, watch how the character or machine responds, and refine the program around the level’s constraints.",
+      "price": "free"
+    },
+    {
+      "name": "AUTOMATON",
+      "url": "https://theov.itch.io/automaton",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "AUTOMATON is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "HI, Robot",
+      "url": "https://codekitchen.itch.io/hi-robot",
+      "description": "Solve programming puzzles using logic circuits.",
+      "summary": "HI, Robot is a game built around logic circuits. Connect the components and test the circuit with different signals to check whether its outputs match the level objective.",
+      "price": "free"
+    },
+    {
+      "name": "Graphomata",
+      "url": "https://2020.itch.io/graphomata",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Graphomata is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Foundry-5",
+      "url": "https://atticarun.itch.io/foundry-5",
+      "description": "Solve programming puzzles using assembly-style instructions.",
+      "summary": "Foundry-5 is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "price": "free"
+    },
+    {
+      "name": "Basic Replicator",
+      "url": "https://walaber-ent.itch.io/basic-replicator",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Basic Replicator is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "JAM: gsh",
+      "url": "https://seshoumara.itch.io/gsh",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "JAM: gsh is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "the Sequence",
+      "url": "https://onemanband.itch.io/the-sequence",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "the Sequence is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Subleq( )",
+      "url": "https://galactical.itch.io/subleq",
+      "description": "Solve programming puzzles using assembly-style instructions.",
+      "summary": "Subleq( ) is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "price": "free"
+    },
+    {
+      "name": "Polynomials: Enterprise Edition",
+      "url": "https://trkern.itch.io/polynomials",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Polynomials: Enterprise Edition is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Just Push the Button",
+      "url": "https://elgregos.itch.io/just-push-the-button",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Just Push the Button is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Principia Alchemia",
+      "url": "https://rtt398.itch.io/principia-alchemia",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Principia Alchemia is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Code Crasher",
+      "url": "https://killereks.itch.io/code-crasher",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Code Crasher is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "SokoCode",
+      "url": "https://werxzy.itch.io/sokocode",
+      "description": "Solve programming puzzles using assembly-style instructions.",
+      "summary": "SokoCode is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "price": "free"
+    },
+    {
+      "name": "Some Reassembly Required",
+      "url": "https://mattrix.itch.io/reassembly",
+      "description": "Solve programming puzzles using assembly-style instructions.",
+      "summary": "Some Reassembly Required is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "price": "free"
+    },
+    {
+      "name": "Cognimatica",
+      "url": "https://pokygrey.itch.io/cognimatica",
+      "description": "Solve programming puzzles using programmable movement and actions.",
+      "summary": "Cognimatica is a game built around programmable movement and actions. Run a sequence of instructions, watch how the character or machine responds, and refine the program around the level’s constraints.",
+      "price": "free"
+    },
+    {
+      "name": "Corewar",
+      "url": "https://mischa-u.itch.io/corewar",
+      "description": "Solve programming puzzles using assembly-style instructions.",
+      "summary": "Corewar is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "price": "free"
+    },
+    {
+      "name": "YENDOR",
+      "url": "https://olifog.itch.io/yendor",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "YENDOR is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Cal & Bomba",
+      "url": "https://filiokusgames.itch.io/cal-bomba",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Cal & Bomba is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "PrintScript",
+      "url": "https://walaber-ent.itch.io/printscript",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "PrintScript is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "gigabead",
+      "url": "https://terzalo.itch.io/gigabead",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "gigabead is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "SORT.SYS",
+      "url": "https://haukazou.itch.io/sortsys",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "SORT.SYS is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Out Of Control Flow",
+      "url": "https://omega797.itch.io/out-of-control-flow",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Out Of Control Flow is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Frog Squash",
+      "url": "https://endless-studios.itch.io/frogsquash",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Frog Squash is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Deadlock OS - Beta",
+      "url": "https://devejesus.itch.io/deadlock-os",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Deadlock OS - Beta is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "WaxWire: Program the Hive",
+      "url": "https://dyskom.itch.io/waxwire",
+      "description": "Solve programming puzzles using logic circuits.",
+      "summary": "WaxWire: Program the Hive is a game built around logic circuits. Connect the components and test the circuit with different signals to check whether its outputs match the level objective.",
+      "price": "free"
+    },
+    {
+      "name": "OCTOPTICOM 3D",
+      "url": "https://updevgames.itch.io/octopticom-3d",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "OCTOPTICOM 3D is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Sputnik-1",
+      "url": "https://yawae.itch.io/sputnik-1",
+      "description": "Solve programming puzzles using assembly-style instructions.",
+      "summary": "Sputnik-1 is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "price": "free"
+    },
+    {
+      "name": "Tiny Logic: Free Edition",
+      "url": "https://whoismuzzy.itch.io/tinylogic-free",
+      "description": "Solve programming puzzles using logic circuits.",
+      "summary": "Tiny Logic: Free Edition is a game built around logic circuits. Connect the components and test the circuit with different signals to check whether its outputs match the level objective.",
+      "price": "free"
+    },
+    {
+      "name": "Regex Adventure Browser",
+      "url": "https://thinkwithgames.itch.io/regex-adventure-browser",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Regex Adventure Browser is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "LANE-4",
+      "url": "https://falconerd.itch.io/lane4",
+      "description": "Solve programming puzzles using assembly-style instructions.",
+      "summary": "LANE-4 is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "price": "free"
+    },
+    {
+      "name": "FRACTRAN",
+      "url": "https://trkern.itch.io/fractran",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "FRACTRAN is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "LawaK: Prompt & Pray",
+      "url": "https://larchm.itch.io/prompt-pray",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "LawaK: Prompt & Pray is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Punch corp",
+      "url": "https://jhysek.itch.io/punch-corp",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Punch corp is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "CLI: Conveyor Line Interface",
+      "url": "https://greezzee.itch.io/cli",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "CLI: Conveyor Line Interface is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "MonkeyVM",
+      "url": "https://abvadabra.itch.io/monkeyvm",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "MonkeyVM is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "10x Sprint Master",
+      "url": "https://e-net4.itch.io/10x-sprint-master",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "10x Sprint Master is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "CPUBalls",
+      "url": "https://nonotcar.itch.io/cpuballs",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "CPUBalls is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "CORE DUMP",
+      "url": "https://pazificateur.itch.io/core-dump",
+      "description": "Solve programming puzzles using assembly-style instructions.",
+      "summary": "CORE DUMP is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "price": "free"
+    },
+    {
+      "name": "Decodation",
+      "url": "https://sufian.itch.io/decodation",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Decodation is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "Debug the Monolith",
+      "url": "https://buituandai133.itch.io/debug-the-monolith",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "Debug the Monolith is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
+    },
+    {
+      "name": "A Halting Problem",
+      "url": "https://honey-pony.itch.io/a-halting-problem",
+      "description": "Solve programming puzzles using programmable movement and actions.",
+      "summary": "A Halting Problem is a game built around programmable movement and actions. Run a sequence of instructions, watch how the character or machine responds, and refine the program around the level’s constraints.",
+      "price": "free"
+    },
+    {
+      "name": "CPU: Computing Potatoes Unlimited",
+      "url": "https://kinanrod.itch.io/cpu",
+      "description": "Solve programming puzzles using programs and rule sequences.",
+      "summary": "CPU: Computing Potatoes Unlimited is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "price": "free"
     }
   ]
 }

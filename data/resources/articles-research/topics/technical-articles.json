@@ -1089,6 +1089,244 @@
       "description": "Laravel and the PHP ecosystem.",
       "summary": "The articles at Laravel News Articles explore Laravel and the PHP ecosystem. Read the posts to learn about practical written tutorials on application architecture, frameworks and developer tools.",
       "price": "free"
+    },
+    {
+      "name": "Edsger Dijkstra Manuscript Archive",
+      "url": "https://www.cs.utexas.edu/~EWD/",
+      "description": "Read Dijkstra's notes and essays on computer science.",
+      "summary": "Use Edsger Dijkstra Manuscript Archive to read Dijkstra's notes and essays on computer science. Browse the EWD manuscripts for original writing on program reasoning, algorithms and the discipline of software development.",
+      "price": "free"
+    },
+    {
+      "name": "Evan Wallace's Articles",
+      "url": "https://madebyevan.com/",
+      "description": "Read technical explanations involving graphics and software tools.",
+      "summary": "Use Evan Wallace's Articles to read technical explanations involving graphics and software tools. Explore articles and interactive demonstrations on rendering, compilers and developing creative software.",
+      "price": "free"
+    },
+    {
+      "name": "Rasmus Andersson's Writing",
+      "url": "https://rsms.me/",
+      "description": "Read engineering essays on interfaces, developer tools and typography.",
+      "summary": "Use Rasmus Andersson's Writing to read engineering essays on interfaces, developer tools and typography. Find written work about designing and implementing software that connects visual design with low-level performance and behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Rico Mariani's Performance Archive",
+      "url": "https://learn.microsoft.com/en-us/archive/blogs/ricom/",
+      "description": "Read engineering essays on runtime performance.",
+      "summary": "Use Rico Mariani's Performance Archive to read engineering essays on runtime performance. Browse the archive of Microsoft performance articles for technical discussions about managed workloads, measurement and implementation trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Jvns Wizard Zines Article Archive",
+      "url": "https://wizardzines.com/",
+      "description": "Read illustrated guides to computing tools and systems.",
+      "summary": "Use Jvns Wizard Zines Article Archive to read illustrated guides to computing tools and systems. Use the collection of illustrated explanations to study command-line tools, networks, debugging and other concepts through written examples.",
+      "price": "freemium"
+    },
+    {
+      "name": "Chris Wellons' Lisp Articles",
+      "url": "https://nullprogram.com/tags/lisp/",
+      "description": "Read interpreter, editor and language discussions in Lisp.",
+      "summary": "Use Chris Wellons' Lisp Articles to read interpreter, editor and language discussions in Lisp. Browse Lisp-specific articles and code examples examining language behavior and how to implement related programming tools.",
+      "price": "free"
+    },
+    {
+      "name": "CSS Working Group Blog",
+      "url": "https://www.w3.org/blog/CSS/",
+      "description": "Read technical writing about the development of CSS.",
+      "summary": "Use CSS Working Group Blog to read technical writing about the development of CSS. Follow draft announcements, decisions and explanations that show how CSS specifications evolve and what changes mean for web implementations.",
+      "price": "free"
+    },
+    {
+      "name": "W3C Internationalization Articles",
+      "url": "https://www.w3.org/International/articlelist",
+      "description": "Read technical articles on building systems for multiple languages.",
+      "summary": "Use W3C Internationalization Articles to read technical articles on building systems for multiple languages. Use the written collection to investigate character encodings, text direction, language tags and common decisions in internationalized interfaces.",
+      "price": "free"
+    },
+    {
+      "name": "Internet Architecture Board Documents",
+      "url": "https://www.iab.org/documents/",
+      "description": "Read written analyses of the Internet's architecture and protocols.",
+      "summary": "Use Internet Architecture Board Documents to read written analyses of the Internet's architecture and protocols. Browse publications and statements about the evolution of networked protocols and trace related work through the accompanying references.",
+      "price": "free"
+    },
+    {
+      "name": "Flavio Copes Programming Articles",
+      "url": "https://flaviocopes.com/",
+      "description": "Read practical articles about programming and web development.",
+      "summary": "Use Flavio Copes Programming Articles to read practical articles about programming and web development. Use the written archive to find small examples on programming languages, browser APIs and building applications.",
+      "price": "free"
+    },
+    {
+      "name": "No Magic Development Notes",
+      "url": "https://nomagic.ai/blogs/",
+      "description": "Read written reports about robotics and software engineering.",
+      "summary": "Use No Magic Development Notes to read written reports about robotics and software engineering. Browse the articles for accounts of perception, manipulation and engineering decisions in automated systems.",
+      "price": "free"
+    },
+    {
+      "name": "Antirez's Blog",
+      "url": "https://antirez.com/latest/0",
+      "description": "Written articles on systems programming and database design.",
+      "summary": "Antirez's Blog collects articles on systems programming and database design. Browse its archive for firsthand notes about implementing Redis, programming language ideas and designing system software.",
+      "price": "free"
+    },
+    {
+      "name": "Devroom by Ariejan de Vroom",
+      "url": "https://www.devroom.io/",
+      "description": "Written articles on software engineering and developer tooling.",
+      "summary": "Devroom by Ariejan de Vroom collects articles on software engineering and developer tooling. Browse its archive for practical articles about using Git and building and operating services.",
+      "price": "free"
+    },
+    {
+      "name": "Blundell's Android Tutorials",
+      "url": "https://blog.blundellapps.co.uk/",
+      "description": "Written articles on Android and Kotlin engineering.",
+      "summary": "Blundell's Android Tutorials collects articles on Android and Kotlin engineering. Browse its archive for worked examples involving mobile interfaces, testing and Android APIs.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Doubrovkine's Tech Blog",
+      "url": "https://code.dblock.org/",
+      "description": "Written articles on application development and operations.",
+      "summary": "Daniel Doubrovkine's Tech Blog collects articles on application development and operations. Browse its archive for technical writing about test automation, programming languages and developer workflows.",
+      "price": "free"
+    },
+    {
+      "name": "David Walsh Blog",
+      "url": "https://davidwalsh.name/",
+      "description": "Written articles on JavaScript and web platform programming.",
+      "summary": "David Walsh Blog collects articles on JavaScript and web platform programming. Browse its archive for code-based explanations of browser APIs, CSS interactions and practical front-end behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Dean Hume's Blog",
+      "url": "https://deanhume.com/",
+      "description": "Written articles on web performance and progressive web applications.",
+      "summary": "Dean Hume's Blog collects articles on web performance and progressive web applications. Browse its archive for practical examples of caching, browser measurements and native-like web behavior.",
+      "price": "free"
+    },
+    {
+      "name": "HookRace Blog",
+      "url": "https://hookrace.net/",
+      "description": "Written articles on systems and game-server programming.",
+      "summary": "HookRace Blog collects articles on systems and game-server programming. Browse its archive for technical posts about C++, graphics and maintaining online game infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Dereuromark Articles",
+      "url": "https://www.dereuromark.de/",
+      "description": "Written articles on PHP development and CakePHP applications.",
+      "summary": "Dereuromark Articles collects articles on PHP development and CakePHP applications. Browse its archive for implementation notes on framework features, libraries and software maintenance.",
+      "price": "free"
+    },
+    {
+      "name": "ef4's Dev Blog",
+      "url": "https://eaf4.com/",
+      "description": "Written articles on JavaScript packaging and front-end tooling.",
+      "summary": "ef4's Dev Blog collects articles on JavaScript packaging and front-end tooling. Browse its archive for written explorations of build behavior, modules and the tools that turn source code into applications.",
+      "price": "free"
+    },
+    {
+      "name": "Ilija Eftimov's Articles",
+      "url": "https://ieftimov.com/",
+      "description": "Written articles on Go, testing and web application architecture.",
+      "summary": "Ilija Eftimov's Articles collects articles on Go, testing and web application architecture. Browse its archive for worked examples of keeping backend services modular, testable and maintainable.",
+      "price": "free"
+    },
+    {
+      "name": "A Year of Commits",
+      "url": "https://jakeyesbeck.com/",
+      "description": "Written articles on Ruby and application engineering.",
+      "summary": "A Year of Commits collects articles on Ruby and application engineering. Browse its archive for technical articles about Rails, code design and working through common software problems.",
+      "price": "free"
+    },
+    {
+      "name": "Coding Horror",
+      "url": "https://blog.codinghorror.com/",
+      "description": "Written articles on software development and engineering practice.",
+      "summary": "Coding Horror collects articles on software development and engineering practice. Browse its archive for written essays about programming, tooling, performance and designing software products.",
+      "price": "free"
+    },
+    {
+      "name": "Jon Skeet's Coding Blog",
+      "url": "https://codeblog.jonskeet.uk/",
+      "description": "Written articles on C# and .NET programming.",
+      "summary": "Jon Skeet's Coding Blog collects articles on C# and .NET programming. Browse its archive for technical notes on language features, date and time handling and API behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Juan Treminio's Articles",
+      "url": "https://jtreminio.com/",
+      "description": "Written articles on PHP application development and local environments.",
+      "summary": "Juan Treminio's Articles collects articles on PHP application development and local environments. Browse its archive for worked explanations of development setups, configuration and framework practices.",
+      "price": "free"
+    },
+    {
+      "name": "Ocramius's Blog",
+      "url": "https://ocramius.github.io/",
+      "description": "Written articles on PHP and application architecture.",
+      "summary": "Ocramius's Blog collects articles on PHP and application architecture. Browse its archive for technical writing about object modeling, PHP tooling and how libraries fit larger systems.",
+      "price": "free"
+    },
+    {
+      "name": "Lacking Rhoticity",
+      "url": "https://lackingrhoticity.blogspot.com/",
+      "description": "Written articles on systems engineering and software experimentation.",
+      "summary": "Lacking Rhoticity collects articles on systems engineering and software experimentation. Browse its archive for articles about observing low-level behavior in running systems and measuring it carefully.",
+      "price": "free"
+    },
+    {
+      "name": "Monica Dinculescu's Technical Writing",
+      "url": "https://meowni.ca/",
+      "description": "Written articles on browser features, typography and creative computing.",
+      "summary": "Monica Dinculescu's Technical Writing collects articles on browser features, typography and creative computing. Browse its archive for experiments and explanations that connect web standards with interactive interfaces.",
+      "price": "free"
+    },
+    {
+      "name": "Pamela Fox's Blog",
+      "url": "https://blog.pamelafox.org/",
+      "description": "Written articles on Python application development and teaching.",
+      "summary": "Pamela Fox's Blog collects articles on Python application development and teaching. Browse its archive for worked examples of deploying apps, testing and learning developer workflows.",
+      "price": "free"
+    },
+    {
+      "name": "Akrabat by Rob Allen",
+      "url": "https://akrabat.com/",
+      "description": "Written articles on web application engineering and PHP.",
+      "summary": "Akrabat by Rob Allen collects articles on web application engineering and PHP. Browse its archive for technical essays on request handling, application structure and programming tools.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Hanselman's Blog",
+      "url": "https://www.hanselman.com/blog/",
+      "description": "Written articles on .NET, Windows and developer experience.",
+      "summary": "Scott Hanselman's Blog collects articles on .NET, Windows and developer experience. Browse its archive for technical posts explaining tooling and the design and debugging of applications.",
+      "price": "free"
+    },
+    {
+      "name": "Muffin Man's Articles",
+      "url": "https://muffinman.io/",
+      "description": "Written articles on front-end development and browser graphics.",
+      "summary": "Muffin Man's Articles collects articles on front-end development and browser graphics. Browse its archive for practical experiments involving CSS, JavaScript and interactive visuals.",
+      "price": "free"
+    },
+    {
+      "name": "Tania Rascia's Articles",
+      "url": "https://tania.dev/",
+      "description": "Written articles on web application development.",
+      "summary": "Tania Rascia's Articles collects articles on web application development. Browse its archive for written walkthroughs about JavaScript, interface design and maintaining full-stack projects.",
+      "price": "free"
+    },
+    {
+      "name": "UpCoder",
+      "url": "https://upcoder.com/",
+      "description": "Written articles on C++, Python and game development.",
+      "summary": "UpCoder collects articles on C++, Python and game development. Browse its archive for practical technical articles about algorithms and implementing software systems.",
+      "price": "free"
     }
   ]
 }

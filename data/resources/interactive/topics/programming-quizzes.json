@@ -319,6 +319,524 @@
       "description": "A self-scoring multiple-choice quiz offers a quick check of Java knowledge.",
       "summary": "Learners answer Java questions and receive a score that can help reveal topics to revisit. Its short, standalone format is suitable for beginners reviewing language basics or students preparing for a class assessment.",
       "price": "free"
+    },
+    {
+      "name": "Piush Code Output Quizzes",
+      "url": "https://piush.com/quiz/",
+      "description": "Predict the output of short programming snippets.",
+      "summary": "Use Piush Code Output Quizzes to predict the output of short programming snippets. Read a code sample, choose an answer and use the feedback to identify where your mental execution differs from the language behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Codevra Programming Quizzes",
+      "url": "https://www.codevra.org/quizzes",
+      "description": "Review programming concepts with short quizzes.",
+      "summary": "Use Codevra Programming Quizzes to review programming concepts with short quizzes. Pick a topic and answer multiple-choice questions to check what you remember about syntax and programming fundamentals.",
+      "price": "free"
+    },
+    {
+      "name": "Rust Quiz",
+      "url": "https://dtolnay.github.io/rust-quiz/",
+      "description": "Predict how small Rust programs behave.",
+      "summary": "Use Rust Quiz to predict how small Rust programs behave. Decide whether each snippet compiles and what it prints, then use the explanation to study a corner of Rust's type or macro system.",
+      "price": "free"
+    },
+    {
+      "name": "Python Like You Mean It Exercises",
+      "url": "https://www.pythonlikeyoumeanit.com/",
+      "description": "Check Python and NumPy knowledge with written exercises.",
+      "summary": "Use Python Like You Mean It Exercises to check Python and NumPy knowledge with written exercises. Read the questions after a section, try predicting behavior or writing an answer, and compare with the worked solutions.",
+      "price": "free"
+    },
+    {
+      "name": "Yasir Rehman Programming Quizzes",
+      "url": "https://yasirrehman.dev/quiz",
+      "description": "Self-test on languages and technical interview topics.",
+      "summary": "Use Yasir Rehman Programming Quizzes to self-test on languages and technical interview topics. Choose a topic, answer the questions without running the code and use the explained results to plan what to review next.",
+      "price": "free"
+    },
+    {
+      "name": "Sansal Coding MCQs",
+      "url": "https://www.sansal.in/practice/coding",
+      "description": "Review language and programming concepts with multiple-choice questions.",
+      "summary": "Use Sansal Coding MCQs to review language and programming concepts with multiple-choice questions. Use the answers to check your assumptions about syntax and execution before trying similar code independently.",
+      "price": "free"
+    },
+    {
+      "name": "JavaScript Questions by Lydia Hallie",
+      "url": "https://github.com/lydiahallie/javascript-questions",
+      "description": "Predict the behavior of JavaScript code samples.",
+      "summary": "Use JavaScript Questions by Lydia Hallie to predict the behavior of JavaScript code samples. Reason about each snippet before expanding the answer, then review the explanations of scope, coercion, objects and asynchronous execution.",
+      "price": "free"
+    },
+    {
+      "name": "TypeOfNaN JavaScript Quizzes",
+      "url": "https://quiz.typeofnan.dev/",
+      "description": "Answer JavaScript questions with written explanations.",
+      "summary": "Use TypeOfNaN JavaScript Quizzes to answer JavaScript questions with written explanations. Trace code or choose language behaviors before opening the answer, and use the explanations to review scope, coercion and asynchronous execution.",
+      "price": "free"
+    },
+    {
+      "name": "CodeQuizzes",
+      "url": "https://www.codequizzes.com/",
+      "description": "Review programming topics with short question sets.",
+      "summary": "Use CodeQuizzes to review programming topics with short question sets. Choose a language or framework and try to recall the answer first, then check the notes or code examples for questions you miss.",
+      "price": "free"
+    },
+    {
+      "name": "W3Docs Quizzes",
+      "url": "https://www.w3docs.com/quiz",
+      "description": "Answer questions about web development and programming languages.",
+      "summary": "Use W3Docs Quizzes to answer questions about web development and programming languages. Pick a quiz on relevant topics and use its feedback to review browser behavior, syntax and common programming constructs.",
+      "price": "free"
+    },
+    {
+      "name": "QuizMe Programming Practice",
+      "url": "https://github.com/magentaqin/quiz-me",
+      "description": "Test programming knowledge with topic quizzes and coding exercises.",
+      "summary": "QuizMe Programming Practice provides learning material on topic quizzes and coding exercises. Answer questions before looking at examples or answers, then use the ones you miss to select a concept to review.",
+      "price": "free"
+    },
+    {
+      "name": "Jetpack Quizzes",
+      "url": "https://github.com/ShikamaruBH/JetPackQuizzes",
+      "description": "Test programming knowledge with Android programming concepts and framework behavior.",
+      "summary": "Jetpack Quizzes provides learning material on Android programming concepts and framework behavior. Answer questions before looking at examples or answers, then use the ones you miss to select a concept to review.",
+      "price": "free"
+    },
+    {
+      "name": "Front-End Developer Quiz",
+      "url": "https://github.com/s10wen/Front-End-Developer-Quiz",
+      "description": "Test programming knowledge with HTML, CSS, JavaScript and browser behavior.",
+      "summary": "Front-End Developer Quiz provides learning material on HTML, CSS, JavaScript and browser behavior. Answer questions before looking at examples or answers, then use the ones you miss to select a concept to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools JavaScript Quiz",
+      "url": "https://www.w3schools.com/js/js_quiz.asp",
+      "description": "Check JavaScript knowledge with an online topic quiz.",
+      "summary": "W3Schools JavaScript Quiz offers self-paced questions about values, expressions and functions. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools C++ Quiz",
+      "url": "https://www.w3schools.com/cpp/cpp_quiz.asp",
+      "description": "Check C++ knowledge with an online topic quiz.",
+      "summary": "W3Schools C++ Quiz offers self-paced questions about program control flow, types and classes. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools Java Quiz",
+      "url": "https://www.w3schools.com/java/java_quiz.asp",
+      "description": "Check Java knowledge with an online topic quiz.",
+      "summary": "W3Schools Java Quiz offers self-paced questions about Java syntax, object-oriented programming and basic library use. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools Kotlin Quiz",
+      "url": "https://www.w3schools.com/kotlin/kotlin_quiz.php",
+      "description": "Check Kotlin knowledge with an online topic quiz.",
+      "summary": "W3Schools Kotlin Quiz offers self-paced questions about Kotlin variables, expressions and function behavior. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools PHP Quiz",
+      "url": "https://www.w3schools.com/php/php_quiz.asp",
+      "description": "Check PHP knowledge with an online topic quiz.",
+      "summary": "W3Schools PHP Quiz offers self-paced questions about PHP control flow, variables and common programming constructs. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools NumPy Quiz",
+      "url": "https://www.w3schools.com/python/numpy/numpy_quiz.asp",
+      "description": "Check NumPy knowledge with an online topic quiz.",
+      "summary": "W3Schools NumPy Quiz offers self-paced questions about array structure, indexing and numerical data operations. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools Git Quiz",
+      "url": "https://www.w3schools.com/git/git_quiz.asp",
+      "description": "Check Git knowledge with an online topic quiz.",
+      "summary": "W3Schools Git Quiz offers self-paced questions about repository commands, branches and history. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools React Quiz",
+      "url": "https://www.w3schools.com/react/react_quiz.asp",
+      "description": "Check React knowledge with an online topic quiz.",
+      "summary": "W3Schools React Quiz offers self-paced questions about component properties, rendering and state. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools HTML Quiz",
+      "url": "https://www.w3schools.com/html/html_quiz.asp",
+      "description": "Check HTML knowledge with an online topic quiz.",
+      "summary": "W3Schools HTML Quiz offers self-paced questions about elements, markup and document structure. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools CSS Quiz",
+      "url": "https://www.w3schools.com/css/css_quiz.asp",
+      "description": "Check CSS knowledge with an online topic quiz.",
+      "summary": "W3Schools CSS Quiz offers self-paced questions about CSS properties, selectors and presentation. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "W3Schools SQL Quiz",
+      "url": "https://www.w3schools.com/sql/sql_quiz.asp",
+      "description": "Check SQL knowledge with an online topic quiz.",
+      "summary": "W3Schools SQL Quiz offers self-paced questions about SQL syntax, filtering, joins and data operations. Answer before viewing your score, then use the results to pick which related exercises or lessons to review.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Variables and Data Types Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-variables-and-data-types/quiz-javascript-variables-and-data-types",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Variables and Data Types.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Variables and Data Types through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Strings Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-strings/quiz-javascript-strings",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Strings.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Strings through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Math Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-math/quiz-javascript-math",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Math.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Math through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Functions Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-functions/quiz-javascript-functions",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Functions.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Functions through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Arrays Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-arrays/quiz-javascript-arrays",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Arrays.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Arrays through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Objects Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-objects/quiz-javascript-objects",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Objects.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Objects through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Loops Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-loops/quiz-javascript-loops",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Loops.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Loops through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Fundamentals Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-fundamentals/quiz-javascript-fundamentals",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Fundamentals.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Fundamentals through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Higher Order Functions Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-higher-order-functions/quiz-javascript-higher-order-functions",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Higher Order Functions.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Higher Order Functions through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – DOM Manipulation and Click Events with JavaScript Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-dom-manipulation-and-click-event-with-javascript/quiz-dom-manipulation-and-click-event-with-javascript",
+      "description": "Check JavaScript knowledge with 20 questions on DOM Manipulation and Click Events with JavaScript.",
+      "summary": "This freeCodeCamp assessment tests DOM Manipulation and Click Events with JavaScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Debugging JavaScript Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-debugging-javascript/quiz-debugging-javascript",
+      "description": "Check JavaScript knowledge with 20 questions on Debugging JavaScript.",
+      "summary": "This freeCodeCamp assessment tests Debugging JavaScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Regular Expressions Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-regular-expressions/quiz-javascript-regular-expressions",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Regular Expressions.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Regular Expressions through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Form Validation with JavaScript Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-form-validation-with-javascript/quiz-form-validation-with-javascript",
+      "description": "Check JavaScript knowledge with 20 questions on Form Validation with JavaScript.",
+      "summary": "This freeCodeCamp assessment tests Form Validation with JavaScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Dates Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-dates/quiz-javascript-dates",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Dates.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Dates through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Audio and Video Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-audio-and-video/quiz-javascript-audio-and-video",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Audio and Video.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Audio and Video through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – JavaScript Maps and Sets Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-maps-and-sets/quiz-javascript-maps-and-sets",
+      "description": "Check JavaScript knowledge with 20 questions on JavaScript Maps and Sets.",
+      "summary": "This freeCodeCamp assessment tests JavaScript Maps and Sets through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Local Storage and CRUD Quiz",
+      "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-local-storage-and-crud/quiz-local-storage-and-crud",
+      "description": "Check JavaScript knowledge with 20 questions on Local Storage and CRUD.",
+      "summary": "This freeCodeCamp assessment tests Local Storage and CRUD through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Python Basics Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-python-basics/quiz-python-basics",
+      "description": "Check Python knowledge with 20 questions on Python Basics.",
+      "summary": "This freeCodeCamp assessment tests Python Basics through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Loops and Sequences Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-loops-and-sequences/quiz-loops-and-sequences",
+      "description": "Check Python knowledge with 20 questions on Loops and Sequences.",
+      "summary": "This freeCodeCamp assessment tests Loops and Sequences through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Dictionaries and Sets Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-dictionaries-and-sets/quiz-dictionaries-and-sets",
+      "description": "Check Python knowledge with 20 questions on Dictionaries and Sets.",
+      "summary": "This freeCodeCamp assessment tests Dictionaries and Sets through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Object-Oriented Programming Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-object-oriented-programming/quiz-object-oriented-programming",
+      "description": "Check Python knowledge with 20 questions on Object-Oriented Programming.",
+      "summary": "This freeCodeCamp assessment tests Object-Oriented Programming through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Data Structures Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-data-structures/quiz-data-structures",
+      "description": "Check Python knowledge with 20 questions on Data Structures.",
+      "summary": "This freeCodeCamp assessment tests Data Structures through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Graphs and Trees Quiz",
+      "url": "https://www.freecodecamp.org/learn/python-v9/quiz-graphs-and-trees/quiz-graphs-and-trees",
+      "description": "Check Python knowledge with 20 questions on Graphs and Trees.",
+      "summary": "This freeCodeCamp assessment tests Graphs and Trees through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Basic HTML Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-basic-html/quiz-basic-html",
+      "description": "Check HTML and CSS knowledge with 80 questions on Basic HTML.",
+      "summary": "This freeCodeCamp assessment tests Basic HTML through 80 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Semantic HTML Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-semantic-html/quiz-semantic-html",
+      "description": "Check HTML and CSS knowledge with 60 questions on Semantic HTML.",
+      "summary": "This freeCodeCamp assessment tests Semantic HTML through 60 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – HTML Tables and Forms Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-html-tables-and-forms/quiz-html-tables-and-forms",
+      "description": "Check HTML and CSS knowledge with 40 questions on HTML Tables and Forms.",
+      "summary": "This freeCodeCamp assessment tests HTML Tables and Forms through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – HTML Accessibility Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-html-accessibility/quiz-html-accessibility",
+      "description": "Check HTML and CSS knowledge with 20 questions on HTML Accessibility.",
+      "summary": "This freeCodeCamp assessment tests HTML Accessibility through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Computer Basics Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-computer-basics/quiz-computer-basics",
+      "description": "Check HTML and CSS knowledge with 40 questions on Computer Basics.",
+      "summary": "This freeCodeCamp assessment tests Computer Basics through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Fundamentals Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-basic-css/quiz-basic-css",
+      "description": "Check HTML and CSS knowledge with 40 questions on CSS Fundamentals.",
+      "summary": "This freeCodeCamp assessment tests CSS Fundamentals through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Lists, Links, Backgrounds and Borders Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-backgrounds-and-borders/quiz-css-backgrounds-and-borders",
+      "description": "Check HTML and CSS knowledge with 40 questions on Lists, Links, Backgrounds and Borders.",
+      "summary": "This freeCodeCamp assessment tests Lists, Links, Backgrounds and Borders through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Design Fundamentals Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-design-fundamentals/quiz-design-fundamentals",
+      "description": "Check HTML and CSS knowledge with 40 questions on Design Fundamentals.",
+      "summary": "This freeCodeCamp assessment tests Design Fundamentals through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Relative and Absolute Units Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-relative-and-absolute-units/quiz-css-relative-and-absolute-units",
+      "description": "Check HTML and CSS knowledge with 20 questions on CSS Relative and Absolute Units.",
+      "summary": "This freeCodeCamp assessment tests CSS Relative and Absolute Units through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Pseudo-classes Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-pseudo-classes/quiz-css-pseudo-classes",
+      "description": "Check HTML and CSS knowledge with 40 questions on CSS Pseudo-classes.",
+      "summary": "This freeCodeCamp assessment tests CSS Pseudo-classes through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Colors Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-colors/quiz-css-colors",
+      "description": "Check HTML and CSS knowledge with 40 questions on CSS Colors.",
+      "summary": "This freeCodeCamp assessment tests CSS Colors through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Layout and Effects Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-layout-and-effects/quiz-css-layout-and-effects",
+      "description": "Check HTML and CSS knowledge with 40 questions on CSS Layout and Effects.",
+      "summary": "This freeCodeCamp assessment tests CSS Layout and Effects through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Flexbox Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-flexbox/quiz-css-flexbox",
+      "description": "Check HTML and CSS knowledge with 40 questions on CSS Flexbox.",
+      "summary": "This freeCodeCamp assessment tests CSS Flexbox through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Typography Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-typography/quiz-css-typography",
+      "description": "Check HTML and CSS knowledge with 40 questions on CSS Typography.",
+      "summary": "This freeCodeCamp assessment tests CSS Typography through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – CSS Positioning Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-positioning/quiz-css-positioning",
+      "description": "Check HTML and CSS knowledge with 40 questions on CSS Positioning.",
+      "summary": "This freeCodeCamp assessment tests CSS Positioning through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Responsive Web Design Quiz",
+      "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-responsive-web-design/quiz-responsive-web-design",
+      "description": "Check HTML and CSS knowledge with 40 questions on Responsive Web Design.",
+      "summary": "This freeCodeCamp assessment tests Responsive Web Design through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Bash Commands Quiz",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-bash-commands/quiz-bash-commands",
+      "description": "Check relational database development knowledge with 20 questions on Bash Commands.",
+      "summary": "This freeCodeCamp assessment tests Bash Commands through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – SQL and PostgreSQL Quiz",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-sql-and-postgresql/quiz-sql-and-postgresql",
+      "description": "Check relational database development knowledge with 20 questions on SQL and PostgreSQL.",
+      "summary": "This freeCodeCamp assessment tests SQL and PostgreSQL through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Bash Scripting Quiz",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-bash-scripting/quiz-bash-scripting",
+      "description": "Check relational database development knowledge with 20 questions on Bash Scripting.",
+      "summary": "This freeCodeCamp assessment tests Bash Scripting through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Bash and SQL Quiz",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-bash-and-sql/quiz-bash-and-sql",
+      "description": "Check relational database development knowledge with 20 questions on Bash and SQL.",
+      "summary": "This freeCodeCamp assessment tests Bash and SQL through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Git Quiz",
+      "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-git/quiz-git",
+      "description": "Check relational database development knowledge with 20 questions on Git.",
+      "summary": "This freeCodeCamp assessment tests Git through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – React Basics Quiz",
+      "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-react-basics/quiz-react-basics",
+      "description": "Check frontend libraries knowledge with 20 questions on React Basics.",
+      "summary": "This freeCodeCamp assessment tests React Basics through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – React State and Hooks Quiz",
+      "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-react-state-and-hooks/quiz-react-state-and-hooks",
+      "description": "Check frontend libraries knowledge with 20 questions on React State and Hooks.",
+      "summary": "This freeCodeCamp assessment tests React State and Hooks through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – React Forms, Data Fetching and Routing Quiz",
+      "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-react-forms-data-fetching-and-routing/quiz-react-forms-data-fetching-and-routing",
+      "description": "Check frontend libraries knowledge with 20 questions on React Forms, Data Fetching and Routing.",
+      "summary": "This freeCodeCamp assessment tests React Forms, Data Fetching and Routing through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Web Performance Quiz",
+      "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-web-performance/quiz-web-performance",
+      "description": "Check frontend libraries knowledge with 20 questions on Web Performance.",
+      "summary": "This freeCodeCamp assessment tests Web Performance through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – Testing Quiz",
+      "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-testing/quiz-testing",
+      "description": "Check frontend libraries knowledge with 20 questions on Testing.",
+      "summary": "This freeCodeCamp assessment tests Testing through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
+    },
+    {
+      "name": "freeCodeCamp – TypeScript Quiz",
+      "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-typescript/quiz-typescript",
+      "description": "Check frontend libraries knowledge with 20 questions on TypeScript.",
+      "summary": "This freeCodeCamp assessment tests TypeScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
+      "price": "free"
     }
   ]
 }

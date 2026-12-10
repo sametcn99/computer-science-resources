@@ -193,6 +193,195 @@
       "description": "Learn LANs, IP, transport protocols and congestion through an open textbook with exercises.",
       "summary": "Peter Dordal traces communication from local links to Internet routing and reliable transport. The examples and exercises let learners work through addressing and TCP behavior while keeping the textbook available for independent study.",
       "price": "free"
+    },
+    {
+      "name": "zNetLaB IPv6 Mastery",
+      "url": "https://znetlab.com/learn/courses/ipv6/",
+      "description": "Learn IPv6 addressing and protocol behavior.",
+      "summary": "Use zNetLaB IPv6 Mastery to learn IPv6 addressing and protocol behavior. Use the lesson sequence, practice questions and integrated labs to study notation, address selection and practical IPv6 configuration.",
+      "price": "free"
+    },
+    {
+      "name": "RIPE NCC Academy",
+      "url": "https://academy.ripe.net/",
+      "description": "Study IPv6, addressing and Internet routing.",
+      "summary": "Use RIPE NCC Academy to study IPv6, addressing and Internet routing. Follow structured courses from an Internet registry to understand IPv6, BGP and routing security, with assessments to check your progress.",
+      "price": "free"
+    },
+    {
+      "name": "Practical Networking VLAN Series",
+      "url": "https://www.practicalnetworking.net/index/vlans-index/",
+      "description": "Study VLANs with illustrated lessons.",
+      "summary": "Use Practical Networking VLAN Series to study VLANs with illustrated lessons. Follow the sequence from segmentation to access and trunk ports, using diagrams to trace Ethernet frames through a multi-switch network.",
+      "price": "free"
+    },
+    {
+      "name": "Interactive Network Textbook",
+      "url": "https://www.computer-networking.info/",
+      "description": "Study computer networking principles and protocols.",
+      "summary": "Use Interactive Network Textbook to study computer networking principles and protocols. Work through a written textbook and its exercises to connect application protocols with transport, network and link-layer behavior.",
+      "price": "free"
+    },
+    {
+      "name": "HPE Networking Learning Portal",
+      "url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
+      "description": "Self-paced practice in routing, switching and network operations.",
+      "summary": "The HPE Networking Learning Portal guides learners through structured networking curricula. Use the introductory material to study device roles and protocol behavior and locate relevant certification practice.",
+      "price": "free"
+    },
+    {
+      "name": "NetSandbox Subnetting Labs",
+      "url": "https://netsandbox.io/labs/subnetting",
+      "description": "Practice IP subnetting and variable-length subnet masks.",
+      "summary": "Use NetSandbox Subnetting Labs to practice IP subnetting and variable-length subnet masks. Work through addressing and VLSM prompts and use the browser lab to check whether your ranges and prefixes fit the given network.",
+      "price": "free"
+    },
+    {
+      "name": "IPChalk Exercises",
+      "url": "https://www.ipchalk.com/exercises/",
+      "description": "Work through IPv4 and subnet calculations.",
+      "summary": "Use IPChalk Exercises to work through IPv4 and subnet calculations. Try each problem by hand, then compare your network and broadcast addresses with the expected values.",
+      "price": "free"
+    },
+    {
+      "name": "Greywell Networking Quiz",
+      "url": "https://www.greywellcyber.com/tools/network-quiz/",
+      "description": "Review networking and subnetting concepts for foundational exams.",
+      "summary": "Use Greywell Networking Quiz to review networking and subnetting concepts for foundational exams. Answer questions about addressing and protocols, then revisit the specific topics where you made a mistake.",
+      "price": "free"
+    },
+    {
+      "name": "Network Engineering Toolkit Exercises",
+      "url": "https://github.com/banulakannangara/NE-Toolkit",
+      "description": "Study practical networking fundamentals with subnetting and CIDR practice.",
+      "summary": "Network Engineering Toolkit Exercises provides learning material on subnetting and CIDR practice. Work through an example by hand or in the simulation and compare with the supplied addressing or connectivity checks.",
+      "price": "free"
+    },
+    {
+      "name": "NetPractice Networking Fundamentals",
+      "url": "https://github.com/DeRuina/NetPractice",
+      "description": "Study practical networking fundamentals with routing, addresses and subnetting exercises.",
+      "summary": "NetPractice Networking Fundamentals provides learning material on routing, addresses and subnetting exercises. Work through an example by hand or in the simulation and compare with the supplied addressing or connectivity checks.",
+      "price": "free"
+    },
+    {
+      "name": "Virtual Lab Networking Simulators",
+      "url": "https://github.com/devkansara/Virtual-Lab-Networking-Simulators",
+      "description": "Study practical networking fundamentals with IPv4 subnetting and error detection simulations.",
+      "summary": "Virtual Lab Networking Simulators provides learning material on IPv4 subnetting and error detection simulations. Work through an example by hand or in the simulation and compare with the supplied addressing or connectivity checks.",
+      "price": "free"
+    },
+    {
+      "name": "Saylor University – CS402: Computer Communications and Networks",
+      "url": "https://learn.saylor.org/course/view.php?id=790",
+      "description": "Self-paced course on Computer Communications and Networks with open learning materials.",
+      "summary": "Saylor University – CS402: Computer Communications and Networks offers units and practice for independent study of Computer Communications and Networks. Work through the unit readings and use the assessments to check your understanding before progressing.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkAcademy CCNA – Network Fundamentals",
+      "url": "https://www.networkacademy.io/ccna/network-fundamentals",
+      "description": "Learn CCNA fundamentals through lessons on Network Fundamentals.",
+      "summary": "NetworkAcademy CCNA – Network Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkAcademy CCNA – IPv6 Fundamentals",
+      "url": "https://www.networkacademy.io/ccna/ipv6",
+      "description": "Learn CCNA fundamentals through lessons on IPv6 Fundamentals.",
+      "summary": "NetworkAcademy CCNA – IPv6 Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkAcademy CCNA – Wireless Fundamentals",
+      "url": "https://www.networkacademy.io/ccna/wireless",
+      "description": "Learn CCNA fundamentals through lessons on Wireless Fundamentals.",
+      "summary": "NetworkAcademy CCNA – Wireless Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkAcademy CCNA – Network Security",
+      "url": "https://www.networkacademy.io/ccna/network-security",
+      "description": "Learn CCNA fundamentals through lessons on Network Security.",
+      "summary": "NetworkAcademy CCNA – Network Security contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkAcademy CCNA – Network Services",
+      "url": "https://www.networkacademy.io/ccna/network-services",
+      "description": "Learn CCNA fundamentals through lessons on Network Services.",
+      "summary": "NetworkAcademy CCNA – Network Services contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – Ethernet Frames and Collision Domains Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/ethernet1.html#exercises",
+      "description": "Written network exercises on ethernet frames and collision domains.",
+      "summary": "An Introduction to Computer Networks – Ethernet Frames and Collision Domains Exercises collects problem sets from the open networking textbook. Work through the questions to examine how shared Ethernet carries frames and how link-level constraints affect efficiency. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – Advanced Ethernet Switching Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/ethernet2.html#exercises",
+      "description": "Written network exercises on advanced ethernet switching.",
+      "summary": "An Introduction to Computer Networks – Advanced Ethernet Switching Exercises collects problem sets from the open networking textbook. Work through the questions to predict forwarding decisions and reason about bridged topologies. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – Wireless Links Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/wireless.html#exercises",
+      "description": "Written network exercises on wireless links.",
+      "summary": "An Introduction to Computer Networks – Wireless Links Exercises collects problem sets from the open networking textbook. Work through the questions to compare interference, access to the shared medium and how wireless stations coordinate. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – Packets and Forwarding Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/packets.html#exercises",
+      "description": "Written network exercises on packets and forwarding.",
+      "summary": "An Introduction to Computer Networks – Packets and Forwarding Exercises collects problem sets from the open networking textbook. Work through the questions to calculate or trace how packets move through a topology. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – Reliable Transport and Sliding Windows Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/slidingwindows.html#exercises",
+      "description": "Written network exercises on reliable transport and sliding windows.",
+      "summary": "An Introduction to Computer Networks – Reliable Transport and Sliding Windows Exercises collects problem sets from the open networking textbook. Work through the questions to trace acknowledgments, timers and window changes across a connection. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – IPv4 Addressing Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/ipv4.html#exercises",
+      "description": "Written network exercises on ipv4 addressing.",
+      "summary": "An Introduction to Computer Networks – IPv4 Addressing Exercises collects problem sets from the open networking textbook. Work through the questions to practice addressing and reasoning about IP packets and their routes. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – Routing and Forwarding Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/routing.html#exercises",
+      "description": "Written network exercises on routing and forwarding.",
+      "summary": "An Introduction to Computer Networks – Routing and Forwarding Exercises collects problem sets from the open networking textbook. Work through the questions to compare routes and trace how forwarding decisions follow network topology. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – TCP Connection Behavior Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/tcpA.html#exercises",
+      "description": "Written network exercises on tcp connection behavior.",
+      "summary": "An Introduction to Computer Networks – TCP Connection Behavior Exercises collects problem sets from the open networking textbook. Work through the questions to trace state changes and interpret what happens around a network connection. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – TCP Reliability and Transfer Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/tcpB.html#exercises",
+      "description": "Written network exercises on tcp reliability and transfer.",
+      "summary": "An Introduction to Computer Networks – TCP Reliability and Transfer Exercises collects problem sets from the open networking textbook. Work through the questions to compare sequence and acknowledgment behavior with the chapter’s protocol examples. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
+    },
+    {
+      "name": "An Introduction to Computer Networks – Border Gateway Protocol Exercises",
+      "url": "https://intronetworks.cs.luc.edu/current/html/bgp.html#exercises",
+      "description": "Written network exercises on border gateway protocol.",
+      "summary": "An Introduction to Computer Networks – Border Gateway Protocol Exercises collects problem sets from the open networking textbook. Work through the questions to trace how routers exchange routes and compare the consequences of routing policy. The surrounding chapter gives explanations and diagrams you can consult as you work.",
+      "price": "free"
     }
   ]
 }

@@ -613,6 +613,699 @@
       "description": "Papers and reports about LLVM-based compiler research.",
       "summary": "The LLVM Research Publications index links papers, theses and reports that use or develop LLVM. It is a way to trace how researchers apply compiler infrastructure to optimization, static analysis and code generation.",
       "price": "free"
+    },
+    {
+      "name": "ACM SIGPLAN Open Tables of Contents",
+      "url": "https://www.sigplan-www.sigplan.hosting.acm.org/OpenTOC/",
+      "description": "Find programming-language proceedings through open tables of contents.",
+      "summary": "Use ACM SIGPLAN Open Tables of Contents to find programming-language proceedings through open tables of contents. Browse events and editions to locate papers from SIGPLAN research communities and follow their links to article records.",
+      "price": "free"
+    },
+    {
+      "name": "ACM SIGSAM Proceedings and Series Guide",
+      "url": "https://sigsam.hosting.acm.org/Resources/ConferenceSeries.html",
+      "description": "Find proceedings series in symbolic and algebraic computation.",
+      "summary": "Use ACM SIGSAM Proceedings and Series Guide to find proceedings series in symbolic and algebraic computation. Use the archive guide to follow conference series in computational algebra and locate collections of their published papers.",
+      "price": "free"
+    },
+    {
+      "name": "Berkeley Wireless Research Center Publications",
+      "url": "https://bwrc.berkeley.edu/publications/",
+      "description": "Read a university publication index on wireless research.",
+      "summary": "Use Berkeley Wireless Research Center Publications to read a university publication index on wireless research. Browse papers on digital communication, radio circuits and systems, and follow publication records to investigate individual projects.",
+      "price": "free"
+    },
+    {
+      "name": "Sandia Computer Science Research Publications",
+      "url": "https://www.sandia.gov/ccr/publications/",
+      "description": "Browse publications on computational methods and software.",
+      "summary": "Use Sandia Computer Science Research Publications to browse publications on computational methods and software. Use the research archive to find papers and reports about scalable computing, simulation, numerical methods and related software.",
+      "price": "free"
+    },
+    {
+      "name": "Allen Institute for AI Papers",
+      "url": "https://allenai.org/papers",
+      "description": "Find papers published by Allen Institute research teams.",
+      "summary": "Use Allen Institute for AI Papers to find papers published by Allen Institute research teams. Browse the paper list for work on language, scientific discovery and reasoning, and follow records to complete written publications.",
+      "price": "free"
+    },
+    {
+      "name": "University of Oxford Computer Science Publications",
+      "url": "https://www.cs.ox.ac.uk/research/publications/",
+      "description": "Browse the Oxford computer science written publications index.",
+      "summary": "Use University of Oxford Computer Science Publications to browse the Oxford computer science written publications index. Use the archive to locate work in algorithms, programming languages and computer systems and follow paper records to the publication.",
+      "price": "free"
+    },
+    {
+      "name": "ACM SIGGRAPH History Archive",
+      "url": "https://history.siggraph.org/",
+      "description": "Browse historical research and technical publications in computer graphics.",
+      "summary": "Use ACM SIGGRAPH History Archive to browse historical research and technical publications in computer graphics. Use the archive to find graphics papers and written materials from events that document the development of rendering, animation and visual computing.",
+      "price": "free"
+    },
+    {
+      "name": "Advances in Financial Technologies (AFT) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/AFT",
+      "description": "Dagstuhl proceedings for Advances in Financial Technologies.",
+      "summary": "The AFT proceedings collect research presented at the Advances in Financial Technologies. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Research School in Artificial Intelligence (AIB) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/AIB",
+      "description": "Dagstuhl proceedings for International Research School in Artificial Intelligence.",
+      "summary": "The AIB proceedings collect research presented at the International Research School in Artificial Intelligence. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Probabilistic, Combinatorial and Asymptotic Methods for the Analysis of Algorithms (AofA) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/AofA",
+      "description": "Dagstuhl proceedings for International Conference on Probabilistic, Combinatorial and Asymptotic Methods for the Analysis of Algorithms.",
+      "summary": "The AofA proceedings collect research presented at the International Conference on Probabilistic, Combinatorial and Asymptotic Methods for the Analysis of Algorithms. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Approximation Algorithms for Combinatorial Optimization Problems (APPROX) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/APPROX",
+      "description": "Dagstuhl proceedings for International Conference on Approximation Algorithms for Combinatorial Optimization Problems.",
+      "summary": "The APPROX proceedings collect research presented at the International Conference on Approximation Algorithms for Combinatorial Optimization Problems. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Symposium on Algorithmic Approaches for Transportation Modelling, Optimization, and Systems (ATMOS) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ATMOS",
+      "description": "Dagstuhl proceedings for Symposium on Algorithmic Approaches for Transportation Modelling, Optimization, and Systems.",
+      "summary": "The ATMOS proceedings collect research presented at the Symposium on Algorithmic Approaches for Transportation Modelling, Optimization, and Systems. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Conference on Algebra and Coalgebra in Computer Science (CALCO) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/CALCO",
+      "description": "Dagstuhl proceedings for Conference on Algebra and Coalgebra in Computer Science.",
+      "summary": "The CALCO proceedings collect research presented at the Conference on Algebra and Coalgebra in Computer Science. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Computational Complexity Conference (CCC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/CCC",
+      "description": "Dagstuhl proceedings for Computational Complexity Conference.",
+      "summary": "The CCC proceedings collect research presented at the Computational Complexity Conference. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Concurrency Theory (CONCUR) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/CONCUR",
+      "description": "Dagstuhl proceedings for International Conference on Concurrency Theory.",
+      "summary": "The CONCUR proceedings collect research presented at the International Conference on Concurrency Theory. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Conference on Spatial Information Theory (COSIT) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/COSIT",
+      "description": "Dagstuhl proceedings for Conference on Spatial Information Theory.",
+      "summary": "The COSIT proceedings collect research presented at the Conference on Spatial Information Theory. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Principles and Practice of Constraint Programming (CP) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/CP",
+      "description": "Dagstuhl proceedings for International Conference on Principles and Practice of Constraint Programming.",
+      "summary": "The CP proceedings collect research presented at the International Conference on Principles and Practice of Constraint Programming. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Annual Symposium on Combinatorial Pattern Matching (CPM) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/CPM",
+      "description": "Dagstuhl proceedings for Annual Symposium on Combinatorial Pattern Matching.",
+      "summary": "The CPM proceedings collect research presented at the Annual Symposium on Combinatorial Pattern Matching. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Computer Science Logic (CSL) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/CSL",
+      "description": "Dagstuhl proceedings for Computer Science Logic.",
+      "summary": "The CSL proceedings collect research presented at the Computer Science Logic. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Symposium on Distributed Computing (DISC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/DISC",
+      "description": "Dagstuhl proceedings for International Symposium on Distributed Computing.",
+      "summary": "The DISC proceedings collect research presented at the International Symposium on Distributed Computing. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Design Tools and Architectures for Multicore Embedded Computing Platforms (DITAM) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/DITAM",
+      "description": "Dagstuhl proceedings for Workshop on Design Tools and Architectures for Multicore Embedded Computing Platforms.",
+      "summary": "The DITAM proceedings collect research presented at the Workshop on Design Tools and Architectures for Multicore Embedded Computing Platforms. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "European Conference on Object-Oriented Programming (ECOOP) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ECOOP",
+      "description": "Dagstuhl proceedings for European Conference on Object-Oriented Programming.",
+      "summary": "The ECOOP proceedings collect research presented at the European Conference on Object-Oriented Programming. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Euromicro Conference on Real-Time Systems (ECRTS) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ECRTS",
+      "description": "Dagstuhl proceedings for Euromicro Conference on Real-Time Systems.",
+      "summary": "The ECRTS proceedings collect research presented at the Euromicro Conference on Real-Time Systems. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "European Symposium on Algorithms (ESA) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ESA",
+      "description": "Dagstuhl proceedings for European Symposium on Algorithms.",
+      "summary": "The ESA proceedings collect research presented at the European Symposium on Algorithms. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Symposium on Foundations and Applications of Blockchain (FAB) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/FAB",
+      "description": "Dagstuhl proceedings for International Symposium on Foundations and Applications of Blockchain.",
+      "summary": "The FAB proceedings collect research presented at the International Symposium on Foundations and Applications of Blockchain. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Formal Methods for Blockchains (FMBC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/FMBC",
+      "description": "Dagstuhl proceedings for Workshop on Formal Methods for Blockchains.",
+      "summary": "The FMBC proceedings collect research presented at the Workshop on Formal Methods for Blockchains. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Symposium on Foundations of Responsible Computing (FORC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/FORC",
+      "description": "Dagstuhl proceedings for Symposium on Foundations of Responsible Computing.",
+      "summary": "The FORC proceedings collect research presented at the Symposium on Foundations of Responsible Computing. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Formal Structures for Computation and Deduction (FSCD) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/FSCD",
+      "description": "Dagstuhl proceedings for Formal Structures for Computation and Deduction.",
+      "summary": "The FSCD proceedings collect research presented at the Formal Structures for Computation and Deduction. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/FSTTCS",
+      "description": "Dagstuhl proceedings for IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science.",
+      "summary": "The FSTTCS proceedings collect research presented at the IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Fun with Algorithms (FUN) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/FUN",
+      "description": "Dagstuhl proceedings for International Conference on Fun with Algorithms.",
+      "summary": "The FUN proceedings collect research presented at the International Conference on Fun with Algorithms. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Graph Drawing and Network Visualization (GD) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/GD",
+      "description": "Dagstuhl proceedings for Graph Drawing and Network Visualization.",
+      "summary": "The GD proceedings collect research presented at the Graph Drawing and Network Visualization. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Geographic Information Science (GIScience) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/GIScience",
+      "description": "Dagstuhl proceedings for International Conference on Geographic Information Science.",
+      "summary": "The GIScience proceedings collect research presented at the International Conference on Geographic Information Science. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Colloquium on Automata, Languages, and Programming (ICALP) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ICALP",
+      "description": "Dagstuhl proceedings for International Colloquium on Automata, Languages, and Programming.",
+      "summary": "The ICALP proceedings collect research presented at the International Colloquium on Automata, Languages, and Programming. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Database Theory (ICDT) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ICDT",
+      "description": "Dagstuhl proceedings for International Conference on Database Theory.",
+      "summary": "The ICDT proceedings collect research presented at the International Conference on Database Theory. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Computer Programming Education Conference (ICPEC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ICPEC",
+      "description": "Dagstuhl proceedings for International Computer Programming Education Conference.",
+      "summary": "The ICPEC proceedings collect research presented at the International Computer Programming Education Conference. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Symposium on Parameterized and Exact Computation (IPEC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/IPEC",
+      "description": "Dagstuhl proceedings for International Symposium on Parameterized and Exact Computation.",
+      "summary": "The IPEC proceedings collect research presented at the International Symposium on Parameterized and Exact Computation. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Physical Modeling for Virtual Manufacturing (iPMVM) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/iPMVM",
+      "description": "Dagstuhl proceedings for International Conference on Physical Modeling for Virtual Manufacturing.",
+      "summary": "The iPMVM proceedings collect research presented at the International Conference on Physical Modeling for Virtual Manufacturing. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Symposium on Algorithms and Computation (ISAAC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ISAAC",
+      "description": "Dagstuhl proceedings for International Symposium on Algorithms and Computation.",
+      "summary": "The ISAAC proceedings collect research presented at the International Symposium on Algorithms and Computation. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Conference on Information-Theoretic Cryptography (ITC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ITC",
+      "description": "Dagstuhl proceedings for Conference on Information-Theoretic Cryptography.",
+      "summary": "The ITC proceedings collect research presented at the Conference on Information-Theoretic Cryptography. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Innovations in Theoretical Computer Science Conference (ITCS) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ITCS",
+      "description": "Dagstuhl proceedings for Innovations in Theoretical Computer Science Conference.",
+      "summary": "The ITCS proceedings collect research presented at the Innovations in Theoretical Computer Science Conference. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Interactive Theorem Proving (ITP) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/ITP",
+      "description": "Dagstuhl proceedings for International Conference on Interactive Theorem Proving.",
+      "summary": "The ITP proceedings collect research presented at the International Conference on Interactive Theorem Proving. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Conference on Language, Data and Knowledge (LDK) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/LDK",
+      "description": "Dagstuhl proceedings for Conference on Language, Data and Knowledge.",
+      "summary": "The LDK proceedings collect research presented at the Conference on Language, Data and Knowledge. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Mathematical Foundations of Computer Science (MFCS) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/MFCS",
+      "description": "Dagstuhl proceedings for Mathematical Foundations of Computer Science.",
+      "summary": "The MFCS proceedings collect research presented at the Mathematical Foundations of Computer Science. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Microservices (Microservices) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/Microservices",
+      "description": "Dagstuhl proceedings for International Conference on Microservices.",
+      "summary": "The Microservices proceedings collect research presented at the International Conference on Microservices. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Next Generation Real-Time Embedded Systems (NG-RES) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/NG-RES",
+      "description": "Dagstuhl proceedings for Workshop on Next Generation Real-Time Embedded Systems.",
+      "summary": "The NG-RES proceedings collect research presented at the Workshop on Next Generation Real-Time Embedded Systems. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Principles of Distributed Systems (OPODIS) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/OPODIS",
+      "description": "Dagstuhl proceedings for International Conference on Principles of Distributed Systems.",
+      "summary": "The OPODIS proceedings collect research presented at the International Conference on Principles of Distributed Systems. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Parallel Programming and Run-Time Management Techniques for Many-core Architectures (PARMA) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/PARMA",
+      "description": "Dagstuhl proceedings for Workshop on Parallel Programming and Run-Time Management Techniques for Many-core Architectures.",
+      "summary": "The PARMA proceedings collect research presented at the Workshop on Parallel Programming and Run-Time Management Techniques for Many-core Architectures. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Randomization and Computation (RANDOM) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/RANDOM",
+      "description": "Dagstuhl proceedings for International Conference on Randomization and Computation.",
+      "summary": "The RANDOM proceedings collect research presented at the International Conference on Randomization and Computation. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Symposium on Algorithmic Foundations of Dynamic Networks (SAND) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/SAND",
+      "description": "Dagstuhl proceedings for Symposium on Algorithmic Foundations of Dynamic Networks.",
+      "summary": "The SAND proceedings collect research presented at the Symposium on Algorithmic Foundations of Dynamic Networks. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Theory and Applications of Satisfiability Testing (SAT) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/SAT",
+      "description": "Dagstuhl proceedings for International Conference on Theory and Applications of Satisfiability Testing.",
+      "summary": "The SAT proceedings collect research presented at the International Conference on Theory and Applications of Satisfiability Testing. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Symposium on Experimental Algorithms (SEA) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/SEA",
+      "description": "Dagstuhl proceedings for International Symposium on Experimental Algorithms.",
+      "summary": "The SEA proceedings collect research presented at the International Symposium on Experimental Algorithms. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Symposium on Languages, Applications and Technologies (SLATE) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/SLATE",
+      "description": "Dagstuhl proceedings for Symposium on Languages, Applications and Technologies.",
+      "summary": "The SLATE proceedings collect research presented at the Symposium on Languages, Applications and Technologies. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Summit on Advances in Programming Languages (SNAPL) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/SNAPL",
+      "description": "Dagstuhl proceedings for Summit on Advances in Programming Languages.",
+      "summary": "The SNAPL proceedings collect research presented at the Summit on Advances in Programming Languages. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Symposium on Computational Geometry (SoCG) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/SoCG",
+      "description": "Dagstuhl proceedings for Symposium on Computational Geometry.",
+      "summary": "The SoCG proceedings collect research presented at the Symposium on Computational Geometry. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Symposium on Theoretical Aspects of Computer Science (STACS) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/STACS",
+      "description": "Dagstuhl proceedings for Symposium on Theoretical Aspects of Computer Science.",
+      "summary": "The STACS proceedings collect research presented at the Symposium on Theoretical Aspects of Computer Science. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Scandinavian Symposium on Algorithm Theory (SWAT) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/SWAT",
+      "description": "Dagstuhl proceedings for Scandinavian Symposium on Algorithm Theory.",
+      "summary": "The SWAT proceedings collect research presented at the Scandinavian Symposium on Algorithm Theory. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Symposium on Temporal Representation and Reasoning (TIME) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/TIME",
+      "description": "Dagstuhl proceedings for International Symposium on Temporal Representation and Reasoning.",
+      "summary": "The TIME proceedings collect research presented at the International Symposium on Temporal Representation and Reasoning. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Blockchain Economics, Security and Protocols (Tokenomics) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/Tokenomics",
+      "description": "Dagstuhl proceedings for International Conference on Blockchain Economics, Security and Protocols.",
+      "summary": "The Tokenomics proceedings collect research presented at the International Conference on Blockchain Economics, Security and Protocols. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/TQC",
+      "description": "Dagstuhl proceedings for Conference on the Theory of Quantum Computation, Communication and Cryptography.",
+      "summary": "The TQC proceedings collect research presented at the Conference on the Theory of Quantum Computation, Communication and Cryptography. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Types for Proofs and Programs (TYPES) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/TYPES",
+      "description": "Dagstuhl proceedings for International Conference on Types for Proofs and Programs.",
+      "summary": "The TYPES proceedings collect research presented at the International Conference on Types for Proofs and Programs. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Algorithms for Bioinformatics (WABI) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/WABI",
+      "description": "Dagstuhl proceedings for International Conference on Algorithms for Bioinformatics.",
+      "summary": "The WABI proceedings collect research presented at the International Conference on Algorithms for Bioinformatics. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Worst-Case Execution Time Analysis (WCET) Proceedings",
+      "url": "https://drops.dagstuhl.de/entities/conference/WCET",
+      "description": "Dagstuhl proceedings for Workshop on Worst-Case Execution Time Analysis.",
+      "summary": "The WCET proceedings collect research presented at the Workshop on Worst-Case Execution Time Analysis. Browse the volumes to read individual papers and follow how results, techniques and open problems have developed across editions.",
+      "price": "free"
+    },
+    {
+      "name": "Annual Meeting of the Association for Computational Linguistics – ACL Anthology",
+      "url": "https://aclanthology.org/venues/acl/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Annual Meeting of the Association for Computational Linguistics by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Biomedical Natural Language Processing Workshop – ACL Anthology",
+      "url": "https://aclanthology.org/venues/bionlp/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Biomedical Natural Language Processing Workshop by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "BlackboxNLP: Analyzing and Interpreting Neural Networks for NLP – ACL Anthology",
+      "url": "https://aclanthology.org/venues/blackboxnlp/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes BlackboxNLP: Analyzing and Interpreting Neural Networks for NLP by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Conference of the Association for Machine Translation in the Americas – ACL Anthology",
+      "url": "https://aclanthology.org/venues/amta/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Conference of the Association for Machine Translation in the Americas by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Conference on Computational Natural Language Learning – ACL Anthology",
+      "url": "https://aclanthology.org/venues/conll/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Conference on Computational Natural Language Learning by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Conference on Empirical Methods in Natural Language Processing – ACL Anthology",
+      "url": "https://aclanthology.org/venues/emnlp/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Conference on Empirical Methods in Natural Language Processing by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Conference on Machine Translation – ACL Anthology",
+      "url": "https://aclanthology.org/venues/wmt/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Conference on Machine Translation by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "European Chapter of the Association for Computational Linguistics – ACL Anthology",
+      "url": "https://aclanthology.org/venues/eacl/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes European Chapter of the Association for Computational Linguistics by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Computational Linguistics – ACL Anthology",
+      "url": "https://aclanthology.org/venues/coling/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes International Conference on Computational Linguistics by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Language Resources and Evaluation – ACL Anthology",
+      "url": "https://aclanthology.org/venues/lrec/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes International Conference on Language Resources and Evaluation by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Parsing Technologies – ACL Anthology",
+      "url": "https://aclanthology.org/venues/iwpt/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes International Conference on Parsing Technologies by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference on Spoken Language Translation – ACL Anthology",
+      "url": "https://aclanthology.org/venues/iwslt/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes International Conference on Spoken Language Translation by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "International Conference Recent Advances in Natural Language Processing – ACL Anthology",
+      "url": "https://aclanthology.org/venues/ranlp/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes International Conference Recent Advances in Natural Language Processing by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "International Workshop on Treebanks and Linguistic Theories – ACL Anthology",
+      "url": "https://aclanthology.org/venues/tlt/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes International Workshop on Treebanks and Linguistic Theories by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Joint Meeting of Workshops on Syntax – ACL Anthology",
+      "url": "https://aclanthology.org/venues/syntaxfest/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Joint Meeting of Workshops on Syntax by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Learning Non-Literal Expressions with Small Data – ACL Anthology",
+      "url": "https://aclanthology.org/venues/nonliteral/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Learning Non-Literal Expressions with Small Data by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Lexical and Computational Semantics and Semantic Evaluation (formerly Workshop on Sense Evaluation) – ACL Anthology",
+      "url": "https://aclanthology.org/venues/semeval/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Lexical and Computational Semantics and Semantic Evaluation (formerly Workshop on Sense Evaluation) by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Linguistic Issues in Language Technology – ACL Anthology",
+      "url": "https://aclanthology.org/venues/lilt/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Linguistic Issues in Language Technology by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Meeting of the ACL Special Interest Group on Computational Morphology and Phonology – ACL Anthology",
+      "url": "https://aclanthology.org/venues/sigmorphon/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Meeting of the ACL Special Interest Group on Computational Morphology and Phonology by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Nations of the Americas Chapter of the Association for Computational Linguistics – ACL Anthology",
+      "url": "https://aclanthology.org/venues/naacl/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Nations of the Americas Chapter of the Association for Computational Linguistics by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Other Workshops and Events – ACL Anthology",
+      "url": "https://aclanthology.org/venues/ws/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Other Workshops and Events by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Pacific Asia Conference on Language, Information and Computation – ACL Anthology",
+      "url": "https://aclanthology.org/venues/paclic/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Pacific Asia Conference on Language, Information and Computation by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "SIGDial Conference – ACL Anthology",
+      "url": "https://aclanthology.org/venues/sigdial/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes SIGDial Conference by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Theoretical Issues In Natural Language Processing – ACL Anthology",
+      "url": "https://aclanthology.org/venues/tinlap/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Theoretical Issues In Natural Language Processing by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Traitement Automatique des Langues – ACL Anthology",
+      "url": "https://aclanthology.org/venues/tal/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Traitement Automatique des Langues by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Universal Dependencies Workshop – ACL Anthology",
+      "url": "https://aclanthology.org/venues/udw/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Universal Dependencies Workshop by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop for NLP Open Source Software – ACL Anthology",
+      "url": "https://aclanthology.org/venues/nlposs/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop for NLP Open Source Software by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Arabic Corpus Linguistics – ACL Anthology",
+      "url": "https://aclanthology.org/venues/wacl/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Arabic Corpus Linguistics by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Computational Approaches to Subjectivity and Sentiment Analysis – ACL Anthology",
+      "url": "https://aclanthology.org/venues/wassa/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Computational Approaches to Subjectivity and Sentiment Analysis by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Multiword Expressions – ACL Anthology",
+      "url": "https://aclanthology.org/venues/mwe/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Multiword Expressions by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Narrative Understanding, Storylines, and Events – ACL Anthology",
+      "url": "https://aclanthology.org/venues/nuse/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Narrative Understanding, Storylines, and Events by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Natural Language Generation, Evaluation, and Metrics – ACL Anthology",
+      "url": "https://aclanthology.org/venues/gem/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Natural Language Generation, Evaluation, and Metrics by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Natural Language Processing Techniques for Educational Applications – ACL Anthology",
+      "url": "https://aclanthology.org/venues/nlptea/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Natural Language Processing Techniques for Educational Applications by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Noisy User-generated Text – ACL Anthology",
+      "url": "https://aclanthology.org/venues/wnut/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Noisy User-generated Text by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Scholarly Document Processing – ACL Anthology",
+      "url": "https://aclanthology.org/venues/sdp/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Scholarly Document Processing by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Semiparametric Methods in NLP: Decoupling Logic from Knowledge – ACL Anthology",
+      "url": "https://aclanthology.org/venues/spanlp/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Semiparametric Methods in NLP: Decoupling Logic from Knowledge by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
+    },
+    {
+      "name": "Workshop on Ukrainian Natural Language Processing – ACL Anthology",
+      "url": "https://aclanthology.org/venues/unlp/",
+      "description": "An open computational linguistics publication series.",
+      "summary": "The ACL Anthology indexes Workshop on Ukrainian Natural Language Processing by edition with links to its written papers. Use the archive to find an original study, check its evaluation methods and discover related work in the same venue.",
+      "price": "free"
     }
   ]
 }

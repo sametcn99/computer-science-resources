@@ -270,6 +270,1385 @@
       "description": "Learn to load, query and monitor a Fabric warehouse through a guided training path.",
       "summary": "Work through modules on warehouse setup, loading data, analytical queries and operational concerns. The exercises connect transformation and storage decisions to how an analyst consumes a dataset.",
       "price": "free"
+    },
+    {
+      "name": "Google Cloud Codelabs",
+      "url": "https://codelabs.developers.google.com/cloud",
+      "description": "Follow hands-on labs on Google Cloud infrastructure.",
+      "summary": "Use Google Cloud Codelabs to follow hands-on labs on Google Cloud infrastructure. Choose a lab on deploying code, data services or infrastructure and use its steps to build a test workload on the platform.",
+      "price": "free"
+    },
+    {
+      "name": "HashiCorp Terraform Azure Tutorials",
+      "url": "https://developer.hashicorp.com/terraform/tutorials/azure-get-started",
+      "description": "Practice managing Azure infrastructure as code.",
+      "summary": "Use HashiCorp Terraform Azure Tutorials to practice managing Azure infrastructure as code. Define a sample resource, preview the proposed changes and go through the create, update and cleanup workflow in Terraform.",
+      "price": "free"
+    },
+    {
+      "name": "HashiCorp Terraform Google Cloud Tutorials",
+      "url": "https://developer.hashicorp.com/terraform/tutorials/gcp-get-started",
+      "description": "Set up Google Cloud resources with Terraform.",
+      "summary": "Use HashiCorp Terraform Google Cloud Tutorials to set up Google Cloud resources with Terraform. Use the guided series to configure a provider, plan changes and manage the lifecycle of the created resources.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Cloud Quest",
+      "url": "https://aws.amazon.com/training/digital/immersive-learning/",
+      "description": "Practice AWS administration in a role-based simulation.",
+      "summary": "Use AWS Cloud Quest to practice AWS administration in a role-based simulation. Complete guided cloud tasks in a simulated setting to practice selecting, configuring and operating AWS services.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Cloud Career Certificates",
+      "url": "https://cloud.google.com/learn/certificates",
+      "description": "Follow a practical Google Cloud skills curriculum.",
+      "summary": "Use Google Cloud Career Certificates to follow a practical Google Cloud skills curriculum. Choose a certificate path with exercises suited to a specific cloud role and build experience using the platform through its training labs.",
+      "price": "freemium"
+    },
+    {
+      "name": "HashiCorp Developer Vault Tutorials",
+      "url": "https://developer.hashicorp.com/vault/tutorials",
+      "description": "Practice storing and managing secrets in infrastructure.",
+      "summary": "Use HashiCorp Developer Vault Tutorials to practice storing and managing secrets in infrastructure. Use guided tutorials to set up a development instance and understand policy, authentication and the lifecycle of secrets.",
+      "price": "free"
+    },
+    {
+      "name": "Pulumi Getting Started",
+      "url": "https://www.pulumi.com/up/",
+      "description": "Create and update cloud resources from general-purpose code.",
+      "summary": "Use Pulumi Getting Started to create and update cloud resources from general-purpose code. Choose a language and cloud to follow a guided example, inspect the proposed infrastructure and manage the deployment lifecycle.",
+      "price": "free"
+    },
+    {
+      "name": "AWS CDK Patterns",
+      "url": "https://cdkpatterns.com/",
+      "description": "Reproduce serverless cloud architecture examples as code.",
+      "summary": "Use AWS CDK Patterns to reproduce serverless cloud architecture examples as code. Choose a pattern and examine how the CDK stack defines triggers, services and permissions before deploying a test instance.",
+      "price": "free"
+    },
+    {
+      "name": "Terraform on Oracle Cloud Tutorials",
+      "url": "https://docs.oracle.com/en-us/iaas/Content/dev/terraform/tutorials/tf-provider.htm",
+      "description": "Provision cloud infrastructure with Terraform and Oracle Cloud.",
+      "summary": "Use Terraform on Oracle Cloud Tutorials to provision cloud infrastructure with Terraform and Oracle Cloud. Set up a practice environment, define resources and use the plan and apply cycle to understand changes to the infrastructure.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Monitor responses and events in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-responses-events-azure-cosmos-db-sql-api/",
+      "description": "Hands-on Microsoft Learn module. Monitor responses and events in Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Monitor responses and events in Azure Cosmos DB for NoSQL is a 51-minute intermediate module. Study its steps, then use the exercise to troubleshoot an application using the Azure Cosmos DB for NoSQL SDK and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Host a web application with Azure App Service",
+      "url": "https://learn.microsoft.com/en-us/training/modules/host-a-web-app-with-azure-app-service/",
+      "description": "Hands-on Microsoft Learn module. Host a web application with Azure App Service.",
+      "summary": "Microsoft Learn – Host a web application with Azure App Service is a 31-minute beginner module. Apply the lesson to create a web app in the Azure portal in the guided exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement Azure Cosmos DB for NoSQL point operations",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-azure-cosmos-db-sql-api-point-operations/",
+      "description": "Hands-on Microsoft Learn module. Implement Azure Cosmos DB for NoSQL point operations.",
+      "summary": "Microsoft Learn – Implement Azure Cosmos DB for NoSQL point operations is a 45-minute intermediate module. Study its steps, then use the exercise to create and update documents with the Azure Cosmos DB for NoSQL SDK and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage Azure PaaS tasks using automation",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-azure-paas-resources-using-automated-methods/",
+      "description": "Hands-on Microsoft Learn module. Manage Azure PaaS tasks using automation.",
+      "summary": "Microsoft Learn – Manage Azure PaaS tasks using automation is a 68-minute intermediate module. Study its steps, then use the exercise to deploy an automation runbook to automatically rebuild indexes and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Build serverless AI backends with Azure Functions",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-backends-azure-functions/",
+      "description": "Hands-on Microsoft Learn module. Build serverless AI backends with Azure Functions.",
+      "summary": "Microsoft Learn – Build serverless AI backends with Azure Functions is a 98-minute intermediate module. Study its steps, then use the exercise to create an MCP server with Azure Functions and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Create a voice calling web app with Azure Communication Services",
+      "url": "https://learn.microsoft.com/en-us/training/modules/communication-services-voice-calling-web-app/",
+      "description": "Hands-on Microsoft Learn module. Create a voice calling web app with Azure Communication Services.",
+      "summary": "Microsoft Learn – Create a voice calling web app with Azure Communication Services is a 16-minute beginner module. Study its steps, then use the exercise to create an Azure Communication Services account and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Create an Azure Content Understanding client application",
+      "url": "https://learn.microsoft.com/en-us/training/modules/analyze-content-ai-api/",
+      "description": "Hands-on Microsoft Learn module. Create an Azure Content Understanding client application.",
+      "summary": "Microsoft Learn – Create an Azure Content Understanding client application is a 60-minute intermediate module. Study its steps, then use the exercise to develop a Content Understanding client application and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Configure Azure App Service",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-azure-app-services/",
+      "description": "Hands-on Microsoft Learn module. Configure Azure App Service.",
+      "summary": "Microsoft Learn – Configure Azure App Service is a 44-minute intermediate module. Study its steps, then use the exercise to implement Web Apps and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage volume capacity and performance for Azure NetApp Files",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-volume-capacity-performance-azure-netapp-files/",
+      "description": "Hands-on Microsoft Learn module. Manage volume capacity and performance for Azure NetApp Files.",
+      "summary": "Microsoft Learn – Manage volume capacity and performance for Azure NetApp Files is a 65-minute beginner module. Study its steps, then use the exercise to manage volume capacity and performance for Azure NetApp Files and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy a simple Java web app to Azure App Service",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-hello-world-app-service/",
+      "description": "Hands-on Microsoft Learn module. Deploy a simple Java web app to Azure App Service.",
+      "summary": "Microsoft Learn – Deploy a simple Java web app to Azure App Service is a 21-minute beginner module. Study its steps, then use the exercise to create a Simple Java Web App and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement Azure Cosmos DB operations with the SDK",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-azure-cosmos-db-nosql-operations/",
+      "description": "Hands-on Microsoft Learn module. Implement Azure Cosmos DB operations with the SDK.",
+      "summary": "Microsoft Learn – Implement Azure Cosmos DB operations with the SDK is a 108-minute intermediate module. Study its steps, then use the exercise to implement data operations and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage NFS volumes in Azure NetApp Files",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-nfs-volumes-azure-netapp-files/",
+      "description": "Hands-on Microsoft Learn module. Manage NFS volumes in Azure NetApp Files.",
+      "summary": "Microsoft Learn – Manage NFS volumes in Azure NetApp Files is a 66-minute beginner module. Study its steps, then use the exercise to manage NFS volumes in Azure NetApp Files and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-speech-enabled-apps/",
+      "description": "Hands-on Microsoft Learn module. Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools.",
+      "summary": "Microsoft Learn – Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools is a 53-minute intermediate module. Study its steps, then use the exercise to create a speech-enabled app and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Design and implement data pipelines with Azure Databricks",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-data-pipelines/",
+      "description": "Hands-on Microsoft Learn module. Design and implement data pipelines with Azure Databricks.",
+      "summary": "Microsoft Learn – Design and implement data pipelines with Azure Databricks is a 96-minute intermediate module. Study its steps, then use the exercise to design and Implement Data Pipelines with Azure Databricks and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage your generative AI APIs with Azure API Management",
+      "url": "https://learn.microsoft.com/en-us/training/modules/api-management/",
+      "description": "Hands-on Microsoft Learn module. Manage your generative AI APIs with Azure API Management.",
+      "summary": "Microsoft Learn – Manage your generative AI APIs with Azure API Management is a 22-minute beginner module. Apply the lesson to deploy API Management in the guided exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Manage dual volumes in Azure NetApp Files",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-azure-netapp-files-dual-volumes/",
+      "description": "Hands-on Microsoft Learn module. Manage dual volumes in Azure NetApp Files.",
+      "summary": "Microsoft Learn – Manage dual volumes in Azure NetApp Files is a 30-minute beginner module. Study its steps, then use the exercise to manage dual volumes for Azure NetApp Files and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Replicate and monitor an Azure Cosmos DB for MongoDB account",
+      "url": "https://learn.microsoft.com/en-us/training/modules/replicate-monitor-azure-cosmos-db-api-mongodb-account/",
+      "description": "Hands-on Microsoft Learn module. Replicate and monitor an Azure Cosmos DB for MongoDB account.",
+      "summary": "Microsoft Learn – Replicate and monitor an Azure Cosmos DB for MongoDB account is a 88-minute intermediate module. Study its steps, then use the exercise to monitor an Azure Cosmos DB for MongoDB account and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage application secrets with Azure Key Vault",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-app-secrets-key-vault/",
+      "description": "Hands-on Microsoft Learn module. Manage application secrets with Azure Key Vault.",
+      "summary": "Microsoft Learn – Manage application secrets with Azure Key Vault is a 74-minute intermediate module. Study its steps, then use the exercise to manage secrets with Azure Key Vault and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage Active Directory for Azure NetApp Files",
+      "url": "https://learn.microsoft.com/en-us/training/modules/managing-azure-netapp-files-manage-active-directory/",
+      "description": "Hands-on Microsoft Learn module. Manage Active Directory for Azure NetApp Files.",
+      "summary": "Microsoft Learn – Manage Active Directory for Azure NetApp Files is a 64-minute beginner module. Study its steps, then use the exercise to manage Active Directory in Azure NetApp Files and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy a Java web app to a Tomcat server on Azure App Service",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-java-webapp-to-app-service-linux/",
+      "description": "Hands-on Microsoft Learn module. Deploy a Java web app to a Tomcat server on Azure App Service.",
+      "summary": "Microsoft Learn – Deploy a Java web app to a Tomcat server on Azure App Service is a 28-minute beginner module. Study its steps, then use the exercise to create a simple Tomcat Java web app and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Manage Azure NetApp Files security",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-azure-netapp-files-security/",
+      "description": "Hands-on Microsoft Learn module. Manage Azure NetApp Files security.",
+      "summary": "Microsoft Learn – Manage Azure NetApp Files security is a 45-minute intermediate module. Study its steps, then use the exercise to manage Azure NetApp Files security and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Monitor and troubleshoot Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-troubleshoot-azure-cosmos-db-nosql/",
+      "description": "Hands-on Microsoft Learn module. Monitor and troubleshoot Azure Cosmos DB.",
+      "summary": "Microsoft Learn – Monitor and troubleshoot Azure Cosmos DB is a 97-minute intermediate module. Study its steps, then use the exercise to diagnose throttling and configure an alert and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy a cloud-native .NET microservice automatically with GitHub Actions and Azure Pipelines",
+      "url": "https://learn.microsoft.com/en-us/training/modules/microservices-devops-aspnet-core/",
+      "description": "Hands-on Microsoft Learn module. Deploy a cloud-native .NET microservice automatically with GitHub Actions and Azure Pipelines.",
+      "summary": "Microsoft Learn – Deploy a cloud-native .NET microservice automatically with GitHub Actions and Azure Pipelines is a 34-minute intermediate module. Apply the lesson to create a GitHub action to build a container image in the guided exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Troubleshoot connectivity issues with virtual machines in Microsoft Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-connectivity-issues-virtual-machines-azure/",
+      "description": "Hands-on Microsoft Learn module. Troubleshoot connectivity issues with virtual machines in Microsoft Azure.",
+      "summary": "Microsoft Learn – Troubleshoot connectivity issues with virtual machines in Microsoft Azure is a 32-minute intermediate module. Study its steps, then use the exercise to troubleshoot connectivity issues with Azure Bastion and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Design and implement agent memory stores in Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-agent-memory-azure-cosmos-db/",
+      "description": "Hands-on Microsoft Learn module. Design and implement agent memory stores in Azure Cosmos DB.",
+      "summary": "Microsoft Learn – Design and implement agent memory stores in Azure Cosmos DB is a 107-minute intermediate module. Study its steps, then use the exercise to build a durable agent memory store and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Build queries for Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-query-azure-cosmos-db/",
+      "description": "Hands-on Microsoft Learn module. Build queries for Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Build queries for Azure Cosmos DB for NoSQL is a 72-minute intermediate module. Study its steps, then use the exercise to build a RAG document store on Azure Cosmos DB for NoSQL and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage data protection with Azure NetApp Files",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-data-protection-azure-netapp-files/",
+      "description": "Hands-on Microsoft Learn module. Manage data protection with Azure NetApp Files.",
+      "summary": "Microsoft Learn – Manage data protection with Azure NetApp Files is a 86-minute intermediate module. Study its steps, then use the exercise to manage volume snapshots and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Build and deploy applications to Azure by using GitHub Actions",
+      "url": "https://learn.microsoft.com/en-us/training/modules/github-actions-cd/",
+      "description": "Hands-on Microsoft Learn module. Build and deploy applications to Azure by using GitHub Actions.",
+      "summary": "Microsoft Learn – Build and deploy applications to Azure by using GitHub Actions is a 179-minute intermediate module. Study its steps, then use the exercise to create a workflow that deploys a web app to Azure and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Build a real-time event-driven Java solution in Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/deploy-real-time-event-driven-app/",
+      "description": "Hands-on Microsoft Learn module. Build a real-time event-driven Java solution in Azure.",
+      "summary": "Microsoft Learn – Build a real-time event-driven Java solution in Azure is a 33-minute intermediate module. Study its steps, then use the exercise to build an Azure function to simulate telemetric data and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Troubleshoot Azure NetApp Files",
+      "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-azure-netapp-files/",
+      "description": "Hands-on Microsoft Learn module. Troubleshoot Azure NetApp Files.",
+      "summary": "Microsoft Learn – Troubleshoot Azure NetApp Files is a 59-minute beginner module. Study its steps, then use the exercise to troubleshooting Azure NetApp Files and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy Elastic on Azure virtual machines",
+      "url": "https://learn.microsoft.com/en-us/training/modules/deploy-elastic-azure-virtual-machines/",
+      "description": "Hands-on Microsoft Learn module. Deploy Elastic on Azure virtual machines.",
+      "summary": "Microsoft Learn – Deploy Elastic on Azure virtual machines is a 114-minute intermediate module. Study its steps, then use the exercise to deploy Elastic on Azure virtual machines and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement event messaging with Azure Managed Redis",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-event-messaging-azure-managed-redis/",
+      "description": "Hands-on Microsoft Learn module. Implement event messaging with Azure Managed Redis.",
+      "summary": "Microsoft Learn – Implement event messaging with Azure Managed Redis is a 81-minute intermediate module. Study its steps, then use the exercise to publish and subscribe to events in Azure Managed Redis and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement vector search with Azure Database for PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/",
+      "description": "Hands-on Microsoft Learn module. Implement vector search with Azure Database for PostgreSQL.",
+      "summary": "Microsoft Learn – Implement vector search with Azure Database for PostgreSQL is a 94-minute intermediate module. Study its steps, then use the exercise to implement vector search on Azure Database for PostgreSQL and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Configure replication and manage failovers in Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-replication-manage-failovers-azure-cosmos-db/",
+      "description": "Hands-on Microsoft Learn module. Configure replication and manage failovers in Azure Cosmos DB.",
+      "summary": "Microsoft Learn – Configure replication and manage failovers in Azure Cosmos DB is a 39-minute intermediate module. Study its steps, then use the exercise to connect different regions with the Azure Cosmos DB for NoSQL SDK and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Configure backup and restore in Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-backup-restore-azure-cosmos-db-nosql/",
+      "description": "Hands-on Microsoft Learn module. Configure backup and restore in Azure Cosmos DB.",
+      "summary": "Microsoft Learn – Configure backup and restore in Azure Cosmos DB is a 92-minute intermediate module. Study its steps, then use the exercise to recover from a recovery point and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Build Generative AI applications with Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-generative-ai-applications-with-azure-cosmos-db-nosql/",
+      "description": "Hands-on Microsoft Learn module. Build Generative AI applications with Azure Cosmos DB.",
+      "summary": "Microsoft Learn – Build Generative AI applications with Azure Cosmos DB is a 108-minute intermediate module. Study its steps, then use the exercise to enable the Azure Cosmos DB for NoSQL Vector Search feature and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Build multi-item transactions with the Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-multi-item-transactions-azure-cosmos-db-sql-api/",
+      "description": "Hands-on Microsoft Learn module. Build multi-item transactions with the Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Build multi-item transactions with the Azure Cosmos DB for NoSQL is a 39-minute intermediate module. Study its steps, then use the exercise to create a stored procedure with the Azure portal and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Build applications with Azure DocumentDB SDKs",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-applications-azure-documentdb-sdks/",
+      "description": "Hands-on Microsoft Learn module. Build applications with Azure DocumentDB SDKs.",
+      "summary": "Microsoft Learn – Build applications with Azure DocumentDB SDKs is a 60-minute intermediate module. Study its steps, then use the exercise to build a product management application and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy a Jakarta EE application to Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/deploy-java-ee-app-to-jboss-app-service/",
+      "description": "Hands-on Microsoft Learn module. Deploy a Jakarta EE application to Azure.",
+      "summary": "Microsoft Learn – Deploy a Jakarta EE application to Azure is a 47-minute beginner module. Study its steps, then use the exercise to deploy an Azure Database for MySQL instance and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-azure-cosmos-db-sql-api/",
+      "description": "Hands-on Microsoft Learn module. Configure Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Configure Azure Cosmos DB for NoSQL is a 36-minute intermediate module. Study its steps, then use the exercise to configure throughput for Azure Cosmos DB for NoSQL with the Azure portal and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement vector search on Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-cosmos-db/",
+      "description": "Hands-on Microsoft Learn module. Implement vector search on Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Implement vector search on Azure Cosmos DB for NoSQL is a 84-minute intermediate module. Study its steps, then use the exercise to build a semantic search application with Azure Cosmos DB for NoSQL and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement vCore-based Azure Cosmos DB for MongoDB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-vcore-based-azure-cosmos-db-mongodb/",
+      "description": "Hands-on Microsoft Learn module. Implement vCore-based Azure Cosmos DB for MongoDB.",
+      "summary": "Microsoft Learn – Implement vCore-based Azure Cosmos DB for MongoDB is a 33-minute intermediate module. Study its steps, then use the exercise to deploy a vCore-based Azure Cosmos DB for MongoDB cluster and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement backup and restore for Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-backup-restore-for-azure-cosmos-db-sql-api/",
+      "description": "Hands-on Microsoft Learn module. Implement backup and restore for Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Implement backup and restore for Azure Cosmos DB for NoSQL is a 42-minute intermediate module. Study its steps, then use the exercise to recover a database or container from a recovery point and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage volume access for Azure NetApp Files",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-volume-access-azure-netapp-files/",
+      "description": "Hands-on Microsoft Learn module. Manage volume access for Azure NetApp Files.",
+      "summary": "Microsoft Learn – Manage volume access for Azure NetApp Files is a 60-minute beginner module. Study its steps, then use the exercise to manage volume access for Azure NetApp Files and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Implement AI-assisted development tools for Azure Cosmos DB",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-ai-assisted-development-tools-azure-cosmos-db/",
+      "description": "Hands-on Microsoft Learn module. Implement AI-assisted development tools for Azure Cosmos DB.",
+      "summary": "Microsoft Learn – Implement AI-assisted development tools for Azure Cosmos DB is a 95-minute intermediate module. Study its steps, then use the exercise to inspect Azure Cosmos DB with Azure MCP server and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Manage Azure Cosmos DB at scale with fleets",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-azure-cosmos-db-fleets/",
+      "description": "Hands-on Microsoft Learn module. Manage Azure Cosmos DB at scale with fleets.",
+      "summary": "Microsoft Learn – Manage Azure Cosmos DB at scale with fleets is a 100-minute intermediate module. Study its steps, then use the exercise to create and monitor a fleet and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure Azure Storage security",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-storage-security/",
+      "description": "Hands-on Microsoft Learn module. Configure Azure Storage security.",
+      "summary": "Microsoft Learn – Configure Azure Storage security is a 34-minute intermediate module. Study its steps, then use the exercise to manage Azure Storage and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Rapidly develop and deploy Java apps using GitHub Actions or Azure Pipelines",
+      "url": "https://learn.microsoft.com/en-us/training/modules/deploy-java-azure-pipeline-terraform/",
+      "description": "Hands-on Microsoft Learn module. Rapidly develop and deploy Java apps using GitHub Actions or Azure Pipelines.",
+      "summary": "Microsoft Learn – Rapidly develop and deploy Java apps using GitHub Actions or Azure Pipelines is a 30-minute intermediate module. Study its steps, then use the exercise to provision Azure resources and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Guided Project: Build a simple website endpoint with Azure Functions",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-build-basic-website-endpoint-with-functions/",
+      "description": "Hands-on Microsoft Learn module. Guided Project: Build a simple website endpoint with Azure Functions.",
+      "summary": "Microsoft Learn – Guided Project: Build a simple website endpoint with Azure Functions is a 36-minute beginner module. Study its steps, then use the exercise to create the function app and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Guided project: Manage Azure resources with Cloud Shell and the Azure CLI",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-manage-resources-cloud-shell-cli/",
+      "description": "Hands-on Microsoft Learn module. Guided project: Manage Azure resources with Cloud Shell and the Azure CLI.",
+      "summary": "Microsoft Learn – Guided project: Manage Azure resources with Cloud Shell and the Azure CLI is a 43-minute beginner module. Study its steps, then use the exercise to open Cloud Shell and explore the environment and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Implement security in Azure Cosmos DB for NoSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-security-azure-cosmos-db-sql-api/",
+      "description": "Hands-on Microsoft Learn module. Implement security in Azure Cosmos DB for NoSQL.",
+      "summary": "Microsoft Learn – Implement security in Azure Cosmos DB for NoSQL is a 60-minute intermediate module. Study its steps, then use the exercise to store Azure Cosmos DB for NoSQL account keys in Azure Key Vault and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Configure secure access to Azure Repos from pipelines",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-secure-access-azure-repos-from-pipelines/",
+      "description": "Hands-on Microsoft Learn module. Configure secure access to Azure Repos from pipelines.",
+      "summary": "Microsoft Learn – Configure secure access to Azure Repos from pipelines is a 74-minute intermediate module. Study its steps, then use the exercise to integrate Azure Key Vault with Azure Pipelines and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Manage application volume groups for Oracle in Azure NetApp Files",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-application-volume-groups-oracle-azure-netapp-files/",
+      "description": "Hands-on Microsoft Learn module. Manage application volume groups for Oracle in Azure NetApp Files.",
+      "summary": "Microsoft Learn – Manage application volume groups for Oracle in Azure NetApp Files is a 60-minute beginner module. Study its steps, then use the exercise to manage application volume groups for Oracle in Azure NetApp Files and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Build and query with Azure Database for PostgreSQL",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-query-azure-database-postgresql/",
+      "description": "Hands-on Microsoft Learn module. Build and query with Azure Database for PostgreSQL.",
+      "summary": "Microsoft Learn – Build and query with Azure Database for PostgreSQL is a 89-minute intermediate module. Study its steps, then use the exercise to build an agent tool backend on Azure Database for PostgreSQL and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Configure Azure Blob Storage",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-blob-storage/",
+      "description": "Hands-on Microsoft Learn module. Configure Azure Blob Storage.",
+      "summary": "Microsoft Learn – Configure Azure Blob Storage is a 70-minute intermediate module. Study its steps, then use the exercise to provide storage for the public website and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Terraform Workshop",
+      "url": "https://github.com/steinim/gcp-terraform-workshop",
+      "description": "Reproduce an infrastructure workshop with cloud infrastructure provisioning with Terraform labs.",
+      "summary": "Google Cloud Terraform Workshop provides learning material on cloud infrastructure provisioning with Terraform labs. Use the workshop setup and sample code to inspect the proposed deployment, then follow the lab steps to validate its behavior.",
+      "price": "freemium"
+    },
+    {
+      "name": "OpenTofu Foundations",
+      "url": "https://github.com/massdriver-cloud/opentofu-foundations",
+      "description": "Reproduce an infrastructure workshop with infrastructure-as-code exercises and practice modules.",
+      "summary": "OpenTofu Foundations provides learning material on infrastructure-as-code exercises and practice modules. Use the workshop setup and sample code to inspect the proposed deployment, then follow the lab steps to validate its behavior.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Terraform Workshop",
+      "url": "https://github.com/NotHarshhaa/AWS-Terraform-Workshop",
+      "description": "Reproduce an infrastructure workshop with writing and applying AWS infrastructure configurations.",
+      "summary": "AWS Terraform Workshop provides learning material on writing and applying AWS infrastructure configurations. Use the workshop setup and sample code to inspect the proposed deployment, then follow the lab steps to validate its behavior.",
+      "price": "freemium"
+    },
+    {
+      "name": "Azure Landing Zone Workshop",
+      "url": "https://github.com/FreddyAyala/alz-workshop",
+      "description": "Reproduce an infrastructure workshop with building a cloud environment from reusable configuration.",
+      "summary": "Azure Landing Zone Workshop provides learning material on building a cloud environment from reusable configuration. Use the workshop setup and sample code to inspect the proposed deployment, then follow the lab steps to validate its behavior.",
+      "price": "freemium"
+    },
+    {
+      "name": "Oracle Cloud Infrastructure Workshop",
+      "url": "https://github.com/easyteam-fr/oci-workshop",
+      "description": "Reproduce an infrastructure workshop with guided cloud provisioning and configuration.",
+      "summary": "Oracle Cloud Infrastructure Workshop provides learning material on guided cloud provisioning and configuration. Use the workshop setup and sample code to inspect the proposed deployment, then follow the lab steps to validate its behavior.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – .NET on AWS workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/02696107-09ac-4313-a6cb-3798048b07d7",
+      "description": "Hands-on AWS workshop using Amazon Elastic Container Service (Amazon ECS) and AWS Toolkit for Visual Studio.",
+      "summary": "AWS Workshop – .NET on AWS workshop is a guided lab using Amazon Elastic Container Service (Amazon ECS) and AWS Toolkit for Visual Studio. Work through “Create a Simple Queue Service from JetBrains Rider” and then use “Deploy .NET Apps on AWS” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Active Directory on AWS workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/b4a4be0e-d4f9-4ff5-af82-ebfb86dbe46a",
+      "description": "Hands-on AWS workshop using Amazon CloudWatch Logs and Amazon Route 53.",
+      "summary": "AWS Workshop – Active Directory on AWS workshop is a guided lab using Amazon CloudWatch Logs and Amazon Route 53. Work through “AWS Managed Microsoft AD” and then use “Activity 1 - Where should I deploy AWS Managed Microsoft AD” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Advanced model customization on Amazon SageMaker AI",
+      "url": "https://catalog.workshops.aws/workshops/4cadb467-53c4-4fec-8d59-eb837dc02dc3",
+      "description": "Hands-on AWS workshop using Amazon SageMaker Studio and Amazon SageMaker.",
+      "summary": "AWS Workshop – Advanced model customization on Amazon SageMaker AI is a guided lab using Amazon SageMaker Studio and Amazon SageMaker. Use “Connect to Your HyperPod Cluster” as the starting exercise and follow the cleanup steps for anything you provision.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon Athena Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/9981f1a1-abdc-49b5-8387-cb01d238bb78",
+      "description": "Hands-on AWS workshop using Amazon Athena and AWS Glue.",
+      "summary": "AWS Workshop – Amazon Athena Workshop is a guided lab using Amazon Athena and AWS Glue. Work through “Create an IAM User” and then use “Create Tables with Glue” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon Aurora PostgreSQL Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/098605dc-8eee-4e84-85e9-c5c6c9e43de2",
+      "description": "Hands-on AWS workshop using Amazon Aurora.",
+      "summary": "AWS Workshop – Amazon Aurora PostgreSQL Workshop is a guided lab using Amazon Aurora. Work through “Signing in to the AWS Management Console” and then use “Set up the lab without an Aurora cluster” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon Connect Global Resiliency",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/d1f2d09f-5aae-4c90-82d1-c70def1fc8bd",
+      "description": "Hands-on AWS workshop using Amazon Connect.",
+      "summary": "AWS Workshop – Amazon Connect Global Resiliency is a guided lab using Amazon Connect. Work through “Amazon Connect Global Resiliency CLI Onboarding” and then use “ACGR with Global Routing” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon Data Firehose Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/32e6bc9a-5c03-416d-be7c-4d29f40e55c4",
+      "description": "Hands-on AWS workshop using Amazon Kinesis Data Firehose.",
+      "summary": "AWS Workshop – Amazon Data Firehose Workshop is a guided lab using Amazon Kinesis Data Firehose. Work through “Analyze data using Amazon Athena” and then use “Analyze web applicaton activity” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon DocumentDB (with MongoDB compatibility) workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/464d6c17-9faa-4fef-ac9f-dd49610174d3",
+      "description": "Hands-on AWS workshop using AWS.",
+      "summary": "AWS Workshop – Amazon DocumentDB (with MongoDB compatibility) workshop is a guided lab using AWS. Work through “Create an Amazon DocumentDB cluster” and then use “Connecting to Amazon DocumentDB” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon DynamoDB Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/2eff9da8-f655-4930-8131-6cdf97c688d4",
+      "description": "Hands-on AWS workshop using Amazon DynamoDB and AWS Lambda.",
+      "summary": "AWS Workshop – Amazon DynamoDB Workshop is a guided lab using Amazon DynamoDB and AWS Lambda. Work through “Create the DynamoDB Tables” and then use “AWS Backup Recap” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon EMR Cost Optimization Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/89c0d396-b145-4623-bf0e-4d2520ad3f07",
+      "description": "Hands-on AWS workshop using Amazon Elastic Map Reduce (Amazon EMR).",
+      "summary": "AWS Workshop – Amazon EMR Cost Optimization Workshop is a guided lab using Amazon Elastic Map Reduce (Amazon EMR). Work through “Create an IAM User” and then use “Deploy CloudFormation Template” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon Managed Service for Apache Flink workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/2437ee74-38ed-4817-94b9-45b920cb168a",
+      "description": "Hands-on AWS workshop using Amazon Kinesis Data Analytics and Amazon Kinesis Data Streams.",
+      "summary": "AWS Workshop – Amazon Managed Service for Apache Flink workshop is a guided lab using Amazon Kinesis Data Analytics and Amazon Kinesis Data Streams. Work through “Amazon Managed Service for Apache Flink” and then use “Configure Intellij” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon MQ Workshop For RabbitMQ",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/88db3818-a8bb-4f5c-acf9-e57fa7a129b6",
+      "description": "Hands-on AWS workshop using Amazon MQ.",
+      "summary": "AWS Workshop – Amazon MQ Workshop For RabbitMQ is a guided lab using Amazon MQ. Work through “Performance Testing” and then use “RabbitMQ Integrations” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon MSK Connect",
+      "url": "https://catalog.workshops.aws/workshops/24d19e6d-0c60-4732-8861-343f20ef2b7f",
+      "description": "Hands-on AWS workshop using Amazon Simple Storage Service (Amazon S3).",
+      "summary": "AWS Workshop – Amazon MSK Connect is a guided lab using Amazon Simple Storage Service (Amazon S3). Work through “Amazon Aurora and Debezium source connector” and then use “Source Connector Setup” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon MSK Migration",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/2b3ccbb7-be7d-463d-857f-7b0ea6974b0a",
+      "description": "Hands-on AWS workshop using AWS.",
+      "summary": "AWS Workshop – Amazon MSK Migration is a guided lab using AWS. Work through “What is Kafka Connect?” and then use “What is MSK Replicator?” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon MSK Replicator",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/78b27763-3b4c-49eb-87c2-7acb0f1c5bec",
+      "description": "Hands-on AWS workshop using AWS.",
+      "summary": "AWS Workshop – Amazon MSK Replicator is a guided lab using AWS. Work through “MSK Replicator” and then use “Amazon MSK Replicator” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon MWAA for Analytics Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/795e88bb-17e2-498f-82d1-2104f4824168",
+      "description": "Hands-on AWS workshop using Amazon Managed Workflows for Apache Airflow and Amazon SageMaker.",
+      "summary": "AWS Workshop – Amazon MWAA for Analytics Workshop is a guided lab using Amazon Managed Workflows for Apache Airflow and Amazon SageMaker. Work through “Deploy Resources” and then use “Building a hello world DAG” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon Quick for Research",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/ca04310e-b365-49f4-830b-a02bb06658e9",
+      "description": "Hands-on AWS workshop using Amazon Quick Suite and Amazon QuickSight.",
+      "summary": "AWS Workshop – Amazon Quick for Research is a guided lab using Amazon Quick Suite and Amazon QuickSight. Work through “Create your research space” and then use “Deploy the actions backend” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon RDS for Db2 Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/741f2fa6-13d6-41d5-87e2-6672e1fe6789",
+      "description": "Hands-on AWS workshop using AWS.",
+      "summary": "AWS Workshop – Amazon RDS for Db2 Workshop is a guided lab using AWS. Work through “Create RDS Db2 Database Instance” and then use “Creating a self-managed license in AWS License Manager” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon RDS for MySQL Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/0135d1da-9f07-470c-9845-44ead3c78212",
+      "description": "Hands-on AWS workshop using Amazon RDS for MySQL.",
+      "summary": "AWS Workshop – Amazon RDS for MySQL Workshop is a guided lab using Amazon RDS for MySQL. Work through “Create a new Amazon RDS MySQL instance” and then use “Create the DB instance” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon RDS for Oracle Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/61aa971f-90c8-4e97-b108-60683e3f9c36",
+      "description": "Hands-on AWS workshop using Amazon RDS for Oracle.",
+      "summary": "AWS Workshop – Amazon RDS for Oracle Workshop is a guided lab using Amazon RDS for Oracle. Work through “Creating an RDS Oracle Instance” and then use “Client Connections” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon RDS for PostgreSQL Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe",
+      "description": "Hands-on AWS workshop using Amazon RDS for PostgreSQL.",
+      "summary": "AWS Workshop – Amazon RDS for PostgreSQL Workshop is a guided lab using Amazon RDS for PostgreSQL. Work through “Create RDS PostgreSQL Database Instance” and then use “Create the DB instance” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon RDS for SQL Server Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/897acbd7-8f2e-46ed-8dcd-c97872d5b3ce",
+      "description": "Hands-on AWS workshop using Amazon RDS for SQL Server.",
+      "summary": "AWS Workshop – Amazon RDS for SQL Server Workshop is a guided lab using Amazon RDS for SQL Server. Work through “Create a new RDS SQL Server (25 mins)” and then use “Create RDS DB Instance” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon S3 Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/093c6055-093f-4928-ba16-83a79874e2fe",
+      "description": "Hands-on AWS workshop using Amazon S3 Glacier and Amazon Simple Storage Service (Amazon S3).",
+      "summary": "AWS Workshop – Amazon S3 Workshop is a guided lab using Amazon S3 Glacier and Amazon Simple Storage Service (Amazon S3). Work through “Use Amazon Access Analyzer for S3” and then use “Configure versioning” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon SageMaker AI MLOps - from idea to production",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/741835d3-a2bf-4cb6-81f0-d0bb4a62edca",
+      "description": "Hands-on AWS workshop using Amazon SageMaker Studio and Amazon SageMaker.",
+      "summary": "AWS Workshop – Amazon SageMaker AI MLOps - from idea to production is a guided lab using Amazon SageMaker Studio and Amazon SageMaker. Work through “Deploy the model and add data and model monitoring” and then use “Automate model deployment with a SageMaker project” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon SageMaker AI Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/63069e26-921c-4ce1-9cc7-dd882ff62575",
+      "description": "Hands-on AWS workshop using Amazon SageMaker Studio and Amazon SageMaker.",
+      "summary": "AWS Workshop – Amazon SageMaker AI Workshop is a guided lab using Amazon SageMaker Studio and Amazon SageMaker. Work through “Model Building with Canvas” and then use “Train and Deploy” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Aurora DSQL Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/e02d9cba-c586-45e9-af8b-2a80bb63579d",
+      "description": "Hands-on AWS workshop using Amazon Aurora.",
+      "summary": "AWS Workshop – Aurora DSQL Workshop is a guided lab using Amazon Aurora. Work through “Create a multi-Region Aurora DSQL cluster” and then use “Connect to Aurora DSQL as admin” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Aurora MySQL Deep Dive Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/3207e1b6-848b-465b-9e6d-b40925bcccdc",
+      "description": "Hands-on AWS workshop using Amazon Aurora and AWS Lambda.",
+      "summary": "AWS Workshop – Aurora MySQL Deep Dive Workshop is a guided lab using Amazon Aurora and AWS Lambda. Work through “Create and configure Aurora provisioned cluster” and then use “Create the DB cluster” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS 101 - NoSQL Databases",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/31ddd26e-91ae-4ec4-a96a-dec96302b306",
+      "description": "Hands-on AWS workshop using Amazon DynamoDB and Amazon ElastiCache.",
+      "summary": "AWS 101 - NoSQL Databases is a guided lab using Amazon DynamoDB and Amazon ElastiCache. Work through “Create Your DynamoDB Table” and then use “Challenge: Build a Serverless API” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Analytics Experience for FSI Insurance with SageMaker Next Gen",
+      "url": "https://catalog.workshops.aws/workshops/465ce1e8-f418-4f33-ba37-282993bcf60c",
+      "description": "Hands-on AWS workshop using Amazon QuickSight and Amazon SageMaker.",
+      "summary": "AWS Analytics Experience for FSI Insurance with SageMaker Next Gen is a guided lab using Amazon QuickSight and Amazon SageMaker. Work through “Check your workshop deployment” and then use “Configuring the Quick Suite Service Role” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Cloud WAN Workshop",
+      "url": "https://catalog.workshops.aws/workshops/f3617759-f996-4c09-a498-9f771c3d4958",
+      "description": "Hands-on AWS workshop using AWS Transit Gateway and Amazon Virtual Private Cloud (Amazon VPC).",
+      "summary": "AWS Cloud WAN Workshop is a guided lab using AWS Transit Gateway and Amazon Virtual Private Cloud (Amazon VPC). Work through “Build a global, segmented network with inspection” and then use “Create/Review JSON for Core Network Policy” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS CloudFormation Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/70fba2e9-9ef1-4c3f-97df-d9afac1182d4",
+      "description": "Hands-on AWS workshop using AWS CloudFormation.",
+      "summary": "AWS CloudFormation Workshop is a guided lab using AWS CloudFormation. Work through “Package and deploy” and then use “Policy-as-code with Guard” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Cost and Usage Report (CUR) Query Library",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/1b50191c-dbe0-4e94-bc17-e44b186918ba",
+      "description": "Hands-on AWS workshop using AWS Cost and Usage Report.",
+      "summary": "AWS Cost and Usage Report (CUR) Query Library is a guided lab using AWS Cost and Usage Report. Work through “Application Integration” and then use “AWS Cost Management” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Device Farm Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/cc368000-bc1b-44d5-b096-f73714de460c",
+      "description": "Hands-on AWS workshop using AWS Device Farm.",
+      "summary": "AWS Device Farm Workshop is a guided lab using AWS Device Farm. Work through “Create IAM User” and then use “Configure and Compile Test” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS DMS workshop for customers (AWS Database Migration service workshop)",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/e1a2d308-72c7-4cb6-935b-48b6931ab840",
+      "description": "Hands-on AWS workshop using Amazon Aurora and AWS Database Migration Service.",
+      "summary": "AWS DMS workshop for customers (AWS Database Migration service workshop) is a guided lab using Amazon Aurora and AWS Database Migration Service. Work through “Data Migration” and then use “Configure the Source Database” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Glue Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/ee59d21b-4cb8-4b3d-a629-24537cf37bb5",
+      "description": "Hands-on AWS workshop using AWS Glue.",
+      "summary": "AWS Glue Workshop is a guided lab using AWS Glue. Work through “Create IAM User” and then use “Deploy CloudFormation Templates” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Instant Payments with Finzly",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/595ee110-a12e-4645-b629-cbf6b6dd6dd0",
+      "description": "Hands-on AWS workshop using Amazon API Gateway and AWS PrivateLink.",
+      "summary": "AWS Instant Payments with Finzly is a guided lab using Amazon API Gateway and AWS PrivateLink. Work through “Create a Infrastructure” and then use “Deploy in Amplify” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS IoT Core - Learning Path - Basic",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/a007780e-1086-421b-a7e3-b7ac63e37089",
+      "description": "Hands-on AWS workshop using AWS IoT Core and AWS Identity & Access Management (IAM).",
+      "summary": "AWS IoT Core - Learning Path - Basic is a guided lab using AWS IoT Core and AWS Identity & Access Management (IAM). Work through “AWS IoT Registry & Device Management” and then use “Security & Certificate Management” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS IoT Device Management - Learning Path - Basic",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/40b80218-bf1d-45d6-b8bb-022f6d316a52",
+      "description": "Hands-on AWS workshop using AWS IoT Core and AWS IoT Device Management.",
+      "summary": "AWS IoT Device Management - Learning Path - Basic is a guided lab using AWS IoT Core and AWS IoT Device Management. Work through “AWS IoT Device Management: Basics” and then use “Manage firmware packages” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS IoT Greengrass V2 - Workshop",
+      "url": "https://catalog.workshops.aws/workshops/5ecc2416-f956-4273-b729-d0d30556013f",
+      "description": "Hands-on AWS workshop using AWS IoT Core and AWS IoT Device Management.",
+      "summary": "AWS IoT Greengrass V2 - Workshop is a guided lab using AWS IoT Core and AWS IoT Device Management. Work through “Create first component” and then use “Creating components” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Local Zones Workshop: Run low-latency applications at the edge",
+      "url": "https://catalog.workshops.aws/workshops/cd7384e3-725f-4ac2-9ab7-1cd43eb86470",
+      "description": "Use AWS Local Zones to run a low-latency workload near its users.",
+      "summary": "The AWS Local Zones Workshop shows how to configure an edge subnet for a latency-sensitive application. Review the supplied AWS resources, then make the Local Zone subnet public and examine how the application connects to the network.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Managed Services (AMS) - Self paced labs",
+      "url": "https://catalog.workshops.aws/workshops/77e1a011-98a4-42e0-af4c-9ed30e7a8dc5",
+      "description": "Hands-on AWS workshop using AWS Managed Services and AWS Managed Services.",
+      "summary": "AWS Managed Services (AMS) - Self paced labs is a guided lab using AWS Managed Services and AWS Managed Services. Work through “Lab-2: Resource Tagging for Governance and Automation” and then use “Lab-6: Protect Resources with Backup Automation” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Marketplace Seller Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/cc168d1f-b5c7-4b68-a2f9-d785d68b2f19",
+      "description": "Hands-on AWS workshop using Amazon Elastic Compute Cloud (Amazon EC2) and AWS Marketplace.",
+      "summary": "AWS Marketplace Seller Workshop is a guided lab using Amazon Elastic Compute Cloud (Amazon EC2) and AWS Marketplace. Work through “Build and Deploy” and then use “Lab: Create a container listing” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS MediaTailor Foundations Workshop: Deploying and Customizing the Live Event Framework",
+      "url": "https://catalog.workshops.aws/workshops/da2e167a-dad7-4957-8da0-a287f0baf240",
+      "description": "Hands-on AWS workshop using Amazon CloudFront and AWS Elemental MediaPackage.",
+      "summary": "AWS MediaTailor Foundations Workshop: Deploying and Customizing the Live Event Framework is a guided lab using Amazon CloudFront and AWS Elemental MediaPackage. Work through “Deploying the Live Event Framework” and then use “Deploying the foundation stack” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Parallel Computing Service Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/2efc970b-95f8-49fa-b6ba-fa20a15a52d3",
+      "description": "Hands-on AWS workshop using AWS Parallel Computing Service and Amazon FSx for Lustre.",
+      "summary": "AWS Parallel Computing Service Workshop is a guided lab using AWS Parallel Computing Service and Amazon FSx for Lustre. Work through “Pre-Deployed Infrastructure” and then use “Create a PCS Cluster” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Partner CRM Integration (Consolidated)",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/ea2a0910-436a-4a65-82c4-725657009443",
+      "description": "Hands-on AWS workshop using AWS Management Console and AWS Marketplace.",
+      "summary": "AWS Partner CRM Integration (Consolidated) is a guided lab using AWS Management Console and AWS Marketplace. Work through “AWS Partner CRM Connector for Salesforce” and then use “Installation of AWS Partner CRM Connector” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Quick Administration Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/767bc5b8-1d33-40e2-8969-f8653db64756",
+      "description": "Hands-on AWS workshop using Amazon Quick Suite.",
+      "summary": "AWS Quick Administration Workshop is a guided lab using Amazon Quick Suite. Work through “Foundation & Identity Management” and then use “User Onboarding & Custom Permissions” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Quick for Automotive & Manufacturing: From Data to Decisions",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/bc479913-643f-4adb-80a7-115626fba1c0",
+      "description": "Hands-on AWS workshop using Amazon Quick Suite and Amazon QuickSight.",
+      "summary": "AWS Quick for Automotive & Manufacturing: From Data to Decisions is a guided lab using Amazon Quick Suite and Amazon QuickSight. Work through “Creating Spaces” and then use “Managing Spaces (Optional)” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Serverless Developer Experience",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/9a27e484-7336-4ed0-8f90-f2747e4ac65c",
+      "description": "Hands-on AWS workshop using Amazon EventBridge and AWS Serverless Application Model (AWS SAM).",
+      "summary": "AWS Serverless Developer Experience is a guided lab using Amazon EventBridge and AWS Serverless Application Model (AWS SAM). Work through “Managing contracts” and then use “Creating contracts” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Storage Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/74237958-77c8-4e7f-a02f-ae201a04d759",
+      "description": "Hands-on AWS workshop using Amazon Elastic File System (Amazon EFS) and Amazon Simple Storage Service (Amazon S3).",
+      "summary": "AWS Storage Workshop is a guided lab using Amazon Elastic File System (Amazon EFS) and Amazon Simple Storage Service (Amazon S3). Work through “Connect to the EC2 Instance” and then use “Use Amazon Access Analyzer for S3” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Transform custom - Automate your code transformations and retire tech debt at scale",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/a28c032c-1454-4872-aae0-bae0876283ff",
+      "description": "Hands-on AWS workshop using AWS Identity & Access Management (IAM) and AWS Transform.",
+      "summary": "AWS Transform custom - Automate your code transformations and retire tech debt at scale is a guided lab using AWS Identity & Access Management (IAM) and AWS Transform. Work through “Setup and Configuration” and then use “Configure Kiro CLI (Optional)” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Transform for Assessments",
+      "url": "https://catalog.workshops.aws/workshops/00973036-ed2b-48bf-baec-f7063f6a839a",
+      "description": "Hands-on AWS workshop using AWS Transform.",
+      "summary": "AWS Transform for Assessments is a guided lab using AWS Transform. Use “Set up AWS Transform Authentication and Application Profile” as the starting exercise and follow the cleanup steps for anything you provision.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Transform for VMware Migrations",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/97a3b199-9414-434d-9f8b-3fe8a82ab10c",
+      "description": "Hands-on AWS workshop using Amazon Elastic Compute Cloud (Amazon EC2) and AWS Application Migration Service.",
+      "summary": "AWS Transform for VMware Migrations is a guided lab using Amazon Elastic Compute Cloud (Amazon EC2) and AWS Application Migration Service. Work through “Set Discovery & Build Migration Plan” and then use “Connect Target AWS Account” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Build a stablecoin payment processor using AWS serverless services",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/e136cc2e-ecf5-401e-9cf7-8189d25f7573",
+      "description": "Hands-on AWS workshop using AWS Lambda and Amazon DynamoDB.",
+      "summary": "AWS Workshop – Build a stablecoin payment processor using AWS serverless services is a guided lab using AWS Lambda and Amazon DynamoDB. Work through “Architecture and Concepts Review, and CDK Deployment” and then use “Infrastructure Deployment” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Build with Amazon OpenSearch Service (Official Workshop)",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/605fe29c-f462-4401-938e-6f40b5ea47df",
+      "description": "Hands-on AWS workshop using Amazon OpenSearch Ingestion and Amazon OpenSearch Service.",
+      "summary": "AWS Workshop – Build with Amazon OpenSearch Service (Official Workshop) is a guided lab using Amazon OpenSearch Ingestion and Amazon OpenSearch Service. Work through “Access OpenSearch UI (Dashboards)” and then use “Set up an index pattern” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Build Your First Graph Application with Amazon Neptune",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/2ae99bf2-10df-444f-a21f-8ad0537a9bdd",
+      "description": "Hands-on AWS workshop using Amazon Neptune.",
+      "summary": "AWS Workshop – Build Your First Graph Application with Amazon Neptune is a guided lab using Amazon Neptune. Work through “Creating a Web Front-End for Your Graph Application” and then use “Create a Static Website” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Building embedded Linux devices with AWS IoT Greengrass nucleus lite",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/f9401cd0-3343-43de-8ab3-34a9db87d256",
+      "description": "Hands-on AWS workshop using AWS IoT Core and AWS IoT Greengrass.",
+      "summary": "AWS Workshop – Building embedded Linux devices with AWS IoT Greengrass nucleus lite is a guided lab using AWS IoT Core and AWS IoT Greengrass. Work through “Build your image” and then use “Components and deployments” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Building event-driven architectures on AWS",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/63320e83-6abc-493d-83d8-f822584fb3cb",
+      "description": "Hands-on AWS workshop using Amazon EventBridge and AWS Lambda.",
+      "summary": "AWS Workshop – Building event-driven architectures on AWS is a guided lab using Amazon EventBridge and AWS Lambda. Work through “Subscriber retry policy” and then use “Error handling and observability” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Centralized Operations Management on AWS",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/c6043c98-6f3c-4900-beb9-34f85118dc66",
+      "description": "Hands-on AWS workshop using Amazon CloudWatch and AWS Config.",
+      "summary": "AWS Workshop – Centralized Operations Management on AWS is a guided lab using Amazon CloudWatch and AWS Config. Work through “Overview of resources deployed” and then use “Managing nodes using Systems Manager” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – CI/CD on AWS Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/40f6bef0-35e1-4aeb-8359-1584d37d916b",
+      "description": "Hands-on AWS workshop using AWS Cloud Development Kit (AWS CDK) and AWS CodePipeline.",
+      "summary": "AWS Workshop – CI/CD on AWS Workshop is a guided lab using AWS Cloud Development Kit (AWS CDK) and AWS CodePipeline. Work through “Create an application” and then use “Create a local Git repository” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Cloud Intelligence Dashboards Discovery & Customizations Workshop",
+      "url": "https://catalog.workshops.aws/workshops/cd6da41b-60e7-4a08-a5d8-e87e17757ca4",
+      "description": "Hands-on AWS workshop using Amazon Athena and Amazon QuickSight.",
+      "summary": "AWS Workshop – Cloud Intelligence Dashboards Discovery & Customizations Workshop is a guided lab using Amazon Athena and Amazon QuickSight. Work through “AWS Cost Anomaly Monitors” and then use “All Services Monitor” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Dive deep with Apache Iceberg on AWS",
+      "url": "https://catalog.workshops.aws/workshops/b581ae3c-6f5e-4064-8ba5-316916156972",
+      "description": "Hands-on AWS workshop using Amazon Athena and Amazon S3 Tables.",
+      "summary": "AWS Workshop – Dive deep with Apache Iceberg on AWS is a guided lab using Amazon Athena and Amazon S3 Tables. Work through “Build Real-Time Fleet Insights from Vehicle Telemetry” and then use “Debezium Source Connector” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Efficient and Resilient Workloads with Amazon EC2 Auto Scaling",
+      "url": "https://catalog.workshops.aws/workshops/20c57d32-162e-4ad5-86a6-dff1f8de4b3c",
+      "description": "Hands-on AWS workshop using Amazon EC2 Auto Scaling and Amazon Elastic Compute Cloud (Amazon EC2).",
+      "summary": "AWS Workshop – Efficient and Resilient Workloads with Amazon EC2 Auto Scaling is a guided lab using Amazon EC2 Auto Scaling and Amazon Elastic Compute Cloud (Amazon EC2). Use “Create a Policy” as the starting exercise and follow the cleanup steps for anything you provision.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Free .NET apps from Windows licensing with AI-powered portability using AWS Transform and Kiro",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/a74b6381-0b71-4f99-9820-0c10e769587e",
+      "description": "Hands-on AWS workshop using AWS Transform and Kiro.",
+      "summary": "AWS Workshop – Free .NET apps from Windows licensing with AI-powered portability using AWS Transform and Kiro is a guided lab using AWS Transform and Kiro. Work through “Connect to the dev instance” and then use “Deploy to ECS Fargate with Kiro (bonus)” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Getting started with Amazon Connect Customer",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/d1f03aa4-9605-4925-aa18-e82819feb069",
+      "description": "Hands-on AWS workshop using Amazon Connect.",
+      "summary": "AWS Workshop – Getting started with Amazon Connect Customer is a guided lab using Amazon Connect. Work through “Deploy and Validate an Amazon Connect Customer Contact Center” and then use “Contact Center Deployment” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Getting Started with Amazon WorkSpaces",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/ba8389fd-99a1-4010-a95e-d691a2c08311",
+      "description": "Hands-on AWS workshop using Amazon WorkSpaces.",
+      "summary": "AWS Workshop – Getting Started with Amazon WorkSpaces is a guided lab using Amazon WorkSpaces. Work through “AWS Managed Microsoft AD” and then use “Create Additional Users” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Getting Started with Amazon WorkSpaces applications",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/e324c13e-2ded-4da2-ad9c-f685305156ac",
+      "description": "Hands-on AWS workshop using Amazon AppStream 2.0.",
+      "summary": "AWS Workshop – Getting Started with Amazon WorkSpaces applications is a guided lab using Amazon AppStream 2.0. Work through “Create VPC and Subnets” and then use “WorkSpaces Applications Image Builder” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Getting Started with Apache Spark - A Hands-on Foundation and Spark Optimization Workshop",
+      "url": "https://catalog.workshops.aws/workshops/481c30f7-8989-40e7-b7fd-f349138ee275",
+      "description": "Hands-on AWS workshop using Amazon Elastic Map Reduce (Amazon EMR) and AWS Glue.",
+      "summary": "AWS Workshop – Getting Started with Apache Spark - A Hands-on Foundation and Spark Optimization Workshop is a guided lab using Amazon Elastic Map Reduce (Amazon EMR) and AWS Glue. Work through “Lazy Evaluation” and then use “Creating DataFrames from various sources” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Getting Started with AWS Outposts Servers",
+      "url": "https://catalog.workshops.aws/workshops/4db718f1-510b-4656-a1e3-d5bad2c58b70",
+      "description": "Set up AWS Outposts networking and verify connectivity from a local subnet.",
+      "summary": "The AWS Outposts Servers workshop walks through configuring a subnet and connecting an on-premises workload to AWS services. Create the subnet on an Outpost and then verify how endpoint configuration and route tables control connectivity.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Getting Started With Multicloud on AWS",
+      "url": "https://catalog.workshops.aws/workshops/2a9bf1b1-82cd-4519-b756-4d519fbb4350",
+      "description": "Hands-on AWS workshop using Amazon CloudWatch and AWS IAM Identity Center.",
+      "summary": "AWS Workshop – Getting Started With Multicloud on AWS is a guided lab using Amazon CloudWatch and AWS IAM Identity Center. Work through “Create Lambda Layer containing Azure Python Modules” and then use “Create S3 Bucket for Testing Data Access from Azure” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Hands-on experience with Amazon CloudWatch",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/6b7b81cc-01fc-4ef8-8427-a03096dc5a81",
+      "description": "Hands-on AWS workshop using Amazon CloudWatch Events and Amazon CloudWatch Logs.",
+      "summary": "AWS Workshop – Hands-on experience with Amazon CloudWatch is a guided lab using Amazon CloudWatch Events and Amazon CloudWatch Logs. Work through “Why Observability Matters” and then use “Observability @ AWS” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – How to run an AWS Well-Architected Framework Review",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/6b77e05c-929d-4b54-9516-3454e46a5c8e",
+      "description": "Hands-on AWS workshop using AWS Well-Architected Tool.",
+      "summary": "AWS Workshop – How to run an AWS Well-Architected Framework Review is a guided lab using AWS Well-Architected Tool. Work through “Define: Workload and Scope” and then use “Create: Workload in WA Tool” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – IND3328-R - Natural Language to Telco Infrastructure deployment with Amazon Kiro CLI & MCP",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/0ba5beba-a2f5-4e8a-897b-d6ef5447ec1d",
+      "description": "Hands-on AWS workshop using Amazon Elastic Compute Cloud (Amazon EC2) and Amazon Q.",
+      "summary": "AWS Workshop – IND3328-R - Natural Language to Telco Infrastructure deployment with Amazon Kiro CLI & MCP is a guided lab using Amazon Elastic Compute Cloud (Amazon EC2) and Amazon Q. Use “Lab - Kiro Developer CLI for Telco Network deployment and operations” as the starting exercise and follow the cleanup steps for anything you provision.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Introduction to AWS Backup",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/a6519899-8d64-407f-9bef-a24dc6957a3b",
+      "description": "Hands-on AWS workshop using AWS Backup.",
+      "summary": "AWS Workshop – Introduction to AWS Backup is a guided lab using AWS Backup. Work through “AWS Backup Fundamentals” and then use “AWS Backup Console” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Java on AWS",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/57398063-b761-45a2-840d-7439a0ffc2f9",
+      "description": "Hands-on AWS workshop using Amazon Elastic Container Service (Amazon ECS).",
+      "summary": "AWS Workshop – Java on AWS is a guided lab using Amazon Elastic Container Service (Amazon ECS). Work through “Deploy containers” and then use “Performance analysis” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Java on AWS Lambda",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/f9ac85ca-1bd2-4a01-a936-a76a4c0811c8",
+      "description": "Hands-on AWS workshop using Amazon API Gateway and Amazon RDS for PostgreSQL.",
+      "summary": "AWS Workshop – Java on AWS Lambda is a guided lab using Amazon API Gateway and Amazon RDS for PostgreSQL. Work through “Building a Serverless Java Application on AWS” and then use “Configure infrastructure project” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Manage, monitor and operate Microsoft workload securely on AWS",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/6932a032-aeec-4dfd-bad8-7bfbc8dad4c2",
+      "description": "Hands-on AWS workshop using Amazon CloudWatch and AWS Systems Manager.",
+      "summary": "AWS Workshop – Manage, monitor and operate Microsoft workload securely on AWS is a guided lab using Amazon CloudWatch and AWS Systems Manager. Work through “Experience 1 - Management and Operations of Microsoft workloads” and then use “Building golden images using Amazon EC2 Image Builder” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Migrate with AWS Application Migration Service (MGN)",
+      "url": "https://catalog.workshops.aws/workshops/cee71cf9-c6d0-4b03-8047-e85546e2b348",
+      "description": "Hands-on AWS workshop using AWS Application Migration Service.",
+      "summary": "AWS Workshop – Migrate with AWS Application Migration Service (MGN) is a guided lab using AWS Application Migration Service. Work through “Connect to Bastion host” and then use “Configure AWS MGN Service” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Migration and Modernization - Rehost and Tagging - Lab 1",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/f38d2201-12bd-4476-b09e-63fc2c9332cc",
+      "description": "Hands-on AWS workshop using Amazon Bedrock and AWS Application Migration Service.",
+      "summary": "AWS Workshop – Migration and Modernization - Rehost and Tagging - Lab 1 is a guided lab using Amazon Bedrock and AWS Application Migration Service. Work through “Migration Acceleration Program” and then use “Migrate & Modernize” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Access files in Cloud Storage with the Spring Resource abstraction",
+      "url": "https://codelabs.developers.google.com/codelabs/spring-cloud-gcp-gcs",
+      "description": "Guided Google Cloud lab. Access files in Cloud Storage with the Spring Resource abstraction.",
+      "summary": "Google Codelabs – Access files in Cloud Storage with the Spring Resource abstraction is a practical lab with steps such as “Create a file in Cloud Storage” and “Initialize a Spring Boot app”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Automated Classification of Data Uploaded to Cloud Storage with the DLP API and Cloud Functions",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-storage-dlp-functions",
+      "description": "Guided Google Cloud lab. Automated Classification of Data Uploaded to Cloud Storage with the DLP API and Cloud Functions.",
+      "summary": "Google Codelabs – Automated Classification of Data Uploaded to Cloud Storage with the DLP API and Cloud Functions is a practical lab with steps such as “Getting set up” and “Deploy Functions”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build a Kotlin Spring Application with Google Cloud Platform",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spring-cloud-gcp-kotlin",
+      "description": "Guided Google Cloud lab. Build a Kotlin Spring Application with Google Cloud Platform.",
+      "summary": "Google Codelabs – Build a Kotlin Spring Application with Google Cloud Platform is a practical lab with steps such as “What you'll build” and “Provision Pub/Sub resources”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build an event-driven orchestration with Eventarc and Workflows",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-event-driven-orchestration",
+      "description": "Guided Google Cloud lab. Build an event-driven orchestration with Eventarc and Workflows.",
+      "summary": "Google Codelabs – Build an event-driven orchestration with Eventarc and Workflows is a practical lab with steps such as “Set up gcloud” and “Create buckets”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build and launch a Spring Boot Java app from Cloud Shell",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-springboot-cloudshell",
+      "description": "Guided Google Cloud lab. Build and launch a Spring Boot Java app from Cloud Shell.",
+      "summary": "Google Codelabs – Build and launch a Spring Boot Java app from Cloud Shell is a practical lab with steps such as “Initialize a new Spring Boot app” and “Create a new RESTful service with the code editor”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build, train, and deploy an XGBoost model on Cloud AI Platform",
+      "url": "https://codelabs.developers.google.com/codelabs/xgb-caip-e2e",
+      "description": "Guided Google Cloud lab. Build, train, and deploy an XGBoost model on Cloud AI Platform.",
+      "summary": "Google Codelabs – Build, train, and deploy an XGBoost model on Cloud AI Platform is a practical lab with steps such as “Create an AI Platform Notebooks instance” and “Exploring the BigQuery dataset”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Function to Automate CSV data import into Google Sheets",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-function2sheet",
+      "description": "Guided Google Cloud lab. Cloud Function to Automate CSV data import into Google Sheets.",
+      "summary": "Google Codelabs – Cloud Function to Automate CSV data import into Google Sheets is a practical lab with steps such as “Create a storage bucket” and “Create the Cloud Function”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Spanner with Hibernate ORM",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spanner-hibernate",
+      "description": "Guided Google Cloud lab. Cloud Spanner with Hibernate ORM.",
+      "summary": "Google Codelabs – Cloud Spanner with Hibernate ORM is a practical lab with steps such as “Create a database” and “Create an empty app”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with C#",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spanner-leaderboard",
+      "description": "Guided Google Cloud lab. Cloud Spanner: Create a gaming leaderboard with C#.",
+      "summary": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with C# is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with Go",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spanner-leaderboard-go",
+      "description": "Guided Google Cloud lab. Cloud Spanner: Create a gaming leaderboard with Go.",
+      "summary": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with Go is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with Java",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spanner-leaderboard-java",
+      "description": "Guided Google Cloud lab. Cloud Spanner: Create a gaming leaderboard with Java.",
+      "summary": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with Java is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Cloud Spanner: Your First Database",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spanner-first-db",
+      "description": "Guided Google Cloud lab. Cloud Spanner: Your First Database.",
+      "summary": "Google Codelabs – Cloud Spanner: Your First Database is a practical lab with steps such as “Create an Instance” and “Create a Database”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 2 App Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-nebulous-serverless-python-gae2",
+      "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" app on Python 2 App Engine.",
+      "summary": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 2 App Engine is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 3 Cloud Functions",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-nebulous-serverless-python-gcf",
+      "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" app on Python 3 Cloud Functions.",
+      "summary": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 3 Cloud Functions is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a Spring Boot app to App Engine standard environment",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-app-engine-springboot",
+      "description": "Guided Google Cloud lab. Deploy a Spring Boot app to App Engine standard environment.",
+      "summary": "Google Codelabs – Deploy a Spring Boot app to App Engine standard environment is a practical lab with steps such as “Create a new Spring Boot web app” and “Locally run the app”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy an ASP.NET Core app to App Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-app-engine-aspnetcore",
+      "description": "Guided Google Cloud lab. Deploy an ASP.NET Core app to App Engine.",
+      "summary": "Google Codelabs – Deploy an ASP.NET Core app to App Engine is a practical lab with steps such as “Run the ASP.NET Core app” and “Create app.yaml for App Engine flexible”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy ASP.NET app to Windows Server on Compute Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-compute-engine-aspnet",
+      "description": "Guided Google Cloud lab. Deploy ASP.NET app to Windows Server on Compute Engine.",
+      "summary": "Google Codelabs – Deploy ASP.NET app to Windows Server on Compute Engine is a practical lab with steps such as “Run the application locally” and “Deploy Windows Server with ASP.NET Framework”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy Windows Server with ASP.NET Framework to Compute Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-create-vm-windows-dotnet",
+      "description": "Guided Google Cloud lab. Deploy Windows Server with ASP.NET Framework to Compute Engine.",
+      "summary": "Google Codelabs – Deploy Windows Server with ASP.NET Framework to Compute Engine is a practical lab with steps such as “Deploy Windows Server with ASP.NET Framework” and “Search for ASP.NET Framework”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Distributed tracing with Spring Cloud Sleuth and Cloud Trace",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spring-cloud-gcp-trace",
+      "description": "Guided Google Cloud lab. Distributed tracing with Spring Cloud Sleuth and Cloud Trace.",
+      "summary": "Google Codelabs – Distributed tracing with Spring Cloud Sleuth and Cloud Trace is a practical lab with steps such as “Create a new Spring Boot REST Service” and “Create a second Spring Boot Web Application”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Explaining a fraud detection model with Cloud AI Platform",
+      "url": "https://codelabs.developers.google.com/codelabs/fraud-detection-ai-explanations",
+      "description": "Guided Google Cloud lab. Explaining a fraud detection model with Cloud AI Platform.",
+      "summary": "Google Codelabs – Explaining a fraud detection model with Cloud AI Platform is a practical lab with steps such as “Create an AI Platform Notebooks instance” and “Download and process data”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Extending support for App Engine bundled services: Part 1 (Module 17)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-17-bundled",
+      "description": "Guided Google Cloud lab. Extending support for App Engine bundled services: Part 1 (Module 17).",
+      "summary": "Google Codelabs – Extending support for App Engine bundled services: Part 1 (Module 17) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Getting started with App Engine (Python 3)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-app-engine-python3",
+      "description": "Guided Google Cloud lab. Getting started with App Engine (Python 3).",
+      "summary": "Google Codelabs – Getting started with App Engine (Python 3) is a practical lab with steps such as “Write the web app” and “Configure the deployment”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Getting started with Cloud Functions",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-starting-cloudfunctions",
+      "description": "Guided Google Cloud lab. Getting started with Cloud Functions.",
+      "summary": "Google Codelabs – Getting started with Cloud Functions is a practical lab with steps such as “Create a function” and “Test the function”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Google Compute Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-compute-engine",
+      "description": "Guided Google Cloud lab. Google Compute Engine.",
+      "summary": "Google Codelabs – Google Compute Engine is a practical lab with steps such as “Create a Compute Engine instance” and “Create a Cluster of Servers”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Host and scale a web app in Google Cloud with Compute Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-webapp-hosting-gce",
+      "description": "Guided Google Cloud lab. Host and scale a web app in Google Cloud with Compute Engine.",
+      "summary": "Google Codelabs – Host and scale a web app in Google Cloud with Compute Engine is a practical lab with steps such as “Create Cloud Storage bucket” and “Create Compute Engine instances”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to use App Engine blobstore (Module 15)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-15-blobstore",
+      "description": "Guided Google Cloud lab. How to use App Engine blobstore (Module 15).",
+      "summary": "Google Codelabs – How to use App Engine blobstore (Module 15) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration files”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to use App Engine Memcache in Flask apps (Module 12)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-12-memcache",
+      "description": "Guided Google Cloud lab. How to use App Engine Memcache in Flask apps (Module 12).",
+      "summary": "Google Codelabs – How to use App Engine Memcache in Flask apps (Module 12) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to use App Engine Task Queue (pull tasks) in Flask apps (Module 18)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-18-gaepull",
+      "description": "Guided Google Cloud lab. How to use App Engine Task Queue (pull tasks) in Flask apps (Module 18).",
+      "summary": "Google Codelabs – How to use App Engine Task Queue (pull tasks) in Flask apps (Module 18) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – How to use App Engine Task Queue (push tasks) in Flask apps (Module 7)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-7-gaetasks",
+      "description": "Guided Google Cloud lab. How to use App Engine Task Queue (push tasks) in Flask apps (Module 7).",
+      "summary": "Google Codelabs – How to use App Engine Task Queue (push tasks) in Flask apps (Module 7) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – HTTP Cloud Functions in Python",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-functions-python-http",
+      "description": "Guided Google Cloud lab. HTTP Cloud Functions in Python.",
+      "summary": "Google Codelabs – HTTP Cloud Functions in Python is a practical lab with steps such as “What you'll build” and “Writing tests”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Install and use Cloud Tools for PowerShell",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-windows-powershell",
+      "description": "Guided Google Cloud lab. Install and use Cloud Tools for PowerShell.",
+      "summary": "Google Codelabs – Install and use Cloud Tools for PowerShell is a practical lab with steps such as “Run Google Cloud cmdlets within PowerShell” and “Create and Manage Google Compute Engine instances”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Introduction to Cloud Bigtable",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-bigtable-intro-java",
+      "description": "Guided Google Cloud lab. Introduction to Cloud Bigtable.",
+      "summary": "Google Codelabs – Introduction to Cloud Bigtable is a practical lab with steps such as “Create instance, table, and family” and “Monitor the import”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Local Development with Cloud Functions for Node.js using Visual Studio Code",
+      "url": "https://codelabs.developers.google.com/codelabs/local-development-with-cloud-functions",
+      "description": "Guided Google Cloud lab. Local Development with Cloud Functions for Node.js using Visual Studio Code.",
+      "summary": "Google Codelabs – Local Development with Cloud Functions for Node.js using Visual Studio Code is a practical lab with steps such as “Create and test a HTTP Cloud Function locally” and “Deploy a HTTP Function from your local machine to Google Cloud”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Messaging with Spring Integration and Google Cloud Pub/Sub",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spring-cloud-gcp-pubsub-integration",
+      "description": "Guided Google Cloud lab. Messaging with Spring Integration and Google Cloud Pub/Sub.",
+      "summary": "Google Codelabs – Messaging with Spring Integration and Google Cloud Pub/Sub is a practical lab with steps such as “Provision Pub/Sub resources” and “Initialize Spring Boot Applications”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Migrate from App Engine Blobstore to Cloud Storage (Module 16)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-16-cloudstorage",
+      "description": "Guided Google Cloud lab. Migrate from App Engine Blobstore to Cloud Storage (Module 16).",
+      "summary": "Google Codelabs – Migrate from App Engine Blobstore to Cloud Storage (Module 16) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration files”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Migrate from App Engine Memcache to Cloud Memorystore (Module 13)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-13-memorystore",
+      "description": "Guided Google Cloud lab. Migrate from App Engine Memcache to Cloud Memorystore (Module 13).",
+      "summary": "Google Codelabs – Migrate from App Engine Memcache to Cloud Memorystore (Module 13) is a practical lab with steps such as “(Re)Deploy Module 12 app” and “Set up caching services”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Migrate from App Engine Task Queue pull tasks to Cloud Pub/Sub (Module 19)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-19-pubsub",
+      "description": "Guided Google Cloud lab. Migrate from App Engine Task Queue pull tasks to Cloud Pub/Sub (Module 19).",
+      "summary": "Google Codelabs – Migrate from App Engine Task Queue pull tasks to Cloud Pub/Sub (Module 19) is a practical lab with steps such as “(Re)Deploy and validate baseline app” and “Create Pub/Sub resources”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Migrate from App Engine Task Queue Push Tasks to Cloud Tasks (Module 8)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-8-cloudtasks",
+      "description": "Guided Google Cloud lab. Migrate from App Engine Task Queue Push Tasks to Cloud Tasks (Module 8).",
+      "summary": "Google Codelabs – Migrate from App Engine Task Queue Push Tasks to Cloud Tasks (Module 8) is a practical lab with steps such as “(Re)Deploy and validate baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Migrate from App Engine Users service to Cloud Identity Platform (Module 21)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-21-idenplat",
+      "description": "Guided Google Cloud lab. Migrate from App Engine Users service to Cloud Identity Platform (Module 21).",
+      "summary": "Google Codelabs – Migrate from App Engine Users service to Cloud Identity Platform (Module 21) is a practical lab with steps such as “(Re)Deploy and validate baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Module 11: Migrating from Google App Engine to Cloud Functions",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-11-functions",
+      "description": "Guided Google Cloud lab. Module 11: Migrating from Google App Engine to Cloud Functions.",
+      "summary": "Google Codelabs – Module 11: Migrating from Google App Engine to Cloud Functions is a practical lab with steps such as “(Re)Deploy baseline app” and “Remove configuration files”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Module 1: Migrate from App Engine webapp2 to Flask",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-1-flask",
+      "description": "Guided Google Cloud lab. Module 1: Migrate from App Engine webapp2 to Flask.",
+      "summary": "Google Codelabs – Module 1: Migrate from App Engine webapp2 to Flask is a practical lab with steps such as “Create requirements.txt” and “Create appengine_config.py”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Module 2: Migrate from App Engine ndb to Cloud NDB",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-gae-python-migrate-2-cloudndb",
+      "description": "Guided Google Cloud lab. Module 2: Migrate from App Engine ndb to Cloud NDB.",
+      "summary": "Google Codelabs – Module 2: Migrate from App Engine ndb to Cloud NDB is a practical lab with steps such as “(Re)Deploy Module 1 app” and “Update configuration files (add Cloud NDB library)”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Provisioning and Using a Managed Hadoop/Spark Cluster with Cloud Dataproc (Command Line)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-dataproc-gcloud",
+      "description": "Guided Google Cloud lab. Provisioning and Using a Managed Hadoop/Spark Cluster with Cloud Dataproc (Command Line).",
+      "summary": "Google Codelabs – Provisioning and Using a Managed Hadoop/Spark Cluster with Cloud Dataproc (Command Line) is a practical lab with steps such as “Create a Cloud Dataproc cluster” and “List Jobs and Reconnect”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Route Datadog monitoring alerts to Google Cloud with Eventarc (Part 1)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-route-datadog-eventarc-part-one",
+      "description": "Guided Google Cloud lab. Route Datadog monitoring alerts to Google Cloud with Eventarc (Part 1).",
+      "summary": "Google Codelabs – Route Datadog monitoring alerts to Google Cloud with Eventarc (Part 1) is a practical lab with steps such as “Set up gcloud” and “Create a channel”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Route Datadog monitoring alerts to Google Cloud with Eventarc (Part 2)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-route-datadog-eventarc-part-two",
+      "description": "Guided Google Cloud lab. Route Datadog monitoring alerts to Google Cloud with Eventarc (Part 2).",
+      "summary": "Google Codelabs – Route Datadog monitoring alerts to Google Cloud with Eventarc (Part 2) is a practical lab with steps such as “Set up gcloud” and “Create a service account”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Run a big data text processing pipeline in Cloud Dataflow",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-dataflow-starter",
+      "description": "Guided Google Cloud lab. Run a big data text processing pipeline in Cloud Dataflow.",
+      "summary": "Google Codelabs – Run a big data text processing pipeline in Cloud Dataflow is a practical lab with steps such as “Create a new Cloud Storage bucket” and “Create a Maven project”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Spring Boot application with Cloud Spanner",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-spring-spanner",
+      "description": "Guided Google Cloud lab. Spring Boot application with Cloud Spanner.",
+      "summary": "Google Codelabs – Spring Boot application with Cloud Spanner is a practical lab with steps such as “Initialize Cloud Spanner” and “Create the Entities”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Training and hyperparameter tuning a PyTorch model on Cloud AI Platform",
+      "url": "https://codelabs.developers.google.com/codelabs/training-tuning-caip",
+      "description": "Guided Google Cloud lab. Training and hyperparameter tuning a PyTorch model on Cloud AI Platform.",
+      "summary": "Google Codelabs – Training and hyperparameter tuning a PyTorch model on Cloud AI Platform is a practical lab with steps such as “Create an AI Platform Notebooks instance” and “Create a package for the training job”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Use Stackdriver Logging and Stackdriver Trace for Cloud Functions",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-function-logs-traces",
+      "description": "Guided Google Cloud lab. Use Stackdriver Logging and Stackdriver Trace for Cloud Functions.",
+      "summary": "Google Codelabs – Use Stackdriver Logging and Stackdriver Trace for Cloud Functions is a practical lab with steps such as “Deploy a simple Cloud Function” and “Test the Cloud Function and send traffic using a load generator”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Using Notebooks with Google Cloud Dataflow",
+      "url": "https://codelabs.developers.google.com/codelabs/dataflow-notebooks-streamingwordcount",
+      "description": "Guided Google Cloud lab. Using Notebooks with Google Cloud Dataflow.",
+      "summary": "Google Codelabs – Using Notebooks with Google Cloud Dataflow is a practical lab with steps such as “What you will run as part of this” and “Getting set up”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
     }
   ]
 }

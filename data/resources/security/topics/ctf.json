@@ -277,6 +277,48 @@
       "description": "Online penetration testing practice environment with various vulnerable scenarios.",
       "summary": "Pentest Ground provides a free playground of deliberately vulnerable web applications and network services for education and scanner benchmarking. Learners can select an environment, examine its technologies and listed weaknesses, and compare how tools detect issues. It is intended for security students and practitioners practicing assessment methods in contained systems, as well as teams evaluating vulnerability scanners.",
       "price": "free"
+    },
+    {
+      "name": "Digital Corpora Scenarios",
+      "url": "https://digitalcorpora.org/corpora/scenarios/",
+      "description": "Practice finding evidence in prepared digital forensic scenarios.",
+      "summary": "Use Digital Corpora Scenarios to practice finding evidence in prepared digital forensic scenarios. Use the mock cases and accompanying disk images or data to practice building timelines and documenting which artifacts support a finding.",
+      "price": "free"
+    },
+    {
+      "name": "LetsDefend Challenge Library",
+      "url": "https://app.letsdefend.io/challenge",
+      "description": "Solve digital evidence puzzles and defensive investigation scenarios.",
+      "summary": "Use LetsDefend Challenge Library to solve digital evidence puzzles and defensive investigation scenarios. Use prepared logs or case artifacts to identify and explain relevant events in an isolated exercise environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "Belkasoft CTF Archive",
+      "url": "https://belkasoft.com/ctf",
+      "description": "Find digital forensic practice and competition scenarios.",
+      "summary": "Use Belkasoft CTF Archive to find digital forensic practice and competition scenarios. Use fictional investigations to practice extracting relevant artifacts, reconstructing what happened and documenting your evidence.",
+      "price": "free"
+    },
+    {
+      "name": "Digital Crime Scene Challenge",
+      "url": "https://github.com/dod-cyber-crime-center/Digital-Crime-Scene-Challenge",
+      "description": "Investigate evidence in a forensic challenge with investigating prepared digital evidence from a fictional case.",
+      "summary": "Digital Crime Scene Challenge provides learning material on investigating prepared digital evidence from a fictional case. Begin with the case description and supplied artifacts, then record which pieces of evidence support your conclusion.",
+      "price": "free"
+    },
+    {
+      "name": "Northwest Missouri State Network Forensics Challenge",
+      "url": "https://github.com/tsytsykvitaliy/digital-forensics-network-forensics-challenge",
+      "description": "Investigate evidence in a forensic challenge with analyzing a provided packet capture for a forensic case.",
+      "summary": "Northwest Missouri State Network Forensics Challenge provides learning material on analyzing a provided packet capture for a forensic case. Begin with the case description and supplied artifacts, then record which pieces of evidence support your conclusion.",
+      "price": "free"
+    },
+    {
+      "name": "Watchlist Digital Forensics CTF",
+      "url": "https://github.com/WatchlistCTF/Watchlist-CTF",
+      "description": "Investigate evidence in a forensic challenge with investigating evidence within a fictional challenge.",
+      "summary": "Watchlist Digital Forensics CTF provides learning material on investigating evidence within a fictional challenge. Begin with the case description and supplied artifacts, then record which pieces of evidence support your conclusion.",
+      "price": "free"
     }
   ]
 }

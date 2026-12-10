@@ -138,6 +138,300 @@
       "description": "A hands-on learning path covering networking, routing, switching, IPv6, wireless, and security fundamentals.",
       "summary": "The CCNA path combines networking lessons with practice across addressing, switching, routing, wireless, and security topics. Learners progress through a structured sequence and use hands-on activities to apply configuration concepts. Introductory material is available free, with additional paid options.",
       "price": "freemium"
+    },
+    {
+      "name": "zNetLaB Network Simulator Labs",
+      "url": "https://znetlab.com/",
+      "description": "Practice networking in a browser simulator.",
+      "summary": "Use zNetLaB Network Simulator Labs to practice networking in a browser simulator. Use guided labs to connect devices, configure their addressing or routing, and inspect whether simulated traffic reaches its destination.",
+      "price": "free"
+    },
+    {
+      "name": "Mininet-IPLab",
+      "url": "https://mininet-iplab.github.io/",
+      "description": "Emulate IP networks in practical exercises.",
+      "summary": "Use Mininet-IPLab to emulate IP networks in practical exercises. Run Linux-based network topologies, inspect packets and examine how routing and transport behavior change across the experiments.",
+      "price": "free"
+    },
+    {
+      "name": "Mininet Teaching and Learning",
+      "url": "https://github.com/mininet/mininet/wiki/Teaching-and-Learning-with-Mininet",
+      "description": "Find reproducible networking experiments for Mininet.",
+      "summary": "Use Mininet Teaching and Learning to find reproducible networking experiments for Mininet. Use the linked teaching exercises to create network topologies and observe traffic behavior without requiring physical networking equipment.",
+      "price": "free"
+    },
+    {
+      "name": "OMNeT++ INET Tutorials",
+      "url": "https://inet.omnetpp.org/docs/tutorials/index.html",
+      "description": "Simulate network protocols with guided experiments.",
+      "summary": "Use OMNeT++ INET Tutorials to simulate network protocols with guided experiments. Run tutorial scenarios that model wired or wireless traffic and modify parameters to see how the resulting behavior changes.",
+      "price": "free"
+    },
+    {
+      "name": "University of South Carolina Cybertraining Material",
+      "url": "https://research.cec.sc.edu/cyberinfra/cybertraining",
+      "description": "Complete written networking simulation labs.",
+      "summary": "Use University of South Carolina Cybertraining Material to complete written networking simulation labs. Browse hands-on lab sets covering Mininet, routing and cyberinfrastructure, then follow a workbook to build and inspect an experimental network.",
+      "price": "free"
+    },
+    {
+      "name": "Netverdict Labs",
+      "url": "https://netverdict.io/labs",
+      "description": "Practice routing and switching through virtual labs.",
+      "summary": "Use Netverdict Labs to practice routing and switching through virtual labs. Select a lab spanning networking topics such as OSPF, BGP or VLANs and use its scenario to configure and verify a topology.",
+      "price": "free"
+    },
+    {
+      "name": "PacketMentor Labs",
+      "url": "https://packetmentor.com/labs/",
+      "description": "Configure network topologies with downloadable simulation labs.",
+      "summary": "Use PacketMentor Labs to configure network topologies with downloadable simulation labs. Use the supplied Packet Tracer or CML scenarios to practice switching, routing and verification against explicit goals.",
+      "price": "free"
+    },
+    {
+      "name": "IPMininet Examples",
+      "url": "https://ipmininet.readthedocs.io/en/latest/examples.html",
+      "description": "Run repeatable emulated IP networking experiments.",
+      "summary": "Use IPMininet Examples to run repeatable emulated IP networking experiments. Try the supplied small topologies and change addressing or routes to see how packets move through the emulated network.",
+      "price": "free"
+    },
+    {
+      "name": "inet Routing Tutorial",
+      "url": "https://inet.omnetpp.org/docs/tutorials/ospf/doc/index.html",
+      "description": "Experiment with OSPF routing in an INET simulation.",
+      "summary": "Use inet Routing Tutorial to experiment with OSPF routing in an INET simulation. Run the tutorial simulations and inspect neighbor relationships, route selection and how the network reacts to topology changes.",
+      "price": "free"
+    },
+    {
+      "name": "Netlab BGP Routing Policy Labs",
+      "url": "https://bgplabs.net/policy/",
+      "description": "Practice path selection and BGP policy in a virtual network.",
+      "summary": "Use Netlab BGP Routing Policy Labs to practice path selection and BGP policy in a virtual network. Use the policy scenarios to compare how routing decisions change when route attributes or filters are modified.",
+      "price": "free"
+    },
+    {
+      "name": "Wireless Network Simulation in INET",
+      "url": "https://inet.omnetpp.org/docs/tutorials/wireless/doc/index.html",
+      "description": "Run a staged wireless-network simulation.",
+      "summary": "Use Wireless Network Simulation in INET to run a staged wireless-network simulation. Start with a small topology and follow the experiments to observe changing connectivity, traffic and communication behavior.",
+      "price": "free"
+    },
+    {
+      "name": "ns-3 TCP Simulation Examples",
+      "url": "https://www.nsnam.org/docs/models/html/tcp.html",
+      "description": "Run alternate TCP congestion-control scenarios in ns-3.",
+      "summary": "Use ns-3 TCP Simulation Examples to run alternate TCP congestion-control scenarios in ns-3. Use the examples to compare simulated flow behavior under different congestion control and network conditions.",
+      "price": "free"
+    },
+    {
+      "name": "Kathará Lab Repository",
+      "url": "https://github.com/KatharaFramework/Kathara-Labs",
+      "description": "Reproduce IP networking experiments in containers.",
+      "summary": "Use Kathará Lab Repository to reproduce IP networking experiments in containers. Launch the example topologies and compare how routing and application behavior change when you modify the configurations.",
+      "price": "free"
+    },
+    {
+      "name": "Cisco DevNet CML Sandbox",
+      "url": "https://developer.cisco.com/modeling-labs/",
+      "description": "Use Cisco virtual lab guides to practice network simulation.",
+      "summary": "Use Cisco DevNet CML Sandbox to use Cisco virtual lab guides to practice network simulation. Find the lab material and work through creating and running topologies to test device configuration in an isolated environment.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Configure Azure Virtual Network peering",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-vnet-peering/",
+      "description": "Hands-on Microsoft Learn module. Configure Azure Virtual Network peering.",
+      "summary": "Microsoft Learn – Configure Azure Virtual Network peering is a 38-minute intermediate module. Study its steps, then use the exercise to implement Intersite Connectivity and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Troubleshoot routing, traffic control and load balancing in Microsoft Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-routing-traffic-control-load-balancing/",
+      "description": "Hands-on Microsoft Learn module. Troubleshoot routing, traffic control and load balancing in Microsoft Azure.",
+      "summary": "Microsoft Learn – Troubleshoot routing, traffic control and load balancing in Microsoft Azure is a 38-minute intermediate module. Study its steps, then use the exercise to troubleshoot routing, traffic control and load balancing issues and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Filter network traffic with a network security group using the Azure portal",
+      "url": "https://learn.microsoft.com/en-us/training/modules/filter-network-traffic-network-security-group-using-azure-portal/",
+      "description": "Hands-on Microsoft Learn module. Filter network traffic with a network security group using the Azure portal.",
+      "summary": "Microsoft Learn – Filter network traffic with a network security group using the Azure portal is a 97-minute intermediate module. Study its steps, then use the exercise to create a virtual network infrastructure and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Host your domain on Azure DNS",
+      "url": "https://learn.microsoft.com/en-us/training/modules/host-domain-azure-dns/",
+      "description": "Hands-on Microsoft Learn module. Host your domain on Azure DNS.",
+      "summary": "Microsoft Learn – Host your domain on Azure DNS is a 43-minute beginner module. Apply the lesson to create a DNS zone and an A record by using Azure DNS in the guided exercise.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Design and implement network monitoring",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-network-monitoring/",
+      "description": "Hands-on Microsoft Learn module. Design and implement network monitoring.",
+      "summary": "Microsoft Learn – Design and implement network monitoring is a 28-minute intermediate module. Apply the lesson to monitor a load balancer resource using Azure monitor in the guided exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Troubleshoot VPN gateways in Microsoft Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-vpn-gateways/",
+      "description": "Hands-on Microsoft Learn module. Troubleshoot VPN gateways in Microsoft Azure.",
+      "summary": "Microsoft Learn – Troubleshoot VPN gateways in Microsoft Azure is a 47-minute intermediate module. Study its steps, then use the exercise to troubleshoot site-to-site VPN gateway connectivity and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Troubleshoot network security issues with Microsoft Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-network-security-issues/",
+      "description": "Hands-on Microsoft Learn module. Troubleshoot network security issues with Microsoft Azure.",
+      "summary": "Microsoft Learn – Troubleshoot network security issues with Microsoft Azure is a 59-minute intermediate module. Study its steps, then use the exercise to troubleshoot issue connecting virtual machine scale set and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Design and implement network security",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-network-security-monitoring/",
+      "description": "Hands-on Microsoft Learn module. Design and implement network security.",
+      "summary": "Microsoft Learn – Design and implement network security is a 59-minute intermediate module. Apply the lesson to configure DDoS Protection on a virtual network using the Azure portal in the guided exercise.",
+      "price": "free"
+    },
+    {
+      "name": "EVE-NG Labs",
+      "url": "https://github.com/hegdepavankumar/eve-ng-labs",
+      "description": "Work through a network lab with networking scenarios that run in a virtual lab environment.",
+      "summary": "EVE-NG Labs provides learning material on networking scenarios that run in a virtual lab environment. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "TCP Lab",
+      "url": "https://github.com/huangruiteng/TCP-Lab",
+      "description": "Work through a network lab with network experiments that let learners inspect TCP behavior.",
+      "summary": "TCP Lab provides learning material on network experiments that let learners inspect TCP behavior. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Network Fundamentals Lab Collection",
+      "url": "https://github.com/gnu-gnu/network-fundamentals-lab",
+      "description": "Work through a network lab with fundamental configuration and connectivity exercises.",
+      "summary": "Network Fundamentals Lab Collection provides learning material on fundamental configuration and connectivity exercises. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Free5G Labs",
+      "url": "https://github.com/free5gc/free5GLabs",
+      "description": "Work through a network lab with practical network experiments involving mobile core infrastructure.",
+      "summary": "Free5G Labs provides learning material on practical network experiments involving mobile core infrastructure. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Network Labs",
+      "url": "https://github.com/korvus81/k8s-net-labs",
+      "description": "Work through a network lab with container network connectivity and routing practice.",
+      "summary": "Kubernetes Network Labs provides learning material on container network connectivity and routing practice. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Container Network Lab Examples",
+      "url": "https://github.com/srl-labs/netbox-nrx-clab",
+      "description": "Work through a network lab with working topology examples for network exercises.",
+      "summary": "Container Network Lab Examples provides learning material on working topology examples for network exercises. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "Network Engineering Labs for CCNA 2026",
+      "url": "https://github.com/TushanDorsey/Network-Engineering-Labs-CCNA-2026",
+      "description": "Work through a network lab with hands-on networking scenarios organized around Cisco topics.",
+      "summary": "Network Engineering Labs for CCNA 2026 provides learning material on hands-on networking scenarios organized around Cisco topics. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "CCNA Course Lab Set",
+      "url": "https://github.com/ntk148v/ccna-course-lab",
+      "description": "Work through a network lab with hands-on Cisco networking curriculum exercises.",
+      "summary": "CCNA Course Lab Set provides learning material on hands-on Cisco networking curriculum exercises. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "NetLab Archive",
+      "url": "https://github.com/Mr-MRF-Dev/NetLab-Archive",
+      "description": "Work through a network lab with written network assignments and sample topologies.",
+      "summary": "NetLab Archive provides learning material on written network assignments and sample topologies. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Workshop – [WEB201] Improve Your Architecture with Amazon CloudFront",
+      "url": "https://catalog.workshops.aws/workshops/4557215e-2a5c-4522-a69b-8d058aba088c",
+      "description": "Hands-on AWS workshop using Amazon CloudFront.",
+      "summary": "AWS Workshop – [WEB201] Improve Your Architecture with Amazon CloudFront is a guided lab using Amazon CloudFront. Work through “CloudFront Basic Configuration” and then use “Create a CloudFront Distribution” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Approaches to layered security on Amazon VPC",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/04e6e6c8-c19b-40f9-8cc7-945669ca86b4",
+      "description": "Hands-on AWS workshop using Amazon Route 53 and Amazon Virtual Private Cloud (Amazon VPC).",
+      "summary": "AWS Workshop – Approaches to layered security on Amazon VPC is a guided lab using Amazon Route 53 and Amazon Virtual Private Cloud (Amazon VPC). Work through “Intro Task: Managing VPC access controls at scale” and then use “Lab A2: Implementing a DNS firewall” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Direct Connect & Hybrid DNS Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/5a1ba4bb-e16a-4e40-9fdb-6c1925e73a73",
+      "description": "Hands-on AWS workshop using Amazon Route 53 and AWS Direct Connect.",
+      "summary": "AWS Direct Connect & Hybrid DNS Workshop is a guided lab using Amazon Route 53 and AWS Direct Connect. Work through “Provision Direct Connect Connectivity” and then use “Create Direct Connect Gateway” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Direct Connect Resiliency Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/6bce0ae3-2ab1-4541-b014-2647b429b710",
+      "description": "Hands-on AWS workshop using AWS Direct Connect.",
+      "summary": "AWS Direct Connect Resiliency Workshop is a guided lab using AWS Direct Connect. Work through “Create and associate Direct Connect Gateway” and then use “Order Connections” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Gateway Load Balancer Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/ae291640-10fe-4c0b-982f-9b9a61dbad26",
+      "description": "Hands-on AWS workshop using Amazon Virtual Private Cloud (Amazon VPC) and AWS Transit Gateway.",
+      "summary": "AWS Gateway Load Balancer Workshop is a guided lab using Amazon Virtual Private Cloud (Amazon VPC) and AWS Transit Gateway. Work through “Deploying Infrastructure” and then use “CloudFormation Deployment” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Networking Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/e4953d7d-f92f-4521-89a5-0002765de750",
+      "description": "Hands-on AWS workshop using Amazon Virtual Private Cloud (Amazon VPC) and AWS Site-to-Site VPN.",
+      "summary": "AWS Networking Workshop is a guided lab using Amazon Virtual Private Cloud (Amazon VPC) and AWS Site-to-Site VPN. Work through “Internet Connectivity” and then use “Test Connectivity” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Securing AWS Network Traffic: Network Firewall & DNS Firewall Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/cbfa9f18-1175-4916-b7e7-e33dbbca9f9d",
+      "description": "Hands-on AWS workshop using AWS Network Firewall and Amazon Route 53.",
+      "summary": "AWS Workshop – Securing AWS Network Traffic: Network Firewall & DNS Firewall Workshop is a guided lab using AWS Network Firewall and Amazon Route 53. Work through “Amazon Route 53 Resolver DNS Firewall” and then use “How Route 53 Resolver DNS Firewall Evaluates Traffic” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Securing your network perimeter through observability",
+      "url": "https://catalog.workshops.aws/workshops/ed8e8b88-c88c-4bdb-adbf-7c61bae45eb4",
+      "description": "Hands-on AWS workshop using Amazon CloudWatch and Amazon CloudWatch Logs.",
+      "summary": "AWS Workshop – Securing your network perimeter through observability is a guided lab using Amazon CloudWatch and Amazon CloudWatch Logs. Work through “Problem Analysis” and then use “Implementation” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Building Intra-VPC IPv6-to-IPv4 Connectivity with Private NAT64 and DNS64",
+      "url": "https://codelabs.developers.google.com/codelabs/private-nat64",
+      "description": "Guided Google Cloud lab. Building Intra-VPC IPv6-to-IPv4 Connectivity with Private NAT64 and DNS64.",
+      "summary": "Google Codelabs – Building Intra-VPC IPv6-to-IPv4 Connectivity with Private NAT64 and DNS64 is a practical lab with steps such as “Create VPC Network and Subnets” and “Create the Custom VPC Network”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Private Service Connect for Google APIs",
+      "url": "https://codelabs.developers.google.com/codelabs/cloudnet-psc",
+      "description": "Guided Google Cloud lab. Private Service Connect for Google APIs.",
+      "summary": "Google Codelabs – Private Service Connect for Google APIs is a practical lab with steps such as “Private service connect use cases” and “Create VPC network”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – VPC Service Controls Basic Tutorial I",
+      "url": "https://codelabs.developers.google.com/codelabs/vpc-sc-beginnerlab-1",
+      "description": "Guided Google Cloud lab. VPC Service Controls Basic Tutorial I.",
+      "summary": "Google Codelabs – VPC Service Controls Basic Tutorial I is a practical lab with steps such as “Create a Perimeter” and “Test results”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
     }
   ]
 }

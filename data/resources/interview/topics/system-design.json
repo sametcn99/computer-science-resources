@@ -238,6 +238,412 @@
       "description": "A catalog of patterns used to build and operate distributed systems.",
       "summary": "This evolving collection describes recurring design solutions for distributed systems, including replication, logs, leases, and consistency. Each entry explains the problem a pattern addresses and its tradeoffs, giving readers concrete concepts to apply when designing or reviewing service architectures.",
       "price": "free"
+    },
+    {
+      "name": "Team SystemDesign Case Studies",
+      "url": "https://teamsystemdesign.com/",
+      "description": "Study architectures with full interview case studies.",
+      "summary": "Use Team SystemDesign Case Studies to study architectures with full interview case studies. Read a case study from requirements to a design and use the diagrams to trace how requests or data move through the proposed system.",
+      "price": "freemium"
+    },
+    {
+      "name": "Mobile Design Rounds",
+      "url": "https://mobiledesignrounds.com/",
+      "description": "Prepare for mobile architecture interview rounds.",
+      "summary": "Use Mobile Design Rounds to prepare for mobile architecture interview rounds. Use cases involving offline-first behavior and mobile features to practice trade-offs around synchronization, retries and device resources.",
+      "price": "freemium"
+    },
+    {
+      "name": "Devscape Architecture Practice",
+      "url": "https://devscape.in/",
+      "description": "Draw and review system designs from interview prompts.",
+      "summary": "Use Devscape Architecture Practice to draw and review system designs from interview prompts. Pick a problem, sketch the architecture and explain constraints such as availability, data ownership and scaling before reading the review.",
+      "price": "freemium"
+    },
+    {
+      "name": "SysGeeks System Design Practice",
+      "url": "https://www.sysgeeks.com/",
+      "description": "Work through system design cases and mock rounds.",
+      "summary": "Use SysGeeks System Design Practice to work through system design cases and mock rounds. Choose a scenario with a written solution and practice discussing its requirements, architecture and trade-offs within a time limit.",
+      "price": "free"
+    },
+    {
+      "name": "ArchiDepth Practice",
+      "url": "https://archidepth.io/practice",
+      "description": "Solve architecture and object-design interview problems.",
+      "summary": "Use ArchiDepth Practice to solve architecture and object-design interview problems. Work through high-level or low-level design prompts and compare your design against explicit constraints such as load, reliability and maintainability.",
+      "price": "freemium"
+    },
+    {
+      "name": "Revibe System Design Practice",
+      "url": "https://app.revibe.codes/practice",
+      "description": "Study interview designs alongside real open-source implementations.",
+      "summary": "Use Revibe System Design Practice to study interview designs alongside real open-source implementations. Attempt a design question and compare your approach with the architecture and mechanisms used by an actual project.",
+      "price": "free"
+    },
+    {
+      "name": "Architecture Katas",
+      "url": "https://www.architecturalkatas.com/",
+      "description": "Practice architecture decisions with open-ended scenarios.",
+      "summary": "Use Architecture Katas to practice architecture decisions with open-ended scenarios. Read a scenario with business and technical requirements, sketch a design and explain trade-offs to other learners as a group exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Example Scenarios",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/browse/",
+      "description": "Compare applied system architectures by use case.",
+      "summary": "Use Azure Architecture Example Scenarios to compare applied system architectures by use case. Browse architecture scenarios by technology and workload, then trace data flows, dependencies and design decisions through the examples.",
+      "price": "free"
+    },
+    {
+      "name": "Google Cloud Architecture Framework",
+      "url": "https://docs.cloud.google.com/architecture/framework",
+      "description": "Evaluate distributed designs against cloud architecture principles.",
+      "summary": "Use Google Cloud Architecture Framework to evaluate distributed designs against cloud architecture principles. Use the framework to work through operational, reliability and cost considerations and compare the choices in your own designs with its guidance.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Cloud Design Patterns",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
+      "description": "Compare reusable patterns for distributed systems.",
+      "summary": "Use Microsoft Cloud Design Patterns to compare reusable patterns for distributed systems. Read the problem and trade-offs for patterns involving service communication, reliability or data, then decide when each one fits a design.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Builders Library",
+      "url": "https://builder.aws.com/learn/topics/builders-library",
+      "description": "Study engineering decisions for large distributed architectures.",
+      "summary": "Use AWS Builders Library to study engineering decisions for large distributed architectures. Read firsthand explanations of failure handling, deployment and service operation, then apply the lessons to a design review or interview discussion.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler's Patterns of Enterprise Application Architecture",
+      "url": "https://martinfowler.com/eaaCatalog/",
+      "description": "Compare architectural patterns for application structure.",
+      "summary": "Use Martin Fowler's Patterns of Enterprise Application Architecture to compare architectural patterns for application structure. Use the catalog to evaluate patterns for data access, domain logic and web presentation, and consider how each choice changes an application design.",
+      "price": "free"
+    },
+    {
+      "name": "Gregor Hohpe's Enterprise Integration Patterns",
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/",
+      "description": "Compare system design alternatives for messaging and integration.",
+      "summary": "Use Gregor Hohpe's Enterprise Integration Patterns to compare system design alternatives for messaging and integration. Choose a messaging requirement and evaluate which routing, delivery or transformation pattern fits it, using the examples as a reference.",
+      "price": "free"
+    },
+    {
+      "name": "Architecture Decision Records Examples",
+      "url": "https://adr.github.io/",
+      "description": "Practice recording design decisions and their alternatives.",
+      "summary": "Use Architecture Decision Records Examples to practice recording design decisions and their alternatives. Compare decision record examples, then write one for a design choice and document its context, intended consequences and trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture Styles",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/",
+      "description": "Compare architectural styles for cloud applications.",
+      "summary": "Use Azure Architecture Styles to compare architectural styles for cloud applications. Identify the requirements and data flow of a system, then use the documented styles to compare operational consequences and design trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "AWS SaaS Lens",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html",
+      "description": "Evaluate software-as-a-service architecture decisions.",
+      "summary": "Use AWS SaaS Lens to evaluate software-as-a-service architecture decisions. Use the lens to reason about tenant isolation, management and shared services, and apply the design questions to your own system sketch.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Serverless Applications Lens",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html",
+      "description": "Review architecture decisions for serverless services.",
+      "summary": "Use AWS Serverless Applications Lens to review architecture decisions for serverless services. Use the scenarios and review questions to reason about event sources, load, retries and the operating characteristics of serverless designs.",
+      "price": "free"
+    },
+    {
+      "name": "System Design Interview Case Collection",
+      "url": "https://github.com/checkcheckzz/system-design-interview",
+      "description": "Practice system design reasoning with technical interview prompts and written system designs.",
+      "summary": "System Design Interview Case Collection provides learning material on technical interview prompts and written system designs. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Frontend System Design Study Guide",
+      "url": "https://github.com/greatfrontend/awesome-front-end-system-design",
+      "description": "Practice system design reasoning with front-end system design concepts and practice resources.",
+      "summary": "Frontend System Design Study Guide provides learning material on front-end system design concepts and practice resources. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Low-Level Design Primer",
+      "url": "https://github.com/prasadgujar/low-level-design-primer",
+      "description": "Practice system design reasoning with object design, interfaces and implementation exercises.",
+      "summary": "Low-Level Design Primer provides learning material on object design, interfaces and implementation exercises. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Mobile System Design Framework",
+      "url": "https://github.com/weeeBox/mobile-system-design",
+      "description": "Practice system design reasoning with mobile design interview questions and trade-offs.",
+      "summary": "Mobile System Design Framework provides learning material on mobile design interview questions and trade-offs. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "System Design and Architecture Lessons",
+      "url": "https://github.com/puncsky/system-design-and-architecture",
+      "description": "Practice system design reasoning with architecture trade-offs and written case studies.",
+      "summary": "System Design and Architecture Lessons provides learning material on architecture trade-offs and written case studies. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Low-Level Design Examples",
+      "url": "https://github.com/sbvkrishna/low-level-design",
+      "description": "Practice system design reasoning with class design, responsibilities and state transitions.",
+      "summary": "Low-Level Design Examples provides learning material on class design, responsibilities and state transitions. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Google SRE Interview Handbook",
+      "url": "https://github.com/AceInterviews/google-sre-interview-handbook",
+      "description": "Practice system design reasoning with design and operational questions for reliability engineering.",
+      "summary": "Google SRE Interview Handbook provides learning material on design and operational questions for reliability engineering. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Sysops Squad Architecture Kata",
+      "url": "https://github.com/team7katas/sysopsquad",
+      "description": "Practice system design reasoning with architecture decisions in a written project scenario.",
+      "summary": "Sysops Squad Architecture Kata provides learning material on architecture decisions in a written project scenario. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Farmacy Food Architecture Kata",
+      "url": "https://github.com/miyagis-forests/farmacy-food-kata",
+      "description": "Practice system design reasoning with an architecture brief with trade-offs for a business system.",
+      "summary": "Farmacy Food Architecture Kata provides learning material on an architecture brief with trade-offs for a business system. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Architecture Katas Exercise Archive",
+      "url": "https://github.com/icedhacker/architecture-katas",
+      "description": "Practice system design reasoning with practice architecture from written scenarios.",
+      "summary": "Architecture Katas Exercise Archive provides learning material on practice architecture from written scenarios. Use a worked example or scenario to identify requirements, make a design choice and discuss its operational trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Ambassador",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/ambassador",
+      "description": "Explore architecture decisions for offloading network communication to an intermediary that accompanies a service.",
+      "summary": "Azure Architecture – Ambassador explains a design approach for offloading network communication to an intermediary that accompanies a service. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Anti-Corruption Layer",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer",
+      "description": "Explore architecture decisions for isolating a domain model from legacy APIs and data structures.",
+      "summary": "Azure Architecture – Anti-Corruption Layer explains a design approach for isolating a domain model from legacy APIs and data structures. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Backends for Frontends",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
+      "description": "Explore architecture decisions for tailoring service interfaces to the needs of different clients.",
+      "summary": "Azure Architecture – Backends for Frontends explains a design approach for tailoring service interfaces to the needs of different clients. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Cache-Aside",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "description": "Explore architecture decisions for loading and invalidating cached data alongside the backing store.",
+      "summary": "Azure Architecture – Cache-Aside explains a design approach for loading and invalidating cached data alongside the backing store. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Choreography",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography",
+      "description": "Explore architecture decisions for coordinating services by reacting to events instead of calling a central coordinator.",
+      "summary": "Azure Architecture – Choreography explains a design approach for coordinating services by reacting to events instead of calling a central coordinator. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Circuit Breaker",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      "description": "Explore architecture decisions for limiting repeated requests to a dependency that is failing.",
+      "summary": "Azure Architecture – Circuit Breaker explains a design approach for limiting repeated requests to a dependency that is failing. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Claim Check",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check",
+      "description": "Explore architecture decisions for moving large payloads out of messages while preserving a reference to their data.",
+      "summary": "Azure Architecture – Claim Check explains a design approach for moving large payloads out of messages while preserving a reference to their data. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Competing Consumers",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
+      "description": "Explore architecture decisions for distributing queued work across independently scaled workers.",
+      "summary": "Azure Architecture – Competing Consumers explains a design approach for distributing queued work across independently scaled workers. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Deployment Stamps",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp",
+      "description": "Explore architecture decisions for isolating workload groups by running independent copies of a deployment.",
+      "summary": "Azure Architecture – Deployment Stamps explains a design approach for isolating workload groups by running independent copies of a deployment. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Event Sourcing",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
+      "description": "Explore architecture decisions for recording changes as events and reconstructing state from them.",
+      "summary": "Azure Architecture – Event Sourcing explains a design approach for recording changes as events and reconstructing state from them. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – External Configuration Store",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/external-configuration-store",
+      "description": "Explore architecture decisions for managing application configuration separately from the executable software.",
+      "summary": "Azure Architecture – External Configuration Store explains a design approach for managing application configuration separately from the executable software. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Federated Identity",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/federated-identity",
+      "description": "Explore architecture decisions for delegating user authentication to a trusted identity provider.",
+      "summary": "Azure Architecture – Federated Identity explains a design approach for delegating user authentication to a trusted identity provider. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Gatekeeper",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gatekeeper",
+      "description": "Explore architecture decisions for validating incoming requests through a separate boundary component.",
+      "summary": "Azure Architecture – Gatekeeper explains a design approach for validating incoming requests through a separate boundary component. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Gateway Aggregation",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation",
+      "description": "Explore architecture decisions for combining responses from multiple dependencies behind a single API.",
+      "summary": "Azure Architecture – Gateway Aggregation explains a design approach for combining responses from multiple dependencies behind a single API. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Gateway Offloading",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading",
+      "description": "Explore architecture decisions for placing common request-handling work in a shared gateway.",
+      "summary": "Azure Architecture – Gateway Offloading explains a design approach for placing common request-handling work in a shared gateway. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Geode",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes",
+      "description": "Explore architecture decisions for placing regional deployments near users while maintaining consistency across locations.",
+      "summary": "Azure Architecture – Geode explains a design approach for placing regional deployments near users while maintaining consistency across locations. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Health Endpoint Monitoring",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring",
+      "description": "Explore architecture decisions for measuring application availability through purpose-built checks.",
+      "summary": "Azure Architecture – Health Endpoint Monitoring explains a design approach for measuring application availability through purpose-built checks. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Index Table",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/index-table",
+      "description": "Explore architecture decisions for supporting queries on fields other than the primary partition key.",
+      "summary": "Azure Architecture – Index Table explains a design approach for supporting queries on fields other than the primary partition key. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Leader Election",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/leader-election",
+      "description": "Explore architecture decisions for safely choosing a coordinator among multiple running instances.",
+      "summary": "Azure Architecture – Leader Election explains a design approach for safely choosing a coordinator among multiple running instances. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Materialized View",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view",
+      "description": "Explore architecture decisions for precomputing a read representation for expensive queries.",
+      "summary": "Azure Architecture – Materialized View explains a design approach for precomputing a read representation for expensive queries. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Pipes and Filters",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters",
+      "description": "Explore architecture decisions for composing a data processing workflow from independent stages.",
+      "summary": "Azure Architecture – Pipes and Filters explains a design approach for composing a data processing workflow from independent stages. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Priority Queue",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "description": "Explore architecture decisions for processing high-priority work before less urgent messages.",
+      "summary": "Azure Architecture – Priority Queue explains a design approach for processing high-priority work before less urgent messages. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Publisher-Subscriber",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+      "description": "Explore architecture decisions for sending events to independent consumers without direct dependencies.",
+      "summary": "Azure Architecture – Publisher-Subscriber explains a design approach for sending events to independent consumers without direct dependencies. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Queue-Based Load Leveling",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "description": "Explore architecture decisions for using a queue to smooth jumps in incoming request volume.",
+      "summary": "Azure Architecture – Queue-Based Load Leveling explains a design approach for using a queue to smooth jumps in incoming request volume. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Retry",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry",
+      "description": "Explore architecture decisions for recovering from transient failures without repeating work indefinitely.",
+      "summary": "Azure Architecture – Retry explains a design approach for recovering from transient failures without repeating work indefinitely. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Scheduler Agent Supervisor",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor",
+      "description": "Explore architecture decisions for recovering or compensating for incomplete work in a distributed workflow.",
+      "summary": "Azure Architecture – Scheduler Agent Supervisor explains a design approach for recovering or compensating for incomplete work in a distributed workflow. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Sharding",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "description": "Explore architecture decisions for partitioning data across multiple independent storage resources.",
+      "summary": "Azure Architecture – Sharding explains a design approach for partitioning data across multiple independent storage resources. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Sidecar",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar",
+      "description": "Explore architecture decisions for deploying auxiliary functionality beside an application process.",
+      "summary": "Azure Architecture – Sidecar explains a design approach for deploying auxiliary functionality beside an application process. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Static Content Hosting",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting",
+      "description": "Explore architecture decisions for serving assets directly from storage rather than application servers.",
+      "summary": "Azure Architecture – Static Content Hosting explains a design approach for serving assets directly from storage rather than application servers. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Strangler Fig",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
+      "description": "Explore architecture decisions for incrementally migrating a legacy system behind an interface.",
+      "summary": "Azure Architecture – Strangler Fig explains a design approach for incrementally migrating a legacy system behind an interface. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Architecture – Throttling",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling",
+      "description": "Explore architecture decisions for restricting demand on scarce resources when workloads compete.",
+      "summary": "Azure Architecture – Throttling explains a design approach for restricting demand on scarce resources when workloads compete. Use the worked context, trade-offs and applicability guidance to decide when the design fits a distributed system.",
+      "price": "free"
     }
   ]
 }

@@ -340,6 +340,349 @@
       "description": "Practice branching, reviewing changes and collaborating on Git repositories.",
       "summary": "Follow exercises that separate a local workflow from coordination through a remote repository. Learners use contributions and reviews to see why versioning matters when several people work on the same files.",
       "price": "free"
+    },
+    {
+      "name": "The Work Gym Linux Practice",
+      "url": "https://theworkgym.com/linux/",
+      "description": "Practice Linux commands and Bash in checked exercises.",
+      "summary": "Use The Work Gym Linux Practice to practice Linux commands and Bash in checked exercises. Start with terminal operations and work toward troubleshooting scenarios that require interpreting logs, inspecting processes and producing reports.",
+      "price": "free"
+    },
+    {
+      "name": "Interstitium Labs Bash Bootcamp",
+      "url": "https://interstitiumlabs.dev/bootcamps/bash/",
+      "description": "Script in Bash and POSIX shells through guided practice.",
+      "summary": "Use Interstitium Labs Bash Bootcamp to script in Bash and POSIX shells through guided practice. Work through quoting, expansion and pipelines in the lessons, then use terminal exercises to see how those rules affect script behavior.",
+      "price": "free"
+    },
+    {
+      "name": "BashQuest",
+      "url": "https://github.com/hardlygospel/bashquest",
+      "description": "Learn shell commands through terminal game levels.",
+      "summary": "Use BashQuest to learn shell commands through terminal game levels. Play from a shell and solve levels that introduce scripting, Git, files and text pipelines in a sequence of practice tasks.",
+      "price": "free"
+    },
+    {
+      "name": "Misteralva Bash Exercises",
+      "url": "https://github.com/misteralva/Bash",
+      "description": "Write Bash scripts from progressive problem statements.",
+      "summary": "Use Misteralva Bash Exercises to write Bash scripts from progressive problem statements. Attempt tasks on files, shell logic and administration, then compare your script with the commented examples.",
+      "price": "free"
+    },
+    {
+      "name": "Beekeeper Lab Linux Fundamentals",
+      "url": "https://linux.beekeeper-lab.com/",
+      "description": "Learn Linux shell workflows from first principles.",
+      "summary": "Use Beekeeper Lab Linux Fundamentals to learn Linux shell workflows from first principles. Start with files and commands and progress toward scripts, scheduled work and interpreting the state of processes.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism Bash Track",
+      "url": "https://exercism.org/tracks/bash",
+      "description": "Write checked Bash solutions for programming exercises.",
+      "summary": "Use Exercism Bash Track to write checked Bash solutions for programming exercises. Use the track's exercises to practice scripting, inspect test failures and compare different ways to work with input and shell utilities.",
+      "price": "free"
+    },
+    {
+      "name": "Shell Gym – Meet the Linux Shell",
+      "url": "https://labs.iximiuz.com/shell-gyms/meet-the-linux-shell",
+      "description": "Practice command-line operations in an interactive shell.",
+      "summary": "Use Shell Gym – Meet the Linux Shell to practice command-line operations in an interactive shell. Work in the provided terminal and use the exercises to learn how commands, paths and output behave in a running Linux environment.",
+      "price": "freemium"
+    },
+    {
+      "name": "The Linux Camp",
+      "url": "https://thelinuxcamp.com/learn/linux-foundations/orientation/foundations-orientation",
+      "description": "Practice foundational Linux tasks in labs.",
+      "summary": "Use The Linux Camp to practice foundational Linux tasks in labs. Use the guided lessons to build familiarity with terminal navigation, basic filesystem operations and shell commands.",
+      "price": "free"
+    },
+    {
+      "name": "The Missing Semester – Shell and Command-Line Environment",
+      "url": "https://missing.csail.mit.edu/2026/course-shell/",
+      "description": "Practice productive use of the shell with MIT exercises.",
+      "summary": "Use The Missing Semester – Shell and Command-Line Environment to practice productive use of the shell with MIT exercises. Build familiarity with shell composition and run the exercises locally to see how commands consume, transform and emit data.",
+      "price": "free"
+    },
+    {
+      "name": "Data Carpentry Genomics Organization and Shell",
+      "url": "https://datacarpentry.github.io/shell-genomics/",
+      "description": "Practice shell skills on a sample research data directory.",
+      "summary": "Use Data Carpentry Genomics Organization and Shell to practice shell skills on a sample research data directory. Organize files, work with patterns and run pipelines in guided exercises using a realistic set of data files.",
+      "price": "free"
+    },
+    {
+      "name": "Library Carpentry Unix Shell",
+      "url": "https://librarycarpentry.github.io/lc-shell/",
+      "description": "Practice processing tabular text and files at the command line.",
+      "summary": "Use Library Carpentry Unix Shell to practice processing tabular text and files at the command line. Follow the workshop to combine filters and redirects, then apply the commands to small metadata datasets.",
+      "price": "free"
+    },
+    {
+      "name": "Unix Workbench",
+      "url": "https://seankross.com/the-unix-workbench/",
+      "description": "Learn command-line workflows and shell scripting from a written course.",
+      "summary": "Use Unix Workbench to learn command-line workflows and shell scripting from a written course. Work through terminal examples that progress from navigation to scripting and automation, using a local shell to check each command.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only",
+      "url": "https://training.linuxfoundation.org/training/custom-developing-embedded-linux-device-drivers-lfd435/",
+      "description": "Linux Foundation training in Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only.",
+      "summary": "Linux Foundation – Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Linux Kernel Debugging (LFD445)",
+      "url": "https://training.linuxfoundation.org/training/linux-kernel-debugging-lfd445/",
+      "description": "Linux Foundation training in Linux Kernel Debugging.",
+      "summary": "Linux Foundation – Linux Kernel Debugging (LFD445) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Linux System Administration Essentials (LFS207)",
+      "url": "https://training.linuxfoundation.org/training/linux-system-administration-essentials-lfs207/",
+      "description": "Linux Foundation training in Linux System Administration Essentials.",
+      "summary": "Linux Foundation – Linux System Administration Essentials (LFS207) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Linux for Cloud Technicians Essentials (LFS203)",
+      "url": "https://training.linuxfoundation.org/training/linux-for-cloud-technicians-essentials-lfs203/",
+      "description": "Linux Foundation training in Linux for Cloud Technicians Essentials.",
+      "summary": "Linux Foundation – Linux for Cloud Technicians Essentials (LFS203) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Customize a SUSE Linux Enterprise Server virtual machine on Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/customize-suse-linux-enterprise-server-azure/",
+      "description": "Hands-on Microsoft Learn module. Customize a SUSE Linux Enterprise Server virtual machine on Azure.",
+      "summary": "Microsoft Learn – Customize a SUSE Linux Enterprise Server virtual machine on Azure is a 37-minute beginner module. Study its steps, then use the exercise to setup: Create a new SUSE SLES virtual machine on Azure and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Guided Project: Deploy and administer Linux virtual machines on Azure",
+      "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-deploy-administer-linux-virtual-machines-azure/",
+      "description": "Hands-on Microsoft Learn module. Guided Project: Deploy and administer Linux virtual machines on Azure.",
+      "summary": "Microsoft Learn – Guided Project: Deploy and administer Linux virtual machines on Azure is a 180-minute intermediate module. Study its steps, then use the exercise to create and configure Linux virtual machines and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Visualizing Git Concepts with D3",
+      "url": "https://onlywei.github.io/explain-git-with-d3/",
+      "description": "Practice Git with Visualizing Git Concepts with D3.",
+      "summary": "Visualizing Git Concepts with D3 is a practice resource for Git. Work through the examples in a shell and try changing the arguments to understand how a command or script responds.",
+      "price": "free"
+    },
+    {
+      "name": "Learn Linux - Interactive Tutorial",
+      "url": "https://devops-daily.com/games/linux-terminal",
+      "description": "Practice Operating systems with Learn Linux - Interactive Tutorial.",
+      "summary": "Learn Linux - Interactive Tutorial is a practice resource for Operating systems. Work through the examples in a shell and try changing the arguments to understand how a command or script responds.",
+      "price": "free"
+    },
+    {
+      "name": "Learning operating system development using Linux kernel and Raspberry Pi",
+      "url": "https://github.com/s-matyukevich/raspberry-pi-os",
+      "description": "Practice Operating systems with Learning operating system development using Linux kernel and Raspberry Pi.",
+      "summary": "Learning operating system development using Linux kernel and Raspberry Pi is a practice resource for Operating systems. Work through the examples in a shell and try changing the arguments to understand how a command or script responds.",
+      "price": "free"
+    },
+    {
+      "name": "Exercism – AWK Track",
+      "url": "https://exercism.org/tracks/awk",
+      "description": "Practice AWK on a dedicated track with submission tests.",
+      "summary": "The Exercism AWK track includes 92 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
+      "price": "free"
+    },
+    {
+      "name": "iximiuz Labs – Why Deleting a File Doesn't Free the Disk: Inodes, File Descriptors, and truncate",
+      "url": "https://labs.iximiuz.com/tutorials/why-deleting-a-file-does-not-free-the-disk-ff790be0",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Why Deleting a File Doesn't Free the Disk: Inodes, File Descriptors, and truncate guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – Check How Much Disk Space Is Left on a Linux Server",
+      "url": "https://labs.iximiuz.com/challenges/linux-disk-check-free-space",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Check How Much Disk Space Is Left on a Linux Server guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – Preserve Firewall Rules Across Server Reboots (iptables edition)",
+      "url": "https://labs.iximiuz.com/challenges/linux-preserve-iptables-rules",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Preserve Firewall Rules Across Server Reboots (iptables edition) guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "price": "freemium"
+    },
+    {
+      "name": "Learn Linux with Ease",
+      "url": "https://github.com/akintunero/learn-linux-with-ease",
+      "description": "Practice Linux or shell workflows with Linux and Bash practice tasks with an administration sequence.",
+      "summary": "Learn Linux with Ease provides learning material on Linux and Bash practice tasks with an administration sequence. Read the tasks and apply relevant commands in a training shell, using the output to check your interpretation of the problem.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Shell Scripting Exercises",
+      "url": "https://github.com/Alicade123/Linux---Shell---Scripting",
+      "description": "Practice Linux or shell workflows with file management and shell automation examples.",
+      "summary": "Linux Shell Scripting Exercises provides learning material on file management and shell automation examples. Read the tasks and apply relevant commands in a training shell, using the output to check your interpretation of the problem.",
+      "price": "free"
+    },
+    {
+      "name": "LPIC-1 Practice Terminal",
+      "url": "https://github.com/AfshinAP/lpic1-practice",
+      "description": "Practice Linux or shell workflows with checked Linux command-line exercises.",
+      "summary": "LPIC-1 Practice Terminal provides learning material on checked Linux command-line exercises. Read the tasks and apply relevant commands in a training shell, using the output to check your interpretation of the problem.",
+      "price": "free"
+    },
+    {
+      "name": "RHCSA Study Guide and Lab Projects",
+      "url": "https://github.com/lawrencemaguranye/Red-Hat-Certified-System-Administrator",
+      "description": "Practice Linux or shell workflows with system administration practice for Linux tasks.",
+      "summary": "RHCSA Study Guide and Lab Projects provides learning material on system administration practice for Linux tasks. Read the tasks and apply relevant commands in a training shell, using the output to check your interpretation of the problem.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 2 Boot the system",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/101/101.2/",
+      "description": "Linux Professional Institute learning material on how Linux starts and discovers hardware.",
+      "summary": "LPI Learning Materials – 2 Boot the system groups lessons on how Linux starts and discovers hardware. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 3 Change runlevels / boot targets and shutdown or reboot system",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/101/101.3/",
+      "description": "Linux Professional Institute learning material on how Linux starts and discovers hardware.",
+      "summary": "LPI Learning Materials – 3 Change runlevels / boot targets and shutdown or reboot system groups lessons on how Linux starts and discovers hardware. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 2 Install a boot manager",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/102/102.2/",
+      "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
+      "summary": "LPI Learning Materials – 2 Install a boot manager groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 4 Use Debian package management",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/102/102.4/",
+      "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
+      "summary": "LPI Learning Materials – 4 Use Debian package management groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 5 Use RPM and YUM package management",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/102/102.5/",
+      "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
+      "summary": "LPI Learning Materials – 5 Use RPM and YUM package management groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 6 Linux as a virtualization guest",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/102/102.6/",
+      "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
+      "summary": "LPI Learning Materials – 6 Linux as a virtualization guest groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 1 Work on the command line",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/103/103.1/",
+      "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
+      "summary": "LPI Learning Materials – 1 Work on the command line groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 3 Perform basic file management",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/103/103.3/",
+      "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
+      "summary": "LPI Learning Materials – 3 Perform basic file management groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 8 Basic file editing",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/103/103.8/",
+      "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
+      "summary": "LPI Learning Materials – 8 Basic file editing groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 5 Manage file permissions and ownership",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/104/104.5/",
+      "description": "Linux Professional Institute learning material on filesystem organization, permissions and file management.",
+      "summary": "LPI Learning Materials – 5 Manage file permissions and ownership groups lessons on filesystem organization, permissions and file management. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 7 Find system files and place files in the correct location",
+      "url": "https://learning.lpi.org/en/learning-materials/101-500/104/104.7/",
+      "description": "Linux Professional Institute learning material on filesystem organization, permissions and file management.",
+      "summary": "LPI Learning Materials – 7 Find system files and place files in the correct location groups lessons on filesystem organization, permissions and file management. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 1 Customize and use the shell environment",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/105/105.1/",
+      "description": "Linux Professional Institute learning material on shell environments, scripts and command composition.",
+      "summary": "LPI Learning Materials – 1 Customize and use the shell environment groups lessons on shell environments, scripts and command composition. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 1 Manage user and group accounts and related system files",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/107/107.1/",
+      "description": "Linux Professional Institute learning material on users, groups, scheduled tasks and locale settings.",
+      "summary": "LPI Learning Materials – 1 Manage user and group accounts and related system files groups lessons on users, groups, scheduled tasks and locale settings. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 2 Automate system administration tasks by scheduling jobs",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/107/107.2/",
+      "description": "Linux Professional Institute learning material on users, groups, scheduled tasks and locale settings.",
+      "summary": "LPI Learning Materials – 2 Automate system administration tasks by scheduling jobs groups lessons on users, groups, scheduled tasks and locale settings. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 1 Maintain system time",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/108/108.1/",
+      "description": "Linux Professional Institute learning material on logging, time configuration and core system services.",
+      "summary": "LPI Learning Materials – 1 Maintain system time groups lessons on logging, time configuration and core system services. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 2 System logging",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/108/108.2/",
+      "description": "Linux Professional Institute learning material on logging, time configuration and core system services.",
+      "summary": "LPI Learning Materials – 2 System logging groups lessons on logging, time configuration and core system services. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 2 Persistent network configuration",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/109/109.2/",
+      "description": "Linux Professional Institute learning material on Linux network configuration and troubleshooting.",
+      "summary": "LPI Learning Materials – 2 Persistent network configuration groups lessons on Linux network configuration and troubleshooting. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 3 Basic network troubleshooting",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/109/109.3/",
+      "description": "Linux Professional Institute learning material on Linux network configuration and troubleshooting.",
+      "summary": "LPI Learning Materials – 3 Basic network troubleshooting groups lessons on Linux network configuration and troubleshooting. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 1 Perform security administration tasks",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/110/110.1/",
+      "description": "Linux Professional Institute learning material on safe administration of a Linux system and local access.",
+      "summary": "LPI Learning Materials – 1 Perform security administration tasks groups lessons on safe administration of a Linux system and local access. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
+    },
+    {
+      "name": "LPI Learning Materials – 2 Setup host security",
+      "url": "https://learning.lpi.org/en/learning-materials/102-500/110/110.2/",
+      "description": "Linux Professional Institute learning material on safe administration of a Linux system and local access.",
+      "summary": "LPI Learning Materials – 2 Setup host security groups lessons on safe administration of a Linux system and local access. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "price": "free"
     }
   ]
 }

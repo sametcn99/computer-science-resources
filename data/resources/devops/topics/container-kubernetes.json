@@ -264,6 +264,776 @@
       "description": "Retail banking sample application showcasing Kubernetes and Google Cloud.",
       "summary": "This sample implements a small online banking application as a set of services and deploys it on Kubernetes. Its source, manifests, and deployment instructions let learners inspect service interactions and try cloud native concerns such as configuration, scaling, and observability in a coherent project.",
       "price": "free"
+    },
+    {
+      "name": "Play with Kubernetes Classroom",
+      "url": "https://training.play-with-kubernetes.com/",
+      "description": "Run Kubernetes workloads with guided browser-based labs.",
+      "summary": "Use Play with Kubernetes Classroom to run Kubernetes workloads with guided browser-based labs. Follow classroom lessons to deploy a sample application, inspect cluster resources and experiment with service or deployment settings.",
+      "price": "free"
+    },
+    {
+      "name": "Kubejutsu",
+      "url": "https://github.com/Nazihbenbrahim/kubejutsu",
+      "description": "Practice Kubernetes configuration and operation in hands-on labs.",
+      "summary": "Use Kubejutsu to practice Kubernetes configuration and operation in hands-on labs. Use the lab briefs to rehearse manifests, service networking, storage and troubleshooting, then compare your approach with working examples.",
+      "price": "free"
+    },
+    {
+      "name": "Docker Get Started Workshop",
+      "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/",
+      "description": "Containerize and run a sample application.",
+      "summary": "Use Docker Get Started Workshop to containerize and run a sample application. Follow the workshop from the image build through persistent data and multiple services, then run the assembled application with Docker Compose.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Hands-on Training",
+      "url": "https://kubernetes-tutorial.schoolofdevops.com/",
+      "description": "Complete labs on Kubernetes workloads and networking.",
+      "summary": "Use Kubernetes Hands-on Training to complete labs on Kubernetes workloads and networking. Follow the workshop labs to add cluster resources and use real commands to examine how pods, deployments and services behave.",
+      "price": "free"
+    },
+    {
+      "name": "OpenShift Interactive Learning",
+      "url": "https://developers.redhat.com/learn",
+      "description": "Practice application deployment on OpenShift.",
+      "summary": "Use OpenShift Interactive Learning to practice application deployment on OpenShift. Launch guided lessons for containers, clusters and application development, and inspect how workloads are created and exposed.",
+      "price": "free"
+    },
+    {
+      "name": "Istio Workshop",
+      "url": "https://www.istioworkshop.io/",
+      "description": "Practice service-mesh behavior with application exercises.",
+      "summary": "Use Istio Workshop to practice service-mesh behavior with application exercises. Follow hands-on modules to route traffic, inspect telemetry and understand how a mesh changes requests between services.",
+      "price": "free"
+    },
+    {
+      "name": "Cilium Labs",
+      "url": "https://isovalent.com/labs/",
+      "description": "Practice cloud-native networking with Kubernetes labs.",
+      "summary": "Use Cilium Labs to practice cloud-native networking with Kubernetes labs. Follow interactive scenarios on networking, observability and policies with actual cluster workloads that can be inspected.",
+      "price": "free"
+    },
+    {
+      "name": "Calico Labs and Learning",
+      "url": "https://www.tigera.io/blog/",
+      "description": "Study network policy and connectivity with Kubernetes practice materials.",
+      "summary": "Use Calico Labs and Learning to study network policy and connectivity with Kubernetes practice materials. Use the learning paths to reason about pod networking and apply segmentation in exercises where available.",
+      "price": "free"
+    },
+    {
+      "name": "Prometheus Operator Kube Prometheus Quickstart",
+      "url": "https://prometheus-operator.dev/docs/getting-started/installation/",
+      "description": "Try Kubernetes monitoring with a guided installation.",
+      "summary": "Use Prometheus Operator Kube Prometheus Quickstart to try Kubernetes monitoring with a guided installation. Install the monitoring stack on a test cluster and inspect which controllers and configuration objects enable service discovery.",
+      "price": "free"
+    },
+    {
+      "name": "Argo CD Core Getting Started",
+      "url": "https://argo-cd.readthedocs.io/en/stable/getting_started/",
+      "description": "Practice deploying applications through a GitOps workflow.",
+      "summary": "Use Argo CD Core Getting Started to practice deploying applications through a GitOps workflow. Use the guide to connect a repository to a cluster and inspect what happens when the desired application configuration changes.",
+      "price": "free"
+    },
+    {
+      "name": "Flux Get Started",
+      "url": "https://fluxcd.io/flux/get-started/",
+      "description": "Practice continuous delivery with a Kubernetes GitOps tool.",
+      "summary": "Use Flux Get Started to practice continuous delivery with a Kubernetes GitOps tool. Follow the walkthrough to bootstrap a Git source and deploy sample resources, then examine how reconciliation reports the observed state.",
+      "price": "free"
+    },
+    {
+      "name": "Linkerd Getting Started Workshop",
+      "url": "https://linkerd.io/2-edge/getting-started/",
+      "description": "Deploy and observe a service mesh on a training cluster.",
+      "summary": "Use Linkerd Getting Started Workshop to deploy and observe a service mesh on a training cluster. Install the sample application, add the mesh and inspect the resulting communication and telemetry from the example services.",
+      "price": "free"
+    },
+    {
+      "name": "OpenTelemetry Kubernetes Demo",
+      "url": "https://opentelemetry.io/docs/demo/kubernetes-deployment/",
+      "description": "Deploy a distributed telemetry demo on Kubernetes.",
+      "summary": "Use OpenTelemetry Kubernetes Demo to deploy a distributed telemetry demo on Kubernetes. Run a reference system and inspect how logs, traces and metrics relate to the behavior of its connected services.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Introduction to Istio (LFS144)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-istio-lfs144/",
+      "description": "Linux Foundation training in Introduction to Istio.",
+      "summary": "Linux Foundation – Introduction to Istio (LFS144) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Introduction to Cilium (LFS146)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-cilium-lfs146/",
+      "description": "Linux Foundation training in Introduction to Cilium.",
+      "summary": "Linux Foundation – Introduction to Cilium (LFS146) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Introduction to Serverless on Kubernetes (LFS157)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-serverless-on-kubernetes-lfs157/",
+      "description": "Linux Foundation training in Introduction to Serverless on Kubernetes.",
+      "summary": "Linux Foundation – Introduction to Serverless on Kubernetes (LFS157) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Cloud Native Logging with Fluentd and Fluent Bit (LFS242)",
+      "url": "https://training.linuxfoundation.org/training/cloud-native-logging-with-fluentd-lfs242/",
+      "description": "Linux Foundation training in Cloud Native Logging with Fluentd and Fluent Bit.",
+      "summary": "Linux Foundation – Cloud Native Logging with Fluentd and Fluent Bit (LFS242) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Managing Kubernetes Applications with Helm (LFS244)",
+      "url": "https://training.linuxfoundation.org/training/managing-kubernetes-applications-with-helm-lfs244/",
+      "description": "Linux Foundation training in Managing Kubernetes Applications with Helm.",
+      "summary": "Linux Foundation – Managing Kubernetes Applications with Helm (LFS244) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Service Mesh Fundamentals (LFS243)",
+      "url": "https://training.linuxfoundation.org/training/service-mesh-fundamentals-lfs243/",
+      "description": "Linux Foundation training in Service Mesh Fundamentals.",
+      "summary": "Linux Foundation – Service Mesh Fundamentals (LFS243) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Kubernetes Security Essentials (LFS260)",
+      "url": "https://training.linuxfoundation.org/training/kubernetes-security-essentials-lfs260/",
+      "description": "Linux Foundation training in Kubernetes Security Essentials.",
+      "summary": "Linux Foundation – Kubernetes Security Essentials (LFS260) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Mastering Kubernetes Security with Kyverno (LFS255)",
+      "url": "https://training.linuxfoundation.org/training/mastering-kubernetes-security-with-kyverno-lfs255/",
+      "description": "Linux Foundation training in Mastering Kubernetes Security with Kyverno.",
+      "summary": "Linux Foundation – Mastering Kubernetes Security with Kyverno (LFS255) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Mastering Kubernetes Event-Driven Autoscaling with KEDA (LFS257)",
+      "url": "https://training.linuxfoundation.org/training/mastering-kubernetes-event-driven-autoscaling-with-keda-lfs257/",
+      "description": "Linux Foundation training in Mastering Kubernetes Event-Driven Autoscaling with KEDA.",
+      "summary": "Linux Foundation – Mastering Kubernetes Event-Driven Autoscaling with KEDA (LFS257) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Istio Service Mesh Essentials (LFS245)",
+      "url": "https://training.linuxfoundation.org/training/istio-service-mesh-essentials-lfs245/",
+      "description": "Linux Foundation training in Istio Service Mesh Essentials.",
+      "summary": "Linux Foundation – Istio Service Mesh Essentials (LFS245) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Linux Foundation – Kubernetes Security Fundamentals (LFS460)",
+      "url": "https://training.linuxfoundation.org/training/kubernetes-security-fundamentals-lfs460/",
+      "description": "Linux Foundation training in Kubernetes Security Fundamentals.",
+      "summary": "Linux Foundation – Kubernetes Security Fundamentals (LFS460) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Monitor and troubleshoot applications on Azure Kubernetes Service",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-apps-azure-kubernetes-service/",
+      "description": "Hands-on Microsoft Learn module. Monitor and troubleshoot applications on Azure Kubernetes Service.",
+      "summary": "Microsoft Learn – Monitor and troubleshoot applications on Azure Kubernetes Service is a 65-minute intermediate module. Study its steps, then use the exercise to troubleshoot apps on Azure Kubernetes Service and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Scale containers in Azure Container Apps",
+      "url": "https://learn.microsoft.com/en-us/training/modules/scale-containers-azure-container-apps/",
+      "description": "Hands-on Microsoft Learn module. Scale containers in Azure Container Apps.",
+      "summary": "Microsoft Learn – Scale containers in Azure Container Apps is a 87-minute intermediate module. Study its steps, then use the exercise to configure autoscaling using KEDA triggers and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Azure Kubernetes Service governance with Azure Policy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/aks-governance-azure-policy/",
+      "description": "Hands-on Microsoft Learn module. Azure Kubernetes Service governance with Azure Policy.",
+      "summary": "Microsoft Learn – Azure Kubernetes Service governance with Azure Policy is a 117-minute intermediate module. Study its steps, then use the exercise to enable Azure Policy for Azure Kubernetes Service and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Configure Azure Container Instances",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-azure-container-instances/",
+      "description": "Hands-on Microsoft Learn module. Configure Azure Container Instances.",
+      "summary": "Microsoft Learn – Configure Azure Container Instances is a 37-minute intermediate module. Study its steps, then use the exercise to implement Container Instances and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy a Spring Boot app to Azure Container Apps",
+      "url": "https://learn.microsoft.com/en-us/training/modules/java-spring-on-azure-container-apps/",
+      "description": "Hands-on Microsoft Learn module. Deploy a Spring Boot app to Azure Container Apps.",
+      "summary": "Microsoft Learn – Deploy a Spring Boot app to Azure Container Apps is a 30-minute beginner module. Study its steps, then use the exercise to deploy Spring Boot application and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Manage containers in Azure Container Apps",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-containers-azure-container-apps/",
+      "description": "Hands-on Microsoft Learn module. Manage containers in Azure Container Apps.",
+      "summary": "Microsoft Learn – Manage containers in Azure Container Apps is a 68-minute intermediate module. Study its steps, then use the exercise to diagnose and fix a failing deployment and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy containers to Azure Container Apps",
+      "url": "https://learn.microsoft.com/en-us/training/modules/deploy-containers-azure-container-apps/",
+      "description": "Hands-on Microsoft Learn module. Deploy containers to Azure Container Apps.",
+      "summary": "Microsoft Learn – Deploy containers to Azure Container Apps is a 72-minute intermediate module. Study its steps, then use the exercise to deploy a containerized backend API to Container Apps and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Use a Docker container as a development environment with Visual Studio Code",
+      "url": "https://learn.microsoft.com/en-us/training/modules/use-docker-container-dev-env-vs-code/",
+      "description": "Hands-on Microsoft Learn module. Use a Docker container as a development environment with Visual Studio Code.",
+      "summary": "Microsoft Learn – Use a Docker container as a development environment with Visual Studio Code is a 34-minute beginner module. Study its steps, then use the exercise to prepare the project and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy applications to Azure Kubernetes Service",
+      "url": "https://learn.microsoft.com/en-us/training/modules/deploy-apps-azure-kubernetes-service/",
+      "description": "Hands-on Microsoft Learn module. Deploy applications to Azure Kubernetes Service.",
+      "summary": "Microsoft Learn – Deploy applications to Azure Kubernetes Service is a 75-minute intermediate module. Study its steps, then use the exercise to deploy an AI inference API to Azure Kubernetes Service and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Run AI-generated code securely in Azure Container Apps dynamic sessions",
+      "url": "https://learn.microsoft.com/en-us/training/modules/dynamic-sessions-azure-container-apps/",
+      "description": "Hands-on Microsoft Learn module. Run AI-generated code securely in Azure Container Apps dynamic sessions.",
+      "summary": "Microsoft Learn – Run AI-generated code securely in Azure Container Apps dynamic sessions is a 84-minute intermediate module. Study its steps, then use the exercise to execute AI-generated code securely in Azure Container Apps dynamic sessions and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy a Quarkus application to Azure Container Apps",
+      "url": "https://learn.microsoft.com/en-us/training/modules/deploy-java-quarkus-azure-container-app-postgres/",
+      "description": "Hands-on Microsoft Learn module. Deploy a Quarkus application to Azure Container Apps.",
+      "summary": "Microsoft Learn – Deploy a Quarkus application to Azure Container Apps is a 51-minute intermediate module. Study its steps, then use the exercise to create a Quarkus application and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Store and manage containers in Azure Container Registry",
+      "url": "https://learn.microsoft.com/en-us/training/modules/store-manage-containers-azure-container-registry/",
+      "description": "Hands-on Microsoft Learn module. Store and manage containers in Azure Container Registry.",
+      "summary": "Microsoft Learn – Store and manage containers in Azure Container Registry is a 66-minute intermediate module. Study its steps, then use the exercise to build and manage a container image with ACR Tasks and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Configure applications on Azure Kubernetes Service",
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-apps-azure-kubernetes-service/",
+      "description": "Hands-on Microsoft Learn module. Configure applications on Azure Kubernetes Service.",
+      "summary": "Microsoft Learn – Configure applications on Azure Kubernetes Service is a 72-minute intermediate module. Study its steps, then use the exercise to configure apps on Azure Kubernetes Service and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Deploy a .NET microservice to Kubernetes",
+      "url": "https://learn.microsoft.com/en-us/training/modules/dotnet-deploy-microservices-kubernetes/",
+      "description": "Hands-on Microsoft Learn module. Deploy a .NET microservice to Kubernetes.",
+      "summary": "Microsoft Learn – Deploy a .NET microservice to Kubernetes is a 26-minute beginner module. Apply the lesson to push a microservice image to Docker Hub in the guided exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Guided project - Deploy applications to Azure Kubernetes Service",
+      "url": "https://learn.microsoft.com/en-us/training/modules/project-deploy-applications-azure-kubernetes-service/",
+      "description": "Hands-on Microsoft Learn module. Guided project - Deploy applications to Azure Kubernetes Service.",
+      "summary": "Microsoft Learn – Guided project - Deploy applications to Azure Kubernetes Service is a 65-minute intermediate module. Study its steps, then use the exercise to provision Azure Container Registry and Azure Kubernetes Service and attempt the knowledge check.",
+      "price": "freemium"
+    },
+    {
+      "name": "Microsoft Learn – Guided project - Deploy and manage a container app using Azure Container Apps",
+      "url": "https://learn.microsoft.com/en-us/training/modules/deploy-manage-container-app-using-azure-container-apps/",
+      "description": "Hands-on Microsoft Learn module. Guided project - Deploy and manage a container app using Azure Container Apps.",
+      "summary": "Microsoft Learn – Guided project - Deploy and manage a container app using Azure Container Apps is a 111-minute intermediate module. Study its steps, then use the exercise to configure Azure Container Registry for a secure connection with Azure Container Apps and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Learn – Use Docker in your Business Central development process",
+      "url": "https://learn.microsoft.com/en-us/training/modules/use-docker-business-central/",
+      "description": "Hands-on Microsoft Learn module. Use Docker in your Business Central development process.",
+      "summary": "Microsoft Learn – Use Docker in your Business Central development process is a 68-minute intermediate module. Study its steps, then use the exercise to use Docker to test the latest Business Central version and attempt the knowledge check.",
+      "price": "free"
+    },
+    {
+      "name": "iximiuz Labs – How Container Filesystem Works: Building a Docker-like Container From Scratch",
+      "url": "https://labs.iximiuz.com/tutorials/container-filesystem-from-scratch",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – How Container Filesystem Works: Building a Docker-like Container From Scratch guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – How Kubernetes Reinvented Virtual Machines - In a Good Sense",
+      "url": "https://labs.iximiuz.com/tutorials/kubernetes-vs-virtual-machines",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – How Kubernetes Reinvented Virtual Machines - In a Good Sense guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – Kubernetes: Runtime Class",
+      "url": "https://labs.iximiuz.com/tutorials/kubernetes-runtime-class-61506808",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Kubernetes: Runtime Class guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – An Introduction to Docker Security",
+      "url": "https://labs.iximiuz.com/tutorials/docker-security-introduction-a859718d",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – An Introduction to Docker Security guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – How Kubernetes Operators Work: Building a Controller From Scratch",
+      "url": "https://labs.iximiuz.com/tutorials/build-a-kubernetes-operator-from-scratch-a6eecb2c",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – How Kubernetes Operators Work: Building a Controller From Scratch guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – Podman Configuration: Registries, Runtimes and Containers Without a Restart",
+      "url": "https://labs.iximiuz.com/tutorials/podman-customize-conf-44abd0f3",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Podman Configuration: Registries, Runtimes and Containers Without a Restart guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – Getting Started with VictoriaMetrics on Kubernetes",
+      "url": "https://labs.iximiuz.com/tutorials/victoriametrics-getting-started-kubernetes",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Getting Started with VictoriaMetrics on Kubernetes guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – Connect a Local Container Registry to a kind Cluster",
+      "url": "https://labs.iximiuz.com/challenges/docker-networking-connect-local-registry-to-kind-cluster",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Connect a Local Container Registry to a kind Cluster guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – Kube Mysteries: The Invisible Pod",
+      "url": "https://labs.iximiuz.com/challenges/kubernetes-invisible-pod-0bf2109b",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Kube Mysteries: The Invisible Pod guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "price": "freemium"
+    },
+    {
+      "name": "iximiuz Labs – Move Docker Data to a Separate Disk With LVM",
+      "url": "https://labs.iximiuz.com/challenges/move-docker-data-to-lvm-disk-c2c50bb9",
+      "description": "Hands-on lab in Linux or container operation.",
+      "summary": "iximiuz Labs – Move Docker Data to a Separate Disk With LVM guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "price": "freemium"
+    },
+    {
+      "name": "Hands-On Kubernetes Workshop",
+      "url": "https://github.com/robrich/kubernetes-hands-on-workshop",
+      "description": "Work through container and Kubernetes labs with practical tasks involving application deployments and services.",
+      "summary": "Hands-On Kubernetes Workshop provides learning material on practical tasks involving application deployments and services. Follow the setup, deploy or modify sample resources and verify what changed in the environment before moving to the next exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Kube Workshop",
+      "url": "https://github.com/benc-uk/kube-workshop",
+      "description": "Work through container and Kubernetes labs with Kubernetes deployment steps with runnable examples.",
+      "summary": "Kube Workshop provides learning material on Kubernetes deployment steps with runnable examples. Follow the setup, deploy or modify sample resources and verify what changed in the environment before moving to the next exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Hands-On with Kubernetes on GKE",
+      "url": "https://github.com/chrisgaun/hands-on-with-kubernetes-gke",
+      "description": "Work through container and Kubernetes labs with workload deployments and observations on a practice cluster.",
+      "summary": "Hands-On with Kubernetes on GKE provides learning material on workload deployments and observations on a practice cluster. Follow the setup, deploy or modify sample resources and verify what changed in the environment before moving to the next exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Training Material",
+      "url": "https://github.com/lentzi90/kubernetes-training-material",
+      "description": "Work through container and Kubernetes labs with learning labs and practical Kubernetes walkthroughs.",
+      "summary": "Kubernetes Training Material provides learning material on learning labs and practical Kubernetes walkthroughs. Follow the setup, deploy or modify sample resources and verify what changed in the environment before moving to the next exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Minikube Workshop",
+      "url": "https://github.com/scottslowe/minikube-workshop",
+      "description": "Work through container and Kubernetes labs with local cluster and Kubernetes workload practice.",
+      "summary": "Minikube Workshop provides learning material on local cluster and Kubernetes workload practice. Follow the setup, deploy or modify sample resources and verify what changed in the environment before moving to the next exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Docker and Kubernetes from Zero to Hero",
+      "url": "https://github.com/vellankikoti/git-docker-kubernetes-zero-to-hero",
+      "description": "Work through container and Kubernetes labs with independent container and orchestration exercises.",
+      "summary": "Docker and Kubernetes from Zero to Hero provides learning material on independent container and orchestration exercises. Follow the setup, deploy or modify sample resources and verify what changed in the environment before moving to the next exercise.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Create a Cluster",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Create a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Using Minikube to Create a Cluster",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Using Minikube to Create a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Using kubectl to Create a Deployment",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Using kubectl to Create a Deployment offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Using a Service to Expose Your App",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Using a Service to Expose Your App offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Adopting Sidecar Containers",
+      "url": "https://kubernetes.io/docs/tutorials/configuration/pod-sidecar-containers/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Adopting Sidecar Containers offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Configure a Pod to Use a PersistentVolume for Storage",
+      "url": "https://kubernetes.io/docs/tutorials/configuration/configure-persistent-volume-storage/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Configure a Pod to Use a PersistentVolume for Storage offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Apply Pod Security Standards at the Cluster Level",
+      "url": "https://kubernetes.io/docs/tutorials/security/cluster-level-pss/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Apply Pod Security Standards at the Cluster Level offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Apply Pod Security Standards at the Namespace Level",
+      "url": "https://kubernetes.io/docs/tutorials/security/ns-level-pss/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Apply Pod Security Standards at the Namespace Level offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Restrict a Container's Access to Resources with AppArmor",
+      "url": "https://kubernetes.io/docs/tutorials/security/apparmor/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Restrict a Container's Access to Resources with AppArmor offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Deploy a Release Using a Canary Deployment",
+      "url": "https://kubernetes.io/docs/tutorials/stateless-application/canary-deployment/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Deploy a Release Using a Canary Deployment offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Exposing an External IP Address to Access an Application in a Cluster",
+      "url": "https://kubernetes.io/docs/tutorials/stateless-application/expose-external-ip-address/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Exposing an External IP Address to Access an Application in a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Example: Deploying PHP Guestbook application with Redis",
+      "url": "https://kubernetes.io/docs/tutorials/stateless-application/guestbook/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Example: Deploying PHP Guestbook application with Redis offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Example: Deploying WordPress and MySQL with Persistent Volumes",
+      "url": "https://kubernetes.io/docs/tutorials/stateful-application/mysql-wordpress-persistent-volume/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Example: Deploying WordPress and MySQL with Persistent Volumes offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Example: Deploying Cassandra with a StatefulSet",
+      "url": "https://kubernetes.io/docs/tutorials/stateful-application/cassandra/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Example: Deploying Cassandra with a StatefulSet offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Use Pod-Level Resources with kubelet Resource Managers",
+      "url": "https://kubernetes.io/docs/tutorials/cluster-management/use-pod-level-resource-managers/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Use Pod-Level Resources with kubelet Resource Managers offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Connecting Applications with Services",
+      "url": "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Connecting Applications with Services offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "Kubernetes Tutorial – Explore Termination Behavior for Pods And Their Endpoints",
+      "url": "https://kubernetes.io/docs/tutorials/services/pods-and-endpoint-termination-flow/",
+      "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
+      "summary": "Kubernetes Tutorial – Explore Termination Behavior for Pods And Their Endpoints offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "price": "free"
+    },
+    {
+      "name": "AWS Workshop – AI for ECS Ops",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/e00bc3ba-38ed-4364-9daf-b892decc24a5",
+      "description": "Hands-on AWS workshop using Amazon Elastic Container Service (Amazon ECS) and Kiro.",
+      "summary": "AWS Workshop – AI for ECS Ops is a guided lab using Amazon Elastic Container Service (Amazon ECS) and Kiro. Work through “AI-Powered ECS Deployments” and then use “Migrate and Modernize with Amazon ECS” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon ECS Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/7eaa1783-1592-4bdc-b579-630e53f00afa",
+      "description": "Hands-on AWS workshop using Amazon Elastic Container Service (Amazon ECS) and AWS Auto Scaling.",
+      "summary": "AWS Workshop – Amazon ECS Workshop is a guided lab using Amazon Elastic Container Service (Amazon ECS) and AWS Auto Scaling. Work through “Deploy with Express Mode” and then use “Build the Full Shopping Experience” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon EKS Auto Mode Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/aadbd25d-43fa-4ac3-ae88-32d729af8ed4",
+      "description": "Hands-on AWS workshop using AWS.",
+      "summary": "AWS Workshop – Amazon EKS Auto Mode Workshop is a guided lab using AWS. Work through “Enable Amazon EKS Auto Mode and deploy a sample application” and then use “Deploy a sample application” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Amazon EKS Security Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/165b0729-2791-4452-8920-53b734419050",
+      "description": "Hands-on AWS workshop using AWS Security Hub.",
+      "summary": "AWS Workshop – Amazon EKS Security Workshop is a guided lab using AWS Security Hub. Work through “Create an Amazon EKS cluster (optional reference)” and then use “Identity and access management” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Analytics on EKS",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/9ae0382f-c40a-44d4-a604-e1b378866323",
+      "description": "Hands-on AWS workshop using Amazon Simple Storage Service (Amazon S3) and Amazon Managed Service for Prometheus (AMP).",
+      "summary": "AWS Workshop – Analytics on EKS is a guided lab using Amazon Simple Storage Service (Amazon S3) and Amazon Managed Service for Prometheus (AMP). Work through “Review the deployed architecture” and then use “Review the Spark jobs configurations” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Building Modern Resilient Applications using Amazon EKS and Amazon EFS",
+      "url": "https://catalog.workshops.aws/workshops/731e4034-4681-4277-9bc4-46fafa1199d1",
+      "description": "Hands-on AWS workshop using Amazon CloudWatch and Amazon Elastic File System (Amazon EFS).",
+      "summary": "AWS Workshop – Building Modern Resilient Applications using Amazon EKS and Amazon EFS is a guided lab using Amazon CloudWatch and Amazon Elastic File System (Amazon EFS). Work through “Deployed Architecture” and then use “Connect to the lab” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Container Foundations on AWS",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/50e38ea9-f837-43a3-a04a-094a34558a9a",
+      "description": "Hands-on AWS workshop using Amazon Elastic Container Service (Amazon ECS).",
+      "summary": "AWS Workshop – Container Foundations on AWS is a guided lab using Amazon Elastic Container Service (Amazon ECS). Work through “Building Container Images” and then use “Multi-stage builds” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – EMR on EKS Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/1f91e1d4-5587-40ff-8d5d-54fc86e0ddc1",
+      "description": "Hands-on AWS workshop using Amazon Elastic Map Reduce (Amazon EMR).",
+      "summary": "AWS Workshop – EMR on EKS Workshop is a guided lab using Amazon Elastic Map Reduce (Amazon EMR). Work through “Create EMR Cluster on EKS” and then use “Monitoring and Logging” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Karpenter Workshop",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/334487c7-4583-4abe-b80c-b6d4569e2c63",
+      "description": "Hands-on AWS workshop using AWS.",
+      "summary": "AWS Workshop – Karpenter Workshop is a guided lab using AWS. Work through “Migrating from Cluster Autoscaler” and then use “Migrate from CAS to Karpenter” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Platform Engineering on EKS",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/daa2a765-04db-4399-aaa7-fddc8d07e9e1",
+      "description": "Hands-on AWS workshop using Kiro.",
+      "summary": "AWS Workshop – Platform Engineering on EKS is a guided lab using Kiro. Work through “EKS Managed Capabilities” and then use “Deploy an Application with kro” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Reduce EKS cluster compute costs with EC2 Flex instances",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/99b517f1-f04e-4991-aa07-d232eae95ada",
+      "description": "Hands-on AWS workshop using Amazon Elastic Compute Cloud (Amazon EC2).",
+      "summary": "AWS Workshop – Reduce EKS cluster compute costs with EC2 Flex instances is a guided lab using Amazon Elastic Compute Cloud (Amazon EC2). Work through “Measure performance before the switch” and then use “Compare performance and cost” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "AWS Workshop – Windows Containers on AWS",
+      "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/1de8014a-d598-4cb5-a119-801576492564",
+      "description": "Hands-on AWS workshop using Amazon Elastic Container Service (Amazon ECS).",
+      "summary": "AWS Workshop – Windows Containers on AWS is a guided lab using Amazon Elastic Container Service (Amazon ECS). Work through “Deploying EKS cluster & Windows worker nodes” and then use “Creating the eksctl deployment manifest” to see another part of the deployment or operations workflow.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Build a Slack bot with Node.js on Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-slack-bot",
+      "description": "Guided Google Cloud lab. Build a Slack bot with Node.js on Cloud Run.",
+      "summary": "Google Codelabs – Build a Slack bot with Node.js on Cloud Run is a practical lab with steps such as “Create a Slack workspace” and “Create a Slack bot user”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Building MLOps Workflows with Airflow 2 on GKE",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-mlops-airflow-gke",
+      "description": "Guided Google Cloud lab. Building MLOps Workflows with Airflow 2 on GKE.",
+      "summary": "Google Codelabs – Building MLOps Workflows with Airflow 2 on GKE is a practical lab with steps such as “Step #3 - Create the required Google Cloud infrastructure resources” and “Step #5 - Initialize Airflow with Connections and Variables”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Containerize a Spring Boot Kotlin app and deploy it to Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-kotlin-jib-cloud-run",
+      "description": "Guided Google Cloud lab. Containerize a Spring Boot Kotlin app and deploy it to Cloud Run.",
+      "summary": "Google Codelabs – Containerize a Spring Boot Kotlin app and deploy it to Cloud Run is a practical lab with steps such as “Getting set up” and “Initialize a Spring Boot app”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Continuous deployment to Google Kubernetes Engine (GKE) with Cloud Build",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-builder-gke-continuous-deploy",
+      "description": "Guided Google Cloud lab. Continuous deployment to Google Kubernetes Engine (GKE) with Cloud Build.",
+      "summary": "Google Codelabs – Continuous deployment to Google Kubernetes Engine (GKE) with Cloud Build is a practical lab with steps such as “Automating deployments for git branches” and “Automating deployments for git main branch”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 2 Cloud Run (Docker)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-nebulous-serverless-python-gcr2",
+      "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" app on Python 2 Cloud Run (Docker).",
+      "summary": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 2 Cloud Run (Docker) is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 3 Cloud Run (Docker)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-nebulous-serverless-python-gcr3",
+      "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" app on Python 3 Cloud Run (Docker).",
+      "summary": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 3 Cloud Run (Docker) is a practical lab with steps such as “Set Docker to build Python 3 image” and “Deploy the service”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a basic \"Google Translate\" Express.js app on App Engine, Cloud Functions, and Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-nebulous-serverless-nodejs",
+      "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" Express.js app on App Engine, Cloud Functions, and Cloud Run.",
+      "summary": "Google Codelabs – Deploy a basic \"Google Translate\" Express.js app on App Engine, Cloud Functions, and Cloud Run is a practical lab with steps such as “OPTION 1: Run the service locally” and “Create service account key-pair and download credentials file”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a Micronaut application containerized with Jib to Google Kubernetes Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-micronaut-kubernetes",
+      "description": "Guided Google Cloud lab. Deploy a Micronaut application containerized with Jib to Google Kubernetes Engine.",
+      "summary": "Google Codelabs – Deploy a Micronaut application containerized with Jib to Google Kubernetes Engine is a practical lab with steps such as “Run the Application Locally” and “Create your cluster”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a Spring Boot Java app to Kubernetes on Google Kubernetes Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-springboot-kubernetes",
+      "description": "Guided Google Cloud lab. Deploy a Spring Boot Java app to Kubernetes on Google Kubernetes Engine.",
+      "summary": "Google Codelabs – Deploy a Spring Boot Java app to Kubernetes on Google Kubernetes Engine is a practical lab with steps such as “Locally run the app” and “Create your cluster”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy a website with Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-run-deploy",
+      "description": "Guided Google Cloud lab. Deploy a website with Cloud Run.",
+      "summary": "Google Codelabs – Deploy a website with Cloud Run is a practical lab with steps such as “What you'll build” and “Create Docker container with Cloud Build”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy an AI model on GKE with NVIDIA NIM",
+      "url": "https://codelabs.developers.google.com/codelabs/nvidia-nim-google-cloud",
+      "description": "Guided Google Cloud lab. Deploy an AI model on GKE with NVIDIA NIM.",
+      "summary": "Google Codelabs – Deploy an AI model on GKE with NVIDIA NIM is a practical lab with steps such as “Create a GKE cluster with GPUs” and “Configure NVIDIA NGC API Key”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy and run a container with Cloud Run on Node.js",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-run-hello",
+      "description": "Guided Google Cloud lab. Deploy and run a container with Cloud Run on Node.js.",
+      "summary": "Google Codelabs – Deploy and run a container with Cloud Run on Node.js is a practical lab with steps such as “Write the sample app” and “Deploy to Cloud Run”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy and Update a .NET Core app in Google Kubernetes Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/dotnet-kubernetes",
+      "description": "Guided Google Cloud lab. Deploy and Update a .NET Core app in Google Kubernetes Engine.",
+      "summary": "Google Codelabs – Deploy and Update a .NET Core app in Google Kubernetes Engine is a practical lab with steps such as “Alternate configuration options for GKE cluster (optional)” and “Prepare to create the kubernetes cluster”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy application with Compose Specification to Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/deploy-run-compose-application",
+      "description": "Guided Google Cloud lab. Deploy application with Compose Specification to Cloud Run.",
+      "summary": "Google Codelabs – Deploy application with Compose Specification to Cloud Run is a practical lab with steps such as “What you'll build” and “Deploy pre-built container image application”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy ASP.NET Core app to Google Kubernetes Engine with Istio (Part 1)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-istio-aspnetcore-part1",
+      "description": "Guided Google Cloud lab. Deploy ASP.NET Core app to Google Kubernetes Engine with Istio (Part 1).",
+      "summary": "Google Codelabs – Deploy ASP.NET Core app to Google Kubernetes Engine with Istio (Part 1) is a practical lab with steps such as “Run the ASP.NET Core app” and “Create a Kubernetes/GKE cluster with Istio”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy ASP.NET Core app to Google Kubernetes Engine with Istio (Part 2)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-istio-aspnetcore-part2",
+      "description": "Guided Google Cloud lab. Deploy ASP.NET Core app to Google Kubernetes Engine with Istio (Part 2).",
+      "summary": "Google Codelabs – Deploy ASP.NET Core app to Google Kubernetes Engine with Istio (Part 2) is a practical lab with steps such as “Test the application” and “Create a new version of the application”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy ASP.NET Core app to Kubernetes on Google Kubernetes Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-kubernetes-aspnetcore",
+      "description": "Guided Google Cloud lab. Deploy ASP.NET Core app to Kubernetes on Google Kubernetes Engine.",
+      "summary": "Google Codelabs – Deploy ASP.NET Core app to Kubernetes on Google Kubernetes Engine is a practical lab with steps such as “Run the ASP.NET Core app” and “Create Kubernetes cluster”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploy, scale, and update your website with Google Kubernetes Engine (GKE)",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-deploy-website-on-gke",
+      "description": "Guided Google Cloud lab. Deploy, scale, and update your website with Google Kubernetes Engine (GKE).",
+      "summary": "Google Codelabs – Deploy, scale, and update your website with Google Kubernetes Engine (GKE) is a practical lab with steps such as “Create a GKE cluster” and “Create Docker container with Cloud Build”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Deploying Open Models on GKE",
+      "url": "https://codelabs.developers.google.com/codelabs/production-ready-ai-with-gc/5-deploying-agents/deploying-open-models-gke",
+      "description": "Guided Google Cloud lab. Deploying Open Models on GKE.",
+      "summary": "Google Codelabs – Deploying Open Models on GKE is a practical lab with steps such as “Understanding Open Models” and “Why GKE for Serving Open Models”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Dev to Prod in Three Easy Steps with Cloud Run",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-run-dev2prod",
+      "description": "Guided Google Cloud lab. Dev to Prod in Three Easy Steps with Cloud Run.",
+      "summary": "Google Codelabs – Dev to Prod in Three Easy Steps with Cloud Run is a practical lab with steps such as “Why is it so hard to manage applications” and “Build a Simple Web App”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Migrating a Monolithic Website to Microservices on Google Kubernetes Engine",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-monolith-to-microservices-gke",
+      "description": "Guided Google Cloud lab. Migrating a Monolithic Website to Microservices on Google Kubernetes Engine.",
+      "summary": "Google Codelabs – Migrating a Monolithic Website to Microservices on Google Kubernetes Engine is a practical lab with steps such as “Create a GKE Cluster” and “Deploy Existing Monolith”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Migrating from Compute Engine to Kubernetes Engine with Migrate for Anthos",
+      "url": "https://codelabs.developers.google.com/codelabs/compute-engine-migrate-for-anthos",
+      "description": "Guided Google Cloud lab. Migrating from Compute Engine to Kubernetes Engine with Migrate for Anthos.",
+      "summary": "Google Codelabs – Migrating from Compute Engine to Kubernetes Engine with Migrate for Anthos is a practical lab with steps such as “Getting set up” and “Create a Compute Instance Web Server”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Securing Your GKE Deployments with Binary Authorization",
+      "url": "https://codelabs.developers.google.com/codelabs/cloud-binauthz-intro",
+      "description": "Guided Google Cloud lab. Securing Your GKE Deployments with Binary Authorization.",
+      "summary": "Google Codelabs – Securing Your GKE Deployments with Binary Authorization is a practical lab with steps such as “What You'll Build” and “Running a Pod”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
+    },
+    {
+      "name": "Google Codelabs – Trigger Kubernetes services with Eventarc events",
+      "url": "https://codelabs.developers.google.com/codelabs/eventarc-events-gke",
+      "description": "Guided Google Cloud lab. Trigger Kubernetes services with Eventarc events.",
+      "summary": "Google Codelabs – Trigger Kubernetes services with Eventarc events is a practical lab with steps such as “Create a GKE cluster” and “Deploy a GKE service”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "price": "freemium"
     }
   ]
 }
