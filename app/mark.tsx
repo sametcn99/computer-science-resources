@@ -15,7 +15,10 @@ export function Mark({ row }: { row: Pick<Entry, 'name' | 'url' | 'icon'> }) {
         <use href={'/brands.svg#' + brand} />
       </svg>
     )
-  if (row.icon && row.icon !== failed)
+  const src = row.icon
+    ? '/favicons/' + row.icon + '.webp'
+    : '/site-icon/' + new URL(row.url).hostname
+  if (src !== failed)
     return (
       <img
         className="brand favicon"
@@ -24,12 +27,12 @@ export function Mark({ row }: { row: Pick<Entry, 'name' | 'url' | 'icon'> }) {
         decoding="async"
         loading="lazy"
         alt=""
-        src={'/favicons/' + row.icon + '.webp'}
+        src={src}
         ref={(image) => {
           // A cached failure can fire before React attaches the error listener.
-          if (image?.complete && !image.naturalWidth) setFailed(row.icon)
+          if (image?.complete && !image.naturalWidth) setFailed(src)
         }}
-        onError={() => setFailed(row.icon)}
+        onError={() => setFailed(src)}
       />
     )
   const tint = shades[brand.charCodeAt(0) % shades.length]

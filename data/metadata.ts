@@ -23,7 +23,8 @@ export function readMetadata(path = metadataPath) {
   const pages: Record<string, Preview> = {}
   const icons: Record<string, string> = Object.create(null)
   const ranks: Record<string, number> = Object.create(null)
-  if (existsSync(path)) {
+  // Runtime snapshots live on a mounted volume outside the build context.
+  if (existsSync(/* turbopackIgnore: true */ path)) {
     const { Database } = process.getBuiltinModule('bun:sqlite') as typeof import('bun:sqlite')
     const db = new Database(path, { readonly: true })
     try {

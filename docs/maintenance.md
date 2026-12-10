@@ -116,7 +116,7 @@ For a local browser regression check, run `bun --bun x playwright install chromi
 
 [CI](../.github/workflows/ci.yml) runs the checks on GitHub. The separate [overlap workflow](../.github/workflows/open-pr-overlap.yml) warns about files or new resource URLs shared with other open pull requests. Review these warnings for conflicts.
 
-CI checks formatting, lint, discovery and search before running `bun run build:site` without publisher requests. A local `bun run build` refreshes metadata and RSS seeds first. The sitemap check uses eight concurrent requests. Set `SITE_CHECK_CONCURRENCY=1` to run them serially when debugging.
+CI checks formatting, lint, discovery and search before running `bun run build:site` without publisher requests. A local `bun run build` refreshes RSS seeds first. Use `bun run worker` for live RSS and site metadata. The sitemap check uses eight concurrent requests. Set `SITE_CHECK_CONCURRENCY=1` to run them serially when debugging.
 
 ## Performance benchmarks
 
@@ -137,11 +137,17 @@ The benchmark opens each page in a fresh Chromium context. It measures the home 
 1. In the DNS provider for `csbuddy.dev`, point the apex `A` record at the VPS. Add an `AAAA` record if the VPS serves public IPv6.
 2. In Coolify, create an application from this repository with the **Docker Compose** build pack. Set **Base Directory** to `/` and **Docker Compose Location** to `/compose.yaml`.
 3. Under **Domains**, assign `https://csbuddy.dev:3000` to the `app` service. Coolify uses `3000` as the internal port and serves the site publicly at `https://csbuddy.dev`.
-4. Deploy and check the home page, `/rss`, and `/sitemap.xml`. Keep one `rss-worker` replica on the same host as `app`. The worker needs no domain, cron job or webhook. Verify that both services mount the same persistent `rss-data` volume and that `/rss/meta.json` reports a content hash. After verifying the new site, configure permanent, path-preserving redirects on the old Vercel deployment if it is still active.
+4. Deploy and check the home page, `/rss`, and `/sitemap.xml`. Keep one `worker` replica on the same host as `app`. The worker needs no domain, cron job or webhook. Verify that both services mount the same persistent `storage` volume and that `/rss/meta.json` reports a content hash. After verifying the new site, configure permanent, path-preserving redirects on the old Vercel deployment if it is still active.
 
 The container health check requests `/robots.txt` on the internal port. [Coolify Docker Compose documentation](https://coolify.io/docs/applications/builds/docker-compose) · [Automatic deployments](https://coolify.io/docs/applications/deployments/automatic-deployments)
 
-The app and RSS worker share a Docker build stage for metadata. BuildKit keeps SQLite caches on the builder across builds. These caches are disposable and separate from the persistent RSS volume. Set `CSBUDDY_METADATA_SECONDS` and `RSS_BUILD_SECONDS` as Compose build arguments to adjust the network budgets (30 seconds each by default, 0 for offline builds). When Docker reuses an entire layer, discovery does not run again. A cold builder may ship partial previews and icons. Rebuild with a longer budget for wider coverage. RSS discovery continues in the running worker.
+One Bun process runs RSS and metadata loops on independent schedules. Only the worker writes to the `storage` volume. The web service mounts it read-only. The worker checks both heartbeats every minute. Back up the whole volume with the worker stopped.
+
+- `/storage/rss/` contains the RSS database, heartbeat and published reader files. Use `RSS_BUILD_SECONDS` to bound seed discovery at image build time (default 30, 0 for offline).
+- `/storage/metadata/` contains `metadata.sqlite`, a public SQLite snapshot and exported icons. The worker uses 30-second batches with `METADATA_CONCURRENCY` parallel hosts (default 6, range 1–16), waits 30 seconds between active batches and five minutes when idle. Network failures retain prior previews and are eligible again after a day. Tranco runs daily.
+- The worker exports WebP files before atomically replacing the read-only metadata snapshot. The app checks for a new snapshot every five seconds. `/site-icon/{hostname}` serves local WebP or a monogram and `/preview.json?slug=...` supplies resource previews. Collection pages revalidate popular picks after five minutes.
+
+For the first upgrade from the previous layout, stop the old worker and mount `rss-data` read-only at `/legacy` on the new worker with `RSS_LEGACY_DIR=/legacy`. The new worker checks the copied database and WAL before installing them. It skips migration if the target database already exists. After checking the publication and counts, detach the legacy volume and keep it as a backup.
 
 Docker uses up to two Next.js prerender workers by default, each rendering up to four pages concurrently. On hosts with one or two available CPUs it uses one worker. Set `CSBUDDY_BUILD_WORKERS` to change the upper limit. BuildKit reuses Bun downloads and Turbopack's compilation cache on the same builder.
 
@@ -163,7 +169,7 @@ After `bun run build:catalog`, run `bun run benchmark:catalog` to compare source
 
 ## RSS reader
 
-`bun run build:rss` creates `.search/feeds.sqlite` with every Articles & Research source and its discovered feed URL when available. Cached checks expire after a week. The worker image includes this file at `/app/feeds.sqlite` outside the volume. On startup the worker reconciles it with `/storage/rss.sqlite`, fills missing links and preserves existing feed URLs, posts, validators, failures and retry schedules. On a new volume it schedules up to eight feeds immediately and spreads the rest over ten minutes. Unresolved sources enter the discovery queue immediately. Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
+`bun run build:rss` creates `.search/feeds.sqlite` with every Articles & Research source and its discovered feed URL when available. Cached checks expire after a week. The worker image includes this file at `/app/feeds.sqlite` outside the volume. On startup the worker reconciles it with `/storage/rss/rss.sqlite`, fills missing links and preserves existing feed URLs, posts, validators, failures and retry schedules. On a new volume it schedules up to eight feeds immediately and spreads the rest over ten minutes. Unresolved sources enter the discovery queue immediately. Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
 
 Every minute after the previous batch finishes, the worker checks up to 100 due feeds and 8 discovery candidates. Set `RSS_REFRESH_CONCURRENCY` from 1 to 48 (default 8). Jobs with the same hostname run sequentially. HTTPS requests validate public addresses on each redirect and limit feeds to 3 MiB. Publication frequency and age set the next interval between 10 minutes and one day. Conditional requests reuse ETag and Last-Modified. Failures retain the last 20 entries at most, back off from 15 minutes to one day and respect longer Retry-After values. Missing feeds and persistently failing sources are eligible for weekly rediscovery.
 
@@ -183,4 +189,4 @@ Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun 
 
 ### Operations
 
-Use `docker compose logs rss-worker` to check discovery, failures, unchanged responses and publication times. A heartbeat older than 15 minutes fails the worker health check. A healthy worker can have an old publication date when no posts changed. For a consistent volume backup, stop only the worker, snapshot the entire volume including SQLite side files, then restart the worker. Restore with both services stopped. Keep the volume across deployments. Removing the volume loses feed history. The worker will start fetching again from the known addresses.
+Use `docker compose logs worker` to check discovery, failures, unchanged responses and publication times. A heartbeat older than 15 minutes fails the worker health check. A healthy worker can have an old publication date when no posts changed. For a consistent volume backup, stop only the worker, snapshot the entire volume including SQLite side files, then restart the worker. Restore with both services stopped. Keep the volume across deployments. Removing the volume loses feed history. The worker will start fetching again from the known addresses.

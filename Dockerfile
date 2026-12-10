@@ -9,24 +9,24 @@ FROM dependencies AS catalog-inputs
 COPY app ./app
 COPY data ./data
 COPY scripts ./scripts
-ARG CSBUDDY_METADATA_SECONDS=30
-RUN --mount=type=cache,id=csbuddy-metadata,target=/app/.cache,sharing=locked \
-    bun run build:metadata && cp .cache/metadata.sqlite /app/metadata.sqlite
-ENV CSBUDDY_METADATA_DB=/app/metadata.sqlite
 
 FROM catalog-inputs AS worker-build
-RUN bun build scripts/refresh-rss.ts --target=bun --outfile=worker.js --minify
+RUN bun scripts/metadata-catalog.ts && \
+    bun build scripts/worker.ts --target=bun --external sharp --outfile=worker.js --minify
 
 ARG RSS_BUILD_SECONDS=30
 RUN --mount=type=cache,id=csbuddy-rss-seed,target=/app/.search,sharing=locked \
     bun run build:rss && cp .search/feeds.sqlite /app/feeds.sqlite
 
-FROM oven/bun:1.4.5-slim AS rss-worker
+FROM oven/bun:1.4.5-slim AS worker
 WORKDIR /app
-COPY --from=worker-build /app/worker.js ./
-COPY --from=worker-build /app/feeds.sqlite ./
+COPY --from=worker-build /app/sites.input /app/worker.js /app/feeds.sqlite ./
+COPY --from=worker-build /app/node_modules/sharp ./node_modules/sharp
+COPY --from=worker-build /app/node_modules/@img ./node_modules/@img
+COPY --from=worker-build /app/node_modules/detect-libc ./node_modules/detect-libc
+COPY --from=worker-build /app/node_modules/semver ./node_modules/semver
 RUN mkdir /storage && chown bun:bun /storage
-ENV RSS_STORAGE=/storage RSS_SEED=/app/feeds.sqlite
+ENV RSS_STORAGE=/storage/rss RSS_SEED=/app/feeds.sqlite METADATA_CATALOG=/app/sites.input CSBUDDY_METADATA_DB=/storage/metadata/metadata.sqlite METADATA_PUBLIC_DIR=/storage/metadata/public
 USER bun
 CMD ["bun", "worker.js", "--watch"]
 

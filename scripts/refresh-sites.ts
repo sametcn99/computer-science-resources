@@ -1,12 +1,11 @@
-import { readCatalog } from '../data/catalog'
+import { sites } from './metadata-catalog'
 import { domain, download, parseHead, optimizeIcon, fallbackIcon } from './site-preview'
 import { brands } from '../app/brands'
-
 import { openMetadata } from '../data/metadata'
 import { exportIcons } from './export-icons'
 
-export async function refreshSites(signal?: AbortSignal) {
-  const categories = await readCatalog()
+export async function refreshSites(signal?: AbortSignal, concurrency = 12) {
+  const rows = await sites()
   const db = openMetadata()
   try {
     const now = Date.now()
@@ -22,22 +21,21 @@ export async function refreshSites(signal?: AbortSignal) {
         .all()
         .map((r) => [r.host, r.id])
     )
+    const oldIcons = new Map(icons)
     const timeout = () =>
       signal ? AbortSignal.any([signal, AbortSignal.timeout(5500)]) : undefined
     const refresh = Bun.argv.includes('--all')
     const retry = Bun.argv.includes('--missing')
     const groups = new Map<string, Map<string, string>>()
-    for (const c of categories)
-      for (const t of c.subcategories)
-        for (const { url, name } of t.resources) {
-          const host = new URL(url).hostname
-          let urls = groups.get(host)
-          if (!urls) {
-            urls = new Map()
-            groups.set(host, urls)
-          }
-          urls.set(url, name)
-        }
+    for (const { url, name } of rows) {
+      const host = new URL(url).hostname
+      let urls = groups.get(host)
+      if (!urls) {
+        urls = new Map()
+        groups.set(host, urls)
+      }
+      urls.set(url, name)
+    }
     const active = new Set([...groups.values()].flatMap((urls) => [...urls.keys()]))
     const pages = new Map<string, ReturnType<typeof parseHead>['preview'] | undefined>()
     const images = new Map<string, Uint8Array>()
@@ -74,7 +72,11 @@ export async function refreshSites(signal?: AbortSignal) {
             if (signal?.aborted) break
             pages.set(key, undefined)
           }
-          if (!brand && !tried && (!icons.has(host) || refresh)) {
+          if (
+            !brand &&
+            !tried &&
+            (!icons.has(host) || refresh || (checked && checked < now - 30 * 86400000))
+          ) {
             tried = true
             links.push(new URL('/apple-touch-icon.png', url).href)
             const root = domain(url)
@@ -84,6 +86,10 @@ export async function refreshSites(signal?: AbortSignal) {
               if (fallback) links.push(fallback)
             }
             for (const link of links) {
+              if (signal?.aborted) {
+                pages.delete(key)
+                break
+              }
               try {
                 const { bytes } = await download(new URL(link), true, 3, timeout())
                 const webp = await optimizeIcon(bytes)
@@ -109,22 +115,26 @@ export async function refreshSites(signal?: AbortSignal) {
       .sort((a, b) => a.last - b.last)
       .values()
     await Promise.all(
-      Array.from({ length: 12 }, async () => {
+      Array.from({ length: concurrency }, async () => {
         for (const { host, urls } of jobs) {
           if (signal?.aborted) break
           await processHost([host, urls])
         }
       })
     )
+    const removed = [...checks.keys()].filter((url) => !active.has(url))
+    const iconChange = [...oldIcons].some(
+      ([host, id]) => !groups.has(host) || icons.get(host) !== id
+    )
+    if (!pages.size && !removed.length && !images.size && !iconChange) return false
     db.transaction(() => {
-      for (const url of checks.keys())
-        if (!active.has(url)) db.query('DELETE FROM previews WHERE url=?').run(url)
+      for (const url of removed) db.query('DELETE FROM previews WHERE url=?').run(url)
       for (const [url, preview] of pages) {
         db.query(`INSERT INTO previews VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET
       preview=CASE WHEN ? THEN excluded.preview ELSE previews.preview END,checked=excluded.checked`).run(
           url,
           preview ? JSON.stringify(preview) : null,
-          now,
+          preview === undefined ? now - 29 * 86400000 : now,
           preview !== undefined ? 1 : 0
         )
       }
@@ -144,6 +154,7 @@ export async function refreshSites(signal?: AbortSignal) {
       images.size,
       'icons downloaded'
     )
+    return true
   } finally {
     db.close()
   }

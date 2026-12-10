@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "bun --bun next dev",
-    "build": "bun run validate && bun run build:metadata && bun run build:rss && bun run build:site",
+    "build": "bun run validate && bun run build:rss && bun run build:site",
+    "worker": "bun scripts/worker.ts --watch",
     "build:metadata": "bun scripts/build-metadata.ts",
     "build:catalog": "bun scripts/build-catalog.ts",
     "build:rss": "bun scripts/build-rss.ts",

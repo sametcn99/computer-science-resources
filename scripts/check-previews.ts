@@ -1,6 +1,6 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { exportIcons } from './export-icons'
+import { publishMetadata } from './metadata-worker'
 import { openMetadata, readMetadata, saveRanks } from '../data/metadata'
 import { expect } from 'bun:test'
 import sharp from 'sharp'
@@ -92,7 +92,11 @@ try {
   expect(cached.pages[url.href]).toEqual(head.preview)
   expect(cached.ranks['example.org']).toBe(10)
   expect(new Set(Object.values(cached.icons)).size).toBe(1)
-  exportIcons(path, root + '/icons')
+  publishMetadata(path, root)
+  const published = readMetadata(root + '/current.sqlite')
+  expect(published.pages[url.href]).toEqual(head.preview)
+  expect(published.icons['example.org']).toBe(id)
+  expect(published.ranks['example.org']).toBe(10)
   expect(await Bun.file(root + '/icons/' + id + '.webp').bytes()).toEqual(new Uint8Array(webp))
 } finally {
   rmSync(root, { recursive: true, force: true })

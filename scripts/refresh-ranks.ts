@@ -1,17 +1,12 @@
 import { openMetadata, saveRanks } from '../data/metadata'
-import { readCatalog } from '../data/catalog'
+import { sites } from './metadata-catalog'
 export async function refreshRanks(signal?: AbortSignal) {
   const db = openMetadata()
   try {
     if (signal && db.query('SELECT 1 FROM tranco WHERE checked>?').get(Date.now() - 86400000))
       return
-    const categories = await readCatalog()
     const hosts = new Set(
-      categories.flatMap((c) =>
-        c.subcategories.flatMap((t) =>
-          t.resources.map((r) => new URL(r.url).hostname.replace(/^www\./, ''))
-        )
-      )
+      (await sites()).map((row) => new URL(row.url).hostname.replace(/^www\./, ''))
     )
     async function download(path: string) {
       const response = await fetch('https://tranco-list.eu/' + path, {
@@ -48,6 +43,7 @@ export async function refreshRanks(signal?: AbortSignal) {
       if (last !== 1000000 || !Object.keys(ranks).length) throw new Error('Incomplete list')
       saveRanks(db, id, ranks)
       console.log('Tranco ' + id + ': ' + Object.keys(ranks).length + ' catalog hosts ranked.')
+      return true
     } catch (error) {
       console.warn(
         'Tranco unavailable. Using cached ranks or catalog order.',

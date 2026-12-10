@@ -7,11 +7,11 @@ services:
         UMAMI_SCRIPT_URL:
         UMAMI_WEBSITE_ID:
         CSBUDDY_BUILD_WORKERS: ${CSBUDDY_BUILD_WORKERS:-2}
-        CSBUDDY_METADATA_SECONDS: ${CSBUDDY_METADATA_SECONDS:-30}
     environment:
-      RSS_PUBLIC_DIR: /storage/public
+      RSS_PUBLIC_DIR: /storage/rss/public
+      METADATA_PUBLIC_DIR: /storage/metadata/public
     volumes:
-      - rss-data:/storage:ro
+      - storage:/storage:ro
     expose:
       - '3000'
     restart: unless-stopped
@@ -26,17 +26,19 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-  rss-worker:
+  worker:
     build:
       context: .
-      target: rss-worker
+      target: worker
       args:
-        CSBUDDY_METADATA_SECONDS: ${CSBUDDY_METADATA_SECONDS:-30}
         RSS_BUILD_SECONDS: ${RSS_BUILD_SECONDS:-30}
     environment:
+      METADATA_CONCURRENCY: ${METADATA_CONCURRENCY:-6}
+      RSS_LEGACY_DIR: /legacy
       RSS_REFRESH_CONCURRENCY: ${RSS_REFRESH_CONCURRENCY:-8}
     volumes:
-      - rss-data:/storage
+      - storage:/storage
+      - rss-data:/legacy:ro
     restart: unless-stopped
     healthcheck:
       test:
@@ -44,11 +46,13 @@ services:
         - bun
         - -e
         - >-
-          if (!(Date.now() - Number(await Bun.file('/storage/heartbeat').text()) < 900000)) throw Error('RSS worker stalled')
+          for (const path of ['rss/heartbeat','metadata/public/heartbeat'])
+            if (!(Date.now() - Number(await Bun.file('/storage/' + path).text()) < 900000)) throw Error('Stalled ' + path)
       interval: 60s
       timeout: 5s
       retries: 3
-      start_period: 5m
+      start_period: 2m
 
 volumes:
+  storage:
   rss-data:

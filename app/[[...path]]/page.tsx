@@ -1,3 +1,5 @@
+import { liveMetadata } from '../live-metadata'
+import { popularPicks } from '../popular'
 import { collectionCopy, metadataFor, schemaPage } from '../seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -6,6 +8,7 @@ import { origin, resourcePath } from '../shared'
 import Archive from '../archive'
 
 type Props = { params: Promise<{ path?: string[] }> }
+export const revalidate = 300
 export const dynamicParams = false
 export function generateStaticParams() {
   return [...pages.keys()].map((path) => ({ path: path.split('/').filter(Boolean) }))
@@ -34,6 +37,8 @@ export default async function Page(props: Props) {
   } = await resolve(props)
   const crumbs = [{ name: 'All resources', path: '/' }]
   const { rows: catalogRows, ...collection } = c
+  const ranks = page === 1 && c.picks ? liveMetadata()?.ranks : undefined
+  if (ranks) collection.picks = popularPicks(catalogRows, ranks, c.base === '/')
   if (c.category)
     crumbs.push({
       name: sections.find((s) => s.id === c.category)!.name,

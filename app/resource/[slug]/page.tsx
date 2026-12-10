@@ -1,3 +1,4 @@
+import { SourcePreview } from '../../source-preview'
 import { metadataFor, resourceCopy, schemaPage } from '../../seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -32,10 +33,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Detail(props: Props) {
   const resource = await resolve(props)
   const { row, topics, host, summary } = resource
-  const preview = previews[row.url]
-  const sourceTitle =
-    preview?.title.toLowerCase() !== row.name.toLowerCase() ? preview?.title : undefined
-  const sourceText = preview?.description !== row.description ? preview?.description : undefined
   const matches = similarResources(resource, 7)
   const related = matches.slice(0, 6)
   const section = sections.find((s) => s.id === row.category)!
@@ -101,21 +98,7 @@ export default async function Detail(props: Props) {
           <DetailActions row={row} />
         </div>
         <p>{summary}</p>
-        {preview && (sourceTitle || sourceText) && (
-          <details className="source-preview">
-            <summary>
-              <ChevronRight />
-              Source preview
-            </summary>
-            <div>
-              {preview.site && preview.site !== row.name && preview.site !== sourceTitle && (
-                <small dir="auto">{preview.site}</small>
-              )}
-              {sourceTitle && <strong dir="auto">{sourceTitle}</strong>}
-              {sourceText && <p dir="auto">{sourceText}</p>}
-            </div>
-          </details>
-        )}
+        <SourcePreview key={row.slug} row={row} initial={previews[row.url] ?? null} />
         <nav className="topics" aria-label="Topics">
           {topics.map((t) => (
             <SiteLink href={t.path} key={t.path}>
