@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { pages, sections } from '../catalog'
 import { origin, resourcePath } from '../shared'
 import Archive from '../archive'
+import { posts } from '../rss/posts'
 
 type Props = { params: Promise<{ path?: string[] }> }
 export const dynamicParams = false
@@ -33,6 +34,7 @@ export default async function Page(props: Props) {
     rows
   } = await resolve(props)
   const crumbs = [{ name: 'All resources', path: '/' }]
+  const { rows: catalogRows, ...collection } = c
   if (c.category)
     crumbs.push({
       name: sections.find((s) => s.id === c.category)!.name,
@@ -62,15 +64,19 @@ export default async function Page(props: Props) {
       {!c.saved && rows.length > 0 && (
         <script
           type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Escaped JSON-LD for structured data.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
         />
       )}
       <Archive
         key={path}
-        collection={c}
+        collection={collection}
+        initialRows={c.saved ? [] : rows}
+        rowCount={catalogRows.length}
         page={page}
         sections={sections}
         total={pages.get('/')!.collection.rows.length}
+        rssCount={posts.length}
       />
     </>
   )

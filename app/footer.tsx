@@ -1,6 +1,6 @@
-import { ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake, ImagePlus } from 'lucide-react'
 import { all, sections } from './catalog'
-import { repo } from './shared'
+import { repo, siteLogoPath, siteName } from './shared'
 
 // Single-topic collections already have a link in the category list.
 const topics = sections
@@ -17,16 +17,38 @@ const community = [
   ['Report an issue', 'issues/new?template=bug.yml'],
   ['Accessibility', 'blob/main/ACCESSIBILITY.md']
 ]
+const sponsorsUrl = 'https://github.com/sponsors/sametcn99'
 
 export default function Footer() {
   return (
     <footer id="archive-footer" tabIndex={-1}>
       <div className="footer-inner">
+        <section className="footer-sponsors" aria-labelledby="footer-sponsors">
+          <div className="footer-sponsors-heading">
+            <h2 id="footer-sponsors">Community sponsorship</h2>
+            <a href={sponsorsUrl} className="footer-sponsors-cta">
+              <HeartHandshake aria-hidden="true" />
+              Sponsor on GitHub
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <a href={sponsorsUrl} className="footer-sponsors-link">
+            <span className="sr">Sponsor CSBuddy on GitHub</span>
+            <ul className="footer-sponsor-slots" aria-hidden="true">
+              {['one', 'two', 'three', 'four'].map((slot) => (
+                <li key={slot}>
+                  <ImagePlus />
+                  <span>Your logo here</span>
+                </li>
+              ))}
+            </ul>
+          </a>
+        </section>
         <div className="footer-grid">
           <div className="footer-about">
             <a href="/" className="footer-brand">
-              <img src="/logo.svg" width="28" height="28" alt="" />
-              CS Resources
+              <img src={siteLogoPath} width="28" height="28" alt="" />
+              {siteName}
             </a>
             <p>
               A community-maintained archive of computer science courses, coding exercises, labs and

@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
 import { priceLabels } from '../data/pricing.json'
 import { searchTitles, type Collection } from './catalog'
-import { origin, pagePath, pageSize, type Entry } from './shared'
+import { origin, pagePath, pageSize, siteName, type Entry } from './shared'
 import { socialImages } from './social'
 
-const siteName = 'CS Resources'
 const fullName = 'Computer Science Resources'
 const website = {
   '@type': 'WebSite',
@@ -53,7 +52,7 @@ export function collectionCopy(c: Collection, page: number) {
   const subject = home ? fullName : price + (c.searchTitle ?? c.title)
   const suffix = page > 1 ? ' – Page ' + page : ''
   const name = subject + suffix
-  const title = home ? name + ' | Coding Practice & Courses' : branded(name)
+  const title = home ? name + ' | ' + siteName : branded(name)
   const start = (page - 1) * pageSize
   const rows = c.rows.slice(start, start + pageSize)
   let description = c.description

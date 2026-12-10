@@ -1,0 +1,250 @@
+import { expect } from 'bun:test'
+import { validateSummaries } from './catalog-validation'
+import { readCatalog } from '../data/catalog'
+import type { Entry } from '../app/shared'
+import type { Post } from '../app/rss/posts'
+
+type PageSchema = {
+  '@type': string
+  url: string
+  isPartOf: { '@type': string }
+  primaryImageOfPage: { url: string }
+  breadcrumb: { itemListElement: { item: string; position: number }[] }
+  mainEntity: {
+    '@type': string
+    url: string
+    description: string
+    itemListElement: { url: string }[]
+  }
+  relatedLink: string[]
+}
+
+const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
+const concurrency = Number(Bun.env.SITE_CHECK_CONCURRENCY ?? 8)
+expect(Number.isInteger(concurrency) && concurrency >= 1 && concurrency <= 32).toBeTruthy()
+const categories = await readCatalog()
+async function get(path: string) {
+  const response = await fetch(new URL(path, base))
+  expect(response.status, path).toBe(200)
+  return response.text()
+}
+
+const sitemap = await get('/sitemap.xml')
+const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => new URL(match[1]))
+expect(urls.length > 0).toBeTruthy()
+expect(new Set(urls.map((u) => u.href)).size).toBe(urls.length)
+expect((await get('/robots.txt')).includes(urls[0].origin + '/sitemap.xml')).toBeTruthy()
+const searchIndex: Entry[] = JSON.parse(await get('/search-index.json'))
+const summaries = validateSummaries(
+  categories.flatMap((category) => category.subcategories.flatMap((topic) => topic.resources))
+)
+expect(new Set(searchIndex.map((row) => row.url))).toStrictEqual(new Set(summaries.keys()))
+expect(searchIndex.length).toBe(summaries.size)
+expect(
+  searchIndex.every((row) => !('summary' in row)),
+  'Search index includes full summaries'
+).toBeTruthy()
+const iconsByUrl = new Map(searchIndex.map((row) => [row.url, row.icon]))
+const titles = new Set()
+const descriptions = new Set()
+const listed = new Set()
+const details = new Map<string, string>()
+const related = new Map<string, string[]>()
+const sitemapUrls = new Set(urls.map((url) => url.href))
+function host(url: string) {
+  return new URL(url).hostname.replace(/^www\./, '')
+}
+function checkReferral(href: string | undefined, original: string, siteHost: string) {
+  if (!href) throw new Error(original)
+  const outbound = new URL(
+    href.replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"')
+  )
+  const source = new URL(original)
+  for (const [name, value] of [
+    ['utm_source', siteHost],
+    ['utm_medium', 'referral']
+  ]) {
+    if (source.searchParams.has(name)) continue
+    expect(outbound.searchParams.get(name), original).toBe(value)
+    outbound.searchParams.delete(name)
+  }
+  expect([...outbound.searchParams], original).toStrictEqual([...source.searchParams])
+  outbound.search = source.search = ''
+  expect(outbound.href, original).toBe(source.href)
+}
+const aliases = new Map<string, string>()
+for (const row of searchIndex.filter((r) => r.canonicalSlug)) {
+  const from = urls[0].origin + '/resource/' + row.slug
+  const to = urls[0].origin + '/resource/' + row.canonicalSlug
+  expect(!sitemapUrls.has(from) && sitemapUrls.has(to), from).toBeTruthy()
+  aliases.set(from, to)
+}
+async function checkPage(url: URL) {
+  const html = await get(url.pathname)
+  const head = html.split('</head>')[0]
+  function meta(key: string) {
+    const tags = [
+      ...head.matchAll(new RegExp('<meta (?:property|name)="' + key + '" content="([^"]+)"', 'g'))
+    ]
+    expect(tags.length, url.pathname + ' ' + key).toBe(1)
+    return tags[0][1]
+  }
+  expect((html.match(/<h1[ >]/g) ?? []).length, url.pathname).toBe(1)
+  expect((head.match(/<link rel="canonical"/g) ?? []).length, url.pathname).toBe(1)
+  const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  if (!canonical) throw new Error(url.pathname)
+  const target = aliases.get(url.href) ?? url.href
+  expect(new URL(canonical).href, url.pathname).toBe(target)
+  expect(new URL(meta('og:url')).href, url.pathname).toBe(target)
+  expect(meta('robots')).toMatch(/max-image-preview:large/)
+  for (const [, href] of head.matchAll(/<link rel="(?:prev|next)" href="([^"]+)"/g))
+    expect(sitemapUrls.has(new URL(href).href), href).toBeTruthy()
+  expect(!/<meta name="robots" content="[^"]*noindex/.test(html), url.pathname).toBeTruthy()
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1]
+  if (!(title && !titles.has(title))) throw new Error(url.pathname)
+  titles.add(title)
+  const description = meta('description')
+  expect(!descriptions.has(description), 'Repeated description on ' + url.pathname).toBeTruthy()
+  descriptions.add(description)
+  for (const prefix of ['og:', 'twitter:']) {
+    expect(meta(prefix + 'title'), url.pathname).toBe(title)
+    expect(meta(prefix + 'description'), url.pathname).toBe(description)
+  }
+  const structuredData = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1]
+  if (!structuredData) throw new Error(url.pathname)
+  const schema: PageSchema = JSON.parse(structuredData)
+  expect(schema.url, url.pathname).toBe(target)
+  expect(schema.isPartOf['@type']).toBe('WebSite')
+  expect(schema.primaryImageOfPage.url).toBe(meta('og:image'))
+  if (url.pathname !== '/') {
+    const crumbs = schema.breadcrumb.itemListElement
+    expect(crumbs.at(-1)?.item, url.pathname).toBe(target)
+    for (const [i, crumb] of crumbs.entries()) expect(crumb.position).toBe(i + 1)
+  }
+  if (url.pathname === '/rss') {
+    expect(schema['@type']).toBe('CollectionPage')
+    const posts: Post[] = JSON.parse(await get('/rss/posts.json'))
+    expect(
+      posts.length && new Set(posts.map((post) => post.url)).size === posts.length
+    ).toBeTruthy()
+    expect(schema.mainEntity.itemListElement.map((item) => item.url)).toStrictEqual(
+      posts.slice(0, 24).map((post) => post.url)
+    )
+    const outbound = Array.from(
+      html.matchAll(/<h2><a href="([^"]+)" target="_blank" rel="noopener"/g),
+      (m) => m[1]
+    )
+    expect(outbound.length).toBe(schema.mainEntity.itemListElement.length)
+    outbound.forEach((href, i) => {
+      checkReferral(href, posts[i].url, url.hostname)
+    })
+    return
+  }
+  // Each card must lead to a page with an indexable canonical destination.
+  const links = Array.from(
+    html.matchAll(/<h[23]><a href="(\/resource\/[^"]+)"/g),
+    (m) => url.origin + m[1]
+  )
+  for (const link of links) expect(sitemapUrls.has(aliases.get(link) ?? link), link).toBe(true)
+  if (url.pathname.startsWith('/resource/')) {
+    expect(schema['@type']).toBe('ItemPage')
+    expect(schema.mainEntity['@type']).toBe('LearningResource')
+    expect(schema.mainEntity.description, url.pathname).toBe(
+      summaries.get(schema.mainEntity.url) ?? ''
+    )
+    const outbound = html.match(/<a class="add" href="([^"]+)" target="_blank" rel="noopener"/)?.[1]
+    checkReferral(outbound, schema.mainEntity.url, url.hostname)
+    expect(links).toStrictEqual(schema.relatedLink)
+    expect(links.length <= 6 && !links.includes(url.href), url.pathname).toBeTruthy()
+    const icon = iconsByUrl.get(schema.mainEntity.url)
+    if (icon) expect(html.includes('src="/favicons/' + icon + '.webp"'), url.pathname).toBeTruthy()
+    details.set(url.href, schema.mainEntity.url)
+    related.set(url.href, links)
+    return
+  }
+  expect(schema['@type']).toBe('CollectionPage')
+  expect(schema.mainEntity.itemListElement.length > 0).toBeTruthy()
+  expect(links, url.pathname).toStrictEqual(
+    schema.mainEntity.itemListElement.map((item) => item.url)
+  )
+  if (url.pathname === '/' || url.pathname.startsWith('/resources/page/')) {
+    for (const item of schema.mainEntity.itemListElement) {
+      expect(!listed.has(item.url), item.url).toBeTruthy()
+      listed.add(item.url)
+    }
+  }
+}
+const pages = [...urls, ...Array.from(aliases.keys(), (link) => new URL(link))]
+let nextPage = 0
+await Promise.all(
+  Array.from({ length: Math.min(concurrency, pages.length) }, async () => {
+    while (nextPage < pages.length) await checkPage(pages[nextPage++])
+  })
+)
+async function checkPicks(path: string, resources: Set<string>) {
+  const html = await get(path)
+  const picks = Array.from(html.matchAll(/<a class="pick-link" href="([^"]+)"/g), (m) =>
+    details.get(urls[0].origin + m[1])
+  )
+  if (picks.length) {
+    const invitation = html.indexOf(
+      'class="sponsor-card" href="mailto:sametcn99@gmail.com?subject=CSBuddy%20sponsorship"'
+    )
+    expect(invitation >= 0 && invitation < html.indexOf('class="spotlight"'), path).toBeTruthy()
+  }
+  expect(picks.length <= 5, path).toBeTruthy()
+  for (const pick of picks)
+    expect(pick && resources.has(pick), path + ' contains unrelated pick ' + pick).toBeTruthy()
+  expect(new Set(picks.map((pick) => host(pick!))).size, path).toBe(picks.length)
+  return picks.length
+}
+const home = await get('/')
+const header = home.match(/<header>(.*?)<\/header>/s)?.[1]
+if (!header) throw new Error('Missing navigation header')
+expect(header.includes('template=resource.yml'), 'Missing navigation suggestion link').toBeTruthy()
+expect(
+  !header.includes('aria-label="GitHub repository"'),
+  'Unexpected navigation GitHub link'
+).toBeTruthy()
+const footer = home.match(/<footer id="archive-footer" tabindex="-1">(.*?)<\/footer>/s)?.[1]
+if (!footer) throw new Error('Missing server-rendered footer')
+for (const category of categories)
+  expect(footer.includes('href="/resources/' + category.id + '"'), category.id).toBeTruthy()
+for (const [, href] of footer.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
+  if (href === '/sitemap.xml' || href === '/llms.txt') await get(href)
+  else expect(sitemapUrls.has(new URL(href, urls[0]).href), href).toBeTruthy()
+}
+const sidebar = home.match(/<aside>(.*?)<\/aside>/s)?.[1]
+if (!sidebar) throw new Error('Missing resource navigation')
+const expected = new Set<string>()
+await get('/resources/')
+for (const category of categories) {
+  const path = '/resources/' + category.id + '/'
+  const categoryResources = new Set(
+    category.subcategories.flatMap((t) => t.resources.map((r) => r.url))
+  )
+  await checkPicks(path, categoryResources)
+  for (const topic of category.subcategories) {
+    expect(
+      sidebar.includes('href="' + path + topic.id + '"'),
+      'Missing sidebar link for ' + topic.id
+    ).toBeTruthy()
+    for (const r of topic.resources) expected.add(r.url)
+    await checkPicks(path + topic.id, new Set(topic.resources.map((r) => r.url)))
+    for (const suffix of ['free/', 'freemium/', 'paid/']) await get(path + topic.id + '/' + suffix)
+  }
+}
+expect((await checkPicks('/', expected)) > 0, 'Missing popular picks').toBeTruthy()
+expect(listed).toStrictEqual(new Set(details.keys()))
+expect(details.size).toBe(expected.size)
+expect(new Set(details.values())).toStrictEqual(expected)
+for (const [page, links] of related) {
+  const hosts = [page, ...links].map((link) => host(details.get(link)!))
+  expect(new Set(hosts).size, page).toBe(hosts.length)
+}
+expect((await fetch(new URL('/resource/nonexistent-for-test', base))).status).toBe(404)
+expect((await get('/saved')).includes('noindex')).toBeTruthy()
+expect((await fetch(new URL('/resources/unknown-category-for-test', base))).status).toBe(404)
+console.log(
+  `Verified ${urls.length} sitemap pages, ${listed.size} unique links, popular picks and legacy routes.`
+)

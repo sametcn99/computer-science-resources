@@ -1,87 +1,86 @@
-import { get } from 'node:https'
-import { lookup } from 'node:dns'
 import { parse } from 'tldts'
 import ipaddr from 'ipaddr.js'
 import { Parser } from 'htmlparser2'
 import decodeIco from 'decode-ico'
-import sharp from 'sharp'
+import sharp, { type Sharp } from 'sharp'
 
-export function publicAddress(address) {
+export function publicAddress(address: string) {
   return ipaddr.IPv4.isValid(address) && ipaddr.parse(address).range() === 'unicast'
 }
 
-export function fallbackIcon(host) {
+export function fallbackIcon(host: string) {
   // Only public catalog hostnames go to the fallback provider, never paths or queries.
   const { domain, isIcann } = parse(host)
   if (isIcann && domain)
     return 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(host)
 }
 
-export function domain(url) {
+export function domain(url: URL) {
   const { domain, isIcann, isPrivate } = parse(url.hostname, { allowPrivateDomains: true })
   return isIcann || isPrivate ? domain : null
 }
 
 // Resolve once, then pass only a public address to the TLS socket. Recheck each redirect.
 export async function download(
-  url,
-  mode = false,
+  url: URL,
+  mode: boolean | 'feed' = false,
   redirects = 3,
   signal = AbortSignal.timeout(5500)
-) {
+): Promise<{ url: URL; bytes: Uint8Array }> {
   const image = mode === true
   const feed = mode === 'feed'
   if (url.protocol !== 'https:' || url.username || url.password || url.port || !domain(url))
     throw Error('Invalid destination')
-  const response = await new Promise((resolve, reject) => {
-    get(
-      url,
-      {
-        agent: false,
-        family: 4,
-        signal,
-        lookup(host, options, callback) {
-          lookup(host, { family: 4 }, (err, address) => {
-            if (err || !publicAddress(address)) return callback(err ?? Error('Non-public address'))
-            callback(null, address, 4)
-          })
-        },
-        headers: {
-          'user-agent':
-            'CSResourcesPreview/1.0 (+https://github.com/sametcn99/computer-science-resources)',
-          accept: feed
-            ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
-            : image
-              ? 'image/*'
-              : 'text/html'
-        }
-      },
-      resolve
-    ).on('error', reject)
+
+  signal.throwIfAborted()
+  const [resolved] = await Bun.dns.lookup(url.hostname, { family: 4, backend: 'system' })
+  if (!resolved || !publicAddress(resolved.address)) throw Error('Non-public address')
+  const address = new URL(url)
+  address.hostname = resolved.address
+  const response = await fetch(address, {
+    signal,
+    redirect: 'manual',
+    proxy: false,
+    tls: { serverName: url.hostname },
+    headers: {
+      host: url.hostname,
+      'user-agent': 'CSBuddyPreview/1.0 (+https://github.com/sametcn99/computer-science-resources)',
+      accept: feed
+        ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
+        : image
+          ? 'image/*'
+          : 'text/html'
+    }
   })
-  const { statusCode, headers } = response
-  if (statusCode !== 200) {
-    response.destroy()
-    if (redirects && [301, 302, 303, 307, 308].includes(statusCode) && headers.location) {
-      const next = new URL(headers.location, url)
+  const location = response.headers.get('location')
+  if (response.status !== 200 || !response.body) {
+    await response.body?.cancel()
+    if (redirects && [301, 302, 303, 307, 308].includes(response.status) && location) {
+      const next = new URL(location, url)
       if (image || domain(next) === domain(url)) return download(next, mode, redirects - 1, signal)
     }
-    throw Error('HTTP ' + statusCode)
+    throw Error('HTTP ' + response.status)
   }
   const limit = feed ? 3 * 1024 * 1024 : image ? 512 * 1024 : 192 * 1024
-  const chunks = []
+  const chunks: Uint8Array[] = []
+  const decoder = new TextDecoder()
   let size = 0
-  for await (const chunk of response) {
-    size += chunk.length
-    if (feed && size > limit) throw Error('Large feed')
-    if (size > limit && image) throw Error('Large icon')
+  let tail = ''
+  for await (const chunk of response.body) {
+    size += chunk.byteLength
+    if (size > limit && (feed || image)) throw Error(feed ? 'Large feed' : 'Large icon')
     chunks.push(chunk)
-    if (!feed && (size >= limit || (!image && /<\/head\s*>/i.test(chunk.toString())))) break
+    if (!feed && size >= limit) break
+    if (!feed && !image) {
+      const text = tail + decoder.decode(chunk, { stream: true })
+      if (/<\/head\s*>/i.test(text)) break
+      tail = text.slice(-32)
+    }
   }
-  return { url, bytes: Buffer.concat(chunks).subarray(0, limit) }
+  return { url, bytes: new Uint8Array(Bun.concatArrayBuffers(chunks)).subarray(0, limit) }
 }
 
-function clean(text, limit) {
+function clean(text: string | undefined, limit: number) {
   const value = text?.replace(/[\p{Cf}\p{Cc}\s]+/gu, ' ').trim()
   if (
     !value ||
@@ -92,9 +91,9 @@ function clean(text, limit) {
     return
   return value.length <= limit ? value : value.slice(0, limit - 1).replace(/\s+\S*$/, '') + '…'
 }
-export function parseHead(html, url, name) {
-  const tags = new Map()
-  const icons = []
+export function parseHead(html: string, url: URL, name?: string) {
+  const tags = new Map<string, string>()
+  const icons: { link: URL; size: number }[] = []
   let inTitle = false,
     title = '',
     done = false,
@@ -117,7 +116,10 @@ export function parseHead(html, url, name) {
           /(?:^|\s)(?:apple-touch-icon(?:-precomposed)?|icon)(?:\s|$)/i.test(attrs.rel) &&
           !/\.svg$/i.test(link.pathname)
         ) {
-          icons.push({ link, size: parseInt(attrs.sizes) || (/apple/i.test(attrs.rel) ? 180 : 16) })
+          icons.push({
+            link,
+            size: parseInt(attrs.sizes, 10) || (/apple/i.test(attrs.rel) ? 180 : 16)
+          })
         }
       }
     },
@@ -141,10 +143,11 @@ export function parseHead(html, url, name) {
   )
     return { preview: null, links: [], blocked: true }
   const site = clean(tags.get('og:site_name'), 55)
-  const generic = /^(home|home page|steam store|loading|login|welcome)$/i.test(heading)
+  const generic = /^(home|home page|steam store|loading|login|welcome)$/i.test(heading ?? '')
   const wrongGame =
     url.hostname === 'store.steampowered.com' &&
-    !heading?.toLowerCase().includes(name?.toLowerCase())
+    name !== undefined &&
+    !heading?.toLowerCase().includes(name.toLowerCase())
   const preview = heading && !generic && !wrongGame ? { title: heading, description, site } : null
   icons.sort((a, b) => Math.abs(80 - a.size) - Math.abs(80 - b.size))
   const links = new Set(icons.map((i) => i.link.href).slice(0, 2))
@@ -152,17 +155,18 @@ export function parseHead(html, url, name) {
   return { preview, links: [...links] }
 }
 
-export async function optimizeIcon(bytes) {
-  let image
-  if (bytes.readUInt32LE() === 65536) {
-    const count = bytes.readUInt16LE(4)
+export async function optimizeIcon(bytes: Uint8Array) {
+  let image: Sharp | undefined
+  let view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  if (view.getUint32(0, true) === 65536) {
+    const count = view.getUint16(4, true)
     if (!count || count > 16) throw Error('Too many frames')
     // Validate embedded bitmap dimensions before handing ICO frames to the decoder.
     for (let i = 0; i < count; i++) {
-      const offset = bytes.readUInt32LE(18 + i * 16)
+      const offset = view.getUint32(18 + i * 16, true)
       if (
-        bytes.readBigUInt64BE(offset) !== 0x89504e470d0a1a0an &&
-        (bytes.readUInt32LE(offset + 4) > 256 || bytes.readUInt32LE(offset + 8) > 512)
+        view.getBigUint64(offset) !== 0x89504e470d0a1a0an &&
+        (view.getUint32(offset + 4, true) > 256 || view.getUint32(offset + 8, true) > 512)
       )
         throw Error('Oversize frame')
     }
@@ -171,15 +175,18 @@ export async function optimizeIcon(bytes) {
     )[0]
     if (frame.type === 'bmp')
       image = sharp(frame.data, { raw: { width: frame.width, height: frame.height, channels: 4 } })
-    else bytes = Buffer.from(frame.data)
+    else {
+      bytes = frame.data
+      view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    }
   }
   if (!image) {
-    const magic = bytes.readUInt32BE()
+    const magic = view.getUint32(0)
     if (
       magic !== 0x89504e47 &&
       magic !== 0x52494646 &&
       magic !== 0x47494638 &&
-      bytes.readUInt16BE() !== 0xffd8
+      view.getUint16(0) !== 0xffd8
     )
       throw Error('Unsupported image')
     image = sharp(bytes, { limitInputPixels: 1024 * 1024 })

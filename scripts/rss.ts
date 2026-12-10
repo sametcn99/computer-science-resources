@@ -1,8 +1,8 @@
 import { Parser } from 'htmlparser2'
 import { SaxesParser } from 'saxes'
-import { domain, download } from './site-preview.mjs'
+import { domain, download } from './site-preview'
 
-export function safeUrl(value, base) {
+export function safeUrl(value: string | undefined, base?: URL) {
   if (!value?.trim()) return
   try {
     const url = new URL(value.trim(), base)
@@ -12,8 +12,8 @@ export function safeUrl(value, base) {
   } catch {}
 }
 
-export function discover(html, page) {
-  const links = new Set()
+export function discover(html: string, page: URL) {
+  const links = new Set<string>()
   let base = page
   const parser = new Parser({
     onopentag(tag, attrs) {
@@ -37,7 +37,7 @@ export function discover(html, page) {
   return [...links].slice(0, 3)
 }
 
-function plain(value, limit) {
+function plain(value: string | undefined, limit: number) {
   let text = '',
     skip = 0
   const parser = new Parser({
@@ -56,11 +56,19 @@ function plain(value, limit) {
   return text.replace(/\s+/g, ' ').trim().slice(0, limit)
 }
 
-export function parseFeed(xml, base) {
+export type FeedPosts = {
+  title: string
+  url: string
+  summary: string
+  published: string | null
+}[]
+
+export function parseFeed(xml: string, base: URL): FeedPosts {
   const parser = new SaxesParser()
-  const stack = [],
-    posts = new Map()
-  let item, depth
+  const stack: { name: string; url: URL }[] = []
+  const posts = new Map<string, FeedPosts[number]>()
+  let item: Record<string, string | undefined> | undefined
+  let depth = 0
   parser.on('doctype', () => {
     throw Error('DTD forbidden')
   })
@@ -76,7 +84,7 @@ export function parseFeed(xml, base) {
     if (
       !item &&
       ((name === 'entry' && parent?.name === 'feed') ||
-        (name === 'item' && ['channel', 'rdf:rdf'].includes(parent?.name)))
+        (name === 'item' && ['channel', 'rdf:rdf'].includes(parent?.name ?? '')))
     ) {
       item = {}
       depth = stack.length
@@ -90,7 +98,7 @@ export function parseFeed(xml, base) {
       item.link = safeUrl(attributes.href, url)?.href
     }
   })
-  function add(chunk) {
+  function add(chunk: string) {
     if (!item || stack.length <= depth) return
     const field = stack[depth].name
     if (
@@ -112,10 +120,13 @@ export function parseFeed(xml, base) {
   parser.on('cdata', add)
   parser.on('closetag', () => {
     const node = stack.pop()
-    if (!item || stack.length !== depth - 1) return
+    if (!node || !item || stack.length !== depth - 1) return
     const title = plain(item.title, 300)
-    const url = safeUrl(item.link || (/^https:\/\//.test(item.guid) ? item.guid : ''), node.url)
-    const date = Date.parse(item.pubdate || item.published || item.updated || item['dc:date'])
+    const url = safeUrl(
+      item.link || (/^https:\/\//.test(item.guid ?? '') ? item.guid : ''),
+      node.url
+    )
+    const date = Date.parse(item.pubdate || item.published || item.updated || item['dc:date'] || '')
     const summary = plain(item.summary || item.description, 240)
     item = undefined
     if (!title || !url || url.href === base.href || date > Date.now()) return
@@ -131,7 +142,7 @@ export function parseFeed(xml, base) {
     .slice(0, 20)
 }
 
-export async function fetchFeed(href) {
+export async function fetchFeed(href: string) {
   const { bytes, url } = await download(new URL(href), 'feed')
-  return { feed: url.href, posts: parseFeed(bytes.toString(), url) }
+  return { feed: url.href, posts: parseFeed(new TextDecoder().decode(bytes), url) }
 }

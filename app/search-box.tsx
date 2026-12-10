@@ -2,9 +2,9 @@
 
 import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { ArrowRight, Search, X } from 'lucide-react'
-import { createSearchIndex, searchRows, maxQuery } from './search'
+import { maxQuery } from './search'
 import { Mark } from './mark'
-import { pageSize, resourcePath, type Entry, type Section } from './shared'
+import { pageSize, resourcePath, type Entry } from './shared'
 
 type ArchiveSearch = {
   title: string
@@ -14,21 +14,21 @@ type ArchiveSearch = {
   onChange: (value: string) => void
   onSubmit: () => void
   onBlur: () => void
-  matches: (value: string) => Entry[]
+  matches: (value: string) => Promise<Entry[]>
 }
 
-export function SearchBox({ sections, archive }: { sections: Section[]; archive?: ArchiveSearch }) {
+export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
   const input = useRef<HTMLInputElement>(null)
   const [draft, setDraft] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
-  const [unavailable, setUnavailable] = useState(false)
-  const [index, setIndex] = useState<ReturnType<typeof createSearchIndex>>()
+  const [suggestions, setSuggestions] = useState<{ term: string; rows: Entry[] | null }>()
   const [modifier, setModifier] = useState('Ctrl')
   const value = archive?.value ?? draft
   const term = value.trim()
   const show = !archive && open && !!term
-  const options = show && index ? searchRows(index, term).slice(0, 5) : []
+  const current = suggestions?.term === term ? suggestions : undefined
+  const options = show ? (current?.rows ?? []) : []
   const selected = options[active]
   useEffect(() => {
     if (/Mac|iPhone|iPad/.test(navigator.platform)) setModifier('⌘')
@@ -49,19 +49,22 @@ export function SearchBox({ sections, archive }: { sections: Section[]; archive?
     document.addEventListener('keydown', focusSearch)
     return () => document.removeEventListener('keydown', focusSearch)
   }, [])
-  // Detail pages load the catalog only on demand.
   useEffect(() => {
-    if (!show || index) return
-    setUnavailable(false)
+    if (!show) return
     const controller = new AbortController()
-    fetch('/search-index.json', { signal: controller.signal })
-      .then((response) => response.json())
-      .then((rows) => setIndex(createSearchIndex(rows, sections)))
+    fetch('/suggestions.json?q=' + encodeURIComponent(term), { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not load suggestions')
+        return response.json()
+      })
+      .then((rows) => {
+        if (!controller.signal.aborted) setSuggestions({ term, rows })
+      })
       .catch(() => {
-        if (!controller.signal.aborted) setUnavailable(true)
+        if (!controller.signal.aborted) setSuggestions({ term, rows: null })
       })
     return () => controller.abort()
-  }, [show, index, sections])
+  }, [show, term])
   function change(next: string) {
     setActive(-1)
     setOpen(true)
@@ -78,9 +81,10 @@ export function SearchBox({ sections, archive }: { sections: Section[]; archive?
       const q = String(new FormData(event.currentTarget).get('q') ?? '')
       if (archive) {
         archive.onChange(q)
-        const rows = archive.matches(q)
         request.respondWith(
-          Promise.resolve({ total: rows.length, resources: rows.slice(0, pageSize) })
+          archive
+            .matches(q)
+            .then((rows) => ({ total: rows.length, resources: rows.slice(0, pageSize) }))
         )
       } else
         request.respondWith(
@@ -195,9 +199,9 @@ export function SearchBox({ sections, archive }: { sections: Section[]; archive?
         <div className="quick-search">
           {!options.length && (
             <p role="status">
-              {unavailable
+              {current?.rows === null
                 ? 'Press Enter to search the archive.'
-                : index
+                : current
                   ? 'No quick matches'
                   : 'Searching…'}
             </p>

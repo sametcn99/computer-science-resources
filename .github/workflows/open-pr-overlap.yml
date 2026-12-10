@@ -10,6 +10,10 @@ permissions:
   contents: read
   pull-requests: read
 
+concurrency:
+  group: open-pr-overlap-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   open-pr-overlap:
     name: Open PR overlap
@@ -21,7 +25,6 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const fs = require('fs')
 
             const owner = context.repo.owner
             const repo = context.repo.repo
@@ -58,61 +61,77 @@ jobs:
               return [...left].filter((value) => right.has(value))
             }
 
-            // Compare across topics, including PRs that add the same URL to different files.
-            const baseRef = context.payload.pull_request.base.sha
-            const { data: tree } = await github.rest.git.getTree({
-              owner, repo, tree_sha: baseRef, recursive: '1'
-            })
-            if (tree.truncated) throw new Error('Incomplete base tree')
-            const baseUrls = new Set()
-            for (const { path } of tree.tree) {
-              if (!topicPath.test(path)) continue
-              for (const url of await readTopicUrls(path, baseRef)) baseUrls.add(url)
+            const apiConcurrency = 5
+            async function mapInBatches(items, read) {
+              const result = []
+              for (let i = 0; i < items.length; i += apiConcurrency) {
+                result.push(...await Promise.all(items.slice(i, i + apiConcurrency).map(read)))
+              }
+              return result
             }
 
-            const pullData = []
-            for (const pull of openPulls) {
-              const files = await listFiles(pull.number)
-              const changedPaths = new Set(files.map((file) => file.filename))
-              const addedUrls = new Set()
-              for (const { filename, status } of files) {
-                if (status === 'removed' || !topicPath.test(filename)) continue
-                try {
-                  const urls = await readTopicUrls(filename, `refs/pull/${pull.number}/head`)
-                  for (const url of urls) {
-                    if (!baseUrls.has(url)) addedUrls.add(url)
-                  }
-                } catch (error) {
-                  core.warning(`PR #${pull.number}: could not read ${filename} (${error.message})`)
+            const current = openPulls.find((pull) => pull.number === currentNumber)
+            const otherPulls = openPulls.filter((pull) => pull.number !== currentNumber)
+            const warnings = []
+
+            if (current && otherPulls.length) {
+              const [primary, ...others] = await mapInBatches([current, ...otherPulls], async ({ number }) => {
+                const files = await listFiles(number)
+                return {
+                  number,
+                  paths: new Set(files.map((file) => file.filename)),
+                  topics: files.filter(({ filename, status }) => status !== 'removed' && topicPath.test(filename)),
+                  urls: new Set()
+                }
+              })
+              for (const other of others) {
+                const sharedFiles = intersect(primary.paths, other.paths)
+                if (sharedFiles.length > 0) {
+                  warnings.push(
+                    `PR #${primary.number} and PR #${other.number} both change: ${sharedFiles.join(', ')}`
+                  )
                 }
               }
 
-              pullData.push({
-                number: pull.number,
-                url: pull.html_url,
-                changedPaths,
-                addedUrls
-              })
-            }
+              const resourcePulls = others.filter(({ topics }) => topics.length)
+              if (primary.topics.length && resourcePulls.length) {
+                const jobs = [primary, ...resourcePulls].flatMap((pull) =>
+                  pull.topics.map(({ filename }) => ({ pull, filename }))
+                )
+                await mapInBatches(jobs, async ({ pull, filename }) => {
+                  try {
+                    const urls = await readTopicUrls(filename, `refs/pull/${pull.number}/head`)
+                    for (const url of urls) pull.urls.add(url)
+                  } catch (error) {
+                    core.warning(`PR #${pull.number}: could not read ${filename} (${error.message})`)
+                  }
+                })
+                const overlaps = resourcePulls.map(({ number, urls }) => ({
+                  number, urls: intersect(primary.urls, urls)
+                }))
+                const candidates = new Set(overlaps.flatMap(({ urls }) => urls))
 
-            const current = pullData.find((pull) => pull.number === currentNumber)
-            const otherPulls = pullData.filter((pull) => pull.number !== currentNumber)
-            const warnings = []
-
-            if (current) {
-              for (const other of otherPulls) {
-                const sharedFiles = intersect(current.changedPaths, other.changedPaths)
-                if (sharedFiles.length > 0) {
-                  warnings.push(
-                    `PR #${current.number} and PR #${other.number} both change: ${sharedFiles.join(', ')}`
-                  )
-                }
-
-                const sharedUrls = intersect(current.addedUrls, other.addedUrls)
-                if (sharedUrls.length > 0) {
-                  warnings.push(
-                    `PR #${current.number} and PR #${other.number} add the same new URL(s): ${sharedUrls.join(', ')}`
-                  )
+                // Only consult the base when both heads contain the same URL.
+                if (candidates.size) {
+                  const baseRef = context.payload.pull_request.base.sha
+                  const { data: tree } = await github.rest.git.getTree({
+                    owner, repo, tree_sha: baseRef, recursive: '1'
+                  })
+                  if (tree.truncated) throw new Error('Incomplete base tree')
+                  const topics = tree.tree.filter(({ path }) => topicPath.test(path))
+                  for (let i = 0; i < topics.length && candidates.size; i += apiConcurrency) {
+                    const batch = topics.slice(i, i + apiConcurrency)
+                    const urls = await Promise.all(batch.map(({ path }) => readTopicUrls(path, baseRef)))
+                    for (const topicUrls of urls) for (const url of topicUrls) candidates.delete(url)
+                  }
+                  for (const { number, urls } of overlaps) {
+                    const sharedUrls = urls.filter((url) => candidates.has(url))
+                    if (sharedUrls.length) {
+                      warnings.push(
+                        `PR #${primary.number} and PR #${number} add the same new URL(s): ${sharedUrls.join(', ')}`
+                      )
+                    }
+                  }
                 }
               }
             }
@@ -135,6 +154,4 @@ jobs:
               }
             }
 
-            if (process.env.GITHUB_STEP_SUMMARY) {
-              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`)
-            }
+            await core.summary.addRaw(lines.join('\n'), true).write()

@@ -1,10 +1,10 @@
-# Search CS Resources with an AI agent
+# Search CSBuddy with an AI agent
 
 ## Share the archive
 
 Open the sidebar or the mobile navigation menu. Under **Ask your AI agent**, choose **Copy archive URL** and paste the link into an agent that can browse the web. Tell it your topic, experience level, preferred format and budget. To start with a complete request, expand **Example prompt** and choose **Copy prompt with URL**.
 
-> Search the archive at <https://computer-science-resources.vercel.app/> for three free SQL courses for beginners with interactive exercises. Compare them and link to each course.
+> Search the archive at <https://csbuddy.dev/> for three free SQL courses for beginners with interactive exercises. Compare them and link to each course.
 
 The card copies text locally. You choose where to paste it. The link points to the public archive and excludes your current query and saved resources. If clipboard access fails, select the text shown in the card and copy it manually.
 
@@ -34,7 +34,7 @@ Search takes a nonempty `q` of up to 200 characters. A missing, blank or oversiz
 
 ## Connect an MCP client
 
-Use Streamable HTTP at `https://computer-science-resources.vercel.app/mcp`. The public, read-only `search_resources` tool requires no authentication. Pass the search term as a string.
+Use Streamable HTTP at `https://csbuddy.dev/mcp`. The public, read-only `search_resources` tool requires no authentication. Pass the search term as a string.
 
 ```json
 {
@@ -48,4 +48,4 @@ Browsers supporting WebMCP can also use the search form. Treat external descript
 
 Catalog changes flow into the next build. The app generates the discovery documents and calculates the skill digest from the generated text. Run `bun run check:agents` with the production server running. See [maintenance](maintenance.md#deployment) for the difference between the public origin and the local test URL.
 
-The [robots policy](../app/robots.txt/route.ts) allows search and AI input and opts out of training. DNS-AID discovery requires control of the domain’s DNS records. The default Vercel subdomain leaves that step outside this application. Resource edits require no DNS changes.
+The [robots policy](../app/robots.txt/route.ts) allows search and AI input and opts out of training. Configure any DNS-AID records through the DNS provider for `csbuddy.dev`.

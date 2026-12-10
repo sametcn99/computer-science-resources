@@ -24,9 +24,7 @@ export function popularPicks(rows: Entry[], global = false) {
       const position = global ? index : (positions.get(row.topic) ?? 0)
       positions.set(row.topic, position + 1)
       // Balance Tranco domain reach with editorial order within the current topic.
-      const score = ranks[host]
-        ? ranks[host] * Math.pow(1 + position / 3, 2)
-        : Number.MAX_SAFE_INTEGER
+      const score = ranks[host] ? ranks[host] * (1 + position / 3) ** 2 : Number.MAX_SAFE_INTEGER
       return { row, host, score }
     })
     .filter((item) => !sharedHosts.has(item.host))

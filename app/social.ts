@@ -1,6 +1,5 @@
-import { createHash } from 'node:crypto'
 import { all, categories, pages } from './catalog'
-import { origin, pageSize, resourcePath } from './shared'
+import { origin, pageSize, resourcePath, siteName } from './shared'
 import { priceLabels } from '../data/pricing.json'
 
 export type SocialCard = {
@@ -19,12 +18,8 @@ export const cards = new Map<string, SocialCard>()
 const files = new Map<string, string>()
 
 function register(path: string, card: SocialCard) {
-  // Version rendered content so a changed title, count or favicon gets a fresh share URL.
-  const id =
-    createHash('sha256')
-      .update(JSON.stringify([1, path, card]))
-      .digest('hex')
-      .slice(0, 24) + '.png'
+  // Version the design and card content so each change gets a fresh share URL.
+  const id = Bun.SHA256.hash(JSON.stringify([3, path, card]), 'hex').slice(0, 24) + '.png'
   cards.set(id, card)
   files.set(path, id)
 }
@@ -59,7 +54,7 @@ for (const [path, { collection: c, page }] of pages) {
   // Bookmarks are private to the browser. Never represent the whole catalog as saved.
   if (c.saved) {
     label = 'Personal library'
-    footer = 'CS Resources'
+    footer = siteName
     badge = 'Bookmarks'
   }
   register(path, {
@@ -78,7 +73,7 @@ register('/rss', {
   description:
     'Recent engineering articles, technical writing and research from across the archive.',
   category: 'articles-research',
-  footer: 'CS Resources',
+  footer: siteName,
   badge: 'Latest posts'
 })
 for (const row of all) {

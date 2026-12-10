@@ -1,5 +1,7 @@
+import { siteName } from './shared'
+
 export const metadata = {
-  title: 'Page not found | CS Resources',
+  title: 'Page not found | ' + siteName,
   description:
     'This page is unavailable. Browse the computer science resource archive to find courses, labs and exercises.'
 }

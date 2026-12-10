@@ -7,6 +7,7 @@ import { resources, similarResources } from '../../recommendations'
 import { resourcePath, canonicalResourcePath, origin } from '../../shared'
 import { Mark } from '../../mark'
 import { Card, Shell, DetailActions } from '../../library'
+import { posts } from '../../rss/posts'
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
@@ -63,9 +64,11 @@ export default async function Detail(props: Props) {
       collection={{ base: path, category: row.category, topic: topics[0].id }}
       sections={sections}
       total={all.length}
+      rssCount={posts.length}
     >
       <script
         type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: Escaped JSON-LD for structured data.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
       <nav className="crumbs" aria-label="Breadcrumb">

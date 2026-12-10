@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import sites from '../data/sites.json'
 import { readCatalog } from '../data/catalog'
 import { popularPicks } from './popular'
@@ -28,11 +27,11 @@ function slugFor(url: string) {
     .replace(/[^a-z0-9]+/g, '-')
     .slice(0, 54)
     .replace(/^-|-$/g, '')
-  const digest = createHash('sha256').update(url).digest('hex').slice(0, 10)
+  const digest = Bun.SHA256.hash(url, 'hex').slice(0, 10)
   return [hostname, stem, digest].filter(Boolean).join('-')
 }
 // Keep long descriptions on the server, out of the card and search payloads.
-const catalog = readCatalog()
+const catalog = await readCatalog()
 export const searchTitles = new Map<string, string>()
 // Only group verified redirects. Distinct paths on the same host can teach different subjects.
 const aliases = new Map([

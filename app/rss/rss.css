@@ -204,7 +204,7 @@
     gap: 8px;
   }
   .rss-options select:first-child {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
   }
   .rss .heading {
     gap: 9px;

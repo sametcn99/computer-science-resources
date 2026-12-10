@@ -16,8 +16,8 @@ import {
 } from 'lucide-react'
 import { Shell } from '../library'
 import { Mark } from '../mark'
-import { pageSize, type NavigationSection } from '../shared'
-import type { Post } from './posts'
+import { pageSize, referralUrl, type NavigationSection } from '../shared'
+import type { Post, ReaderFeed } from './posts'
 import { useReader } from './state'
 
 const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
@@ -29,18 +29,31 @@ function age(date: string, now: number) {
   return date.slice(0, 10)
 }
 
+function orderPosts(posts: Post[], oldest: boolean) {
+  const direction = oldest ? 1 : -1
+  return posts.toSorted((a, b) =>
+    !a.published
+      ? Number(!!b.published)
+      : !b.published
+        ? -1
+        : direction * a.published.localeCompare(b.published)
+  )
+}
+
 export default function Reader({
   initial,
   updated,
   topics,
   sections,
-  total
+  total,
+  rssCount
 }: {
   initial: Post[]
   updated: string
   topics: string[]
   sections: NavigationSection[]
   total: number
+  rssCount: number
 }) {
   const [posts, setPosts] = useState(initial)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -75,16 +88,26 @@ export default function Reader({
       document.removeEventListener('keydown', shortcut)
     }
   }, [])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry requests the same feed again.
   useEffect(() => {
     const controller = new AbortController()
     setStatus('loading')
-    fetch('/rss/posts.json', { signal: controller.signal })
+    fetch('/rss/reader.json', { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw Error()
         return response.json()
       })
-      .then((data) => {
-        setPosts(data)
+      .then(({ sources, posts }: ReaderFeed) => {
+        if (controller.signal.aborted) return
+        setPosts(
+          posts.map(([id, title, url, published, summary]) => ({
+            source: sources[id],
+            title,
+            url,
+            published,
+            summary
+          }))
+        )
         setStatus('ready')
       })
       .catch(() => {
@@ -102,23 +125,28 @@ export default function Reader({
     [posts, saved]
   )
   const active = useMemo(() => new Set(posts.map((p) => p.source.url)).size, [posts])
-  const filtered = useMemo(() => {
-    const term = query.trim().toLowerCase()
-    const rows = (tab === 'Saved' ? saved : posts).filter(
-      (p) =>
-        (tab !== 'Unread' || !readSet.has(p.url)) &&
-        (!topic || p.source.topic === topic) &&
-        (!source || p.source.url === source) &&
-        (!term || (p.title + ' ' + p.source.name).toLowerCase().includes(term))
-    )
-    return rows.sort((a, b) =>
-      !a.published
-        ? Number(!!b.published)
-        : !b.published
-          ? -1
-          : (oldest ? 1 : -1) * a.published.localeCompare(b.published)
-    )
-  }, [tab, saved, posts, readSet, topic, source, query, oldest])
+  const candidates = useMemo(
+    () => (tab === 'Saved' ? orderPosts(saved, oldest) : oldest ? orderPosts(posts, true) : posts),
+    [tab, posts, saved, oldest]
+  )
+  const unread = tab === 'Unread' ? readSet : undefined
+  const term = query.trim().toLowerCase()
+  const searching = !!term
+  const labels = useMemo(
+    () => searching && candidates.map((p) => (p.title + ' ' + p.source.name).toLowerCase()),
+    [candidates, searching]
+  )
+  const filtered = useMemo(
+    () =>
+      candidates.filter(
+        (p, i) =>
+          !unread?.has(p.url) &&
+          (!topic || p.source.topic === topic) &&
+          (!source || p.source.url === source) &&
+          (!labels || labels[i].includes(term))
+      ),
+    [candidates, unread, topic, source, term, labels]
+  )
   function reset() {
     setQuery('')
     setSource('')
@@ -135,6 +163,7 @@ export default function Reader({
       collection={{ base: '/rss' }}
       sections={sections}
       total={total}
+      rssCount={rssCount}
       searchForm={
         <div className="search">
           <Search />
@@ -148,6 +177,7 @@ export default function Reader({
           />
           {query && (
             <button
+              type="button"
               aria-label="Clear search"
               onClick={() => {
                 search('')
@@ -178,6 +208,7 @@ export default function Reader({
           <div className="filters">
             {['All', 'Unread', 'Saved'].map((label) => (
               <button
+                type="button"
                 key={label}
                 aria-pressed={tab === label}
                 onClick={() => {
@@ -190,6 +221,7 @@ export default function Reader({
             ))}
           </div>
           <button
+            type="button"
             className="rss-mark"
             disabled={status === 'loading' || !filtered.some((p) => !readSet.has(p.url))}
             onClick={() =>
@@ -266,7 +298,9 @@ export default function Reader({
         {status === 'error' && (
           <div className="empty" role="alert">
             Couldn’t load the full feed.{' '}
-            <button onClick={() => setAttempt(attempt + 1)}>Retry</button>
+            <button type="button" onClick={() => setAttempt(attempt + 1)}>
+              Retry
+            </button>
           </div>
         )}
         <ul className={view === 'grid' ? 'results grid' : 'results'} data-view={view}>
@@ -290,9 +324,9 @@ export default function Reader({
                 </div>
                 <h2>
                   <a
-                    href={url}
+                    href={referralUrl(url)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener"
                     onClick={() => mark([url], true)}
                     onAuxClick={(e) => {
                       if (e.button === 1) mark([url], true)
@@ -307,6 +341,7 @@ export default function Reader({
                   {view !== 'compact' && <span>{source.topic}</span>}
                   <div className="rss-actions">
                     <button
+                      type="button"
                       className="bookmark"
                       aria-label={'Save ' + title}
                       title={marked ? 'Remove from saved' : 'Save post'}
@@ -316,6 +351,7 @@ export default function Reader({
                       <Bookmark />
                     </button>
                     <button
+                      type="button"
                       className="rss-toggle"
                       aria-label={action + ' — ' + title}
                       title={action}
@@ -340,11 +376,13 @@ export default function Reader({
                     ? 'You’re all caught up'
                     : 'No posts yet'}
             </h2>
-            <button onClick={reset}>Show all posts</button>
+            <button type="button" onClick={reset}>
+              Show all posts
+            </button>
           </div>
         )}
         {filtered.length > limit && (
-          <button className="rss-more" onClick={() => setLimit(limit + pageSize)}>
+          <button type="button" className="rss-more" onClick={() => setLimit(limit + pageSize)}>
             Load more
           </button>
         )}

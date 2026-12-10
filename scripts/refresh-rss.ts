@@ -1,37 +1,47 @@
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { readCatalog } from '../data/catalog.ts'
-import { discover, fetchFeed } from './rss.mjs'
-import { download } from './site-preview.mjs'
+import { readCatalog } from '../data/catalog'
+import { discover, fetchFeed, type FeedPosts } from './rss'
+import { download } from './site-preview'
 
 const dir = 'data/rss/'
-const read = (file) => (existsSync(dir + file) ? JSON.parse(readFileSync(dir + file, 'utf8')) : {})
-const previous = read('feeds.json')
-const snapshot = read('posts.json')
-const sources = new Set(
-  readCatalog()
-    .find((c) => c.id === 'articles-research')
-    .subcategories.flatMap((t) => t.resources.map((r) => r.url))
+async function read<T>(file: string, fallback: T): Promise<T> {
+  const snapshot = Bun.file(dir + file)
+  return (await snapshot.exists()) ? snapshot.json() : fallback
+}
+const previous = await read<Record<string, string | null>>('feeds.json', {})
+const snapshot = await read<{ posts?: Record<string, FeedPosts>; updated?: string }>(
+  'posts.json',
+  {}
 )
-const retry = process.argv.includes('--retry')
-const cache = new Map(),
-  groups = new Map(),
-  results = new Map()
+const articles = (await readCatalog()).find((category) => category.id === 'articles-research')
+if (!articles) throw new Error('Missing articles and research category')
+const sources = new Set(
+  articles.subcategories.flatMap((topic) => topic.resources.map((r) => r.url))
+)
+const retry = Bun.argv.includes('--retry')
+const concurrency = Number(Bun.env.RSS_REFRESH_CONCURRENCY ?? 24)
+if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 48)
+  throw new Error('RSS_REFRESH_CONCURRENCY must be an integer from 1 to 48')
+type FeedResult = { feed: string; posts?: FeedPosts }
+const cache = new Map<string, Promise<FeedResult | null>>()
+const groups = new Map<string, string[]>()
+const results = new Map<string, FeedResult | null>()
 let done = 0,
   failures = 0
-function getFeed(link) {
-  if (!cache.has(link))
-    cache.set(
-      link,
-      fetchFeed(link).catch(() => null)
-    )
-  return cache.get(link)
+function getFeed(link: string) {
+  let pending = cache.get(link)
+  if (!pending) {
+    pending = fetchFeed(link).catch(() => null)
+    cache.set(link, pending)
+  }
+  return pending
 }
 for (const href of sources) {
   const host = new URL(href).hostname
-  if (!groups.has(host)) groups.set(host, [])
-  groups.get(host).push(href)
+  const group = groups.get(host)
+  if (group) group.push(href)
+  else groups.set(host, [href])
 }
-async function check(href) {
+async function check(href: string): Promise<FeedResult | null> {
   const old = previous[href]
   if (old) {
     const result = await getFeed(old)
@@ -41,13 +51,13 @@ async function check(href) {
   } else if (old === null && !retry) return null
   const page = new URL(href)
   page.protocol = 'https:'
-  let links = []
+  let links: string[] = []
   try {
     const { url, bytes } = await download(page)
-    links = discover(bytes.toString(), url)
+    links = discover(new TextDecoder().decode(bytes), url)
   } catch {}
   // Never assign a shared publisher's site-wide feed to individual journals.
-  if (!page.search && (page.pathname === '/' || groups.get(page.hostname).length === 1)) {
+  if (!page.search && (page.pathname === '/' || groups.get(page.hostname)?.length === 1)) {
     for (const path of ['feed', 'rss.xml', 'rss', 'atom.xml', 'feed.xml']) {
       const root = new URL(page)
       root.search = root.hash = ''
@@ -63,10 +73,10 @@ async function check(href) {
 }
 const queue = [...groups.values()].map((group) => group.slice()).sort((a, b) => b.length - a.length)
 await Promise.all(
-  Array.from({ length: 24 }, async () => {
+  Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
     while (queue.length) {
-      const group = queue.shift()
-      const href = group.shift()
+      const group = queue.shift()!
+      const href = group.shift()!
       const result = await check(href)
       results.set(href, result)
       if (group.length) queue.push(group)
@@ -80,8 +90,8 @@ await Promise.all(
     }
   })
 )
-const feeds = {},
-  posts = {}
+const feeds: Record<string, string | null> = {}
+const posts: Record<string, FeedPosts | undefined> = {}
 for (const href of [...sources].sort()) {
   const result = results.get(href)
   feeds[href] = result?.feed ?? null
@@ -95,13 +105,13 @@ for (const [file, data] of Object.entries({
   'feeds.json': feeds,
   'posts.json': { updated, posts }
 }))
-  writeFileSync(dir + file, JSON.stringify(data, null, 2) + '\n')
+  await Bun.write(dir + file, JSON.stringify(data, null, 2) + '\n')
 console.log({
   sources: done,
   feeds: Object.keys(posts).length,
   posts: new Set(
     Object.values(posts)
-      .flat()
+      .flatMap((items) => items ?? [])
       .map((p) => p.url)
   ).size,
   unmatched: Object.values(feeds).filter((x) => !x).length,

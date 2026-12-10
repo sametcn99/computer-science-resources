@@ -1,36 +1,32 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 import sharp from 'sharp'
 import type { SocialCard } from '../social'
+import { siteName } from '../shared'
 
-const root = process.cwd()
-const fonts = [
-  {
+const siteMark = Bun.file('public/logo.svg')
+  .bytes()
+  .then((bytes) => 'data:image/svg+xml;base64,' + bytes.toBase64())
+const fonts = Promise.all(
+  ([500, 700] as const).map(async (weight) => ({
     name: 'Inter',
-    weight: 500 as const,
-    data: readFileSync(
-      join(root, 'node_modules/@fontsource/inter/files/inter-latin-500-normal.woff')
-    )
-  },
-  {
-    name: 'Inter',
-    weight: 700 as const,
-    data: readFileSync(
-      join(root, 'node_modules/@fontsource/inter/files/inter-latin-700-normal.woff')
-    )
-  }
-]
-const brandIcons = new Map(
-  Array.from(
-    readFileSync(join(root, 'public/brands.svg'), 'utf8').matchAll(
-      /<symbol id="([^"]+)"[^>]*>(.*?)<\/symbol>/gs
-    ),
-    ([, id, paths]) => [id, paths]
-  )
+    weight,
+    data: await Bun.file(
+      `node_modules/@fontsource/inter/files/inter-latin-${weight}-normal.woff`
+    ).arrayBuffer()
+  }))
 )
+const brandIcons = Bun.file('public/brands.svg')
+  .text()
+  .then(
+    (sprite) =>
+      new Map(
+        Array.from(
+          sprite.matchAll(/<symbol id="([^"]+)"[^>]*>(.*?)<\/symbol>/gs),
+          ([, id, paths]) => [id, paths]
+        )
+      )
+  )
 const glyphs: Record<string, string> = {
-  archive: 'M2 7 16 1l14 6-14 6z M2 15l14 6 14-6 M2 23l14 6 14-6',
   saved: 'M7 3h18v26l-9-6-9 6z',
   interactive: 'M9 8 1 16l8 8 M23 8l8 8-8 8 M19 4l-6 24',
   courses: 'M1 10l15-7 15 7-15 7z M6 13v9q10 8 20 0v-9 M30 11v12',
@@ -63,19 +59,21 @@ function svg(
 ) {
   return (
     'data:image/svg+xml;base64,' +
-    Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}">${content}</svg>`
-    ).toString('base64')
+    new TextEncoder()
+      .encode(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}">${content}</svg>`
+      )
+      .toBase64()
   )
 }
 
 async function logo(card: SocialCard) {
   if (!card.host) return
-  const paths = brandIcons.get(card.host.split('.')[0])
+  const paths = (await brandIcons).get(card.host.split('.')[0])
   if (paths) return svg(96, 96, paths, '0 0 24 24')
   if (card.icon) {
     try {
-      const icon = sharp(join(root, 'public/favicons', card.icon + '.webp'))
+      const icon = sharp(`public/favicons/${card.icon}.webp`)
       // Give dark, transparent marks a light surface without washing out white logos.
       const pixels = await icon.clone().ensureAlpha().raw().toBuffer()
       let brightness = 0,
@@ -94,7 +92,6 @@ async function logo(card: SocialCard) {
   }
 }
 
-// The three floating planes echo the stacked layers in the site mark.
 function stack(accent: string) {
   const plane =
     'M 40 153 Q 20 142 40 131 L 200 45 Q 220 34 240 45 L 400 131 Q 420 142 400 153 L 240 239 Q 220 250 200 239 Z'
@@ -128,8 +125,9 @@ function stack(accent: string) {
 
 export async function renderCard(card: SocialCard) {
   const accent = colors[card.category ?? ''] ?? '#86ead4'
-  const glyph = glyphs[card.saved ? 'saved' : (card.category ?? 'archive')] ?? glyphs.archive
-  const image = await logo(card)
+  const glyph = glyphs[card.saved ? 'saved' : (card.category ?? '')]
+  const mark = await siteMark
+  const image = (await logo(card)) ?? (glyph ? undefined : mark)
   const size =
     card.title.length > 54 ? 42 : card.title.length > 35 ? 51 : card.title.length > 27 ? 62 : 76
   const illustration = stack(accent)
@@ -183,20 +181,8 @@ export async function renderCard(card: SocialCard) {
           letterSpacing: -1
         }}
       >
-        <svg
-          width="40"
-          height="40"
-          viewBox="0 0 32 32"
-          fill="none"
-          stroke="#86ead4"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        >
-          <path d="M2 9 16 2l14 7-14 7z" fill="#86ead4" />
-          <path d="m2 16 14 7 14-7M2 23l14 7 14-7" />
-        </svg>
-        <span style={{ marginLeft: 16 }}>CS Resources</span>
+        <img src={mark} width={40} height={40} alt="" />
+        <span style={{ marginLeft: 16 }}>{siteName}</span>
       </div>
       <div
         style={{
@@ -310,6 +296,6 @@ export async function renderCard(card: SocialCard) {
         <span style={{ color: accent }}>{card.badge}</span>
       </div>
     </div>,
-    { width: 1200, height: 630, fonts }
+    { width: 1200, height: 630, fonts: await fonts }
   )
 }

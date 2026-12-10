@@ -1,9 +1,8 @@
-import { createHash } from 'node:crypto'
 import { indexText, searchDescription, serverInfo } from '../../agent-content'
-import { origin } from '../../shared'
+import { origin, siteName } from '../../shared'
 
 const host = new URL(origin).hostname
-const skillName = 'search-cs-resources'
+const skillName = 'search-csbuddy'
 const skillPath = '/.well-known/agent-skills/' + skillName + '/SKILL.md'
 const skill = `---
 name: ${skillName}
@@ -17,11 +16,11 @@ ${indexText()}
 const cardPath = '/.well-known/mcp/server-card.json'
 const ard = {
   specVersion: '1.0',
-  host: { displayName: 'CS Resources', identifier: 'did:web:' + host },
+  host: { displayName: siteName, identifier: 'did:web:' + host },
   entries: [
     {
-      identifier: 'urn:air:' + host + ':server:cs-resources',
-      displayName: 'CS Resources Search',
+      identifier: 'urn:air:' + host + ':server:' + serverInfo.name,
+      displayName: siteName + ' Search',
       type: 'application/mcp-server-card+json',
       url: origin + cardPath,
       representativeQueries: [
@@ -60,7 +59,7 @@ const documents = {
         type: 'skill-md',
         description: searchDescription,
         url: origin + skillPath,
-        digest: 'sha256:' + createHash('sha256').update(skill).digest('hex')
+        digest: 'sha256:' + Bun.SHA256.hash(skill, 'hex')
       }
     ]
   },
@@ -69,7 +68,7 @@ const documents = {
   'ai-catalog.json': ard,
   'poppy.json': {
     protocol_version: '0.1',
-    organization: { name: 'CS Resources', domain: host },
+    organization: { name: siteName, domain: host },
     web: {}
   }
 }

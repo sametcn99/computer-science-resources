@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
-import Script from 'next/script'
 import Footer from './footer'
-import { agentSearch, origin } from './shared'
+import { agentSearch, origin, siteLogoPath, siteName } from './shared'
 import '@radix-ui/colors/slate-dark.css'
 import '@radix-ui/colors/mint-dark.css'
 import '@radix-ui/colors/green-dark.css'
@@ -17,25 +16,30 @@ const inter = localFont({
 })
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
+  applicationName: siteName,
   other: Object.fromEntries(
     Object.entries(agentSearch).map(([key, value]) => ['agent:' + key, value])
   ),
   manifest: '/site.webmanifest',
-  icons: { icon: '/logo.svg', apple: '/apple-touch-icon.png' }
+  icons: { icon: siteLogoPath, apple: '/apple-touch-icon.png?v=2' }
 }
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#111113' }
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const { UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } = Bun.env
+  const umami =
+    UMAMI_SCRIPT_URL === undefined && UMAMI_WEBSITE_ID === undefined
+      ? {
+          url: 'https://umami.sametcc.me/script.js',
+          siteId: '5cd980bf-577e-45b2-ab15-4b414a827469'
+        }
+      : { url: UMAMI_SCRIPT_URL, siteId: UMAMI_WEBSITE_ID }
   return (
     <html lang="en" className={`dark ${inter.variable}`}>
       <body id="top">
         {children}
         <Footer />
-        {process.env.VERCEL_ENV === 'production' && (
-          <Script
-            strategy="lazyOnload"
-            src="https://umami.sametcc.me/script.js"
-            data-website-id="850f0e07-9c31-4925-8771-b3c60e4a8074"
-          />
+        {umami.url && umami.siteId && (
+          <script defer src={umami.url} data-website-id={umami.siteId} />
         )}
       </body>
     </html>

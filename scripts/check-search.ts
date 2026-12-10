@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict'
+import { expect } from 'bun:test'
 import { createSearchIndex, searchRows, suggestName } from '../app/search'
 import type { Entry } from '../app/shared'
 
@@ -25,19 +25,19 @@ const index = createSearchIndex(
   [{ id: 'courses', name: 'Online courses', count: 5 }]
 )
 const names = (q: string) => searchRows(index, q).map((r) => r.name)
-assert.deepEqual(names('leet code')[0], 'LeetCode')
-assert.deepEqual(names(' PYTHON   free '), ['Daily'])
-assert.deepEqual(names('free python'), names('python free'))
-assert.deepEqual(names('python online freemium'), ['LeetCode'])
-assert.deepEqual(names('cafe'), ['Café'])
-assert.deepEqual(names('js'), ['LeetCode'])
-assert.deepEqual(names('java'), ['Google Learn'])
-assert.deepEqual(names('Go'), ['Gophercises'])
-assert.deepEqual(names('ai'), ['Google Learn'])
-assert.deepEqual(names('C++'), ['Google Learn'])
-assert.deepEqual(names('C#'), ['Café'])
-assert.equal(names(index[1].row.url)[0], 'LeetCode')
-assert.deepEqual(names('leetcdoe'), [])
-assert.equal(suggestName(index, 'leetcdoe'), 'LeetCode')
-assert.equal(suggestName(index, 'unknown'), undefined)
+expect(names('leet code')[0]).toStrictEqual('LeetCode')
+expect(names(' PYTHON   free ')).toStrictEqual(['Daily'])
+expect(names('free python')).toStrictEqual(names('python free'))
+expect(names('python online freemium')).toStrictEqual(['LeetCode'])
+expect(names('cafe')).toStrictEqual(['Café'])
+expect(names('js')).toStrictEqual(['LeetCode'])
+expect(names('java')).toStrictEqual(['Google Learn'])
+expect(names('Go')).toStrictEqual(['Gophercises'])
+expect(names('ai')).toStrictEqual(['Google Learn'])
+expect(names('C++')).toStrictEqual(['Google Learn'])
+expect(names('C#')).toStrictEqual(['Café'])
+expect(names(index[1].row.url)[0]).toBe('LeetCode')
+expect(names('leetcdoe')).toStrictEqual([])
+expect(suggestName(index, 'leetcdoe')).toBe('LeetCode')
+expect(suggestName(index, 'unknown')).toBe(undefined)
 console.log('Verified search ranking, aliases, filters, URL matching and spelling suggestions.')

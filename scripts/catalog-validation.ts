@@ -1,5 +1,6 @@
 import Ajv from 'ajv'
-import { readFileSync } from 'node:fs'
+import categorySchema from '../data/schemas/category.json'
+import topicSchema from '../data/schemas/topic.json'
 
 const ajv = new Ajv({
   allErrors: true,
@@ -12,20 +13,17 @@ const ajv = new Ajv({
     }
   }
 })
-function compile(name) {
-  return ajv.compile(
-    JSON.parse(readFileSync(new URL('../data/schemas/' + name + '.json', import.meta.url), 'utf8'))
-  )
-}
-const validators = { category: compile('category'), topic: compile('topic') }
-export function validateFile(kind, data, path) {
+const validators = { category: ajv.compile(categorySchema), topic: ajv.compile(topicSchema) }
+export function validateFile(kind: keyof typeof validators, data: unknown, path: string) {
   const validate = validators[kind]
   if (!validate(data))
     throw new Error(path + '\n' + ajv.errorsText(validate.errors, { separator: '\n' }))
 }
 
-export function validateSummaries(entries) {
-  const summaries = new Map()
+export function validateSummaries(
+  entries: Iterable<{ url: string; summary: string; description: string }>
+) {
+  const summaries = new Map<string, string>()
   for (const { url, summary, description } of entries) {
     if (summary.trim() === description.trim())
       throw new Error(`Summary repeats description for ${url}`)

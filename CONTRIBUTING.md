@@ -1,4 +1,4 @@
-# Contributing to CS Resources
+# Contributing to CSBuddy
 
 You can suggest a link, correct a listing or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
@@ -20,11 +20,11 @@ Look for English-language courses, exercises, hands-on labs, interview practice,
 
 Link to the learning material directly. For example, an interactive SQL course with sample tables and exercises fits the archive. Standalone database clients, query optimizers, editors and diagramming tools fall outside its scope. Please skip product homepages, general documentation, API references, newsletters, podcasts and video channels.
 
-For [Articles & Research](https://computer-science-resources.vercel.app/resources/articles-research), link to a journal, proceedings archive, research repository or curated technical publication with multiple written articles. An engineering blog fits if its archive contains substantive technical writing. Link to the collection or its topical index so readers can browse several pieces. Use `free` for an open collection and `freemium` if some full text requires a subscription.
+For [Articles & Research](https://csbuddy.dev/resources/articles-research), link to a journal, proceedings archive, research repository or curated technical publication with multiple written articles. An engineering blog fits if its archive contains substantive technical writing. Link to the collection or its topical index so readers can browse several pieces. Use `free` for an open collection and `freemium` if some full text requires a subscription.
 
 ## Add a resource on GitHub
 
-1. Search the [archive](https://computer-science-resources.vercel.app/), [catalog files](data/resources), [issues](https://github.com/sametcn99/computer-science-resources/issues) and [open pull requests](https://github.com/sametcn99/computer-science-resources/pulls) for the URL and resource name.
+1. Search the [archive](https://csbuddy.dev/), [catalog files](data/resources), [issues](https://github.com/sametcn99/computer-science-resources/issues) and [open pull requests](https://github.com/sametcn99/computer-science-resources/pulls) for the URL and resource name.
 2. Choose the closest category and topic. For example, open [SQL & Database Practice](data/resources/interactive/topics/sql-practice.json) and use GitHub’s pencil button to edit it.
 3. Append one object to the `resources` array. Separate it from the previous object with a comma. Replace the fictional example below with the details you verified.
 4. Review the diff, propose the change on a branch and open a pull request against `main`. Mention how you checked the destination and price. GitHub runs the project checks for you.
@@ -86,7 +86,7 @@ The example maps to `/resources/interactive/sql-practice`. Changing a folder or 
 
 ## Check a change locally
 
-For the GitHub web editor, review the automated checks on the pull request. For local edits, use Node.js 24 and Bun from the repository root.
+For the GitHub web editor, review the automated checks on the pull request. For local edits, use Bun 1.4.5 or later from the repository root.
 
 ```sh
 bun install --frozen-lockfile

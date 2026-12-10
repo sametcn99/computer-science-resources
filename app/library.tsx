@@ -31,8 +31,11 @@ import { SearchBox } from './search-box'
 import { Mark } from './mark'
 import {
   origin,
+  referralUrl,
   repo,
   resourcePath,
+  siteLogoPath,
+  siteName,
   type Entry,
   type NavigationSection,
   type Section
@@ -43,6 +46,7 @@ type Navigation = {
   collection: Pick<Collection, 'base' | 'category' | 'saved' | 'topic'>
   sections: NavigationSection[]
   total: number
+  rssCount: number
 }
 const labels: Record<string, string> = { all: 'All', ...priceLabels }
 export const label = (s: string) => labels[s] ?? s
@@ -58,7 +62,7 @@ const icons: Record<string, LucideIcon> = {
   'practice-projects': FolderCode,
   'articles-research': Newspaper
 }
-function Sidebar({ collection: c, sections, total }: Navigation) {
+function Sidebar({ collection: c, sections, total, rssCount }: Navigation) {
   const categoryGroup = useId()
   const saved = usePreferences((s) => s.saved)
   return (
@@ -73,7 +77,7 @@ function Sidebar({ collection: c, sections, total }: Navigation) {
         Saved<span>{saved.length}</span>
       </a>
       <a href="/rss" aria-current={c.base === '/rss' ? 'page' : undefined}>
-        <Rss /> RSS Feed
+        <Rss /> RSS Feed<span>{rssCount}</span>
       </a>
       <h2>Categories</h2>
       {sections.map((s) => {
@@ -153,6 +157,7 @@ export function Card({
         </Heading>
       </div>
       <button
+        type="button"
         className="bookmark"
         aria-label={'Save ' + r.name}
         title={marked ? 'Remove from saved' : 'Save resource'}
@@ -177,10 +182,11 @@ export function Shell({
   collection: c,
   sections,
   total,
+  rssCount,
   searchForm,
   children
 }: Navigation & { searchForm?: React.ReactNode; children: React.ReactNode }) {
-  const sidebar = <Sidebar collection={c} sections={sections} total={total} />
+  const sidebar = <Sidebar collection={c} sections={sections} total={total} rssCount={rssCount} />
 
   useEffect(() => {
     usePreferences.persist?.rehydrate()
@@ -208,18 +214,12 @@ export function Shell({
             </Dialog.Portal>
           </Dialog.Root>
           <a className="logo" href="/">
-            <img alt="" width="30" height="30" src="/logo.svg" />
-            CS Resources
+            <img alt="" width="30" height="30" src={siteLogoPath} />
+            {siteName}
           </a>
 
-          {searchForm ?? <SearchBox sections={sections} />}
+          {searchForm ?? <SearchBox />}
           <div className="actions">
-            <a className="github" href={repo} aria-label="GitHub repository">
-              <svg aria-hidden="true">
-                <use href="/brands.svg#github" />
-              </svg>
-              <span>GitHub</span>
-            </a>
             <a className="add" href={repo + '/issues/new?template=resource.yml'}>
               <Plus />{' '}
               <span>
@@ -252,7 +252,7 @@ export function DetailActions({ row }: { row: Entry }) {
 
   async function share() {
     const data = {
-      title: row.name + ' | CS Resources',
+      title: row.name + ' | ' + siteName,
       text: `I thought you might find ${row.name} useful!`,
       url
     }
@@ -276,7 +276,7 @@ export function DetailActions({ row }: { row: Entry }) {
   return (
     <div className="detail-tools">
       <div className="detail-actions">
-        <a className="add" href={row.url} target="_blank" rel="noopener noreferrer">
+        <a className="add" href={referralUrl(row.url)} target="_blank" rel="noopener">
           Visit website <ArrowUpRight />
           <span className="sr"> (opens in a new tab)</span>
         </a>

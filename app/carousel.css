@@ -1,3 +1,140 @@
+.sponsor-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 17px 20px;
+  border: 1px solid #46375f;
+  border-radius: 13px;
+  background: linear-gradient(105deg, #191623 30%, #252039 100%);
+}
+.sponsor-card:hover {
+  border-color: #9a7dc9;
+}
+.sponsor-card + .spotlight {
+  margin-top: 12px;
+}
+.sponsor-copy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.sponsor-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: #ede5fb;
+  font-size: 12px;
+  font-weight: 600;
+}
+.sponsor-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #685687;
+  border-radius: 6px;
+  background: #362a4d;
+  color: #e1ccff;
+}
+.sponsor-mark svg {
+  width: 15px;
+  height: 15px;
+}
+.sponsor-label {
+  padding: 2px 7px;
+  border: 1px solid #534667;
+  border-radius: 4px;
+  color: #cabbdf;
+  font-size: 10.5px;
+  font-weight: 550;
+}
+.sponsor-copy strong {
+  width: fit-content;
+  color: #fbf7ff;
+  font-size: clamp(17px, 2.3vw, 22px);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+  line-height: 1.2;
+}
+.sponsor-description {
+  max-width: 50ch;
+  color: #c8bfd7;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.sponsor-art {
+  position: absolute;
+  z-index: -1;
+  inset: 1px clamp(135px, 14vw, 185px) 1px auto;
+  display: grid;
+  width: min(31%, 320px);
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, #9169c642, transparent 64%),
+    radial-gradient(circle, #d7b6ff52 1px, transparent 1.3px) center / 13px 13px;
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+}
+.sponsor-art-tile {
+  display: grid;
+  width: 70px;
+  height: 70px;
+  place-items: center;
+  rotate: -12deg;
+  border: 1px solid #aa89d7;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #5b467a, #282037);
+  color: #e9d5ff;
+  box-shadow:
+    inset 0 1px #ffffff35,
+    3px 4px #302441,
+    4px 5px #745c95,
+    7px 8px #302441,
+    8px 9px #60497b,
+    0 15px 24px #130b24aa;
+}
+.sponsor-art-tile svg {
+  width: 38px;
+  height: 38px;
+}
+.sponsor-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 1px solid #d9c3fb;
+  border-radius: 7px;
+  background: #d9c3fb;
+  color: #26143c;
+  font-size: 13px;
+  font-weight: 650;
+}
+.sponsor-card:hover .sponsor-cta {
+  background: #ede0ff;
+}
+.sponsor-cta svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 1050px) {
+  .sponsor-art {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .sponsor-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+    padding: 13px 14px;
+  }
+}
 .spotlight {
   position: relative;
   isolation: isolate;
@@ -25,12 +162,13 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       circle,
       color-mix(in srgb, var(--tint) 23%, transparent) 0.85px,
       transparent 1px
     )
-    0 0/16px 16px;
+    0 0 / 16px 16px;
   mask-image: linear-gradient(90deg, transparent, #000 58%);
 }
 .spotlight .wave {
@@ -96,7 +234,7 @@
   padding: 0 28px 23px;
 }
 .slide {
-  grid-area: 1/1;
+  grid-area: 1 / 1;
   min-width: 0;
   width: 59%;
   max-width: 570px;
@@ -189,13 +327,13 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .slide[aria-hidden='false'] {
-    animation: slide-in 0.36s ease-out;
+    animation: slide-in 0.22s ease-out;
   }
   .emblem {
-    animation: mark-in 0.4s ease-out;
+    animation: mark-in 0.24s ease-out;
   }
   .slide-dots button::after {
-    transition: width 0.2s;
+    transition: width 0.14s;
   }
   @keyframes slide-in {
     from {
@@ -209,7 +347,7 @@
     }
   }
 }
-@container (max-width:680px) {
+@container (max-width: 680px) {
   .spotlight-label {
     margin: 19px 19px 10px;
   }

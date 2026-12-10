@@ -5,26 +5,29 @@
   "description": "Curated computer science learning resources, coding exercises, practice platforms, and online courses for developers.",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "bun run validate && node scripts/refresh-sites.mjs && next build",
-    "start": "next start",
-    "preview": "next start",
-    "validate": "node scripts/validate.mjs",
-    "merge:resources": "node scripts/merge_resources.mjs",
-    "refresh:sites": "node scripts/refresh-sites.mjs --all",
-    "refresh:rss": "node scripts/refresh-rss.mjs",
-    "check:rss": "node scripts/check-rss.mjs",
-    "check:rss-ui": "node scripts/check-rss-ui.mjs",
-    "refresh:ranks": "node scripts/refresh-ranks.mjs",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "tsc --noEmit && markdownlint-cli2 \"*.md\" \"docs/**/*.md\" .github/PULL_REQUEST_TEMPLATE.md",
-    "check:previews": "node scripts/check-previews.mjs",
+    "dev": "bun --bun next dev",
+    "build": "bun run validate && bun scripts/refresh-sites.ts && bun run build:site",
+    "build:site": "bun --bun next build",
+    "start": "bun --bun next start",
+    "preview": "bun --bun next start",
+    "benchmark": "bun scripts/benchmark.ts",
+    "validate": "bun scripts/validate.ts",
+    "merge:resources": "bun scripts/merge_resources.ts",
+    "refresh:sites": "bun scripts/refresh-sites.ts --all",
+    "refresh:rss": "bun scripts/refresh-rss.ts",
+    "check:rss": "bun scripts/check-rss.ts",
+    "check:rss-ui": "bun scripts/check-rss-ui.ts",
+    "refresh:ranks": "bun scripts/refresh-ranks.ts",
+    "format": "bun --bun biome format --write .",
+    "format:check": "bun --bun biome format .",
+    "lint": "bun run lint:code && bun --bun tsc --noEmit",
+    "lint:code": "bun --bun biome lint . && bun --bun markdownlint-cli2 \"*.md\" \"docs/**/*.md\" .github/PULL_REQUEST_TEMPLATE.md",
+    "check:previews": "bun scripts/check-previews.ts",
     "check:search": "bun scripts/check-search.ts",
-    "check:scrolling": "node scripts/check-scrolling.mjs",
-    "check:site": "node scripts/check-site.mjs",
+    "check:scrolling": "bun scripts/check-scrolling.ts",
+    "check:site": "bun scripts/check-site.ts",
     "check:social": "bun scripts/check-social.ts",
-    "check:agents": "node scripts/check-agents.mjs"
+    "check:agents": "bun scripts/check-agents.ts"
   },
   "keywords": [
     "computer-science",
@@ -40,7 +43,8 @@
     "url": "https://github.com/sametcn99/computer-science-resources"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@biomejs/biome": "2.6.10",
+    "@types/bun": "1.4.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "ajv": "^8.20.0",
@@ -49,14 +53,13 @@
     "ipaddr.js": "^2.5.0",
     "markdownlint-cli2": "^0.23.2",
     "playwright": "^1.65.2",
-    "prettier": "^3.9.6",
     "saxes": "^6.0.0",
     "sharp": "0.35.6",
     "tldts": "^7.6.6",
     "typescript": "^7.0.2"
   },
   "engines": {
-    "node": "24.x"
+    "bun": ">=1.4.5 <2"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
@@ -73,5 +76,6 @@
     "react-dom": "^19.3.1",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

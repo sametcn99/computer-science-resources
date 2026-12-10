@@ -1,4 +1,4 @@
-# Accessibility at CS Resources
+# Accessibility at CSBuddy
 
 We aim for [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) across the archive. You can browse by category, compare resources and follow links using a keyboard, touch, a screen reader or a magnified view.
 
@@ -10,7 +10,7 @@ We aim for [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) across the archive
 | Browse topics | Use the disclosure next to a category. On mobile, choose **Open navigation** and press `Escape` to close the drawer. |
 | Search a collection | Press `Ctrl+K` or `⌘K` to focus search. Type a query and press `Enter` or `↓` to focus the first match. **Search all resources** expands a scoped search. |
 | Search from a detail page | Use `↑` and `↓` to select a suggestion, then `Enter` to open it. Press `Enter` without a selection for all results. `Escape` dismisses suggestions. |
-| Control popular picks | Use the previous and next buttons, the left and right arrow keys within the carousel, or swipe. Keyboard focus stops rotation. Choose **Play slideshow** to restart. Reduced motion starts the slideshow paused. |
+| Control popular picks | Use the previous and next buttons, the left and right arrow keys within the carousel, or swipe. Hover to pause and move away to resume. Keyboard focus stops rotation. Choose **Play slideshow** to restart. Reduced motion starts the slideshow paused. |
 | Choose how to scroll | Focus **Infinite scroll** and press Space to switch modes. In continuous mode, **Back to filters** returns focus to the switch. Use search to find resources outside the currently rendered rows. Turn the switch off for numbered pages. |
 | Read and save | **List view** uses one column. Follow a resource title for the summary and alternatives. **Visit website** opens a new tab. The bookmark button exposes its pressed state. |
 | Share with an agent | Below the categories, choose **Copy archive URL** or expand **Example prompt**. If the clipboard is unavailable, copy the text from the fallback field. |
@@ -31,4 +31,4 @@ Interactive search, copying, saved resources and view preferences require JavaSc
 
 [Report an accessibility problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=accessibility.yml). Tell us which page you were using, what you tried to do and what got in the way. Browser and assistive technology details are optional. A text description is enough.
 
-GitHub issues are public. Omit sensitive information. If you cannot use the issue form, [email the maintainer](mailto:sametcn99@gmail.com?subject=CS%20Resources%20accessibility).
+GitHub issues are public. Omit sensitive information. If you cannot use the issue form, [email the maintainer](mailto:sametcn99@gmail.com?subject=CSBuddy%20accessibility).

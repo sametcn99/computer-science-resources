@@ -76,24 +76,40 @@ export function VirtualResults({ ref, rows, offset, sections, view }: Props) {
           : { columns, width, margin, gap }
       )
     }
+    function reachFooter(event: KeyboardEvent) {
+      if (!width || event.key !== 'End' || event.defaultPrevented) return
+      const target = event.target
+      const fromList = target instanceof Node && element.contains(target)
+      if (!fromList && target !== document.body) return
+      event.preventDefault()
+      // Measure the final rows before scrolling to the document's actual end.
+      virtual.scrollToIndex(virtual.options.count - 1, {
+        align: 'end',
+        onSettled(reached) {
+          if (reached) window.scrollTo(0, document.documentElement.scrollHeight)
+        }
+      })
+    }
     resize()
     const observer = new ResizeObserver(resize)
     observer.observe(element)
     observer.observe(element.parentElement!)
     window.addEventListener('resize', resize)
     window.addEventListener('pagehide', rememberPosition)
+    window.addEventListener('keydown', reachFooter)
     return () => {
       observer.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('pagehide', rememberPosition)
+      window.removeEventListener('keydown', reachFooter)
     }
   }, [layout, offset, virtual, width])
   useLayoutEffect(() => {
     if (!width) return
     virtual.measure()
-    container
-      .current!.querySelectorAll<HTMLUListElement>('ul')
-      .forEach((row) => virtual.resizeItem(Number(row.dataset.index), row.offsetHeight))
+    container.current!.querySelectorAll<HTMLUListElement>('ul').forEach((row) => {
+      virtual.resizeItem(Number(row.dataset.index), row.offsetHeight)
+    })
     const saved = anchor.current
     anchor.current = null
     if (saved && saved.index >= offset && saved.index < rows.length) {
@@ -110,7 +126,7 @@ export function VirtualResults({ ref, rows, offset, sections, view }: Props) {
         }
       })
     }
-  }, [width, columns, virtual, offset])
+  }, [width, columns, virtual, offset, rows.length])
   useImperativeHandle(ref, () => () => setFocusFirst(true), [])
   useLayoutEffect(() => {
     if (!focusFirst || !width) return
@@ -164,6 +180,7 @@ export function VirtualResults({ ref, rows, offset, sections, view }: Props) {
       <div className="results-end">End of results · {rows.length} resources</div>
       {virtual.range && virtual.range.startIndex > 3 && (
         <button
+          type="button"
           className="return-top"
           aria-label="Back to filters"
           onClick={() => {

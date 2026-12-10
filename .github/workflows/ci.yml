@@ -19,22 +19,28 @@ jobs:
   validate:
     name: Quality
     runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          persist-credentials: false
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version-file: package.json
 
       - name: Install Dependencies
         run: bun install --frozen-lockfile
+
+      - name: Check Biome formatting
+        run: bun run format:check
+
+      - name: Check Biome lint and Markdown
+        run: bun run lint:code
 
       - name: Validate JSON schema
         run: bun run validate
@@ -45,21 +51,24 @@ jobs:
       - name: Verify RSS parsing and snapshots
         run: bun run check:rss
 
-      - name: Build site
-        run: bun run build
-
       - name: Verify site previews and favicon files
         run: bun run check:previews
 
+      - name: Cache Turbopack compilation
+        uses: actions/cache@v5
+        with:
+          path: .next/cache/turbopack
+          key: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'next.config.ts', 'tsconfig.json') }}-${{ hashFiles('app/**', 'data/**', 'public/*.svg', 'proxy.ts') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'next.config.ts', 'tsconfig.json') }}-
+
+      - name: Build and type-check site from committed snapshots
+        run: bun run build:site
+
       - name: Verify sitemap, legacy routes and agent access
         run: |
-          bun run start &
-          curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3000/
+          bun node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3000/robots.txt
           bun run check:site
           bun run check:agents
-
-      - name: Check formatting
-        run: bun run format:check
-
-      - name: Check TypeScript and Markdown
-        run: bun run lint

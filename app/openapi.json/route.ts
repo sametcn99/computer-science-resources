@@ -1,11 +1,11 @@
 import { maxQuery, searchDescription, serverInfo } from '../agent-content'
-import { origin } from '../shared'
+import { origin, siteName } from '../shared'
 export const dynamic = 'force-static'
 export function GET() {
   return Response.json(
     {
       openapi: '3.1.0',
-      info: { title: 'CS Resources Search', version: serverInfo.version },
+      info: { title: siteName + ' Search', version: serverInfo.version },
       servers: [{ url: origin }],
       paths: {
         '/.well-known/search': {

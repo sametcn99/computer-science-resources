@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://csbuddy.dev}
+        UMAMI_SCRIPT_URL:
+        UMAMI_WEBSITE_ID:
+        CSBUDDY_BUILD_WORKERS: ${CSBUDDY_BUILD_WORKERS:-2}
+        CSBUDDY_REFRESH_SNAPSHOTS: ${CSBUDDY_REFRESH_SNAPSHOTS:-0}
+    expose:
+      - '3000'
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - >-
+          if (!(await fetch("http://127.0.0.1:3000/robots.txt")).ok) throw new Error("Site unhealthy")
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

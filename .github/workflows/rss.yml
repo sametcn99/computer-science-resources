@@ -26,14 +26,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - name: Fetch RSS and Atom feeds
         env:
           RETRY: ${{ inputs.retry || github.event.schedule == '17 0 * * 1' }}
+          RSS_REFRESH_CONCURRENCY: '36'
         run: |
           if [[ "$RETRY" == true ]]; then
             bun run refresh:rss --retry

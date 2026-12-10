@@ -2,7 +2,7 @@
 
 ## Report a vulnerability privately
 
-Use [GitHub’s private vulnerability report form](https://github.com/sametcn99/computer-science-resources/security/advisories/new) for vulnerabilities in CS Resources. Keep security details out of public issues, pull requests and discussions.
+Use [GitHub’s private vulnerability report form](https://github.com/sametcn99/computer-science-resources/security/advisories/new) for vulnerabilities in CSBuddy. Keep security details out of public issues, pull requests and discussions.
 
 Include what you can safely share.
 

@@ -1,29 +1,65 @@
 'use client'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as Select from '@radix-ui/react-select'
 import * as Toggle from '@radix-ui/react-toggle-group'
 import {
   ArrowDownWideNarrow,
+  ArrowUpRight,
   Bookmark,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Database,
   LayoutGrid,
   List,
   Search,
+  Terminal,
   ArrowRight
 } from 'lucide-react'
 import type { Collection } from './catalog'
-import { pagePath, pageSize, prices, type NavigationSection } from './shared'
+import {
+  contactEmail,
+  pagePath,
+  pageSize,
+  prices,
+  siteName,
+  type Entry,
+  type NavigationSection
+} from './shared'
 import { usePreferences } from './store'
 import { Shell, Card, label } from './library'
 import { SearchBox } from './search-box'
 import { createSearchIndex, searchRows, suggestName, maxQuery } from './search'
 import Carousel from './carousel'
 import { VirtualResults, rememberPosition } from './virtual-results'
+import { loadResourceRows } from './load-resource-rows'
 const sorts = ['Default', 'Name A–Z', 'Name Z–A']
-type Props = { collection: Collection; page: number; sections: NavigationSection[]; total: number }
+type Props = {
+  collection: Omit<Collection, 'rows'>
+  initialRows: Entry[]
+  rowCount: number
+  page: number
+  sections: NavigationSection[]
+  total: number
+  rssCount: number
+}
+type SearchPage = { key: string; rows: Entry[]; total: number; suggestion?: string }
+
+function scopeRows(rows: Entry[], price: string, saved?: string[]) {
+  if (!saved && price === 'all') return rows
+  const bookmarks = saved && new Set(saved)
+  return rows.filter(
+    (row) => (!bookmarks || bookmarks.has(row.url)) && (price === 'all' || price === row.price)
+  )
+}
+
+function sortRows(rows: Entry[], sort: string) {
+  if (sort === sorts[0]) return rows
+  const direction = sort === sorts[1] ? 1 : -1
+  const names = new Intl.Collator('en')
+  return rows.toSorted((a, b) => names.compare(a.name, b.name) * direction)
+}
 
 function SortMenu({ sort, onChange }: { sort: string; onChange: (value: string) => void }) {
   return (
@@ -96,14 +132,27 @@ function Pagination({
   )
 }
 
-export default function Archive({ collection: c, sections, page, total }: Props) {
+export default function Archive({
+  collection: c,
+  initialRows,
+  rowCount,
+  sections,
+  page,
+  total,
+  rssCount
+}: Props) {
   const { view, setView, saved, infinite, setInfinite } = usePreferences()
   const defaults = { query: '', price: c.price ?? 'all', sort: sorts[0], current: page }
   const [state, setState] = useState(defaults)
+  const [fullRows, setFullRows] = useState<Entry[]>()
+  const [searchPage, setSearchPage] = useState<SearchPage>()
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const { query, price, sort, current } = state
   const main = useRef<HTMLHeadingElement>(null)
   const editing = useRef(false)
   const focusVirtual = useRef<() => void>(null)
+  const focusPending = useRef(false)
   useEffect(() => {
     function restore() {
       const params = new URLSearchParams(location.search)
@@ -129,32 +178,93 @@ export default function Archive({ collection: c, sections, page, total }: Props)
   }, [c, page])
   const term = query.trim()
   const local = !!(c.saved || term || price !== (c.price ?? 'all') || sort !== sorts[0])
+  const savedUrls = c.saved ? saved : undefined
+  const remoteSearch =
+    !!term &&
+    !fullRows &&
+    !c.saved &&
+    !infinite &&
+    price === (c.price ?? 'all') &&
+    sort === sorts[0]
+  const searchKey = new URLSearchParams({
+    collection: c.base,
+    q: term,
+    page: String(current)
+  }).toString()
+  const quick = remoteSearch && searchPage?.key === searchKey ? searchPage : undefined
+  const needsRows =
+    !remoteSearch && (c.saved ? saved.length > 0 : local || (infinite && rowCount > pageSize))
+  const waiting = (needsRows && !fullRows) || (remoteSearch && !quick)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry repeats the request for the same query.
+  useEffect(() => {
+    if (!remoteSearch || quick) return
+    const controller = new AbortController()
+    setFailed(false)
+    fetch('/collection-search.json?' + searchKey, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not search resources')
+        return response.json()
+      })
+      .then((data) => {
+        if (controller.signal.aborted) return
+        setSearchPage({ ...data, key: searchKey })
+        // Warm advanced controls after the first result page is available.
+        void loadResourceRows(c.base).catch(() => {})
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true)
+      })
+    return () => controller.abort()
+  }, [remoteSearch, quick, searchKey, c.base, attempt])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry repeats the request for the same collection.
+  useEffect(() => {
+    if (!needsRows || fullRows) return
+    let current = true
+    setFailed(false)
+    loadResourceRows(c.base).then(
+      (data) => {
+        if (current) setFullRows(data)
+      },
+      () => {
+        if (current) setFailed(true)
+      }
+    )
+    return () => {
+      current = false
+    }
+  }, [c.base, needsRows, fullRows, attempt])
   const topicBase = '/resources/' + c.category + '/' + c.topic
   const topicParams = new URLSearchParams()
   if (term) topicParams.set('q', term)
   if (sort !== sorts[0]) topicParams.set('sort', String(sorts.indexOf(sort)))
-  const index = useMemo(() => createSearchIndex(c.rows, sections), [c.rows, sections])
   const scoped = useMemo(
-    () =>
-      index.filter(
-        ({ row }) =>
-          (!c.saved || saved.includes(row.url)) && (price === 'all' || price === row.price)
-      ),
-    [index, c.saved, price, saved]
+    () => fullRows && scopeRows(fullRows, price, savedUrls),
+    [fullRows, price, savedUrls]
   )
-  function matchingRows(value: string) {
-    const matches = searchRows(scoped, value)
-    if (sort !== sorts[0])
-      matches.sort((a, b) => a.name.localeCompare(b.name, 'en') * (sort === sorts[1] ? 1 : -1))
-    return matches
+  const searching = !!term
+  const index = useMemo(
+    () => scoped && searching && createSearchIndex(scoped, sections),
+    [scoped, searching, sections]
+  )
+  const rows = useMemo(() => {
+    if (!needsRows || !scoped) return
+    return sortRows(index ? searchRows(index, term) : scoped, sort)
+  }, [needsRows, scoped, index, term, sort])
+  async function matchingRows(value: string) {
+    const available = scoped ?? scopeRows(await loadResourceRows(c.base), price, savedUrls)
+    const matches = value.trim()
+      ? searchRows(index || createSearchIndex(available, sections), value)
+      : available
+    return sortRows(matches, sort)
   }
-  const rows = matchingRows(term)
-  const suggestion = term && !rows.length ? suggestName(scoped, term) : undefined
-  const count = Math.ceil(rows.length / pageSize)
+  const suggestion =
+    quick?.suggestion ?? (index && rows?.length === 0 ? suggestName(index, term) : undefined)
+  const resultCount = quick?.total ?? rows?.length ?? (c.saved ? 0 : rowCount)
+  const count = Math.ceil(resultCount / pageSize)
   const active = Math.min(current, count || 1)
   const offset = (active - 1) * pageSize
-  const results = rows.slice(offset, active * pageSize)
-  const continuous = infinite && count > 1
+  const results = quick?.rows ?? rows?.slice(offset, active * pageSize) ?? initialRows
+  const continuous = infinite && count > 1 && rows
   const globalSearch = '/?q=' + encodeURIComponent(term)
   function update(patch: Partial<typeof state>, typing = false) {
     const next = { ...state, current: 1, ...patch }
@@ -183,23 +293,33 @@ export default function Archive({ collection: c, sections, page, total }: Props)
     editing.current = typing && !!next.query.trim()
     if (window.scrollY > 0) window.scrollTo(0, 0)
   }
-  function focusResults() {
+  const focusResults = useCallback(() => {
     editing.current = false
+    if (waiting) {
+      focusPending.current = true
+      return
+    }
     if (focusVirtual.current) return focusVirtual.current()
     const first = document.querySelector<HTMLAnchorElement>('.results .resource a')
     const target = first ?? main.current
     target?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
     target?.scrollIntoView({ block: 'nearest' })
-  }
+  }, [waiting])
+  useEffect(() => {
+    if (!waiting && focusPending.current) {
+      focusPending.current = false
+      focusResults()
+    }
+  }, [waiting, focusResults])
   return (
     <Shell
       collection={c}
       sections={sections}
       total={total}
+      rssCount={rssCount}
       searchForm={
         <SearchBox
-          sections={sections}
           archive={{
             title: c.title,
             base: c.base,
@@ -209,6 +329,7 @@ export default function Archive({ collection: c, sections, page, total }: Props)
             onSubmit: focusResults,
             onBlur: () => {
               editing.current = false
+              focusPending.current = false
             },
             matches: matchingRows
           }}
@@ -250,7 +371,7 @@ export default function Archive({ collection: c, sections, page, total }: Props)
           )}
         </h1>
         <span className="count" role="status">
-          {rows.length}
+          {waiting ? '…' : resultCount}
           <span className="sr"> results</span>
         </span>
       </div>
@@ -278,7 +399,37 @@ export default function Archive({ collection: c, sections, page, total }: Props)
           ))}
         </nav>
       )}
-      {c.picks?.length && !local && active === 1 ? <Carousel picks={c.picks} /> : null}
+      {c.picks?.length && !local && active === 1 ? (
+        <>
+          <a
+            className="sponsor-card"
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent(siteName + ' sponsorship')}`}
+          >
+            <span className="sponsor-copy">
+              <span className="sponsor-byline">
+                <span className="sponsor-mark">
+                  <Terminal aria-hidden="true" />
+                </span>
+                <span>{siteName} Labs</span>
+                <span className="sponsor-label">Sponsored preview</span>
+              </span>
+              <strong>Build a Redis clone from scratch</strong>
+              <span className="sponsor-description">
+                Put networking, protocol design, and persistence into practice in one project.
+              </span>
+            </span>
+            <span className="sponsor-art" aria-hidden="true">
+              <span className="sponsor-art-tile">
+                <Database />
+              </span>
+            </span>
+            <span className="sponsor-cta">
+              Sponsor this spot <ArrowUpRight aria-hidden="true" />
+            </span>
+          </a>
+          <Carousel picks={c.picks} />
+        </>
+      ) : null}
       <div className="toolbar">
         <div className="filters" role="group" aria-label="Pricing">
           {['all', ...prices].map((p) =>
@@ -296,6 +447,7 @@ export default function Archive({ collection: c, sections, page, total }: Props)
               </a>
             ) : (
               <button
+                type="button"
                 key={p}
                 aria-pressed={price === p}
                 onClick={() => {
@@ -340,17 +492,30 @@ export default function Archive({ collection: c, sections, page, total }: Props)
           </Toggle.Item>
         </Toggle.Root>
       </div>
-      {continuous ? (
+      {waiting ? (
+        <div className="empty" role={failed ? 'alert' : 'status'}>
+          {failed ? (
+            <>
+              <p>Couldn’t load resources.</p>
+              <button type="button" onClick={() => setAttempt(attempt + 1)}>
+                Retry
+              </button>
+            </>
+          ) : (
+            <p>Loading resources…</p>
+          )}
+        </div>
+      ) : continuous ? (
         <>
           {offset > 0 && (
-            <button className="from-start" onClick={() => update({ current: 1 })}>
+            <button type="button" className="from-start" onClick={() => update({ current: 1 })}>
               Browse from the first result
             </button>
           )}
           <VirtualResults
             ref={focusVirtual}
             key={JSON.stringify([term, price, sort, active, view])}
-            rows={rows}
+            rows={continuous}
             offset={offset}
             sections={sections}
             view={view}
@@ -378,7 +543,10 @@ export default function Archive({ collection: c, sections, page, total }: Props)
               {suggestion ? (
                 <p>
                   Did you mean{' '}
-                  <button onClick={() => update({ query: suggestion })}>{suggestion}</button>?
+                  <button type="button" onClick={() => update({ query: suggestion })}>
+                    {suggestion}
+                  </button>
+                  ?
                 </p>
               ) : (
                 <p>
@@ -391,10 +559,13 @@ export default function Archive({ collection: c, sections, page, total }: Props)
                     Remove price filter
                   </a>
                 ) : (
-                  <button onClick={() => update({ price: 'all' })}>Remove price filter</button>
+                  <button type="button" onClick={() => update({ price: 'all' })}>
+                    Remove price filter
+                  </button>
                 ))}
               {term && (
                 <button
+                  type="button"
                   onClick={() => {
                     update({ query: '' })
                     document.querySelector<HTMLInputElement>('.search input')?.focus()
@@ -407,7 +578,7 @@ export default function Archive({ collection: c, sections, page, total }: Props)
           )}
         </div>
       )}
-      {!continuous && (
+      {!waiting && !continuous && (
         <Pagination
           base={c.base}
           page={active}

@@ -1,6 +1,5 @@
-import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { discover, parseFeed, safeUrl } from './rss.mjs'
+import { expect } from 'bun:test'
+import { discover, parseFeed, safeUrl, type FeedPosts } from './rss'
 
 const base = new URL('https://example.org/journal/')
 const html = `
@@ -10,7 +9,7 @@ const html = `
   <link rel="alternate" type="application/rss+xml" href="/comments/feed">
   <link rel="alternate" type="application/rss+xml" href="https://example.net/rss">
 `
-assert.deepEqual(discover(html, base), [
+expect(discover(html, base)).toStrictEqual([
   'https://example.org/journal/feed',
   'https://example.org/atom'
 ])
@@ -22,11 +21,11 @@ for (const url of [
   'https://[::1]/',
   'data:text/html,hello'
 ])
-  assert(!safeUrl(url, base))
+  expect(!safeUrl(url, base)).toBeTruthy()
 const item =
   '<item><title>Test &amp; title</title><link>/post?utm_source=rss</link><description><![CDATA[<script>alert(1)</script><b>Summary</b>]]></description><pubDate>Wed, 06 Dec 2023 12:00:00 GMT</pubDate></item>'
-const rss = (body) => '<rss version="2.0"><channel>' + body + '</channel></rss>'
-assert.deepEqual(parseFeed(rss(item + item), base), [
+const rss = (body: string) => '<rss version="2.0"><channel>' + body + '</channel></rss>'
+expect(parseFeed(rss(item + item), base)).toStrictEqual([
   {
     title: 'Test & title',
     url: 'https://example.org/post',
@@ -36,16 +35,15 @@ assert.deepEqual(parseFeed(rss(item + item), base), [
 ])
 const atom =
   '<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom</title><link rel="self" href="/self"/><link href="entry"/><summary>Abstract</summary></entry></feed>'
-assert.deepEqual(parseFeed(atom, base), [
+expect(parseFeed(atom, base)).toStrictEqual([
   { title: 'Atom', url: 'https://example.org/journal/entry', summary: 'Abstract', published: null }
 ])
-assert.equal(
+expect(
   parseFeed(
     rss(Array.from({ length: 30 }, (_, i) => item.replace('/post', '/post' + i)).join('')),
     base
-  ).length,
-  20
-)
+  ).length
+).toBe(20)
 for (const invalid of [
   '<html/>',
   rss(item.replace('2023', '2099')),
@@ -53,28 +51,28 @@ for (const invalid of [
   rss(item.replace('/post', 'javascript:evil')),
   '<!DOCTYPE rss>' + rss(item)
 ])
-  assert.throws(() => parseFeed(invalid, base))
+  expect(() => parseFeed(invalid, base)).toThrow()
 
-const read = (file) => JSON.parse(readFileSync('data/rss/' + file + '.json', 'utf8'))
-const feeds = read('feeds')
-const { updated, posts } = read('posts')
-assert(Number.isFinite(Date.parse(updated)))
+const feeds: Record<string, string | null> = await Bun.file('data/rss/feeds.json').json()
+const { updated, posts }: { updated: string; posts: Record<string, FeedPosts> } =
+  await Bun.file('data/rss/posts.json').json()
+expect(Number.isFinite(Date.parse(updated))).toBeTruthy()
 const links = new Set(Object.values(feeds).filter(Boolean))
-assert(links.size > 0)
-assert.deepEqual(links, new Set(Object.keys(posts)))
+expect(links.size > 0).toBeTruthy()
+expect(links).toStrictEqual(new Set(Object.keys(posts)))
 const urls = new Set()
 for (const [feed, items] of Object.entries(posts)) {
-  assert(safeUrl(feed))
-  assert(items.length && items.length <= 20)
-  assert.equal(new Set(items.map((p) => p.url)).size, items.length)
+  expect(safeUrl(feed)).toBeTruthy()
+  expect(items.length && items.length <= 20).toBeTruthy()
+  expect(new Set(items.map((p) => p.url)).size).toBe(items.length)
   for (const post of items) {
-    assert(
+    expect(
       safeUrl(post.url) &&
         post.title.trim() &&
         post.title.length <= 300 &&
         post.summary.length <= 240
-    )
-    assert(post.published === null || Number.isFinite(Date.parse(post.published)))
+    ).toBeTruthy()
+    expect(post.published === null || Number.isFinite(Date.parse(post.published))).toBeTruthy()
     urls.add(post.url)
   }
 }

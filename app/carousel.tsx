@@ -6,6 +6,7 @@ import { label } from './library'
 import { resourcePath, type Entry } from './shared'
 import './carousel.css'
 
+const slideInterval = 4000
 const colors = ['#76aaff', '#ffc16a', '#9e92ff', '#67deb5', '#ff8989']
 const tints: Record<string, string> = {
   leetcode: '#ffaf46',
@@ -26,12 +27,10 @@ function Wave() {
       preserveAspectRatio="none"
       fill="none"
     >
-      {Array.from({ length: 30 }, (_, i) => (
-        <path
-          key={i}
-          d={`M0 ${125 + i * 4} C 152 ${245 + i * 2}, 182 ${-65 + i * 5}, 355 ${89 + i * 3} S 528 ${241 - i * 6}, 665 ${30 + i * 4}`}
-        />
-      ))}
+      {Array.from({ length: 30 }, (_, i) => {
+        const path = `M0 ${125 + i * 4} C 152 ${245 + i * 2}, 182 ${-65 + i * 5}, 355 ${89 + i * 3} S 528 ${241 - i * 6}, 665 ${30 + i * 4}`
+        return <path key={path} d={path} />
+      })}
     </svg>
   )
 }
@@ -58,9 +57,10 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
     if (!playing) return
     const id = window.setInterval(() => {
       if (!document.hidden) setIndex((i) => (i + 1) % picks.length)
-    }, 8000)
+    }, slideInterval)
     return () => window.clearInterval(id)
   }, [playing, picks.length])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Restore focus after the active slide changes.
   useEffect(() => {
     if (refocus.current) activeLink.current?.focus({ preventScroll: true })
     refocus.current = false
@@ -75,8 +75,12 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
       aria-label="Popular resources"
       aria-roledescription="carousel"
       style={{ '--tint': tints[domain] ?? colors[index % colors.length] } as CSSProperties}
-      onPointerEnter={(event) => setHover(event.pointerType === 'mouse')}
-      onPointerLeave={() => setHover(false)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setHover(true)
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') setHover(false)
+      }}
       onFocus={(e) => {
         if (e.target.matches(':focus-visible')) setRunning(false)
       }}
@@ -162,10 +166,7 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
             className="rotate"
             type="button"
             aria-label={running ? 'Pause slideshow' : 'Play slideshow'}
-            onClick={() => {
-              setHover(false)
-              setRunning(!running)
-            }}
+            onClick={() => setRunning(!running)}
           >
             {running ? <Pause /> : <Play />}
           </button>

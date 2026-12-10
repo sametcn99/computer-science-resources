@@ -1,48 +1,47 @@
-import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
-import { readCatalog } from '../data/catalog.ts'
+import { expect } from 'bun:test'
+import { readCatalog } from '../data/catalog'
+import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 
-const base = process.env.SITE_URL ?? 'http://127.0.0.1:3000'
-const categories = readCatalog()
+const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
+const categories = await readCatalog()
 const rows = categories.flatMap((c) => c.subcategories.flatMap((s) => s.resources))
 const urls = new Set(rows.map((r) => new URL(r.url).href))
-async function get(path, type, accept = '*/*') {
+async function get(path: string, type: string, accept = '*/*') {
   const response = await fetch(new URL(path, base), { headers: { accept } })
-  assert.equal(response.status, 200, path)
-  assert.equal(response.headers.get('content-type')?.split(';')[0], type, path)
+  expect(response.status, path).toBe(200)
+  expect(response.headers.get('content-type')?.split(';')[0], path).toBe(type)
   return response
 }
 
 const html = await get('/', 'text/html', 'text/html, text/markdown;q=0.2')
-assert.match(html.headers.get('vary'), /\bAccept\b/i)
-assert.match(html.headers.get('link'), /rel="api-catalog"/)
+expect(html.headers.get('vary') ?? '').toMatch(/\bAccept\b/i)
+expect(html.headers.get('link') ?? '').toMatch(/rel="api-catalog"/)
 const home = await html.text()
-assert.match(
-  home,
+expect(home).toMatch(
   /<form [^>]*toolname="search_resources"[^>]*toolautosubmit=[^>]*tooldescription=/
 )
-assert.match(home, /name="agent:endpoint"/)
+expect(home).toMatch(/name="agent:endpoint"/)
 const robots = await (await get('/robots.txt', 'text/plain')).text()
-assert.match(robots, /Content-Signal: .*search=yes/)
-assert.match(robots, /User-agent: OAI-SearchBot/)
+expect(robots).toMatch(/Content-Signal: .*search=yes/)
+expect(robots).toMatch(/User-agent: OAI-SearchBot/)
 const index = await (await get('/llms.txt', 'text/plain')).text()
-for (const c of categories) assert(index.includes('/resources/' + c.id + ')'))
+for (const c of categories) expect(index.includes('/resources/' + c.id + ')')).toBeTruthy()
 const full = await (await get('/llms-full.txt', 'text/plain')).text()
 const listed = [...full.matchAll(/^-.+?\(<([^>]+)>\)/gm)].map((m) => m[1])
-assert.deepEqual(new Set(listed), urls)
+expect(new Set(listed)).toStrictEqual(urls)
 const detailLinks = Array.from(
   full.matchAll(/\[Details\]\((https?:\/\/[^)]+)\)/g),
   (m) => new URL(m[1]).pathname
 )
-assert.equal(new Set(detailLinks).size, listed.length)
+expect(new Set(detailLinks).size).toBe(listed.length)
 const detail = await (await get(detailLinks[0], 'text/markdown', 'text/markdown')).text()
-assert(detail.includes('(<' + listed[0] + '>)'))
+expect(detail.includes('(<' + listed[0] + '>)')).toBeTruthy()
 for (const path of ['/', '/resources/' + categories[0].id]) {
   const md = await (await get(path, 'text/markdown', 'text/markdown')).text()
-  assert(md.startsWith('---\nagent:'))
-  assert.match(md, /\(<https?:\/\//)
+  expect(md.startsWith('---\nagent:')).toBeTruthy()
+  expect(md).toMatch(/\(<https?:\/\//)
 }
 const catalog = await (await get('/.well-known/api-catalog', 'application/linkset+json')).json()
 const api = catalog.linkset[0]
@@ -50,29 +49,26 @@ const spec = await (
   await get(new URL(api['service-desc'][0].href).pathname, 'application/json')
 ).json()
 const endpoint = new URL(api.anchor).pathname
-assert(spec.paths[endpoint].get)
-assert.equal((await fetch(new URL(endpoint, base))).status, 400)
+expect(spec.paths[endpoint].get).toBeTruthy()
+expect((await fetch(new URL(endpoint, base))).status).toBe(400)
 const sample = rows.findLast((row) => row.url.length <= 200) ?? rows.at(-1)
+if (!sample) throw new Error('Expected at least one resource')
 const q = sample.url.slice(0, 200)
 const search = await get(endpoint + '?q=' + encodeURIComponent(q), 'text/markdown')
-assert(search.headers.has('accept-query'))
+expect(search.headers.has('accept-query')).toBeTruthy()
 const results = await search.text()
-assert(results.includes('<' + new URL(sample.url).href + '>'))
+expect(results.includes('<' + new URL(sample.url).href + '>')).toBeTruthy()
 const skillIndex = await (
   await get('/.well-known/agent-skills/index.json', 'application/json')
 ).json()
 for (const skill of skillIndex.skills) {
   const bytes = await (await get(new URL(skill.url).pathname, 'text/markdown')).arrayBuffer()
-  assert.equal(
-    skill.digest,
-    'sha256:' + createHash('sha256').update(new Uint8Array(bytes)).digest('hex')
-  )
+  expect(skill.digest).toBe('sha256:' + Bun.SHA256.hash(bytes, 'hex'))
 }
 const ard = await get('/.well-known/ard.json', 'application/json')
-assert.equal(ard.headers.get('access-control-allow-origin'), '*')
+expect(ard.headers.get('access-control-allow-origin')).toBe('*')
 const manifest = await ard.json()
-assert.deepEqual(
-  manifest,
+expect(manifest).toStrictEqual(
   await (await get('/.well-known/ai-catalog.json', 'application/json')).json()
 )
 const card = await (await get(new URL(manifest.entries[0].url).pathname, 'application/json')).json()
@@ -81,13 +77,18 @@ try {
   await client.connect(
     new StreamableHTTPClientTransport(new URL(new URL(card.endpoint).pathname, base))
   )
-  assert.deepEqual(client.getServerVersion(), card.serverInfo)
+  expect(client.getServerVersion()).toStrictEqual(card.serverInfo)
   const tools = await client.listTools()
-  assert(
+  expect(
     tools.tools.some((tool) => tool.name === 'search_resources' && tool.annotations?.readOnlyHint)
+  ).toBeTruthy()
+  const result = await client.callTool(
+    { name: 'search_resources', arguments: { q } },
+    CallToolResultSchema
   )
-  const result = await client.callTool({ name: 'search_resources', arguments: { q } })
-  assert.equal(result.content[0].text, results.trimEnd())
+  const [content] = CallToolResultSchema.parse(result).content
+  if (!(content?.type === 'text')) throw new Error("Expected content?.type === 'text'")
+  expect(content.text).toBe(results.trimEnd())
 } finally {
   await client.close()
 }

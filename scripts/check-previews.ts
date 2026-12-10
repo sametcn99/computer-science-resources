@@ -1,8 +1,6 @@
-import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { expect } from 'bun:test'
 import sharp from 'sharp'
-import { download, fallbackIcon, optimizeIcon, parseHead, publicAddress } from './site-preview.mjs'
+import { download, fallbackIcon, optimizeIcon, parseHead, publicAddress } from './site-preview'
 
 const url = new URL('https://example.org/learn/')
 const head = parseHead(
@@ -17,22 +15,22 @@ const head = parseHead(
 </head><body><meta property="og:site_name" content="Ignore this"></body>`,
   url
 )
-assert.equal(head.preview.title, 'Learn & practice')
-assert.equal(head.preview.description, 'First description')
-assert.equal(head.preview.site, undefined)
-assert.deepEqual(head.links, [
+if (!head.preview) throw new Error('Expected head.preview')
+expect(head.preview.title).toBe('Learn & practice')
+expect(head.preview.description).toBe('First description')
+expect(head.preview.site).toBe(undefined)
+expect(head.links).toStrictEqual([
   'https://example.org/large.png',
   'https://example.org/learn/small.ico',
   'https://example.org/favicon.ico'
 ])
-assert.equal(parseHead('<title>Access denied</title>', url).preview, null)
-assert.equal(parseHead('<title>This domain for sale</title>', url).blocked, true)
-assert.equal(
+expect(parseHead('<title>Access denied</title>', url).preview).toBe(null)
+expect(parseHead('<title>This domain for sale</title>', url).blocked).toBe(true)
+expect(
   parseHead('<title>Useful page</title><meta name="description" content="&lt;script&gt;">', url)
-    .preview.description,
-  undefined
-)
-assert.equal(fallbackIcon('localhost'), undefined)
+    .preview?.description
+).toBe(undefined)
+expect(fallbackIcon('localhost')).toBe(undefined)
 for (const address of [
   '10.0.0.1',
   '192.168.0.1',
@@ -42,7 +40,7 @@ for (const address of [
   '::1',
   '::ffff:127.0.0.1'
 ])
-  assert(!publicAddress(address))
+  expect(!publicAddress(address)).toBeTruthy()
 for (const unsafe of [
   'https://127.0.0.1',
   'https://private.internal',
@@ -52,20 +50,26 @@ for (const unsafe of [
   'https://secret@example.org',
   'file:///tmp/example'
 ])
-  await assert.rejects(download(new URL(unsafe)), /Invalid destination/)
-await assert.rejects(optimizeIcon(Buffer.from('<svg onload="alert(1)"/>')), /Unsupported/)
+  await expect(download(new URL(unsafe))).rejects.toThrow(/Invalid destination/)
+await expect(optimizeIcon(new TextEncoder().encode('<svg onload="alert(1)"/>'))).rejects.toThrow(
+  /Unsupported/
+)
 const blank = await sharp({ create: { width: 32, height: 32, channels: 4, background: '#0000' } })
   .png()
   .toBuffer()
-await assert.rejects(optimizeIcon(blank), /Invisible/)
-const snapshot = JSON.parse(await readFile(new URL('../data/sites.json', import.meta.url)))
+await expect(optimizeIcon(blank)).rejects.toThrow(/Invisible/)
+const snapshot = (await Bun.file(new URL('../data/sites.json', import.meta.url)).json()) as {
+  icons: Record<string, string>
+}
 const ids = new Set(Object.values(snapshot.icons))
 for (const id of ids) {
-  assert.match(id, /^[0-9a-f]{20}$/)
-  const bytes = await readFile(new URL('../public/favicons/' + id + '.webp', import.meta.url))
-  assert.equal(createHash('sha256').update(bytes).digest('hex').slice(0, 20), id)
+  expect(id).toMatch(/^[0-9a-f]{20}$/)
+  const bytes = await Bun.file(
+    new URL('../public/favicons/' + id + '.webp', import.meta.url)
+  ).bytes()
+  expect(Bun.SHA256.hash(bytes, 'hex').slice(0, 20)).toBe(id)
   const { width, height, format } = await sharp(bytes).metadata()
-  assert.deepEqual([width, height, format], [64, 64, 'webp'])
+  expect([width, height, format]).toStrictEqual([64, 64, 'webp'])
 }
 console.log(
   'Verified preview parsing, destination checks and',

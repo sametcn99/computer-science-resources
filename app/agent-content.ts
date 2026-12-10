@@ -1,12 +1,12 @@
-import { createSearchIndex, searchRows, maxQuery } from './search'
+import { createSearchIndex, searchRows, suggestName, maxQuery } from './search'
 import { pages, sections } from './catalog'
-import { agentSearch, origin, repo, resourcePath, type Entry } from './shared'
+import { agentSearch, origin, repo, resourcePath, siteName, type Entry } from './shared'
 
 export const archive = pages.get('/')!.collection
 export const searchDescription =
   'Find computer science courses, labs and practice resources by keyword, topic or platform.'
 export { maxQuery }
-export const serverInfo = { name: 'cs-resources', version: '1.0.0' }
+export const serverInfo = { name: 'csbuddy', version: '1.0.0' }
 
 export function plain(value: string) {
   return value.replace(/[\r\n\t]+/g, ' ').replace(/[\\[\]*_`<>]/g, '\\$&')
@@ -33,7 +33,7 @@ export function indexText() {
     (s) => `- [${plain(s.name)}](${origin}/resources/${s.id}): ${s.count} resources`
   )
   return [
-    '# CS Resources',
+    '# ' + siteName,
     '> ' + archive.description,
     '## Categories',
     categories.join('\n'),
@@ -57,8 +57,14 @@ export function frontMatter() {
   ].join('\n')
 }
 const index = createSearchIndex(archive.rows, sections)
+export function resourceMatches(query: string) {
+  return searchRows(index, query)
+}
+export function resourceSuggestion(query: string) {
+  return suggestName(index, query)
+}
 export function search(query: string) {
-  const matches = searchRows(index, query)
+  const matches = resourceMatches(query)
   return [
     `# Search results for: "${plain(query)}"`,
     matches.length

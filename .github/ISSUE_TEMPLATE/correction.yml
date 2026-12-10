@@ -9,7 +9,7 @@ body:
     id: resource
     attributes:
       label: Resource name or archive page
-      placeholder: https://computer-science-resources.vercel.app/resource/leetcode.com
+      placeholder: https://csbuddy.dev/resource/leetcode.com
     validations:
       required: true
   - type: dropdown

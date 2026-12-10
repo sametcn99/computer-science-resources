@@ -1,7 +1,7 @@
-import { readCatalog } from '../data/catalog.ts'
-import { validateFile, validateSummaries } from './catalog-validation.mjs'
+import { readCatalog } from '../data/catalog'
+import { validateFile, validateSummaries } from './catalog-validation'
 
-const categories = readCatalog(validateFile)
+const categories = await readCatalog(validateFile)
 const topics = categories.flatMap((c) => c.subcategories)
 const entries = topics.flatMap((t) => t.resources)
 const summaries = validateSummaries(entries)

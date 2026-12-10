@@ -1,6 +1,3 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
-
 type Named = { name: string; order?: number; searchTitle?: string }
 type Category = Named & { description: string; icon: string; label?: string }
 type Topic = Named & {
@@ -16,17 +13,23 @@ type Topic = Named & {
 }
 type CheckFile = (kind: 'category' | 'topic', data: unknown, file: string) => void
 
-export const resourceRoot = join(process.cwd(), 'data', 'resources')
+export const resourceRoot = 'data/resources'
+const entries = new Bun.Glob('*')
+const directories = new Bun.Glob('*/')
 
-function read<T>(path: string, kind: 'category' | 'topic', check?: CheckFile): T {
-  let value
+function scan(cwd: string, glob: Bun.Glob, onlyFiles = false) {
+  return glob.scan({ cwd, onlyFiles })
+}
+
+async function read<T>(path: string, kind: 'category' | 'topic', check?: CheckFile): Promise<T> {
+  let value: unknown
   try {
-    value = JSON.parse(readFileSync(path, 'utf8'))
+    value = await Bun.file(path).json()
   } catch (error) {
     throw new Error(`Cannot read ${path}: ${error}`)
   }
   check?.(kind, value, path)
-  return value
+  return value as T
 }
 
 function checkId(id: string, path: string) {
@@ -39,32 +42,33 @@ function byOrder(a: Named & { id: string }, b: Named & { id: string }) {
 }
 
 // Folder names and topic filenames are the canonical URL segments.
-export function readCatalog(check?: CheckFile) {
+export async function readCatalog(check?: CheckFile) {
   const categories = []
-  for (const folder of readdirSync(resourceRoot, { withFileTypes: true })) {
-    if (folder.name.startsWith('.')) continue
-    const id = folder.name
-    const path = join(resourceRoot, id)
-    if (!folder.isDirectory()) throw new Error(`Expected a category folder at ${path}`)
+  const folders = new Set(await Array.fromAsync(scan(resourceRoot, directories)))
+  for await (const id of scan(resourceRoot, entries)) {
+    const path = `${resourceRoot}/${id}`
+    if (!folders.has(id)) throw new Error(`Expected a category folder at ${path}`)
     checkId(id, path)
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
-      if (entry.name.startsWith('.')) continue
-      if (entry.name === 'category.json' && entry.isFile()) continue
-      if (entry.name === 'topics' && entry.isDirectory()) continue
-      throw new Error(
-        `Unexpected entry at ${join(path, entry.name)}. Place topic files in topics/.`
-      )
+    const [files, subfolders] = await Promise.all([
+      Array.fromAsync(scan(path, entries, true)),
+      Array.fromAsync(scan(path, directories))
+    ])
+    for await (const name of scan(path, entries)) {
+      if (name === 'category.json' && files.includes(name)) continue
+      if (name === 'topics' && subfolders.includes(name)) continue
+      throw new Error(`Unexpected entry at ${path}/${name}. Place topic files in topics/.`)
     }
-    const info = read<Category>(join(path, 'category.json'), 'category', check)
+    const info = await read<Category>(`${path}/category.json`, 'category', check)
+    const topicsPath = `${path}/topics`
+    const topicFiles = new Set(await Array.fromAsync(scan(topicsPath, entries, true)))
     const subcategories = []
-    for (const file of readdirSync(join(path, 'topics'), { withFileTypes: true })) {
-      if (file.name.startsWith('.')) continue
-      const filename = join(path, 'topics', file.name)
-      if (!file.isFile() || !file.name.endsWith('.json'))
+    for await (const name of scan(topicsPath, entries)) {
+      const filename = `${topicsPath}/${name}`
+      if (!topicFiles.has(name) || !name.endsWith('.json'))
         throw new Error(`Expected a topic JSON file at ${filename}`)
-      const topicId = file.name.slice(0, -5)
+      const topicId = name.slice(0, -5)
       checkId(topicId, filename)
-      subcategories.push({ ...read<Topic>(filename, 'topic', check), id: topicId })
+      subcategories.push({ ...(await read<Topic>(filename, 'topic', check)), id: topicId })
     }
     if (!subcategories.length) throw new Error(`No topics in ${path}`)
     categories.push({ ...info, id, subcategories: subcategories.sort(byOrder) })

@@ -10,6 +10,10 @@ export type Post = {
   summary: string
   source: Source
 }
+export type ReaderFeed = {
+  sources: Source[]
+  posts: [source: number, title: string, url: string, published: string | null, summary: string][]
+}
 const links: Record<string, string | null> = feeds
 const articles = categories.find((c) => c.id === 'articles-research')!
 const sources = new Map<string, Source>()
