@@ -1,3 +1,4 @@
+import moves from '../shared/resource-moves.json'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { NextConfig } from 'next'
@@ -153,6 +154,27 @@ export default {
   },
   async redirects() {
     return [
+      ...((Bun.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev').replace(/\/$/, '') ===
+      'https://csbuddy.dev'
+        ? ['www.csbuddy.dev', 'computer-science-resources.vercel.app', 'csbuddy.dev'].map(
+            (host) => ({
+              source: '/:path*',
+              has: [
+                { type: 'host' as const, value: host.replaceAll('.', '[.]') },
+                ...(host === 'csbuddy.dev'
+                  ? [{ type: 'header' as const, key: 'x-forwarded-proto', value: 'http' }]
+                  : [])
+              ],
+              destination: 'https://csbuddy.dev/:path*',
+              permanent: true
+            })
+          )
+        : []),
+      ...moves.map(({ fromSlug, toSlug }) => ({
+        source: '/resource/' + fromSlug,
+        destination: '/resource/' + toSlug,
+        permanent: true
+      })),
       { source: '/saved', destination: '/?saved=1', permanent: true },
       { source: '/resources', destination: '/', permanent: true },
       { source: '/index.html', destination: '/', permanent: true },

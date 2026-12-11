@@ -64,7 +64,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <Footer />
         </NavigationProvider>
         {umami.url && umami.siteId && (
-          <script defer src={umami.url} data-website-id={umami.siteId} />
+          <script defer src={umami.url} data-website-id={umami.siteId} data-exclude-search="true" />
         )}
       </body>
     </html>

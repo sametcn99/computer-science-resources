@@ -9,7 +9,7 @@ for (const category of categories) {
       id: topic.id,
       name: topic.name,
       category: category.id,
-      path: '/resources/' + category.id + '/' + topic.id
+      path: '/resources/' + category.id + (category.topics.length === 1 ? '' : '/' + topic.id)
     }
     for (const row of topic.rows) {
       const topics = memberships.get(row.url) ?? []
@@ -65,7 +65,12 @@ export function similarResources(source: (typeof profiles)[number], limit = 6) {
   const candidates = []
   const platform = platformTopics.get(source.host)!
   for (const other of profiles) {
-    if (other.row.canonicalSlug || other.host === source.host || other.row.name === source.row.name)
+    if (
+      other.row.accessCheck?.status === 'unconfirmed' ||
+      other.row.canonicalSlug ||
+      other.host === source.host ||
+      other.row.name === source.row.name
+    )
       continue
     const sameTopic = other.topics.some((t) => topics.has(t.path))
     const sameCategory = other.topics.some((t) => groups.has(t.category))

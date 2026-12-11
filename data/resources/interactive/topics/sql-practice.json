@@ -6,7 +6,7 @@
   "description": "Write SQL queries against sample databases. Practice joins, grouping, subqueries and window functions with interactive exercises and real data problems.",
   "resources": [
     {
-      "name": "SQL Zoo",
+      "name": "SQLZoo",
       "url": "https://sqlzoo.net/",
       "description": "Interactive SQL tutorials and exercises.",
       "summary": "SQLZoo’s tutorial starts with simple SELECT questions, then uses tables such as World and movie data to introduce filtering, joins, and aggregation. Type a query, compare its result with the exercise target, and move on when it works. The sequence gives SQL beginners a hands-on path through common query patterns.",
@@ -34,11 +34,12 @@
       "price": "freemium"
     },
     {
-      "name": "SQLbolt",
+      "name": "SQLBolt",
       "url": "https://sqlbolt.com/",
-      "description": "Interactive SQL lessons and exercises.",
+      "description": "Practise SELECT, filters and JOINs in an interactive browser editor.",
       "summary": "SQLBolt pairs concise explanations with an editor where each lesson’s query can be tried immediately. Early exercises cover SELECT, conditions, and sorting before moving into joins and other operations. This short-step format helps a first-time SQL learner connect a new clause with the rows it returns.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "SQLBolt SQL Lessons and Interactive JOIN Exercises"
     },
     {
       "name": "Mode SQL Tutorial",
@@ -62,14 +63,7 @@
       "price": "free"
     },
     {
-      "name": "SQLBolt Interactive",
-      "url": "https://sqlbolt.com/",
-      "description": "Interactive SQL tutorial with exercises built into the browser.",
-      "summary": "SQLBolt pairs concise explanations with an editor where each lesson’s query can be tried immediately. Early exercises cover SELECT, conditions, and sorting before moving into joins and other operations. This short-step format helps a first-time SQL learner connect a new clause with the rows it returns.",
-      "price": "free"
-    },
-    {
-      "name": "pgExercises",
+      "name": "PostgreSQL Exercises",
       "url": "https://pgexercises.com/",
       "description": "PostgreSQL exercises from basic to advanced with a real database schema.",
       "summary": "pgExercises organizes practice around a sample PostgreSQL database, beginning with simple queries and extending through joins, subqueries, updates, aggregates, date functions, and recursion. Each task asks for a concrete result, so learners can test a technique as soon as they read about it. It suits anyone building practical PostgreSQL fluency.",
@@ -123,13 +117,6 @@
       "description": "Learn SQL with interactive lessons and 130+ practice tasks with MySQL and PostgreSQL.",
       "summary": "SQL Academy combines explanatory lessons with a browser simulator for writing MySQL and PostgreSQL queries. The course moves from basic statements toward joins and practical tasks, letting learners apply each topic before continuing. It is a useful option for beginners who want both a guided sequence and active practice.",
       "price": "freemium"
-    },
-    {
-      "name": "Practice-SQL",
-      "url": "https://www.practice-sql.com/",
-      "description": "Free SQL practice platform with online terminal offering easy, medium, and hard query challenges.",
-      "summary": "Practice-SQL was intended to offer a browser-based terminal with query challenges at several difficulty levels. The address now redirects to an unrelated site. The original SQL exercises are unavailable through this link.",
-      "price": "free"
     },
     {
       "name": "SQL Practice Online",

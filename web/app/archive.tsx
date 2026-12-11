@@ -39,7 +39,7 @@ import { maxQuery } from '../../shared/search'
 import Carousel from './carousel'
 import { VirtualResults } from './virtual-results'
 import { trackResource, restoreResource, rememberPosition } from './archive-position'
-import { firstRanking, activeRanking, resourcePages, type ResourcePage } from './load-resource-rows'
+import { activeRanking, resourcePages, type ResourcePage } from './load-resource-rows'
 import { SiteLink } from './navigation'
 import { Pagination } from './pagination'
 import { ResultsSkeleton, Skeleton } from './skeleton'
@@ -49,7 +49,7 @@ const srClasses =
 const emptyClasses = `text-center p-[80px_12px] [&_p]:m-[12px_0] [&_h2]:m-[12px_0] [&_a]:inline-flex [&_a]:text-(--accent)
     [&_button]:text-(--accent) [&_button]:font-[550] [&_button]:text-[13px] [&_button]:min-h-[32px] [&_button]:inline-flex
     [&_button:hover]:[text-decoration:underline] [&>:is(a,button)]:m-[0_10px]`
-const sorts = ['Default', 'Name A–Z', 'Name Z–A']
+const sorts = ['Default', 'Name A–Z', 'Name Z–A', 'Popularity']
 type Props = {
   collection: Omit<Collection, 'rows'>
   initialRows: Entry[]
@@ -129,9 +129,7 @@ export default function Archive({
   }, [])
   useEffect(() => {
     let active = true
-    const order = usePreferences.getState()
-    const current = order.stacked && !order.infinite ? firstRanking() : activeRanking()
-    current.then((rank) => {
+    activeRanking().then((rank) => {
       if (active) setVersion(rank)
     })
     document.addEventListener('click', trackResource, true)
@@ -188,11 +186,11 @@ export default function Archive({
     collection: c.base,
     q: term,
     price,
-    sort: String(sorts.indexOf(sort))
+    sort: sort === 'Popularity' ? '0' : String(sorts.indexOf(sort))
   })
-  if (version) params.set('rank', version)
+  if (version && local) params.set('rank', version)
   const key = params.toString()
-  const grouped = mounted && stacked && !infinite
+  const grouped = local && mounted && stacked && !infinite
   const load = useMemo(
     () => resourcePages(key, savedUrls, grouped, refreshRanking),
     [key, savedUrls, grouped, refreshRanking]
@@ -205,7 +203,8 @@ export default function Archive({
     snapshot &&
     snapshot.catalog === document.body.dataset.catalog &&
     Date.now() - snapshot.at < 86400000
-  const remote = version !== undefined && (!!version || grouped || local || current !== page)
+  // Public pages keep their editorial slice. Grouping can only collapse adjacent cards within it.
+  const remote = version !== undefined && (infinite || local || current !== page)
   const quick: ResourcePage | undefined = fresh
     ? { rows: [snapshot.row], total: 1, page: 1 }
     : remote && searchPage?.load === load && searchPage.requested === current
@@ -214,9 +213,7 @@ export default function Archive({
   // Keep the committed page in place while fetching another page of the same query.
   const displayed =
     quick ??
-    (!infinite && !failed && (local || version) && searchPage?.load === load
-      ? searchPage.data
-      : undefined)
+    (!infinite && !failed && local && searchPage?.load === load ? searchPage.data : undefined)
   const waiting = !displayed && (remote || local || current !== page)
   const ready = mounted && version !== undefined && !waiting
   useEffect(() => {
@@ -263,7 +260,11 @@ export default function Archive({
       })
     return () => controller.abort()
   }, [remote, quick, load, current, attempt, savedUrls, refresh, term, c.title, price])
-  const topicBase = '/resources/' + c.category + '/' + c.topic
+  const singleTopic = c.topics?.length === 1 ? c.topics[0].id : undefined
+  const topicBase = '/resources/' + c.category + '/' + (c.topic ?? singleTopic)
+  const unfiltered = singleTopic ? '/resources/' + c.category : topicBase
+  const canonicalBase =
+    c.topic && (!c.price || c.availablePrices?.length === 1) ? unfiltered : c.base
   const topicParams = new URLSearchParams()
   if (term) topicParams.set('q', term)
   if (sort !== sorts[0]) topicParams.set('sort', String(sorts.indexOf(sort)))
@@ -288,6 +289,17 @@ export default function Archive({
   function update(patch: Partial<typeof state>, typing = false) {
     if (patch.current === undefined) pendingPage.current = null
     const next = { ...state, current: 1, ...patch }
+    if (
+      page > 1 &&
+      !next.query.trim() &&
+      next.price === defaults.price &&
+      next.sort === sorts[0] &&
+      !next.savedOnly &&
+      next.current === 1
+    ) {
+      location.assign(canonicalBase)
+      return
+    }
     setState(next)
     const url = new URL(location.href)
     url.pathname = c.base
@@ -382,7 +394,23 @@ export default function Archive({
               <ChevronRight />
             </>
           )}
-          <span>{c.title}</span>
+          {c.price && !singleTopic ? (
+            <SiteLink href={unfiltered}>{c.title}</SiteLink>
+          ) : (
+            <span>{c.title}</span>
+          )}
+          {c.price && (
+            <>
+              <ChevronRight />
+              <span>{label(c.price)}</span>
+            </>
+          )}
+          {active > 1 && (
+            <>
+              <ChevronRight />
+              <span>Page {active}</span>
+            </>
+          )}
         </nav>
       )}
       <div
@@ -395,13 +423,7 @@ export default function Archive({
           ) : (
             <>
               {c.price && label(c.price) + ' '}
-              {c.base === '/' ? (
-                <>
-                  All <span className={`sr ${srClasses}`}>computer science </span>resources
-                </>
-              ) : (
-                c.title
-              )}
+              {savedOnly ? 'Saved' : c.base === '/' ? 'Computer Science Resources' : c.title}
               {active > 1 && <span className={`sr ${srClasses}`}> – Page {active}</span>}
             </>
           )}
@@ -454,7 +476,36 @@ export default function Archive({
       {mounted && !savedOnly && (term || c.topic) && (
         <Pin label={(term || c.title) + (price === 'all' ? '' : ' · ' + label(price))} />
       )}
-      {!term && c.category && !c.price && active === 1 && (
+      {!local && active === 1 && c.base === '/' && (
+        <p className="mt-2 text-(--soft)">
+          Compare coding exercises, courses and labs by goal and cost.
+        </p>
+      )}
+      {!local && active === 1 && c.guide && (
+        <section aria-label="Practice path" className="mt-3 text-sm leading-relaxed text-(--soft)">
+          <p>{c.guide.description}</p>
+          <ol className="mt-2 grid list-decimal gap-x-7 gap-y-1 pl-5 md:grid-cols-3">
+            {c.guide.steps.map((step) => (
+              <li key={step.slug}>
+                <SiteLink
+                  className="font-semibold text-(--accent) hover:underline"
+                  data-umami-event="resource_open"
+                  data-umami-event-placement="guide"
+                  data-umami-event-topic={c.topic}
+                  data-umami-event-price={step.price}
+                  href={'/resource/' + step.slug}
+                >
+                  {step.name}
+                </SiteLink>{' '}
+                · {label(step.price)}
+                <br />
+                {step.task}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {!term && c.category && !c.price && !c.guide && active === 1 && (
         <p className="collection-intro text-(--soft) max-w-[82ch] mt-[8px]">{c.description}</p>
       )}
       {term && (
@@ -482,7 +533,7 @@ export default function Archive({
           )}
         </div>
       )}
-      {!term && c.topics && !c.topic && (
+      {!term && c.topics && !singleTopic && !c.topic && (
         <nav
           className="topics flex items-center gap-[8px] flex-wrap mt-[18px] [&_a:hover]:[background:var(--slate-3)]
             [&_a:hover]:text-(--slate-12) [&_a[aria-current]]:[background:color-mix(in_srgb,var(--mint-9)_10%,transparent)]
@@ -581,30 +632,33 @@ export default function Archive({
               role="group"
               aria-label="Pricing"
             >
-              {['all', ...prices].map((p) =>
-                c.topic ? (
-                  <SiteLink
-                    key={p}
-                    href={
-                      topicBase +
-                      (p === 'all' ? '' : '/' + p) +
-                      (topicParams.size ? '?' + topicParams.toString() : '')
-                    }
-                    aria-current={price === p ? 'page' : undefined}
-                  >
-                    {label(p)}
-                  </SiteLink>
-                ) : (
-                  <button
-                    type="button"
-                    key={p}
-                    aria-pressed={price === p}
-                    onClick={() => {
-                      update({ price: p })
-                    }}
-                  >
-                    {label(p)}
-                  </button>
+              {c.availablePrices?.length === 1 ? (
+                <span>All resources are {label(c.availablePrices[0]).toLowerCase()}</span>
+              ) : (
+                ['all', ...(c.availablePrices ?? prices)].map((p) =>
+                  c.topic || singleTopic ? (
+                    <SiteLink
+                      key={p}
+                      href={
+                        (p === 'all' ? unfiltered : topicBase + '/' + p) +
+                        (topicParams.size ? '?' + topicParams.toString() : '')
+                      }
+                      aria-current={price === p ? 'page' : undefined}
+                    >
+                      {label(p)}
+                    </SiteLink>
+                  ) : (
+                    <button
+                      type="button"
+                      key={p}
+                      aria-pressed={price === p}
+                      onClick={() => {
+                        update({ price: p })
+                      }}
+                    >
+                      {label(p)}
+                    </button>
+                  )
                 )
               )}
             </div>
@@ -763,7 +817,7 @@ export default function Archive({
               )}
               {price !== 'all' &&
                 (c.topic ? (
-                  <SiteLink href={topicBase + (topicParams.size ? '?' + topicParams : '')}>
+                  <SiteLink href={unfiltered + (topicParams.size ? '?' + topicParams : '')}>
                     Remove price filter
                   </SiteLink>
                 ) : (
@@ -788,10 +842,10 @@ export default function Archive({
       )}
       {!waiting && !continuous && (
         <Pagination
-          base={c.base}
+          base={canonicalBase}
           page={active}
           count={count}
-          local={local || !!version}
+          local={local}
           grouped={grouped}
           canJump={mounted}
           onChange={(n) => {

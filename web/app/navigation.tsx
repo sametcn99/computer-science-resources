@@ -1,7 +1,5 @@
 'use client'
 
-import { prepareArchive } from './load-resource-rows'
-import { usePreferences } from './store'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -48,8 +46,6 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
         window.scrollTo(0, 0)
         return
       }
-      const { stacked, infinite } = usePreferences.getState()
-      if (stacked && !infinite) prepareArchive(url)
       rememberPosition()
       setTarget({
         from: location.pathname,

@@ -39,7 +39,11 @@
       "url": "https://systemdesigncourse.com/",
       "description": "Comprehensive system design preparation course.",
       "summary": "System Design Course was intended for engineers preparing to discuss the architecture of large applications in interviews. The focus was on reasoning about components, capacity and design trade-offs. The original course site could not be reached, so its current syllabus is uncertain.",
-      "price": "paid"
+      "price": "paid",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Learn System Design",
@@ -47,13 +51,6 @@
       "description": "Free system design learning resources.",
       "summary": "Learn System Design presents an interactive learning platform with video lessons, quizzes, and AI-assisted guidance for system design topics. Learners can study complex concepts through visual explanations and check understanding with interactive activities. It is suited to developers who want a guided introduction to architecture and system design, particularly those preparing for interviews or seeking a more approachable alternative to reference texts.",
       "price": "free"
-    },
-    {
-      "name": "Scale Up",
-      "url": "https://www.educative.io/scale-up",
-      "description": "System design course for experienced engineers.",
-      "summary": "Scale Up was an Educative course for experienced engineers preparing for system design interviews. It focused on reasoning about architecture as traffic and data volumes grow. The linked course path now returns a missing-page error, so the original lessons are unavailable there.",
-      "price": "paid"
     },
     {
       "name": "System Design Primer",
@@ -68,14 +65,6 @@
       "description": "In-depth course on designing large-scale distributed systems.",
       "summary": "Educative’s Grokking System Design course covers distributed systems fundamentals and scalable architecture patterns through lessons, examples, and mock interview practice. Learners study design concepts and apply them to real-world style questions, building a repeatable approach to architecture discussions. It is aimed at engineers preparing for system design interviews or strengthening their architectural reasoning. The course is a paid product with introductory access.",
       "price": "paid"
-    },
-    {
-      "name": "High Scalability",
-      "url": "http://highscalability.com/",
-      "description": "Real-world system architecture case studies from popular companies.",
-      "summary": "High Scalability is an engineering publication featuring real-world architecture articles and case studies about scalable websites and systems. Learners can examine how production technologies and design decisions address reliability, performance, and growth challenges. It is especially useful for experienced developers and system design interview candidates who want practical examples to complement formal lessons and architectural references.",
-      "price": "free",
-      "searchTitle": "High Scalability – Distributed Systems Examples"
     },
     {
       "name": "The System Design Newsletter",

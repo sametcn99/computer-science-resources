@@ -22,11 +22,20 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 
 A plain HTTPS root URL uses the hostname as its slug. Other URLs include a digest to distinguish paths, queries and fragments. Renaming a resource keeps its detail path stable. Changing its original URL can invalidate saved links and the old detail path.
 
-A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../web/app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. When two source URLs redirect to the same material, the verified aliases in [the catalog](../shared/catalog.ts) preserve both detail paths and point to a single canonical URL. Empty collections use `noindex`. The old `/saved` URL redirects to the local filter on the canonical home page. The site checks also cover legacy paths.
+A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../web/app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. Verified replacements use [permanent redirects](../shared/resource-moves.json). When every resource has the same price, the entire price series points to the corresponding unfiltered pages. Empty public price routes return 404. Empty searches and personal lists remain usable. The old `/saved` URL redirects to the local filter on the canonical home page. The site checks also cover legacy paths.
 
 Page titles and descriptions, Open Graph tags, Twitter cards and structured data share the [SEO helpers](../web/app/seo.ts). Price filters and subsequent pages use examples from the current result set. The optional `searchTitle` on a category, topic or resource gives editors control over ambiguous names. Topic descriptions appear above the results and in page metadata. Category pages interleave topics so their first results cover more than one subject.
 
 The server-rendered [footer](../web/app/footer.tsx) links to every category. For categories with several topics it highlights the largest topic by resource count, up to five links. New categories and resource counts come from the catalog.
+
+### Search release checklist
+
+1. Save the published catalog fingerprint with `bun run seo:changes snapshot` before editing. Keep the same ignored `.performance/search` directory across the comparison. Run `bun run seo:changes` to review additions, changes and removals. Run `bun run seo:changes dates` before building to record actual content changes in [the revision file](../data/page-updates.json). Stable content keeps its previous date. The sitemap omits dates for unknown or mismatched revisions.
+2. Run `bun run validate`, build the site and run `bun run check:site` and `bun run check:seo`. The browser test compares the rendered cards with JSON-LD and checks navigation, old links, filters and Markdown negotiation. The full crawl reports the maximum shortest path to a detail page.
+3. At the edge, forward the original Host and overwrite X-Forwarded-Proto with the public scheme. Route owned legacy hosts to the app or issue a single permanent redirect to the matching HTTPS path. Verify query preservation and check for loops. A Vercel project that no longer serves requests needs its domain reattached before any application redirect can run.
+4. Keep shared HTML caching disabled unless the proxy correctly varies on Accept and the Next.js request headers. Next.js may replace the configured Vary header on HTML. Confirm both HTML and Markdown responses after changing CDN rules. Markdown must stay private to the request with no-store and noindex.
+5. After release, verify the sitemap and representative URLs in Google Search Console and Bing Webmaster Tools. Compare 28-day non-brand clicks by landing page, device and country. In Umami check `resource_open` and `source_visit` by placement, topic and price. Compare organic sessions reaching a publisher with all organic entry sessions in the same group.
+6. For an optional [IndexNow pilot](https://www.indexnow.org/documentation), publish the verification file at the site root and set `INDEXNOW_KEY` locally. Only after deployment, run `bun run seo:changes submit /resource/sqlbolt.com` with one to ten reviewed, changed paths. The script checks the key, sitemap and live revision or removal before submission. Record the response separately from actual indexing. Refresh the baseline only after verifying the release.
 
 ### Recommendations and popular picks
 
@@ -116,6 +125,7 @@ In a second terminal, run both checks against the production server.
 
 ```sh
 bun run check:site
+bun run check:seo
 bun run check:agents
 ```
 
@@ -180,7 +190,7 @@ CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and
 
 Run `bun run check:experience` against the unranked RSS fixture to test card returns, mobile detail actions, local backup merge, search recovery and undo. Run `bun run check:indexed-pages` with the target `CSBUDDY_STORAGE` to compare every grouped root page with SQL. For the production search file set `NODE_ENV=production CSBUDDY_CATALOG_DIR=web/.search` on this command.
 
-Set `CSBUDDY_ORDER_INDEX=0` at runtime to bypass the root page cache. Set `CSBUDDY_RSS_SEED=0` to fetch the first full grouped window in the browser. Cold grouped home visits combine the page and rank discovery by default. Set `NEXT_PUBLIC_CSBUDDY_LATEST=0` at build time to restore separate discovery. Check `Server-Timing` on the collection endpoint and use a new process to measure a cold order.
+Set `CSBUDDY_ORDER_INDEX=0` at runtime to bypass the root page cache. Set `CSBUDDY_RSS_SEED=0` to fetch the first full grouped window in the browser. Default numbered pages retain editorial order, even when a live publication exists. Check `Server-Timing` on the collection endpoint and use a new process to measure a cold order.
 
 ## Search and pagination
 
@@ -224,7 +234,7 @@ Use `docker compose logs worker` to check discovery, failures, unchanged respons
 
 ## Resource listing order
 
-The worker combines editorial priority, Tranco and OpenPageScore and publishes the active ordering in `csbuddy.sqlite`. The metadata loop refreshes Tranco daily. The ranking loop refreshes OpenPageScore weekly and whenever the editorial catalog changes, retries a failed refresh after an hour, and checks for changed inputs every five minutes. It uses the last valid data on a failed refresh. When no worker publication is available, the archive serves editorial order. Each browser archive pins the worker version for pagination and scrolling. Ranking updates can take effect without rebuilding the site. [Tranco](https://tranco-list.eu/) · [OpenPageScore](https://openpagescore.com/methodology)
+The worker combines editorial priority, Tranco and OpenPageScore and publishes the active ordering in `csbuddy.sqlite`. The metadata loop refreshes Tranco daily. The ranking loop refreshes OpenPageScore weekly and whenever the editorial catalog changes, retries a failed refresh after an hour, and checks for changed inputs every five minutes. It uses the last valid data on a failed refresh. When no worker publication is available, the archive serves editorial order. The Popularity view pins the worker version for pagination and scrolling. Ranking updates can take effect without rebuilding the site. [Tranco](https://tranco-list.eu/) · [OpenPageScore](https://openpagescore.com/methodology)
 
 Use `bun run refresh:ranks --snapshot` and `bun run refresh:openpagescore` to refresh the versioned startup data and the coverage used in the analytics report. These commands write `data/tranco.json` and `data/openpagescore.json`. Run `bun run report:catalog` and `bun run format` to update the documentation locally.
 

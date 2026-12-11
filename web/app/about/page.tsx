@@ -1,3 +1,5 @@
+import { counts } from './counts'
+import { Coverage } from './coverage'
 import Image from 'next/image'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { all, sections } from '../catalog'
@@ -70,7 +72,9 @@ export default function About() {
           <p className="mt-4! max-w-[57ch] leading-relaxed text-(--soft)">
             The catalog lives in public topic files on GitHub. Readers can suggest a missing course,
             correct a description or send a change directly. Bookmarks stay in the browser where you
-            save them.
+            save them. Contributors propose listings and maintainers review changes on GitHub.
+            Popular picks combine domain popularity and editorial order. Check the course
+            requirements before choosing a lesson.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <a href="/" className={action + ' bg-[#ecdfc9] text-[#32291c]!'}>
@@ -150,6 +154,7 @@ export default function About() {
           ))}
         </div>
       </section>
+      <Coverage rows={counts} />
     </EditorialPage>
   )
 }

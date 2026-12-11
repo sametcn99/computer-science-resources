@@ -8,3 +8,15 @@ const summaries = validateSummaries(entries)
 console.log(
   `Validated ${categories.length} categories, ${topics.length} topics and ${entries.length} entries (${summaries.size} distinct URLs).`
 )
+
+const moved = await Bun.file('shared/resource-moves.json').json()
+for (const { previous, current } of moved) {
+  if (summaries.has(previous) || !summaries.has(current))
+    throw Error('Invalid resource move ' + previous)
+}
+for (const { entry } of await Bun.file('data/paused.json').json()) {
+  if (summaries.has(entry.url)) throw Error('Paused resource still active ' + entry.url)
+}
+for (const url of Object.keys(await Bun.file('data/practice-tasks.json').json())) {
+  if (!summaries.has(url)) throw Error('Missing practice resource ' + url)
+}

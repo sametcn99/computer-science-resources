@@ -6,20 +6,6 @@
   "description": "Build container images, deploy applications and practice managing Kubernetes clusters through workshops, labs and guided exercises.",
   "resources": [
     {
-      "name": "KubeAcademy",
-      "url": "https://kube.academy/",
-      "description": "Free Kubernetes and cloud-native tutorials.",
-      "summary": "KubeAcademy offered courses on Kubernetes and the wider cloud-native ecosystem. Its material was aimed at developers and operators learning how containerized applications are organized and managed in clusters. The availability of the original lessons and labs could not be confirmed.",
-      "price": "free"
-    },
-    {
-      "name": "Katacoda",
-      "url": "https://www.katacoda.com/",
-      "description": "Interactive learning for DevOps, Kubernetes, and cloud.",
-      "summary": "Katacoda offered interactive DevOps scenarios in a browser terminal, with guided steps and temporary environments for exploring tools such as Docker and Kubernetes. The public platform has closed. Its original scenarios are no longer available at this address.",
-      "price": "free"
-    },
-    {
       "name": "Docker Curriculum",
       "url": "https://docker-curriculum.com/",
       "description": "Step-by-step Docker tutorial for beginners.",
@@ -27,17 +13,10 @@
       "price": "free"
     },
     {
-      "name": "Kubernetes by Example",
-      "url": "https://kubernetesbyexample.com/",
-      "description": "Hands-on Kubernetes tutorial with examples.",
-      "summary": "Kubernetes by Example originally taught cluster concepts through small, practical demonstrations. The link now opens the Red Hat Developer portal, where Kubernetes material appears alongside broader developer content. It no longer takes readers directly to the original sequence of examples.",
-      "price": "free"
-    },
-    {
       "name": "Play with Docker Classroom",
       "url": "https://training.play-with-docker.com/",
-      "description": "Official Docker training labs.",
-      "summary": "Play with Docker Classroom provides labs and tutorials in an online Docker environment. Sysadmins, IT professionals, and developers can follow exercises that build container skills through direct use of Docker. The hosted classroom is useful when you want guided practice without preparing a local environment first.",
+      "description": "Docker Classroom reading material for use with your own Docker environment.",
+      "summary": "Play with Docker Classroom collects walkthroughs of images, containers and networking. The hosted playground was retired. Use a local Docker installation to run the commands and check version differences before following an older walkthrough.",
       "price": "free"
     },
     {
@@ -45,7 +24,11 @@
       "url": "https://kubelearn.io/",
       "description": "Free Kubernetes learning platform.",
       "summary": "KubeLearn was intended as an introduction to Kubernetes for learners moving from containers to cluster management. Its focus was understanding the concepts behind deploying and operating containerized workloads. The original learning site could not be reached at this address.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Dcos Academy",

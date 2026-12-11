@@ -412,18 +412,29 @@ try {
   const carousel = await page()
   await carousel.emulateMedia({ reducedMotion: 'no-preference' })
   await carousel.addInitScript(() => {
-    const state = { animate: false, stacked: true, saved: ['https://sqlbolt.com/'] }
+    const state = {
+      animate: false,
+      stacked: true,
+      saved: [
+        'https://sqlbolt.com/',
+        'https://awsworkshops.com/',
+        'https://builder.aws.com/build/workshops'
+      ]
+    }
     localStorage.setItem('cs-resources', JSON.stringify({ version: 0, state }))
   })
   await carousel.goto('/')
   await carousel.waitForFunction(
-    () => JSON.parse(localStorage.getItem('cs-resources')!).version === 1
+    () => JSON.parse(localStorage.getItem('cs-resources')!).version === 2
   )
   const preferences = await carousel.evaluate(
     () => JSON.parse(localStorage.getItem('cs-resources')!).state
   )
   expect(preferences).not.toHaveProperty('animate')
-  expect(preferences.saved).toEqual(['https://sqlbolt.com/'])
+  expect(preferences.saved).toEqual([
+    'https://sqlbolt.com/',
+    'https://builder.aws.com/build/workshops'
+  ])
   expect(await carousel.locator('[aria-label="Animate previews"]').count()).toBe(0)
   const active = carousel.locator('.slide-dots [aria-current]')
   const initial = await active.getAttribute('aria-label')
@@ -445,33 +456,32 @@ try {
   await carousel.getByLabel('Play slideshow').waitFor()
   await carousel.close()
   const grouped = await page()
-  const collection = '/resources/interactive'
+  const collection = '/resources/games'
   await grouped.goto(collection)
   const slots = grouped.locator('.results > li')
   await grouped.waitForFunction(
     () =>
-      document.querySelectorAll('.results > li').length === 24 &&
+      document.querySelectorAll('.results .card').length === 24 &&
       document.querySelector('.results > .source-stack')
   )
   const links = () =>
     slots.locator('h2 a').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')))
-  const rankPage = async (page: number) => {
+  const editorialPage = async (page: number) => {
     const { rows }: { rows: Entry[] } = await (
       await grouped.request.get(
-        '/collection-search.json?' +
-          new URLSearchParams({ mode: 'stacked', collection, page: String(page) })
+        '/collection-search.json?' + new URLSearchParams({ collection, page: String(page) })
       )
     ).json()
     return rows.map(resourcePath)
   }
-  const firstPage = await rankPage(1)
+  const firstPage = await editorialPage(1)
   expect(await links()).toEqual(firstPage)
   await grouped.getByLabel('Next page').click()
   await grouped.waitForFunction(
     () =>
-      document.querySelectorAll('.results > li').length === 24 && location.pathname.endsWith('/2')
+      document.querySelectorAll('.results .card').length === 24 && location.pathname.endsWith('/2')
   )
-  const secondPage = await rankPage(2)
+  const secondPage = await editorialPage(2)
   await grouped.waitForFunction(
     (href) => document.querySelector('.results h2 a')?.getAttribute('href') === href,
     secondPage[0]
@@ -481,7 +491,7 @@ try {
   await grouped.getByLabel('Previous page').click()
   await grouped.waitForFunction(
     (base) =>
-      document.querySelectorAll('.results > li').length === 24 && location.pathname === base,
+      document.querySelectorAll('.results .card').length === 24 && location.pathname === base,
     collection
   )
   await grouped.waitForFunction(

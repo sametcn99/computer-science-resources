@@ -1,0 +1,200 @@
+[
+  {
+    "topic": "interactive/algorithms",
+    "reason": "unavailable",
+    "entry": {
+      "name": "Topcoder Data Science Tutorials",
+      "url": "https://www.topcoder.com/community/data-science/data-science-tutorials/",
+      "description": "Classic tutorials by Topcoder members covering algorithms and data structures used in competition.",
+      "summary": "This retired Topcoder collection brought together community tutorials on algorithms and data structures used in programming contests. The articles were designed to connect a problem-solving technique to the kinds of tasks where it applies. The original tutorial address is no longer serving the collection.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "interactive/sql-practice",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "Practice-SQL",
+      "url": "https://www.practice-sql.com/",
+      "description": "Free SQL practice platform with online terminal offering easy, medium, and hard query challenges.",
+      "summary": "Practice-SQL was intended to offer a browser-based terminal with query challenges at several difficulty levels. The address now redirects to an unrelated site. The original SQL exercises are unavailable through this link.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "Awesome UI",
+      "url": "https://classroom.udacity.com/",
+      "description": "This listing opens the Udacity classroom sign-in page for enrolled students. No public course syllabus is available at this address.",
+      "summary": "The original listing describes a collection of technology courses. This address opens the Udacity classroom sign-in screen, where enrolled students access their coursework. It does not lead to a public course called Awesome UI or show a syllabus for one.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "interview/technical-interview",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "CareerCup",
+      "url": "https://www.careercup.com/",
+      "description": "The former interview question archive now directs visitors to a consulting site about hiring and interviewer training.",
+      "summary": "CareerCup used to collect interview questions shared by candidates. The address now opens Gayle Laakmann McDowell’s consulting site, which focuses on improving hiring processes and training interviewers. Readers looking for the original question archive will find a different service here.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "interview/technical-interview",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "Gainlo",
+      "url": "http://www.gainlo.co/",
+      "description": "Mock interviews with engineers from Google, Amazon, etc.",
+      "summary": "Gainlo previously connected software engineering candidates with experienced interviewers for mock interviews and feedback. The domain has since changed hands or purpose and now displays unrelated betting content. The interview service is no longer available at this address.",
+      "price": "paid"
+    }
+  },
+  {
+    "topic": "interview/technical-interview",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "Coderust",
+      "url": "https://coderust.com/",
+      "description": "Interactive coding interview preparation course.",
+      "summary": "Coderust was an interactive course for practicing algorithms and data structures before coding interviews. Learners worked through questions and solution explanations to compare approaches. The linked domain now leads to a domain marketplace and does not provide access to the course.",
+      "price": "paid"
+    }
+  },
+  {
+    "topic": "interview/system-design",
+    "reason": "unavailable",
+    "entry": {
+      "name": "Scale Up",
+      "url": "https://www.educative.io/scale-up",
+      "description": "System design course for experienced engineers.",
+      "summary": "Scale Up was an Educative course for experienced engineers preparing for system design interviews. It focused on reasoning about architecture as traffic and data volumes grow. The linked course path now returns a missing-page error, so the original lessons are unavailable there.",
+      "price": "paid"
+    }
+  },
+  {
+    "topic": "devops/container-kubernetes",
+    "reason": "unavailable",
+    "entry": {
+      "name": "KubeAcademy",
+      "url": "https://kube.academy/",
+      "description": "Free Kubernetes and cloud-native tutorials.",
+      "summary": "KubeAcademy offered courses on Kubernetes and the wider cloud-native ecosystem. Its material was aimed at developers and operators learning how containerized applications are organized and managed in clusters. The availability of the original lessons and labs could not be confirmed.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "devops/container-kubernetes",
+    "reason": "closed",
+    "entry": {
+      "name": "Katacoda",
+      "url": "https://www.katacoda.com/",
+      "description": "Interactive learning for DevOps, Kubernetes, and cloud.",
+      "summary": "Katacoda offered interactive DevOps scenarios in a browser terminal, with guided steps and temporary environments for exploring tools such as Docker and Kubernetes. The public platform has closed. Its original scenarios are no longer available at this address.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "devops/container-kubernetes",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "Kubernetes by Example",
+      "url": "https://kubernetesbyexample.com/",
+      "description": "Hands-on Kubernetes tutorial with examples.",
+      "summary": "Kubernetes by Example originally taught cluster concepts through small, practical demonstrations. The link now opens the Red Hat Developer portal, where Kubernetes material appears alongside broader developer content. It no longer takes readers directly to the original sequence of examples.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "devops/cloud-practice",
+    "reason": "unavailable",
+    "entry": {
+      "name": "Simplilearn Cloud",
+      "url": "https://www.simplilearn.com/cloud-computing-training",
+      "description": "Cloud computing bootcamps and certification courses for AWS Azure and GCP.",
+      "summary": "This Simplilearn page was intended to help prospective students compare training for AWS, Microsoft Azure and Google Cloud. The specific course address returns an error, so it no longer provides a syllabus, lab details or enrollment information.",
+      "price": "paid"
+    }
+  },
+  {
+    "topic": "network/network-fundamentals",
+    "reason": "unavailable",
+    "entry": {
+      "name": "Learning About Electronics - Networking Quizzes",
+      "url": "https://www.learningaboutelectronics.com/Articles/Network-quiz.php",
+      "description": "Free networking quizzes covering TCP/IP, subnetting, and network fundamentals.",
+      "summary": "Learning About Electronics listed a networking quiz for reviewing TCP/IP, subnetting and related fundamentals. The exercise was designed as a short knowledge check after studying the underlying concepts. This particular quiz page is no longer available at the linked address.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "security/ctf",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "Ringzer0Team",
+      "url": "https://ringzer0team.com/",
+      "description": "Online CTF platform with challenges across cryptography web forensics and more.",
+      "summary": "The Ringzer0Team address now opens TrueCyber, a provider of security training, software and articles. Readers can explore its current training offerings, but the link no longer opens the original collection of capture-the-flag puzzles and challenge categories.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "security/security-training",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "Enigma Group",
+      "url": "https://www.enigmagroup.org/",
+      "description": "The original security wargames are no longer available at this address. The archive entry records the change and links to related challenges.",
+      "summary": "Enigma Group originally hosted security wargames and practice challenges. The linked domain now belongs to a digital marketing agency and offers no access to the old exercises. The change matters for anyone following an older security course that points to this site.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "games/coding-games",
+    "reason": "unavailable",
+    "entry": {
+      "name": "JavaScript Racer",
+      "url": "https://www.codeconquest.com/game/",
+      "description": "Learn JavaScript through racing game.",
+      "summary": "JavaScript Racer was listed as a racing game for practicing programming through play. The Code Conquest address now returns a missing-page error. The original interactive exercise and any instructions for using it are unavailable at this location.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "games/coding-games",
+    "reason": "closed",
+    "entry": {
+      "name": "Grasshopper",
+      "url": "https://grasshopper.app/",
+      "description": "Google's beginner-friendly app teaching JavaScript through coding puzzles.",
+      "summary": "Grasshopper was a beginner programming app from Google that taught JavaScript through short visual puzzles. Players arranged code and observed how it changed a drawing, practicing concepts such as variables, conditionals and loops. The original learning service has been discontinued.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "university/open-courseware",
+    "reason": "unavailable",
+    "entry": {
+      "name": "Awesome CS Courses",
+      "url": "https://github.com/owainlewis/awesome-courses",
+      "description": "Curated list of free university courses.",
+      "summary": "Awesome Courses was a community list of university courses with publicly accessible learning material. It helped independent students find lecture notes and assignments by subject. The GitHub repository at this address is no longer publicly accessible, so the course index cannot be browsed here.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "university/open-courseware",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "UC Berkeley Webcasts",
+      "url": "https://webcast.berkeley.edu/",
+      "description": "Free video recordings of UC Berkeley CS lectures and courses.",
+      "summary": "The former UC Berkeley Webcasts link now points to the university’s Course Capture service. It explains lecture recording and classroom media support for instructors and campus users. Students looking for public computer science lectures will need the relevant course’s own materials.",
+      "price": "free"
+    }
+  }
+]

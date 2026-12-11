@@ -178,7 +178,7 @@ function Sidebar({
               <div className="min-h-0 overflow-hidden">
                 <ul>
                   {s.topics.map((topic) => {
-                    const path = base + '/' + topic.id
+                    const path = s.topics.length === 1 ? base : base + '/' + topic.id
                     const selected = active && c.topic === topic.id
                     return (
                       <li key={topic.id}>
@@ -270,7 +270,13 @@ export function Card({
       >
         <Mark row={r} />
         <Heading className="[li[data-returned=true]_&]:text-(--accent) [li[data-returned=true]_&]:before:content-['Last_opened'] [li[data-returned=true]_&]:before:block [li[data-returned=true]_&]:before:text-xs">
-          <SiteLink href={resourcePath(r)}>
+          <SiteLink
+            data-umami-event="resource_open"
+            data-umami-event-topic={r.topic}
+            data-umami-event-price={r.price}
+            data-umami-event-placement="card"
+            href={resourcePath(r)}
+          >
             {r.name}
             <ChevronRight />
           </SiteLink>
@@ -300,6 +306,7 @@ export function Card({
       </button>
       <p>
         {reason && <span className="text-(--accent) text-xs">{reason} · </span>}
+        {r.accessCheck?.status === 'unconfirmed' && <strong>Access unconfirmed · </strong>}
         {r.description}
       </p>
       <div
@@ -568,6 +575,10 @@ export function DetailActions({ row }: { row: Entry }) {
             [&:hover]:[background:var(--mint-10)] max-700:h-[35px] max-700:p-[0_10px] max-700:gap-[4px]
             max-480:[.detail-actions_&]:col-span-full"
           href={referralUrl(row.url)}
+          data-umami-event="source_visit"
+          data-umami-event-topic={row.topic}
+          data-umami-event-price={row.price}
+          data-umami-event-placement="detail"
           target="_blank"
           rel="noopener"
         >

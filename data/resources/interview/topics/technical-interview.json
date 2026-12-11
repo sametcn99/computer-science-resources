@@ -21,24 +21,9 @@
     },
     {
       "name": "HackerRank Interview Prep",
-      "url": "https://www.hackerrank.com/interview/preparation-kit",
+      "url": "https://www.hackerrank.com/interview/interview-preparation-kit",
       "description": "Structured preparation kit for coding interviews.",
-      "summary": "HackerRank’s Interview Preparation Kit groups coding challenges by technique, including arrays, hash tables, sorting and string manipulation. The goal is to recognize recurring problem patterns and implement solutions under interview conditions. The older address linked here returned a missing-page error.",
-      "price": "freemium"
-    },
-    {
-      "name": "Tech Interview Handbook",
-      "url": "https://techinterviewhandbook.org/",
-      "description": "Free curated resources for technical interviews.",
-      "summary": "Tech Interview Handbook gathers free preparation for coding, algorithms, front-end interviews, and related topics, with Grind 75 as a curated practice path. Busy candidates can read targeted guides and then apply them to selected problems. The handbook is particularly useful when planning a self-directed interview routine across more than just coding questions.",
-      "price": "free",
-      "searchTitle": "Tech Interview Handbook – Coding Interview Resources"
-    },
-    {
-      "name": "CareerCup",
-      "url": "https://www.careercup.com/",
-      "description": "The former interview question archive now directs visitors to a consulting site about hiring and interviewer training.",
-      "summary": "CareerCup used to collect interview questions shared by candidates. The address now opens Gayle Laakmann McDowell’s consulting site, which focuses on improving hiring processes and training interviewers. Readers looking for the original question archive will find a different service here.",
+      "summary": "The HackerRank Interview Preparation Kit groups problems by technique. Solve an array problem first, then try a hash table exercise and explain how a lookup changes the running time and memory cost.",
       "price": "freemium"
     },
     {
@@ -70,13 +55,6 @@
       "price": "free"
     },
     {
-      "name": "HackerRank - Interview Prep Kit",
-      "url": "https://www.hackerrank.com/interview/preparation-kit",
-      "description": "Curated problems for interview preparation.",
-      "summary": "HackerRank’s Interview Preparation Kit groups coding challenges by technique, including arrays, hash tables, sorting and string manipulation. The goal is to recognize recurring problem patterns and implement solutions under interview conditions. The older address linked here returned a missing-page error.",
-      "price": "free"
-    },
-    {
       "name": "CodeSignal",
       "url": "https://codesignal.com/",
       "description": "General coding assessment and interview prep platform.",
@@ -88,21 +66,11 @@
       "url": "https://impossible-interviews.com/",
       "description": "Collection of real interview questions from tech companies.",
       "summary": "Impossible Interviews was listed as a collection of technical questions asked in technology company interviews. Its intended use was to rehearse unfamiliar prompts and practice explaining a solution without hints. The original question collection could not be reached at this address.",
-      "price": "free"
-    },
-    {
-      "name": "Gainlo",
-      "url": "http://www.gainlo.co/",
-      "description": "Mock interviews with engineers from Google, Amazon, etc.",
-      "summary": "Gainlo previously connected software engineering candidates with experienced interviewers for mock interviews and feedback. The domain has since changed hands or purpose and now displays unrelated betting content. The interview service is no longer available at this address.",
-      "price": "paid"
-    },
-    {
-      "name": "Coderust",
-      "url": "https://coderust.com/",
-      "description": "Interactive coding interview preparation course.",
-      "summary": "Coderust was an interactive course for practicing algorithms and data structures before coding interviews. Learners worked through questions and solution explanations to compare approaches. The linked domain now leads to a domain marketplace and does not provide access to the course.",
-      "price": "paid"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Interview Kickstart",

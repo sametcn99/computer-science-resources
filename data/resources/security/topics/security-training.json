@@ -70,13 +70,6 @@
       "price": "free"
     },
     {
-      "name": "Enigma Group",
-      "url": "https://www.enigmagroup.org/",
-      "description": "The original security wargames are no longer available at this address. The archive entry records the change and links to related challenges.",
-      "summary": "Enigma Group originally hosted security wargames and practice challenges. The linked domain now belongs to a digital marketing agency and offers no access to the old exercises. The change matters for anyone following an older security course that points to this site.",
-      "price": "free"
-    },
-    {
       "name": "WeChall",
       "url": "https://www.wechall.net/",
       "description": "Various hacking challenges platform.",
@@ -218,9 +211,9 @@
     },
     {
       "name": "HackerOne",
-      "url": "https://www.hackerone.com/start-hacking",
+      "url": "https://www.hackerone.com/hackers",
       "description": "Bug bounty platform where hackers can practice skills and earn rewards.",
-      "summary": "HackerOne connects security researchers with organizations running vulnerability disclosure and bug bounty programs. Participants need to read each program’s scope and reporting rules before taking part. The linked introductory page returns a missing-page error and does not currently provide onboarding guidance.",
+      "summary": "HackerOne explains how researchers can join disclosure programs. Read the scope and eligibility rules for a program before deciding whether to participate.",
       "price": "free"
     },
     {

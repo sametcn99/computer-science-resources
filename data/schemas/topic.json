@@ -33,6 +33,15 @@
             "description": "URL to the resource",
             "format": "uri"
           },
+          "accessCheck": {
+            "type": "object",
+            "required": ["status", "date"],
+            "properties": {
+              "status": { "enum": ["unconfirmed", "reviewed"] },
+              "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+            },
+            "additionalProperties": false
+          },
           "feedUrl": {
             "type": "string",
             "description": "Verified HTTPS RSS or Atom endpoint for this resource",

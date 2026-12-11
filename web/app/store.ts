@@ -1,8 +1,13 @@
+import moves from '../../shared/resource-moves.json'
 import type { Entry } from './shared'
 import { notify } from './notice'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
+const migrated = new Map(moves.map((move) => [move.previous, move.current]))
+export function migrateSaved(saved: string[]) {
+  return [...new Set(saved.map((url) => migrated.get(url) ?? url))]
+}
 type Preferences = {
   saved: string[]
   pins: { href: string; label: string }[]
@@ -66,10 +71,12 @@ export const usePreferences = create<Preferences>()(
     {
       name: 'cs-resources',
       skipHydration: true,
-      version: 1,
+      version: 2,
       migrate: (stored) => {
         const preferences = { ...(stored as Preferences & { animate?: boolean }) }
         delete preferences.animate
+        preferences.saved = migrateSaved(preferences.saved ?? [])
+        for (const previous of migrated.keys()) delete preferences.snapshots?.[previous]
         return preferences
       }
     }

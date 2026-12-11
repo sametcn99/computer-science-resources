@@ -27,16 +27,16 @@
       "price": "free"
     },
     {
-      "name": "QwikLabs",
-      "url": "https://www.qwiklabs.com/",
-      "description": "Hands-on labs for Google Cloud, AWS, and Kubernetes.",
-      "summary": "The Qwiklabs address now opens Google Skills. Its cloud labs give you a temporary environment and a sequence of tasks to complete against a running service. The format lets you try a configuration, inspect its effect and finish the exercise without maintaining your own cloud project.",
+      "name": "Google Skills",
+      "url": "https://www.skills.google/",
+      "description": "Cloud learning paths and timed labs from Google, formerly Qwiklabs and Cloud Skills Boost.",
+      "summary": "Google Skills brings together cloud training formerly offered through Qwiklabs and Google Cloud Skills Boost. Choose a learning path by role, then check the credit requirements and time limit of each lab before starting it.",
       "price": "freemium"
     },
     {
-      "name": "Cloud Academy",
+      "name": "QA Learning Platform (formerly Cloud Academy)",
       "url": "https://cloudacademy.com/",
-      "description": "Cloud computing training and labs.",
+      "description": "Cloud training for existing QA learners. Access requires signing in.",
       "summary": "Cloud Academy offered cloud training through courses, hands-on labs and certification preparation. This link now opens the QA learning platform’s sign-in screen. Course access depends on the account, and the public page does not show which earlier Cloud Academy labs are available.",
       "price": "paid"
     },
@@ -53,13 +53,6 @@
       "description": "Free AWS training with digital courses and hands-on lab exercises.",
       "summary": "AWS Skill Builder is the official learning center for AWS courses, certification preparation, and hands-on labs. Follow an expert led course to understand a service, then practice cloud operations in available lab environments. It serves newcomers learning AWS fundamentals as well as practitioners preparing for a specialized service role or certification.",
       "price": "free"
-    },
-    {
-      "name": "Google Cloud Skills Boost",
-      "url": "https://www.cloudskillsboost.google/",
-      "description": "Hands-on labs and quests for Google Cloud Platform services.",
-      "summary": "Google Cloud Skills Boost now leads to Google Skills. Its learning paths combine short courses with guided exercises using Google Cloud services. You can follow a path for a particular role or use a lab to practice a single task, such as organizing data in a cloud project.",
-      "price": "freemium"
     },
     {
       "name": "Azure Learn Modules",
@@ -91,10 +84,10 @@
     },
     {
       "name": "AWS Workshops",
-      "url": "https://awsworkshops.com/",
-      "description": "Curated collection of hands-on AWS workshops covering various services and use cases.",
-      "summary": "AWS Workshops was a directory of guided projects demonstrating how AWS services work together. The address now opens a domain sale listing. The workshop instructions and sample projects that learners previously used to follow along are no longer available there.",
-      "price": "free"
+      "url": "https://builder.aws.com/build/workshops",
+      "description": "Guided AWS workshops. Cloud usage may incur charges.",
+      "summary": "AWS Builder Center lists workshops by service and learning goal. Before creating resources, check the workshop prerequisites, account requirements and cleanup instructions. Running services in your own account can incur charges.",
+      "price": "freemium"
     },
     {
       "name": "AWS re:Post",
@@ -165,13 +158,6 @@
       "description": "Amazon's AWS Fundamentals specialization covering core services and architecture.",
       "summary": "Coursera’s AWS Fundamentals specialization introduces the core services and architecture concepts behind Amazon Web Services. A sequence of courses combines lessons and assessments to help current or aspiring IT professionals build a broad cloud overview. It is a useful first step before deeper AWS training or certification preparation.",
       "price": "freemium"
-    },
-    {
-      "name": "Simplilearn Cloud",
-      "url": "https://www.simplilearn.com/cloud-computing-training",
-      "description": "Cloud computing bootcamps and certification courses for AWS Azure and GCP.",
-      "summary": "This Simplilearn page was intended to help prospective students compare training for AWS, Microsoft Azure and Google Cloud. The specific course address returns an error, so it no longer provides a syllabus, lab details or enrollment information.",
-      "price": "paid"
     },
     {
       "name": "AWS Educate",

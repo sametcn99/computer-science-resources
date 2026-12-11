@@ -6,6 +6,7 @@ type Topic = Named & {
     searchTitle?: string
     name: string
     url: string
+    accessCheck?: import('../shared/resources').AccessCheck
     feedUrl?: string
     description: string
     summary: string

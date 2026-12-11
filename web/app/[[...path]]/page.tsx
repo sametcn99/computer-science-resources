@@ -16,13 +16,13 @@ export function generateStaticParams() {
 async function resolve({ params }: Props) {
   const path = '/' + ((await params).path ?? []).join('/')
   const entry = pages.get(path)
-  if (!entry) notFound()
+  if (!entry?.collection.rows.length) notFound()
   const { collection: c, page } = entry
   return { ...entry, path, ...collectionCopy(c, page) }
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const entry = await resolve(props)
-  return metadataFor({ ...entry, noindex: !entry.rows.length })
+  return metadataFor(entry)
 }
 export default async function Page(props: Props) {
   const {
@@ -48,9 +48,9 @@ export default async function Page(props: Props) {
       name: sections.find((s) => s.id === c.category)!.name,
       path: '/resources/' + c.category
     })
-  if (c.topic && (c.price || c.topics!.length > 1))
+  if (c.topic && c.topics!.length > 1)
     crumbs.push({ name: c.title, path: '/resources/' + c.category + '/' + c.topic })
-  if (c.price) crumbs.push({ name: c.price, path: c.base })
+  if (c.price && c.availablePrices?.length !== 1) crumbs.push({ name: c.price, path: c.base })
   if (page > 1) crumbs.push({ name: 'Page ' + page, path: canonical })
   const schema = {
     ...schemaPage(path, canonical, title, description, crumbs),

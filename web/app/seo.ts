@@ -43,13 +43,15 @@ export function resourceCopy(row: Entry, summary: string) {
     const prefix = short.toLowerCase().startsWith(name.toLowerCase()) ? '' : name + ' — '
     description = prefix.length + short.length <= 165 ? prefix + short : short
   }
+  if (row.accessCheck?.status === 'unconfirmed')
+    description = 'Access unconfirmed for ' + name + '. ' + row.description
   return { title, description }
 }
 
 export function collectionCopy(c: Collection, page: number) {
   const home = c.base === '/'
   const price = c.price ? priceLabels[c.price] + ' ' : ''
-  const subject = home ? fullName : price + (c.searchTitle ?? c.title)
+  const subject = c.guide?.title ?? (home ? fullName : price + (c.searchTitle ?? c.title))
   const suffix = page > 1 ? ' – Page ' + page : ''
   const name = subject + suffix
   const title = home ? name + ' | ' + siteName : branded(name)
@@ -80,6 +82,7 @@ export function collectionCopy(c: Collection, page: number) {
       if (specific.length <= 165) description = specific
     }
   }
+  if (page === 1 && c.guide) description = c.guide.description
   return { name, title, description, rows }
 }
 

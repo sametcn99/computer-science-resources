@@ -31,7 +31,11 @@
       "url": "https://linuxjourney.com/",
       "description": "Practice the Linux command line with guided lessons and challenges in the Linux Journey learning area on LabEx.",
       "summary": "Linux Journey now redirects to LabEx’s Linux Journey learning area. It presents free Linux lessons and practice resources within LabEx, including guided learning and challenges. The original standalone site has moved, so learners should expect the LabEx platform. Its material is aimed at beginners learning Linux fundamentals.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Linux Survival",
@@ -73,7 +77,11 @@
       "url": "https://linuxjourney.com/",
       "description": "Practice the Linux command line with guided lessons and challenges in the Linux Journey learning area on LabEx.",
       "summary": "Linux Journey now redirects to LabEx’s Linux Journey learning area. It presents free Linux lessons and practice resources within LabEx, including guided learning and challenges. The original standalone site has moved, so learners should expect the LabEx platform. Its material is aimed at beginners learning Linux fundamentals.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Command Line Challenge",
@@ -993,11 +1001,12 @@
       "price": "freemium"
     },
     {
-      "name": "The Work Gym – Practice set Assistant review practice Review eight new suggestions and verify the results in the tool. With a plan",
+      "name": "The Work Gym – Linux Assistant Review Practice",
       "url": "https://theworkgym.com/linux/ai-assistant-practice/",
-      "description": "Practical learning resource for Linux and terminal workflows. Practice set Assistant review practice Review eight new suggestions and verify the results….",
-      "summary": "The Work Gym – Practice set Assistant review practice Review eight new suggestions and verify the results in the tool. With a plan provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "freemium"
+      "description": "Review proposed Linux commands and check their results in the practice environment.",
+      "summary": "The Work Gym asks you to review an assistant’s suggestions in a Linux terminal. Predict what each command will change and compare that prediction with the result before accepting the next suggestion.",
+      "price": "freemium",
+      "searchTitle": "Linux Assistant Review Exercises | The Work Gym"
     },
     {
       "name": "The Work Gym – Variables and exported settings",

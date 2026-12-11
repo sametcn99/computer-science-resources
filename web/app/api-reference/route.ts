@@ -2,7 +2,7 @@ import { ApiReference } from '@scalar/nextjs-api-reference'
 import { origin, siteLogoPath } from '../shared'
 
 export const dynamic = 'force-static'
-export const GET = ApiReference(
+const reference = ApiReference(
   {
     pageTitle: 'CSBuddy Public API Reference',
     url: '/openapi.json',
@@ -51,3 +51,30 @@ export const GET = ApiReference(
     }
   }
 )
+
+export async function GET() {
+  const response = await reference()
+  const description =
+    'Explore the CSBuddy catalog API. Search computer science resources, filter by price and retrieve catalog statistics in JSON.'
+  const url = origin + '/api-reference'
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'CSBuddy Public API Reference',
+    url,
+    description
+  }).replaceAll('<', '\\u003c')
+  const html = (await response.text())
+    .replace(
+      '</head>',
+      `<meta name="description" content="${description}"><link rel="canonical" href="${url}"><script type="application/ld+json">${schema}</script></head>`
+    )
+    .replace(
+      /<body[^>]*>/,
+      (match) =>
+        match +
+        `<header style="max-width:70rem;margin:auto;padding:1rem;font:1rem/1.5 system-ui"><h1>CSBuddy Public API Reference</h1><p>${description}</p>
+ <nav><a href="/api/v1/resources?query=sql&amp;price=free">Search free SQL resources</a> · <a href="/api/v1/stats">Get catalog counts</a> · <a href="/openapi.json">OpenAPI specification</a></nav></header>`
+    )
+  return new Response(html, { headers: response.headers })
+}

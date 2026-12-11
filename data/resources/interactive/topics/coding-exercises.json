@@ -78,7 +78,11 @@
       "url": "https://codelab.interviewbit.com/",
       "description": "Interview preparation platform with coding problems and company tests.",
       "summary": "InterviewBit’s Codelab was designed for technical interview practice with programming problems and company-style assessments. Its focus was on turning a written prompt into a working solution under test conditions. The original Codelab address may no longer be available.",
-      "price": "freemium"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "GreatFrontEnd",
@@ -134,7 +138,11 @@
       "url": "https://kickstart.io/",
       "description": "Free coding interview practice with Google engineers.",
       "summary": "Kickstart was listed as a way for software engineering candidates to rehearse coding interviews with an interviewer. The practice format focused on talking through a problem and writing a solution under interview conditions. The original service could not be reached at this address.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Daily Coding Problem",
@@ -176,7 +184,11 @@
       "url": "https://codebasil.io/",
       "description": "Mock coding interviews with real-time collaboration.",
       "summary": "Codebasil was intended for collaborative mock interviews, with a candidate and an interviewer working through a programming problem together in real time. Its focus was the communication involved in explaining and revising a solution. The original service may no longer be available.",
-      "price": "freemium"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Edabit",
@@ -302,7 +314,11 @@
       "url": "https://pythonprinciples.com/",
       "description": "Python-focused exercises with instant verification organized by topic to build core programming skills.",
       "summary": "Python Principles organizes short Python exercises by topic. Beginners practice writing small pieces of code and checking the result immediately, which makes it easier to isolate mistakes in a single concept before combining several techniques. Availability of the original exercise site is uncertain.",
-      "price": "freemium"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "The Python Challenge",

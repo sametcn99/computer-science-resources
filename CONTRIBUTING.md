@@ -70,7 +70,9 @@ grep -rF 'https://sqlzoo.net/' -- data/resources
 ```
 
 - **Repeated URLs** share one detail page. Keep their summaries identical across topics. Validation rejects conflicting summaries. A listing can belong to several topics, so check the context before removing a duplicate.
-- **Moved resources** need a verified replacement URL. Update the affected listings together. Changing the URL changes the detail path and the key used by saved resources. Mention the old and new URLs in the pull request.
+- **Moved resources** need a verified replacement URL. Update the affected listings together. Changing the URL changes the detail path and the key used by saved resources. Record the previous and current URL and both detail slugs in [the move registry](shared/resource-moves.json). This keeps old links, local bookmarks and imported backups usable. Mention both URLs in the pull request.
+- **Uncertain access** can be flagged with `"accessCheck": {"status": "unconfirmed", "date": "YYYY-MM-DD"}` after repeating the check. Record the actual check date. Retest the intended activity and price before changing the status to `reviewed`. A successful HTTP request alone cannot establish that a lab works.
+- **Closed or unrelated destinations** belong in [the paused list](data/paused.json) with their original topic, entry and reason. Check all memberships and [practice tasks](data/practice-tasks.json) before pausing or restoring a URL.
 - **Incorrect previews** come from the destination site. Include the archive detail page and describe what looks wrong. See [preview maintenance](docs/maintenance.md#site-previews-and-icons) for refresh options.
 - **Harmful redirects** belong in a [private report](SECURITY.md). Avoid posting the destination in a public issue.
 

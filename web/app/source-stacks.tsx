@@ -3,7 +3,7 @@ import { ChevronDown, Layers } from 'lucide-react'
 import { sourceHost } from '../../shared/source-runs'
 import { Mark } from './mark'
 import { usePreferences } from './store'
-import type { Entry } from './shared'
+import { pageSize, type Entry } from './shared'
 
 export function resourceSource(row: Entry) {
   return sourceHost(row.url)
@@ -186,6 +186,14 @@ export function SourceStacks<T extends { url: string }>({
     const key = source(first)
     let end = start + 1
     while (end < rows.length && source(rows[end]) === key) end++
+    if (
+      noun === 'resources' &&
+      !onExpand &&
+      start === 0 &&
+      end === rows.length &&
+      rows.length <= pageSize
+    )
+      return rows.map(children)
     if (end === start + 1) items.push(children(first, start))
     else {
       const name = label(first)

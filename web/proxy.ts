@@ -19,6 +19,26 @@ function prefersMarkdown(accept: string) {
 }
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
+  // Older unfiltered links used a query even when a numbered document exists.
+  const page = url.searchParams.get('page')
+  if (
+    page &&
+    /^[1-9]\d{0,5}$/.test(page) &&
+    !url.pathname.startsWith('/resource/') &&
+    !/\/page\/\d+$/.test(url.pathname) &&
+    !['q', 'price', 'saved', 'sort'].some((key) => url.searchParams.has(key))
+  ) {
+    url.searchParams.delete('page')
+    if (page !== '1')
+      url.pathname = (url.pathname === '/' ? '/resources' : url.pathname) + '/page/' + page
+    const publicSite = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev')
+    if (request.headers.get('host') === publicSite.host) {
+      publicSite.pathname = url.pathname
+      publicSite.search = url.search
+      return NextResponse.redirect(publicSite, 308)
+    }
+    return NextResponse.redirect(url, 308)
+  }
   if (prefersMarkdown(request.headers.get('accept') ?? '') && !request.headers.has('rsc')) {
     url.pathname = '/markdown' + (url.pathname === '/' ? '' : url.pathname)
     return NextResponse.rewrite(url)

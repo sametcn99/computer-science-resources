@@ -16,7 +16,7 @@ export function links(rows: Entry[]) {
   return rows
     .map(
       (r) =>
-        `- [${plain(r.name)}](<${new URL(r.url).href}>) (${r.price}, ${plain(r.topic)}) — ${plain(r.description)} [Details](${origin}${resourcePath(r)})`
+        `- [${plain(r.name)}](<${new URL(r.url).href}>) (${r.price}, ${plain(r.topic)}${r.accessCheck?.status === 'unconfirmed' ? ', access unconfirmed' : ''}) — ${plain(r.description)} [Details](${origin}${resourcePath(r)})`
     )
     .join('\n')
 }

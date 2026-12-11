@@ -43,6 +43,8 @@ expect(
   searchIndex.every((row) => !('summary' in row)),
   'Search index includes full summaries'
 ).toBeTruthy()
+const graph = new Map<string, Set<string>>()
+const paths = new Map(urls.map((url) => [url.pathname, url.pathname]))
 const titles = new Set()
 const descriptions = new Set()
 const listed = new Set()
@@ -79,7 +81,23 @@ for (const row of searchIndex.filter((r) => r.canonicalSlug)) {
 }
 async function checkPage(url: URL) {
   const html = await get(url.pathname)
+  const edges = new Set<string>()
+  graph.set(url.pathname, edges)
+  new HTMLRewriter()
+    .on('a[href]', {
+      element(node) {
+        const path = node.getAttribute('href')!
+        if (!path.startsWith('/') || path.includes('?')) return
+        const target = paths.get(path.split('#')[0])
+        if (target) edges.add(target)
+        else if (path.startsWith('/resources/') || path.startsWith('/resource/'))
+          throw Error('Noncanonical link from ' + url.pathname + ' to ' + path)
+      }
+    })
+    .transform(html)
   if (url.pathname === '/api-reference') {
+    expect(html).toContain('<h1>CSBuddy Public API Reference</h1>')
+    expect(html).toContain('name="description"')
     expect(html).toContain('<title>CSBuddy Public API Reference</title>')
     expect(html).toContain('src="/api-reference/scalar.js"')
     expect(html).toContain('/openapi.json')
@@ -317,20 +335,44 @@ for (const category of categories) {
   )
   await checkPicks(path, categoryResources)
   for (const topic of category.subcategories) {
-    expect(sidebarLinks.has(path + topic.id), 'Missing sidebar link for ' + topic.id).toBeTruthy()
+    expect(
+      sidebarLinks.has(category.subcategories.length === 1 ? path.slice(0, -1) : path + topic.id),
+      'Missing sidebar link for ' + topic.id
+    ).toBeTruthy()
     for (const r of topic.resources) expected.add(r.url)
     await checkPicks(path + topic.id, new Set(topic.resources.map((r) => r.url)))
     for (const price of ['free', 'freemium', 'paid']) {
       const matching = new Set(
         topic.resources.filter((row) => row.price === price).map((row) => row.url)
       )
-      const count = await checkPicks(path + topic.id + '/' + price, matching)
+      const pricePath = path + topic.id + '/' + price
+      if (!matching.size) {
+        expect((await fetch(new URL(pricePath, base))).status, pricePath).toBe(404)
+        continue
+      }
+      const count = await checkPicks(pricePath, matching)
       if (category.id === 'interactive' && topic.id === 'coding-exercises')
         expect(count, 'Price-filtered topics include popular picks').toBeGreaterThan(0)
     }
   }
 }
 expect((await checkPicks('/', expected)) > 0, 'Missing popular picks').toBeTruthy()
+const distance = new Map([['/', 0]])
+for (const [path, depth] of distance) {
+  for (const link of graph.get(path) ?? []) {
+    if (!distance.has(link) && graph.has(link)) distance.set(link, depth + 1)
+  }
+}
+const depths = urls
+  .filter((url) => url.pathname.startsWith('/resource/'))
+  .map((url) => distance.get(url.pathname) ?? Infinity)
+expect(depths.every(Number.isFinite)).toBeTrue()
+console.log(
+  'Detail links more than ten clicks away:',
+  depths.filter((depth) => depth > 10).length,
+  'Maximum depth:',
+  Math.max(...depths)
+)
 expect(listed).toStrictEqual(new Set(details.keys()))
 expect(details.size).toBe(expected.size)
 expect(new Set(details.values())).toStrictEqual(expected)

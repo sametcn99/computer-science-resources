@@ -1,0 +1,146 @@
+import { expect } from 'bun:test'
+import { chromium } from 'playwright'
+import { pages, all, summaries, searchTitles } from '../shared/catalog'
+import { pageSize, pagePath } from '../shared/resources'
+import moves from '../shared/resource-moves.json'
+import { revisions } from '../shared/page-revisions'
+import updates from '../data/page-updates.json'
+import { origin } from '../web/app/shared'
+
+const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
+const get = (path: string, accept = 'text/html') =>
+  fetch(new URL(path, baseURL), { headers: { accept }, redirect: 'manual' })
+for (const move of moves) {
+  const response = await get('/resource/' + move.fromSlug + '?ref=test')
+  expect(response.status, move.previous).toBe(308)
+  expect(response.headers.get('location')).toBe('/resource/' + move.toSlug + '?ref=test')
+}
+for (const [path, entry] of pages) {
+  if (!entry.collection.rows.length || path === entry.canonical) continue
+  const destination = pages.get(entry.canonical)!
+  expect(destination.canonical).toBe(entry.canonical)
+  expect(destination.page).toBe(entry.page)
+  expect(destination.collection.rows.map((r) => r.url)).toEqual(
+    entry.collection.rows.map((r) => r.url)
+  )
+  const html = await (await get(path)).text()
+  expect(html, path).toContain('rel="canonical" href="' + origin + entry.canonical + '"')
+}
+for (const path of ['/', '/resource/leetcode.com']) {
+  for (const accept of ['text/html', 'text/markdown', 'text/html', 'text/markdown']) {
+    const response = await get(path, accept)
+    expect(response.headers.get('content-type')).toStartWith(accept)
+    if (accept === 'text/markdown') {
+      expect(response.headers.get('vary')).toMatch(/\bAccept\b/i)
+      expect(response.headers.get('cache-control')).toContain('no-store')
+      expect(response.headers.get('x-robots-tag')).toBe('noindex')
+    } else {
+      expect(response.headers.get('x-robots-tag')).toBeNull()
+      expect(
+        new URL((await response.text()).match(/rel="canonical" href="([^"]+)"/)![1]).href
+      ).toBe(origin + path)
+    }
+  }
+}
+const oldPage = await get('/resources/interactive/sql-practice?page=3&utm_source=test')
+expect(oldPage.status).toBe(308)
+const target = new URL(oldPage.headers.get('location')!, baseURL)
+expect(target.pathname + target.search).toBe(
+  '/resources/interactive/sql-practice/page/3?utm_source=test'
+)
+expect((await get('/?q=sql&page=2')).status).toBe(200)
+const xml = await (await get('/sitemap.xml')).text()
+const hashes = revisions(all, pages, summaries, searchTitles)
+for (const [path, record] of Object.entries(updates)) {
+  if (record.hash !== hashes.get(path)) continue
+  const item = xml.split('<loc>' + origin + path + '</loc>')[1]?.split('</url>')[0]
+  expect(item, path).toContain('<lastmod>' + record.date)
+}
+const guide = await (await get('/resource/sqlbolt.com')).text()
+expect(guide).toContain('href="/resource/sqlzoo.net"')
+expect(guide).toContain('href="/resource/pgexercises.com"')
+expect(guide).toContain('Try this exercise')
+expect(guide).toContain(
+  'name="csbuddy-revision" content="' + hashes.get('/resource/sqlbolt.com') + '"'
+)
+const coverage = await (await get('/about/coverage.json')).json()
+expect(coverage.length).toBeGreaterThan(0)
+for (const row of coverage) {
+  expect(row.free + row.freemium + row.paid).toBe(pages.get(row.path)!.collection.rows.length)
+}
+const browser = await chromium.launch()
+try {
+  const p = await browser.newPage({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce'
+  })
+  p.setDefaultTimeout(12000)
+  const sql = '/resources/interactive/sql-practice'
+  async function verify(path: string) {
+    await p.waitForURL((url) => url.pathname === path && !url.search)
+    await p.locator('.results[aria-busy=false]').waitFor()
+    const { collection, page } = pages.get(path)!
+    const expected = collection.rows
+      .slice((page - 1) * pageSize, page * pageSize)
+      .map((r) => '/resource/' + r.slug)
+    const canonical = origin + path
+    await p.waitForFunction(
+      (expected) =>
+        document.querySelector<HTMLLinkElement>('link[rel=canonical]')?.href === expected,
+      canonical
+    )
+    const data = await p.evaluate(() => ({
+      cards: Array.from(document.querySelectorAll('.results .card h2 a'), (a) =>
+        a.getAttribute('href')
+      ),
+      schema: JSON.parse(
+        document.querySelector('script[type="application/ld+json"]')!.textContent!
+      ),
+      heading: document.querySelector('h1')!.textContent,
+      overflow: document.documentElement.scrollWidth > innerWidth
+    }))
+    expect(data.cards, path).toEqual(expected)
+    expect(data.schema.url).toBe(canonical)
+    expect(
+      data.schema.mainEntity.itemListElement.map((r: { url: string }) => new URL(r.url).pathname)
+    ).toEqual(expected)
+    expect(data.overflow, path).toBe(false)
+    if (page > 1) {
+      expect(await p.title()).toContain('Page ' + page)
+      expect(data.heading).toContain('Page ' + page)
+      expect(await p.getByLabel('Previous page').getAttribute('href')).toBe(
+        pagePath(collection.base, page - 1)
+      )
+    }
+    if (page * pageSize < collection.rows.length)
+      expect(await p.getByLabel('Next page').getAttribute('href')).toBe(
+        pagePath(collection.base, page + 1)
+      )
+  }
+  const last = Math.ceil(all.length / pageSize)
+  for (const path of [
+    '/',
+    '/resources/page/207',
+    pagePath('/', last),
+    '/resources/articles-research/research-archives',
+    sql,
+    sql + '/free',
+    sql + '/page/2'
+  ]) {
+    await p.goto(path)
+    await verify(path)
+  }
+  expect((await get(pagePath('/', last + 1))).status).toBe(404)
+  await p.getByLabel('Next page').click()
+  await verify(sql + '/page/3')
+  await p.reload()
+  await verify(sql + '/page/3')
+  await p.getByLabel('Previous page').click()
+  await verify(sql + '/page/2')
+  console.log(
+    'Verified canonical pagination, hydration, schema, redirects and content negotiation.'
+  )
+} finally {
+  await browser.close()
+}

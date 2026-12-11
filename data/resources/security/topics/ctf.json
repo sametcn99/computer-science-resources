@@ -66,7 +66,11 @@
       "url": "https://ctf365.com/",
       "description": "Year-round CTF training platform.",
       "summary": "CTF365 was designed as a persistent capture-the-flag environment for practicing cybersecurity between scheduled competitions. The format let teams work on challenges over time and develop a shared approach to problem solving. Access to the original training platform is uncertain.",
-      "price": "freemium"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "SmashTheStack",
@@ -80,7 +84,11 @@
       "url": "https://io.netgarage.org/",
       "description": "Study how small programs behave in a Unix training environment through this level-based Netgarage wargame.",
       "summary": "IO is a level-based security wargame associated with Netgarage. The challenges ask participants to reason about the behavior of small programs in a dedicated training environment. It was intended for people comfortable with a Unix shell, although the original service may be unavailable.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Microcorruption",
@@ -136,7 +144,11 @@
       "url": "https://backdoor.sdslabs.co/",
       "description": "Security platform by SDSLabs with various hacking challenges across multiple categories.",
       "summary": "Backdoor is a security challenge platform associated with SDSLabs. Its capture-the-flag format was designed for practicing individual puzzles across several areas of computer security outside a scheduled contest. The original challenge server may no longer be available.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Crackmes",
@@ -199,13 +211,6 @@
       "url": "http://reversing.kr/",
       "description": "Reverse engineering challenges testing cracking and reverse code engineering abilities.",
       "summary": "Reversing.kr hosts reverse engineering challenges that test skills across environments including Windows, Linux, .NET, Java, Python, and mobile. Learners analyze programs and work out how they operate, practicing code inspection and debugging. It is suited to programmers interested in software analysis and reverse engineering, with a range of challenge formats that can expose learners to different platforms.",
-      "price": "free"
-    },
-    {
-      "name": "Ringzer0Team",
-      "url": "https://ringzer0team.com/",
-      "description": "Online CTF platform with challenges across cryptography web forensics and more.",
-      "summary": "The Ringzer0Team address now opens TrueCyber, a provider of security training, software and articles. Readers can explore its current training offerings, but the link no longer opens the original collection of capture-the-flag puzzles and challenge categories.",
       "price": "free"
     },
     {

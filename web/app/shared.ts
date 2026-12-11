@@ -31,7 +31,7 @@ export const agentSearch = {
 }
 
 export function resourcePath(entry: Entry) {
-  return '/resource/' + entry.slug
+  return canonicalResourcePath(entry)
 }
 
 export function canonicalResourcePath(entry: Entry) {

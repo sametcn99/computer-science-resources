@@ -4,7 +4,11 @@ import { all, pages } from '../web/app/catalog'
 import { origin, resourcePath } from '../web/app/shared'
 
 const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
-const paths = ['/rss', ...pages.keys(), ...all.map(resourcePath)]
+const paths = [
+  '/rss',
+  ...[...pages].filter(([, entry]) => entry.collection.rows.length).map(([path]) => path),
+  ...all.map(resourcePath)
+]
 const images = new Set<string>()
 const digests = new Map<string, string>()
 

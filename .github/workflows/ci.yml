@@ -88,6 +88,7 @@ jobs:
           bun run check:agents
           bun run check:api
           bun run check:ranking-runtime
+          bun run check:seo
 
   compose:
     name: Production smoke

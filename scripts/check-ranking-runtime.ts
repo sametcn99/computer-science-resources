@@ -48,7 +48,7 @@ try {
       (response.url().includes('rank=' + first) ||
         (response.url().includes('rank=latest') && response.headers()['x-catalog-rank'] === first))
   )
-  await page.goto('/')
+  await page.goto('/?sort=3')
   await ranked
   const links = page.locator('.results h2 a')
   const displayed = () =>
@@ -101,8 +101,8 @@ try {
     if (lookups === 1) await route.fulfill({ json: { version: 'f'.repeat(64) } })
     else await route.continue()
   })
-  // Use a direct query to exercise explicit discovery even with combined home loading.
-  await expired.goto('/?page=1')
+  // Popularity pins the current publication, including after expiry.
+  await expired.goto('/?sort=3')
   await expired
     .locator('main .results[aria-busy=false] .card')
     .first()

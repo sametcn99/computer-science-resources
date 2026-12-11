@@ -76,13 +76,6 @@
       "price": "free"
     },
     {
-      "name": "JavaScript Racer",
-      "url": "https://www.codeconquest.com/game/",
-      "description": "Learn JavaScript through racing game.",
-      "summary": "JavaScript Racer was listed as a racing game for practicing programming through play. The Code Conquest address now returns a missing-page error. The original interactive exercise and any instructions for using it are unavailable at this location.",
-      "price": "free"
-    },
-    {
       "name": "Code Monkey",
       "url": "https://codemonkey.com/",
       "description": "Coding adventure game for kids.",
@@ -108,7 +101,11 @@
       "url": "https://twostraws.name/",
       "description": "iPad game that teaches coding concepts.",
       "summary": "Cargo-Bot is a puzzle game about programming a robotic arm to rearrange colored crates. Each level gives you a target arrangement and a small set of commands. Reusing instruction sequences becomes important as the puzzles get harder. The linked address may no longer provide the game.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Minecraft Education",
@@ -188,13 +185,6 @@
       "price": "free"
     },
     {
-      "name": "Grasshopper",
-      "url": "https://grasshopper.app/",
-      "description": "Google's beginner-friendly app teaching JavaScript through coding puzzles.",
-      "summary": "Grasshopper was a beginner programming app from Google that taught JavaScript through short visual puzzles. Players arranged code and observed how it changed a drawing, practicing concepts such as variables, conditionals and loops. The original learning service has been discontinued.",
-      "price": "free"
-    },
-    {
       "name": "Colobot",
       "url": "https://colobot.info/",
       "description": "Open-source 3D game where you program robots to explore planets using code.",
@@ -202,9 +192,9 @@
       "price": "free"
     },
     {
-      "name": "TwilioQuest",
+      "name": "TerminalQuest (formerly TwilioQuest)",
       "url": "https://www.twilio.com/quest",
-      "description": "RPG-style game teaching programming APIs and cloud skills through coding missions.",
+      "description": "Explore the project repositories. Check setup instructions before trying a mission.",
       "summary": "TwilioQuest used role-playing missions to introduce programming, APIs and developer tools. Its original site now points to the TerminalQuest organization on GitHub. Readers can explore the successor project and its repositories there, although the link does not open the original playable course.",
       "price": "free"
     },
@@ -287,9 +277,9 @@
     },
     {
       "name": "Hackmud",
-      "url": "https://store.steampowered.com/app/550450/Hackmud/",
+      "url": "https://store.steampowered.com/app/469920/hackmud/",
       "description": "Text-based multiplayer hacking simulation writing scripts to infiltrate systems.",
-      "summary": "Hackmud is a multiplayer programming game set in a text-based virtual world. Players write scripts to interact with the game’s systems and other players. The linked Steam address opens a different game, Sparkle Unleashed, so it does not provide access to Hackmud.",
+      "summary": "In hackmud, players write JavaScript to interact with a shared text world. Try a small script that accepts an argument and returns a message before connecting it to more complex game systems.",
       "price": "paid"
     },
     {
@@ -297,7 +287,11 @@
       "url": "https://elseheartbreak.com/",
       "description": "Programming adventure game where you modify the game world by writing real code.",
       "summary": "Else Heart.Break() is an adventure game in which programming becomes a way to change how objects in the game world behave. Exploring the city and experimenting with code are part of solving its puzzles. The original project website may no longer be reachable.",
-      "price": "paid"
+      "price": "paid",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Oh My Git!",

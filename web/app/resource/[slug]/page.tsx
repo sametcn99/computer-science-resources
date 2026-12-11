@@ -1,9 +1,11 @@
+import { detailRevision } from '../../../../shared/page-revisions'
+import tasks from '../../../../data/practice-tasks.json'
 import { SourcePreview } from '../../source-preview'
 import { metadataFor, resourceCopy, schemaPage } from '../../seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ChevronRight, Globe, ArrowRight } from 'lucide-react'
-import { all, sections } from '../../catalog'
+import { all, sections, searchTitles, pages } from '../../catalog'
 import { resources, similarResources } from '../../recommendations'
 import { resourcePath, canonicalResourcePath, origin } from '../../shared'
 import { Mark } from '../../mark'
@@ -23,16 +25,23 @@ async function resolve({ params }: Props) {
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { row, summary } = await resolve(props)
-  return metadataFor({
-    ...resourceCopy(row, summary),
-    path: resourcePath(row),
-    canonical: canonicalResourcePath(row)
-  })
+  return {
+    other: { 'csbuddy-revision': detailRevision(row, summary, searchTitles.get(row.url)) },
+    ...metadataFor({
+      ...resourceCopy(row, summary),
+      path: resourcePath(row),
+      canonical: canonicalResourcePath(row)
+    })
+  }
 }
 
 export default async function Detail(props: Props) {
   const resource = await resolve(props)
   const { row, topics, host, summary } = resource
+  const task = (tasks as Record<string, string>)[row.url]
+  const steps = topics.flatMap((topic) => pages.get(topic.path)?.collection.guide?.steps ?? [])
+  const step = steps.findIndex((item) => item.slug === row.slug)
+  const followUp = step === -1 ? [] : steps.slice(step + 1, step + 3)
   const matches = similarResources(resource, 7)
   const related = matches.slice(0, 6)
   const section = sections.find((s) => s.id === row.category)!
@@ -114,9 +123,35 @@ export default async function Detail(props: Props) {
               </div>
             </div>
           </div>
+          {row.accessCheck?.status === 'unconfirmed' && (
+            <p className="text-sm text-(--amber-11)">
+              Access could not be confirmed on {row.accessCheck.date}. See similar resources below.
+            </p>
+          )}
           <DetailActions row={row} />
         </div>
         <p>{summary}</p>
+        {task && (
+          <section className="my-4 rounded-xl bg-(--slate-3) p-4">
+            <h2 className="text-base font-semibold">Try this exercise</h2>
+            <p className="mt-2 leading-relaxed">{task}</p>
+            {followUp.length > 0 && (
+              <ul className="mt-3 grid gap-2">
+                {followUp.map((item) => (
+                  <li key={item.slug}>
+                    <SiteLink
+                      href={'/resource/' + item.slug}
+                      className="inline-flex! font-medium text-(--accent) hover:underline"
+                    >
+                      {item.name}
+                    </SiteLink>{' '}
+                    · {item.task}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
         <SourcePreview row={row} />
         <nav
           className="topics flex items-center gap-[8px] flex-wrap mt-[18px] [&_a:hover]:[background:var(--slate-3)]

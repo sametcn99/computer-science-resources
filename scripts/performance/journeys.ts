@@ -116,8 +116,7 @@ async function run(page: Page) {
   await observe(page)
   const archive = '.results > :is(.card,.source-stack)'
   const feed = '.feed-results .results > :is(.card[data-post-url],.source-stack)'
-  const ranked = before.rank ? 'rank=' + before.rank : 'mode=stacked'
-  const route = (path: string): Goal => ({ path, selector: archive, data: ranked })
+  const route = (path: string): Goal => ({ path, selector: archive })
   async function step(name: string, goal: Goal, action?: () => Promise<unknown>, event = 'click') {
     if (action) {
       await page.evaluate((event) => {
@@ -149,20 +148,15 @@ async function run(page: Page) {
       .first()
     await step(name, goal, () => link.click())
   }
-  // A cold grouped visit may negotiate its order via rank=latest.
-  // In either case require a completed grouped window, then pin later routes to the known rank.
-  await step('initial.home', { ...route('/'), data: 'mode=stacked' })
+  await step('initial.home', route('/'))
   const category = '/resources/interactive'
   const topic = category + '/sql-practice'
   await nav('home.category', category)
   await nav('category.topic', topic)
   await nav('topic.home', '/')
   const pageNumber = (n: number): Goal => ({
-    data: ranked,
     selector: '.pagination [aria-current=page][aria-label="Page ' + n + '"]',
-    ...(before.rank
-      ? { param: ['page', String(n)] as [string, string] }
-      : { path: '/resources/page/' + n })
+    path: '/resources/page/' + n
   })
   await step('home.next', pageNumber(2), () => page.getByLabel('Next page').click())
   const input = page.getByLabel('Go to page')

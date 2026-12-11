@@ -42,9 +42,9 @@
     },
     {
       "name": "AtCoder Problems",
-      "url": "https://atcoder.jp/problems",
+      "url": "https://kenkoooo.com/atcoder/",
       "description": "AtCoder practice problems with difficulty ratings.",
-      "summary": "AtCoder Problems is a practice index for programming contest tasks, with difficulty information to help contestants choose a suitable next problem. The linked path returns a missing-page error. AtCoder’s main contest archive remains a separate starting point for past tasks.",
+      "summary": "AtCoder Problems indexes contest tasks by difficulty. Pick a problem just above your recent level, solve it on AtCoder and compare your approach with the contest editorial.",
       "price": "free"
     },
     {
@@ -52,7 +52,11 @@
       "url": "https://binarysearch.io/",
       "description": "Collaborative coding problems and real-world interview questions.",
       "summary": "Binary Search was a collaborative coding practice platform where people could work on algorithm problems together. Its interview-style prompts encouraged participants to discuss a strategy, implement it and compare solutions. The original practice site may no longer be available.",
-      "price": "freemium"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "InterviewBit",
@@ -115,7 +119,11 @@
       "url": "https://a2oj.com/",
       "description": "Problem sets organized by difficulty and topic.",
       "summary": "A2OJ organized competitive programming problems into topic collections and difficulty ladders. Contestants could work through increasingly demanding tasks or concentrate on a weak area before returning to mixed contests. The original site may be unavailable, so access to the ladders is uncertain.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "Code Abbey",
@@ -160,18 +168,11 @@
       "price": "freemium"
     },
     {
-      "name": "GeeksforGeeks - DSA Self Paced",
+      "name": "GeeksforGeeks Placement 360",
       "url": "https://practice.geeksforgeeks.org/courses/dsa-self-paced",
       "description": "Structured data structures and algorithms course with practice problems.",
       "summary": "The former GeeksforGeeks data structures course link now opens Placement 360. Its interview preparation curriculum combines algorithm practice with object-oriented programming, SQL, low-level design and aptitude questions. Coding tasks and mock assessments provide a way to review several subjects before a placement test.",
       "price": "freemium"
-    },
-    {
-      "name": "Topcoder Data Science Tutorials",
-      "url": "https://www.topcoder.com/community/data-science/data-science-tutorials/",
-      "description": "Classic tutorials by Topcoder members covering algorithms and data structures used in competition.",
-      "summary": "This retired Topcoder collection brought together community tutorials on algorithms and data structures used in programming contests. The articles were designed to connect a problem-solving technique to the kinds of tasks where it applies. The original tutorial address is no longer serving the collection.",
-      "price": "free"
     },
     {
       "name": "E-Maxx Algorithms",

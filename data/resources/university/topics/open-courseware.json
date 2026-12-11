@@ -70,13 +70,6 @@
       "price": "free"
     },
     {
-      "name": "Awesome CS Courses",
-      "url": "https://github.com/owainlewis/awesome-courses",
-      "description": "Curated list of free university courses.",
-      "summary": "Awesome Courses was a community list of university courses with publicly accessible learning material. It helped independent students find lecture notes and assignments by subject. The GitHub repository at this address is no longer publicly accessible, so the course index cannot be browsed here.",
-      "price": "free"
-    },
-    {
       "name": "CS50 Archive",
       "url": "https://cs50.ly/",
       "description": "Harvard CS50 video lectures archive.",
@@ -120,13 +113,6 @@
       "price": "free"
     },
     {
-      "name": "UC Berkeley Webcasts",
-      "url": "https://webcast.berkeley.edu/",
-      "description": "Free video recordings of UC Berkeley CS lectures and courses.",
-      "summary": "The former UC Berkeley Webcasts link now points to the university’s Course Capture service. It explains lecture recording and classroom media support for instructors and campus users. Students looking for public computer science lectures will need the relevant course’s own materials.",
-      "price": "free"
-    },
-    {
       "name": "OSSU Computer Science",
       "url": "https://github.com/ossu/computer-science",
       "description": "Complete free self-taught CS curriculum using top university online courses from around the world.",
@@ -156,9 +142,9 @@
     },
     {
       "name": "MIT 6.824 Distributed Systems",
-      "url": "http://nil.csail.mit.edu/6.824/",
+      "url": "https://pdos.csail.mit.edu/6.824/",
       "description": "MIT graduate course on distributed systems with Go labs and classic academic readings.",
-      "summary": "MIT’s graduate distributed systems course uses research papers and programming labs to study replication, fault tolerance and consistency. The course is now known as 6.5840. This older 6.824 address returns a missing-page error and no longer hosts the schedule or assignments.",
+      "summary": "MIT’s distributed systems course, now listed as 6.5840, provides schedule information, labs, questions, and links to materials from current and past offerings. Learners study graduate-level distributed systems and complete programming labs that explore how distributed components behave. It is suited to students with strong programming foundations seeking rigorous systems work. The course materials are demanding and assume substantial technical preparation.",
       "price": "free",
       "searchTitle": "MIT 6.824 – Distributed Systems Readings & Go Labs"
     },

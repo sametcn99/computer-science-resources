@@ -25,7 +25,7 @@ export function popularPicks(rows: Entry[], ranks: Record<string, number>, globa
       const score = ranks[host] ? ranks[host] * (1 + position / 3) ** 2 : Number.MAX_SAFE_INTEGER
       return { row, host, score }
     })
-    .filter((item) => !sharedHosts.has(item.host))
+    .filter((item) => !sharedHosts.has(item.host) && item.row.accessCheck?.status !== 'unconfirmed')
     .sort((a, b) => a.score - b.score)
   const chosen: Entry[] = []
   const hosts = new Set<string>()

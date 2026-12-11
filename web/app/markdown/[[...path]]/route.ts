@@ -15,6 +15,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
       [
         frontMatter(),
         '# ' + plain(row.name),
+        ...(row.accessCheck?.status === 'unconfirmed'
+          ? ['Access unconfirmed on ' + row.accessCheck.date + '.']
+          : []),
         plain(resource.summary),
         '[' + plain(row.name) + '](<' + new URL(row.url).href + '>) · ' + row.price,
         topics.map((t) => '[' + plain(t.name) + '](' + origin + t.path + ')').join(' · '),
@@ -24,17 +27,19 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
     )
   }
   const entry = pages.get(path)
-  if (!entry) return new Response('Not found', { status: 404 })
+  if (!entry?.collection.rows.length) return new Response('Not found', { status: 404 })
   const { collection: c, page } = entry
+  const root = entry.canonical.replace(/\/page\/\d+$/, '')
+  const base = root === '/resources' ? '/' : root
   const parts = [
     frontMatter(),
     '# ' + plain(c.title),
     plain(c.description),
     links(c.rows.slice((page - 1) * pageSize, page * pageSize))
   ]
-  if (page > 1) parts.push(`[Previous page](${origin}${pagePath(c.base, page - 1)})`)
+  if (page > 1) parts.push(`[Previous page](${origin}${pagePath(base, page - 1)})`)
   if (page * pageSize < c.rows.length)
-    parts.push(`[Next page](${origin}${pagePath(c.base, page + 1)})`)
+    parts.push(`[Next page](${origin}${pagePath(base, page + 1)})`)
   parts.push(`[Category index](${origin}/llms.txt)`)
   return markdown(parts.join('\n\n'), headers)
 }

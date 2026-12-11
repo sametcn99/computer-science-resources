@@ -229,7 +229,11 @@
       "url": "https://www.thinkful.com/",
       "description": "Mentor-driven bootcamp with project portfolio building and career-focused curriculum.",
       "summary": "Thinkful offered mentor-led technology bootcamps with project work and career preparation. Its former address now redirects to Chegg Skills, which focuses on workforce training. The page does not directly provide the original Thinkful project curriculum or bootcamp enrollment.",
-      "price": "paid"
+      "price": "paid",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "HyperionDev",

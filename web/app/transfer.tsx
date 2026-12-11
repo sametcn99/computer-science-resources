@@ -9,7 +9,7 @@ import {
   LockKeyhole,
   X
 } from 'lucide-react'
-import { usePreferences } from './store'
+import { usePreferences, migrateSaved } from './store'
 import { useReader } from './rss/state'
 import type { Post } from '../../shared/rss/posts'
 import { notify } from './notice'
@@ -45,7 +45,7 @@ export function parseBackup(text: string) {
   )
     throw Error('Invalid backup')
   return {
-    resources: [...new Set<string>(data.resources)],
+    resources: migrateSaved(data.resources),
     posts: [...new Map<string, Post>(data.posts.map((row: Post) => [row.url, row])).values()]
   }
 }

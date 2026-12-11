@@ -15,6 +15,11 @@ export default function Missing() {
         [&_button:hover]:[text-decoration:underline] [&>:is(a,button)]:m-[0_10px]"
     >
       <h1>Page not found</h1>
+      <p>
+        This page may have moved or the selected filter may be empty. Choose a topic to see
+        available resources.
+      </p>
+      <SiteLink href="/about#catalog">Subject index</SiteLink>
       <SiteLink href="/">Browse all resources</SiteLink>
     </PageContent>
   )

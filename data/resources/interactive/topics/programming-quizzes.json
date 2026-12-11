@@ -66,7 +66,11 @@
       "url": "https://learnprogrammingquiz.com/",
       "description": "Interactive coding quizzes in Python, JavaScript, Java, and C++ with progress tracking.",
       "summary": "Learn Programming Quiz was designed for short knowledge checks in Python, JavaScript, Java and C++. The quizzes focused on recognizing language behavior and tracking progress across topics. Access to the original quiz collection could not be confirmed.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
     },
     {
       "name": "TechieLearn Quiz",

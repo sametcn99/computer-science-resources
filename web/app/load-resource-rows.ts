@@ -45,13 +45,6 @@ export function resourcePages(
   async function load(page: number, signal?: AbortSignal): Promise<ResourcePage> {
     if (!saved) {
       const path = url + (stacked ? '&mode=stacked' : '') + '&page=' + page
-      if (navigation?.url === path && navigation.until > Date.now()) {
-        const prepared = navigation
-        navigation = undefined
-        const result = await prepared.result
-        signal?.throwIfAborted()
-        if (result) return result
-      }
       return read(path, signal)
     }
     const keys = await selection(signal)
@@ -101,59 +94,4 @@ export function activeRanking(refresh = false) {
     ranking = { until: Date.now() + 60000, value }
   }
   return ranking.value
-}
-
-// Start the public first window on navigation intent, in parallel with the
-// route payload. A different URL, filter, layout or version cannot consume it.
-let navigation:
-  | { url: string; until: number; result: Promise<ResourcePage | undefined> }
-  | undefined
-function pageUrl(base: string, version: string | null) {
-  const params = new URLSearchParams({ collection: base, q: '', price: 'all', sort: '0' })
-  if (version) params.set('rank', version)
-  return '/collection-search.json?' + params + '&mode=stacked&page=1'
-}
-export function prepareArchive(url: URL) {
-  if (
-    url.origin !== location.origin ||
-    url.search ||
-    url.hash ||
-    !/^\/(?:resources\/[\w-]+(?:\/[\w-]+)?)?$/.test(url.pathname)
-  )
-    return
-  void activeRanking().then((version) => {
-    const path = pageUrl(url.pathname, version)
-    navigation = {
-      url: path,
-      until: Date.now() + 8000,
-      result: getJson<ResourcePage>(path, AbortSignal.timeout(8000)).catch(() => undefined)
-    }
-  })
-}
-
-// Combine discovery and the first grouped page on cold visits.
-export function firstRanking() {
-  if (
-    process.env.NEXT_PUBLIC_CSBUDDY_LATEST === '0' ||
-    ranking ||
-    location.pathname !== '/' ||
-    location.search
-  )
-    return activeRanking()
-  const value = fetch(pageUrl('/', 'latest'), { signal: AbortSignal.timeout(6000) })
-    .then(async (response) => {
-      const rank = response.headers.get('X-Catalog-Rank')
-      if (!response.ok || !rank) throw Error('Missing rank')
-      const version = rank === 'editorial' ? null : rank
-      const result = await response.json()
-      navigation = {
-        url: pageUrl('/', version),
-        until: Date.now() + 8000,
-        result: Promise.resolve(result)
-      }
-      return version
-    })
-    .catch(() => activeRanking(true))
-  ranking = { value, until: Date.now() + 60000 }
-  return value
 }
