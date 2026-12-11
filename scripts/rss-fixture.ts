@@ -1,4 +1,5 @@
-import { catalogSources } from './rss-sources'
+import { hackerNews } from './hacker-news'
+import { catalogSources } from './worker-catalog'
 import { existsSync } from 'node:fs'
 import { openStore, publish } from './rss-store'
 
@@ -6,12 +7,10 @@ import { openStore, publish } from './rss-store'
 export async function fixture(root: string, now: number) {
   if (existsSync(root + '/csbuddy.sqlite')) throw Error('Fixture requires an unused RSS directory')
   const rows = await catalogSources()
-  const links = new Map(
-    rows.slice(0, 5).map(({ url }, i) => [url, 'https://example.org/feed/' + i])
-  )
-  const db = openStore(root, { rows, links }, now)
-  const feeds = db.query<{ url: string }, []>('SELECT url FROM feeds ORDER BY url LIMIT 5').all()
-  for (const [group, { url }] of feeds.entries()) {
+  const db = openStore(root, rows, now)
+  const sample = rows.filter((row) => !hackerNews.has(row.url)).slice(0, 5)
+  for (const [group, row] of sample.entries()) {
+    const url = 'https://example.org/feed/' + group
     const rows = Array.from({ length: 20 }, (_, index) => {
       const n = group * 20 + index
       return {
@@ -21,7 +20,8 @@ export async function fixture(root: string, now: number) {
         published: new Date(now - 60000 * (n + 1)).toISOString()
       }
     })
-    db.run('UPDATE feeds SET posts=? WHERE url=?', [JSON.stringify(rows), url])
+    db.run('INSERT INTO feeds(url,posts,due) VALUES(?,?,?)', [url, JSON.stringify(rows), now])
+    db.run('UPDATE sources SET feed=? WHERE url=?', [url, row.url])
   }
   publish(db)
   return db

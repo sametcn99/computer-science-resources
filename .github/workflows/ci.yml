@@ -48,7 +48,7 @@ jobs:
       - name: Verify resource search
         run: bun run check:search
 
-      - name: Verify RSS parsing, SQLite seeds and worker
+      - name: Verify RSS discovery, persistence and worker scheduling
         run: bun run check:rss
 
       - name: Verify site previews and favicon files

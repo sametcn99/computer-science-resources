@@ -116,7 +116,7 @@ For a local browser regression check, run `bun --bun x playwright install chromi
 
 [CI](../.github/workflows/ci.yml) runs the checks on GitHub. The separate [overlap workflow](../.github/workflows/open-pr-overlap.yml) warns about files or new resource URLs shared with other open pull requests. Review these warnings for conflicts.
 
-CI checks formatting, lint, discovery and search before running `bun run build:site` without publisher requests. A local `bun run build` refreshes RSS seeds first. Use `bun run worker` for live RSS and site metadata. The sitemap check uses eight concurrent requests. Set `SITE_CHECK_CONCURRENCY=1` to run them serially when debugging.
+CI checks formatting, lint, discovery and search before running `bun run build:site` without publisher requests. Local and production builds compile the catalog without contacting publishers. Use `bun run worker` for live RSS and site metadata. The sitemap check uses eight concurrent requests. Set `SITE_CHECK_CONCURRENCY=1` to run them serially when debugging.
 
 ## Performance benchmarks
 
@@ -143,7 +143,7 @@ The container health check requests `/robots.txt` on the internal port. [Coolify
 
 One Bun worker runs RSS and metadata loops on independent schedules. It writes to `/storage/csbuddy.sqlite` in WAL mode. The app mounts the same local volume read-only and opens a read-only SQLite connection. Keep the WAL and shared-memory side files together with the database. The build-time catalog and feed seed stay in the images.
 
-- The first boot imports existing RSS and metadata databases through SQLite. It compares all rows including blobs, checks foreign keys and database integrity, then renames the staging database. An interrupted import retries on restart. Original directories remain available for rollback. Never run old and new writers concurrently. If rolling back, preserve the unified database and reconcile post-cutover changes before switching back.
+- The first boot creates the runtime schema. Keep the `storage` volume attached when redeploying. On restart, the worker reconciles the catalog with persisted sources and preserves discovered feed URLs, posts, validators and retry schedules.
 - New URLs and missing icons enter the queue immediately. Refresh successful previews after 30 days, icons after 60 days and Tranco daily. Failed icon lookups retry after 1, 2, 4 and then 7 days. Preview and ranking failures use increasing delays. The worker processes up to `METADATA_CONCURRENCY` hosts at a time (default 6, range 1–16) for 30 seconds, then sleeps for 30 seconds to five minutes depending on the next deadline.
 - Open `/stats` for queue counts, icon coverage and batch timings. The dashboard refreshes every 30 seconds. `/worker.json` serves aggregate counters and returns HTTP 503 until both loops have reported within 15 minutes. The last 1,440 active batches per loop are retained locally in `job_runs`. A missing icon counts as a failed attempt even if the page preview succeeded.
 
@@ -167,7 +167,7 @@ After `bun run build:catalog`, run `bun run benchmark:catalog` to compare source
 
 ## RSS reader
 
-`bun run build:rss` creates `.search/feeds.sqlite` with eligible Articles & Research sources and its discovered feed URL when available. Cached checks expire after a week. The worker image includes this file at `/app/feeds.sqlite` outside the volume. On startup the worker reconciles it with `/storage/csbuddy.sqlite`, fills missing links and preserves existing feed URLs, posts, validators, failures and retry schedules. On a new volume it schedules up to eight feeds immediately and spreads the rest over ten minutes. Unresolved sources enter the discovery queue immediately. Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
+The worker image contains a compact catalog of site URLs, names and RSS topics. The worker discovers feeds at runtime and stores their mappings only in `csbuddy.sqlite`. On an empty volume, pinned Hacker News feeds start immediately and the other eligible sources enter the discovery queue. Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
 
 Every minute after the previous batch finishes, the worker checks up to 100 due feeds and 8 discovery candidates. Set `RSS_REFRESH_CONCURRENCY` from 1 to 48 (default 8). Jobs with the same hostname run sequentially. HTTPS requests validate public addresses on each redirect and limit feeds to 3 MiB. Publication frequency and age set the next interval between 10 minutes and one day. Conditional requests reuse ETag and Last-Modified. Failures retain the last 20 entries at most, back off from 15 minutes to one day and respect longer Retry-After values. Missing feeds and persistently failing sources are eligible for weekly rediscovery.
 
@@ -183,9 +183,9 @@ bun run build:site
 bun run start
 ```
 
-Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `CSBUDDY_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default local directory is `.storage`. The `--init` flag creates or reconciles the store without contacting publishers. Run `bun run benchmark:runtime` with a stationary dataset for 20 warm-ups and 300 timed requests per case, excluding HTTP transport.
+Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `CSBUDDY_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default local directory is `.storage`. Run `bun scripts/worker.ts --init` to reconcile both queues without contacting publishers. Run `bun run benchmark:runtime` with a stationary dataset for 20 warm-ups and 300 timed requests per case, excluding HTTP transport.
 
-[Hacker News](https://news.ycombinator.com/) uses its official front-page feed and [HNRSS](https://hnrss.github.io/) for New, Ask HN, Show HN, Jobs and Comments. Past is a date archive and is excluded from feed discovery. Explicit mappings also work with `RSS_BUILD_SECONDS=0`. The default discovery budget is 30 seconds.
+[Hacker News](https://news.ycombinator.com/) uses its official front-page feed and [HNRSS](https://hnrss.github.io/) for New, Ask HN, Show HN, Jobs and Comments. Past is a date archive and is excluded from feed discovery.
 
 ### Operations
 

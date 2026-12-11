@@ -2,8 +2,8 @@ import { hackerNews } from './hacker-news'
 import { buildFeed } from '../app/search-db/feed'
 import { openRuntime } from './runtime'
 import { current } from '../app/rss/publication'
-import { collectPosts } from '../app/rss/posts'
-import { jobsByHost, singleHost, type Seed } from './rss-sources'
+import { collectPosts, type Source as CatalogSource } from '../app/rss/posts'
+import { jobsByHost, singleHost } from './rss-sources'
 import { pageSize } from '../app/shared'
 import type { Publication } from '../app/rss/publication'
 import { discoverFeed, fetchFeed, type FeedPosts } from './rss'
@@ -43,25 +43,16 @@ export function retryDelay(error: unknown, failures: number, now: number) {
   return Number.isFinite(delay) ? Math.max(backoff, delay) : backoff
 }
 
-export function openStore(root: string, { rows, links }: Seed, now = Date.now()) {
+export function openStore(root: string, rows: CatalogSource[], now = Date.now()) {
+  if (!rows.length) throw Error('Missing RSS catalog')
   const db = openRuntime(root)
-  let immediate = 8
   db.transaction(() => {
     const active = new Set(rows.map((row) => row.url))
     for (const { url } of db.query<{ url: string }, []>('SELECT url FROM sources').all())
       if (!active.has(url)) db.run('DELETE FROM sources WHERE url=?', [url])
     for (const url of active) {
-      const feed = links.get(url)
-      if (feed)
-        db.query('INSERT OR IGNORE INTO feeds(url,posts,due) VALUES(?,?,?)').run(
-          feed,
-          '[]',
-          hackerNews.has(url)
-            ? 0
-            : immediate-- > 0
-              ? now
-              : now + Math.floor(Math.random() * 10 * minute)
-        )
+      const feed = hackerNews.get(url)
+      if (feed) db.query("INSERT OR IGNORE INTO feeds(url,posts,due) VALUES(?,'[]',0)").run(feed)
       db.query(`INSERT INTO sources VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET feed=excluded.feed, discovery=excluded.discovery
         WHERE sources.feed IS NULL AND excluded.feed IS NOT NULL`).run(
         url,

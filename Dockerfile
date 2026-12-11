@@ -11,22 +11,18 @@ COPY data ./data
 COPY scripts ./scripts
 
 FROM catalog-inputs AS worker-build
-RUN bun scripts/metadata-catalog.ts && \
+RUN bun scripts/worker-catalog.ts && \
     bun build scripts/worker.ts --target=bun --external sharp --outfile=worker.js --minify
-
-ARG RSS_BUILD_SECONDS=30
-RUN --mount=type=cache,id=csbuddy-rss-seed,target=/app/.search,sharing=locked \
-    bun run build:rss && cp .search/feeds.sqlite /app/feeds.sqlite
 
 FROM oven/bun:1.4.5-slim AS worker
 WORKDIR /app
-COPY --from=worker-build /app/sites.input /app/worker.js /app/feeds.sqlite ./
+COPY --from=worker-build /app/sites.input /app/worker.js ./
 COPY --from=worker-build /app/node_modules/sharp ./node_modules/sharp
 COPY --from=worker-build /app/node_modules/@img ./node_modules/@img
 COPY --from=worker-build /app/node_modules/detect-libc ./node_modules/detect-libc
 COPY --from=worker-build /app/node_modules/semver ./node_modules/semver
 RUN mkdir /storage && chown bun:bun /storage
-ENV CSBUDDY_STORAGE=/storage RSS_SEED=/app/feeds.sqlite METADATA_CATALOG=/app/sites.input
+ENV CSBUDDY_STORAGE=/storage WORKER_CATALOG=/app/sites.input
 USER bun
 CMD ["bun", "worker.js", "--watch"]
 

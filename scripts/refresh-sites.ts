@@ -1,5 +1,5 @@
 import type { Database } from 'bun:sqlite'
-import { sites } from './metadata-catalog'
+import { sites } from './worker-catalog'
 import { domain, download, parseHead, optimizeIcon, fallbackIcon } from './site-preview'
 import { finish, seedJobs, type Job, type Site } from './schedule'
 import { openRuntime } from './runtime'

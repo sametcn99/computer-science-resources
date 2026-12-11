@@ -1,22 +1,13 @@
 import { storage } from '../data/runtime'
 import { record } from './schedule'
-import { catalogSources, readSeed, seedPath } from './rss-sources'
+import { catalogSources } from './worker-catalog'
 import { openStore, poll, publish } from './rss-store'
 
 export async function runRSS() {
-  const root = storage
   const concurrency = Number(Bun.env.RSS_REFRESH_CONCURRENCY ?? 8)
   if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 48)
     throw Error('RSS_REFRESH_CONCURRENCY must be an integer from 1 to 48')
-  const seed = Bun.env.RSS_SEED
-    ? readSeed(Bun.env.RSS_SEED)
-    : {
-        rows: await catalogSources(),
-        links: (await Bun.file(seedPath).exists())
-          ? readSeed(seedPath).links
-          : new Map<string, string>()
-      }
-  const db = openStore(root, seed)
+  const db = openStore(storage, await catalogSources())
   try {
     if (!Bun.argv.includes('--init')) {
       const watch = Bun.argv.includes('--watch')

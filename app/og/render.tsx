@@ -89,7 +89,7 @@ async function logo(card: SocialCard) {
       const png = await icon.png().toBuffer()
       return 'data:image/png;base64,' + png.toString('base64')
     } catch {
-      /* Use the category symbol if the snapshot is unavailable. */
+      /* Use the category symbol if the icon is unavailable. */
     }
   }
 }

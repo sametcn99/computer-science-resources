@@ -1,9 +1,9 @@
 import { expect } from 'bun:test'
 import { Database } from 'bun:sqlite'
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { openRuntime } from './runtime'
-import { metadataSchema, saveRanks } from '../data/metadata'
+import { saveRanks } from '../data/metadata'
 import { workerStatus } from '../data/worker-status'
 import { seedJobs, record, day, finish, type Job } from './schedule'
 import { refreshSites } from './refresh-sites'
@@ -12,35 +12,17 @@ import { fixture } from './rss-fixture'
 import { publish } from './rss-store'
 import { current } from '../app/rss/publication'
 
-const root = mkdtempSync(tmpdir() + '/csbuddy-transition-')
+const root = mkdtempSync(tmpdir() + '/csbuddy-runtime-')
 const now = Date.now()
 try {
-  mkdirSync(root + '/rss')
-  const old = new Database(root + '/rss/rss.sqlite', { create: true })
-  old.run(`PRAGMA journal_mode=WAL; PRAGMA wal_autocheckpoint=0;
- CREATE TABLE feeds(url TEXT PRIMARY KEY,posts TEXT,etag TEXT,modified TEXT,due INTEGER,interval INTEGER,checked INTEGER,success INTEGER,failures INTEGER,error TEXT);
- CREATE TABLE sources(url TEXT PRIMARY KEY,feed TEXT,discovery INTEGER);
- INSERT INTO feeds VALUES('feed','[]','tag',NULL,42,1800,23,21,3,'timeout');
- INSERT INTO sources VALUES('source','feed',123);`)
-  mkdirSync(root + '/metadata')
-  const legacy = new Database(root + '/metadata/metadata.sqlite', { create: true })
-  legacy.run(metadataSchema)
-  legacy.run(
-    "INSERT INTO images VALUES('id',X'010203'); INSERT INTO icons VALUES('example.org','id');"
-  )
-  saveRanks(legacy, 'abc', { 'example.org': 23 })
-  const url = 'https://example.org/'
-  legacy.run('INSERT INTO previews VALUES(?,?,?)', [url, '{"title":"Saved"}', now])
   const db = openRuntime(root)
-  expect(db.query('SELECT due,failures,etag FROM feeds').get()).toEqual({
-    due: 42,
-    failures: 3,
-    etag: 'tag'
-  })
+  db.run("INSERT INTO feeds(url,posts,due) VALUES('feed','[]',42)")
+  db.run("INSERT INTO images VALUES('id',X'010203'); INSERT INTO icons VALUES('example.org','id');")
+  saveRanks(db, 'abc', { 'example.org': 23 })
+  const url = 'https://example.org/'
+  db.run('INSERT INTO previews VALUES(?,?,?)', [url, '{"title":"Saved"}', now])
   expect(db.query('SELECT hex(webp) AS bytes FROM images').get()).toEqual({ bytes: '010203' })
   expect(db.query('SELECT rank FROM ranks').get()).toEqual({ rank: 23 })
-  old.close()
-  legacy.close()
   const rows = [
     { url, name: 'Example' },
     { url: 'https://other.org/', name: 'Other' }
@@ -84,13 +66,6 @@ try {
   expect(reopened.query('SELECT due FROM feeds').get()).toEqual({ due: 123 })
   expect(reopened.query('SELECT count(*) n FROM jobs').get()).toEqual({ n: 5 })
   reopened.close()
-  const invalid = root + '/invalid'
-  mkdirSync(invalid + '/rss', { recursive: true })
-  const broken = new Database(invalid + '/rss/rss.sqlite', { create: true })
-  broken.run('CREATE TABLE feeds(broken TEXT)')
-  broken.close()
-  expect(() => openRuntime(invalid)).toThrow()
-  expect(existsSync(invalid + '/csbuddy.sqlite')).toBe(false)
   const base = root + '/test'
   const writer = await fixture(base, now)
   const reader = new Database(base + '/csbuddy.sqlite', { readonly: true })
@@ -98,7 +73,10 @@ try {
   reader.run('BEGIN')
   expect(current(reader)).toEqual(initial)
   for (let i = 0; i < 2; i++) {
-    writer.run("UPDATE feeds SET posts=json_set(posts,'$[0].title',?)", ['New ' + i])
+    writer.run(
+      "UPDATE feeds SET posts=json_set(posts,'$[0].title',?) WHERE json_array_length(posts)>0",
+      ['New ' + i]
+    )
     publish(writer)
     expect(current(reader)).toEqual(initial)
     expect(writer.query('SELECT count(*) n FROM publications').get()).toEqual({ n: 2 })
@@ -114,7 +92,7 @@ try {
   reader.close()
   writer.close()
   console.log(
-    'Verified WAL import, retry isolation, heartbeat expiry, read-only snapshots and FTS cleanup.'
+    'Verified runtime persistence, retry isolation, heartbeat expiry, read-only snapshots and FTS cleanup.'
   )
 } finally {
   rmSync(root, { recursive: true, force: true })

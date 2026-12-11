@@ -1,7 +1,5 @@
 import { hackerNews } from './hacker-news'
 import { current } from '../app/rss/publication'
-import { buildSeed } from './build-rss'
-import { readSeed } from './rss-sources'
 import { expect } from 'bun:test'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -15,10 +13,10 @@ const now = Date.now()
 const manifest = () => current(db)
 let db = await fixture(root, now)
 try {
-  const seed = await manifest()
-  expect(seed.count).toBe(100)
-  expect(seed.initial.length).toBe(24)
-  expect(db.query('SELECT count(*) n FROM positions').get()).toEqual({ n: seed.count })
+  const initial = await manifest()
+  expect(initial.count).toBe(100)
+  expect(initial.initial.length).toBe(24)
+  expect(db.query('SELECT count(*) n FROM positions').get()).toEqual({ n: initial.count })
   const ready = db
     .query<{ url: string; posts: string }, []>('SELECT url,posts FROM feeds ORDER BY url LIMIT 1')
     .get()!
@@ -40,7 +38,7 @@ try {
   expect(result.changed).toBe(true)
   publish(db)
   const next = await manifest()
-  expect(next.version).not.toBe(seed.version)
+  expect(next.version).not.toBe(initial.version)
   expect(next.initial.some((item: { title: string }) => item.title === 'Worker update')).toBe(true)
   const gzip = db
     .query<{ gzip: Uint8Array<ArrayBuffer> }, [string]>(
@@ -65,31 +63,21 @@ try {
   expect(JSON.parse(state().posts)).toEqual(latest)
   expect(retryDelay(Error(), 8, now)).toBe(86400000)
   expect(intervalFor([...latest, ...latest], now)).toBe(600000)
-  const pathSeed = root + '/seed.sqlite'
   const rows = db.rows
-  const sample = [rows[0], rows[5], rows[6]]
-  const offline = await buildSeed(pathSeed, sample, 0)
-  expect(offline).toEqual({ sources: 3, mapped: 0, feeds: 0, checked: 0 })
-  const link = 'https://example.org/new-feed'
-  const found = await buildSeed(pathSeed, sample, 2, async (url) =>
-    url === rows[6].url ? undefined : { link, posts: items, validators }
-  )
-  expect(found).toEqual({ sources: 3, mapped: 2, feeds: 1, checked: 3 })
-  const cached = await buildSeed(pathSeed, sample.slice(0, 2), 2, async () => {
-    throw Error('Unexpected rediscovery')
-  })
-  expect(cached).toEqual({ sources: 2, mapped: 2, feeds: 1, checked: 0 })
-  await buildSeed(pathSeed, rows, 0)
-  const rebuilt = readSeed(pathSeed)
-  for (const [url, feed] of hackerNews) expect(rebuilt.links.get(url)).toBe(feed)
-  expect(rebuilt.rows.map((r) => r.url)).toEqual(rows.map((r) => r.url))
+  const pending = db
+    .query('SELECT url,discovery FROM sources WHERE feed IS NULL ORDER BY url')
+    .all()
+  expect(pending.length).toBeGreaterThan(0)
   db.close()
-  db = openStore(root, rebuilt, now)
+  db = openStore(root, rows, now)
+  expect(
+    db.query('SELECT url,discovery FROM sources WHERE feed IS NULL ORDER BY url').all()
+  ).toEqual(pending)
+  for (const [url, feed] of hackerNews)
+    expect(db.query('SELECT feed FROM sources WHERE url=?').get(url)).toEqual({ feed })
   expect(db.query('SELECT feed FROM sources WHERE url=?').get(rows[0].url)).toEqual({
     feed: ready.url
   })
-  expect(db.query('SELECT feed FROM sources WHERE url=?').get(rows[5].url)).toEqual({ feed: link })
-  db.run('UPDATE feeds SET due=? WHERE url=?', [now + 1, link])
   expect(await manifest()).toEqual(next)
   expect(state().failures).toBe(1)
   due()

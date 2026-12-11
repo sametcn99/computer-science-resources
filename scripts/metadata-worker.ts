@@ -1,5 +1,5 @@
 import { openRuntime } from './runtime'
-import { sites } from './metadata-catalog'
+import { sites } from './worker-catalog'
 import { refreshRanks } from './refresh-ranks'
 import { refreshSites } from './refresh-sites'
 import { finish, record, seedJobs, type Job } from './schedule'
@@ -12,6 +12,7 @@ export async function runMetadata() {
   const db = openRuntime()
   try {
     const catalog = seedJobs(db, await sites())
+    if (Bun.argv.includes('--init')) return
     do {
       const start = Date.now()
       const signal = AbortSignal.timeout(30000)

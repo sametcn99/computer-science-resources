@@ -143,12 +143,12 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
     .slice(0, 20)
 }
 
-export async function fetchFeed(href: string, previous?: Validators, signal?: AbortSignal) {
+export async function fetchFeed(href: string, previous?: Validators) {
   const { bytes, url, validators, unchanged } = await download(
     new URL(href),
     'feed',
     3,
-    signal,
+    undefined,
     previous
   )
   return {
@@ -157,12 +157,11 @@ export async function fetchFeed(href: string, previous?: Validators, signal?: Ab
   }
 }
 
-export async function discoverFeed(href: string, single: boolean, signal?: AbortSignal) {
-  const timeout = () => (signal ? AbortSignal.any([signal, AbortSignal.timeout(5500)]) : undefined)
+export async function discoverFeed(href: string, single: boolean) {
   const pinned = hackerNews.get(href)
   if (pinned) {
     try {
-      const { posts, validators } = await fetchFeed(pinned, undefined, timeout())
+      const { posts, validators } = await fetchFeed(pinned)
       if (posts) return { link: pinned, posts, validators }
     } catch {}
     return
@@ -171,7 +170,7 @@ export async function discoverFeed(href: string, single: boolean, signal?: Abort
   page.protocol = 'https:'
   let links: string[] = []
   try {
-    const { url, bytes } = await download(page, false, 3, timeout())
+    const { url, bytes } = await download(page)
     links = discover(new TextDecoder().decode(bytes), url)
   } catch {}
   // Never assign a shared publisher's site-wide feed to individual journals.
@@ -184,9 +183,8 @@ export async function discoverFeed(href: string, single: boolean, signal?: Abort
     }
   }
   for (const link of new Set(links)) {
-    if (signal?.aborted) break
     try {
-      const result = await fetchFeed(link, undefined, timeout())
+      const result = await fetchFeed(link)
       if (result.posts) return { link, posts: result.posts, validators: result.validators }
     } catch {}
   }

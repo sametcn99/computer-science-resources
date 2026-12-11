@@ -30,8 +30,6 @@ services:
     build:
       context: .
       target: worker
-      args:
-        RSS_BUILD_SECONDS: ${RSS_BUILD_SECONDS:-30}
     environment:
       METADATA_CONCURRENCY: ${METADATA_CONCURRENCY:-6}
       RSS_REFRESH_CONCURRENCY: ${RSS_REFRESH_CONCURRENCY:-8}

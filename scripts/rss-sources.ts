@@ -1,36 +1,4 @@
-import { Database } from 'bun:sqlite'
 import type { Source } from '../app/rss/posts'
-
-export const seedPath = '.search/feeds.sqlite'
-export type Seed = { rows: Source[]; links: Map<string, string> }
-
-export async function catalogSources() {
-  const { categories } = await import('../app/catalog-source')
-  return categories
-    .find((c) => c.id === 'articles-research')!
-    .rows.filter((row) => row.url !== 'https://news.ycombinator.com/front')
-    .map(({ url, name, topic }) => ({ url, name, topic }))
-}
-
-export function readSeed(path: string): Seed {
-  const db = new Database(path, { readonly: true })
-  try {
-    const links = new Map<string, string>()
-    const rows = db
-      .query<{ metadata: string; feed: string | null }, []>(
-        'SELECT metadata,feed FROM sources ORDER BY position'
-      )
-      .all()
-      .map(({ metadata, feed }) => {
-        const row: Source = JSON.parse(metadata)
-        if (feed) links.set(row.url, feed)
-        return row
-      })
-    return { rows, links }
-  } finally {
-    db.close()
-  }
-}
 
 export function singleHost(rows: Source[]) {
   const counts = new Map<string, number>()
@@ -49,11 +17,11 @@ export function jobsByHost() {
     group.push(job)
     groups.set(host, group)
   }
-  async function run(concurrency: number, signal?: AbortSignal) {
+  async function run(concurrency: number) {
     const queue = [...groups.values()]
     await Promise.all(
       Array.from({ length: Math.min(queue.length, concurrency) }, async () => {
-        while (queue.length && !signal?.aborted) {
+        while (queue.length) {
           const group = queue.shift()!
           await group.shift()!()
           if (group.length) queue.push(group)

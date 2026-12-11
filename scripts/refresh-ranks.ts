@@ -1,7 +1,7 @@
 import { saveRanks } from '../data/metadata'
 import { openRuntime } from './runtime'
 import type { Database } from 'bun:sqlite'
-import { sites } from './metadata-catalog'
+import { sites } from './worker-catalog'
 export async function refreshRanks(db: Database, signal?: AbortSignal) {
   const hosts = new Set(
     (await sites()).map((row) => new URL(row.url).hostname.replace(/^www\./, ''))
