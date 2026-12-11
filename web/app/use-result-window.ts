@@ -73,6 +73,20 @@ export function useResultWindow({
     }
   })
   useLayoutEffect(() => {
+    // An End jump may still be reconciling newly measured rows when the reader scrolls again.
+    const gestures = ['keydown', 'wheel', 'pointerdown', 'touchstart']
+    function interrupt() {
+      lastVisible.current = null
+      anchor.current = null
+      virtual.cancelScroll()
+    }
+    for (const event of gestures)
+      window.addEventListener(event, interrupt, { capture: true, passive: true })
+    return () => {
+      for (const event of gestures) window.removeEventListener(event, interrupt, true)
+    }
+  }, [virtual])
+  useLayoutEffect(() => {
     const element = container.current!
     if (archive && !width) anchor.current = history.state?.archivePosition
     function trackVisible() {
@@ -134,9 +148,9 @@ export function useResultWindow({
           ))
       )
         return
+      if (!virtual.options.enabled || !virtual.options.count) return
       event.preventDefault()
       // Jump to the final rows so native keyboard scrolling cannot request pages on the way.
-      if (!virtual.options.enabled || !virtual.options.count) return
       virtual.scrollToIndex(virtual.options.count - 1, {
         align: 'end',
         behavior: 'instant',

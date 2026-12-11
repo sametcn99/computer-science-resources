@@ -193,12 +193,40 @@ async function feedWindows() {
     await feed.locator('.source-stack[data-position="239"]').waitFor()
     expect(await feed.locator('.source-stack, .card').count()).toBeLessThan(75)
     await p.setViewportSize({ width: 390, height: 800 })
-    await feed.evaluate((el) =>
-      scrollTo(0, scrollY + el.getBoundingClientRect().top + el.clientHeight / 2)
+    // The viewport changes before ResizeObserver has measured the new column layout.
+    // Calculate the wheel distance from the settled mobile geometry.
+    await feed.evaluate(async (el) => {
+      let previous = ''
+      let stableFrames = 0
+      const deadline = performance.now() + 5000
+      while (stableFrames < 5) {
+        if (performance.now() > deadline) throw Error('Mobile feed layout did not settle')
+        await new Promise(requestAnimationFrame)
+        const geometry = [
+          el.clientWidth,
+          el.clientHeight,
+          el.getBoundingClientRect().top,
+          el.lastElementChild?.getAttribute('data-index')
+        ].join('/')
+        stableFrames = previous === geometry ? stableFrames + 1 : 0
+        previous = geometry
+      }
+    })
+    // Use browser input so the resize anchor yields to the reader's next gesture.
+    await p.mouse.move(195, 400)
+    const toMiddle = await feed.evaluate((el) =>
+      Math.round(el.getBoundingClientRect().top + el.clientHeight / 2)
     )
+    await p.mouse.wheel(0, toMiddle)
+    await p.waitForFunction(() => {
+      const el = document.querySelector('.feed-results')!
+      const progress = -el.getBoundingClientRect().top / el.clientHeight
+      return progress > 0.15 && progress < 0.85
+    })
     await waitForVisibleRows(p, '.feed-results summary, .feed-results .card')
     expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await p.evaluate(() => scrollTo(0, 0))
+    await p.mouse.wheel(0, -(await p.evaluate(() => document.documentElement.scrollHeight)))
+    await p.waitForFunction(() => scrollY === 0)
     await first.waitFor()
     await p.setViewportSize({ width: 1400, height: 800 })
   }
