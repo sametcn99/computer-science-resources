@@ -1,5 +1,6 @@
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
+import { pageSize } from '../app/shared'
 
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 const browser = await chromium.launch()
@@ -56,6 +57,29 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
     ).toBeTruthy()
   }
+  async function jumpToEnd(total: number) {
+    const requested: number[] = []
+    const onRequest = (request: import('playwright').Request) => {
+      const url = new URL(request.url())
+      if (url.pathname === '/collection-search.json')
+        requested.push(Number(url.searchParams.get('page')))
+    }
+    page.on('request', onRequest)
+    try {
+      await page.keyboard.press('End')
+      await page.locator('.card[aria-posinset="' + total + '"]').waitFor()
+      await page.waitForFunction(() => {
+        const footer = document.querySelector('footer')!.getBoundingClientRect()
+        return footer.top < innerHeight && footer.bottom > 0
+      })
+      const lastPage = Math.ceil(total / pageSize)
+      expect(requested, 'End requests only the last pages').toContain(lastPage)
+      expect(requested.filter((n) => n < lastPage - 2 || n > lastPage)).toEqual([])
+      await checkWindow()
+    } finally {
+      page.off('request', onRequest)
+    }
+  }
   async function deepScroll(y: number) {
     await page.evaluate((y) => window.scrollTo(0, y), y)
     await page.waitForFunction(
@@ -88,6 +112,11 @@ try {
   await first.waitFor()
   expect(await page.locator('.pagination').count()).toBe(0)
   expect(await first.locator('.bookmark').getAttribute('aria-pressed')).toBe('true')
+  // End must skip the middle of the catalog even while the switch retains focus.
+  expect(await mode.evaluate((el) => el === document.activeElement)).toBeTruthy()
+  await jumpToEnd(Number(await first.getAttribute('aria-setsize')))
+  await page.getByRole('button', { name: 'Back to filters' }).click()
+  await first.waitFor()
   await page.reload()
   await first.waitFor()
   expect(await mode.getAttribute('aria-checked')).toBe('true')
@@ -150,12 +179,7 @@ try {
       stable = scrollY === y ? stable + 1 : 0
     }
   })
-  await page.keyboard.press('End')
-  await page.locator('.card[aria-posinset="' + total + '"]').waitFor()
-  await page.waitForFunction(
-    () => document.querySelector('footer')!.getBoundingClientRect().top < innerHeight
-  )
-  await checkWindow()
+  await jumpToEnd(total)
   await page.getByRole('button', { name: 'Back to filters' }).click()
   await first.waitFor()
   expect(await mode.evaluate((el) => el === document.activeElement)).toBeTruthy()

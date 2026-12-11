@@ -69,16 +69,33 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
       )
     }
     function reachFooter(event: KeyboardEvent) {
-      if (!width || event.key !== 'End' || event.defaultPrevented) return
+      if (
+        !width ||
+        event.key !== 'End' ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey
+      )
+        return
       const target = event.target
-      const fromList = target instanceof Node && element.contains(target)
-      if (!fromList && target !== document.body) return
+      if (
+        (target instanceof HTMLElement && target.isContentEditable) ||
+        (target instanceof Element &&
+          target.closest(
+            'input, textarea, select, [role="textbox"], [role="combobox"], [role="listbox"], [role="menu"], [role="tablist"]'
+          ))
+      )
+        return
       event.preventDefault()
-      // Measure the final rows before scrolling to the document's actual end.
+      // Jump to the final rows so native keyboard scrolling cannot request pages on the way.
       virtual.scrollToIndex(virtual.options.count - 1, {
         align: 'end',
+        behavior: 'instant',
         onSettled(reached) {
-          if (reached) window.scrollTo(0, document.documentElement.scrollHeight)
+          if (reached)
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })
         }
       })
     }
