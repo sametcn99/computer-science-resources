@@ -40,7 +40,10 @@ const documents = {
         'service-desc': [
           { href: origin + '/openapi.json', type: 'application/vnd.oai.openapi+json' }
         ],
-        'service-doc': [{ href: origin + '/llms.txt', type: 'text/plain' }]
+        'service-doc': [
+          { href: origin + '/api-reference', type: 'text/html' },
+          { href: origin + '/llms.txt', type: 'text/plain' }
+        ]
       }
     ]
   },

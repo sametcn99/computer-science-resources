@@ -143,7 +143,10 @@ export default function Footer() {
           </a>
           <a href={repo + '/blob/main/LICENSE'}>AGPL 3.0</a>
           <a href="/sitemap.xml">Sitemap</a>
-          <a href="/llms.txt">AI agent guide</a>
+          <a href="/about">About CSBuddy</a>
+          <a href="/agents">AI agent guide</a>
+          <a href="/api-reference">API reference</a>
+          <a href="/llms.txt">Markdown index</a>
           <a className="footer-top gap-[8px] ml-auto" href="#top">
             Back to top <ArrowUp aria-hidden="true" />
           </a>

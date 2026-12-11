@@ -11,14 +11,13 @@ export CSBUDDY_STORAGE CSBUDDY_RESOURCE_ROOT
 
 case "${1:-}" in
   dev|build)
-    bun web/scripts/prepare-tailwind.ts
-    bun node_modules/.bin/tailwindcss --input web/.tailwind/input.css --output web/.tailwind/csbuddy-tailwind.css
+    bun node_modules/.bin/tailwindcss --input web/tailwind.css --output web/.tailwind/csbuddy-tailwind.css
     ;;
 esac
 
 case "${1:-}" in
   dev)
-    bun node_modules/.bin/tailwindcss --input web/.tailwind/input.css --output web/.tailwind/csbuddy-tailwind.css --watch=always &
+    bun node_modules/.bin/tailwindcss --input web/tailwind.css --output web/.tailwind/csbuddy-tailwind.css --watch=always &
     tailwind_pid=$!
     cd web
     bun --bun ../node_modules/next/dist/bin/next "$@" &

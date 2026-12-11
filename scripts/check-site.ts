@@ -79,6 +79,13 @@ for (const row of searchIndex.filter((r) => r.canonicalSlug)) {
 }
 async function checkPage(url: URL) {
   const html = await get(url.pathname)
+  if (url.pathname === '/api-reference') {
+    expect(html).toContain('<title>CSBuddy Search API Reference</title>')
+    expect(html).toContain('src="/api-reference/scalar.js"')
+    expect(html).toContain('/openapi.json')
+    expect(html).not.toContain('id="archive-footer"')
+    return
+  }
   const head = html.split('</head>')[0]
   function meta(key: string) {
     const tags = [
@@ -118,6 +125,12 @@ async function checkPage(url: URL) {
     const crumbs = schema.breadcrumb.itemListElement
     expect(crumbs.at(-1)?.item, url.pathname).toBe(target)
     for (const [i, crumb] of crumbs.entries()) expect(crumb.position).toBe(i + 1)
+  }
+  if (url.pathname === '/about') {
+    expect(schema['@type']).toBe('AboutPage')
+    for (const category of categories)
+      expect(html).toContain('href="/resources/' + category.id + '"')
+    return
   }
   if (url.pathname === '/agents') {
     for (const tool of ['browse_collection', 'search_rss_posts', 'search_resources'])
@@ -178,7 +191,14 @@ async function checkPage(url: URL) {
     expect(schema.mainEntity.description, url.pathname).toBe(
       summaries.get(schema.mainEntity.url) ?? ''
     )
-    const outbound = html.match(/<a class="add" href="([^"]+)" target="_blank" rel="noopener"/)?.[1]
+    let outbound: string | undefined
+    new HTMLRewriter()
+      .on('a.add[target="_blank"][rel~="noopener"]', {
+        element(link) {
+          outbound = link.getAttribute('href') ?? undefined
+        }
+      })
+      .transform(html)
     checkReferral(outbound, schema.mainEntity.url, url.hostname)
     expect(links).toStrictEqual(schema.relatedLink)
     expect(links.length <= 6 && !links.includes(url.href), url.pathname).toBeTruthy()
@@ -212,14 +232,27 @@ await Promise.all(
 )
 async function checkPicks(path: string, resources: Set<string>) {
   const html = await get(path)
-  const picks = Array.from(
-    html.matchAll(/<a\b(?=[^>]*\bclass="pick-link")(?=[^>]*\bhref="([^"]+)")/g),
-    (m) => details.get(urls[0].origin + m[1])
-  )
-  if (picks.length) {
-    const invitation = html.indexOf('class="sponsor-card" href="/sponsor#resources-spot"')
-    expect(invitation >= 0 && invitation < html.indexOf('class="spotlight"'), path).toBeTruthy()
-  }
+  const picks: (string | undefined)[] = []
+  let foundSpotlight = false
+  let sponsorBeforeSpotlight = false
+  new HTMLRewriter()
+    .on('a.sponsor-card[href="/sponsor#resources-spot"]', {
+      element() {
+        sponsorBeforeSpotlight ||= !foundSpotlight
+      }
+    })
+    .on('.spotlight', {
+      element() {
+        foundSpotlight = true
+      }
+    })
+    .on('.spotlight a.pick-link', {
+      element(link) {
+        picks.push(details.get(urls[0].origin + link.getAttribute('href')))
+      }
+    })
+    .transform(html)
+  if (picks.length) expect(sponsorBeforeSpotlight, path).toBeTruthy()
   expect(picks.length <= 5, path).toBeTruthy()
   for (const pick of picks)
     expect(pick && resources.has(pick), path + ' contains unrelated pick ' + pick).toBeTruthy()
@@ -227,26 +260,46 @@ async function checkPicks(path: string, resources: Set<string>) {
   return picks.length
 }
 const home = await get('/')
-const header = home.match(/<header>(.*?)<\/header>/s)?.[1]
-if (!header) throw new Error('Missing navigation header')
-expect(header.includes('template=resource.yml'), 'Missing navigation suggestion link').toBeTruthy()
+const footerLinks = new Set<string>()
+const sidebarLinks = new Set<string>()
+let hasSuggestion = false
+let hasGitHubShortcut = false
+new HTMLRewriter()
+  .on('header a[href]', {
+    element(link) {
+      if (link.getAttribute('href')?.includes('template=resource.yml')) hasSuggestion = true
+    }
+  })
+  .on('header a[aria-label="GitHub repository"]', {
+    element() {
+      hasGitHubShortcut = true
+    }
+  })
+  .on('footer#archive-footer[tabindex="-1"] a[href]', {
+    element(link) {
+      footerLinks.add(link.getAttribute('href')!)
+    }
+  })
+  .on('aside a[href]', {
+    element(link) {
+      sidebarLinks.add(link.getAttribute('href')!)
+    }
+  })
+  .transform(home)
+expect(hasSuggestion, 'Missing navigation suggestion link').toBeTruthy()
+expect(hasGitHubShortcut, 'Unexpected navigation GitHub link').toBeFalse()
 expect(
-  !header.includes('aria-label="GitHub repository"'),
-  'Unexpected navigation GitHub link'
+  footerLinks.has(
+    'https://github.com/sametcn99/computer-science-resources/blob/main/docs/catalog-analytics.md'
+  )
 ).toBeTruthy()
-const footer = home.match(/<footer id="archive-footer" tabindex="-1">(.*?)<\/footer>/s)?.[1]
-if (!footer) throw new Error('Missing server-rendered footer')
-expect(footer).toContain(
-  'href="https://github.com/sametcn99/computer-science-resources/blob/main/docs/catalog-analytics.md"'
-)
 for (const category of categories)
-  expect(footer.includes('href="/resources/' + category.id + '"'), category.id).toBeTruthy()
-for (const [, href] of footer.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
+  expect(footerLinks.has('/resources/' + category.id), category.id).toBeTruthy()
+for (const href of footerLinks) {
+  if (!href.startsWith('/')) continue
   if (href === '/sitemap.xml' || href === '/llms.txt') await get(href)
   else expect(sitemapUrls.has(new URL(href, urls[0]).href), href).toBeTruthy()
 }
-const sidebar = home.match(/<aside>(.*?)<\/aside>/s)?.[1]
-if (!sidebar) throw new Error('Missing resource navigation')
 const expected = new Set<string>()
 await get('/resources/')
 for (const category of categories) {
@@ -256,10 +309,7 @@ for (const category of categories) {
   )
   await checkPicks(path, categoryResources)
   for (const topic of category.subcategories) {
-    expect(
-      sidebar.includes('href="' + path + topic.id + '"'),
-      'Missing sidebar link for ' + topic.id
-    ).toBeTruthy()
+    expect(sidebarLinks.has(path + topic.id), 'Missing sidebar link for ' + topic.id).toBeTruthy()
     for (const r of topic.resources) expected.add(r.url)
     await checkPicks(path + topic.id, new Set(topic.resources.map((r) => r.url)))
     for (const price of ['free', 'freemium', 'paid']) {

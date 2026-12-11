@@ -300,8 +300,9 @@ export function Shell({
   total,
   rssCount,
   searchForm,
+  fullWidth = false,
   children
-}: Navigation & { searchForm?: React.ReactNode; children: React.ReactNode }) {
+}: Navigation & { fullWidth?: boolean; searchForm?: React.ReactNode; children: React.ReactNode }) {
   const [drawer, setDrawer] = useState(false)
 
   useEffect(() => {
@@ -329,7 +330,7 @@ export function Shell({
         >
           <Dialog.Root open={drawer} onOpenChange={setDrawer}>
             <Dialog.Trigger
-              className="mobile hidden max-950:flex max-950:w-[36px] max-950:h-[40px] max-950:[&_svg]:size-[22px] max-700:ml-[-7px]"
+              className={`mobile ${fullWidth ? 'flex ml-4' : 'hidden'} max-950:flex max-950:w-[36px] max-950:h-[40px] max-950:[&_svg]:size-[22px] max-700:ml-[-7px]`}
               aria-label="Open navigation"
             >
               <Menu />
@@ -416,9 +417,12 @@ export function Shell({
           </div>
         </div>
       </header>
-      <div className="shell max-w-[1640px] m-auto grid grid-cols-[var(--side)_minmax(0,1fr)] min-h-[calc(100dvh-var(--header-height))] max-950:block">
-        <aside
-          className="[aside:where(&)]:[border-right:1px_solid_var(--line)] [aside:where(&)_nav]:p-[33px_17px] [aside:where(&)>nav]:sticky
+      {fullWidth ? (
+        <PageContent className="p-0!">{children}</PageContent>
+      ) : (
+        <div className="shell max-w-[1640px] m-auto grid grid-cols-[var(--side)_minmax(0,1fr)] min-h-[calc(100dvh-var(--header-height))] max-950:block">
+          <aside
+            className="[aside:where(&)]:[border-right:1px_solid_var(--line)] [aside:where(&)_nav]:p-[33px_17px] [aside:where(&)>nav]:sticky
             [aside:where(&)>nav]:top-(--header-height) [aside:where(&)>nav]:max-h-[calc(100dvh-var(--header-height))]
             [aside:where(&)>nav]:overflow-y-auto [aside:where(&)>nav]:scrollbar-none [aside:where(&)_h2]:text-[11px]
             [aside:where(&)_h2]:uppercase [aside:where(&)_h2]:font-[620] [aside:where(&)_h2]:text-(--soft)
@@ -434,11 +438,12 @@ export function Shell({
             [aside:where(&)_a+h2]:mt-[27px] [aside:where(&)_a+h2]:pt-[25px]
             [aside:where(&)_a+h2]:[border-top:1px_solid_var(--line)] max-1200:[aside:where(&)_nav]:px-[10px]
             max-950:[aside:where(&)]:hidden"
-        >
-          <Sidebar collection={c} sections={sections} total={total} rssCount={rssCount} />
-        </aside>
-        <PageContent>{children}</PageContent>
-      </div>
+          >
+            <Sidebar collection={c} sections={sections} total={total} rssCount={rssCount} />
+          </aside>
+          <PageContent>{children}</PageContent>
+        </div>
+      )}
     </>
   )
 }

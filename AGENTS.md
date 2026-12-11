@@ -28,7 +28,7 @@ Keep the project documentation current in every change. Review `docs/`, `README.
 
 ## Web styling
 
-Use Tailwind utility classes in the relevant React component's `className`. Keep complete class names in source, including responsive and state variants. Use static maps for conditional styles. Do not add or edit project-owned CSS files. The web build generates its Tailwind entry automatically.
+Use Tailwind utility classes in the relevant React component's `className`. Keep complete class names in source, including responsive and state variants. Use static maps for conditional styles. Use the shared `web/tailwind.css` entry for Tailwind configuration, theme tokens and animation keyframes.
 
 ## Before committing or pushing
 

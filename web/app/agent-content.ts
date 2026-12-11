@@ -42,6 +42,7 @@ export function indexText() {
     [
       `- [Full resource list](${origin}/llms-full.txt)`,
       `- [Search](${origin}/.well-known/search?q=sql): GET with a URL-encoded q parameter (1–${maxQuery} characters). Returns up to 20 results. Use the full list for exhaustive queries.`,
+      `- [Interactive API reference](${origin}/api-reference)`,
       `- [OpenAPI](${origin}/openapi.json)`,
       `- [MCP server card](${origin}/.well-known/mcp/server-card.json): POST to ${origin}/mcp via Streamable HTTP.`,
       `- [A2A Agent Card](${origin}/.well-known/agent-card.json)`,

@@ -26,7 +26,7 @@
       "semicolons": "asNeeded"
     }
   },
-  "css": { "formatter": { "quoteStyle": "single" } },
+  "css": { "parser": { "tailwindDirectives": true }, "formatter": { "quoteStyle": "single" } },
   "yaml": { "formatter": { "quoteStyle": "single", "bracketSpacing": false } },
   "markdown": {
     "parser": { "frontmatter": true },

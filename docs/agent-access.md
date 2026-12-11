@@ -15,6 +15,7 @@ The card copies text locally. You choose where to paste it. The link points to t
 | `/llms.txt` | Category links, counts and search instructions |
 | `/llms-full.txt` | All distinct URLs with short descriptions, pricing, topics and detail links |
 | `/.well-known/search?q=free%20sql` | Up to 20 ranked results in Markdown |
+| [Scalar API reference](https://csbuddy.dev/api-reference) | Inspect parameters and code examples and send a catalog search from the browser. |
 | `/.well-known/api-catalog` and `/openapi.json` | Search endpoint discovery and specification |
 | `/.well-known/mcp/server-card.json` | MCP connection details |
 | `/.well-known/agent-card.json` | A2A Agent Card with service details and search skill |

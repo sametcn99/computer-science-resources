@@ -1,6 +1,6 @@
 # CSBuddy
 
-[Browse the archive](https://csbuddy.dev/) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) · [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml)
+[Browse the archive](https://csbuddy.dev/) · [About CSBuddy](https://csbuddy.dev/about) · [API reference](https://csbuddy.dev/api-reference) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) · [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml)
 
 CSBuddy is a community-maintained archive of computer science courses, coding exercises, labs, interview practice, projects and [written articles and research](https://csbuddy.dev/resources/articles-research). Each resource has a page with a summary, pricing, topics and related resources.
 

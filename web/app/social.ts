@@ -75,6 +75,14 @@ register('/rss', {
   footer: siteName,
   badge: 'Latest posts'
 })
+register('/about', {
+  title: 'About CSBuddy',
+  label: 'Inside the archive',
+  description:
+    'Explore the subject index, learn how resources are cataloged and contribute a link.',
+  footer: siteName,
+  badge: 'Open source'
+})
 register('/agents', {
   title: 'Use CSBuddy with AI agents',
   label: 'Agent guide',

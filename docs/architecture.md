@@ -89,7 +89,7 @@ Compiled build files stay out of Git. The analytics report is tracked in Git. Bu
 
 ## Web application and navigation
 
-React components use Tailwind utility classes. Both `bun run dev` and the web production build compile Tailwind into `web/.tailwind/` before Next.js starts. The dev command watches component sources and updates the generated stylesheet.
+React components use Tailwind utility classes. Both `bun run dev` and the web production build compile the shared entry at [web/tailwind.css](../web/tailwind.css) into `web/.tailwind/` before Next.js starts. The dev command watches component sources and updates the generated stylesheet.
 
 | Route | Purpose and rendering |
 | --- | --- |
@@ -97,6 +97,8 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/resource/[slug]` | Editorial summary, price, topic memberships, publisher link and similar resources. The interactive preview reads runtime enrichment when available. |
 | `/saved` | Resource bookmarks from the current browser. A static shell loads the browser's selection after hydration. |
 | `/rss` | Dynamically renders the latest available publication and its first 24 articles. The reader handles article search, filters, views and later pages. |
+| `/api-reference` | Standalone Scalar HTML and a self-hosted renderer for the public search API. Loads the published OpenAPI document and sends requests to the current deployment. |
+| `/about` | Project background, catalog counts, subject index and contribution links. |
 | `/sponsor` | Sponsorship options, example placements, GitHub Sponsors and contact details. Static HTML. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |
 | `/og/[id]` | On-demand Open Graph and Twitter PNG rendering for known content hashes. |
@@ -228,7 +230,7 @@ CSBuddy has no account database. Resource bookmarks and RSS read history stay in
 
 ## Agent and crawler interfaces
 
-The public `/agents` guide documents connection options, browser tools, prompts and workflows. Both agent dialogs link to their corresponding guide section.
+The public `/agents` guide documents connection options, browser tools, prompts and workflows. Both agent dialogs link to their corresponding guide section. The guide, sponsorship and about pages serve WebP covers in their initial HTML. Cover entrance animations respect reduced-motion preferences.
 
 All catalog representations use the same editorial source and search index. [The request proxy](../web/proxy.ts) serves Markdown for matching archive and resource routes when the client prefers `text/markdown`. HTML and Markdown share the same collection and detail identities. The site advertises discovery links and exposes these surfaces.
 

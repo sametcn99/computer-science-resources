@@ -9,7 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map(([path]) => ({ url: origin + path }))
   return collections.concat(
     { url: origin + '/rss' },
+    { url: origin + '/about' },
     { url: origin + '/agents' },
+    { url: origin + '/api-reference' },
     { url: origin + sponsorPath },
     all.filter((row) => !row.canonicalSlug).map((row) => ({ url: origin + resourcePath(row) }))
   )

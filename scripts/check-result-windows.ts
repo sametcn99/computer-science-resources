@@ -27,6 +27,30 @@ async function waitForVisibleRows(page: Page, selector: string) {
   }, selector)
 }
 
+async function standaloneApiReference() {
+  const p = await page()
+  await p.goto('/agents')
+  await p.getByRole('link', { name: 'Interactive API reference', exact: true }).click()
+  await p.waitForURL('**/api-reference')
+  await p.getByRole('heading', { name: 'CSBuddy Search', exact: true }).waitFor()
+  expect(await p.locator('iframe, #archive-footer').count()).toBe(0)
+  await p
+    .getByRole('button', { name: /test request/i })
+    .first()
+    .click()
+  const [response] = await Promise.all([
+    p.waitForResponse(new URL('/.well-known/search?q=SQL', baseURL).href),
+    p
+      .getByRole('button', { name: /^send( |$)/i })
+      .first()
+      .click()
+  ])
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toContain('text/markdown')
+  expect(await response.text()).toContain('Search results for: "SQL"')
+  await p.close()
+}
+
 async function agentHelp() {
   const p = await page()
   await p.context().grantPermissions(['clipboard-read', 'clipboard-write'])
@@ -404,9 +428,11 @@ try {
   }
   await sponsor.click()
   await grouped.waitForURL('**/sponsor#rss-spot')
-  await grouped.getByRole('heading', { name: 'Sponsor CSBuddy' }).waitFor()
+  await grouped.locator('#rss-spot').getByRole('heading', { name: 'RSS Feed card' }).waitFor()
   expect(
-    await grouped.getByRole('link', { name: 'Email about a spot' }).getAttribute('href')
+    await grouped
+      .getByRole('link', { name: 'sametcn99@gmail.com', exact: true })
+      .getAttribute('href')
   ).toContain('mailto:sametcn99@gmail.com?subject=CSBuddy%20sponsorship')
   await grouped.goto('/')
   await grouped.locator('.sponsor-card').click()
@@ -424,6 +450,7 @@ try {
   )
   await grouped.close()
   await agentHelp()
+  await standaloneApiReference()
   await delayedKeyboardPage()
   await filteredPagination()
   await archiveWindows()
