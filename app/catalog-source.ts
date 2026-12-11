@@ -1,10 +1,6 @@
-import { readMetadata } from '../data/metadata'
 import { readCatalog } from '../data/catalog'
 import { popularPicks } from './popular'
 import { pagePath, pageSize, prices, type Entry, type Price, type Section } from './shared'
-
-const { icons, pages: previews, ranks } = readMetadata()
-export { previews }
 
 // Keep the first listing for a URL within each independent collection.
 function unique(rows: Entry[]) {
@@ -59,7 +55,6 @@ export const categories = catalog.map((c) => {
         url: r.url,
         description: r.description,
         price: r.price,
-        icon: icons[new URL(r.url).hostname],
         slug: slugFor(r.url),
         canonicalSlug: canonicalSlug(r.url),
         category: c.id,
@@ -132,7 +127,7 @@ export type Collection = {
 export const pages = new Map<string, { collection: Collection; page: number; canonical: string }>()
 function add(collection: Collection) {
   if (!collection.saved && !collection.price) {
-    collection.picks = popularPicks(collection.rows, ranks, collection.base === '/')
+    collection.picks = popularPicks(collection.rows, {}, collection.base === '/')
   }
   const count = collection.saved ? 1 : Math.max(1, Math.ceil(collection.rows.length / pageSize))
   // A category with one topic exposes the same list at both legacy paths.

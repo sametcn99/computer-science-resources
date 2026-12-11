@@ -2,7 +2,6 @@ import { sites } from './metadata-catalog'
 import { domain, download, parseHead, optimizeIcon, fallbackIcon } from './site-preview'
 import { brands } from '../app/brands'
 import { openMetadata } from '../data/metadata'
-import { exportIcons } from './export-icons'
 
 export async function refreshSites(signal?: AbortSignal, concurrency = 12) {
   const rows = await sites()
@@ -159,7 +158,4 @@ export async function refreshSites(signal?: AbortSignal, concurrency = 12) {
     db.close()
   }
 }
-if (import.meta.main) {
-  await refreshSites()
-  exportIcons()
-}
+if (import.meta.main) await refreshSites()

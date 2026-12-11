@@ -45,10 +45,6 @@ export default {
       {
         source: '/:asset([a-z0-9-]+\\.(?:png|svg|ico))',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }]
-      },
-      {
-        source: '/favicons/:id.webp',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
       }
     ]
   },

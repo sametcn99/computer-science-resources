@@ -74,11 +74,9 @@ async function logo(card: SocialCard) {
   if (paths) return svg(96, 96, paths, '0 0 24 24')
   const icons = liveMetadata()?.icons
   const id = icons?.[card.host] ?? icons?.['www.' + card.host]
-  if (id || card.icon) {
+  if (id) {
     try {
-      const icon = sharp(
-        id ? publicMetadata + '/icons/' + id + '.webp' : `public/favicons/${card.icon}.webp`
-      )
+      const icon = sharp(publicMetadata + '/icons/' + id + '.webp')
       // Give dark, transparent marks a light surface without washing out white logos.
       const pixels = await icon.clone().ensureAlpha().raw().toBuffer()
       let brightness = 0,
@@ -268,7 +266,7 @@ export async function renderCard(card: SocialCard) {
               src={image}
               width={80}
               height={80}
-              style={{ borderRadius: card.icon ? 12 : 0 }}
+              style={{ borderRadius: image.startsWith('data:image/png') ? 12 : 0 }}
             />
           ) : (
             <svg

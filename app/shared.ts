@@ -12,7 +12,6 @@ export type Entry = {
   url: string
   slug: string
   canonicalSlug?: string
-  icon?: string
   description: string
   price: string
   category: string

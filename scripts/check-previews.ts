@@ -1,7 +1,7 @@
-import { mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { publishMetadata } from './metadata-worker'
-import { openMetadata, readMetadata, saveRanks } from '../data/metadata'
+import { metadataPath, openMetadata, readMetadata, saveRanks } from '../data/metadata'
 import { expect } from 'bun:test'
 import sharp from 'sharp'
 import { download, fallbackIcon, optimizeIcon, parseHead, publicAddress } from './site-preview'
@@ -102,19 +102,22 @@ try {
   rmSync(root, { recursive: true, force: true })
 }
 
-const snapshot = readMetadata()
-const ids = new Set(Object.values(snapshot.icons))
-for (const id of ids) {
-  expect(id).toMatch(/^[0-9a-f]{20}$/)
-  const bytes = await Bun.file(
-    new URL('../public/favicons/' + id + '.webp', import.meta.url)
-  ).bytes()
-  expect(Bun.SHA256.hash(bytes, 'hex').slice(0, 20)).toBe(id)
-  const { width, height, format } = await sharp(bytes).metadata()
-  expect([width, height, format]).toStrictEqual([64, 64, 'webp'])
+let count = 0
+if (existsSync(metadataPath)) {
+  const db = openMetadata()
+  try {
+    expect(db.query('PRAGMA foreign_key_check').get()).toBeNull()
+    const images = db
+      .query<{ id: string; webp: Uint8Array }, []>('SELECT id,webp FROM images')
+      .all()
+    for (const { id, webp } of images) {
+      expect(Bun.SHA256.hash(webp, 'hex').slice(0, 20)).toBe(id)
+      const { width, height, format } = await sharp(webp).metadata()
+      expect([width, height, format]).toStrictEqual([64, 64, 'webp'])
+    }
+    count = images.length
+  } finally {
+    db.close()
+  }
 }
-console.log(
-  'Verified preview parsing, destination checks and',
-  ids.size,
-  'optimized favicon files.'
-)
+console.log('Verified preview parsing, publication and', count, 'cached icons.')

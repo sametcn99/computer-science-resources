@@ -10,7 +10,6 @@ export type SocialCard = {
   footer: string
   badge: string
   host?: string
-  icon?: string
   saved?: boolean
 }
 
@@ -85,8 +84,7 @@ for (const row of all) {
     category: row.category,
     host,
     footer: host,
-    badge: priceLabels[row.price as keyof typeof priceLabels],
-    icon: row.icon
+    badge: priceLabels[row.price as keyof typeof priceLabels]
   })
 }
 

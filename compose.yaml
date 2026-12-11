@@ -27,6 +27,7 @@ services:
       retries: 3
       start_period: 10s
   worker:
+    init: true
     build:
       context: .
       target: worker
@@ -34,11 +35,9 @@ services:
         RSS_BUILD_SECONDS: ${RSS_BUILD_SECONDS:-30}
     environment:
       METADATA_CONCURRENCY: ${METADATA_CONCURRENCY:-6}
-      RSS_LEGACY_DIR: /legacy
       RSS_REFRESH_CONCURRENCY: ${RSS_REFRESH_CONCURRENCY:-8}
     volumes:
       - storage:/storage
-      - rss-data:/legacy:ro
     restart: unless-stopped
     healthcheck:
       test:
@@ -55,4 +54,3 @@ services:
 
 volumes:
   storage:
-  rss-data:

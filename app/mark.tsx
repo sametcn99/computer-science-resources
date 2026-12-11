@@ -6,18 +6,17 @@ import type { Entry } from './shared'
 
 const shades = ['#77d7ca', '#ffbb78', '#a1baff', '#cea4ff', '#f99db3']
 
-export function Mark({ row }: { row: Pick<Entry, 'name' | 'url' | 'icon'> }) {
+export function Mark({ row }: { row: Pick<Entry, 'name' | 'url'> }) {
   const [failed, setFailed] = useState<string>()
-  const brand = new URL(row.url).hostname.replace(/^www\./, '').split('.')[0]
+  const host = new URL(row.url).hostname
+  const brand = host.replace(/^www\./, '').split('.')[0]
   if (brands.has(brand))
     return (
       <svg aria-hidden="true" className="brand">
         <use href={'/brands.svg#' + brand} />
       </svg>
     )
-  const src = row.icon
-    ? '/favicons/' + row.icon + '.webp'
-    : '/site-icon/' + new URL(row.url).hostname
+  const src = '/site-icon/' + host
   if (src !== failed)
     return (
       <img

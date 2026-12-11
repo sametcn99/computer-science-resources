@@ -43,7 +43,6 @@ expect(
   searchIndex.every((row) => !('summary' in row)),
   'Search index includes full summaries'
 ).toBeTruthy()
-const iconsByUrl = new Map(searchIndex.map((row) => [row.url, row.icon]))
 const titles = new Set()
 const descriptions = new Set()
 const listed = new Set()
@@ -167,8 +166,11 @@ async function checkPage(url: URL) {
     checkReferral(outbound, schema.mainEntity.url, url.hostname)
     expect(links).toStrictEqual(schema.relatedLink)
     expect(links.length <= 6 && !links.includes(url.href), url.pathname).toBeTruthy()
-    const icon = iconsByUrl.get(schema.mainEntity.url)
-    if (icon) expect(html.includes('src="/favicons/' + icon + '.webp"'), url.pathname).toBeTruthy()
+    const hostname = new URL(schema.mainEntity.url).hostname
+    expect(
+      html.includes('src="/site-icon/' + hostname + '"') || html.includes('/brands.svg#'),
+      url.pathname
+    ).toBeTruthy()
     details.set(url.href, schema.mainEntity.url)
     related.set(url.href, links)
     return

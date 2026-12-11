@@ -3,7 +3,7 @@ import { metadataFor, resourceCopy, schemaPage } from '../../seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ChevronRight, Globe, ArrowRight } from 'lucide-react'
-import { all, sections, previews } from '../../catalog'
+import { all, sections } from '../../catalog'
 import { resources, similarResources } from '../../recommendations'
 import { resourcePath, canonicalResourcePath, origin } from '../../shared'
 import { Mark } from '../../mark'
@@ -98,7 +98,7 @@ export default async function Detail(props: Props) {
           <DetailActions row={row} />
         </div>
         <p>{summary}</p>
-        <SourcePreview key={row.slug} row={row} initial={previews[row.url] ?? null} />
+        <SourcePreview key={row.slug} row={row} />
         <nav className="topics" aria-label="Topics">
           {topics.map((t) => (
             <SiteLink href={t.path} key={t.path}>

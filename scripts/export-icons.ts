@@ -7,9 +7,9 @@ import {
   renameSync,
   statSync
 } from 'node:fs'
-import { metadataPath, openMetadata } from '../data/metadata'
+import { openMetadata } from '../data/metadata'
 
-export function exportIcons(path = metadataPath, dir = 'public/favicons', retainMs = 0) {
+export function exportIcons(path: string, dir: string, retainMs: number) {
   if (!existsSync(path)) return
   const db = openMetadata(path)
   try {
@@ -28,7 +28,7 @@ export function exportIcons(path = metadataPath, dir = 'public/favicons', retain
     }
     for (const file of obsolete) {
       const path = dir + '/' + file
-      if (!retainMs || Date.now() - statSync(path).mtimeMs > retainMs) unlinkSync(path)
+      if (Date.now() - statSync(path).mtimeMs > retainMs) unlinkSync(path)
     }
   } finally {
     db.close()

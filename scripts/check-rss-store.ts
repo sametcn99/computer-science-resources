@@ -1,5 +1,3 @@
-import { migrateRSS } from './migrate-rss'
-import { Database } from 'bun:sqlite'
 import { buildSeed } from './build-rss'
 import { readSeed } from './rss-sources'
 import { expect } from 'bun:test'
@@ -16,17 +14,6 @@ const now = Date.now()
 const manifest = () => Bun.file(dir + '/current.json').json()
 let db = await fixture(root, now)
 try {
-  // Copy an uncheckpointed WAL and prove a second startup leaves the target intact.
-  const migrated = root + '/destination'
-  migrateRSS(root, migrated)
-  const copy = new Database(migrated + '/rss.sqlite')
-  expect(copy.query('SELECT sum(json_array_length(posts)) n FROM feeds').get()).toEqual({ n: 100 })
-  copy.run('UPDATE feeds SET failures=4')
-  copy.close()
-  migrateRSS(root, migrated)
-  const reopened = new Database(migrated + '/rss.sqlite', { readonly: true })
-  expect(reopened.query('SELECT min(failures) n FROM feeds').get()).toEqual({ n: 4 })
-  reopened.close()
   const seed = await manifest()
   expect(seed.count).toBe(100)
   expect(seed.initial.length).toBe(24)

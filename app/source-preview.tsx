@@ -5,8 +5,8 @@ import type { Preview } from '../data/metadata'
 import type { Entry } from './shared'
 import { getJson } from './load-resource-rows'
 
-export function SourcePreview({ row, initial }: { row: Entry; initial: Preview }) {
-  const [preview, setPreview] = useState(initial)
+export function SourcePreview({ row }: { row: Entry }) {
+  const [preview, setPreview] = useState<Preview>(null)
   useEffect(() => {
     const controller = new AbortController()
     getJson<Preview>('/preview.json?slug=' + encodeURIComponent(row.slug), controller.signal)

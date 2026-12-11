@@ -36,20 +36,20 @@ The server-rendered [footer](../app/footer.tsx) links to every category. For cat
 
 ## Site previews and icons
 
-The editable catalog lives in `data/resources`. Run `bun run build:metadata` to populate the local SQLite database at `.cache/metadata.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_METADATA_DB` to use a different database. Only use a trusted local cache. A fresh checkout works offline with editorial descriptions, catalog order, bundled brand marks and initials.
+The editable catalog lives in `data/resources`. Run `bun run worker` to populate the local SQLite database at `.cache/metadata.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_METADATA_DB` to use a different database. Only use a trusted local cache. A fresh checkout works offline with editorial descriptions, catalog order, bundled brand marks and initials.
 
-[Site discovery](../scripts/refresh-sites.ts) visits new URLs first, retries older entries after 30 days and keeps previous previews on network errors. It tries publisher icons and then a Google favicon lookup using only the public hostname. The compiler exports the 64 × 64 WebP files to `public/favicons/` under content hashes. Readers load them locally. [Tranco refresh](../scripts/refresh-ranks.ts) checks for a new list daily when the metadata step runs and replaces ranks only after reading a complete list.
+[Site discovery](../scripts/refresh-sites.ts) visits new URLs first, retries older entries after 30 days and keeps previous previews on network errors. It tries publisher icons and then a Google favicon lookup using only the public hostname. The worker exports 64 × 64 WebP files under content hashes in its public metadata directory. Readers load them locally. [Tranco refresh](../scripts/refresh-ranks.ts) checks for a new list daily when the metadata step runs and replaces ranks only after reading a complete list.
 
 | Task | Command |
 | --- | --- |
-| Refresh the cache with a shared 30-second network budget | `bun run build:metadata` |
+| Start RSS and metadata refresh in one process | `bun run worker` |
 | Retry missing icons | `bun scripts/refresh-sites.ts --missing` |
 | Revisit all catalog URLs without the build deadline | `bun run refresh:sites` |
 | Check preview parsing, destination restrictions and local icons | `bun run check:previews` |
 | Refresh Tranco rankings | `bun run refresh:ranks` |
 | Rebuild the production artifacts from local data | `bun run build:catalog` |
 
-Keep generated databases and WebP exports out of Git. Cache loss removes optional enrichment until a later refresh. Report dangerous destinations [privately](../SECURITY.md).
+Manual refresh commands update the local database. Restart the worker after a manual refresh to publish the results. Keep generated databases and WebP exports out of Git. Cache loss removes optional enrichment until a later refresh. Report dangerous destinations [privately](../SECURITY.md).
 
 ### Social sharing images
 
@@ -147,8 +147,6 @@ One Bun process runs RSS and metadata loops on independent schedules. Only the w
 - `/storage/metadata/` contains `metadata.sqlite`, a public SQLite snapshot and exported icons. The worker uses 30-second batches with `METADATA_CONCURRENCY` parallel hosts (default 6, range 1–16), waits 30 seconds between active batches and five minutes when idle. Network failures retain prior previews and are eligible again after a day. Tranco runs daily.
 - The worker exports WebP files before atomically replacing the read-only metadata snapshot. The app checks for a new snapshot every five seconds. `/site-icon/{hostname}` serves local WebP or a monogram and `/preview.json?slug=...` supplies resource previews. Collection pages revalidate popular picks after five minutes.
 
-For the first upgrade from the previous layout, stop the old worker and mount `rss-data` read-only at `/legacy` on the new worker with `RSS_LEGACY_DIR=/legacy`. The new worker checks the copied database and WAL before installing them. It skips migration if the target database already exists. After checking the publication and counts, detach the legacy volume and keep it as a backup.
-
 Docker uses up to two Next.js prerender workers by default, each rendering up to four pages concurrently. On hosts with one or two available CPUs it uses one worker. Set `CSBUDDY_BUILD_WORKERS` to change the upper limit. BuildKit reuses Bun downloads and Turbopack's compilation cache on the same builder.
 
 The default public origin is `https://csbuddy.dev`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` at build time. This sets canonical links, social images, the sitemap, agent endpoints and shared URLs. `SITE_URL` only selects the server used by verification scripts.
@@ -157,7 +155,7 @@ CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and
 
 ## Search and pagination
 
-`bun run build:site` runs the [catalog compiler](../scripts/build-catalog.ts) before Next.js. It serializes the ordered catalog, shared entries, aliases, previews, popular picks and page map into `.search/catalog.zst` and creates `.search/resources.sqlite` for FTS5. The compiler checks the decompressed catalog against the source. Use the pinned Bun version for both compilation and runtime. Rebuild both artifacts together after changes. The production app reads these files without scanning resource JSON. Development reads editable files and uses an in-memory search index. The static collection pages still include 24 cards, pagination links and JSON-LD for crawlers and browsers without JavaScript.
+`bun run build:site` runs the [catalog compiler](../scripts/build-catalog.ts) before Next.js. It serializes the ordered catalog, shared entries, aliases, initial popular picks and page map into `.search/catalog.zst` and creates `.search/resources.sqlite` for FTS5. The compiler checks the decompressed catalog against the source. Use the pinned Bun version for both compilation and runtime. Rebuild both artifacts together after changes. The production app reads these files without scanning resource JSON. Development reads editable files and uses an in-memory search index. The static collection pages still include 24 cards, pagination links and JSON-LD for crawlers and browsers without JavaScript.
 
 - `/collection-search.json?collection=/&q=python&price=free&sort=1&page=2` returns up to 24 rows, the matching count and the effective page. Collection paths scope the search to a category, topic or price. Sort values 0, 1 and 2 select relevance or catalog order, name ascending and name descending.
 - The catalog indexes names, categories, topics, search titles, descriptions, summaries and URLs. It boosts exact links and names, then ranks by weighted BM25. Language names such as C++ and C# retain punctuation. Search terms are quoted before FTS evaluation.
@@ -185,7 +183,7 @@ bun run build:site
 RSS_PUBLIC_DIR="$RSS_STORAGE/public" bun run start
 ```
 
-Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `RSS_STORAGE` before running the live worker. Run `bun run refresh:rss --watch` for continuous live updates or omit `--watch` for one due batch. The default worker directory is `.rss`. To relocate it, set `RSS_STORAGE` for the worker and point the app's `RSS_PUBLIC_DIR` at its `public` subdirectory. The app defaults to `.rss/public`. The `--init` flag creates or reconciles the store without contacting publishers.
+Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `RSS_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default worker directory is `.rss`. To relocate it, set `RSS_STORAGE` for the worker and point the app's `RSS_PUBLIC_DIR` at its `public` subdirectory. The app defaults to `.rss/public`. The `--init` flag creates or reconciles the store without contacting publishers.
 
 ### Operations
 

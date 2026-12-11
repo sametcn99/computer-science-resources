@@ -1,4 +1,3 @@
-import { migrateRSS } from './migrate-rss'
 import { catalogSources, readSeed, seedPath } from './rss-sources'
 import { openStore, poll, publish } from './rss-store'
 
@@ -15,7 +14,6 @@ export async function runRSS() {
           ? readSeed(seedPath).links
           : new Map<string, string>()
       }
-  if (Bun.env.RSS_LEGACY_DIR) migrateRSS(Bun.env.RSS_LEGACY_DIR, root)
   const db = openStore(root, seed)
   try {
     if (!Bun.argv.includes('--init')) {
