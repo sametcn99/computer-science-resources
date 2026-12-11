@@ -16,6 +16,17 @@ try {
   await page.goto('/resource/leetcode.com')
   await page.getByRole('button', { name: 'Load more similar resources' }).click()
   await page.locator('.results .card').nth(11).waitFor()
+  const extraSources = Array.from({ length: 45 }, (_, i) => [
+    `https://fixture-publisher-${i + 1}.example/`,
+    `Fixture publisher ${i + 1}`
+  ])
+  await page.route('**/rss/search.json?*mode=sources*', async (route) => {
+    const response = await route.fetch()
+    const publication = await response.json()
+    await route.fulfill({
+      json: { ...publication, sources: [...publication.sources, ...extraSources] }
+    })
+  })
   await page.goto('/rss')
   const cards = page.locator('.rss .card')
   const first = cards.first()
@@ -135,6 +146,13 @@ try {
   const sourceNames = [...new Set(posts.map((post) => post.source.name))]
   const source = sourceNames[0]
   await openFilters()
+  expect(await filters.locator('.rss-source-option').count()).toBe(
+    sourceNames.length + extraSources.length
+  )
+  const lastSource = filters.getByRole('checkbox', { name: /^Fixture publisher 45 / })
+  await lastSource.check()
+  expect(await lastSource.isChecked()).toBe(true)
+  await lastSource.uncheck()
   await filters.getByRole('searchbox', { name: 'Search sources' }).fill(source)
   await filters
     .locator('.rss-source-option')
@@ -152,8 +170,18 @@ try {
   await button('All').click()
   await first.waitFor()
   const topic = await first.locator('.details span').innerText()
-  const quick = page.getByRole('navigation', { name: 'Quick topics' })
-  await quick.getByRole('button', { name: topic, exact: true }).click()
+  const strip = page.getByRole('group', { name: 'Feed filters' })
+  const quickTopic = strip.getByRole('button', { name: topic, exact: true })
+  await quickTopic.click()
+  expect(await quickTopic.getAttribute('aria-pressed')).toBe('true')
+  expect(await strip.locator('button').filter({ hasText: topic }).count()).toBe(1)
+  await page.setViewportSize({ width: 390, height: 850 })
+  expect(await quickTopic.isVisible()).toBe(true)
+  expect(await strip.locator('button[aria-pressed="false"]:visible').count()).toBe(0)
+  await quickTopic.click()
+  expect(new URL(page.url()).searchParams.getAll('topic')).toEqual([])
+  await page.setViewportSize({ width: 1440, height: 940 })
+  await quickTopic.click()
   await first.waitFor()
   expect(
     (await cards.locator('.details span').allInnerTexts()).every((name) => name === topic)
@@ -224,6 +252,9 @@ try {
   }
   await page.getByRole('button', { name: 'Sort posts' }).click()
   await openFilters()
+  await filters.evaluate(async (element) => {
+    await Promise.all(element.getAnimations().map((animation) => animation.finished))
+  })
   const panel = await filters.boundingBox()
   expect(panel && panel.y > 0 && panel.width === 320 && panel.y + panel.height <= 850).toBeTruthy()
   await page.keyboard.press('Escape')

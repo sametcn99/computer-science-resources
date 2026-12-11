@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowDownUp, Bookmark, SlidersHorizontal, X } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import {
   dateLabel,
   dateRanges,
@@ -43,50 +43,77 @@ function displayHost(url: string) {
   return URL.canParse(url) ? new URL(url).hostname : url
 }
 
-function FilterPanel({ filters, topics, sources, apply }: Props) {
-  const [open, setOpen] = useState(false)
-  const [draft, setDraft] = useState<FeedFilters>(filters)
+function SourcePicker({
+  sources,
+  selected,
+  onChange
+}: {
+  sources: Props['sources']
+  selected: string[]
+  onChange: (url: string) => void
+}) {
   const [search, setSearch] = useState('')
-  const [visible, setVisible] = useState(40)
-  const names = new Map(open ? sources : [])
-  const selection = draft.sources.map((url) => [url, names.get(url) ?? displayHost(url)] as const)
-  const term = search.trim().toLowerCase()
-  const matching = open
-    ? sources.filter(
+  const { selection, matching } = useMemo(() => {
+    const names = new Map(sources)
+    const term = search.trim().toLowerCase()
+    return {
+      selection: selected.map((url) => [url, names.get(url) ?? displayHost(url)] as const),
+      matching: sources.filter(
         ([url, name]) =>
-          !draft.sources.includes(url) &&
+          !selected.includes(url) &&
           (!term ||
             name.toLowerCase().includes(term) ||
             displayHost(url).toLowerCase().includes(term))
       )
-    : []
+    }
+  }, [selected, search, sources])
+
+  return (
+    <fieldset>
+      <legend>Sources</legend>
+      <input
+        type="search"
+        className="rss-panel-input"
+        aria-label="Search sources"
+        placeholder="Search by name or domain"
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
+      {[...selection, ...matching].map(([url, name]) => {
+        const checked = selected.includes(url)
+        return (
+          <label className="rss-source-option" key={url}>
+            <input
+              type="checkbox"
+              checked={checked}
+              disabled={!checked && selected.length >= maxSources}
+              onChange={() => onChange(url)}
+            />
+            <span>
+              <strong>{name}</strong>
+              <small>{displayHost(url)}</small>
+            </span>
+          </label>
+        )
+      })}
+      {!matching.length && <p className="rss-hint">No other sources match.</p>}
+      {selected.length === maxSources && (
+        <p className="rss-hint">You can select up to {maxSources} sources.</p>
+      )}
+    </fieldset>
+  )
+}
+
+function FilterPanel({ filters, topics, sources, apply }: Props) {
+  const [open, setOpen] = useState(false)
+  const [draft, setDraft] = useState<FeedFilters>(filters)
   const filterCount = filters.topics.length + filters.sources.length + Number(!!filters.days)
   const overBudget = filterParams({ ...filters, ...draft }).toString().length > maxFilterLength
-  function sourceOption([url, name]: readonly [string, string], checked: boolean) {
-    return (
-      <label className="rss-source-option" key={url}>
-        <input
-          type="checkbox"
-          checked={checked}
-          disabled={!checked && draft.sources.length >= maxSources}
-          onChange={() => setDraft({ ...draft, sources: toggle(draft.sources, url) })}
-        />
-        <span>
-          <strong>{name}</strong>
-          <small>{displayHost(url)}</small>
-        </span>
-      </label>
-    )
-  }
   return (
     <Dialog.Root
       open={open}
       onOpenChange={(next) => {
-        if (next) {
-          setDraft(filters)
-          setSearch('')
-          setVisible(40)
-        }
+        if (next) setDraft(filters)
         setOpen(next)
       }}
     >
@@ -98,11 +125,13 @@ function FilterPanel({ filters, topics, sources, apply }: Props) {
         <div className="rss-panel-body">
           <fieldset>
             <legend>Topics</legend>
-            <TopicChips
-              topics={topics}
-              selected={draft.topics}
-              onChange={(topic) => setDraft({ ...draft, topics: toggle(draft.topics, topic) })}
-            />
+            <div className="rss-chips">
+              <TopicChips
+                topics={topics}
+                selected={draft.topics}
+                onChange={(topic) => setDraft({ ...draft, topics: toggle(draft.topics, topic) })}
+              />
+            </div>
           </fieldset>
           <fieldset>
             <legend>Published</legend>
@@ -120,32 +149,13 @@ function FilterPanel({ filters, topics, sources, apply }: Props) {
               ))}
             </div>
           </fieldset>
-          <fieldset>
-            <legend>Sources</legend>
-            <input
-              type="search"
-              className="rss-panel-input"
-              aria-label="Search sources"
-              placeholder="Search by name or domain"
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value)
-                setVisible(40)
-              }}
-            />
-            {[...selection, ...matching.slice(0, visible)].map((row) =>
-              sourceOption(row, draft.sources.includes(row[0]))
-            )}
-            {!matching.length && <p className="rss-hint">No other sources match.</p>}
-            {matching.length > 40 && (
-              <p className="rss-hint">
-                Showing 40 of {matching.length}. Search to narrow the list.
-              </p>
-            )}
-            {draft.sources.length === maxSources && (
-              <p className="rss-hint">You can select up to {maxSources} sources.</p>
-            )}
-          </fieldset>
+          <SourcePicker
+            sources={sources}
+            selected={draft.sources}
+            onChange={(url) =>
+              setDraft((current) => ({ ...current, sources: toggle(current.sources, url) }))
+            }
+          />
         </div>
         <div className="rss-panel-actions">
           {overBudget && <p role="alert">Remove a source to shorten this filter.</p>}
@@ -169,7 +179,7 @@ function FilterPanel({ filters, topics, sources, apply }: Props) {
   )
 }
 
-function ViewsPanel({ filters, apply }: Pick<Props, 'filters' | 'apply'>) {
+function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'sources' | 'apply'>) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const { savedViews, addView, removeView } = useReader()
@@ -177,6 +187,7 @@ function ViewsPanel({ filters, apply }: Pick<Props, 'filters' | 'apply'>) {
     (view) => view.name.toLowerCase() === name.trim().toLowerCase()
   )
   const active = filterParams(filters).toString()
+  const sourceNames = useMemo(() => new Map(sources), [sources])
   function activate(view: Filters) {
     apply(view)
     setOpen(false)
@@ -196,7 +207,7 @@ function ViewsPanel({ filters, apply }: Pick<Props, 'filters' | 'apply'>) {
         <div className="rss-panel-body">
           <section>
             <h3>Recommended</h3>
-            <div className="rss-view-list">
+            <div className="rss-view-list rss-recommended-views">
               {presets.map((view) => (
                 <button
                   type="button"
@@ -206,9 +217,17 @@ function ViewsPanel({ filters, apply }: Pick<Props, 'filters' | 'apply'>) {
                 >
                   <strong>{view.name}</strong>
                   <small>
-                    {[view.filters.tab, ...view.filters.topics, dateLabel(view.filters.days)].join(
-                      ' · '
-                    )}
+                    {[
+                      view.filters.tab === 'All' ? '' : view.filters.tab,
+                      ...view.filters.topics,
+                      ...view.filters.sources.map(
+                        (url) => sourceNames.get(url) ?? displayHost(url)
+                      ),
+                      view.filters.query && '“' + view.filters.query + '”',
+                      dateLabel(view.filters.days)
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </small>
                 </button>
               ))}
@@ -279,21 +298,21 @@ function TopicChips({
   selected: string[]
   onChange: (topic: string) => void
 }) {
-  return (
-    <div className="rss-chips">
-      {topics.map((topic) => (
-        <button
-          type="button"
-          className="rss-chip"
-          key={topic}
-          aria-pressed={selected.includes(topic)}
-          onClick={() => onChange(topic)}
-        >
-          {topic}
-        </button>
-      ))}
-    </div>
-  )
+  return topics.map((topic) => {
+    const active = selected.includes(topic)
+    return (
+      <button
+        type="button"
+        className="rss-chip rss-topic-chip"
+        key={topic}
+        aria-pressed={active}
+        onClick={() => onChange(topic)}
+      >
+        {topic}
+        {active && <X className="rss-topic-remove" aria-hidden="true" />}
+      </button>
+    )
+  })
 }
 
 export function FeedControls(props: Props) {
@@ -301,7 +320,7 @@ export function FeedControls(props: Props) {
   return (
     <div className="rss-options">
       <FilterPanel {...props} />
-      <ViewsPanel filters={filters} apply={apply} />
+      <ViewsPanel filters={filters} sources={props.sources} apply={apply} />
       <button
         type="button"
         className="rss-control"
@@ -317,51 +336,42 @@ export function FeedControls(props: Props) {
 
 export function ActiveFilters({ filters, topics, sources, apply }: Props) {
   const labels = new Map(sources)
-  const chips = [
-    ...filters.topics.map((topic) => ({
-      id: topic,
-      label: topic,
-      remove: () => apply({ topics: toggle(filters.topics, topic) })
-    })),
-    ...filters.sources.map((url) => ({
-      id: url,
-      label: labels.get(url) ?? displayHost(url),
-      remove: () => apply({ sources: toggle(filters.sources, url) })
-    }))
-  ]
+  const visibleTopics = [...new Set([...topics, ...filters.topics])]
+  const chips = filters.sources.map((url) => ({
+    id: url,
+    label: labels.get(url) ?? displayHost(url),
+    remove: () => apply({ sources: toggle(filters.sources, url) })
+  }))
   if (filters.days)
     chips.push({ id: 'days', label: dateLabel(filters.days), remove: () => apply({ days: '' }) })
+  const hasFilters = filters.topics.length > 0 || chips.length > 0
   return (
-    <div className="rss-filter-strip">
-      <nav aria-label="Quick topics" className="rss-quick-topics">
-        <TopicChips
-          topics={topics}
-          selected={filters.topics}
-          onChange={(topic) => apply({ topics: toggle(filters.topics, topic) })}
-        />
-      </nav>
-      {!!chips.length && (
-        <fieldset className="rss-chips" aria-label="Applied filters">
-          {chips.map(({ id, label, remove }) => (
-            <button
-              type="button"
-              className="rss-chip rss-applied"
-              key={id}
-              aria-label={'Remove filter ' + label}
-              onClick={remove}
-            >
-              {label} <X aria-hidden="true" />
-            </button>
-          ))}
-          <button
-            type="button"
-            className="rss-clear"
-            onClick={() => apply({ topics: [], sources: [], days: '' })}
-          >
-            Clear filters
-          </button>
-        </fieldset>
+    <fieldset className="rss-chips rss-filter-strip" aria-label="Feed filters">
+      <TopicChips
+        topics={visibleTopics}
+        selected={filters.topics}
+        onChange={(topic) => apply({ topics: toggle(filters.topics, topic) })}
+      />
+      {chips.map(({ id, label, remove }) => (
+        <button
+          type="button"
+          className="rss-chip rss-applied"
+          key={id}
+          aria-label={'Remove filter ' + label}
+          onClick={remove}
+        >
+          {label} <X aria-hidden="true" />
+        </button>
+      ))}
+      {hasFilters && (
+        <button
+          type="button"
+          className="rss-clear"
+          onClick={() => apply({ topics: [], sources: [], days: '' })}
+        >
+          Clear filters
+        </button>
       )}
-    </div>
+    </fieldset>
   )
 }
