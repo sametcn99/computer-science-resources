@@ -98,7 +98,7 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/saved` | Resource bookmarks from the current browser. A static shell loads the browser's selection after hydration. |
 | `/rss` | Dynamically renders the latest available publication and its first 24 articles. The reader handles article search, filters, views and later pages. |
 | `/api/v1/…` | JSON catalog, detail, recommendation, RSS, sponsor and statistics endpoints. Resource and RSS reads share the validated browser-tool queries. |
-| `/api-reference` | Standalone Scalar HTML and a self-hosted renderer for the public API. Loads the published OpenAPI document and sends requests to the current deployment. |
+| `/api-reference` | Standalone Scalar HTML with a monochrome theme and a self-hosted renderer. Loads the published OpenAPI document and sends requests to the current deployment. |
 | `/about` | Project background, catalog counts, subject index and contribution links. |
 | `/sponsor` | Sponsorship options, example placements, GitHub Sponsors and contact details. Static HTML. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |

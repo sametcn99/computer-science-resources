@@ -63,9 +63,6 @@ export default function Footer() {
             </a>
           </div>
           <SponsorDirectory sponsors={sponsorSnapshot} />
-          <SiteLink href={sponsorPath}>
-            Explore sponsorship placements <ArrowRight aria-hidden="true" />
-          </SiteLink>
         </section>
         <div
           className="footer-grid grid grid-cols-[1.3fr_1.65fr_1.15fr_1fr] gap-[clamp(20px,3vw,54px)] p-[40px_0_34px]
@@ -143,7 +140,10 @@ export default function Footer() {
           </a>
           <a href={repo + '/blob/main/LICENSE'}>AGPL 3.0</a>
           <a href="/sitemap.xml">Sitemap</a>
-          <a href="/about">About CSBuddy</a>
+          <div className="flex items-center gap-x-[inherit]">
+            <a href="/about">About CSBuddy</a>
+            <a href={sponsorPath}>Sponsor</a>
+          </div>
           <a href="/agents">AI agent guide</a>
           <a href="/api-reference">API reference</a>
           <a href="/llms.txt">Markdown index</a>
