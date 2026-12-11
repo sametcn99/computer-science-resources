@@ -206,3 +206,5 @@ Use `docker compose logs worker` to check discovery, failures, unchanged respons
 ## Resource listing order
 
 Default browsing uses ascending Tranco host rank. Unlisted URLs follow in a reproducible shuffle seeded by the list ID so pagination stays consistent. To publish updated ranks, run `bun run refresh:ranks --snapshot` and commit `data/tranco.json` with the next build.
+
+With source stacks enabled, resource pagination counts each consecutive host group as one visible result. The last page can be shorter. The total count continues to include every resource in each stack.

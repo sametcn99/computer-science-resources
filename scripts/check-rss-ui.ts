@@ -28,7 +28,7 @@ try {
     })
   })
   await page.goto('/rss')
-  const cards = page.locator('.rss .card')
+  const cards = page.locator('.rss .card[data-post-url]')
   const first = cards.first()
   const results = page.locator('.rss .results')
   const button = (name: string) => page.locator('.rss').getByRole('button', { name, exact: true })

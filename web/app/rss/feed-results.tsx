@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Post } from '../../../shared/rss/posts'
-import { pageSize } from '../shared'
+import { ArrowUpRight } from 'lucide-react'
+import { pageSize, sponsorshipUrl, siteName } from '../shared'
 import { usePreferences } from '../store'
 import { SourceStacks } from '../source-stacks'
 import { useResultWindow } from '../use-result-window'
@@ -8,10 +9,11 @@ import { useResultWindow } from '../use-result-window'
 type Props = {
   posts: Post[]
   view: 'grid' | 'list' | 'compact'
+  sponsor: boolean
   children: (post: Post) => ReactNode
 }
 
-export function FeedResults({ posts, view, children }: Props) {
+export function FeedResults({ posts, view, sponsor, children }: Props) {
   const stacked = usePreferences((state) => state.stacked)
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
   const [hydrated, setHydrated] = useState(false)
@@ -27,10 +29,15 @@ export function FeedResults({ posts, view, children }: Props) {
       } else result.push({ start, rows: posts.slice(start, end) })
       start = end
     }
+    if (sponsor && result.length) {
+      const index = Math.min(3, result.length)
+      // Keep virtual scroll anchors ordered without consuming an article position.
+      result.splice(index, 0, { start: result[index - 1].start + 0.5, rows: [] })
+    }
     return result
-  }, [posts, expanded, stacked])
+  }, [posts, expanded, stacked, sponsor])
   // Keep short feeds in normal document flow, including their server-rendered links.
-  const windowed = hydrated && slots.length > 2 * pageSize
+  const windowed = hydrated && slots.length > 2 * pageSize + Number(sponsor)
   const { container, columns, margin, virtual, setFocused } = useResultWindow({
     slots,
     view,
@@ -53,6 +60,23 @@ export function FeedResults({ posts, view, children }: Props) {
     }
   })
   function renderSlot({ start, rows }: (typeof slots)[number]) {
+    if (!rows.length)
+      return (
+        <li key="sponsor" className="card feed-sponsor">
+          <div className="resource">
+            <span className="initial" aria-hidden="true">
+              CS
+            </span>
+            <strong>{siteName} · Sponsored</strong>
+          </div>
+          <h2>
+            <a href={sponsorshipUrl}>
+              Sponsor this spot <ArrowUpRight aria-hidden="true" />
+            </a>
+          </h2>
+          {view !== 'compact' && <p>Feature your project in the CSBuddy feed.</p>}
+        </li>
+      )
     return (
       <SourceStacks
         key={rows[0].url}

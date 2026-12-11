@@ -56,7 +56,7 @@ try {
   await heading.waitFor()
   await screen('archive').waitFor({ state: 'detached' })
 
-  const resourceLink = page.locator('main .results .card h2 a').first()
+  const resourceLink = page.locator('main .results .card:visible h2 a').first()
   const resource = await resourceLink.getAttribute('href')
   if (!resource) throw new Error('Resource link missing')
   const releaseResource = await hold(page, resource)
@@ -85,7 +85,7 @@ try {
   releaseRss()
   await page.getByRole('heading', { name: 'RSS Feed' }).waitFor()
   await page.getByRole('switch', { name: 'Stack by source' }).click()
-  expect(await page.locator('.rss .card').count()).toBe(24)
+  expect(await page.locator('.rss .card[data-post-url]').count()).toBe(24)
   await page.getByRole('radio', { name: 'Compact view' }).click()
   await page.getByRole('searchbox').fill('python')
   await results.waitFor()
@@ -93,7 +93,7 @@ try {
   await savePreview('rss-filter')
   releaseFeed()
   await results.waitFor({ state: 'detached' })
-  await page.locator('.rss .card').first().waitFor()
+  await page.locator('.rss .card[data-post-url]').first().waitFor()
 
   await page.goto('/')
   await page.getByRole('radio', { name: 'List view' }).click()
@@ -103,10 +103,10 @@ try {
   expect(await results.evaluate((list) => list.classList.contains('list'))).toBe(true)
   releaseSearch()
   await results.waitFor({ state: 'detached' })
-  await page.locator('main .results .card').first().waitFor()
+  await page.locator('main .results .card:visible').first().waitFor()
 
   await page.goto('/')
-  await page.locator('main .results .card .bookmark').first().click()
+  await page.locator('main .results .card:visible .bookmark').first().click()
   const releaseSaved = await hold(page, '/collection-search.json')
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await page.getByRole('dialog').getByRole('link', { name: /Saved/ }).click()
@@ -136,7 +136,7 @@ try {
   )
   expect(await staticPage.locator('.skeleton-results').isVisible()).toBe(false)
   await staticPage.goto('/rss')
-  expect(await staticPage.locator('.rss .card').count()).toBe(24)
+  expect(await staticPage.locator('.rss .card[data-post-url]').count()).toBe(24)
   expect(await staticPage.locator('.rss-more-skeleton').isVisible()).toBe(false)
   await staticPage.close()
 

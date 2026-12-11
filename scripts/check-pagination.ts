@@ -24,6 +24,27 @@ for (const [path, { collection, page }] of pages) {
   expect(data.total).toBe(collection.rows.length)
   expect(data.rows).toEqual(collection.rows.slice(offset, offset + pageSize))
 }
+// Walking stacked pages must cover the exact flat sequence, including long boundary runs.
+const scope = '/resources/interactive/coding-exercises'
+const flat = await get(
+  catalog + new URLSearchParams({ collection: scope, mode: 'keys', sort: '1' })
+)
+const seen: string[] = []
+let lastHost = ''
+for (let page = 1; ; page++) {
+  const data = await get(
+    catalog +
+      new URLSearchParams({ collection: scope, mode: 'stacked', sort: '1', page: String(page) })
+  )
+  const hosts = data.rows.map((r: Entry) => new URL(r.url).hostname.replace(/^www\./, ''))
+  expect(hosts[0]).not.toBe(lastHost)
+  lastHost = hosts.at(-1)
+  const visible = hosts.filter((host: string, index: number) => host !== hosts[index - 1]).length
+  expect(visible).toBe(Math.min(pageSize, data.slots - (page - 1) * pageSize))
+  seen.push(...data.rows.map((r: Entry) => r.url))
+  if (page * pageSize >= data.slots) break
+}
+expect(seen).toEqual(flat.map(([, url]: [number, string]) => url))
 const python = await get(catalog + 'q=python&price=free&sort=1')
 const second = await get(catalog + 'q=python&price=free&sort=1&page=2')
 const combined: Entry[] = [...python.rows, ...second.rows]

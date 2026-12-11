@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import type { Collection } from './catalog'
 import {
-  contactEmail,
+  sponsorshipUrl,
   pagePath,
   pageSize,
   prices,
@@ -130,6 +130,7 @@ export default function Archive({
   const { view, setView, saved, infinite, setInfinite, stacked } = usePreferences()
   const defaults = { query: '', price: c.price ?? 'all', sort: sorts[0], current: page }
   const [state, setState] = useState(defaults)
+  const [mounted, setMounted] = useState(false)
   const [restored, setRestored] = useState(!c.saved)
   const [searchPage, setSearchPage] = useState<{
     load: ReturnType<typeof resourcePages>
@@ -165,6 +166,7 @@ export default function Archive({
       editing.current = false
     }
     restore()
+    setMounted(true)
     setRestored(true)
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
@@ -178,8 +180,9 @@ export default function Archive({
     price,
     sort: String(sorts.indexOf(sort))
   }).toString()
-  const load = useMemo(() => resourcePages(key, savedUrls), [key, savedUrls])
-  const remote = local || current !== page
+  const grouped = mounted && stacked && !infinite
+  const load = useMemo(() => resourcePages(key, savedUrls, grouped), [key, savedUrls, grouped])
+  const remote = grouped || local || current !== page
   const quick =
     remote && searchPage?.load === load && searchPage.requested === current
       ? searchPage.data
@@ -221,7 +224,7 @@ export default function Archive({
   }
   const suggestion = displayed?.suggestion
   const resultCount = displayed?.total ?? (c.saved ? 0 : rowCount)
-  const count = Math.ceil(resultCount / pageSize)
+  const count = Math.ceil((displayed?.slots ?? resultCount) / pageSize)
   const active = displayed?.page ?? Math.min(current, count || 1)
   const showHighlights = !c.saved && !term && sort === sorts[0] && active === 1
   const selectedPrice = prices.find((value) => value === price)
@@ -374,10 +377,7 @@ export default function Archive({
       )}
       {showHighlights && (
         <>
-          <a
-            className="sponsor-card"
-            href={`mailto:${contactEmail}?subject=${encodeURIComponent(siteName + ' sponsorship')}`}
-          >
+          <a className="sponsor-card" href={sponsorshipUrl}>
             <span className="sponsor-copy">
               <span className="sponsor-byline">
                 <span className="sponsor-mark">

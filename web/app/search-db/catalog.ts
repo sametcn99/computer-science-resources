@@ -1,5 +1,5 @@
 import type { Database } from 'bun:sqlite'
-import { sourceRuns } from '../../../shared/source-runs'
+import { sourceRuns, sourcePage } from '../../../shared/source-runs'
 import { normalize, suggestName, maxQuery } from '../../../shared/search'
 import { pageSize, prices, type Entry } from '../shared'
 import { database, expression, invalid, json, selected } from './common'
@@ -37,7 +37,8 @@ export async function catalogPage(request: Request, suggest = false) {
     sort,
     requested,
     suggest,
-    !suggest && ['keys', 'runs'].includes(params.get('mode') ?? '')
+    !suggest && ['keys', 'runs'].includes(params.get('mode') ?? ''),
+    !suggest && params.get('mode') === 'stacked'
   )
   if (!result) return invalid(404)
   if (result.keys && params.get('mode') === 'runs')
@@ -58,7 +59,8 @@ export function queryCatalog(
   sort = '0',
   requested = 1,
   suggest = false,
-  keysOnly = false
+  keysOnly = false,
+  stacked = false
 ) {
   const collection = db
     .query<{ total: number }, [string]>('SELECT total FROM collections WHERE base=?')
@@ -99,11 +101,25 @@ export function queryCatalog(
       total,
       page
     }
+  const window = stacked
+    ? sourcePage(
+        db
+          .query<{ url: string }, string[]>('SELECT i.url' + from + order)
+          .all(...args)
+          .map((row) => row.url),
+        requested,
+        pageSize
+      )
+    : undefined
   const rows = db
     .query<{ payload: string }, (string | number)[]>(
       'SELECT i.payload' + from + order + ' LIMIT ? OFFSET ?'
     )
-    .all(...args, suggest ? 5 : pageSize, (page - 1) * pageSize)
+    .all(
+      ...args,
+      window ? window.end - window.start : suggest ? 5 : pageSize,
+      window?.start ?? (page - 1) * pageSize
+    )
     .map((item) => JSON.parse(item.payload) as Entry)
   let suggestion: string | undefined
   const length = normalize(term).replaceAll(' ', '').length
@@ -119,5 +135,5 @@ export function queryCatalog(
       term
     )
   }
-  return { rows, total, page, suggestion }
+  return { rows, total, page: window?.page ?? page, slots: window?.slots, suggestion }
 }

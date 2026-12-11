@@ -117,7 +117,7 @@ async function liveCursors() {
   await p.getByRole('switch', { name: 'Stack by source' }).click()
   const more = p.getByRole('button', { name: 'Load more' })
   await more.click()
-  await p.locator('.feed-results .card').nth(47).waitFor()
+  await p.locator('.feed-results .card[data-post-url]').nth(47).waitFor()
   // Hold the third page while switching from normal rows to a measured window.
   let release!: () => void
   const gate = new Promise<void>((resolve) => {
@@ -130,7 +130,7 @@ async function liveCursors() {
   await p.getByRole('switch', { name: 'Infinite scroll' }).click()
   await more.scrollIntoViewIfNeeded()
   await p.locator('.rss-more-skeleton').waitFor()
-  const anchor = await p.locator('.feed-results .card').evaluateAll((cells) => {
+  const anchor = await p.locator('.feed-results .card[data-post-url]').evaluateAll((cells) => {
     const found = cells.find(
       (cell) =>
         cell.getBoundingClientRect().top > 80 && cell.getBoundingClientRect().top < innerHeight
@@ -141,7 +141,7 @@ async function liveCursors() {
   release()
   const feed = p.locator('.feed-results[data-windowed=true]')
   await feed.waitFor()
-  await waitForVisibleRows(p, '.feed-results .card')
+  await waitForVisibleRows(p, '.feed-results .card[data-post-url]')
   const anchored = feed.locator('[data-post-url="' + anchor.url + '"]')
   const box = await anchored.boundingBox()
   expect(box).not.toBeNull()
@@ -223,7 +223,7 @@ async function feedWindows() {
       const progress = -el.getBoundingClientRect().top / el.clientHeight
       return progress > 0.15 && progress < 0.85
     })
-    await waitForVisibleRows(p, '.feed-results summary, .feed-results .card')
+    await waitForVisibleRows(p, '.feed-results summary, .feed-results .card[data-post-url]')
     expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await p.mouse.wheel(0, -(await p.evaluate(() => document.documentElement.scrollHeight)))
     await p.waitForFunction(() => scrollY === 0)
@@ -255,6 +255,43 @@ try {
   expect(await active.getAttribute('aria-label')).toBe(initial)
   await carousel.getByLabel('Play slideshow').waitFor()
   await carousel.close()
+  const grouped = await page()
+  await grouped.goto('/')
+  const slots = grouped.locator('.results > li')
+  await grouped.waitForFunction(
+    () =>
+      document.querySelectorAll('.results > li').length === 24 &&
+      document.querySelector('.results > .source-stack')
+  )
+  const labels = () =>
+    slots.evaluateAll((nodes) =>
+      nodes.map(
+        (node) =>
+          node.querySelector('summary')?.ariaLabel ??
+          node.querySelector('h2 a')?.getAttribute('href')
+      )
+    )
+  const firstPage = await labels()
+  await grouped.getByLabel('Next page').click()
+  await grouped.waitForFunction(
+    () =>
+      document.querySelectorAll('.results > li').length === 24 && location.pathname.endsWith('/2')
+  )
+  expect(await labels()).not.toEqual(firstPage)
+  await grouped.getByLabel('Previous page').click()
+  await grouped.waitForFunction(
+    () => document.querySelectorAll('.results > li').length === 24 && location.pathname === '/'
+  )
+  expect(await labels()).toEqual(firstPage)
+  await grouped.goto('/rss')
+  const sponsor = grouped.getByRole('link', { name: 'Sponsor this spot' })
+  for (const view of ['Grid view', 'List view', 'Compact view']) {
+    await grouped.getByRole('radio', { name: view }).click()
+    expect(await sponsor.getAttribute('href')).toBe(
+      'mailto:sametcn99@gmail.com?subject=CSBuddy%20sponsorship'
+    )
+  }
+  await grouped.close()
   await filteredPagination()
   await archiveWindows()
   await liveCursors()

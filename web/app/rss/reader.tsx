@@ -342,6 +342,7 @@ export default function Reader({
           <FeedResults
             key={JSON.stringify([tab, params.toString(), feed.latest.version])}
             posts={visiblePosts}
+            sponsor={tab === 'All'}
             view={view}
           >
             {(post) => {
