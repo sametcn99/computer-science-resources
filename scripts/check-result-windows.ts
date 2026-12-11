@@ -1,0 +1,218 @@
+import { expect } from 'bun:test'
+import { chromium, type Page } from 'playwright'
+import { pageSize } from '../shared/resources'
+import { sourceRuns } from '../shared/source-runs'
+
+const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
+const browser = await chromium.launch()
+const errors: string[] = []
+async function page() {
+  const page = await browser.newPage({
+    baseURL,
+    viewport: { width: 1400, height: 800 },
+    reducedMotion: 'reduce'
+  })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.setDefaultTimeout(10000)
+  return page
+}
+async function waitForVisibleRows(page: Page, selector: string) {
+  await page.waitForFunction((selector) => {
+    const top = document.querySelector('header')!.getBoundingClientRect().bottom
+    return Array.from(document.querySelectorAll(selector)).some((row) => {
+      const rect = row.getBoundingClientRect()
+      return rect.bottom > top && rect.top < innerHeight
+    })
+  }, selector)
+}
+
+async function filteredPagination() {
+  const p = await page()
+  await p.goto('/?q=python&sort=1')
+  const nav = p.getByRole('navigation', { name: 'Pages' })
+  const firstLink = p.locator('.results .card h2 a').first()
+  await nav.getByRole('button', { name: 'Page 1', exact: true }).waitFor()
+  const first = await firstLink.getAttribute('href')
+  let release!: () => void
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await p.route('**/collection-search.json?**page=2', async (route) => {
+    await gate
+    await route.continue()
+  })
+  const next = nav.getByRole('button', { name: 'Next page' })
+  await next.scrollIntoViewIfNeeded()
+  const y = await p.evaluate(() => scrollY)
+  await next.click()
+  await p.locator('.results[aria-busy=true]').waitFor()
+  expect(await firstLink.getAttribute('href')).toBe(first)
+  expect(await p.evaluate(() => scrollY)).toBeCloseTo(y, 0)
+  release()
+  await nav.locator('[aria-current=page][aria-label="Page 2"]').waitFor()
+  expect(await firstLink.getAttribute('href')).not.toBe(first)
+  expect(await p.evaluate(() => scrollY)).toBe(0)
+  await p.goBack()
+  await nav.locator('[aria-current=page][aria-label="Page 1"]').waitFor()
+  expect(await firstLink.getAttribute('href')).toBe(first)
+  await p.goForward()
+  await nav.locator('[aria-current=page][aria-label="Page 2"]').waitFor()
+  expect(await firstLink.getAttribute('href')).not.toBe(first)
+  await p.close()
+}
+
+async function archiveWindows() {
+  const p = await page()
+  const scope = '/resources/interactive/coding-exercises'
+  const query = '/collection-search.json?collection=' + encodeURIComponent(scope) + '&sort=1'
+  const keys: [number, string][] = await (await p.request.get(query + '&mode=keys')).json()
+  const runs: [number, number][] = await (await p.request.get(query + '&mode=runs')).json()
+  expect(runs).toEqual(sourceRuns(keys.map(([, url]) => url)))
+  const run = runs.find(([, length]) => length > pageSize * 2)!
+  expect(run).toBeDefined()
+  const startPage = Math.floor(run[0] / pageSize) + 1
+  await p.goto(scope + '?sort=1&page=' + startPage)
+  const layoutRequest = '**/collection-search.json?**mode=runs'
+  await p.route(layoutRequest, (route) => route.fulfill({ status: 503 }))
+  await p.getByRole('switch', { name: 'Infinite scroll' }).click()
+  const retry = p.getByRole('button', { name: 'Retry' })
+  await retry.waitFor()
+  await p.unroute(layoutRequest)
+  await retry.click()
+  const stack = p.locator('.virtual-results .source-stack[data-position="' + (run[0] + 1) + '"]')
+  await stack.waitFor()
+  expect(await stack.locator('.stack-meta').textContent()).toContain(run[1] + ' resources')
+  expect(await stack.locator('.card').count()).toBe(0)
+  await stack.locator('summary').press('Enter')
+  await p.waitForFunction(
+    (pos) => document.activeElement?.closest('.card')?.ariaPosInSet === String(pos),
+    run[0] + 1
+  )
+  const card = '.virtual-results .card, .virtual-results summary'
+  for (const fraction of [0.8, 0.25, 0.95, 0.08]) {
+    await p
+      .locator('.virtual-results')
+      .evaluate(
+        (el, fraction) =>
+          scrollTo(0, scrollY + el.getBoundingClientRect().top + el.clientHeight * fraction),
+        fraction
+      )
+    await waitForVisibleRows(p, card)
+    expect(await p.locator('.virtual-results .card').count()).toBeLessThan(75)
+  }
+  await p.close()
+}
+
+async function liveCursors() {
+  const p = await page()
+  const cursors: number[] = []
+  p.on('request', (request) => {
+    const url = new URL(request.url())
+    if (url.pathname === '/rss/search.json' && url.searchParams.has('after')) {
+      const cursor = Number(url.searchParams.get('after'))
+      if (cursor > 0) cursors.push(cursor)
+    }
+  })
+  await p.goto('/rss')
+  await p.getByRole('switch', { name: 'Stack by source' }).click()
+  const more = p.getByRole('button', { name: 'Load more' })
+  await more.click()
+  await p.locator('.feed-results .card').nth(47).waitFor()
+  // Hold the third page while switching from normal rows to a measured window.
+  let release!: () => void
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await p.route('**/rss/search.json?**after=48', async (route) => {
+    await gate
+    await route.continue()
+  })
+  await p.getByRole('switch', { name: 'Infinite scroll' }).click()
+  await more.scrollIntoViewIfNeeded()
+  await p.locator('.rss-more-skeleton').waitFor()
+  const anchor = await p.locator('.feed-results .card').evaluateAll((cells) => {
+    const found = cells.find(
+      (cell) =>
+        cell.getBoundingClientRect().top > 80 && cell.getBoundingClientRect().top < innerHeight
+    )
+    if (!found) throw Error('No visible article before the cursor append')
+    return { url: found.getAttribute('data-post-url'), top: found.getBoundingClientRect().top }
+  })
+  release()
+  const feed = p.locator('.feed-results[data-windowed=true]')
+  await feed.waitFor()
+  await waitForVisibleRows(p, '.feed-results .card')
+  const anchored = feed.locator('[data-post-url="' + anchor.url + '"]')
+  const box = await anchored.boundingBox()
+  expect(box).not.toBeNull()
+  expect(Math.abs(box!.y - anchor.top)).toBeLessThan(12)
+  await Promise.all([
+    p.waitForResponse((response) => new URL(response.url()).searchParams.get('after') === '72'),
+    more.scrollIntoViewIfNeeded()
+  ])
+  expect(cursors.slice(0, 3)).toEqual([24, 48, 72])
+  await p.close()
+}
+
+async function feedWindows() {
+  const p = await page()
+  const total = pageSize * 10
+  await p.addInitScript((total) => {
+    const saved = Array.from({ length: total }, (_, i) => ({
+      title: 'Article ' + i,
+      url: 'https://example.org/post/' + i,
+      summary: 'Summary ' + i,
+      published: new Date(1700000000000 - i * 60000).toISOString(),
+      source: {
+        name: 'Publisher ' + Math.floor(i / 2),
+        url: 'https://example.org/source/' + Math.floor(i / 2),
+        topic: 'Programming'
+      }
+    }))
+    localStorage.setItem('cs-resources-rss', JSON.stringify({ version: 0, state: { saved } }))
+  }, total)
+  await p.goto('/rss')
+  await p.getByRole('button', { name: 'Saved', exact: true }).click()
+  const more = p.getByRole('button', { name: 'Load more' })
+  for (let loaded = pageSize; loaded < total; loaded += pageSize) await more.click()
+  const feed = p.locator('.feed-results[data-windowed=true]')
+  await feed.waitFor()
+  await p.evaluate(() => scrollTo(0, 0))
+  const stack = feed.locator('.source-stack[data-position="1"]')
+  await stack.locator('summary').press('Enter')
+  const first = feed.locator('[data-post-url="https://example.org/post/0"]')
+  await first.waitFor()
+  await p.waitForFunction(
+    () =>
+      document.activeElement?.closest('.card')?.getAttribute('data-post-url') ===
+      'https://example.org/post/0'
+  )
+  for (const view of ['Compact view', 'List view', 'Grid view']) {
+    await p.getByRole('radio', { name: view }).click()
+    await p.keyboard.press('Control+End')
+    await feed.locator('.source-stack[data-position="239"]').waitFor()
+    expect(await feed.locator('.source-stack, .card').count()).toBeLessThan(75)
+    await p.setViewportSize({ width: 390, height: 800 })
+    await feed.evaluate((el) =>
+      scrollTo(0, scrollY + el.getBoundingClientRect().top + el.clientHeight / 2)
+    )
+    await waitForVisibleRows(p, '.feed-results summary, .feed-results .card')
+    expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await p.evaluate(() => scrollTo(0, 0))
+    await first.waitFor()
+    await p.setViewportSize({ width: 1400, height: 800 })
+  }
+  await p.close()
+}
+try {
+  await filteredPagination()
+  await archiveWindows()
+  await liveCursors()
+  await feedWindows()
+  expect(errors).toEqual([])
+  console.log(
+    'Verified delayed pagination, catalog stack boundaries, deep scrolling, RSS expansion and responsive result windows.'
+  )
+} finally {
+  await browser.close()
+}

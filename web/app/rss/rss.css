@@ -542,3 +542,18 @@
     display: block;
   }
 }
+
+.feed-results[data-windowed='true'] {
+  position: relative;
+  overflow-anchor: none;
+}
+.feed-results[data-view='list'] {
+  row-gap: 9px;
+}
+.feed-results[data-view='compact'] {
+  row-gap: 5px;
+}
+.feed-results[data-windowed='true'] > ul {
+  position: absolute;
+  inset: 0 0 auto;
+}

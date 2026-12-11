@@ -1,4 +1,5 @@
 import type { Database } from 'bun:sqlite'
+import { sourceRuns } from '../../../shared/source-runs'
 import { normalize, suggestName, maxQuery } from '../../../shared/search'
 import { pageSize, prices, type Entry } from '../shared'
 import { database, expression, invalid, json, selected } from './common'
@@ -36,9 +37,11 @@ export async function catalogPage(request: Request, suggest = false) {
     sort,
     requested,
     suggest,
-    !suggest && params.get('mode') === 'keys'
+    !suggest && ['keys', 'runs'].includes(params.get('mode') ?? '')
   )
   if (!result) return invalid(404)
+  if (result.keys && params.get('mode') === 'runs')
+    return json(sourceRuns(result.keys.map(([, url]) => String(url))))
   return json(result.keys ?? (suggest ? result.rows : result))
 }
 

@@ -1,18 +1,10 @@
-import {
-  useEffect,
-  useMemo,
-  type Ref,
-  useImperativeHandle,
-  useLayoutEffect,
-  useRef,
-  useState
-} from 'react'
-import { defaultRangeExtractor, useWindowVirtualizer } from '@tanstack/react-virtual'
+import { useEffect, useMemo, type Ref, useLayoutEffect, useRef, useState } from 'react'
+import { useResultWindow } from './use-result-window'
+import { ResultsSkeleton } from './skeleton'
 import { ArrowUp } from 'lucide-react'
 import { SourceStacks, entryTitle, resourceSource } from './source-stacks'
 import { usePreferences } from './store'
 import { Card } from './library'
-import { rememberPosition } from './archive-position'
 import type { resourcePages } from './load-resource-rows'
 import { pageSize, type Entry, type Section } from './shared'
 
@@ -27,16 +19,56 @@ type Props = {
 }
 
 export function VirtualResults({ ref, rows, total, load, offset, sections, view }: Props) {
-  const container = useRef<HTMLDivElement>(null)
-  const [layout, setLayout] = useState({ columns: 1, width: 0, margin: 0, gap: 0 })
-  const { columns, width, margin, gap } = layout
   const stacked = usePreferences((state) => state.stacked)
-  const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
   const pendingFocus = useRef<number | null>(null)
-  function expandStack(urls: string[], position: number) {
+  function expandStack(position: number) {
+    setOpenStarts((previous) => new Set(previous).add(position - 1))
     pendingFocus.current = position
-    setExpanded((previous) => new Set([...previous, ...urls]))
   }
+  const [pages, setPages] = useState(() => new Map([[offset / pageSize, rows]]))
+  const [runs, setRuns] = useState<[number, number][]>()
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Retry reloads the layout index.
+  useEffect(() => {
+    if (!stacked || runs) return
+    const controller = new AbortController()
+    setFailed(false)
+    load
+      .runs(controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setRuns(data)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true)
+      })
+    return () => controller.abort()
+  }, [stacked, runs, load, attempt])
+  const [openStarts, setOpenStarts] = useState<Set<number>>(() => new Set())
+  const ready = !stacked || !!runs
+  const slots = useMemo(() => {
+    const result: { start: number; length: number }[] = []
+    const lengths = new Map<number, number>()
+    for (const [first, length] of runs ?? []) {
+      const start = Math.max(offset, first)
+      if (first + length > start && !openStarts.has(start))
+        lengths.set(start, first + length - start)
+    }
+    for (let start = offset; start < total; ) {
+      const length = lengths.get(start) ?? 1
+      result.push({ start, length })
+      start += length
+    }
+    return result
+  }, [runs, openStarts, offset, total])
+  const { container, columns, margin, virtual, setFocused } = useResultWindow({
+    slots,
+    view,
+    ready,
+    offset,
+    archive: true,
+    ref
+  })
   useLayoutEffect(() => {
     if (pendingFocus.current === null) return
     container.current
@@ -44,160 +76,11 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
       ?.focus({ preventScroll: true })
     pendingFocus.current = null
   })
-  const [pages, setPages] = useState(() => new Map([[offset / pageSize, rows]]))
-  // Unfetched entries reserve individual slots so End and deep links can skip pages.
-  const slots = useMemo(() => {
-    const result: { start: number; rows: Entry[] }[] = []
-    let previous: string | undefined
-    for (let index = offset; index < total; index++) {
-      const row = pages.get(Math.floor(index / pageSize))?.[index % pageSize]
-      const source = stacked && row && !expanded.has(row.url) ? resourceSource(row) : undefined
-      if (row && source && source === previous) result[result.length - 1].rows.push(row)
-      else result.push({ start: index, rows: row ? [row] : [] })
-      previous = source
-    }
-    return result
-  }, [pages, offset, total, stacked, expanded])
-  const slotMap = useRef(slots)
-  useLayoutEffect(() => {
-    slotMap.current = slots
-  }, [slots])
-  const [focusFirst, setFocusFirst] = useState(false)
-  const [focused, setFocused] = useState<number>()
-  const anchor = useRef<{ index: number; top: number } | null>(null)
-  const virtual = useWindowVirtualizer<HTMLUListElement>({
-    count: Math.ceil(slots.length / columns),
-    enabled: width > 0,
-    useFlushSync: false,
-    estimateSize: () => (view === 'grid' ? 220 : 128),
-    scrollMargin: margin,
-    gap,
-    overscan: 4,
-    rangeExtractor(range) {
-      const indices = defaultRangeExtractor(range)
-      if (focusFirst && indices[0] !== 0) indices.unshift(0)
-      // Keep a keyboard user's focused control mounted even during a long wheel scroll.
-      if (focused !== undefined && focused < range.count && !indices.includes(focused))
-        return [...indices, focused].sort((a, b) => a - b)
-      return indices
-    }
-  })
-  useLayoutEffect(() => {
-    const element = container.current!
-    if (!width) anchor.current = history.state?.archivePosition
-    function resize() {
-      const style = getComputedStyle(element)
-      const columns = Number(style.getPropertyValue('--columns')) || 1
-      const width = element.clientWidth
-      const margin = element.getBoundingClientRect().top + window.scrollY
-      const gap = parseFloat(style.rowGap)
-      if (layout.width && (layout.width !== width || layout.columns !== columns)) {
-        const top = document.querySelector('header')!.getBoundingClientRect().bottom
-        const item = virtual.getVirtualItemForOffset(scrollY + top)
-        if (item && scrollY > layout.margin - top) {
-          anchor.current = {
-            index: slotMap.current[item.index * layout.columns]?.start ?? offset,
-            top: item.start - scrollY
-          }
-        }
-      }
-      setLayout((prev) =>
-        prev.width === width &&
-        prev.margin === margin &&
-        prev.columns === columns &&
-        prev.gap === gap
-          ? prev
-          : { columns, width, margin, gap }
-      )
-    }
-    function reachFooter(event: KeyboardEvent) {
-      if (
-        !width ||
-        event.key !== 'End' ||
-        event.defaultPrevented ||
-        event.altKey ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.shiftKey
-      )
-        return
-      const target = event.target
-      if (
-        (target instanceof HTMLElement && target.isContentEditable) ||
-        (target instanceof Element &&
-          target.closest(
-            'input, textarea, select, [role="textbox"], [role="combobox"], [role="listbox"], [role="menu"], [role="tablist"]'
-          ))
-      )
-        return
-      event.preventDefault()
-      // Jump to the final rows so native keyboard scrolling cannot request pages on the way.
-      virtual.scrollToIndex(virtual.options.count - 1, {
-        align: 'end',
-        behavior: 'instant',
-        onSettled(reached) {
-          if (reached)
-            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })
-        }
-      })
-    }
-    resize()
-    const observer = new ResizeObserver(resize)
-    observer.observe(element)
-    observer.observe(element.parentElement!)
-    window.addEventListener('resize', resize)
-    window.addEventListener('pagehide', rememberPosition)
-    window.addEventListener('keydown', reachFooter)
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', resize)
-      window.removeEventListener('pagehide', rememberPosition)
-      window.removeEventListener('keydown', reachFooter)
-    }
-  }, [layout, offset, virtual, width])
-  useLayoutEffect(() => {
-    if (!width) return
-    virtual.measure()
-    container.current!.querySelectorAll<HTMLUListElement>(':scope > ul').forEach((row) => {
-      virtual.resizeItem(Number(row.dataset.index), row.offsetHeight)
-    })
-    const saved = anchor.current
-    anchor.current = null
-    if (saved && saved.index >= offset && saved.index < total) {
-      if (history.state?.archivePosition)
-        history.replaceState({ ...history.state, archivePosition: null }, '')
-      const index = Math.floor(
-        slotMap.current.findLastIndex((slot) => slot.start <= saved.index) / columns
-      )
-      virtual.scrollToIndex(index, {
-        align: 'start',
-        onSettled(ok) {
-          // A new scroll gesture must take precedence over restoration.
-          const row = container.current?.querySelector('[data-index="' + index + '"]')
-          if (ok && row && Math.abs(row.getBoundingClientRect().top) < 2)
-            window.scrollBy(0, -saved.top)
-        }
-      })
-    }
-  }, [width, columns, virtual, offset, total])
-  useImperativeHandle(ref, () => () => setFocusFirst(true), [])
-  useLayoutEffect(() => {
-    if (!focusFirst || !width) return
-    const link = container.current!.querySelector<HTMLAnchorElement>(
-      '[data-index="0"] summary, [data-index="0"] .resource a'
-    )
-    window.scrollTo(0, 0)
-    link?.focus({ preventScroll: true })
-    link?.scrollIntoView({ block: 'nearest' })
-    setFocusFirst(false)
-  }, [focusFirst, width])
   const items = virtual.getVirtualItems()
-  const [failed, setFailed] = useState(false)
-  const [attempt, setAttempt] = useState(0)
   const required = new Set<number>()
   for (const item of items) {
     for (const slot of slots.slice(item.index * columns, (item.index + 1) * columns)) {
-      const last = slot.start + Math.max(0, slot.rows.length - 1)
+      const last = slot.start + slot.length - 1
       for (
         let page = Math.floor(slot.start / pageSize);
         page <= Math.floor(last / pageSize);
@@ -207,23 +90,38 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
     }
   }
   const rangeKey = [...required].join(',')
-  // Fetch only windows around visible rows, even after End or a restored deep scroll.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Read the page cache once per range. Retry refetches missing pages.
+  const requests = useRef(new Map<number, AbortController>())
+  const wanted = useRef(new Set<number>())
   useEffect(() => {
-    if (!rangeKey) return
-    const visible = rangeKey.split(',').map(Number)
-    const controller = new AbortController()
+    const pending = requests.current
+    return () => {
+      for (const controller of pending.values()) controller.abort()
+      pending.clear()
+    }
+  }, [])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Check cached pages when the requested range changes or the user retries.
+  useEffect(() => {
+    if (!ready) return
+    const visible = new Set(rangeKey ? rangeKey.split(',').map(Number) : [])
+    wanted.current = visible
+    for (const [index, controller] of requests.current) {
+      if (!visible.has(index)) {
+        controller.abort()
+        requests.current.delete(index)
+      }
+    }
     setFailed(false)
     for (const index of visible) {
-      if (pages.has(index)) continue
+      if (pages.has(index) || requests.current.has(index)) continue
+      const controller = new AbortController()
+      requests.current.set(index, controller)
       load(index + 1, controller.signal)
         .then(({ rows }) => {
           if (controller.signal.aborted) return
-          setPages((prev) => {
-            const next = new Map(prev)
-            next.set(index, rows)
+          setPages((previous) => {
+            const next = new Map(previous).set(index, rows)
             for (const key of next.keys())
-              if (next.size > 12 && !visible.includes(key) && key !== offset / pageSize)
+              if (next.size > 12 && !wanted.current.has(key) && key !== offset / pageSize)
                 next.delete(key)
             return next
           })
@@ -231,12 +129,27 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
         .catch(() => {
           if (!controller.signal.aborted) setFailed(true)
         })
+        .finally(() => {
+          if (requests.current.get(index) === controller) requests.current.delete(index)
+        })
     }
-    return () => controller.abort()
-  }, [rangeKey, load, offset, attempt])
+  }, [rangeKey, ready, load, offset, attempt])
   return (
     <>
-      <a className="skip" href="#archive-footer">
+      {!ready && !failed && <ResultsSkeleton view={view} />}
+      {/* biome-ignore lint/a11y/useValidAnchor: This skip link moves focus to its real fragment without leaving a stale scroll destination in history. */}
+      <a
+        className="skip"
+        href="#archive-footer"
+        onClick={(event) => {
+          const footer = document.getElementById('archive-footer')
+          if (footer) {
+            event.preventDefault()
+            footer.focus({ preventScroll: true })
+            footer.scrollIntoView()
+          }
+        }}
+      >
         Skip results and go to footer
       </a>
       <div
@@ -251,22 +164,6 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
       >
         {items.map((item) => {
           const group = slots.slice(item.index * columns, (item.index + 1) * columns)
-          const start = group[0]?.start ?? offset
-          if (group.some((slot) => !slot.rows.length))
-            return (
-              <div
-                key={item.key}
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  top: item.start - margin,
-                  height: item.size,
-                  width: '100%'
-                }}
-              >
-                <div className="skeleton" style={{ height: '100%' }} />
-              </div>
-            )
           return (
             <ul
               role="presentation"
@@ -277,27 +174,45 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
               onFocus={() => setFocused(item.index)}
               style={{ transform: 'translateY(' + (item.start - margin) + 'px)' }}
             >
-              <SourceStacks
-                rows={group.flatMap((slot) => slot.rows)}
-                source={resourceSource}
-                label={resourceSource}
-                title={entryTitle}
-                description={(row) => row.description}
-                noun="resources"
-                offset={start}
-                expanded={expanded}
-                onExpand={expandStack}
-              >
-                {(row, i) => (
-                  <Card
-                    key={row.url}
-                    row={row}
-                    section={sections.find((s) => s.id === row.category)!}
-                    position={start + i + 1}
-                    size={total}
-                  />
-                )}
-              </SourceStacks>
+              {group.map(({ start, length }) => {
+                const members: Entry[] = []
+                for (let index = start; index < start + length; index++) {
+                  const row = pages.get(Math.floor(index / pageSize))?.[index % pageSize]
+                  if (!row)
+                    return (
+                      <li
+                        key={start}
+                        className="skeleton skeleton-card"
+                        aria-hidden="true"
+                        style={{ minHeight: view === 'grid' ? 220 : 128 }}
+                      />
+                    )
+                  members.push(row)
+                }
+                return (
+                  <SourceStacks
+                    key={start}
+                    rows={members}
+                    source={resourceSource}
+                    label={resourceSource}
+                    title={entryTitle}
+                    description={(row) => row.description}
+                    noun="resources"
+                    offset={start}
+                    onExpand={expandStack}
+                  >
+                    {(row, i) => (
+                      <Card
+                        key={row.url}
+                        row={row}
+                        section={sections.find((s) => s.id === row.category)!}
+                        position={start + i + 1}
+                        size={total}
+                      />
+                    )}
+                  </SourceStacks>
+                )
+              })}
             </ul>
           )
         })}

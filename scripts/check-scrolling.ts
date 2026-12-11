@@ -89,6 +89,12 @@ try {
         ) > 40
     )
     await checkWindow()
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('.virtual-results .card')].some((card) => {
+        const rect = card.getBoundingClientRect()
+        return rect.bottom > 120 && rect.top < innerHeight
+      })
+    )
     const visible = await positions()
     expect(visible.length > 0 && visible[0] > 24).toBeTruthy()
     return visible[0]

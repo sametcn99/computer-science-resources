@@ -64,7 +64,10 @@ jobs:
       - name: Compile the catalog and type-check the site offline
         run: bun run build:site
 
-      - name: Verify sitemap, legacy routes and agent access
+      - name: Install Chromium for result-window regression tests
+        run: bun --bun x playwright install --with-deps chromium --only-shell
+
+      - name: Verify routes, pagination, result windows and agent access
         run: |
           export CSBUDDY_STORAGE="$RUNNER_TEMP/csbuddy-rss"
           bun worker/tests/rss-fixture.ts
@@ -74,6 +77,7 @@ jobs:
           curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3000/robots.txt
           bun run check:site
           bun run check:pagination
+          bun run check:result-windows
           bun run check:agents
 
   compose:

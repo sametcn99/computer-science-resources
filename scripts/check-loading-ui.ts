@@ -84,6 +84,7 @@ try {
   await checkScreen('rss')
   releaseRss()
   await page.getByRole('heading', { name: 'RSS Feed' }).waitFor()
+  await page.getByRole('switch', { name: 'Stack by source' }).click()
   expect(await page.locator('.rss .card').count()).toBe(24)
   await page.getByRole('radio', { name: 'Compact view' }).click()
   await page.getByRole('searchbox').fill('python')

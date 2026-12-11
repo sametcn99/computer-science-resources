@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as Select from '@radix-ui/react-select'
 import * as Toggle from '@radix-ui/react-toggle-group'
 import {
@@ -140,11 +140,13 @@ export default function Archive({
   const [attempt, setAttempt] = useState(0)
   const { query, price, sort, current } = state
   const main = useRef<HTMLHeadingElement>(null)
+  const pendingPage = useRef<number | null>(null)
   const editing = useRef(false)
   const focusVirtual = useRef<() => void>(null)
   const focusPending = useRef(false)
   useEffect(() => {
     function restore() {
+      pendingPage.current = null
       const params = new URLSearchParams(location.search)
       const filter = params.get('price')
       const query = (params.get('q') ?? '').slice(0, maxQuery)
@@ -182,7 +184,17 @@ export default function Archive({
     remote && searchPage?.load === load && searchPage.requested === current
       ? searchPage.data
       : undefined
-  const waiting = !restored || (remote && !quick)
+  // Keep the committed page in place while fetching another page of the same query.
+  const displayed =
+    quick ??
+    (!infinite && !failed && local && searchPage?.load === load ? searchPage.data : undefined)
+  const waiting = !restored || (remote && !displayed)
+  useLayoutEffect(() => {
+    if (!quick || pendingPage.current !== current) return
+    pendingPage.current = null
+    main.current?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [quick, current])
   // biome-ignore lint/correctness/useExhaustiveDependencies: Retry repeats the same page request.
   useEffect(() => {
     if (!restored || !remote || quick) return
@@ -207,18 +219,19 @@ export default function Archive({
     const { rows, total } = await resourcePages(params.toString(), savedUrls)(1)
     return { resources: rows, total }
   }
-  const suggestion = quick?.suggestion
-  const resultCount = quick?.total ?? (c.saved ? 0 : rowCount)
+  const suggestion = displayed?.suggestion
+  const resultCount = displayed?.total ?? (c.saved ? 0 : rowCount)
   const count = Math.ceil(resultCount / pageSize)
-  const active = quick?.page ?? Math.min(current, count || 1)
+  const active = displayed?.page ?? Math.min(current, count || 1)
   const showHighlights = !c.saved && !term && sort === sorts[0] && active === 1
   const selectedPrice = prices.find((value) => value === price)
   const picks = selectedPrice && !c.price ? c.picksByPrice?.[selectedPrice] : c.picks
   const offset = (active - 1) * pageSize
-  const results = quick?.rows ?? initialRows
+  const results = displayed?.rows ?? initialRows
   const continuous = infinite && count > 1
   const globalSearch = '/?q=' + encodeURIComponent(term)
   function update(patch: Partial<typeof state>, typing = false) {
+    if (patch.current === undefined) pendingPage.current = null
     const next = { ...state, current: 1, ...patch }
     setState(next)
     const url = new URL(location.href)
@@ -243,7 +256,7 @@ export default function Archive({
       }
     }
     editing.current = typing && !!next.query.trim()
-    if (window.scrollY > 0) window.scrollTo(0, 0)
+    if (pendingPage.current !== next.current && window.scrollY > 0) window.scrollTo(0, 0)
   }
   const focusResults = useCallback(() => {
     editing.current = false
@@ -484,7 +497,7 @@ export default function Archive({
           />
         </>
       ) : results.length ? (
-        <ul className={'results ' + view}>
+        <ul className={'results ' + view} aria-busy={remote && !quick}>
           <SourceStacks
             rows={results}
             source={resourceSource}
@@ -556,9 +569,9 @@ export default function Archive({
           count={count}
           local={local}
           onChange={(n) => {
+            if (n === current) return
+            pendingPage.current = n
             update({ current: n })
-            main.current?.focus()
-            window.scrollTo(0, 0)
           }}
         />
       )}

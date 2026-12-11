@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, Layers } from 'lucide-react'
+import { sourceHost } from '../../shared/source-runs'
 import { Mark } from './mark'
 import { usePreferences } from './store'
 import type { Entry } from './shared'
 
 export function resourceSource(row: Entry) {
-  return new URL(row.url).hostname.replace(/^www\./, '')
+  return sourceHost(row.url)
 }
 
 function StackMeta({
@@ -124,7 +125,6 @@ export function SourceStacks<T extends { url: string }>({
   noun,
   children,
   offset,
-  expanded,
   onExpand,
   sourceUrl = (row) => row.url
 }: {
@@ -136,8 +136,7 @@ export function SourceStacks<T extends { url: string }>({
   noun: string
   children: (row: T, index: number) => ReactNode
   sourceUrl?: (row: T) => string
-  expanded?: ReadonlySet<string>
-  onExpand?: (urls: string[], position: number) => void
+  onExpand?: (position: number) => void
   offset?: number
 }) {
   const stacked = usePreferences((state) => state.stacked)
@@ -147,9 +146,7 @@ export function SourceStacks<T extends { url: string }>({
     const first = rows[start]
     const key = source(first)
     let end = start + 1
-    if (!expanded?.has(first.url)) {
-      while (end < rows.length && !expanded?.has(rows[end].url) && source(rows[end]) === key) end++
-    }
+    while (end < rows.length && source(rows[end]) === key) end++
     if (end === start + 1) items.push(children(first, start))
     else {
       const name = label(first)
@@ -164,10 +161,7 @@ export function SourceStacks<T extends { url: string }>({
           <details
             onToggle={({ currentTarget }) => {
               if (currentTarget.open && onExpand) {
-                onExpand(
-                  members.map((row) => row.url),
-                  (offset ?? 0) + groupStart + 1
-                )
+                onExpand((offset ?? 0) + groupStart + 1)
                 return
               }
               if (
@@ -189,7 +183,9 @@ export function SourceStacks<T extends { url: string }>({
               </span>
               <StackPreview rows={members} title={title} description={description} noun={noun} />
             </summary>
-            <ul className="stack-members">{members.map((row, i) => children(row, start + i))}</ul>
+            {!onExpand && (
+              <ul className="stack-members">{members.map((row, i) => children(row, start + i))}</ul>
+            )}
           </details>
         </li>
       )
