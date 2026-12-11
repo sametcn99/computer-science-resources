@@ -1,3 +1,4 @@
+import { maxUrlLength } from './download'
 import { parse } from 'tldts'
 import { Parser } from 'htmlparser2'
 import decodeIco from 'decode-ico'
@@ -39,9 +40,9 @@ export function parseHead(html: string, url: URL, name?: string) {
         const key = (attrs.property || attrs.name || '').toLowerCase()
         if (!tags.has(key)) tags.set(key, attrs.content)
       }
-      if (attrs.href && URL.canParse(attrs.href, base)) {
+      if (attrs.href && attrs.href.length <= maxUrlLength && URL.canParse(attrs.href, base)) {
         const link = new URL(attrs.href, base)
-        if (link.protocol !== 'https:') return
+        if (link.href.length > maxUrlLength || link.protocol !== 'https:') return
         if (name === 'base') base = link
         if (
           name === 'link' &&

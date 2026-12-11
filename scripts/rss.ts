@@ -1,13 +1,20 @@
 import { hackerNews } from './hacker-news'
 import { Parser } from 'htmlparser2'
 import { SaxesParser } from 'saxes'
-import { domain, download, type Validators } from './download'
+import { domain, download, maxUrlLength, type Validators } from './download'
 
 export function safeUrl(value: string | undefined, base?: URL) {
-  if (!value?.trim()) return
+  if (!value || value.length > maxUrlLength || !value.trim()) return
   try {
     const url = new URL(value.trim(), base)
-    if (url.protocol !== 'https:' || url.username || url.password || url.port || !domain(url))
+    if (
+      url.href.length > maxUrlLength ||
+      url.protocol !== 'https:' ||
+      url.username ||
+      url.password ||
+      url.port ||
+      !domain(url)
+    )
       return
     return url
   } catch {}
@@ -70,6 +77,7 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
   const posts = new Map<string, FeedPosts[number]>()
   let item: Record<string, string | undefined> | undefined
   let depth = 0
+  let entries = 0
   parser.on('doctype', () => {
     throw Error('DTD forbidden')
   })
@@ -80,13 +88,17 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
     }
     if (stack.length > 64) throw Error('Too deeply nested')
     const parent = stack.at(-1)
-    const url = safeUrl(attributes['xml:base'], parent?.url ?? base) ?? parent?.url ?? base
+    const inherited = parent?.url ?? base
+    const xmlBase = attributes['xml:base']
+    const url = xmlBase ? safeUrl(xmlBase, inherited) : inherited
+    if (!url) throw Error('Invalid feed base')
     stack.push({ name, url })
     if (
       !item &&
       ((name === 'entry' && parent?.name === 'feed') ||
         (name === 'item' && ['channel', 'rdf:rdf'].includes(parent?.name ?? '')))
     ) {
+      if (++entries > 2048) throw Error('Too many feed entries')
       item = {}
       depth = stack.length
     } else if (
@@ -134,6 +146,7 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
     for (const key of [...url.searchParams.keys()])
       if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key)
     const published = Number.isFinite(date) ? new Date(date).toISOString() : null
+    if (url.href.length > maxUrlLength) return
     posts.set(url.href, { title, url: url.href, published, summary })
   })
   parser.write(xml).close()

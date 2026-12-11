@@ -8,19 +8,37 @@ if (buildWorkers !== undefined && (!Number.isSafeInteger(buildWorkers) || buildW
 
 export default {
   output: Bun.env.CSBUDDY_STANDALONE === '1' ? 'standalone' : undefined,
-  ...(buildWorkers === undefined
-    ? {}
-    : {
-        experimental: {
+  images: { unoptimized: true },
+  experimental: {
+    isrFlushToDisk: false,
+    ...(buildWorkers === undefined
+      ? {}
+      : {
           cpus: Math.min(buildWorkers, Math.max(1, navigator.hardwareConcurrency - 1)),
           staticGenerationMaxConcurrency: 4
-        }
-      }),
+        })
+  },
   outputFileTracingIncludes: {
     '/og/*': ['./node_modules/@fontsource/inter/files/inter-latin-{500,700}-normal.woff']
   },
   poweredByHeader: false,
   async headers() {
+    const analytics = Bun.env.UMAMI_SCRIPT_URL ?? 'https://umami.sametcc.me/script.js'
+    const tracker = analytics && URL.canParse(analytics) ? new URL(analytics).origin : ''
+    const dev = process.env.NODE_ENV === 'development'
+    const csp = [
+      "default-src 'self'",
+      "base-uri 'none'",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
+      "frame-src 'none'",
+      "form-action 'self'",
+      "img-src 'self' data: blob:",
+      "style-src 'self' 'unsafe-inline'",
+      "script-src-attr 'none'",
+      `script-src 'self' 'unsafe-inline' ${dev ? "'unsafe-eval'" : ''} ${tracker}`,
+      `connect-src 'self' ${dev ? 'ws: wss:' : ''} ${tracker}`
+    ].join('; ')
     const pages = ['/', '/resources/:path*', '/resource/:slug'].map((source) => ({
       source,
       headers: [
@@ -36,6 +54,12 @@ export default {
       {
         source: '/:path*',
         headers: [
+          { key: 'Content-Security-Policy', value: csp },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+          },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }

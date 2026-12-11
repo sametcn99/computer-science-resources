@@ -57,7 +57,7 @@
     "decode-ico": "^0.4.1",
     "htmlparser2": "^12.0.0",
     "ipaddr.js": "^2.5.0",
-    "markdownlint-cli2": "^0.23.2",
+    "markdownlint-cli2": "^0.24.2",
     "playwright": "^1.65.2",
     "saxes": "^6.0.0",
     "sharp": "0.35.6",
@@ -83,6 +83,9 @@
     "react-dom": "^19.3.1",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
+  },
+  "overrides": {
+    "katex": "0.19.1"
   },
   "packageManager": "bun@1.4.5"
 }

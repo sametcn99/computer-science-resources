@@ -1,3 +1,4 @@
+import { publicFetch } from './download'
 import { saveRanks } from '../data/metadata'
 import { openRuntime } from './runtime'
 import type { Database } from 'bun:sqlite'
@@ -6,35 +7,48 @@ export async function refreshRanks(db: Database, signal?: AbortSignal) {
   const hosts = new Set(
     (await sites()).map((row) => new URL(row.url).hostname.replace(/^www\./, ''))
   )
-  async function download(path: string) {
-    const response = await fetch('https://tranco-list.eu/' + path, {
-      signal: signal
-        ? AbortSignal.any([signal, AbortSignal.timeout(20000)])
-        : AbortSignal.timeout(20000)
-    })
-    if (!response.ok) throw new Error('Tranco returned ' + response.status)
-    return response
+  async function* download(path: string, limit: number) {
+    const timeout = AbortSignal.timeout(20000)
+    const response = await publicFetch(
+      new URL('https://tranco-list.eu/' + path),
+      signal ? AbortSignal.any([signal, timeout]) : timeout,
+      'ranks'
+    )
+    if (response.status !== 200 || !response.body) {
+      await response.body?.cancel()
+      throw Error('Tranco returned ' + response.status)
+    }
+    const decoder = new TextDecoder()
+    for await (const chunk of response.body) {
+      limit -= chunk.byteLength
+      if (limit < 0) throw Error('Large Tranco response')
+      yield decoder.decode(chunk, { stream: true })
+    }
+    yield decoder.decode()
   }
   try {
-    const id = (await (await download('top-1m-id')).text()).trim()
+    let value = ''
+    for await (const chunk of download('top-1m-id', 128)) value += chunk
+    const id = value.trim()
     if (!/^[A-Z0-9]+$/.test(id)) throw new Error('Invalid list ID')
     if (signal && db.query('SELECT 1 FROM tranco WHERE id=?').get(id)) {
       db.run('UPDATE tranco SET checked=?', [Date.now()])
       return true
     }
-    const response = await download('download/' + id + '/1000000')
-    if (!response.body) throw new Error('Missing Tranco response body')
     const ranks: Record<string, number> = {}
     let last = 0
     let pending = ''
     function readLine(line: string) {
+      if (line.length > 512) throw Error('Large Tranco row')
       const [rank, host] = line.trimEnd().split(',')
-      last = Number(rank)
+      if (Number(rank) !== last + 1 || last >= 1000000) throw Error('Invalid Tranco rank')
+      last++
       if (hosts.has(host)) ranks[host] = last
     }
-    for await (const chunk of response.body.pipeThrough(new TextDecoderStream())) {
+    for await (const chunk of download('download/' + id + '/1000000', 64 * 1024 * 1024)) {
       const lines = (pending + chunk).split('\n')
       pending = lines.pop() ?? ''
+      if (pending.length > 512) throw Error('Large Tranco row')
       for (const line of lines) readLine(line)
     }
     if (pending) readLine(pending)

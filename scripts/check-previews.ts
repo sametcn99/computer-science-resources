@@ -5,7 +5,8 @@ import { saveRanks } from '../data/metadata'
 import { runtimePath } from '../data/runtime'
 import { openRuntime } from './runtime'
 import { Database } from 'bun:sqlite'
-import { expect } from 'bun:test'
+import { expect, spyOn } from 'bun:test'
+import { refreshRanks } from './refresh-ranks'
 import sharp from 'sharp'
 import { download, fallbackIcon, optimizeIcon, parseHead, publicAddress } from './site-preview'
 
@@ -89,6 +90,29 @@ try {
     expect(db.query('SELECT preview FROM previews WHERE url=?').get(url.href)).toEqual({
       preview: JSON.stringify(head.preview)
     })
+    // Simulate a compromised ranking service without making any network requests.
+    const dns = spyOn(Bun.dns, 'lookup').mockResolvedValue([
+      { address: '8.8.8.8', family: 4, ttl: 60 }
+    ])
+    const request = spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(null, { status: 302, headers: { Location: 'http://127.0.0.1/' } })
+    )
+    try {
+      expect(await refreshRanks(db)).toBeUndefined()
+      expect(request).toHaveBeenCalledTimes(1)
+      expect(request.mock.calls[0][1]?.redirect).toBe('manual')
+      expect(String(request.mock.calls[0][0])).toBe('https://8.8.8.8/top-1m-id')
+      dns.mockResolvedValue([{ address: '169.254.169.254', family: 4, ttl: 60 }])
+      expect(await refreshRanks(db)).toBeUndefined()
+      expect(request).toHaveBeenCalledTimes(1)
+      dns.mockResolvedValue([{ address: '8.8.8.8', family: 4, ttl: 60 }])
+      request.mockResolvedValueOnce(new Response('A'.repeat(129)))
+      expect(await refreshRanks(db)).toBeUndefined()
+      expect(request).toHaveBeenCalledTimes(2)
+    } finally {
+      request.mockRestore()
+      dns.mockRestore()
+    }
     expect(db.query('SELECT rank FROM ranks').get()).toEqual({ rank: 10 })
     expect(db.query('SELECT count(DISTINCT id) n FROM icons').get()).toEqual({ n: 1 })
     expect(

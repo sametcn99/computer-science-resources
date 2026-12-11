@@ -18,6 +18,24 @@ async function get(path: string, type: string, accept = '*/*') {
 const html = await get('/', 'text/html', 'text/html, text/markdown;q=0.2')
 expect(html.headers.get('vary') ?? '').toMatch(/\bAccept\b/i)
 expect(html.headers.get('link') ?? '').toMatch(/rel="api-catalog"/)
+const csp = html.headers.get('content-security-policy') ?? ''
+for (const rule of [
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "base-uri 'none'",
+  "script-src-attr 'none'"
+])
+  expect(csp).toContain(rule)
+expect(html.headers.get('x-content-type-options')).toBe('nosniff')
+expect(
+  (
+    await fetch(new URL('/mcp', base), {
+      method: 'POST',
+      headers: { Origin: 'https://foreign.example' },
+      body: '{}'
+    })
+  ).status
+).toBe(403)
 const home = await html.text()
 expect(home).toMatch(
   /<form [^>]*toolname="search_resources"[^>]*toolautosubmit=[^>]*tooldescription=/

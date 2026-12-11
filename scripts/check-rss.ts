@@ -46,6 +46,9 @@ expect(
 ).toBe(20)
 for (const invalid of [
   '<html/>',
+  atom.replace('<entry>', '<entry xml:base="https://example.org/' + 'a'.repeat(5000) + '/">'),
+  atom.replace('href="entry"', 'href="' + 'ş'.repeat(1000) + '"'),
+  rss(item.repeat(2049)),
   rss(item.replace('2023', '2099')),
   '<rss><channel>',
   rss(item.replace('/post', 'javascript:evil')),

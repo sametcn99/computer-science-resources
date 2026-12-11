@@ -2,6 +2,9 @@ import type { NextApiRequest, NextApiResponse } from 'next'
 import { runtime } from '../../../data/runtime'
 import { current } from '../../../app/rss/publication'
 
+// Share a single immutable publication across requests, including clients without gzip.
+let cached: { version: string; gzip: Buffer<ArrayBuffer>; plain?: Buffer } | undefined
+
 // App Router strips Content-Encoding. Use the Node response for precompressed files.
 export const config = { api: { responseLimit: false, bodyParser: false } }
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -27,13 +30,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       .split(/\s*;\s*q=/)
     return encoding === 'gzip' && Number(quality) > 0
   })
-  const row = db
-    ?.query<{ gzip: Uint8Array<ArrayBuffer> }, [string]>(
-      'SELECT gzip FROM publications WHERE version=?'
-    )
-    .get(publication.version)
-  if (!row) return res.status(503).end()
-  const data = Buffer.from(gzip ? row.gzip : Bun.gunzipSync(row.gzip))
+  if (cached?.version !== publication.version) {
+    const row = db
+      ?.query<{ gzip: Uint8Array<ArrayBuffer> }, [string]>(
+        'SELECT gzip FROM publications WHERE version=?'
+      )
+      .get(publication.version)
+    if (!row) return res.status(503).end()
+    cached = { version: publication.version, gzip: Buffer.from(row.gzip) }
+  }
+  if (!gzip) cached.plain ??= Buffer.from(Bun.gunzipSync(cached.gzip))
+  const data = gzip ? cached.gzip : cached.plain!
   if (gzip) res.setHeader('Content-Encoding', 'gzip')
   res.setHeader('Content-Length', data.length)
   res.end(req.method === 'HEAD' ? undefined : data)

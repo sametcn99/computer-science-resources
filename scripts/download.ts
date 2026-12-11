@@ -19,17 +19,25 @@ export class HttpError extends Error {
   }
 }
 
-// Resolve once, then pass only a public address to the TLS socket. Recheck each redirect.
-export async function download(
+export const maxUrlLength = 4096
+
+// Resolve once and pin the TLS socket to that public address. Callers handle redirects.
+export async function publicFetch(
   url: URL,
-  mode: boolean | 'feed' = false,
-  redirects = 3,
-  signal = AbortSignal.timeout(5500),
+  signal: AbortSignal,
+  mode: boolean | 'feed' | 'ranks',
   validators?: Validators
-): Promise<{ url: URL; bytes: Uint8Array; validators: Validators; unchanged: boolean }> {
-  const image = mode === true
+) {
   const feed = mode === 'feed'
-  if (url.protocol !== 'https:' || url.username || url.password || url.port || !domain(url))
+  const image = mode === true
+  if (
+    url.href.length > maxUrlLength ||
+    url.protocol !== 'https:' ||
+    url.username ||
+    url.password ||
+    url.port ||
+    !domain(url)
+  )
     throw Error('Invalid destination')
 
   signal.throwIfAborted()
@@ -37,7 +45,7 @@ export async function download(
   if (!resolved || !publicAddress(resolved.address)) throw Error('Non-public address')
   const address = new URL(url)
   address.hostname = resolved.address
-  const response = await fetch(address, {
+  return fetch(address, {
     signal,
     redirect: 'manual',
     proxy: false,
@@ -47,13 +55,28 @@ export async function download(
       ...(validators?.modified ? { 'If-Modified-Since': validators.modified } : {}),
       host: url.hostname,
       'user-agent': 'CSBuddyPreview/1.0 (+https://github.com/sametcn99/computer-science-resources)',
-      accept: feed
-        ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
-        : image
-          ? 'image/*'
-          : 'text/html'
+      accept:
+        mode === 'ranks'
+          ? 'text/plain, text/csv'
+          : feed
+            ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
+            : image
+              ? 'image/*'
+              : 'text/html'
     }
   })
+}
+
+export async function download(
+  url: URL,
+  mode: boolean | 'feed' = false,
+  redirects = 3,
+  signal = AbortSignal.timeout(5500),
+  validators?: Validators
+): Promise<{ url: URL; bytes: Uint8Array; validators: Validators; unchanged: boolean }> {
+  const image = mode === true
+  const feed = mode === 'feed'
+  const response = await publicFetch(url, signal, mode, validators)
   const received = {
     etag: response.headers.get('etag'),
     modified: response.headers.get('last-modified')

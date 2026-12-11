@@ -6,7 +6,11 @@ import { origin } from '../shared'
 
 export async function POST(request: Request) {
   const caller = request.headers.get('origin')
-  if (caller && caller !== origin && caller !== new URL(request.url).origin)
+  if (
+    caller &&
+    caller !== origin &&
+    !(process.env.NODE_ENV === 'development' && caller === new URL(request.url).origin)
+  )
     return new Response('Forbidden', { status: 403 })
   const server = new McpServer(serverInfo)
   server.registerTool(
