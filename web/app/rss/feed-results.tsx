@@ -30,15 +30,10 @@ export function FeedResults({ posts, view, sponsor, children }: Props) {
       } else result.push({ start, rows: posts.slice(start, end) })
       start = end
     }
-    if (sponsor && result.length) {
-      const index = Math.min(3, result.length)
-      // Keep virtual scroll anchors ordered without consuming an article position.
-      result.splice(index, 0, { start: result[index - 1].start + 0.5, rows: [] })
-    }
     return result
-  }, [posts, expanded, stacked, sponsor])
+  }, [posts, expanded, stacked])
   // Keep short feeds in normal document flow, including their server-rendered links.
-  const windowed = hydrated && slots.length > 2 * pageSize + Number(sponsor)
+  const windowed = hydrated && slots.length > 2 * pageSize
   const { container, columns, margin, virtual, setFocused } = useResultWindow({
     slots,
     view,
@@ -61,7 +56,6 @@ export function FeedResults({ posts, view, sponsor, children }: Props) {
     }
   })
   function renderSlot({ start, rows }: (typeof slots)[number]) {
-    if (!rows.length) return <FeedSponsor key="sponsor" view={view} />
     return (
       <SourceStacks
         key={rows[0].url}
@@ -78,6 +72,14 @@ export function FeedResults({ posts, view, sponsor, children }: Props) {
         {children}
       </SourceStacks>
     )
+  }
+  // Attach the sponsor to a complete row, keeping article positions and cursors intact.
+  function renderRange(start: number, end: number) {
+    const cells = slots.slice(start, end).map(renderSlot)
+    const after = Math.min(columns === 1 ? 3 : columns, slots.length)
+    if (sponsor && start < after && after <= end)
+      cells.splice(after - start, 0, <FeedSponsor key="sponsor" view={view} />)
+    return cells
   }
   const className = view === 'grid' ? `${resultsClasses} ${gridViewClasses}` : resultsClasses
   return (
@@ -111,12 +113,12 @@ export function FeedResults({ posts, view, sponsor, children }: Props) {
             data-view={view}
             style={{ transform: 'translateY(' + (item.start - margin) + 'px)' }}
           >
-            {slots.slice(item.index * columns, (item.index + 1) * columns).map(renderSlot)}
+            {renderRange(item.index * columns, (item.index + 1) * columns)}
           </ul>
         ))
       ) : (
         <ul role="presentation" className={className} data-view={view}>
-          {slots.map(renderSlot)}
+          {renderRange(0, slots.length)}
         </ul>
       )}
     </div>

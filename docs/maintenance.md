@@ -230,7 +230,7 @@ Use `bun run refresh:ranks --snapshot` and `bun run refresh:openpagescore` to re
 
 With source stacks enabled, resource pagination counts each consecutive host group as one visible result. The last page can be shorter. The total count continues to include every resource in each stack.
 
-The RSS reader also counts consecutive publisher groups when loading more. Cursors point to the last article of a complete group. Saved and unread selections apply the same grouping after filtering, and sponsorship does not consume a content slot.
+The RSS reader also counts consecutive publisher groups when loading more. Cursors point to the last article of a complete group. Saved and unread selections apply the same grouping after filtering. In the All tab, the sponsor spans its own row after the first row of a multi-column grid or after three items in a single column. It adds height to the preceding virtual row and leaves all 24 content positions available for articles or groups.
 
 ## Catalog analytics
 

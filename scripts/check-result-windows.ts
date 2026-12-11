@@ -240,6 +240,19 @@ async function archiveWindows() {
 
 async function liveCursors() {
   const p = await page()
+  async function checkGrid(columns: number) {
+    const layout = await p.locator('.feed-results').evaluate((feed) => {
+      const cells = [...feed.querySelectorAll(':scope > ul > li:not(.feed-sponsor)')]
+      const top = cells.at(-1)!.getBoundingClientRect().top
+      const sponsors = feed.querySelectorAll('.feed-sponsor')
+      return {
+        lastRow: cells.filter((cell) => cell.getBoundingClientRect().top === top).length,
+        sponsors: sponsors.length,
+        fullWidth: sponsors[0]?.getBoundingClientRect().width === feed.getBoundingClientRect().width
+      }
+    })
+    expect(layout).toEqual({ lastRow: columns, sponsors: 1, fullWidth: true })
+  }
   const cursors: number[] = []
   p.on('request', (request) => {
     const url = new URL(request.url())
@@ -252,10 +265,15 @@ async function liveCursors() {
   await p.waitForFunction(
     () => document.querySelectorAll('.feed-results > ul > li:not(.feed-sponsor)').length === 24
   )
+  await checkGrid(3)
   await p.getByRole('button', { name: 'Load more' }).click()
   await p.waitForFunction(
     () => document.querySelectorAll('.feed-results > ul > li:not(.feed-sponsor)').length === 48
   )
+  await checkGrid(3)
+  await p.setViewportSize({ width: 820, height: 800 })
+  await checkGrid(2)
+  await p.setViewportSize({ width: 1400, height: 800 })
   await p.reload()
   await p.getByRole('button', { name: 'Load more' }).waitFor()
   cursors.length = 0
@@ -263,6 +281,7 @@ async function liveCursors() {
   const more = p.getByRole('button', { name: 'Load more' })
   await more.click()
   await p.locator('.feed-results .card[data-post-url]').nth(47).waitFor()
+  await checkGrid(3)
   // Hold the third page while switching from normal rows to a measured window.
   let release!: () => void
   const gate = new Promise<void>((resolve) => {

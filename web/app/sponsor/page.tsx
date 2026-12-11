@@ -113,8 +113,8 @@ export default function Sponsor() {
             <div className="p-[clamp(20px,3vw,38px)]">
               <h3 className="text-[clamp(24px,3vw,36px)] tracking-[-.04em]">RSS Feed card</h3>
               <p className="my-3! text-base leading-relaxed text-(--soft)">
-                A sponsored card near the top of the reader’s All tab. It sits alongside articles in
-                grid, list and compact views and opens your announcement.
+                A sponsored card near the top of the reader’s All tab. It spans a full row in grid,
+                list and compact views and opens your announcement.
               </p>
               <p className="leading-relaxed">
                 A tool team could link to release notes and a getting-started example for its new
