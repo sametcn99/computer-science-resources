@@ -180,15 +180,16 @@ async function callWebMcp(tool: string, input: unknown, status = 200) {
   return response.json()
 }
 
-const webMcpTools = await (await get('/api/webmcp', 'application/json')).json()
-expect(webMcpTools.map((tool: { name: string }) => tool.name)).toStrictEqual([
+const webMcpNames = [
   'list_resource_categories',
   'browse_collection',
   'get_resource_details',
   'find_related_resources',
   'list_rss_sources',
   'search_rss_posts'
-])
+]
+const webMcpTools = await (await get('/api/webmcp', 'application/json')).json()
+expect(webMcpTools.map((tool: { name: string }) => tool.name)).toStrictEqual(webMcpNames)
 const directory = await callWebMcp('list_resource_categories', {})
 expect(directory.all).toStrictEqual({ path: '/', count: urls.size })
 expect(directory.categories.map(({ id }: { id: string }) => id)).toStrictEqual(
@@ -268,14 +269,21 @@ if (process.argv.includes('--browser')) {
         { name, input }
       )
     }
-    await page.waitForFunction(async () => {
+    const ready = await page.evaluate(async (names) => {
       const context = (
         document as Document & {
           modelContext?: { getTools(): Promise<{ name: string }[]> }
         }
       ).modelContext
-      return (await context?.getTools())?.some((tool) => tool.name === 'find_related_resources')
-    })
+      const deadline = performance.now() + 10_000
+      while (context && performance.now() < deadline) {
+        const tools = await context.getTools()
+        if (names.every((name) => tools.some((tool) => tool.name === name))) return true
+        await new Promise((resolve) => setTimeout(resolve, 50))
+      }
+      return false
+    }, webMcpNames)
+    expect(ready, 'All WebMCP tools registered').toBe(true)
     expect((await invoke('list_resource_categories')).all).toStrictEqual(directory.all)
     expect(
       (await invoke('browse_collection', { collection, price: 'free', sort: 'name_asc' })).resources
