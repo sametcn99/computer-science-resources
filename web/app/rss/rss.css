@@ -1,3 +1,28 @@
+.rss-agent-control .agent-trigger {
+  width: auto;
+  height: 34px;
+  padding: 0 10px;
+  gap: 6px;
+}
+.rss-agent-control .agent-trigger svg {
+  width: 16px;
+  height: 16px;
+}
+.agent-rss-overlay.overlay {
+  z-index: 24;
+}
+.agent-card-rss.agent-card {
+  z-index: 25;
+}
+@media (min-width: 951px) {
+  .agent-card-rss.agent-card {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(488px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+  }
+}
 .rss .heading > svg {
   color: var(--accent);
   width: 25px;

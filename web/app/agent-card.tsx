@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Bot, Check, ChevronRight, Copy, Link2, X } from 'lucide-react'
-import { origin } from './shared'
+import { ArrowUpRight, Bot, Check, ChevronRight, Copy, Link2, X } from 'lucide-react'
+import { agentGuides, type AgentArea } from './agent-guidance'
 
-const archiveUrl = origin + '/'
-const example =
-  'Find three free SQL courses for beginners with interactive exercises. Compare them and link to each course.'
-const prompt = `Use the archive at ${archiveUrl} to help me. ${example}`
-
-function CopyButton({ value, label }: { value: string; label: string }) {
+function CopyButton({
+  value,
+  label,
+  link = false
+}: {
+  value: string
+  label: string
+  link?: boolean
+}) {
   const manual = useRef<HTMLTextAreaElement>(null)
   const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle')
   useEffect(() => {
@@ -27,7 +30,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
       setState('manual')
     }
   }
-  const Icon = state === 'copied' ? Check : value === archiveUrl ? Link2 : Copy
+  const Icon = state === 'copied' ? Check : link ? Link2 : Copy
   return (
     <>
       <button className="agent-copy" type="button" onClick={copy}>
@@ -46,7 +49,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
           ref={manual}
           aria-label="Select and copy manually"
           readOnly
-          rows={value === archiveUrl ? 2 : 6}
+          rows={link ? 2 : 6}
           value={value}
           onFocus={(event) => event.currentTarget.select()}
         />
@@ -55,52 +58,85 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   )
 }
 
-export function AgentCard() {
+export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
+  const guide = agentGuides[area]
+  const rss = area === 'rss'
+  const panel = (
+    <>
+      <Dialog.Overlay
+        className={rss ? 'overlay agent-rss-overlay' : 'overlay'}
+        onClick={() => setOpen(false)}
+      />
+      <Dialog.Content
+        className={rss ? 'agent-card agent-card-rss' : 'agent-card'}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          trigger.current?.focus({ preventScroll: true })
+        }}
+      >
+        <div className="agent-card-header">
+          <Dialog.Title>
+            <Bot aria-hidden="true" />
+            {guide.title}
+          </Dialog.Title>
+          <Dialog.Close className="agent-close" aria-label="Close AI agent card">
+            <X aria-hidden="true" />
+          </Dialog.Close>
+        </div>
+        <Dialog.Description>{guide.description}</Dialog.Description>
+        <section className="agent-tool-section">
+          <h3>WebMCP tools</h3>
+          <dl>
+            {guide.tools.map(([name, description]) => (
+              <div key={name}>
+                <dt>
+                  <code>{name}</code>
+                </dt>
+                <dd>{description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section className="agent-examples">
+          <h3>{rss ? 'Example prompt' : 'Example prompts'}</h3>
+          {guide.prompts.map(({ label, text }, i) => (
+            <details key={label} open={i === 0}>
+              <summary>
+                <ChevronRight aria-hidden="true" />
+                {label}
+              </summary>
+              <p>{text}</p>
+              <CopyButton value={text} label="Copy prompt with URL" />
+            </details>
+          ))}
+        </section>
+        <CopyButton value={guide.url} label={guide.urlLabel} link />
+        <a className="agent-fallback" href={guide.fallback.href}>
+          {guide.fallback.label} <ArrowUpRight aria-hidden="true" />
+        </a>
+      </Dialog.Content>
+    </>
+  )
   return (
-    <div className="agent-control">
+    <div className={rss ? 'agent-control rss-agent-control' : 'agent-control'}>
       <Dialog.Root open={open} onOpenChange={setOpen}>
-        <Dialog.Trigger ref={trigger} className="agent-trigger" aria-label="Ask your AI agent">
-          <Bot aria-hidden="true" />
-          <span className="header-action-label" aria-hidden="true">
-            <span>Ask your AI agent</span>
-          </span>
-        </Dialog.Trigger>
-        <Dialog.Overlay className="overlay" onClick={() => setOpen(false)} />
-        <Dialog.Content
-          className="agent-card"
-          onCloseAutoFocus={(event) => {
-            event.preventDefault()
-            trigger.current?.focus({ preventScroll: true })
-          }}
+        <Dialog.Trigger
+          ref={trigger}
+          className="agent-trigger"
+          aria-label={rss ? 'Ask AI about RSS' : guide.title}
         >
-          <div className="agent-card-header">
-            <Dialog.Title>
-              <Bot aria-hidden="true" />
-              Ask your AI agent
-            </Dialog.Title>
-            <Dialog.Close className="agent-close" aria-label="Close AI agent card">
-              <X aria-hidden="true" />
-            </Dialog.Close>
-          </div>
-          <Dialog.Description>
-            Share the archive URL with your AI agent and tell it what you want to learn.
-          </Dialog.Description>
-          <CopyButton value={archiveUrl} label="Copy archive URL" />
-          <details
-            onToggle={(event) => {
-              if (event.currentTarget.open) event.currentTarget.scrollIntoView({ block: 'nearest' })
-            }}
-          >
-            <summary>
-              <ChevronRight aria-hidden="true" />
-              Example prompt
-            </summary>
-            <p>“{example}”</p>
-            <CopyButton value={prompt} label="Copy prompt with URL" />
-          </details>
-        </Dialog.Content>
+          <Bot aria-hidden="true" />
+          {rss ? (
+            <span>Ask AI</span>
+          ) : (
+            <span className="header-action-label" aria-hidden="true">
+              <span>{guide.title}</span>
+            </span>
+          )}
+        </Dialog.Trigger>
+        {rss ? <Dialog.Portal>{panel}</Dialog.Portal> : panel}
       </Dialog.Root>
     </div>
   )

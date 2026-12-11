@@ -135,7 +135,11 @@ try {
     for (const dismiss of [
       () => clickInPlace(dialog.getByRole('button', { name: 'Close AI agent card' })),
       () => agentPage.keyboard.press('Escape'),
-      () => agentPage.mouse.click(10, 160)
+      async () => {
+        const box = await dialog.boundingBox()
+        if (!box) throw Error('Expected the AI agent dialog to be visible')
+        await agentPage.mouse.click(box.x > 10 ? 10 : box.width / 2, box.y / 2)
+      }
     ]) {
       await clickInPlace(agent)
       await dialog.waitFor()

@@ -15,6 +15,7 @@ import {
   X
 } from 'lucide-react'
 import { Shell } from '../library'
+import { AgentCard } from '../agent-card'
 import { BrowsingSwitches } from '../browsing-switches'
 import { FeedResults } from './feed-results'
 import { Mark } from '../mark'
@@ -291,6 +292,7 @@ export default function Reader({
           </div>
           <FeedControls {...controls} />
           <BrowsingSwitches infinite={infinite} setInfinite={setInfinite} />
+          <AgentCard area="rss" />
           <div className="rss-tools">
             <button
               type="button"

@@ -1,8 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Post } from '../../../shared/rss/posts'
-import { ArrowUpRight } from 'lucide-react'
-import { pageSize, rssSponsorPath, siteName } from '../shared'
-import { SiteLink } from '../navigation'
+import { pageSize } from '../shared'
+import { FeedSponsor } from './feed-sponsor'
 import { usePreferences } from '../store'
 import { SourceStacks } from '../source-stacks'
 import { useResultWindow } from '../use-result-window'
@@ -61,23 +60,7 @@ export function FeedResults({ posts, view, sponsor, children }: Props) {
     }
   })
   function renderSlot({ start, rows }: (typeof slots)[number]) {
-    if (!rows.length)
-      return (
-        <li key="sponsor" className="card feed-sponsor">
-          <div className="resource">
-            <span className="initial" aria-hidden="true">
-              CS
-            </span>
-            <strong>{siteName} · Sponsored</strong>
-          </div>
-          <h2>
-            <SiteLink href={rssSponsorPath}>
-              Sponsor this spot <ArrowUpRight aria-hidden="true" />
-            </SiteLink>
-          </h2>
-          {view !== 'compact' && <p>Feature your project in the CSBuddy feed.</p>}
-        </li>
-      )
+    if (!rows.length) return <FeedSponsor key="sponsor" view={view} />
     return (
       <SourceStacks
         key={rows[0].url}

@@ -1,6 +1,6 @@
 # CSBuddy architecture
 
-CSBuddy publishes a curated computer science catalog and a continuously refreshed RSS reader. The catalog is versioned as editorial data in Git. Feed discovery, publication and website enrichment run independently on the deployment host. Browsers own personal reading state. The application provides public HTML, Markdown, JSON and read-only A2A and MCP search.
+CSBuddy publishes a curated computer science catalog and a continuously refreshed RSS reader. The catalog is versioned as editorial data in Git. Feed discovery, publication and website enrichment run independently on the deployment host. Browsers own personal reading state. The application provides public HTML, Markdown, JSON and read-only A2A and MCP search. The archive header and RSS toolbar provide separate WebMCP guides and example prompts.
 
 This document describes the repository implementation. The [maintenance guide](maintenance.md) covers commands, deployment and recovery. The [contribution guide](../CONTRIBUTING.md) covers editorial changes.
 

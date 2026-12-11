@@ -427,7 +427,7 @@ aside > nav {
   z-index: 5;
   top: calc(100% + 12px);
   right: 0;
-  width: min(354px, calc(100vw - 32px));
+  width: min(432px, calc(100vw - 32px));
   max-height: calc(100dvh - var(--header-height) - 20px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -506,6 +506,65 @@ aside > nav {
 }
 .agent-card details[open] {
   padding-bottom: 6px;
+}
+.agent-card :is(.agent-tool-section, .agent-examples) {
+  margin-block: 16px;
+}
+.agent-card h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--slate-12);
+}
+.agent-tool-section dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.agent-tool-section dl div {
+  padding: 7px 9px;
+  border: 1px solid var(--slate-6);
+  border-radius: 7px;
+  background: var(--slate-2);
+}
+.agent-tool-section dt {
+  overflow-wrap: anywhere;
+  color: var(--violet-11);
+}
+.agent-tool-section code {
+  font-size: 12px;
+}
+@media (min-width: 650px) {
+  .agent-card:not(.agent-card-rss) .agent-tool-section dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.agent-tool-section dd {
+  margin: 3px 0 0;
+  color: var(--soft);
+}
+.agent-examples summary {
+  margin-top: 0;
+}
+.agent-examples details > p {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--slate-1);
+  color: var(--slate-11);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.agent-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-block: 10px 4px;
+  color: var(--mint-11);
+}
+.agent-fallback svg {
+  width: 14px;
+  height: 14px;
 }
 .agent-card textarea {
   width: 100%;
@@ -1140,7 +1199,7 @@ footer nav svg {
     position: fixed;
     inset: auto 0 0;
     width: auto;
-    max-height: calc(100dvh - 20px);
+    max-height: calc(100dvh - 48px);
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     border-radius: 17px 17px 0 0;
   }

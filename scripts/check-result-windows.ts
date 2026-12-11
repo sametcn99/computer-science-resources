@@ -27,6 +27,42 @@ async function waitForVisibleRows(page: Page, selector: string) {
   }, selector)
 }
 
+async function agentHelp() {
+  const p = await page()
+  await p.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await p.goto('/')
+  const archive = p.getByRole('button', { name: 'Ask your AI agent' })
+  await archive.click()
+  const archiveGuide = p.getByRole('dialog', { name: 'Ask your AI agent' })
+  await archiveGuide.getByText('browse_collection', { exact: true }).waitFor()
+  await archiveGuide.getByText('Build a practice plan', { exact: true }).click()
+  await archiveGuide.getByRole('button', { name: 'Copy prompt with URL' }).last().click()
+  const archivePrompt = await p.evaluate(() => navigator.clipboard.readText())
+  expect(archivePrompt).toContain('find_related_resources')
+  expect(archivePrompt).toContain('three-session practice plan')
+  await p.keyboard.press('Escape')
+  await archiveGuide.waitFor({ state: 'hidden' })
+
+  await p.setViewportSize({ width: 320, height: 760 })
+  await p.goto('/rss')
+  const rss = p.getByRole('button', { name: 'Ask AI about RSS' })
+  await rss.click()
+  const rssGuide = p.getByRole('dialog', { name: 'Use RSS with an AI agent' })
+  await rssGuide.getByText('list_rss_sources', { exact: true }).waitFor()
+  await rssGuide.getByText('search_rss_posts', { exact: true }).waitFor()
+  await rssGuide.getByRole('button', { name: 'Copy prompt with URL' }).click()
+  const rssPrompt = await p.evaluate(() => navigator.clipboard.readText())
+  expect(rssPrompt).toMatch(/https?:\/\/[^ ]+\/rss/)
+  expect(rssPrompt).toContain('WebMCP')
+  expect(rssPrompt).toContain('list_rss_sources')
+  expect(rssPrompt).toContain('search_rss_posts')
+  expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await p.keyboard.press('Escape')
+  await rssGuide.waitFor({ state: 'hidden' })
+  expect(await rss.evaluate((el) => document.activeElement === el)).toBe(true)
+  await p.close()
+}
+
 async function delayedKeyboardPage() {
   const p = await page()
   await p.addInitScript(() =>
@@ -387,6 +423,7 @@ try {
     true
   )
   await grouped.close()
+  await agentHelp()
   await delayedKeyboardPage()
   await filteredPagination()
   await archiveWindows()

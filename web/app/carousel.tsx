@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, TrendingUp } from 'lucide-react'
 import { animate } from 'motion/mini'
+import { SpotlightWave } from './spotlight-wave'
 import { Mark } from './mark'
 import { label } from './library'
 import { SiteLink } from './navigation'
@@ -18,23 +19,6 @@ const tints: Record<string, string> = {
   tryhackme: '#ff8581',
   w3schools: '#56d899',
   owasp: '#a9acff'
-}
-
-function Wave() {
-  return (
-    <svg
-      className="wave"
-      aria-hidden="true"
-      viewBox="0 0 640 240"
-      preserveAspectRatio="none"
-      fill="none"
-    >
-      {Array.from({ length: 30 }, (_, i) => {
-        const path = `M0 ${125 + i * 4} C 152 ${245 + i * 2}, 182 ${-65 + i * 5}, 355 ${89 + i * 3} S 528 ${241 - i * 6}, 665 ${30 + i * 4}`
-        return <path key={path} d={path} />
-      })}
-    </svg>
-  )
 }
 
 export default function Carousel({ picks }: { picks: Entry[] }) {
@@ -144,7 +128,7 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
       }}
     >
       <div className="spotlight-art" aria-hidden="true">
-        <Wave />
+        <SpotlightWave />
         <div className="emblem" key={current.slug} ref={emblem}>
           <Mark row={current} />
         </div>

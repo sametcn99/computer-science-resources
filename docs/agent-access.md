@@ -62,7 +62,9 @@ Read the reply in `result.message.parts[0].text`. Queries have the same 200-char
 
 ## Use WebMCP in the browser
 
-Open a CSBuddy page in a browser with WebMCP enabled. Browser agents can discover these read-only tools.
+Open a CSBuddy page in a browser with WebMCP enabled. The header’s **Ask your AI agent** button explains catalog search and offers prompts for comparing courses or building a practice plan. On the RSS Feed, **Ask AI** opens a guide to publisher lookup and article search with a copyable prompt. Paste a prompt into your browser agent while the relevant CSBuddy page is open.
+
+Agents can also read the [public RSS JSON feed](https://csbuddy.dev/rss/posts.json) or the [public archive text index](https://csbuddy.dev/llms.txt). Browser agents can discover these read-only tools.
 
 | Tool | Use |
 | --- | --- |

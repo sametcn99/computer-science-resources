@@ -222,6 +222,6 @@ The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) reg
 
 ## Sponsorship
 
-The [sponsor page](https://csbuddy.dev/sponsor) explains the Resources spotlight and the in-feed RSS card. Both spots link to their respective section on that page. Placement inquiries use `sametcn99@gmail.com` and community contributions go to [GitHub Sponsors](https://github.com/sponsors/sametcn99).
+The [sponsor page](https://csbuddy.dev/sponsor) explains the Resources spotlight and the in-feed RSS card. The RSS card shares the decorative waves from Popular Picks and has layouts for grid, list and compact. Hover and keyboard focus animate the artwork when motion is enabled. Both spots link to their respective section on that page. Placement inquiries use `sametcn99@gmail.com` and community contributions go to [GitHub Sponsors](https://github.com/sponsors/sametcn99).
 
 The [GitHub Sponsors workflow](../.github/workflows/github-sponsors.yml) queries active public sponsorships daily and accepts manual runs. It updates [the footer snapshot](../web/app/sponsor/github-sponsors.json) only when the public roster changes. Individuals and organizations are displayed separately. The workflow uses its GitHub token by default. Set the `CSBUDDY_SPONSORS_TOKEN` repository secret if the installation token cannot read the sponsor listing.
