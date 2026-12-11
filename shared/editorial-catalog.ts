@@ -31,11 +31,13 @@ const aliases = new Map([
   ['https://techinterviewhandbook.org/', 'https://www.techinterviewhandbook.org/'],
   ['http://highscalability.com/', 'https://highscalability.com/']
 ])
+export const feedUrls = new Map<string, string>()
 export const summaries = new Map<string, string>()
 for (const category of catalog)
   for (const topic of category.subcategories)
     for (const row of topic.resources) {
       if (!summaries.has(row.url)) summaries.set(row.url, row.summary)
+      if (row.feedUrl) feedUrls.set(row.url, row.feedUrl)
       if (row.searchTitle) searchTitles.set(row.url, row.searchTitle)
     }
 function canonicalSlug(url: string) {

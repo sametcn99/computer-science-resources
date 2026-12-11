@@ -100,6 +100,18 @@ try {
   expect(
     tools.tools.some((tool) => tool.name === 'search_resources' && tool.annotations?.readOnlyHint)
   ).toBeTruthy()
+  expect(tools.tools.length).toBe(9)
+  const detail = await client.callTool({
+    name: 'get_resource_details',
+    arguments: { slug: 'sqlbolt.com', include: 'related,preview' }
+  })
+  expect(detail.structuredContent).toHaveProperty('preview')
+  expect(detail.structuredContent).toHaveProperty('related.0.slug')
+  const batch = await client.callTool({
+    name: 'get_resource_details_batch',
+    arguments: { slugs: ['sqlbolt.com', 'missing-check'] }
+  })
+  expect(batch.structuredContent).toHaveProperty('results.1.error')
   const result = await client.callTool(
     { name: 'search_resources', arguments: { q } },
     CallToolResultSchema
@@ -184,8 +196,10 @@ const webMcpNames = [
   'list_resource_categories',
   'browse_collection',
   'get_resource_details',
+  'get_resource_details_batch',
   'find_related_resources',
   'list_rss_sources',
+  'get_rss_facets',
   'search_rss_posts'
 ]
 const webMcpTools = await (await get('/api/webmcp', 'application/json')).json()
@@ -241,7 +255,7 @@ await callWebMcp('browse_collection', { price: 'unknown' }, 400)
 await callWebMcp('get_resource_details', { slug: 'missing-resource.test' }, 404)
 await callWebMcp('list_resource_categories', { extra: 'x'.repeat(8192) }, 413)
 await callWebMcp('toString', {}, 404)
-console.log('Verified all six WebMCP tool endpoints, pagination, filters and error responses.')
+console.log('Verified all eight WebMCP tool endpoints, pagination, filters and error responses.')
 
 if (process.argv.includes('--browser')) {
   const { chromium } = await import('playwright')
@@ -284,6 +298,10 @@ if (process.argv.includes('--browser')) {
       return false
     }, webMcpNames)
     expect(ready, 'All WebMCP tools registered').toBe(true)
+    expect((await invoke('get_resource_details_batch', { slugs: [slug] })).results[0]).toEqual(
+      profile
+    )
+    expect((await invoke('get_rss_facets')).version).toBe(rss.version)
     expect((await invoke('list_resource_categories')).all).toStrictEqual(directory.all)
     expect(
       (await invoke('browse_collection', { collection, price: 'free', sort: 'name_asc' })).resources

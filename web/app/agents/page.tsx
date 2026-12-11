@@ -18,11 +18,13 @@ export const metadata = metadataFor({
 })
 const examples: Record<ToolName, object> = {
   list_resource_categories: {},
+  get_resource_details_batch: { slugs: ['sqlbolt.com', 'sql-practice.com'] },
+  get_rss_facets: {},
   browse_collection: { collection: '/', query: 'SQL', price: 'free', page: 1 },
   get_resource_details: { slug: '<slug from browse_collection>' },
   find_related_resources: { slug: '<same resource slug>', limit: 3 },
   list_rss_sources: { query: 'The New Stack', page: 1 },
-  search_rss_posts: { query: 'Kubernetes', sort: 'newest' }
+  search_rss_posts: { query: 'Kubernetes', sort: 'newest', limit: 5 }
 }
 const panel =
   'min-w-0 rounded-2xl border border-solid border-[#3a3449] bg-[#1c1924] p-[clamp(18px,2.5vw,32px)]'
@@ -30,7 +32,7 @@ const links = 'flex flex-wrap gap-x-5 gap-y-2 text-(--violet-11) [&_a:hover]:und
 const paths = [
   [
     'Browser agent',
-    'Open the archive or RSS reader in a WebMCP-capable browser. In the browser’s agent panel, paste a prompt below and let the agent call the registered tools. All six tools read public data. Bookmarks and read history stay in your browser.',
+    'Open the archive or RSS reader in a WebMCP-capable browser. In the browser’s agent panel, paste a prompt below and let the agent call the registered tools. All eight tools read public data. Bookmarks and read history stay in your browser.',
     'Open the archive',
     '/'
   ],
@@ -140,8 +142,10 @@ export default function Agents() {
         <section id="tools">
           <h2 className={heading}>Browser tool reference</h2>
           <p className="my-4! max-w-[75ch] text-(--soft)">
-            These are WebMCP calls. The remote MCP server exposes the separate search_resources tool
-            described above.
+            These tools work with WebMCP and remote MCP. Remote MCP also supports search_resources
+            for Markdown. For REST pagination, start with
+            /api/v1/resources?query=SQL&amp;price=free&amp;page=1 and repeat with page set to
+            nextPage until it is null.
           </p>
           {Object.entries(agentGuides).map(([area, guide]) => (
             <div

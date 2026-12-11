@@ -2797,6 +2797,167 @@
       "description": "Read research papers on quantum materials and quantum computing.",
       "summary": "Materials for Quantum Technology publishes written research on quantum materials and quantum computing. Browse its issues to find papers, compare their methods or results, and follow their references to related studies.",
       "price": "free"
+    },
+    {
+      "name": "Journal of the Brazilian Computer Society",
+      "url": "https://journals-sol.sbc.org.br/index.php/jbcs",
+      "description": "Read peer-reviewed work on algorithms, software engineering and applied computer science.",
+      "summary": "The Brazilian Computer Society publishes research in English across computing disciplines. Use the archive to compare theoretical results with empirical software studies.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Information and Data Management",
+      "url": "https://journals-sol.sbc.org.br/index.php/jidm",
+      "description": "Browse research articles on data management, retrieval and information systems.",
+      "summary": "Browse studies of indexing, querying and analyzing data. Compare the collections and workloads used to evaluate competing approaches.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Internet Services and Applications",
+      "url": "https://journals-sol.sbc.org.br/index.php/jisa",
+      "description": "Explore studies of networked services, cloud computing and distributed applications.",
+      "summary": "Read papers about building and evaluating services across networks. Check which conclusions depend on the infrastructure and traffic used in a study.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Software Engineering Research and Development",
+      "url": "https://journals-sol.sbc.org.br/index.php/jserd",
+      "description": "Read peer-reviewed work on software maintenance, testing and empirical methods.",
+      "summary": "Explore studies of technical debt and the evolution of codebases. Examine how researchers select projects and measure the effects of a change.",
+      "price": "free"
+    },
+    {
+      "name": "Discrete Mathematics & Theoretical Computer Science",
+      "url": "https://dmtcs.episciences.org/",
+      "description": "Browse research articles on combinatorics, graph theory and algorithms.",
+      "summary": "Choose a section of the journal or browse complete volumes. Compare structural results about a class of graphs with their consequences for an algorithm.",
+      "price": "free"
+    },
+    {
+      "name": "AI Magazine – AAAI Archive",
+      "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine",
+      "description": "Explore studies of artificial intelligence methods and applications.",
+      "summary": "Browse historical issues hosted by AAAI, including overviews of planning, search and learning. Follow article references to the research behind each technique.",
+      "price": "free"
+    },
+    {
+      "name": "PLOS Computational Biology",
+      "url": "https://journals.plos.org/ploscompbiol/",
+      "description": "Read peer-reviewed work on computational models and algorithms for biological data.",
+      "summary": "Find open articles about modeling complex systems and analyzing data. Inspect how the papers evaluate an algorithm and document its computational assumptions.",
+      "price": "free"
+    },
+    {
+      "name": "BMC Bioinformatics",
+      "url": "https://link.springer.com/journal/12859",
+      "description": "Browse research articles on software and statistical methods for bioinformatics.",
+      "summary": "Browse articles presenting computational tools and comparisons. Look for availability statements and descriptions of the datasets used in an evaluation.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Robotics and AI",
+      "url": "https://www.frontiersin.org/journals/robotics-and-ai",
+      "description": "Explore studies of robot perception, interaction and control.",
+      "summary": "Choose a research section and compare the sensing and control assumptions in different papers. Check whether results come from simulation or physical robots.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Big Data",
+      "url": "https://www.frontiersin.org/journals/big-data",
+      "description": "Read peer-reviewed work on data engineering, analytics and scalable learning.",
+      "summary": "Explore open studies of methods for processing large datasets. Compare how papers account for data quality, computational cost and evaluation bias.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Computational Neuroscience",
+      "url": "https://www.frontiersin.org/journals/computational-neuroscience",
+      "description": "Browse research articles on computational models of neural systems.",
+      "summary": "Browse models of how networks of neurons process information. Compare the predictions of a simulation with the observations used to evaluate it.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Digital Health",
+      "url": "https://www.frontiersin.org/journals/digital-health",
+      "description": "Explore studies of health informatics and digital systems.",
+      "summary": "Read evaluations of data-driven tools in healthcare settings. Examine the design of a study and how researchers handle missing or unevenly distributed data.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Virtual Reality",
+      "url": "https://www.frontiersin.org/journals/virtual-reality",
+      "description": "Read peer-reviewed work on immersive environments and spatial interaction.",
+      "summary": "Compare experiments on perception and interaction in virtual environments. Inspect which aspects of hardware and interface design are controlled in a study.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Blockchain",
+      "url": "https://www.frontiersin.org/journals/blockchain",
+      "description": "Browse research articles on distributed ledgers and decentralized applications.",
+      "summary": "Explore papers on consensus, governance and ledger architecture. Check which assumptions about participants support a proposed protocol’s guarantees.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Signal Processing",
+      "url": "https://www.frontiersin.org/journals/signal-processing",
+      "description": "Explore studies of signal analysis, filtering and computational methods.",
+      "summary": "Choose a section on audio, images or other signals. Compare the noise assumptions and numerical measures used to assess different algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in the Internet of Things",
+      "url": "https://www.frontiersin.org/journals/the-internet-of-things",
+      "description": "Read peer-reviewed work on connected devices, sensing and edge computing.",
+      "summary": "Browse studies of systems that distribute work across sensors and servers. Look at how papers measure communication overhead, energy use and response time.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Neuroinformatics",
+      "url": "https://www.frontiersin.org/journals/neuroinformatics",
+      "description": "Browse research articles on data structures and software for neuroscience.",
+      "summary": "Study how researchers organize, share and analyze complex recordings. Look for the formats and software needed to reproduce a published analysis.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Communications and Networks",
+      "url": "https://www.frontiersin.org/journals/communications-and-networks",
+      "description": "Explore studies of communication protocols and network architecture.",
+      "summary": "Read open papers on wired and wireless networks. Compare the workload, topology and quality measures behind two protocol evaluations.",
+      "price": "free"
+    },
+    {
+      "name": "Frontiers in Quantum Science and Technology",
+      "url": "https://www.frontiersin.org/journals/quantum-science-and-technology",
+      "description": "Read peer-reviewed work on quantum information, algorithms and hardware.",
+      "summary": "Explore the computing articles alongside research on physical implementations. Distinguish the assumptions of a circuit model from constraints on an actual device.",
+      "price": "free"
+    },
+    {
+      "name": "Journal of Open Source Education",
+      "url": "https://jose.theoj.org/",
+      "description": "Browse research articles on open educational software and computational learning materials.",
+      "summary": "Read peer-reviewed descriptions of software and teaching resources. Follow repository links to see how an instructor can adapt or reproduce an example.",
+      "price": "free"
+    },
+    {
+      "name": "npj Computational Materials",
+      "url": "https://www.nature.com/npjcompumats/",
+      "description": "Explore studies of simulation, machine learning and computational materials science.",
+      "summary": "Browse computational studies that use models to predict properties of materials. Compare the representations, validation data and uncertainty measures in each study.",
+      "price": "free"
+    },
+    {
+      "name": "npj Digital Medicine",
+      "url": "https://www.nature.com/npjdigitalmed/",
+      "description": "Read peer-reviewed work on medical AI and clinical data systems.",
+      "summary": "Read evaluations of predictive models and digital tools. Inspect how datasets are divided and whether the researchers tested a model in a different setting.",
+      "price": "free"
+    },
+    {
+      "name": "Nature Electronics",
+      "url": "https://www.nature.com/natelectron/",
+      "description": "Browse research articles on computing hardware and emerging device architectures.",
+      "summary": "Browse papers on processors, neuromorphic devices and electronic systems. Abstracts are public and full-text access depends on the individual article.",
+      "price": "freemium"
     }
   ]
 }

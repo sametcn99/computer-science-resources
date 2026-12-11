@@ -3,7 +3,7 @@
   "order": 40,
   "name": "Technical Articles",
   "searchTitle": "Technical Articles on Computing & Software",
-  "description": "Browse technical publications and essay archives for written explanations of computing research, software design and systems.",
+  "description": "Read essays and technical articles by programmers and computer scientists on language design, algorithms, software architecture and systems.",
   "resources": [
     {
       "name": "Computer History Museum Blog",
@@ -36,6 +36,7 @@
     {
       "name": "freeCodeCamp – Programming Tutorials",
       "url": "https://www.freecodecamp.org/news/",
+      "feedUrl": "https://www.freecodecamp.org/news/rss/",
       "description": "Browse written tutorials and articles on programming, web development and developer workflows.",
       "summary": "Search the publication's text tutorials or browse topics such as Python, JavaScript, Git and data. Many guides show example commands or code and explain how to follow them through a project.",
       "price": "free"
@@ -43,6 +44,7 @@
     {
       "name": "Brendan Gregg's Performance Blog",
       "url": "https://www.brendangregg.com/blog/",
+      "feedUrl": "https://www.brendangregg.com/blog/rss.xml",
       "description": "Read technical articles on systems performance, profiling and observability.",
       "summary": "The archive explains how to investigate Linux and application performance using measurement techniques and diagnostic tools. Readers can learn to formulate hypotheses, read profiler output and interpret diagrams that summarize where time is spent.",
       "price": "free"
@@ -78,6 +80,7 @@
     {
       "name": "research!rsc",
       "url": "https://research.swtch.com/",
+      "feedUrl": "https://research.swtch.com/feed.atom",
       "description": "Browse Russ Cox's articles on programming languages, algorithms and software development.",
       "summary": "The archive includes long-form explanations of implementation techniques and the history of computing ideas, including regular expressions and programming tools. It connects design ideas to code and traces how different approaches behave.",
       "price": "free"
@@ -92,6 +95,7 @@
     {
       "name": "Julia Evans' Blog",
       "url": "https://jvns.ca/",
+      "feedUrl": "https://jvns.ca/atom.xml",
       "description": "Read illustrated explanations of Linux, networks, Git and software debugging.",
       "summary": "The written archive covers practical questions about development tools and operating systems. Many articles reconstruct a confusing observation and show how a small experiment or diagram can make the behavior understandable.",
       "price": "free"
@@ -134,6 +138,7 @@
     {
       "name": "Google Research Blog",
       "url": "https://research.google/blog/",
+      "feedUrl": "https://research.google/blog/rss/",
       "description": "Read written explanations of experiments, publications and projects from Google Research.",
       "summary": "Posts describe the research question, the approach and what researchers observed, often linking to the full paper. The archive is useful when a reader wants context before examining the complete study.",
       "price": "free"
@@ -288,6 +293,7 @@
     {
       "name": "Simon Willison's Weblog",
       "url": "https://simonwillison.net/",
+      "feedUrl": "https://simonwillison.net/atom/everything/",
       "description": "Read written articles on data tooling, web development and language-model experiments.",
       "summary": "The archive combines long-form explainers with implementation notes and report links. Written examples show how the author evaluates behavior, builds small prototypes and documents practical results.",
       "price": "free"
@@ -477,6 +483,7 @@
     {
       "name": "Lil'Log",
       "url": "https://lilianweng.github.io/",
+      "feedUrl": "https://lilianweng.github.io/index.xml",
       "description": "Browse written machine learning surveys and technical notes by Lilian Weng.",
       "summary": "The archive explains reinforcement learning, generative models and model evaluation through diagrams, mathematical context and references. Articles serve as a starting point for following full papers on a topic.",
       "price": "free"
@@ -1905,6 +1912,7 @@
     {
       "name": "Andrej Karpathy – Technical Writing",
       "url": "https://karpathy.github.io/",
+      "feedUrl": "https://karpathy.github.io/feed.xml",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Andrej Karpathy – Technical Writing publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2383,6 +2391,1744 @@
       "url": "https://herbsutter.com/",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Sutter's Mill – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Bliki",
+      "url": "https://martinfowler.com/bliki/",
+      "description": "Read essays on refactoring, domain-driven design and software architecture.",
+      "summary": "Fowler explains named patterns with small examples and links to related entries. Start with a design problem and follow the vocabulary back to the decisions it describes.",
+      "price": "free"
+    },
+    {
+      "name": "Paul Graham – Essays",
+      "url": "https://paulgraham.com/articles.html",
+      "description": "Explore articles about Lisp, programming languages and how programmers work.",
+      "summary": "Find the essays on building software in Lisp and on the maker’s schedule. Compare the technical case for a language with the conditions its users need to concentrate.",
+      "price": "free"
+    },
+    {
+      "name": "Peter Norvig – Programming Essays and Tutorials",
+      "url": "https://www.norvig.com/",
+      "description": "Study search algorithms, Python and artificial intelligence.",
+      "summary": "Work through Norvig’s spelling corrector or Sudoku solver. Identify the representation that makes each problem small enough to solve with a short program.",
+      "price": "free"
+    },
+    {
+      "name": "Rob Pike – Command Center",
+      "url": "https://commandcenter.blogspot.com/",
+      "description": "Read technical notes on Go, Unix and the design of programming tools.",
+      "summary": "Pike explains implementation choices through projects such as the Ivy calculator. Follow how a seemingly simple operation turns into a question of precision or language semantics.",
+      "price": "free"
+    },
+    {
+      "name": "Tim Berners-Lee – Design Issues",
+      "url": "https://www.w3.org/DesignIssues/",
+      "description": "Browse articles on the architecture of the World Wide Web.",
+      "summary": "Read the original design notes on identifiers, linked data and the Semantic Web. Compare the constraints of a decentralized system with the proposals for connecting information.",
+      "price": "free"
+    },
+    {
+      "name": "Richard P. Gabriel – Essays",
+      "url": "https://www.dreamsongs.com/Essays.html",
+      "description": "Read essays on Lisp, software design and programming culture.",
+      "summary": "Read the essays on how software spreads and changes. Use the examples from programming languages to examine the tension between simplicity of implementation and ease of use.",
+      "price": "free"
+    },
+    {
+      "name": "Bret Victor – Essays and Explorables",
+      "url": "https://worrydream.com/",
+      "description": "Explore articles about interactive explanations and visual programming.",
+      "summary": "Explore how direct manipulation can expose the state of a running program. Try changing a value in a demonstration and follow the visual consequences.",
+      "price": "free"
+    },
+    {
+      "name": "Doug McIlroy – Unix and Programming Notes",
+      "url": "https://mcilroy.cs.dartmouth.edu/",
+      "description": "Study Unix history, software tools and programming puzzles.",
+      "summary": "Read McIlroy’s accounts of computing at Bell Labs and follow links to historical material. Look for examples of how small programs work together through shared conventions.",
+      "price": "free"
+    },
+    {
+      "name": "Ulrich Drepper – Systems Articles",
+      "url": "https://www.akkadia.org/drepper/",
+      "description": "Read technical notes on memory, linking and Linux system libraries.",
+      "summary": "Study how caches, memory access patterns and the dynamic linker affect native code. Relate the low-level explanations to the layout of a small program.",
+      "price": "free"
+    },
+    {
+      "name": "Robert Harper – Existential Type",
+      "url": "https://existentialtype.wordpress.com/",
+      "description": "Browse articles on programming language semantics and type theory.",
+      "summary": "Harper uses short arguments about real languages to motivate formal distinctions. Try restating an example in terms of types, values and evaluation rules.",
+      "price": "free"
+    },
+    {
+      "name": "Russ Cox – Implementing Regular Expressions",
+      "url": "https://swtch.com/~rsc/regexp/",
+      "description": "Read essays on regular expression engines and finite automata.",
+      "summary": "Work through the series from pattern matching to virtual machines and code search. Compare execution strategies on inputs that make backtracking expensive.",
+      "price": "free"
+    },
+    {
+      "name": "Bruce Eckel – Computing Thoughts",
+      "url": "https://www.bruceeckel.com/",
+      "description": "Explore articles about object-oriented programming and language design.",
+      "summary": "Eckel writes about teaching and using programming languages. Compare how different languages express a design and which details readers must infer.",
+      "price": "free"
+    },
+    {
+      "name": "Aleksey Shipilëv – JVM Anatomy Quarks",
+      "url": "https://shipilev.net/jvm/anatomy-quarks/",
+      "description": "Study the Java virtual machine and runtime performance.",
+      "summary": "Each installment isolates a JVM behavior with a small experiment. Read the benchmark and generated code together before drawing conclusions about Java performance.",
+      "price": "free"
+    },
+    {
+      "name": "Bill Pugh – Java Memory Model Archive",
+      "url": "https://www.cs.umd.edu/~pugh/java/memoryModel/",
+      "description": "Read technical notes on Java concurrency and memory visibility.",
+      "summary": "Follow the papers and discussions behind the revised Java memory model. Use a short example with two threads to reason about which reads are allowed.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Yegge – Stevey’s Blog Rants",
+      "url": "https://steve-yegge.blogspot.com/",
+      "description": "Browse articles on programming languages, developer tools and software teams.",
+      "summary": "Yegge’s long essays draw on experience building software at large companies. Compare the language and tooling arguments with the constraints of your own team.",
+      "price": "free"
+    },
+    {
+      "name": "GNU – Essays and Articles",
+      "url": "https://www.gnu.org/philosophy/essays-and-articles.html",
+      "description": "Read essays on free software, licensing and software distribution.",
+      "summary": "Browse essays by Richard Stallman and other contributors. Trace how the freedoms to study, modify and share a program shape decisions about distributing source code.",
+      "price": "free"
+    },
+    {
+      "name": "James Shore – Essays and Blog",
+      "url": "https://www.jamesshore.com/v2/blog",
+      "description": "Explore articles about test-driven development and agile software delivery.",
+      "summary": "Look for worked examples of testing, refactoring and continuous integration. Consider which feedback each practice gives a team during a change.",
+      "price": "free"
+    },
+    {
+      "name": "Dave Farley – Continuous Delivery Essays",
+      "url": "https://www.davefarley.net/",
+      "description": "Study deployment pipelines and software development as an experiment.",
+      "summary": "Farley connects release practices to feedback from tests and production. Identify which parts of a proposed pipeline provide evidence that a change is ready.",
+      "price": "free"
+    },
+    {
+      "name": "Jez Humble and Contributors – Continuous Delivery Blog",
+      "url": "https://continuousdelivery.com/blog/",
+      "description": "Read technical notes on release automation and delivery practices.",
+      "summary": "Trace how teams make small changes safe to release. Compare the roles of automated checks, version control and organizational habits in the examples.",
+      "price": "free"
+    },
+    {
+      "name": "John Allspaw – Kitchen Soap",
+      "url": "https://www.kitchensoap.com/",
+      "description": "Browse articles on systems safety and learning from incidents.",
+      "summary": "Read accounts of operational failures and incident reviews. Reconstruct what engineers knew at each decision point before evaluating their response.",
+      "price": "free"
+    },
+    {
+      "name": "Ben Kuhn – Essays",
+      "url": "https://www.benkuhn.net/",
+      "description": "Read essays on programming practice, debugging and engineering leadership.",
+      "summary": "Browse the technical and management essays side by side. Look for examples of how a team’s choice of tools affects the time it takes to understand a problem.",
+      "price": "free"
+    },
+    {
+      "name": "Dan McKinley – Software Engineering Essays",
+      "url": "https://mcfunley.com/",
+      "description": "Explore articles about technology choices and operating software in production.",
+      "summary": "Start with the argument for choosing familiar technology. Compare the benefits of a new dependency with the operational work it introduces.",
+      "price": "free"
+    },
+    {
+      "name": "Werner Vogels – All Things Distributed",
+      "url": "https://www.allthingsdistributed.com/",
+      "description": "Study cloud architecture and distributed systems.",
+      "summary": "Use the essays on running large services to reason about reliability. Track where a design accepts eventual consistency or moves responsibility to a client.",
+      "price": "free"
+    },
+    {
+      "name": "The Paper Trail – Distributed Systems",
+      "url": "https://www.the-paper-trail.org/",
+      "description": "Read technical notes on distributed algorithms, consensus and replication.",
+      "summary": "Follow an explanation of a replicated system and write down the sequence of messages. Check which guarantees still hold when one of the participants stops responding.",
+      "price": "free"
+    },
+    {
+      "name": "Brandur Leach – Articles",
+      "url": "https://brandur.org/articles",
+      "description": "Browse articles on API design, databases and reliable background work.",
+      "summary": "The articles connect API behavior to transactions and queues. Trace what happens to an operation when a client retries after a partial failure.",
+      "price": "free"
+    },
+    {
+      "name": "Ted Kaminski – Software Design",
+      "url": "https://www.tedinski.com/",
+      "description": "Read essays on interfaces, compatibility and evolving software.",
+      "summary": "Explore how callers depend on details of an interface. Use the examples to distinguish changes that preserve behavior from changes that merely keep code compiling.",
+      "price": "free"
+    },
+    {
+      "name": "Bob Nystrom – The Stuff With Stuff Journal",
+      "url": "https://journal.stuffwithstuff.com/",
+      "description": "Explore articles about interpreters, game development and programming language design.",
+      "summary": "Follow Nystrom’s experiments with parsers and language features. Try implementing a small variation and identify where it changes the interpreter.",
+      "price": "free"
+    },
+    {
+      "name": "Abseil – C++ Tips of the Week",
+      "url": "https://abseil.io/tips/",
+      "description": "Study idiomatic C++, ownership and API design.",
+      "summary": "Each tip examines a small choice in C++ code. Use the examples to predict object lifetimes, overload resolution or copying before reading the explanation.",
+      "price": "free"
+    },
+    {
+      "name": "Abseil – Performance Tips of the Week",
+      "url": "https://abseil.io/fast/",
+      "description": "Read technical notes on benchmarking and performance analysis in C++.",
+      "summary": "Learn to frame a measurable performance question. Compare microbenchmarks with production workloads and check whether the compiler removed the work being measured.",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Boccara – Fluent C++",
+      "url": "https://www.fluentcpp.com/posts/",
+      "description": "Browse articles on readability, algorithms and expressive C++ interfaces.",
+      "summary": "Use the archive to compare implementations of the same operation. Look for cases where a standard algorithm or a stronger type communicates the author’s intent.",
+      "price": "free"
+    },
+    {
+      "name": "Rainer Grimm – Modernes C++",
+      "url": "https://www.modernescpp.com/",
+      "description": "Read essays on modern C++ features and concurrency.",
+      "summary": "Read code examples of synchronization and generic programming. Examine which guarantees come from the language and which depend on how an object is used.",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Müller – foonathan::blog",
+      "url": "https://www.foonathan.net/",
+      "description": "Explore articles about C++ libraries, templates and memory management.",
+      "summary": "The posts develop library abstractions from concrete examples. Follow the implications of an interface choice for both the caller and the generated code.",
+      "price": "free"
+    },
+    {
+      "name": "Arthur O’Dwyer – C++ Articles",
+      "url": "https://quuxplusone.github.io/blog/",
+      "description": "Study C++ standard library behavior and language rules.",
+      "summary": "Try the short code puzzles before reading the explanation. Follow the references to see why an overload wins or why an object is copied.",
+      "price": "free"
+    },
+    {
+      "name": "Sumant Tambe – C++ Truths",
+      "url": "https://cpptruths.blogspot.com/",
+      "description": "Read technical notes on generic programming and C++ idioms.",
+      "summary": "Study how template techniques express reusable behavior. Modify one of the examples to see which errors the compiler can catch at instantiation time.",
+      "price": "free"
+    },
+    {
+      "name": "Agner Fog – Software Optimization Manuals",
+      "url": "https://www.agner.org/optimize/",
+      "description": "Browse articles on CPU architecture and native code optimization.",
+      "summary": "Consult the instruction tables alongside the optimization manuals. Distinguish instruction latency from throughput when estimating the cost of a loop.",
+      "price": "free"
+    },
+    {
+      "name": "William Woodruff – ENOSUCHBLOG",
+      "url": "https://blog.yossarian.net/",
+      "description": "Read essays on software supply chains, packaging and systems programming.",
+      "summary": "Read accounts of maintaining developer tools and packaging infrastructure. Identify which assumptions a build makes about dependencies and distribution.",
+      "price": "free"
+    },
+    {
+      "name": "Fangrui Song – MaskRay",
+      "url": "https://maskray.me/blog/",
+      "description": "Explore articles about ELF binaries, compilers and linkers.",
+      "summary": "Follow how symbols and relocations move from object files into an executable. Reproduce small examples with compiler and binary inspection tools.",
+      "price": "free"
+    },
+    {
+      "name": "Andy Chu – Oils Blog",
+      "url": "https://www.oilshell.org/blog/",
+      "description": "Study shell language design and interpreter implementation.",
+      "summary": "The archive documents the evolution of a shell and its parser. Track how compatibility with existing scripts influences syntax, error messages and implementation choices.",
+      "price": "free"
+    },
+    {
+      "name": "Without Boats – Rust Language Design",
+      "url": "https://without.boats/blog/",
+      "description": "Read technical notes on asynchronous Rust, generators and ownership.",
+      "summary": "Compare proposals for expressing asynchronous control flow. Follow what happens to borrowed data and local state when a computation is suspended.",
+      "price": "free"
+    },
+    {
+      "name": "Mara Bos – Rust Articles",
+      "url": "https://blog.m-ou.se/",
+      "description": "Browse articles on Rust atomics, synchronization and language evolution.",
+      "summary": "Study how low-level primitives support safe concurrent abstractions. Use the examples to separate the ordering of operations from the ownership of data.",
+      "price": "free"
+    },
+    {
+      "name": "Yosh Wuyts – Rust Blog",
+      "url": "https://blog.yoshuawuyts.com/",
+      "description": "Read essays on async Rust and language ergonomics.",
+      "summary": "Read design explorations of cancellation, iteration and asynchronous functions. Compare the caller’s view of an API with the state a runtime has to track.",
+      "price": "free"
+    },
+    {
+      "name": "Nick Cameron – Featherweight Musings",
+      "url": "https://www.ncameron.org/blog/",
+      "description": "Explore articles about Rust tooling and programming language design.",
+      "summary": "Follow discussions of language evolution and developer tools. Look for the tradeoffs between accepting new syntax and keeping existing projects easy to maintain.",
+      "price": "free"
+    },
+    {
+      "name": "Huon Wilson – Rust Internals",
+      "url": "https://huonw.github.io/blog/",
+      "description": "Study Rust traits, closures and dynamic dispatch.",
+      "summary": "Use the examples to compare generic functions and trait objects. Trace which decisions are made at compile time and which depend on a runtime value.",
+      "price": "free"
+    },
+    {
+      "name": "Manish Goregaokar – In Pursuit of Laziness",
+      "url": "https://manishearth.github.io/",
+      "description": "Read technical notes on Rust, Unicode and internationalization.",
+      "summary": "Explore how text representation affects API design. Compare byte offsets, code points and user-perceived characters in examples involving multiple writing systems.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Gallant – BurntSushi",
+      "url": "https://burntsushi.net/",
+      "description": "Browse articles on regular expressions, Rust and fast text search.",
+      "summary": "Read the implementation notes behind ripgrep and related libraries. Examine how input selection and matching semantics affect benchmark comparisons.",
+      "price": "free"
+    },
+    {
+      "name": "Felix Klock – Rust Compiler Notes",
+      "url": "https://blog.pnkfx.org/",
+      "description": "Read essays on borrowing, memory safety and compiler implementation.",
+      "summary": "Work through examples of lifetime analysis in Rust. Compare the flow of a reference through a function with the compiler’s view of its valid uses.",
+      "price": "free"
+    },
+    {
+      "name": "Oleg Kiselyov – Programming Research Notes",
+      "url": "https://okmij.org/ftp/",
+      "description": "Explore articles about typed functional programming, interpreters and effects.",
+      "summary": "Browse collections of papers and executable examples. Trace how an interpreter represents an effect and how a type can restrict its use.",
+      "price": "free"
+    },
+    {
+      "name": "Haskell for All",
+      "url": "https://haskellforall.com/",
+      "description": "Study functional programming and typed abstractions.",
+      "summary": "Use the Haskell examples to explore composition and program structure. Follow how the type of a function narrows the choices for its implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Justin Le – In Code",
+      "url": "https://blog.jle.im/",
+      "description": "Read technical notes on Haskell, dependent types and mathematical programming.",
+      "summary": "Work through examples that encode invariants in types. Compare a runtime check with an implementation where invalid states cannot be constructed.",
+      "price": "free"
+    },
+    {
+      "name": "Mark Dominus – The Universe of Discourse",
+      "url": "https://blog.plover.com/",
+      "description": "Browse articles on programming puzzles, Perl and mathematics.",
+      "summary": "Browse the programming and mathematics entries for small counterexamples. Reconstruct the mistaken assumption before reading how the author resolved it.",
+      "price": "free"
+    },
+    {
+      "name": "Brent Yorgey – Functional Programming Articles",
+      "url": "https://byorgey.wordpress.com/",
+      "description": "Read essays on Haskell, algorithms and combinatorics.",
+      "summary": "Follow worked solutions to programming problems. Compare the mathematical recurrence with its translation into a lazy functional program.",
+      "price": "free"
+    },
+    {
+      "name": "Alexis King – Programming Language Essays",
+      "url": "https://lexi-lambda.github.io/",
+      "description": "Explore articles about parsing, types and language implementation.",
+      "summary": "Start with the essays on representing valid data. See how parsing at a boundary changes the checks needed in the rest of a program.",
+      "price": "free"
+    },
+    {
+      "name": "Joachim Breitner – Functional Programming Blog",
+      "url": "https://www.joachim-breitner.de/blog",
+      "description": "Study Haskell compilation and formal methods.",
+      "summary": "Follow the implementation notes and experiments on functional programs. Compare what the source suggests with what an optimizer can actually prove.",
+      "price": "free"
+    },
+    {
+      "name": "Benjamin Hodgson – Programming Articles",
+      "url": "https://www.benjamin.pizza/",
+      "description": "Read technical notes on type systems and functional programming.",
+      "summary": "Use the worked examples to investigate how types express relationships between values. Try adapting an idea across different programming languages.",
+      "price": "free"
+    },
+    {
+      "name": "Craig Kerstiens – Postgres Articles",
+      "url": "https://www.craigkerstiens.com/",
+      "description": "Browse articles on PostgreSQL and practical database administration.",
+      "summary": "Browse SQL examples and operational notes. Look for ways to inspect a database’s behavior before deciding whether an index or a query needs attention.",
+      "price": "free"
+    },
+    {
+      "name": "Hubert Lubaczewski – depesz",
+      "url": "https://www.depesz.com/",
+      "description": "Read essays on PostgreSQL features and query execution.",
+      "summary": "The Waiting for PostgreSQL series walks through changes with runnable SQL. Compare the output before and after a feature is introduced.",
+      "price": "free"
+    },
+    {
+      "name": "Paul Ramsey – Spatial Database Articles",
+      "url": "https://blog.cleverelephant.ca/",
+      "description": "Explore articles about PostGIS, geometry and open source geospatial software.",
+      "summary": "Follow examples that manipulate geographic data in SQL. Examine how geometry types and spatial indexes affect the work needed to answer a query.",
+      "price": "free"
+    },
+    {
+      "name": "Markus Winand – Use The Index, Luke! Blog",
+      "url": "https://use-the-index-luke.com/blog",
+      "description": "Study SQL indexing and database performance.",
+      "summary": "Use the articles to relate a query predicate to the access path chosen by a database. Compare behavior across engines when the same index is available.",
+      "price": "free"
+    },
+    {
+      "name": "Peter Krumins – Catonmat",
+      "url": "https://catonmat.net/",
+      "description": "Read technical notes on Unix tools, text processing and programming techniques.",
+      "summary": "Pick a shell pipeline or one-liner and follow the transformation at each stage. Test it on input containing whitespace, empty lines or repeated records.",
+      "price": "free"
+    },
+    {
+      "name": "Krzysztof Kowalczyk – Programming Blog",
+      "url": "https://blog.kowalczyk.info/",
+      "description": "Browse articles on Go, desktop software and developer tools.",
+      "summary": "Read implementation notes from small utilities and larger applications. Follow how a file format or platform constraint influences the resulting code.",
+      "price": "free"
+    },
+    {
+      "name": "Colin Percival – Daemonic Dispatches",
+      "url": "https://www.daemonology.net/blog/",
+      "description": "Read essays on FreeBSD, performance and storage systems.",
+      "summary": "Explore measurements from systems development and operations. Check how changes to startup, storage or memory use affect the end-to-end result.",
+      "price": "free"
+    },
+    {
+      "name": "Neil Mitchell – Haskell and Build Systems",
+      "url": "https://neilmitchell.blogspot.com/",
+      "description": "Explore articles about functional programming, build tools and developer feedback.",
+      "summary": "Use the posts about Shake and related tools to trace a dependency change. Work out which steps must run again and which results can be reused.",
+      "price": "free"
+    },
+    {
+      "name": "Ben Frederickson – Data Science Articles",
+      "url": "https://www.benfrederickson.com/",
+      "description": "Study recommender systems, visualization and Python performance.",
+      "summary": "Follow the experiments and visual explanations of algorithms. Compare the quality of a recommendation with the cost of computing it on a larger dataset.",
+      "price": "free"
+    },
+    {
+      "name": "Guido van Rossum – Neopythonic",
+      "url": "https://neopythonic.blogspot.com/",
+      "description": "Read technical notes on Python language design and implementation choices.",
+      "summary": "Read the Python creator’s discussions of language features and proposed changes. Examine how an apparently convenient feature would interact with existing code.",
+      "price": "free"
+    },
+    {
+      "name": "Ned Batchelder – Python Blog",
+      "url": "https://nedbatchelder.com/blog",
+      "description": "Browse articles on Python internals, testing and coverage measurement.",
+      "summary": "Study examples of surprising Python behavior and the details of measuring test coverage. Trace which lines or branches a short test actually executes.",
+      "price": "free"
+    },
+    {
+      "name": "Trey Hunner – Python Morsels Articles",
+      "url": "https://www.pythonmorsels.com/articles/",
+      "description": "Read essays on Python iteration, functions and everyday idioms.",
+      "summary": "Compare short Python solutions and inspect the intermediate values. The articles are freely readable, while some exercises and course material require a subscription.",
+      "price": "freemium"
+    },
+    {
+      "name": "Brett Cannon – Tall, Snarky Canadian",
+      "url": "https://snarky.ca/",
+      "description": "Explore articles about Python packaging, imports and interpreter development.",
+      "summary": "Read a core developer’s explanations of how Python loads code. Follow the relationship between an installed distribution and the modules a program imports.",
+      "price": "free"
+    },
+    {
+      "name": "Alyssa Coghlan – Curious Efficiency",
+      "url": "https://www.curiousefficiency.org/",
+      "description": "Study CPython, packaging and language evolution.",
+      "summary": "Browse notes on Python design proposals and implementation details. Examine how a new feature affects compatibility and the behavior of existing programs.",
+      "price": "free"
+    },
+    {
+      "name": "Glyph – Deciphering Glyph",
+      "url": "https://glyph.twistedmatrix.com/",
+      "description": "Read technical notes on Python, asynchronous I/O and software maintenance.",
+      "summary": "Explore how event-driven programs coordinate work. Trace where control passes between an application and its event loop when an operation completes.",
+      "price": "free"
+    },
+    {
+      "name": "Ionel Cristian Mărieș – Python Notes",
+      "url": "https://blog.ionelmc.ro/",
+      "description": "Browse articles on Python packaging, testing and project structure.",
+      "summary": "Follow examples of arranging modules and tests in a repository. Check whether a test imports the installed package or a local source directory.",
+      "price": "free"
+    },
+    {
+      "name": "Adam Johnson – Django and Python Articles",
+      "url": "https://adamj.eu/tech/",
+      "description": "Read essays on Django, databases and testing.",
+      "summary": "Use short examples to investigate a migration or simplify a test. Compare the behavior of the Python code with the SQL that Django issues.",
+      "price": "free"
+    },
+    {
+      "name": "Jake VanderPlas – Pythonic Perambulations",
+      "url": "https://jakevdp.github.io/",
+      "description": "Explore articles about scientific Python, statistics and visualization.",
+      "summary": "Reproduce numerical experiments from the posts. Change a distribution or sampling assumption to see how it affects a plot or an estimate.",
+      "price": "free"
+    },
+    {
+      "name": "Peter Bengtsson – Programming Blog",
+      "url": "https://www.peterbe.com/",
+      "description": "Study Python, web applications and performance measurement.",
+      "summary": "Read practical comparisons of ways to implement a web feature. Inspect the timing setup and dataset before applying a result to another application.",
+      "price": "free"
+    },
+    {
+      "name": "Ben Johnson – Go Beyond",
+      "url": "https://www.gobeyond.dev/",
+      "description": "Read technical notes on Go application design and databases.",
+      "summary": "Follow the articles on organizing Go packages and building persistent systems. Trace how an interface separates domain logic from storage details.",
+      "price": "free"
+    },
+    {
+      "name": "Jaana Dogan – Go and Systems Articles",
+      "url": "https://rakyll.org/",
+      "description": "Browse articles on Go profiling, tracing and runtime behavior.",
+      "summary": "Work through examples of observing a running Go program. Compare the questions a CPU profile can answer with those that require an execution trace.",
+      "price": "free"
+    },
+    {
+      "name": "Matt Layher – Go Networking Notes",
+      "url": "https://mdlayher.com/blog/",
+      "description": "Read essays on network programming and operating system interfaces in Go.",
+      "summary": "Explore how Go code exchanges messages with the kernel. Follow the mapping between an operating system interface and a Go package’s public API.",
+      "price": "free"
+    },
+    {
+      "name": "Dan Abramov – Overreacted",
+      "url": "https://overreacted.io/",
+      "feedUrl": "https://overreacted.io/rss.xml",
+      "description": "Explore articles about React, rendering and mental models for JavaScript.",
+      "summary": "Follow the examples of state and effects across successive renders. Predict which values an event handler will see before stepping through the explanation.",
+      "price": "free"
+    },
+    {
+      "name": "Robin Wieruch – Web Development Articles",
+      "url": "https://www.robinwieruch.de/blog/",
+      "description": "Study React, JavaScript and full-stack web development.",
+      "summary": "Use the examples to trace a feature from a component to its server-side data source. Compare approaches to routing, fetching and updating state.",
+      "price": "free"
+    },
+    {
+      "name": "Kent C. Dodds – Programming Blog",
+      "url": "https://kentcdodds.com/blog",
+      "description": "Read technical notes on React testing, JavaScript and web applications.",
+      "summary": "Follow worked examples of testing through a user interface. Identify which assertions describe visible behavior and which depend on implementation details.",
+      "price": "free"
+    },
+    {
+      "name": "Dmitri Pavlutin – JavaScript Articles",
+      "url": "https://dmitripavlutin.com/",
+      "description": "Browse articles on JavaScript functions, objects and React hooks.",
+      "summary": "Run the small code examples and predict how scope or closure state affects the output. Use related articles to investigate surprising results.",
+      "price": "free"
+    },
+    {
+      "name": "Mathias Bynens – Technical Notes",
+      "url": "https://mathiasbynens.be/notes",
+      "description": "Read essays on JavaScript, Unicode and web standards.",
+      "summary": "Read about character encoding and escaping in web languages. Try the examples with characters outside the basic multilingual plane.",
+      "price": "free"
+    },
+    {
+      "name": "CSS-Tricks – Article Archives",
+      "url": "https://css-tricks.com/archives/",
+      "description": "Explore articles about CSS layout, browser behavior and frontend development.",
+      "summary": "Find articles by publication date and follow the examples through to a working layout. Check the date when comparing browser support for a feature.",
+      "price": "free"
+    },
+    {
+      "name": "Eric Meyer – Thoughts From Eric",
+      "url": "https://meyerweb.com/eric/thoughts/",
+      "description": "Study CSS, web standards and browser rendering.",
+      "summary": "Follow a CSS problem from an unexpected layout to a reduced test case. Compare the observed browser behavior with the intent of the relevant rule.",
+      "price": "free"
+    },
+    {
+      "name": "Lea Verou – Web Platform Blog",
+      "url": "https://lea.verou.me/blog/",
+      "description": "Read technical notes on CSS, color and web API design.",
+      "summary": "Explore how proposed web features solve common authoring problems. Experiment with the examples to see how a color or layout changes with its inputs.",
+      "price": "free"
+    },
+    {
+      "name": "Jeffrey Zeldman – The Daily Report",
+      "url": "https://zeldman.com/",
+      "description": "Browse articles on web standards, accessibility and design practice.",
+      "summary": "Use the archive to follow the history of standards-based web design. Compare earlier constraints on authors with the features available in modern browsers.",
+      "price": "free"
+    },
+    {
+      "name": "Smashing Magazine – Articles",
+      "url": "https://www.smashingmagazine.com/articles/",
+      "description": "Read essays on frontend development, user experience and accessibility.",
+      "summary": "Read implementation walkthroughs and design critiques. Use the examples to evaluate how a change in markup or layout affects interaction.",
+      "price": "free"
+    },
+    {
+      "name": "HTMHell – HTML Articles",
+      "url": "https://www.htmhell.dev/",
+      "description": "Explore articles about semantic markup and accessibility mistakes.",
+      "summary": "Inspect an example of problematic HTML and compare it with the revised markup. Check how native controls handle focus and keyboard interaction.",
+      "price": "free"
+    },
+    {
+      "name": "Harry Roberts – CSS Wizardry",
+      "url": "https://csswizardry.com/archive/",
+      "description": "Study web performance and CSS architecture.",
+      "summary": "Follow investigations into slow page rendering. Connect the order in which a browser discovers resources to the changes suggested in the articles.",
+      "price": "free"
+    },
+    {
+      "name": "Una Kravets – Web Development Blog",
+      "url": "https://una.im/",
+      "description": "Read technical notes on CSS features and responsive design.",
+      "summary": "Work through visual demonstrations of layout techniques. Change the size of a container and observe which styles respond to the new space.",
+      "price": "free"
+    },
+    {
+      "name": "Jeremy Keith – Adactio Journal",
+      "url": "https://adactio.com/journal/",
+      "description": "Browse articles on progressive enhancement and web standards.",
+      "summary": "Browse reflections on building sites that work across devices. Look at which parts of an interaction depend on scripting and which the browser provides.",
+      "price": "free"
+    },
+    {
+      "name": "Peter-Paul Koch – QuirksBlog",
+      "url": "https://www.quirksmode.org/blog/",
+      "description": "Read essays on browser compatibility and the mobile web.",
+      "summary": "This historical archive records tests of mobile browsers and viewport behavior. Use the dates and device details to interpret results in their original context.",
+      "price": "free"
+    },
+    {
+      "name": "WebAIM – Accessibility Articles",
+      "url": "https://webaim.org/articles/",
+      "description": "Explore articles about accessible forms, navigation and document structure.",
+      "summary": "Choose a specific issue such as link text or form labels. Compare the markup examples and check how a keyboard or screen reader user would navigate them.",
+      "price": "free"
+    },
+    {
+      "name": "Remy Sharp – Programming Blog",
+      "url": "https://remysharp.com/",
+      "description": "Study JavaScript, browser tools and retro computing.",
+      "summary": "Follow a debugging session from an unexpected result to a minimal reproduction. Compare how the author inspects a browser program and a small hardware project.",
+      "price": "free"
+    },
+    {
+      "name": "Mark Erikson – Development Blog",
+      "url": "https://blog.isquaredsoftware.com/",
+      "description": "Read technical notes on Redux, React and state management.",
+      "summary": "Follow the evolution of Redux and its tooling through a maintainer’s explanations. Trace an update from an action to the components that render the result.",
+      "price": "free"
+    },
+    {
+      "name": "Jacob Paris – Web Articles",
+      "url": "https://www.jacobparis.com/content",
+      "description": "Browse articles on React, TypeScript and server-rendered web applications.",
+      "summary": "Read worked examples of form handling and data loading. Identify where a feature relies on the browser and where the server owns the state.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Bostock – Visualization Essays",
+      "url": "https://bost.ocks.org/mike/",
+      "description": "Read essays on D3, interactive charts and visual explanations of algorithms.",
+      "summary": "Explore animated examples of sorting, sampling and other algorithms. Relate each visual change to the operation performed on the underlying data.",
+      "price": "free"
+    },
+    {
+      "name": "Gregor Aisch – vis4.net",
+      "url": "https://www.vis4.net/blog/",
+      "description": "Explore articles about data visualization, maps and color scales.",
+      "summary": "Read about choices behind maps and charts. Compare how different scales and palettes communicate differences between values in a dataset.",
+      "price": "free"
+    },
+    {
+      "name": "Ferenc Huszár – inFERENCe",
+      "url": "https://www.inference.vc/",
+      "description": "Study probabilistic inference and deep learning.",
+      "summary": "Work through derivations of learning objectives and critiques of published methods. Check which assumptions make two apparently different formulations equivalent.",
+      "price": "free"
+    },
+    {
+      "name": "Jeremy Jordan – Machine Learning Articles",
+      "url": "https://www.jeremyjordan.me/",
+      "description": "Read technical notes on neural networks and model development.",
+      "summary": "Use the diagrams and worked explanations to connect a training objective to the behavior of a network. Follow the related articles on evaluating results.",
+      "price": "free"
+    },
+    {
+      "name": "Eugene Yan – Applied Machine Learning Writing",
+      "url": "https://eugeneyan.com/writing",
+      "description": "Browse articles on recommendation, search and production ML systems.",
+      "summary": "Read paper surveys and implementation accounts together. Identify how a team chooses evaluation data and detects changes in the quality of predictions.",
+      "price": "free"
+    },
+    {
+      "name": "Eric Jang – Machine Learning Blog",
+      "url": "https://blog.evjang.com/",
+      "description": "Read essays on robot learning and differentiable algorithms.",
+      "summary": "Explore how models learn to make discrete choices. Use the mathematical examples to trace the path from a sample to a gradient estimate.",
+      "price": "free"
+    },
+    {
+      "name": "David Ha – Otoro",
+      "url": "https://blog.otoro.net/",
+      "description": "Explore articles about evolution strategies, neural networks and creative coding.",
+      "summary": "Use interactive experiments to see how a population of candidate solutions changes over time. Relate the visual result to the objective being optimized.",
+      "price": "free"
+    },
+    {
+      "name": "fast.ai – Articles",
+      "url": "https://www.fast.ai/",
+      "description": "Study practical deep learning and model training.",
+      "summary": "Read experiments by Jeremy Howard and other contributors. Check how dataset preparation, architecture choices and training schedules affect a reported result.",
+      "price": "free"
+    },
+    {
+      "name": "Keller Jordan – Optimization Notes",
+      "url": "https://kellerjordan.github.io/posts/",
+      "description": "Read technical notes on training neural networks efficiently.",
+      "summary": "Study experiments with optimizers and training speed. Compare the time to reach a target loss with the cost and stability of each update.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Irpan – Sorta Insightful",
+      "url": "https://www.alexirpan.com/",
+      "description": "Browse articles on reinforcement learning and robotics research.",
+      "summary": "Read critical assessments of learning algorithms. Inspect the assumptions about simulation, rewards and sample efficiency behind a research claim.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Chan – Technical Articles",
+      "url": "https://andrewkchan.dev/",
+      "description": "Read essays on rendering, graphics mathematics and machine learning.",
+      "summary": "Follow illustrated derivations from equations to implementation. Change a parameter in a graphics example to understand its geometric meaning.",
+      "price": "free"
+    },
+    {
+      "name": "Gregory Gundersen – Mathematical Notes",
+      "url": "https://gregorygundersen.com/blog/",
+      "description": "Explore articles about statistics, numerical computing and machine learning.",
+      "summary": "Reproduce the intermediate algebra in a derivation and check it with a small numerical example. The archive connects probability identities to algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "Sander Dieleman – Machine Learning Notes",
+      "url": "https://sander.ai/",
+      "description": "Study diffusion models and generative modeling.",
+      "summary": "Follow the sequence of diagrams and equations behind a generative model. Compare how different parameterizations express the process of adding and removing noise.",
+      "price": "free"
+    },
+    {
+      "name": "Off the Convex Path",
+      "url": "https://www.offconvex.org/",
+      "description": "Read technical notes on optimization theory and the foundations of deep learning.",
+      "summary": "Read research explanations by Sanjeev Arora and contributors. Compare the formal assumptions in a learning result with the behavior of the practical algorithm.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Aaronson – Shtetl-Optimized",
+      "url": "https://scottaaronson.blog/",
+      "description": "Browse articles on quantum algorithms and complexity theory.",
+      "summary": "Follow discussions of new claims in quantum computing. Identify the input, computational model and classical comparison needed to interpret a claimed speedup.",
+      "price": "free"
+    },
+    {
+      "name": "Gödel’s Lost Letter and P=NP",
+      "url": "https://rjlipton.com/",
+      "description": "Read essays on algorithms, open problems and computational complexity.",
+      "summary": "Dick Lipton and contributors revisit proof strategies and historical results. Try reconstructing the key step of an argument before reading the commentary.",
+      "price": "free"
+    },
+    {
+      "name": "Lance Fortnow and Bill Gasarch – Computational Complexity",
+      "url": "https://blog.computationalcomplexity.org/",
+      "description": "Explore articles about theoretical computer science and computational complexity.",
+      "summary": "Browse commentary on proofs, open questions and conferences. Follow references to the original papers for the definitions behind a complexity class.",
+      "price": "free"
+    },
+    {
+      "name": "Terence Tao – What’s New",
+      "url": "https://terrytao.wordpress.com/",
+      "description": "Study mathematical proofs, combinatorics and analysis.",
+      "summary": "The expository posts and lecture notes develop mathematical tools used in theoretical computing. Work through a proof and identify what changes under a weaker assumption.",
+      "price": "free"
+    },
+    {
+      "name": "Gil Kalai – Combinatorics and More",
+      "url": "https://gilkalai.wordpress.com/",
+      "description": "Read technical notes on discrete mathematics and theoretical computer science.",
+      "summary": "Explore questions about polytopes, Boolean functions and computation. Use the linked papers to follow an informal conjecture to its precise mathematical statement.",
+      "price": "free"
+    },
+    {
+      "name": "Timothy Gowers – Mathematics Weblog",
+      "url": "https://gowers.wordpress.com/",
+      "description": "Browse articles on combinatorics, problem solving and collaborative proofs.",
+      "summary": "Follow a mathematical idea through successive posts and reader discussions. Compare tentative approaches with the argument that eventually resolves a problem.",
+      "price": "free"
+    },
+    {
+      "name": "Oren Eini – Ayende @ Rahien",
+      "url": "https://ayende.com/blog/",
+      "description": "Read essays on database internals and .NET performance.",
+      "summary": "Read about implementing storage engines and diagnosing production issues. Trace how changes in memory allocation or disk access affect a database workload.",
+      "price": "free"
+    },
+    {
+      "name": "Mark Seemann – ploeh blog",
+      "url": "https://blog.ploeh.dk/",
+      "description": "Explore articles about functional design, dependency injection and testing.",
+      "summary": "Follow examples in C# and functional languages. Compare how different representations of dependencies affect composition and the tests a design needs.",
+      "price": "free"
+    },
+    {
+      "name": "Stephen Cleary – Async Programming Blog",
+      "url": "https://blog.stephencleary.com/",
+      "description": "Study asynchronous programming and concurrency in .NET.",
+      "summary": "Trace the execution of small C# examples using tasks and await. Pay attention to where a continuation runs and how an exception reaches the caller.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Lock – .NET Escapades",
+      "url": "https://andrewlock.net/",
+      "description": "Read technical notes on ASP.NET Core and C# internals.",
+      "summary": "Follow requests through middleware, routing and dependency injection. The source walkthroughs connect application behavior to the underlying framework code.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Smith – Ardalis",
+      "url": "https://ardalis.com/blog/",
+      "description": "Browse articles on software architecture, testing and .NET development.",
+      "summary": "Use examples of application boundaries and domain logic to evaluate dependency direction. Consider how a proposed refactoring changes the tests you can write.",
+      "price": "free"
+    },
+    {
+      "name": "Phil Haack – You’ve Been Haacked",
+      "url": "https://haacked.com/",
+      "description": "Read essays on ASP.NET, C# and developer tools.",
+      "summary": "Browse long-running discussions of web application design and open source development. Check the framework version before adapting an older example.",
+      "price": "free"
+    },
+    {
+      "name": "João Antunes – Coding Militia",
+      "url": "https://blog.codingmilitia.com/",
+      "description": "Explore articles about ASP.NET Core and distributed application development.",
+      "summary": "Follow working examples of service communication and web infrastructure. Trace what happens to a request as it moves between application components.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Guthrie – ScottGu’s Blog",
+      "url": "https://weblogs.asp.net/scottgu/",
+      "description": "Study ASP.NET, developer tooling and cloud services.",
+      "summary": "Read historical walkthroughs of building and deploying .NET applications. Compare the programming model in an early release with later platform changes.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Shpilt – Michael’s Coding Spot",
+      "url": "https://michaelscodingspot.com/",
+      "description": "Read technical notes on C# debugging and .NET performance.",
+      "summary": "Use worked investigations of memory and threading problems to practice choosing diagnostic tools. Compare a symptom with the evidence in a profiler.",
+      "price": "free"
+    },
+    {
+      "name": "Steven Giesel – .NET Blog",
+      "url": "https://steven-giesel.com/",
+      "description": "Browse articles on C# language features and runtime efficiency.",
+      "summary": "Explore benchmarks and small examples of collection, task and allocation behavior. Check which runtime version and inputs a measurement applies to.",
+      "price": "free"
+    },
+    {
+      "name": "Derek Comartin – CodeOpinion",
+      "url": "https://codeopinion.com/",
+      "description": "Read essays on event-driven design and distributed application architecture.",
+      "summary": "Read through examples of service boundaries and asynchronous messages. Trace what happens when the same message arrives twice or a handler fails.",
+      "price": "free"
+    },
+    {
+      "name": "Vlad Mihalcea – Persistence Articles",
+      "url": "https://vladmihalcea.com/blog/",
+      "description": "Explore articles about Hibernate, JPA and relational databases.",
+      "summary": "Compare Java persistence mappings with the SQL they produce. Look for changes in query count and transaction behavior when relationships are loaded.",
+      "price": "free"
+    },
+    {
+      "name": "Yegor Bugayenko – Software Design Blog",
+      "url": "https://www.yegor256.com/",
+      "description": "Study object-oriented design and software development practices.",
+      "summary": "Read opinionated arguments about objects, testing and maintainability. Use the code examples to test whether each rule improves a design you know.",
+      "price": "free"
+    },
+    {
+      "name": "Patrick Kua – patkua@work",
+      "url": "https://thekua.com/atwork/",
+      "description": "Read technical notes on technical leadership and software teams.",
+      "summary": "Explore accounts of how engineers make decisions together. Compare the responsibilities of a technical lead with those of individual developers on a project.",
+      "price": "free"
+    },
+    {
+      "name": "Johanna Rothman – Management and Delivery Articles",
+      "url": "https://www.jrothman.com/blog/",
+      "description": "Browse articles on agile planning and software project management.",
+      "summary": "Read examples of managing work across teams. Examine how batch size, interruptions and competing commitments influence the time needed to finish a feature.",
+      "price": "free"
+    },
+    {
+      "name": "Jessica Kerr – Jessitron",
+      "url": "https://jessitron.com/",
+      "description": "Read essays on software systems, observability and developer experience.",
+      "summary": "Study how tooling affects the feedback engineers receive from a system. Look for examples of translating an operational question into a useful observation.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Perham – Ruby and Sidekiq Articles",
+      "url": "https://www.mikeperham.com/",
+      "description": "Explore articles about background processing and Ruby concurrency.",
+      "summary": "Follow the design of job queues and workers. Examine what happens to queued work when a process stops, a task fails or demand increases.",
+      "price": "free"
+    },
+    {
+      "name": "Aaron Patterson – Tenderlove Making",
+      "url": "https://tenderlovemaking.com/",
+      "description": "Study Ruby internals, Rails and performance.",
+      "summary": "Read investigations into how Ruby executes programs. Follow an object’s lifetime or inspect the cost of an operation using the accompanying examples.",
+      "price": "free"
+    },
+    {
+      "name": "Nate Berkopec – Speedshop",
+      "url": "https://www.speedshop.co/blog/",
+      "description": "Read technical notes on Ruby on Rails performance and capacity planning.",
+      "summary": "Compare request latency and throughput under different worker configurations. Use the examples to connect memory consumption with server concurrency.",
+      "price": "free"
+    },
+    {
+      "name": "Jesus Castello – RubyGuides",
+      "url": "https://www.rubyguides.com/",
+      "description": "Browse articles on Ruby syntax, collections and object-oriented programming.",
+      "summary": "Practice with focused examples of blocks, enumerables and classes. Change the inputs and predict the result before running a snippet.",
+      "price": "free"
+    },
+    {
+      "name": "James Coglan – The If Works",
+      "url": "https://blog.jcoglan.com/",
+      "description": "Read essays on parsing, concurrency and implementation techniques.",
+      "summary": "Follow multipart explanations that build a mechanism from smaller pieces. Try tracing a parser or concurrent operation by hand on a short input.",
+      "price": "free"
+    },
+    {
+      "name": "Jimmy Koppel – Path-Sensitive",
+      "url": "https://www.pathsensitive.com/",
+      "description": "Explore articles about program transformations and software design.",
+      "summary": "Explore arguments about abstraction and program structure. Use the worked examples to identify the hidden assumptions that make a refactoring difficult.",
+      "price": "free"
+    },
+    {
+      "name": "Bartosz Milewski – Programming Cafe",
+      "url": "https://bartoszmilewski.com/",
+      "description": "Study category theory and functional programming.",
+      "summary": "Read the series connecting categorical constructions with familiar programming concepts. Compare a mathematical definition with its implementation in Haskell or C++.",
+      "price": "free"
+    },
+    {
+      "name": "Donny Wals – Swift and iOS Articles",
+      "url": "https://www.donnywals.com/",
+      "description": "Read technical notes on Swift concurrency, SwiftUI and app architecture.",
+      "summary": "Follow focused walkthroughs of state and asynchronous operations. Trace which task owns a value and which changes cause a view to update.",
+      "price": "free"
+    },
+    {
+      "name": "John Sundell – Swift by Sundell",
+      "url": "https://www.swiftbysundell.com/articles/",
+      "description": "Browse articles on Swift APIs, testing and application architecture.",
+      "summary": "Browse articles by topic and work through the examples. Compare how alternative API shapes affect call sites and the ability to isolate a unit under test.",
+      "price": "free"
+    },
+    {
+      "name": "Antoine van der Lee – SwiftLee",
+      "url": "https://www.avanderlee.com/",
+      "description": "Read essays on Swift programming and iOS development.",
+      "summary": "Investigate a language feature through short examples and common pitfalls. Look for the differences between compile-time checks and runtime behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Bruno Rocha – SwiftRocks",
+      "url": "https://swiftrocks.com/",
+      "description": "Explore articles about Swift compiler behavior and runtime internals.",
+      "summary": "Examine what lies beneath a Swift language feature. Follow an example from its source syntax to the representation or dispatch mechanism that implements it.",
+      "price": "free"
+    },
+    {
+      "name": "Arkadiusz Holko – iOS Engineering Notes",
+      "url": "https://holko.pl/",
+      "description": "Study UIKit, interaction design and animation.",
+      "summary": "Study small interface experiments and their implementation details. Trace the relationship between a gesture, the view hierarchy and the visual response.",
+      "price": "free"
+    },
+    {
+      "name": "objc.io – Issues",
+      "url": "https://www.objc.io/issues/",
+      "description": "Read technical notes on iOS and macOS software engineering.",
+      "summary": "Each issue groups several authors around a topic such as concurrency or app architecture. Read contrasting approaches to the same engineering problem.",
+      "price": "free"
+    },
+    {
+      "name": "Glenn Fiedler – Gaffer On Games",
+      "url": "https://gafferongames.com/",
+      "description": "Browse articles on game networking and real-time physics.",
+      "summary": "Work through the series on simulation timesteps and synchronization. Compare how different approaches handle latency and inconsistent frame rates.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Tardif – Graphics Programming Articles",
+      "url": "https://alextardif.com/",
+      "description": "Read essays on rendering techniques and game engine design.",
+      "summary": "Read implementation notes on real-time graphics. Track how resources are allocated and passed between rendering stages in a game engine.",
+      "price": "free"
+    },
+    {
+      "name": "The Code Corsair – Graphics Programming",
+      "url": "https://www.elopezr.com/",
+      "description": "Explore articles about rendering pipelines and frame analysis.",
+      "summary": "Follow a rendered image through successive passes of a game frame. Use captures and diagrams to identify what information each pass consumes.",
+      "price": "free"
+    },
+    {
+      "name": "Matt Pettineo – Graphics Articles",
+      "url": "https://therealmjp.github.io/posts/",
+      "description": "Study GPU programming and real-time rendering.",
+      "summary": "Read about techniques for lighting and rendering on modern hardware. Compare image quality with the memory and execution costs of each method.",
+      "price": "free"
+    },
+    {
+      "name": "Sébastien Lagarde – Rendering Notes",
+      "url": "https://seblagarde.wordpress.com/",
+      "description": "Read technical notes on physically based shading and game graphics.",
+      "summary": "Explore equations and reference images for material and lighting models. Compare the physical assumptions with the approximations used in a real-time renderer.",
+      "price": "free"
+    },
+    {
+      "name": "Alain Galvan – Graphics Blog",
+      "url": "https://alain.xyz/blog",
+      "description": "Browse articles on ray tracing and GPU architecture.",
+      "summary": "Follow explanations of how rays traverse a scene. Connect the organization of geometry and acceleration structures to the work performed on the GPU.",
+      "price": "free"
+    },
+    {
+      "name": "Morgan McGuire – Casual Effects",
+      "url": "https://casual-effects.blogspot.com/",
+      "description": "Read essays on rendering algorithms and interactive graphics.",
+      "summary": "Use implementation notes and illustrations to study visual effects. Identify where a technique trades physical accuracy for a lower frame time.",
+      "price": "free"
+    },
+    {
+      "name": "Jeremy Ong – Programming Blog",
+      "url": "https://www.jeremyong.com/",
+      "description": "Explore articles about graphics programming and C++.",
+      "summary": "Explore articles on rendering and game development. Compare the costs of different ways to represent surface detail or read data from a file.",
+      "price": "free"
+    },
+    {
+      "name": "Self Shadow – Rendering Articles",
+      "url": "https://blog.selfshadow.com/",
+      "description": "Study lighting and shading in real-time graphics.",
+      "summary": "Browse technical notes and course material about rendering surfaces. Compare the assumptions of different models using the accompanying images and derivations.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Meyers – Articles and Interviews",
+      "url": "https://www.aristeia.com/publications.html",
+      "description": "Read technical notes on C++ interface design and effective use of the language.",
+      "summary": "Read the original columns on writing and maintaining C++ programs. Check the publication date to distinguish historical compiler constraints from enduring design advice.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Meyers – The View from Aristeia",
+      "url": "https://scottmeyers.blogspot.com/",
+      "description": "Browse articles on modern C++ and technical authorship.",
+      "summary": "Follow discussions of difficult language rules and revisions to published examples. Test a short example against the behavior the author describes.",
+      "price": "free"
+    },
+    {
+      "name": "Guido van Rossum – The History of Python",
+      "url": "https://python-history.blogspot.com/",
+      "description": "Read essays on the origins of Python syntax and language features.",
+      "summary": "Read the language designer’s account of early decisions. Compare an original use case with the syntax Python eventually adopted to support it.",
+      "price": "free"
+    },
+    {
+      "name": "Brendan Eich – Blog",
+      "url": "https://brendaneich.com/",
+      "description": "Explore articles about JavaScript evolution and browser development.",
+      "summary": "Read the language creator’s discussions of web programming and standardization. Follow how compatibility with existing sites influenced proposed JavaScript features.",
+      "price": "free"
+    },
+    {
+      "name": "David Heinemeier Hansson – Essays",
+      "url": "https://world.hey.com/dhh",
+      "description": "Study Rails, open source software and operating web applications.",
+      "summary": "Browse DHH’s writing about making and running software alongside his personal essays. Look for how the scale and ownership of an application influence his engineering choices.",
+      "price": "free"
+    },
+    {
+      "name": "James Hague – Programming in the 21st Century",
+      "url": "https://prog21.dadgum.com/archives.html",
+      "description": "Read technical notes on software craftsmanship, creativity and programming practice.",
+      "summary": "This completed essay series reflects on how people learn and write software. Compare examples from game development with the habits used on longer projects.",
+      "price": "free"
+    },
+    {
+      "name": "Graham Dumpleton – Engineering Notes",
+      "url": "https://grahamdumpleton.me/",
+      "description": "Browse articles on Python application deployment and runtime diagnostics.",
+      "summary": "Follow examples of inspecting an application while it runs. Identify what a worker process is doing and what additional evidence would explain a stalled request.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Hadlow – Code Rant",
+      "url": "https://mikehadlow.blogspot.com/",
+      "description": "Read essays on C#, messaging and .NET application design.",
+      "summary": "The archive includes practical accounts of building services and libraries. Compare how a design isolates message processing from the rest of an application.",
+      "price": "free"
+    },
+    {
+      "name": "Bartosz Sypytkowski – Distributed Systems Blog",
+      "url": "https://www.bartoszsypytkowski.com/",
+      "description": "Explore articles about replication, collaborative editing and CRDTs.",
+      "summary": "Work through examples of concurrent edits to shared data. Check whether replicas reach the same state when they receive updates in different orders.",
+      "price": "free"
+    },
+    {
+      "name": "Havoc Pennington – Engineering Blog",
+      "url": "https://blog.ometer.com/",
+      "description": "Study desktop applications, software interfaces and open source projects.",
+      "summary": "Read a developer’s accounts of designing systems and maintaining libraries. Consider how changing a default affects existing applications and their users.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Fogus – Send More Paramedics",
+      "url": "https://blog.fogus.me/",
+      "description": "Read technical notes on Lisp, functional programming and language experiments.",
+      "summary": "Explore notes about language design and programming projects. Try expressing an idea from one of the essays in a small Clojure or Lisp function.",
+      "price": "free"
+    },
+    {
+      "name": "Paul Buchheit – Essays",
+      "url": "https://paulbuchheit.blogspot.com/",
+      "description": "Browse articles on software product development and engineering decisions.",
+      "summary": "Read accounts from the creator of Gmail about building early versions of software. Look for examples where a technical constraint changed the design of a product.",
+      "price": "free"
+    },
+    {
+      "name": "Douglas Crockford – JavaScript Essays",
+      "url": "https://www.crockford.com/javascript/",
+      "description": "Read essays on JavaScript objects, functions and language conventions.",
+      "summary": "Explore historical explanations of closures, inheritance and coding style. Compare the patterns used before modern JavaScript classes with current language features.",
+      "price": "free"
+    },
+    {
+      "name": "Java Performance Tuning – Article Archive",
+      "url": "https://www.javaperformancetuning.com/articles/",
+      "description": "Explore articles about JVM performance measurement and optimization.",
+      "summary": "Find articles on tuning Java programs. Check the runtime version and measurement approach before using an older result to guide a modern application.",
+      "price": "free"
+    },
+    {
+      "name": "Nicolas Fränkel – A Java Geek",
+      "url": "https://blog.frankel.ch/",
+      "description": "Study JVM applications, APIs and cloud infrastructure.",
+      "summary": "Follow practical experiments with application platforms and network services. Trace how a request passes between a client, a gateway and a backend.",
+      "price": "free"
+    },
+    {
+      "name": "Nicolai Parlog – nipafx",
+      "url": "https://nipafx.dev/",
+      "description": "Read technical notes on Java language evolution and the module system.",
+      "summary": "Read technical articles about Java features and migration choices. Use the code examples to explore how a module exposes a package to other components.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Microservices",
+      "url": "https://www.martinfowler.com/tags/microservices.html",
+      "description": "Browse articles on service boundaries and microservice architectures.",
+      "summary": "Compare accounts of decomposing applications and operating the resulting services. Consider which deployment and coordination problems a split introduces.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Refactoring",
+      "url": "https://www.martinfowler.com/tags/refactoring.html",
+      "description": "Read essays on changing the structure of existing code.",
+      "summary": "Follow worked transformations in small steps. Check how an author maintains observable behavior while changing the internal organization of a program.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Testing",
+      "url": "https://www.martinfowler.com/tags/testing.html",
+      "description": "Explore articles about test design and software quality.",
+      "summary": "Compare approaches to testing individual objects and integrated systems. Decide which failures a test should detect and how quickly it can give feedback.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Evolutionary Design",
+      "url": "https://www.martinfowler.com/tags/evolutionary%20design.html",
+      "description": "Study incremental software design.",
+      "summary": "Browse essays on how architecture develops as requirements change. Identify the feedback and refactoring practices that let teams defer a design choice.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Enterprise Architecture",
+      "url": "https://martinfowler.com/tags/enterprise%20architecture.html",
+      "description": "Read technical notes on technical strategy across large organizations.",
+      "summary": "Read practitioner accounts of architecture across several applications. Compare choices that benefit one team with decisions that affect the wider organization.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Agile Development",
+      "url": "https://www.martinfowler.com/tags/agile.html",
+      "description": "Browse articles on agile methods and software delivery.",
+      "summary": "Follow the evolution of iterative development practices through articles and experience reports. Compare how different teams use feedback to revise a plan.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Domain-Driven Design",
+      "url": "https://www.martinfowler.com/tags/domain%20driven%20design.html",
+      "description": "Read essays on domain models and bounded contexts.",
+      "summary": "Find examples of translating a business vocabulary into software boundaries. Look for places where the same word means different things to different teams.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Continuous Delivery",
+      "url": "https://www.martinfowler.com/tags/continuous%20delivery.html",
+      "description": "Explore articles about deployment automation and release practices.",
+      "summary": "Study how teams keep an application ready for release. Trace a change through integration, testing and deployment to identify delays in feedback.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Application Architecture",
+      "url": "https://www.martinfowler.com/tags/application%20architecture.html",
+      "description": "Study organizing business logic, interfaces and persistence.",
+      "summary": "Compare ways to structure an application around domain operations. Follow a request across layers and identify where dependencies can be simplified.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Database Articles",
+      "url": "https://www.martinfowler.com/tags/database.html",
+      "description": "Read technical notes on schema evolution and application persistence.",
+      "summary": "Read how teams manage database changes alongside code. Check how a migration affects older application versions that may still be running.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Technical Debt",
+      "url": "https://www.martinfowler.com/tags/technical%20debt.html",
+      "description": "Browse articles on the costs of design shortcuts and deferred maintenance.",
+      "summary": "Explore distinctions between different kinds of debt. Use the examples to explain how a past choice increases the cost of a concrete change today.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Team Organization",
+      "url": "https://www.martinfowler.com/tags/team%20organization.html",
+      "description": "Read essays on the relationship between software architecture and team structure.",
+      "summary": "Read about ownership, collaboration and the boundaries of software teams. Map a feature to the groups that must coordinate to deliver it.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Cohn – Mountain Goat Software Blog",
+      "url": "https://www.mountaingoatsoftware.com/blog",
+      "description": "Explore articles about Scrum, user stories and software estimation.",
+      "summary": "Examine worked examples of splitting stories and planning iterations. Compare how assumptions about scope affect an estimate and its uncertainty.",
+      "price": "free"
+    },
+    {
+      "name": "Nielsen Norman Group – Usability Articles",
+      "url": "https://www.nngroup.com/articles/",
+      "description": "Study interface design, usability testing and user research.",
+      "summary": "Browse research findings and design examples by topic. Use them to plan a usability study or evaluate how people navigate an interface.",
+      "price": "free"
+    },
+    {
+      "name": "Jakob Nielsen – Usability Research and Articles",
+      "url": "https://www.nngroup.com/articles/author/jakob-nielsen/",
+      "description": "Read technical notes on interaction design and usability heuristics.",
+      "summary": "Choose written studies and essays from Nielsen’s author archive. Analyze a navigation or feedback problem using the evidence behind a usability guideline.",
+      "price": "free"
+    },
+    {
+      "name": "Don Norman – Design Essays",
+      "url": "https://jnd.org/category/essays/",
+      "description": "Browse articles on human-centered design and interaction with technology.",
+      "summary": "Explore how people interpret controls and recover from mistakes. Use the examples to distinguish what an interface permits from what it communicates.",
+      "price": "free"
+    },
+    {
+      "name": "Aaron Parecki – Articles",
+      "url": "https://aaronparecki.com/articles",
+      "description": "Read essays on OAuth, identity and the independent web.",
+      "summary": "Follow the roles of a client, user and authorization server through a protocol discussion. Compare the problem each proposal addresses with its assumptions about identity.",
+      "price": "free"
+    },
+    {
+      "name": "Tim Bray – ongoing",
+      "url": "https://www.tbray.org/ongoing/",
+      "description": "Explore articles about web architecture, structured data and software engineering.",
+      "summary": "Browse technical entries among Bray’s personal writing. Compare the practical constraints on data formats and network services with the standards they implement.",
+      "price": "free"
+    },
+    {
+      "name": "Yarchive – Computer Architecture Discussions",
+      "url": "https://yarchive.net/comp/index.html",
+      "description": "Study processor design, operating systems and low-level programming.",
+      "summary": "Read archived technical discussions featuring Linus Torvalds, John Mashey and other engineers. Check the hardware generation and historical context behind each argument.",
+      "price": "free"
+    },
+    {
+      "name": "LWN – Linux Kernel Article Index",
+      "url": "https://lwn.net/Kernel/Index/",
+      "description": "Read technical notes on kernel development, memory management and scheduling.",
+      "summary": "Use the subject index to follow a kernel feature through several rounds of discussion. Older articles are public and recent coverage may require a subscription.",
+      "price": "freemium"
+    },
+    {
+      "name": "Peter Bourgon – Go Articles",
+      "url": "https://peter.bourgon.org/blog/",
+      "description": "Browse articles on Go service design, testing and error handling.",
+      "summary": "Compare approaches to package boundaries and integration tests. Look at where each design handles failure and how callers recover useful context.",
+      "price": "free"
+    },
+    {
+      "name": "Guilherme Kunigami – NP-Incompleteness",
+      "url": "https://www.kuniga.me/blog/",
+      "description": "Read essays on algorithms, compiler optimization and implementation notes.",
+      "summary": "Follow a worked algorithm or an experiment with profile-guided optimization. Compare the measured effect with the behavior predicted by the source code.",
+      "price": "free"
+    },
+    {
+      "name": "Feross Aboukhadijeh – Programming Articles",
+      "url": "https://feross.org/",
+      "description": "Explore articles about JavaScript, peer-to-peer systems and open source development.",
+      "summary": "Read project reports on WebTorrent and related software. Trace how a browser capability changes which peers can communicate with one another.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Feathers – Software Design Essays",
+      "url": "https://michaelfeathers.silvrback.com/",
+      "description": "Study legacy code and the practice of changing software.",
+      "summary": "Read short explorations of design constraints and code generation. Consider what information a developer needs to change an unfamiliar system safely.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Architecture and Design Articles",
+      "url": "https://www.infoq.com/architecture-design/articles/",
+      "description": "Read technical notes on software architecture patterns and design decisions.",
+      "summary": "Compare experience reports from teams with different workloads. Trace how constraints on deployment and ownership shaped the architecture each team chose.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – AI, ML and Data Engineering",
+      "url": "https://www.infoq.com/ai-ml-data-eng/articles/",
+      "description": "Browse articles on data processing and production machine learning.",
+      "summary": "Look for engineering reports on delivering predictions to applications. Compare how teams validate data and evaluate a model after deployment.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – DevOps Articles",
+      "url": "https://www.infoq.com/devops/articles/",
+      "description": "Read essays on operational practices and delivery automation.",
+      "summary": "Follow case studies of improving the path from a commit to a release. Identify which feedback loops helped teams detect and recover from failures.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – .NET Articles",
+      "url": "https://www.infoq.com/dotnet/articles/",
+      "description": "Explore articles about C#, the .NET runtime and application development.",
+      "summary": "Study practical examples of implementing services on .NET. Compare the runtime and framework versions behind a proposed performance improvement.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – JavaScript Articles",
+      "url": "https://www.infoq.com/javascript/articles/",
+      "description": "Study browser development and server-side JavaScript.",
+      "summary": "Read technical walkthroughs covering the JavaScript ecosystem. Compare what a tool does during the build with what the application does at runtime.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Cloud Computing Articles",
+      "url": "https://www.infoq.com/cloud-computing/articles/",
+      "description": "Read technical notes on cloud infrastructure and application deployment.",
+      "summary": "Browse architecture reports on moving and operating services. Check how a design accounts for failure boundaries, variable demand and running costs.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Microservices Articles",
+      "url": "https://www.infoq.com/microservices/articles/",
+      "description": "Browse articles on distributed application design and service ownership.",
+      "summary": "Compare accounts of introducing or consolidating services. Examine how teams manage data consistency when a business operation spans several components.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Kubernetes Articles",
+      "url": "https://www.infoq.com/kubernetes/articles/",
+      "description": "Read essays on container scheduling and cluster operations.",
+      "summary": "Read about deployments, upgrades and production incidents. Look for the relationship between a workload’s resource requests and the behavior observed in a cluster.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Testing Articles",
+      "url": "https://www.infoq.com/Testing/articles/",
+      "description": "Explore articles about automated testing and quality engineering.",
+      "summary": "Find accounts of testing complex applications. Compare the confidence gained from each kind of test with the effort required to keep it reliable.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Agile Articles",
+      "url": "https://www.infoq.com/Agile/articles/",
+      "description": "Study iterative development and software team practices.",
+      "summary": "Use experience reports to compare how teams plan and review work. Identify where a change in process produced a measurable improvement.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Go Articles",
+      "url": "https://www.infoq.com/Golang/articles/",
+      "description": "Read technical notes on concurrent programs and services written in Go.",
+      "summary": "Explore implementation accounts from Go developers. Compare how goroutines, channels and ordinary function calls divide work in a service.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Rust Articles",
+      "url": "https://www.infoq.com/Rust/articles/",
+      "description": "Browse articles on Rust application development and systems programming.",
+      "summary": "Read engineering accounts of adopting Rust. Examine how ownership, memory management and integration with existing libraries influenced each project.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Python Articles",
+      "url": "https://www.infoq.com/Python/articles/",
+      "description": "Read essays on Python development, data processing and application performance.",
+      "summary": "Browse practitioner articles about building Python applications. Trace performance claims to the workload, interpreter and packages used in an example.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Algorithms Articles",
+      "url": "https://www.infoq.com/Algorithms/articles/",
+      "description": "Explore articles about practical algorithm selection and implementation.",
+      "summary": "Study examples in which a data structure or algorithm changes a system’s behavior. Compare the theoretical cost with the measurements in the article.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Domain-Driven Design Articles",
+      "url": "https://www.infoq.com/Domain-Driven-Design/articles/",
+      "description": "Study domain modeling and business software.",
+      "summary": "Compare how teams discover boundaries in a business process. Look for places where a model must be translated before another service can use it.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Distributed Systems Articles",
+      "url": "https://www.infoq.com/Distributed_Systems/articles/",
+      "description": "Read technical notes on replication, reliability and coordination.",
+      "summary": "Read accounts of operating software across several machines. Trace how the system reacts to a delayed message, a retry or a partial outage.",
+      "price": "free"
+    },
+    {
+      "name": "InfoQ – Culture and Methods Articles",
+      "url": "https://www.infoq.com/Culture-Methods/articles/",
+      "description": "Browse articles on engineering management and software delivery practices.",
+      "summary": "Explore reports on collaboration and organizational change. Consider whether the team structure and constraints match those of a project you work on.",
+      "price": "free"
+    },
+    {
+      "name": "Simple Talk – SQL Server Articles",
+      "url": "https://www.red-gate.com/simple-talk/databases/sql-server/",
+      "description": "Read essays on T-SQL, database administration and performance tuning.",
+      "summary": "Follow query examples and execution plans. Compare changes to indexes or predicates with the amount of work the database must perform.",
+      "price": "free"
+    },
+    {
+      "name": "Simple Talk – PostgreSQL Articles",
+      "url": "https://www.red-gate.com/simple-talk/databases/postgresql/",
+      "description": "Explore articles about Postgres queries, storage and operations.",
+      "summary": "Work through examples of SQL features and server configuration. Check how the planner’s estimates compare with observed row counts.",
+      "price": "free"
+    },
+    {
+      "name": "Simple Talk – MySQL Articles",
+      "url": "https://www.red-gate.com/simple-talk/databases/mysql/",
+      "description": "Study MySQL development and database administration.",
+      "summary": "Browse examples of schema design and SQL behavior in MySQL. Try the queries on a small dataset before investigating their execution plans.",
+      "price": "free"
+    },
+    {
+      "name": "Simple Talk – Oracle Articles",
+      "url": "https://www.red-gate.com/simple-talk/databases/oracle-databases/",
+      "description": "Read technical notes on Oracle Database and SQL optimization.",
+      "summary": "Read worked investigations of queries and database behavior. Compare what the optimizer expects to happen with the resources consumed during execution.",
+      "price": "free"
+    },
+    {
+      "name": "Brent Ozar – SQL Server Blog",
+      "url": "https://www.brentozar.com/blog/",
+      "description": "Browse articles on SQL Server troubleshooting and query tuning.",
+      "summary": "Follow examples of diagnosing slow queries. Use the plans and measurements to distinguish an indexing problem from a poor estimate or resource contention.",
+      "price": "free"
+    },
+    {
+      "name": "Paul Randal – In Recovery",
+      "url": "https://www.sqlskills.com/blogs/paul/",
+      "description": "Read essays on SQL Server storage, logging and recovery.",
+      "summary": "Explore examples of how pages, logs and backups fit together. Trace which records a database needs to restore a consistent state after a failure.",
+      "price": "free"
+    },
+    {
+      "name": "Kimberly Tripp – SQL Server Blog",
+      "url": "https://www.sqlskills.com/blogs/kimberly/",
+      "description": "Explore articles about index design and SQL Server query planning.",
+      "summary": "Read worked examples of key selection and index maintenance. Compare the read benefits of an index with its storage and update costs.",
+      "price": "free"
+    },
+    {
+      "name": "Erin Stellato – The SQL Sequel",
+      "url": "https://www.sqlskills.com/blogs/erin/",
+      "description": "Study SQL Server diagnostics and performance history.",
+      "summary": "Browse archived investigations of SQL Server workloads. Use historical measurements to tell whether a slow query changed its plan or its input.",
+      "price": "free"
+    },
+    {
+      "name": "SQLPerformance.com",
+      "url": "https://sqlperformance.com/",
+      "description": "Read technical notes on SQL Server internals and query optimization.",
+      "summary": "Compare several ways to express a query in T-SQL. Follow the execution plans to see which operations account for differences in performance.",
+      "price": "free"
+    },
+    {
+      "name": "Erland Sommarskog – SQL Server Articles",
+      "url": "https://www.sommarskog.se/",
+      "description": "Browse articles on T-SQL, error handling and dynamic queries.",
+      "summary": "Work through detailed examples of stored procedure behavior. Check what happens to an open transaction when a statement fails in a nested call.",
+      "price": "free"
+    },
+    {
+      "name": "Tobias Petry – SQL for Devs",
+      "url": "https://sqlfordevs.com/",
+      "description": "Read essays on SQL techniques for application developers.",
+      "summary": "Use short examples to solve a specific data access problem. Compare the database features used in each solution with those available in your SQL dialect.",
+      "price": "free"
+    },
+    {
+      "name": "Raymond Camden – Developer Blog",
+      "url": "https://www.raymondcamden.com/",
+      "description": "Explore articles about JavaScript, browser APIs and web applications.",
+      "summary": "Follow incremental web development examples. Reproduce the smallest working version of a feature before adding a data source or another browser API.",
+      "price": "free"
+    },
+    {
+      "name": "Matt Stauffer – Laravel Articles",
+      "url": "https://mattstauffer.com/blog/",
+      "description": "Study PHP, Laravel and web application design.",
+      "summary": "Browse explanations of framework features and application structure. Trace how a request reaches the relevant code and how dependencies are provided.",
+      "price": "free"
+    },
+    {
+      "name": "Freek Van der Herten – Programming Blog",
+      "url": "https://freek.dev/",
+      "description": "Read technical notes on PHP packages, Laravel and application maintenance.",
+      "summary": "Read package design notes and practical accounts of maintaining PHP applications. Compare the public API of a library with the problem that prompted it.",
+      "price": "free"
+    },
+    {
+      "name": "PHP.Watch – Articles",
+      "url": "https://php.watch/articles",
+      "description": "Browse articles on PHP runtime changes, deployment and compatibility.",
+      "summary": "Use version-specific walkthroughs to understand an upgrade. Identify what changes in the runtime and which parts of an existing installation need attention.",
+      "price": "free"
+    },
+    {
+      "name": "Alibaba Qwen – Research Blog",
+      "url": "https://qwen.ai/research",
+      "feedUrl": "https://qwen.ai/research/rss",
+      "description": "Read the Qwen team’s technical articles about language models, coding assistants and multimodal reasoning.",
+      "summary": "Follow the evolution of Qwen3 and related model families across releases. Compare the tasks used to evaluate code generation with those used to test reasoning over images, text and longer contexts.",
+      "price": "free"
+    },
+    {
+      "name": "Moonshot AI – Kimi Research Blog",
+      "url": "https://www.kimi.com/en/blog/",
+      "description": "Explore Kimi language models, multimodal perception and agents that coordinate across tasks.",
+      "summary": "The Kimi archive pairs model reports with articles on evaluation. Read about PerceptionBench and WorldVQA to see how researchers separate visual recognition from reasoning about an image.",
+      "price": "free"
+    },
+    {
+      "name": "MiniMax Research Blog",
+      "url": "https://www.minimax.io/blog",
+      "description": "Read technical accounts of MiniMax models for coding, speech, image and video generation.",
+      "summary": "Browse MiniMax M3 and M4 reports alongside posts on inference and evaluations. Check what the authors keep constant when comparing model quality, context capacity and serving costs.",
+      "price": "free"
+    },
+    {
+      "name": "SenseTime Research – SenseNova",
+      "url": "https://www.sensetime.com/en/research",
+      "description": "Explore technical articles on multimodal models that interpret and generate visual content.",
+      "summary": "The English archive links research updates to longer explanations. Look for how SenseNova combines understanding and generation and how the team tests whether a model follows an editing instruction.",
+      "price": "free"
+    },
+    {
+      "name": "ByteDance Seed – Foundation Models",
+      "url": "https://seed.bytedance.com/en/blog_list/foundation",
+      "description": "Read the Seed team’s reports on language models, coding and agent capabilities.",
+      "summary": "Compare release articles to see how the team evaluates a model on multi-step tasks. Check which tasks use tools and which are solved in a single response.",
+      "price": "free"
+    },
+    {
+      "name": "ByteDance Seed – Visual Research",
+      "url": "https://seed.bytedance.com/en/blog_list/visual",
+      "description": "Read about image generation, video synthesis and editing with models such as Seedream.",
+      "summary": "Examine examples of successive edits to an image. Look for how the team assesses whether the requested changes preserve unrelated details across multiple rounds.",
+      "price": "free"
+    },
+    {
+      "name": "ByteDance Seed – Audio Research",
+      "url": "https://seed.bytedance.com/en/blog_list/audio",
+      "description": "Explore speech, sound generation and multimodal audio models.",
+      "summary": "Follow how a system conditions generated audio on text, sound or video. Compare the examples and evaluation criteria for speech quality, timing and control.",
+      "price": "free"
+    },
+    {
+      "name": "ByteDance Seed – Frontier Research",
+      "url": "https://seed.bytedance.com/en/blog_list/frontier-research",
+      "description": "Explore experiments in agent learning, evaluation and new model architectures.",
+      "summary": "Read the research notes alongside the benchmarks they introduce. For example, EdgeBench asks whether an agent learns to operate in an environment through repeated interaction.",
+      "price": "free"
+    },
+    {
+      "name": "OpenAI – Research Findings",
+      "url": "https://openai.com/research/index/conclusion/",
+      "description": "Explore written results from OpenAI experiments on mathematical reasoning, verification and model behavior.",
+      "summary": "Start with the proof attempts and studies of how easily readers can check a model’s work. Compare the correctness of an answer with the evidence available to a reviewer.",
+      "price": "free"
+    },
+    {
+      "name": "OpenAI – Research Milestones",
+      "url": "https://openai.com/research/index/milestone/",
+      "description": "Trace research milestones in reasoning, model capabilities and scientific applications.",
+      "summary": "Browse the dated accounts and open the supporting research for a result. Identify the problem being solved, what earlier methods achieved and how researchers checked the new result.",
+      "price": "free"
+    },
+    {
+      "name": "OpenAI – Safety and Alignment Articles",
+      "url": "https://openai.com/news/safety-alignment/",
+      "description": "Read analyses of model behavior, evaluation design and alignment research.",
+      "summary": "Follow studies of how models respond across different tasks. Look for the behavioral criteria researchers use, how they collect examples and what their tests leave unresolved.",
+      "price": "free"
+    },
+    {
+      "name": "Anthropic – Interpretability Research",
+      "url": "https://www.anthropic.com/research/team/interpretability",
+      "description": "Read the Claude interpretability team’s work on features, circuits and internal model representations.",
+      "summary": "Follow experiments that connect activity inside a language model with a change in its output. Compare visualizations of a feature with interventions that test its role in a response.",
+      "price": "free"
+    },
+    {
+      "name": "Anthropic – Alignment Research",
+      "url": "https://www.anthropic.com/research/team/alignment",
+      "description": "Explore research on Claude’s behavior, honesty and the evaluation of AI assistants.",
+      "summary": "Choose an experiment about how a model follows instructions. Track how researchers vary the context, define a desirable answer and measure behavior across examples.",
+      "price": "free"
+    },
+    {
+      "name": "Anthropic – Societal Impacts Research",
+      "url": "https://www.anthropic.com/research/team/societal-impacts",
+      "description": "Study how people use Claude and how researchers analyze human interactions with AI.",
+      "summary": "Compare findings from interviews with patterns observed across many conversations. Examine what each method can tell researchers about the people using an assistant.",
+      "price": "free"
+    },
+    {
+      "name": "Anthropic – Economics Research",
+      "url": "https://www.anthropic.com/research/team/economics",
+      "description": "Explore the Anthropic Economic Index and studies of how AI changes work.",
+      "summary": "Follow the reports on which tasks people perform with Claude. Check how researchers map conversations to occupations and what the sample can reveal about wider adoption.",
+      "price": "free"
+    },
+    {
+      "name": "Meta AI Blog",
+      "url": "https://ai.meta.com/blog/",
+      "description": "Read Meta AI research articles about language, perception and generative models.",
+      "summary": "Use the research posts to find project explanations and supporting studies. Compare what an example demonstrates with the evidence collected across an evaluation dataset.",
+      "price": "free"
+    },
+    {
+      "name": "Cohere – AI Engineering and Research Blog",
+      "url": "https://cohere.com/blog",
+      "description": "Explore technical articles on enterprise language models, embeddings and search.",
+      "summary": "Use the research and engineering posts to trace how documents are retrieved and ranked. Compare what a retrieval test measures with the quality of the final answer.",
+      "price": "free"
+    },
+    {
+      "name": "Stability AI – Research Blog",
+      "url": "https://stability.ai/research",
+      "description": "Read technical articles on generative models for images, video, audio and 3D scenes.",
+      "summary": "Explore how geometry can guide a generated scene. Compare the controls available to a user with the constraints a model must preserve across different views.",
+      "price": "free"
+    },
+    {
+      "name": "AI21 Labs – Research Articles",
+      "url": "https://www.ai21.com/research/",
+      "description": "Read studies of coding agents, software benchmarks and language model infrastructure.",
+      "summary": "Start with the analyses of SWE-bench runs and functional failures in generated code. Compare a solution that resembles a reference answer with one that passes behavioral tests.",
+      "price": "free"
+    },
+    {
+      "name": "EleutherAI Research Blog",
+      "url": "https://blog.eleuther.ai/",
+      "description": "Explore technical explanations of language model training and experimental results.",
+      "summary": "Read the group’s accounts of what models learn during pretraining and distillation. Follow the supporting papers for controlled comparisons between training runs.",
+      "price": "free"
+    },
+    {
+      "name": "Allen Institute for AI – Ai2 Research Articles",
+      "url": "https://allenai.org/research",
+      "description": "Read project reports on Olmo, Molmo, open training data and evaluation.",
+      "summary": "Follow the articles to the underlying open models and datasets. Compare the evidence available for reproducing a training run with what is needed to repeat an evaluation.",
+      "price": "free"
+    },
+    {
+      "name": "Salesforce AI Research Blog",
+      "url": "https://www.salesforce.com/blog/category/ai-research/",
+      "description": "Explore articles about building and evaluating AI assistants for business workflows.",
+      "summary": "Read researchers’ explanations of agent design and model evaluation. Identify which parts of a task require retrieving information, choosing an action or validating an outcome.",
+      "price": "free"
+    },
+    {
+      "name": "DeepSeek – Research and News",
+      "url": "https://www.deepseek.com/en/news/",
+      "description": "Follow DeepSeek R1, V3 and V4 releases and read about reasoning, sparse attention and long contexts.",
+      "summary": "Trace how the team changes model architecture and inference across releases. Use the technical notes to distinguish improvements in reasoning from changes in memory use and throughput.",
       "price": "free"
     }
   ]

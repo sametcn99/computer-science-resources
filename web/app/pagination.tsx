@@ -1,13 +1,13 @@
 'use client'
 
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { type FormEvent, type ReactNode, useId, useState } from 'react'
 import { SiteLink, useSiteNavigation } from './navigation'
 import { pagePath } from './shared'
 
 const control =
-  'inline-flex min-h-[44px] min-w-[44px] shrink-0 justify-center rounded-lg font-medium tabular-nums motion-safe:transition-colors hover:bg-(--slate-4) hover:text-(--slate-12) aria-[current=page]:border aria-[current=page]:border-solid aria-[current=page]:border-(--mint-7) aria-[current=page]:bg-(--mint-3) aria-[current=page]:text-(--mint-11)'
-const direction = control + ' gap-2 border border-solid border-(--line) px-2 @min-[608px]:px-3'
+  'inline-flex min-h-[44px] min-w-[44px] shrink-0 justify-center font-medium tabular-nums motion-safe:transition-colors hover:text-(--accent) aria-[current=page]:font-bold aria-[current=page]:text-(--accent) aria-[current=page]:underline underline-offset-[6px] decoration-2'
+const direction = control + ' gap-2'
 
 function PageJump({
   page,
@@ -52,13 +52,13 @@ function PageJump({
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? id + '-error' : undefined}
           onInput={() => setInvalid(false)}
-          className="h-[44px] w-[88px] rounded-lg border border-solid border-(--slate-7) bg-(--slate-1) px-2 text-center tabular-nums aria-invalid:border-(--amber-9) placeholder:text-(--soft)"
+          className="h-[44px] w-[60px] text-center tabular-nums underline decoration-dotted underline-offset-4 caret-(--accent) aria-invalid:text-(--amber-11) placeholder:text-(--soft)"
         />
         <button
           type="submit"
-          className="h-[44px] min-w-[44px] rounded-lg bg-(--mint-9) px-4 font-semibold text-(--mint-1) hover:bg-(--mint-10)"
+          className="h-[44px] min-w-[44px] gap-1 font-semibold text-(--accent) hover:underline underline-offset-4"
         >
-          Go
+          Go <ArrowRight aria-hidden="true" className="size-4" />
         </button>
       </div>
       {invalid && (
@@ -77,6 +77,7 @@ export function Pagination({
   page,
   count,
   local,
+  grouped,
   canJump,
   onChange
 }: {
@@ -84,6 +85,7 @@ export function Pagination({
   page: number
   count: number
   local: boolean
+  grouped?: boolean
   canJump: boolean
   onChange: (n: number) => void
 }) {
@@ -122,13 +124,15 @@ export function Pagination({
     .sort((a, b) => a - b)
 
   return (
-    <nav
-      aria-label="Pages"
-      className="pagination @container mt-8 rounded-xl border border-solid border-(--line) bg-(--slate-2)"
-    >
-      <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2 border-0 border-b border-solid border-(--line) px-3 py-2.5 @min-[608px]:px-5">
-        <p className="self-center py-1! font-medium tabular-nums text-(--soft)">
+    <nav aria-label="Pages" className="pagination @container mt-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
+        <p className="font-medium tabular-nums text-(--soft)">
           <span className="text-(--slate-12)">Page {page}</span> of {count}
+          {grouped && (
+            <span className="text-xs max-700:block">
+              <span className="max-700:hidden"> · </span>grouped by source
+            </span>
+          )}
         </p>
         {canJump && (
           <PageJump
@@ -139,7 +143,7 @@ export function Pagination({
           />
         )}
       </div>
-      <div className="grid grid-cols-[minmax(44px,1fr)_auto_minmax(44px,1fr)] items-center gap-1.5 px-2 py-2.5 @min-[608px]:gap-4 @min-[608px]:px-5">
+      <div className="grid grid-cols-[minmax(44px,1fr)_auto_minmax(44px,1fr)] items-center gap-1.5 mt-2 @min-[608px]:gap-4">
         <div className="justify-self-start">
           {item(
             page - 1,

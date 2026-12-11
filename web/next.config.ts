@@ -1,5 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { NextConfig } from 'next'
+
+function svgPath(name: string) {
+  const bytes = readFileSync(resolve(__dirname, 'public', name + '.svg'))
+  return '/assets/' + name + '.' + Bun.SHA256.hash(bytes, 'hex').slice(0, 16) + '.svg'
+}
+const logo = svgPath('logo')
+const brands = svgPath('brands')
 
 const workerSetting = Bun.env.CSBUDDY_BUILD_WORKERS
 const buildWorkers = workerSetting === undefined ? undefined : Number(workerSetting)
@@ -8,6 +16,7 @@ if (buildWorkers !== undefined && (!Number.isSafeInteger(buildWorkers) || buildW
 }
 
 export default {
+  env: { CSBUDDY_LOGO_PATH: logo, CSBUDDY_BRANDS_PATH: brands },
   output: Bun.env.CSBUDDY_STANDALONE === '1' ? 'standalone' : undefined,
   turbopack: { root: resolve(__dirname, '..') },
   outputFileTracingRoot: resolve(__dirname, '..'),
@@ -108,20 +117,43 @@ export default {
           { key: 'Access-Control-Allow-Origin', value: '*' },
           { key: 'Access-Control-Allow-Methods', value: 'GET, HEAD, OPTIONS' },
           { key: 'Access-Control-Allow-Headers', value: 'If-None-Match, Accept' },
-          { key: 'Access-Control-Expose-Headers', value: 'ETag, X-RSS-Updated' }
+          {
+            key: 'Access-Control-Expose-Headers',
+            value: 'ETag, X-RSS-Updated, X-Catalog-Rank, Server-Timing'
+          }
         ]
       })),
       {
-        source: '/:asset([a-z0-9-]+\\.(?:png|svg|ico))',
+        source: '/api/v1/resources/batch',
+        headers: [
+          { key: 'Access-Control-Allow-Methods', value: 'POST, OPTIONS' },
+          { key: 'Access-Control-Allow-Headers', value: 'Content-Type, Accept' }
+        ]
+      },
+      ...[logo, brands].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+      })),
+      {
+        source: '/:name(logo|brands).svg',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' }]
+      },
+      {
+        source: '/:asset([a-z0-9-]+\\.(?:png|ico))',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }]
       }
     ]
   },
   async rewrites() {
-    return [{ source: '/rss/posts.json', destination: '/api/rss/posts' }]
+    return [
+      { source: logo, destination: '/logo.svg' },
+      { source: brands, destination: '/brands.svg' },
+      { source: '/rss/posts.json', destination: '/api/rss/posts' }
+    ]
   },
   async redirects() {
     return [
+      { source: '/saved', destination: '/?saved=1', permanent: true },
       { source: '/resources', destination: '/', permanent: true },
       { source: '/index.html', destination: '/', permanent: true },
       {

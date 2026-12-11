@@ -22,7 +22,7 @@ async function resolve({ params }: Props) {
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const entry = await resolve(props)
-  return metadataFor({ ...entry, noindex: entry.collection.saved || !entry.rows.length })
+  return metadataFor({ ...entry, noindex: !entry.rows.length })
 }
 export default async function Page(props: Props) {
   const {
@@ -69,7 +69,7 @@ export default async function Page(props: Props) {
   }
   return (
     <>
-      {!c.saved && rows.length > 0 && (
+      {rows.length > 0 && (
         <script
           type="application/ld+json"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Escaped JSON-LD for structured data.
@@ -79,7 +79,7 @@ export default async function Page(props: Props) {
       <Archive
         key={path}
         collection={collection}
-        initialRows={c.saved ? [] : rows}
+        initialRows={rows}
         rowCount={catalogRows.length}
         page={page}
         sections={sections}

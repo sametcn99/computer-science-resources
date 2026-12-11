@@ -11,6 +11,8 @@ export function GET() {
       specification: origin + '/openapi.json',
       categories: origin + '/api/v1/categories',
       resources: origin + '/api/v1/resources',
+      facets: origin + '/api/v1/rss/facets',
+      batch: origin + '/api/v1/resources/batch',
       rss: origin + '/api/v1/rss/posts',
       stats: origin + '/api/v1/stats',
       sponsors: origin + '/api/v1/sponsors',

@@ -28,7 +28,6 @@ const brandIcons = Bun.file('public/brands.svg')
       )
   )
 const glyphs: Record<string, string> = {
-  saved: 'M7 3h18v26l-9-6-9 6z',
   interactive: 'M9 8 1 16l8 8 M23 8l8 8-8 8 M19 4l-6 24',
   courses: 'M1 10l15-7 15 7-15 7z M6 13v9q10 8 20 0v-9 M30 11v12',
   interview: 'M3 4h26v19H14l-8 6v-6H3z M9 11h14 M9 16h9',
@@ -127,7 +126,7 @@ function stack(accent: string) {
 
 export async function renderCard(card: SocialCard) {
   const accent = colors[card.category ?? ''] ?? '#86ead4'
-  const glyph = glyphs[card.saved ? 'saved' : (card.category ?? '')]
+  const glyph = glyphs[card.category ?? '']
   const mark = await siteMark
   const image = (await logo(card)) ?? (glyph ? undefined : mark)
   const size =

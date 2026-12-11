@@ -31,6 +31,10 @@ try {
     await get<{ rows: Entry[] }>('rank=' + first + '&q=leet%20code').then((r) => r.rows[0].name)
   ).toBe('LeetCode')
   const firstPage = await get<{ rows: Entry[] }>('rank=' + first + '&mode=stacked')
+  const latest = await fetch(url + 'rank=latest&mode=stacked')
+  expect(latest.headers.get('x-catalog-rank')).toBe(first)
+  expect(latest.headers.get('server-timing')).toContain('order;desc="hit"')
+  expect(await latest.json()).toEqual(firstPage)
   const secondPage = await get<{ rows: Entry[] }>('rank=' + first + '&mode=stacked&page=2')
 
   const page = await browser.newPage({
@@ -40,7 +44,9 @@ try {
   })
   const ranked = page.waitForResponse(
     (response) =>
-      response.url().includes('rank=' + first) && response.url().includes('mode=stacked')
+      response.url().includes('mode=stacked') &&
+      (response.url().includes('rank=' + first) ||
+        (response.url().includes('rank=latest') && response.headers()['x-catalog-rank'] === first))
   )
   await page.goto('/')
   await ranked
@@ -88,6 +94,27 @@ try {
   expect(
     await page.locator('.virtual-results .card, .virtual-results .source-stack').count()
   ).toBeLessThan(75)
+  const expired = await browser.newPage({ baseURL: Bun.env.SITE_URL ?? 'http://127.0.0.1:3000' })
+  let lookups = 0
+  await expired.route('**/collection-search.json?mode=ranking', async (route) => {
+    lookups++
+    if (lookups === 1) await route.fulfill({ json: { version: 'f'.repeat(64) } })
+    else await route.continue()
+  })
+  // Use a direct query to exercise explicit discovery even with combined home loading.
+  await expired.goto('/?page=1')
+  await expired
+    .locator('main .results[aria-busy=false] .card')
+    .first()
+    .waitFor({ state: 'attached' })
+  expect(lookups).toBe(2)
+  const fresh = await get<{ rows: Entry[] }>('rank=' + next + '&mode=stacked')
+  expect(
+    await expired
+      .locator('.results h2 a')
+      .evaluateAll((nodes) => nodes.map((link) => link.getAttribute('href')))
+  ).toEqual(fresh.rows.map(resourcePath))
+  await expired.close()
   console.log(
     'Verified SQLite ranking publication, pinned versions, flat and stacked pagination, stack expansion and infinite scroll.'
   )

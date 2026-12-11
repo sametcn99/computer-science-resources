@@ -25,19 +25,15 @@ export type Collection = {
   topics?: Section[]
   topic?: string
   price?: Price
-  saved?: boolean
   picks?: Entry[]
   picksByPrice?: Record<Price, Entry[]>
 }
 export const pages = new Map<string, { collection: Collection; page: number; canonical: string }>()
 function add(collection: Collection) {
-  if (!collection.saved) {
-    const global = collection.base === '/'
-    collection.picks = popularPicks(collection.rows, {}, global)
-    if (!collection.topic)
-      collection.picksByPrice = popularPicksByPrice(collection.rows, {}, global)
-  }
-  const count = collection.saved ? 1 : Math.max(1, Math.ceil(collection.rows.length / pageSize))
+  const global = collection.base === '/'
+  collection.picks = popularPicks(collection.rows, {}, global)
+  if (!collection.topic) collection.picksByPrice = popularPicksByPrice(collection.rows, {}, global)
+  const count = Math.max(1, Math.ceil(collection.rows.length / pageSize))
   // A category with one topic exposes the same list at both legacy paths.
   const canonicalBase =
     collection.topic && !collection.price && collection.topics?.length === 1
@@ -55,13 +51,6 @@ add({
   title: 'All resources',
   description: `Explore ${all.length} computer science resources, including coding exercises, courses, labs, interview prep, technical articles and research papers.`,
   rows: editorial
-})
-add({
-  base: '/saved',
-  title: 'Saved resources',
-  description: 'Resources bookmarked on this device.',
-  rows: all,
-  saved: true
 })
 for (const c of categories) {
   const base = '/resources/' + c.id

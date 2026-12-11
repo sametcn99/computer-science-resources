@@ -44,10 +44,26 @@ export const missing = { 404: empty('No matching resource or collection.') }
 export const stale = { 409: empty('Snapshot expired. Restart without the cursor and version.') }
 const toolErrors = {
   400: content('Invalid parameter or combination of filters.', ref('Error')),
+  413: content('Body exceeds 8192 bytes.', ref('Error')),
+  415: content('Expected application/json.', ref('Error')),
   404: content('Resource or collection not found.', ref('Error')),
   409: content('Publication expired. Restart without a version or cursor.', ref('Error'))
 }
 const restReads: Record<ToolName, [string, string, string, string, number[]]> = {
+  get_resource_details_batch: [
+    '/api/v1/resources/batch',
+    'Catalog',
+    'Read one to six resources in order',
+    'Batch',
+    [400, 413, 415]
+  ],
+  get_rss_facets: [
+    '/api/v1/rss/facets',
+    'RSS reader',
+    'Read publishers and topic counts',
+    'Facets',
+    [400, 409]
+  ],
   list_resource_categories: [
     '/api/v1/categories',
     'Catalog',
@@ -98,7 +114,8 @@ const hints: Record<string, string> = {
   sort: 'Result order.',
   page: 'One-based page number. Pages contain up to 24 results.',
   slug: 'Resource slug returned by a catalog search.',
-  limit: 'Maximum number of related entries.',
+  include: 'Optional related resources, preview or both, separated by a comma.',
+  limit: 'Maximum number of entries.',
   version: 'Publication version returned by the previous request.',
   after: 'Pass the previous next value together with its version.',
   since: 'Earliest timestamp in UTC with milliseconds.',
@@ -106,9 +123,29 @@ const hints: Record<string, string> = {
   topics: 'Repeat the parameter for each RSS topic name.'
 }
 export function resourceOperations() {
-  const paths: Record<string, { get: ReturnType<typeof operation> }> = {}
+  const paths: Record<string, Record<string, unknown>> = {}
   for (const item of definitions) {
     const [path, tag, summary, model, statuses] = restReads[item.name]
+    if (item.name === 'get_resource_details_batch') {
+      paths[path] = {
+        post: {
+          ...operation(tag, item.name, summary, ref(model), [], {
+            description: item.description,
+            errors: { 400: toolErrors[400], 413: toolErrors[413], 415: toolErrors[415] }
+          }),
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: item.inputSchema,
+                example: { slugs: ['sqlbolt.com', 'sql-practice.com'] }
+              }
+            }
+          }
+        }
+      }
+      continue
+    }
     const parameters = Object.entries(item.inputSchema.properties ?? {}).map(([key, schema]) =>
       parameter(
         key,

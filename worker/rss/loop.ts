@@ -20,7 +20,7 @@ export async function runRSS() {
         if (result.checked || result.discovery) console.log(result)
         record(db, 'rss', start, result.checked + result.discovery, result.failures, result)
         if (!watch) break
-        await Bun.sleep(60000)
+        await Bun.sleep(result.backlog ? 5000 : 60000)
       } while (watch)
     }
   } finally {

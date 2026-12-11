@@ -146,3 +146,6 @@ next-env.d.ts
 .storage/
 
 /ranking.input
+
+# Local performance measurements and analysis
+/.performance/

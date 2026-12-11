@@ -3,7 +3,7 @@
   "order": 50,
   "name": "Hacker News",
   "searchTitle": "Hacker News Discussions, Projects and Jobs",
-  "description": "Follow Hacker News stories, ask technical questions, try community projects and explore startup jobs.",
+  "description": "Explore software projects, technical discussions, questions, launches and jobs from the Hacker News community.",
   "resources": [
     {
       "name": "Hacker News",
@@ -52,6 +52,90 @@
       "url": "https://news.ycombinator.com/front",
       "description": "Revisit popular submissions and discussions from previous days.",
       "summary": "Browse a historical front page by date to see how developers responded to a release or research result at the time. Compare those early reactions with later reports and adoption.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Best",
+      "url": "https://news.ycombinator.com/best",
+      "description": "Explore recent submissions with the most votes.",
+      "summary": "Read the linked material alongside its discussion. Compare which technical details readers found important across several highly ranked submissions.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – New Ask HN",
+      "url": "https://news.ycombinator.com/asknew",
+      "description": "Browse the latest questions submitted to Ask HN.",
+      "summary": "Find fresh questions about software design and engineering practice. Follow how an initial problem statement changes as readers ask for context.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – New Show HN",
+      "url": "https://news.ycombinator.com/shownew",
+      "description": "Find newly submitted projects and prototypes.",
+      "summary": "Explore work while its first users are trying it out. Read the author’s explanation and compare the intended use with early feedback from developers.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Best Comments",
+      "url": "https://news.ycombinator.com/bestcomments",
+      "description": "Read highly rated recent contributions to discussions.",
+      "summary": "Open the parent thread to understand the question a comment addresses. Follow technical explanations back to the evidence and examples readers cite.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Active Threads",
+      "url": "https://news.ycombinator.com/active",
+      "description": "Follow discussions with substantial recent activity.",
+      "summary": "Find conversations that are still developing. Use the thread structure to compare different answers to a technical question and follow later corrections.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Classic",
+      "url": "https://news.ycombinator.com/classic",
+      "description": "Browse stories ranked using votes from longstanding accounts.",
+      "summary": "Compare this selection with the regular front page. Open the comments to see how readers connect a current project with earlier tools and research.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Second-Chance Pool",
+      "url": "https://news.ycombinator.com/pool",
+      "description": "Discover submissions selected for another opportunity on the front page.",
+      "summary": "Browse links that readers may have missed when first submitted. Read the source and look at the existing discussion before following a renewed conversation.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Invited Reposts",
+      "url": "https://news.ycombinator.com/invited",
+      "description": "Find overlooked submissions that authors were invited to share again.",
+      "summary": "Explore articles and projects that received little initial attention. Follow the discussion links to see the technical context behind each submission.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Launch HN",
+      "url": "https://news.ycombinator.com/launches",
+      "description": "Browse Y Combinator startup launches and technical discussions.",
+      "summary": "Read founders’ explanations of the problems they are solving. Look for details on implementation, limitations and alternatives in their replies to readers.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Comment Highlights",
+      "url": "https://news.ycombinator.com/highlights",
+      "description": "Read a selection of notable comments from past discussions.",
+      "summary": "Open each thread to see what prompted a technical explanation or first-hand account. Follow the surrounding replies for corrections and additional references.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – New Account Submissions",
+      "url": "https://news.ycombinator.com/noobstories",
+      "description": "Browse stories submitted by recently created accounts.",
+      "summary": "Explore technical writing and projects shared by newer community members. Check the original source and compare the author’s claims with the discussion.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – New Account Comments",
+      "url": "https://news.ycombinator.com/noobcomments",
+      "description": "Read contributions from new accounts across Hacker News threads.",
+      "summary": "Use the parent links to place each reply in context. Look for questions from newcomers and explanations by people involved in the project under discussion.",
       "price": "free"
     }
   ]

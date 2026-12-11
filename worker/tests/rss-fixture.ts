@@ -1,4 +1,3 @@
-import { hackerNews } from '../rss/hacker-news'
 import { catalogSources } from '../catalog'
 import { existsSync } from 'node:fs'
 import { openStore, publish } from '../rss/store'
@@ -8,7 +7,7 @@ export async function fixture(root: string, now: number) {
   if (existsSync(root + '/csbuddy.sqlite')) throw Error('Fixture requires an unused RSS directory')
   const rows = await catalogSources()
   const db = openStore(root, rows, now)
-  const sample = rows.filter((row) => !hackerNews.has(row.url)).slice(0, 5)
+  const sample = rows.filter((row) => !row.feedUrl).slice(0, 5)
   for (const [group, row] of sample.entries()) {
     const url = 'https://example.org/feed/' + group
     const rows = Array.from({ length: 20 }, (_, index) => {
@@ -28,8 +27,18 @@ export async function fixture(root: string, now: number) {
   publish(db)
   return db
 }
+// Seed publisher data only for the production server integration checks.
+export const samplePreview = {
+  title: 'Publisher <SQL> lessons',
+  description: 'Read & practise',
+  site: 'Offline publisher'
+}
+
 if (import.meta.main) {
   if (!Bun.env.CSBUDDY_STORAGE) throw Error('Set CSBUDDY_STORAGE to a temporary test directory')
   const db = await fixture(Bun.env.CSBUDDY_STORAGE, Date.now())
+  const insert = db.query('INSERT INTO previews(url,preview,checked) VALUES(?,?,?)')
+  insert.run('https://sqlbolt.com/', JSON.stringify(samplePreview), Date.now())
+  insert.run('https://leetcode.com/', JSON.stringify({ title: 'LeetCode' }), Date.now())
   db.close()
 }

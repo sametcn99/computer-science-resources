@@ -47,7 +47,16 @@ const runtimeV2 = `
     checked INTEGER NOT NULL, scores TEXT NOT NULL);
 `
 
-const migrations = [runtimeV1, runtimeV2]
+const runtimeV3 = `
+  CREATE TABLE IF NOT EXISTS rss_discovery(
+    source TEXT PRIMARY KEY REFERENCES sources(url) ON DELETE CASCADE,
+    misses INTEGER NOT NULL DEFAULT 0, failures INTEGER NOT NULL DEFAULT 0, hints TEXT
+  ) WITHOUT ROWID;
+  -- Recheck previously unmatched pages once, after explicit preview hints (priority 0).
+  UPDATE sources SET discovery=1 WHERE feed IS NULL;
+`
+
+const migrations = [runtimeV1, runtimeV2, runtimeV3]
 
 function migrate(db: Database) {
   // Take the writer lock before reading the version, including on concurrent first boot.

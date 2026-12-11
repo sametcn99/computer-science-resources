@@ -51,7 +51,15 @@ for (const { host, topics } of profiles) {
 }
 export const resources = new Map(profiles.map((p) => [p.row.slug, p]))
 if (resources.size !== all.length) throw new Error('Duplicate resource path')
+const related = new Map<string, Entry[]>()
 export function similarResources(source: (typeof profiles)[number], limit = 6) {
+  const key = source.row.slug
+  const cached = related.get(key)
+  if (cached && limit <= 13) {
+    related.delete(key)
+    related.set(key, cached)
+    return cached.slice(0, limit)
+  }
   const topics = new Set(source.topics.map((t) => t.path))
   const groups = new Set(source.topics.map((t) => t.category))
   const candidates = []
@@ -85,7 +93,9 @@ export function similarResources(source: (typeof profiles)[number], limit = 6) {
     if (hosts.has(other.host)) continue
     hosts.add(other.host)
     rows.push(other.row)
-    if (rows.length === limit) break
+    if (rows.length === Math.max(13, limit)) break
   }
-  return rows
+  if (related.size >= 128) related.delete(related.keys().next().value!)
+  related.set(key, rows.slice(0, 13))
+  return rows.slice(0, limit)
 }

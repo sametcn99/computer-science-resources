@@ -180,10 +180,17 @@ async function checkPage(url: URL) {
     return
   }
   // Each card must lead to a page with an indexable canonical destination.
-  const links = Array.from(
-    html.matchAll(/<h[23]><a href="(\/resource\/[^"]+)"/g),
-    (m) => url.origin + m[1]
-  )
+  const links: string[] = []
+  new HTMLRewriter()
+    .on('.card h2 > a, .card h3 > a', {
+      element(link) {
+        const href = link.getAttribute('href')
+        if (!href?.startsWith('/resource/'))
+          throw Error('Missing resource destination on ' + url.pathname)
+        links.push(url.origin + href)
+      }
+    })
+    .transform(html)
   for (const link of links) expect(sitemapUrls.has(aliases.get(link) ?? link), link).toBe(true)
   if (url.pathname.startsWith('/resource/')) {
     expect(schema['@type']).toBe('ItemPage')
@@ -204,7 +211,8 @@ async function checkPage(url: URL) {
     expect(links.length <= 6 && !links.includes(url.href), url.pathname).toBeTruthy()
     const hostname = new URL(schema.mainEntity.url).hostname
     expect(
-      html.includes('src="/site-icon/' + hostname + '"') || html.includes('/brands.svg#'),
+      html.includes('src="/site-icon/' + hostname + '"') ||
+        /\/assets\/brands\.[a-f0-9]{16}\.svg#/.test(html),
       url.pathname
     ).toBeTruthy()
     details.set(url.href, schema.mainEntity.url)
@@ -331,7 +339,13 @@ for (const [page, links] of related) {
   expect(new Set(hosts).size, page).toBe(hosts.length)
 }
 expect((await fetch(new URL('/resource/nonexistent-for-test', base))).status).toBe(404)
-expect((await get('/saved')).includes('noindex')).toBeTruthy()
+const legacySaved = await fetch(new URL('/saved?q=sql&price=free', base), { redirect: 'manual' })
+expect(legacySaved.status).toBe(308)
+const savedTarget = new URL(legacySaved.headers.get('location')!, base)
+expect(savedTarget.pathname).toBe('/')
+expect(savedTarget.searchParams.get('saved')).toBe('1')
+expect(savedTarget.searchParams.get('q')).toBe('sql')
+expect(savedTarget.searchParams.get('price')).toBe('free')
 expect((await fetch(new URL('/resources/unknown-category-for-test', base))).status).toBe(404)
 console.log(
   `Verified ${urls.length} sitemap pages, ${listed.size} unique links, popular picks and legacy routes.`

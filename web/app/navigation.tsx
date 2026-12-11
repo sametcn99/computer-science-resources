@@ -1,5 +1,7 @@
 'use client'
 
+import { prepareArchive } from './load-resource-rows'
+import { usePreferences } from './store'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -33,6 +35,21 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     (href: string) => {
       const url = new URL(href, location.href)
       if (url.href === location.href) return
+      // On the same archive route, Next keeps the current Archive instance.
+      // Apply link clicks through the same URL restoration path as Back/Forward.
+      if (
+        url.origin === location.origin &&
+        url.pathname === '/' &&
+        location.pathname === '/' &&
+        !url.hash
+      ) {
+        history.pushState(null, '', url)
+        window.dispatchEvent(new Event('csbuddy:archive'))
+        window.scrollTo(0, 0)
+        return
+      }
+      const { stacked, infinite } = usePreferences.getState()
+      if (stacked && !infinite) prepareArchive(url)
       rememberPosition()
       setTarget({
         from: location.pathname,

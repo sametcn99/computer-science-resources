@@ -1,5 +1,10 @@
 import type { Database } from 'bun:sqlite'
-import { catalogOrder, currentCatalogOrder } from '../../../shared/runtime/catalog-order'
+import { indexedPage } from './windows'
+import {
+  hasCatalogOrder,
+  catalogOrder,
+  currentCatalogOrder
+} from '../../../shared/runtime/catalog-order'
 import { catalogOrderId } from '../catalog'
 import { sourceRuns, sourcePage } from '../../../shared/source-runs'
 import { normalize, suggestName, maxQuery } from '../../../shared/search'
@@ -17,7 +22,9 @@ export async function catalogPage(request: Request, suggest = false) {
   const params = new URL(request.url).searchParams
   if (!suggest && params.get('mode') === 'ranking')
     return json({ version: currentCatalogOrder(catalogOrderId) ?? null })
-  const rank = suggest ? null : params.get('rank')
+  const start = performance.now()
+  const latest = !suggest && params.get('rank') === 'latest'
+  const rank = suggest ? null : latest ? currentCatalogOrder(catalogOrderId) : params.get('rank')
   if (rank && !/^[a-f0-9]{64}$/.test(rank)) return invalid()
   const base = suggest ? '/' : (params.get('collection') ?? '/')
   const term = params.get('q')?.trim() ?? ''
@@ -35,6 +42,40 @@ export async function catalogPage(request: Request, suggest = false) {
     return invalid()
   const db = await catalogDatabase()
   if (!suggest && params.has('pick')) return selected<Entry>(db, params.get('pick')!)
+  const mode = params.get('mode')
+  function respond(data: unknown, cache = 'bypass') {
+    const response = json(data)
+    response.headers.set(
+      'Server-Timing',
+      'catalog;dur=' + (performance.now() - start).toFixed(2) + ', order;desc="' + cache + '"'
+    )
+    if (latest) response.headers.set('X-Catalog-Rank', rank ?? 'editorial')
+    return response
+  }
+  if (
+    !suggest &&
+    !term &&
+    base === '/' &&
+    price === 'all' &&
+    sort === '0' &&
+    (!mode || mode === 'stacked') &&
+    process.env.CSBUDDY_ORDER_INDEX !== '0'
+  ) {
+    if (rank && !hasCatalogOrder(catalogOrderId, rank, base)) return invalid(409)
+    try {
+      const page = indexedPage(db, rank ?? 'editorial', requested, mode === 'stacked', () => {
+        const order = rank ? catalogOrder(catalogOrderId, rank, base) : undefined
+        if (rank && !order) throw Error('Expired order')
+        return queryCatalog(db, '', base, price, sort, 1, false, true, false, order)!.keys as [
+          number,
+          string
+        ][]
+      })
+      return respond(page.result, page.hit ? 'hit' : 'miss')
+    } catch {
+      // Recheck publication expiry and use the ordinary query if indexing failed.
+    }
+  }
   const ranking = rank ? catalogOrder(catalogOrderId, rank, base) : undefined
   if (rank && ranking === undefined) return invalid(409)
   const result = queryCatalog(
@@ -51,8 +92,8 @@ export async function catalogPage(request: Request, suggest = false) {
   )
   if (!result) return invalid(404)
   if (result.keys && params.get('mode') === 'runs')
-    return json(sourceRuns(result.keys.map(([, url]) => String(url))))
-  return json(result.keys ?? (suggest ? result.rows : result))
+    return respond(sourceRuns(result.keys.map(([, url]) => String(url))))
+  return respond(result.keys ?? (suggest ? result.rows : result))
 }
 
 export function catalogDatabase() {

@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { useRegistration } from './webmcp/register'
 import { CopyButton } from './copy-button'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowUpRight, Bot, ChevronRight, X } from 'lucide-react'
@@ -32,6 +33,15 @@ const agentCardClasses = `[&_h2_svg]:text-(--violet-11) [--panel-offset-y:-8px] 
 export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
+  const status = useRegistration((state) => state.status)
+  const registration = {
+    ready: 'WebMCP registered here.',
+    pending: 'Checking browser tools…',
+    failed: 'Tool registration failed. Try reloading or use the REST link.',
+    unsupported: 'This browser has no WebMCP registry. Use the REST link.'
+  }
+  const [context, setContext] = useState('')
+  const [include, setInclude] = useState(false)
   const guide = agentGuides[area]
   const rss = area === 'rss'
   const panel = (
@@ -64,7 +74,40 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
             <X aria-hidden="true" />
           </Dialog.Close>
         </div>
-        <Dialog.Description>{guide.description}</Dialog.Description>
+        <Dialog.Description>
+          {registration[status]} Only the preview text is copied.
+        </Dialog.Description>
+        {context && (
+          <label className="flex items-center gap-2 text-(--soft)">
+            <input
+              type="checkbox"
+              checked={include}
+              onChange={(event) => setInclude(event.target.checked)}
+            />
+            Include public scope · {context}
+          </label>
+        )}
+        <section
+          className="agent-examples [&_summary]:mt-0 [&_details>p]:m-[0_0_10px] [&_details>p]:p-[9px_11px]
+            [&_details>p]:[border:1px_solid_var(--line)] [&_details>p]:rounded-[8px] [&_details>p]:[background:var(--slate-1)]
+            [&_details>p]:text-(--slate-11) [&_details>p]:leading-[1.55] [&_details>p]:wrap-anywhere"
+        >
+          <h3>{rss ? 'Example prompt' : 'Example prompts'}</h3>
+          {guide.prompts.map(({ label, text: prompt }, i) => (
+            <details key={label} open={i === 0}>
+              <summary>
+                <ChevronRight aria-hidden="true" />
+                {label}
+              </summary>
+              <CopyButton value={prompt + (include ? context : '')} label="Copy prompt with URL" />
+              <p>
+                {prompt}
+                {include && context}
+              </p>
+            </details>
+          ))}
+        </section>
+        <p>{guide.description}</p>
         <a
           className="my-3 gap-2 font-semibold text-(--violet-11) hover:underline"
           href={'/agents#' + area}
@@ -89,23 +132,6 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
             ))}
           </dl>
         </section>
-        <section
-          className="agent-examples [&_summary]:mt-0 [&_details>p]:m-[0_0_10px] [&_details>p]:p-[9px_11px]
-            [&_details>p]:[border:1px_solid_var(--line)] [&_details>p]:rounded-[8px] [&_details>p]:[background:var(--slate-1)]
-            [&_details>p]:text-(--slate-11) [&_details>p]:leading-[1.55] [&_details>p]:wrap-anywhere"
-        >
-          <h3>{rss ? 'Example prompt' : 'Example prompts'}</h3>
-          {guide.prompts.map(({ label, text }, i) => (
-            <details key={label} open={i === 0}>
-              <summary>
-                <ChevronRight aria-hidden="true" />
-                {label}
-              </summary>
-              <p>{text}</p>
-              <CopyButton value={text} label="Copy prompt with URL" />
-            </details>
-          ))}
-        </section>
         <CopyButton value={guide.url} label={guide.urlLabel} link />
         <a
           className="agent-fallback inline-flex items-center gap-[5px] my-[10px_4px] text-(--mint-11) [&_svg]:size-[14px]"
@@ -124,7 +150,22 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
           : 'agent-control relative flex-none'
       }
     >
-      <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Root
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next)
+          setInclude(false)
+          const scope = location.pathname.startsWith('/resources/') ? location.pathname : '/'
+          const price = new URLSearchParams(location.search).get('price')
+          const filter =
+            price && ['free', 'paid', 'freemium'].includes(price) ? ' price ' + price : ''
+          setContext(
+            !rss && (scope !== '/' || filter)
+              ? ' Use public scope ' + scope.replace(/\/page\/\d+$/, '') + filter + '.'
+              : ''
+          )
+        }}
+      >
         <Dialog.Trigger
           ref={trigger}
           className="agent-trigger h-[40px] gap-[7px] p-[0_11px] [border:1px_solid_var(--slate-6)] rounded-[9px]

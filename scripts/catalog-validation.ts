@@ -21,10 +21,19 @@ export function validateFile(kind: keyof typeof validators, data: unknown, path:
 }
 
 export function validateSummaries(
-  entries: Iterable<{ url: string; summary: string; description: string }>
+  entries: Iterable<{ url: string; feedUrl?: string; summary: string; description: string }>
 ) {
   const summaries = new Map<string, string>()
-  for (const { url, summary, description } of entries) {
+  const feeds = new Map<string, string>()
+  for (const { url, feedUrl, summary, description } of entries) {
+    if (feedUrl) {
+      const endpoint = new URL(feedUrl)
+      if (endpoint.port || endpoint.hash || !endpoint.hostname || endpoint.protocol !== 'https:')
+        throw new Error(`Invalid HTTPS feed for ${url}`)
+      if (feeds.has(url) && feeds.get(url) !== feedUrl)
+        throw new Error(`Conflicting feeds for ${url}`)
+      feeds.set(url, feedUrl)
+    }
     if (summary.trim() === description.trim())
       throw new Error(`Summary repeats description for ${url}`)
     if (summaries.has(url) && summaries.get(url) !== summary)

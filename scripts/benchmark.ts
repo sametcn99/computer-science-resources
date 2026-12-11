@@ -105,7 +105,12 @@ async function scenario(name: string, path: string, interact?: (page: Page) => P
 async function search(page: Page, query: string, href: string) {
   await page.getByRole('searchbox').fill(query)
   await page.getByRole('heading', { name: 'Search results' }).waitFor()
-  await page.locator(`.results h2 a[href="${href}"]`).first().waitFor()
+  // A grouped match has a visible summary and hidden member links.
+  const match = `h2 a[href="${href}"]`
+  await page
+    .locator(`.results ${match}:visible, .results details:has(${match}) > summary:visible`)
+    .first()
+    .waitFor()
   await painted(page)
 }
 async function transfers(page: Page) {
@@ -147,7 +152,11 @@ try {
       await page.getByRole('heading', { name: 'All computer science resources' }).waitFor()
       const enable = await timed(async () => {
         await page.getByRole('switch', { name: 'Infinite scroll' }).click()
-        await page.locator('.card[aria-posinset="1"]').waitFor()
+        await page
+          .locator(
+            '.virtual-results :is(.card[aria-posinset="1"], .source-stack[data-position="1"])'
+          )
+          .waitFor()
         await painted(page)
       })
       const scroll = await timed(async () => {
@@ -186,7 +195,10 @@ try {
         await painted(page)
       })
       await page.getByRole('button', { name: 'Load more' }).click()
-      await page.locator('.rss .card').nth(47).waitFor()
+      await page
+        .locator('.feed-results .results > :is(.card[data-post-url], .source-stack)')
+        .nth(47)
+        .waitFor()
       const firstTwo = await transfers(page)
       record('rss_two_pages', firstTwo)
       const filter = await timed(async () => {

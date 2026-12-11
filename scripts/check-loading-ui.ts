@@ -108,9 +108,15 @@ try {
   await page.goto('/')
   await page.locator('main .results .card:visible .bookmark').first().click()
   const releaseSaved = await hold(page, '/collection-search.json')
-  await page.getByRole('button', { name: 'Open navigation' }).click()
-  await page.getByRole('dialog').getByRole('link', { name: /Saved/ }).click()
-  await page.waitForURL('**/saved')
+  await page.getByRole('button', { name: 'Saved', exact: true }).click()
+  await page.waitForURL('**/?saved=1')
+  await page.locator('.results .bookmark[aria-pressed=true]').waitFor()
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('cs-resources')!)
+    delete state.state.snapshots
+    localStorage.setItem('cs-resources', JSON.stringify(state))
+  })
+  await page.reload()
   await results.waitFor()
   expect(await page.getByText('No saved resources yet').count()).toBe(0)
   releaseSaved()
@@ -132,7 +138,7 @@ try {
   const fallback = staticPage.locator('main noscript p')
   expect(await fallback.isVisible()).toBe(true)
   expect(await fallback.textContent()).toBe(
-    'Enable JavaScript to view resources saved in this browser.'
+    'Enable JavaScript to filter by resources saved in this browser.'
   )
   expect(await staticPage.locator('.skeleton-results').isVisible()).toBe(false)
   await staticPage.goto('/rss')

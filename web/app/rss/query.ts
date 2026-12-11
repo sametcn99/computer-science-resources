@@ -7,11 +7,27 @@ import { pageSize } from '../shared'
 import { maxQuery } from '../../../shared/search'
 import { maxFilterLength, maxSources, maxTopics } from './filters'
 
-export function searchFeed(params: URLSearchParams) {
-  const db = runtime()
-  return db ? db.transaction(() => search(params, db))() : search(params)
+const facets = new Map<
+  string,
+  { sources: [string, string][]; topics: { name: string; count: number }[] }
+>()
+export function publisherCount(version: string) {
+  const cached = facets.get(version)
+  if (cached) return cached.sources.length
+  return (
+    runtime()
+      ?.query<{ count: number }, [string]>(
+        'SELECT json_array_length(facets) AS count FROM publications WHERE version=?'
+      )
+      .get(version)?.count ?? 0
+  )
 }
-function search(params: URLSearchParams, db?: Database) {
+
+export function searchFeed(params: URLSearchParams, limit = pageSize) {
+  const db = runtime()
+  return db ? db.transaction(() => search(params, limit, db))() : search(params, limit)
+}
+function search(params: URLSearchParams, limit: number, db?: Database) {
   const term = params.get('q')?.trim() ?? ''
   const sources = params.getAll('source').filter(Boolean)
   const topics = params.getAll('topic').filter(Boolean)
@@ -33,7 +49,7 @@ function search(params: URLSearchParams, db?: Database) {
       (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(since) ||
         !Number.isFinite(Date.parse(since)))) ||
     !['old', 'new'].includes(sort) ||
-    !['page', 'keys', 'sources', 'initial'].includes(mode)
+    !['page', 'keys', 'sources', 'facets', 'initial'].includes(mode)
   )
     return invalid()
   const publication = current(db)
@@ -41,6 +57,7 @@ function search(params: URLSearchParams, db?: Database) {
   const version = params.get('version') ?? publication.version
   if (version !== publication.version && version !== publication.previous) return invalid(409)
   if (!db || !publication.count) {
+    if (mode === 'facets') return json({ version, sources: [], topics: [] })
     if (mode === 'sources') return json({ version, sources: [] })
     if (mode === 'keys') return json([])
     return json({ version, rows: [], total: 0, next: null })
@@ -49,15 +66,25 @@ function search(params: URLSearchParams, db?: Database) {
     .query<{ slot: number }, [string]>('SELECT slot FROM publications WHERE version=?')
     .get(version)?.slot
   if (!slot) return invalid(409)
-  if (mode === 'sources')
-    return json({
-      version,
-      sources: JSON.parse(
+  if (mode === 'sources' || mode === 'facets') {
+    let entry = facets.get(version)
+    if (!entry) {
+      const sources = JSON.parse(
         db
           .query<{ facets: string }, [number]>('SELECT facets FROM publications WHERE slot=?')
           .get(slot)!.facets
       )
-    })
+      const topics = db
+        .query<{ name: string; count: number }, [number]>(
+          'SELECT a.topic AS name,count(*) AS count FROM positions i JOIN articles a ON a.id=i.article WHERE i.slot=? GROUP BY a.topic ORDER BY count DESC,a.topic'
+        )
+        .all(slot)
+      entry = { sources, topics }
+      if (facets.size >= 2) facets.delete(facets.keys().next().value!)
+      facets.set(version, entry)
+    }
+    return json(mode === 'sources' ? { version, sources: entry.sources } : { version, ...entry })
+  }
   if (params.has('pick')) {
     const ids = params.get('pick')!.split(',').map(Number)
     if (ids.length > pageSize || ids.some((id) => !Number.isSafeInteger(id) || id < 1))
@@ -132,7 +159,7 @@ function search(params: URLSearchParams, db?: Database) {
         pageSize,
         (row) => row.source
       )
-    : pageSize
+    : limit
   const batch = db
     .query<{ payload: string; position: number }, (number | string)[]>(
       'SELECT a.payload,p.position FROM (' +

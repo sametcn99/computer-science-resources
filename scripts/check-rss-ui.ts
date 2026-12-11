@@ -20,11 +20,15 @@ try {
     `https://fixture-publisher-${i + 1}.example/`,
     `Fixture publisher ${i + 1}`
   ])
-  await page.route('**/rss/search.json?*mode=sources*', async (route) => {
+  await page.route('**/rss/search.json?*mode=facets*', async (route) => {
     const response = await route.fetch()
     const publication = await response.json()
     await route.fulfill({
-      json: { ...publication, sources: [...publication.sources, ...extraSources] }
+      json: {
+        ...publication,
+        sources: [...publication.sources, ...extraSources],
+        topics: [...publication.topics, { name: 'Open Courseware', count: 1 }]
+      }
     })
   })
   await page.goto('/rss')
@@ -36,6 +40,35 @@ try {
   await button('Load more').waitFor()
   const stacks = page.getByRole('switch', { name: 'Stack by source' })
   expect(await stacks.getAttribute('aria-checked')).toBe('true')
+  // Opening the sidebar at 951px reduces the space available to the toolbar.
+  // Keep the reading switches together and the bulk action aligned with the view picker.
+  for (const width of [768, 820, 950, 951, 1024, 1100, 1180, 1280, 1366, 1440, 1680]) {
+    await page.setViewportSize({ width, height: 850 })
+    const toolbar = page.locator('.rss .toolbar')
+    const bounds = await toolbar.evaluate((bar) => {
+      const rect = (selector: string) => bar.querySelector(selector)!.getBoundingClientRect()
+      const center = (box: DOMRect) => box.y + box.height / 2
+      const mark = rect('.rss-mark')
+      const views = rect('.views')
+      const switches = Array.from(bar.querySelectorAll('.scroll-mode'))
+      return {
+        aligned: [views, ...switches.map((item) => item.getBoundingClientRect())].every(
+          (box) => Math.abs(center(box) - center(mark)) < 2
+        ),
+        separated:
+          switches.at(-1)!.getBoundingClientRect().right < mark.left && mark.right < views.left,
+        end: Math.abs(views.right - bar.getBoundingClientRect().right) < 2,
+        fits: bar.scrollWidth <= bar.clientWidth
+      }
+    })
+    expect(bounds, 'RSS toolbar at ' + width + 'px').toEqual({
+      aligned: true,
+      separated: true,
+      end: true,
+      fits: true
+    })
+  }
+  await page.setViewportSize({ width: 1440, height: 940 })
   await stacks.click()
   const feed = await page.request.get('/rss/posts.json')
   expect(feed.ok()).toBeTruthy()
@@ -150,9 +183,14 @@ try {
   const sourceNames = [...new Set(posts.map((post) => post.source.name))]
   const source = sourceNames[0]
   await openFilters()
+  await filters
+    .locator('.rss-source-option')
+    .nth(sourceNames.length + extraSources.length - 1)
+    .waitFor({ state: 'attached' })
   expect(await filters.locator('.rss-source-option').count()).toBe(
     sourceNames.length + extraSources.length
   )
+  await filters.getByRole('button', { name: 'Open Courseware', exact: true }).waitFor()
   const lastSource = filters.getByRole('checkbox', { name: /^Fixture publisher 45 / })
   await lastSource.check()
   expect(await lastSource.isChecked()).toBe(true)
@@ -266,8 +304,10 @@ try {
   const mobileCount = page.getByRole('dialog').locator('a[href="/rss"] span')
   expect(await mobileCount.innerText()).toBe(String(rssCount))
   // Older saved articles must survive even when the live feed is unavailable.
-  await page.route('**/rss/search.json?*mode=sources*', (route) => route.abort(), { times: 1 })
+  await page.route('**/rss/search.json?*mode=facets*', (route) => route.abort(), { times: 1 })
   await page.reload()
+  await button('Filters').click()
+  await page.keyboard.press('Escape')
   await button('Retry').waitFor()
   expect(await cards.count()).toBe(24)
   await button('Retry').click()

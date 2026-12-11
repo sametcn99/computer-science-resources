@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, useRef } from 'react'
+import { notify } from '../notice'
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { groupedLength } from '../../../shared/source-runs'
 import { pageSize } from '../shared'
 import type { Post } from '../../../shared/rss/posts'
@@ -6,7 +7,11 @@ import type { Post } from '../../../shared/rss/posts'
 type Page = { rows: Post[]; total: number; next: number | null }
 type Batch = Page & { key: string; read?: Set<string>; ids?: Keys; limit: number }
 type Keys = [number, string, string?][]
-type Facets = { sources: [string, string][]; version: string }
+type Facets = {
+  sources: [string, string][]
+  topics: { name: string; count: number }[]
+  version: string
+}
 const endpoint = '/rss/search.json?'
 
 class Expired extends Error {}
@@ -26,6 +31,8 @@ export function useFeed(
   read: Set<string> | undefined,
   saved: boolean,
   stacked: boolean,
+  needSources: boolean,
+  seed?: { extra: Post[]; next: number | null },
   onRefresh?: () => void
 ) {
   const [attempt, retry] = useState(0)
@@ -37,18 +44,29 @@ export function useFeed(
   const [markError, setMarkError] = useState<string>()
   const keys = useRef<{ query: string; data: Keys } | null>(null)
   const [expiredError, setExpiredError] = useState(false)
+  const [newer, setNewer] = useState(false)
+  const attempted = useRef<string | null>(null)
   const [refresh, setRefresh] = useState(false)
   const [latest, setLatest] = useState({ version, count, initial, updated: '' })
   const query = 'version=' + latest.version + (key ? '&' + key : '') + (stacked ? '&stack=1' : '')
+  const expire = useCallback(() => {
+    if (attempted.current === latest.version) {
+      setExpiredError(true)
+      return
+    }
+    attempted.current = latest.version
+    setRefresh(true)
+  }, [latest.version])
+  const grouped = stacked && latest.version === version ? seed : undefined
   const first = useMemo<Batch>(
     () => ({
-      key: 'version=' + latest.version,
-      rows: latest.initial,
+      key: 'version=' + latest.version + (grouped ? '&stack=1' : ''),
+      rows: grouped ? [...latest.initial, ...grouped.extra] : latest.initial,
       total: latest.count,
-      next: latest.count > pageSize ? pageSize : null,
+      next: grouped ? grouped.next : latest.count > pageSize ? pageSize : null,
       limit: pageSize
     }),
-    [latest]
+    [latest, grouped]
   )
   const page =
     batch?.key === query && batch.read === read && batch.limit <= limit
@@ -56,27 +74,44 @@ export function useFeed(
       : query === first.key && !read
         ? first
         : undefined
+  const fetchSources = needSources || latest.version !== version
   const needsPage = !saved && (!page || (page.limit < limit && page.next !== null))
   // biome-ignore lint/correctness/useExhaustiveDependencies: Retry reloads a failed request.
   useEffect(() => {
+    if (refresh || expiredError || !fetchSources || facets?.version === latest.version) return
     const controller = new AbortController()
     setSourceError(false)
-    request<Facets>('mode=sources&version=' + latest.version, controller.signal)
+    request<Facets>('mode=facets&version=' + latest.version, controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) setFacets(data)
       })
       .catch((error) => {
         if (controller.signal.aborted) return
-        if (error instanceof Expired) setRefresh(true)
+        if (error instanceof Expired) expire()
         else setSourceError(true)
       })
     return () => controller.abort()
-  }, [latest.version, attempt])
+  }, [latest.version, attempt, fetchSources, facets?.version, expire, refresh, expiredError])
   useEffect(() => {
-    if (latest.count) return
+    if (latest.count) {
+      const controller = new AbortController()
+      const timer = setInterval(async () => {
+        if (document.hidden) return
+        try {
+          const response = await fetch('/rss/meta.json', { signal: controller.signal })
+          if (response.ok) setNewer((await response.json()).version !== latest.version)
+        } catch {
+          /* A failed poll does not invalidate the visible publication. */
+        }
+      }, 60000)
+      return () => {
+        clearInterval(timer)
+        controller.abort()
+      }
+    }
     const timer = setInterval(() => setRefresh(true), 15000)
     return () => clearInterval(timer)
-  }, [latest.count])
+  }, [latest.count, latest.version])
   // An expired cursor must restart at the new first page, never append across publications.
   useEffect(() => {
     if (!refresh) return
@@ -84,6 +119,9 @@ export function useFeed(
     request<typeof latest>('mode=initial', controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) {
+          if (attempted.current && attempted.current !== data.version)
+            notify('The feed was updated. Showing the latest publication.')
+          setNewer(false)
           setLatest(data)
           setBatch(undefined)
           onRefresh?.()
@@ -121,15 +159,29 @@ export function useFeed(
         }
         const remaining = ids.slice(after)
         const end = stacked ? groupedLength(remaining, pageSize, (key) => key[2]!) : pageSize
-        const pick = remaining.slice(0, end).map(([id]) => id)
-        const rows: Post[] = []
-        for (let i = 0; i < pick.length; i += pageSize) {
-          const batch = await request<Page>(
-            'version=' + latest.version + '&pick=' + pick.slice(i, i + pageSize).join(','),
-            signal
+        const pick = remaining.slice(0, end)
+        // Reuse public rows already displayed in this publication, even across filters.
+        const known = new Map(
+          [
+            ...first.rows,
+            ...(batch?.key.startsWith('version=' + latest.version + '&') ? batch.rows : [])
+          ].map((row) => [row.url, row])
+        )
+        const missing = pick.filter(([, url]) => !known.has(url)).map(([id]) => id)
+        for (let i = 0; i < missing.length; i += 2 * pageSize) {
+          const parts = [
+            missing.slice(i, i + pageSize),
+            missing.slice(i + pageSize, i + 2 * pageSize)
+          ].filter((ids) => ids.length)
+          const pages = await Promise.all(
+            parts.map((ids) =>
+              request<Page>('version=' + latest.version + '&pick=' + ids.join(','), signal)
+            )
           )
-          rows.push(...batch.rows)
+          for (const part of pages) for (const row of part.rows) known.set(row.url, row)
         }
+        const rows = pick.map(([, url]) => known.get(url)!)
+        if (rows.some((row) => !row)) throw Error('Incomplete feed window')
         result = {
           rows,
           total: ids.length,
@@ -148,12 +200,25 @@ export function useFeed(
     }
     load().catch((error) => {
       if (signal.aborted) return
-      if (error instanceof Expired) setRefresh(true)
+      if (error instanceof Expired) expire()
       else setFailure(true)
     })
     return () => controller.abort()
-  }, [page, query, needsPage, read, latest.version, attempt, refresh, expiredError, stacked])
-  async function markAll(mark: (urls: string[], seen: boolean) => void) {
+  }, [
+    page,
+    first,
+    batch,
+    query,
+    needsPage,
+    read,
+    latest.version,
+    expire,
+    attempt,
+    refresh,
+    expiredError,
+    stacked
+  ])
+  async function markAll(mark: (urls: string[], seen: boolean, explicit?: boolean) => void) {
     setMarking(true)
     try {
       const data =
@@ -163,10 +228,11 @@ export function useFeed(
       keys.current = { query, data }
       mark(
         data.map(([, url]) => url),
+        true,
         true
       )
     } catch (error) {
-      if (error instanceof Expired) setRefresh(true)
+      if (error instanceof Expired) expire()
       else setMarkError(query)
     } finally {
       setMarking(false)
@@ -175,13 +241,16 @@ export function useFeed(
   const error = (failure && needsPage) || sourceError || markError === query || expiredError
   return {
     page,
-    facets,
+    newer,
+    refresh: () => setRefresh(true),
+    facets: facets?.version === latest.version ? facets : undefined,
     latest,
     marking,
     markAll,
     error,
-    loading: !error && (needsPage || !facets || refresh),
+    loading: !error && (needsPage || refresh),
     retry: () => {
+      attempted.current = null
       setFailure(false)
       setMarkError(undefined)
       if (expiredError) {

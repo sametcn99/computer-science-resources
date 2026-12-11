@@ -1,23 +1,14 @@
-'use client'
-import { useState, useEffect } from 'react'
 import { ChevronRight } from 'lucide-react'
-import type { Preview } from '../../shared/resources'
+import { previewFor } from './live-metadata'
 import type { Entry } from './shared'
-import { getJson } from './load-resource-rows'
 
 export function SourcePreview({ row }: { row: Entry }) {
-  const [preview, setPreview] = useState<Preview>(null)
-  useEffect(() => {
-    const controller = new AbortController()
-    getJson<Preview>('/preview.json?slug=' + encodeURIComponent(row.slug), controller.signal)
-      .then(setPreview)
-      .catch(() => {})
-    return () => controller.abort()
-  }, [row.slug])
+  const preview = previewFor(row.url)
+  if (!preview) return null
   const sourceTitle =
-    preview?.title.toLowerCase() !== row.name.toLowerCase() ? preview?.title : undefined
-  const sourceText = preview?.description !== row.description ? preview?.description : undefined
-  if (!preview || (!sourceTitle && !sourceText)) return null
+    preview.title.toLowerCase() !== row.name.toLowerCase() ? preview.title : undefined
+  const sourceText = preview.description !== row.description ? preview.description : undefined
+  if (!sourceTitle && !sourceText) return null
   return (
     <details
       className="source-preview mt-[12px] [&_summary]:inline-flex [&_summary]:items-center [&_summary]:gap-[6px]

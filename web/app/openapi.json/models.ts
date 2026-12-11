@@ -42,12 +42,26 @@ export const schemas = {
   Error: object({ error: text }),
   Entry: object({ ...entry, canonicalSlug: text }, Object.keys(entry)),
   Resource: object({ ...entry, path: text }),
-  ResourceDetail: object({
-    ...entry,
-    path: text,
-    summary: text,
-    topics: array(object({ id: text, name: text, path: text, category: text }))
+  Batch: object({
+    results: array({ oneOf: [ref('ResourceDetail'), object({ slug: text, error: text })] })
   }),
+  Facets: object({
+    version: text,
+    sources: array(source),
+    topics: array(object({ name: text, count: integer }))
+  }),
+  ResourceDetail: object(
+    {
+      format: text,
+      related: array(ref('Resource')),
+      preview: ref('Preview'),
+      ...entry,
+      path: text,
+      summary: text,
+      topics: array(object({ id: text, name: text, path: text, category: text }))
+    },
+    [...Object.keys(entry), 'path', 'summary', 'topics']
+  ),
   Category: object({ ...node, topics: array(object(node)) }),
   Categories: object({
     all: object({ path: text, count: integer }),

@@ -6,6 +6,7 @@ type Topic = Named & {
     searchTitle?: string
     name: string
     url: string
+    feedUrl?: string
     description: string
     summary: string
     price: string

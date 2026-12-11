@@ -10,7 +10,6 @@ export type SocialCard = {
   footer: string
   badge: string
   host?: string
-  saved?: boolean
 }
 
 export const cards = new Map<string, SocialCard>()
@@ -50,17 +49,10 @@ for (const [path, { collection: c, page }] of pages) {
         .map((row) => row.name)
         .join(' · ') || 'No resources match this filter yet.'
   }
-  // Bookmarks are private to the browser. Never represent the whole catalog as saved.
-  if (c.saved) {
-    label = 'Personal library'
-    footer = siteName
-    badge = 'Bookmarks'
-  }
   register(path, {
     title: home ? 'Computer Science Resources' : c.title,
     label,
     category: c.category,
-    saved: c.saved,
     description,
     footer,
     badge

@@ -1,7 +1,6 @@
-import { hackerNews } from './hacker-news'
 import { Parser } from 'htmlparser2'
 import { SaxesParser } from 'saxes'
-import { domain, download, maxUrlLength, type Validators } from '../download'
+import { domain, download, HttpError, maxUrlLength, type Validators } from '../download'
 
 export function safeUrl(value: string | undefined, base?: URL) {
   if (!value || value.length > maxUrlLength || !value.trim()) return
@@ -20,29 +19,93 @@ export function safeUrl(value: string | undefined, base?: URL) {
   } catch {}
 }
 
-export function discover(html: string, page: URL) {
-  const links = new Set<string>()
+// Older feeds sometimes still publish HTTP permalinks on their own HTTPS host.
+function articleUrl(value: string | undefined, base: URL) {
+  if (value && /^http:\/\//i.test(value.trim())) {
+    const upgraded = safeUrl(value.trim().replace(/^http:/i, 'https:'))
+    return upgraded?.hostname === base.hostname ? upgraded : undefined
+  }
+  return safeUrl(value, base)
+}
+
+const feedType = /^application\/(?:rss|atom|rdf)\+xml\b/i
+const feedPath =
+  /(?:\/(?:(?:feed|rss2?|atom)(?:\.xml)?|index\.xml)\/?|\.(?:atom|rss)|[.-](?:rss|atom|feed)\.xml)$/i
+const label = /^\s*(?:(?:subscribe(?: to)?|follow|full text|news)\s+)?(?:rss2?|atom)(?:\s|$|[-:])/i
+
+export function scanPage(html: string, page: URL, header = '') {
+  const pageDomain = domain(page)
+  const advertised = new Set<string>()
+  const linked = new Set<string>()
   let base = page
+  let archive: string | undefined
+  let anchor: { href: string; text: string } | undefined
+
+  function consider(href: string | undefined, title: string, typed: boolean, alternate: boolean) {
+    if (!href || /\bcomments?\b/i.test(title)) return
+    const link = articleUrl(href, base)
+    if (!link || domain(link) !== pageDomain || /\bcomments?\b/i.test(link.pathname + link.search))
+      return
+    link.hash = ''
+    if (link.href === page.href) return
+    if (alternate && typed) advertised.add(link.href)
+    else if (
+      typed ||
+      label.test(title) ||
+      feedPath.test(link.pathname) ||
+      /^(?:rss2?|atom)$/i.test(link.searchParams.get('feed') ?? '')
+    )
+      linked.add(link.href)
+    else if (
+      !archive &&
+      page.pathname === '/' &&
+      !link.search &&
+      /^\/(blog|news|articles|posts|engineering)\/?$/i.test(link.pathname)
+    )
+      archive = link.href
+  }
+
+  // Some publishers only advertise their alternatives in HTTP Link headers.
+  for (const part of header.split(/,\s*(?=<)/)) {
+    const href = part.match(/^\s*<([^>]+)>/)?.[1]
+    if (!href || !/;\s*rel\s*=\s*"?alternate\b/i.test(part)) continue
+    const type = part.match(/;\s*type\s*=\s*"?([^";\s]+)/i)?.[1] ?? ''
+    consider(href, part.match(/;\s*title\s*=\s*"([^"]*)"/i)?.[1] ?? '', feedType.test(type), true)
+  }
+
   const parser = new Parser({
     onopentag(tag, attrs) {
       if (tag === 'base') base = safeUrl(attrs.href, page) ?? page
+      if (tag !== 'link' && tag !== 'a') return
+      const typed = feedType.test(attrs.type)
+      const alternate = attrs.rel?.toLowerCase().split(/\s+/).includes('alternate') ?? false
+      if (tag === 'link' && !alternate) return
+      const title = [attrs.title, attrs['aria-label'], ''].join(' ')
+      if (tag === 'a' && !typed) {
+        anchor = { href: attrs.href, text: title }
+      } else consider(attrs.href, title, typed, alternate)
+    },
+    ontext(text) {
+      if (anchor && anchor.text.length < 128) anchor.text += text.slice(0, 128)
+    },
+    onclosetag(tag) {
+      if (tag !== 'a' || !anchor) return
+      const { href, text } = anchor
+      anchor = undefined
+      // Avoid constructing URLs for the hundreds of unrelated anchors in large pages.
       if (
-        tag !== 'link' ||
-        !attrs.rel?.toLowerCase().split(/\s+/).includes('alternate') ||
-        !/^application\/(rss|atom)\+xml\b/i.test(attrs.type)
+        label.test(text) ||
+        /(?:feed|rss|atom|index\.xml|blog|news|articles|posts|engineering)/i.test(href)
       )
-        return
-      const link = safeUrl(attrs.href, base)
-      if (
-        link &&
-        domain(link) === domain(page) &&
-        !/\bcomments?\b/i.test(link.pathname + ' ' + attrs.title)
-      )
-        links.add(link.href)
+        consider(href, text, false, false)
     }
   })
   parser.end(html)
-  return [...links].slice(0, 3)
+  return { links: [...new Set([...advertised, ...linked])].slice(0, 3), archive }
+}
+
+export function discover(html: string, page: URL, header?: string) {
+  return scanPage(html, page, header).links
 }
 
 function plain(value: string | undefined, limit: number) {
@@ -108,7 +171,7 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
       attributes.href &&
       (!attributes.rel || attributes.rel === 'alternate')
     ) {
-      item.link = safeUrl(attributes.href, url)?.href
+      item.link = articleUrl(attributes.href, url)?.href
     }
   })
   function add(chunk: string) {
@@ -135,8 +198,8 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
     const node = stack.pop()
     if (!node || !item || stack.length !== depth - 1) return
     const title = plain(item.title, 300)
-    const url = safeUrl(
-      item.link || (/^https:\/\//.test(item.guid ?? '') ? item.guid : ''),
+    const url = articleUrl(
+      item.link || (/^https?:\/\//i.test(item.guid ?? '') ? item.guid : ''),
       node.url
     )
     const date = Date.parse(item.pubdate || item.published || item.updated || item['dc:date'] || '')
@@ -156,12 +219,12 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
     .slice(0, 20)
 }
 
-export async function fetchFeed(href: string, previous?: Validators) {
+export async function fetchFeed(href: string, previous?: Validators, signal?: AbortSignal) {
   const { bytes, url, validators, unchanged } = await download(
     new URL(href),
     'feed',
     3,
-    undefined,
+    signal,
     previous
   )
   return {
@@ -170,35 +233,120 @@ export async function fetchFeed(href: string, previous?: Validators) {
   }
 }
 
-export async function discoverFeed(href: string, single: boolean) {
-  const pinned = hackerNews.get(href)
-  if (pinned) {
-    try {
-      const { posts, validators } = await fetchFeed(pinned)
-      if (posts) return { link: pinned, posts, validators }
-    } catch {}
-    return
-  }
+type DiscoveryOptions = {
+  hints?: string[]
+  misses?: number
+  known?: (url: string) => 'ready' | 'unavailable' | undefined
+}
+
+type Match = { link: string; posts: FeedPosts; validators: Validators } | { link: string }
+
+const commonPaths = [
+  'feed',
+  'rss.xml',
+  'atom.xml',
+  'feed.xml',
+  'rss',
+  'index.xml',
+  'feed.atom',
+  'atom',
+  'rss/',
+  'feed/',
+  'feeds/posts/default',
+  'blog/rss.xml'
+]
+
+export async function discoverFeed(
+  href: string,
+  single: boolean,
+  options: DiscoveryOptions = {}
+): Promise<Match | undefined> {
   const page = new URL(href)
   page.protocol = 'https:'
-  let links: string[] = []
-  try {
-    const { url, bytes } = await download(page)
-    links = discover(new TextDecoder().decode(bytes), url)
-  } catch {}
-  // Never assign a shared publisher's site-wide feed to individual journals.
-  if (!page.search && (page.pathname === '/' || single)) {
-    for (const path of ['feed', 'rss.xml', 'rss', 'atom.xml', 'feed.xml']) {
-      const root = new URL(page)
-      root.search = root.hash = ''
-      root.pathname = root.pathname.replace(/\/?$/, '/') + path
-      links.push(root.href)
+  page.hash = ''
+  const deadline = AbortSignal.timeout(12000)
+  const signal = () => AbortSignal.any([deadline, AbortSignal.timeout(5500)])
+  const visited = new Set([page.href])
+  let probes = 0
+  let temporary: unknown
+
+  async function tryLinks(links: string[]) {
+    for (const link of links) {
+      if (visited.has(link)) continue
+      visited.add(link)
+      const known = options.known?.(link)
+      if (known === 'ready') return { link }
+      if (known || probes >= 6) continue
+      deadline.throwIfAborted()
+      probes++
+      try {
+        const result = await fetchFeed(link, undefined, signal())
+        if (result.posts?.some((post) => post.published))
+          return { link, posts: result.posts, validators: result.validators }
+      } catch (error) {
+        if (error instanceof HttpError && (error.status === 429 || error.retryAfter)) throw error
+        if (
+          (error instanceof HttpError && error.status >= 500) ||
+          (error instanceof Error && (error.name === 'TimeoutError' || 'code' in error))
+        )
+          temporary = error
+      }
     }
   }
-  for (const link of new Set(links)) {
-    try {
-      const result = await fetchFeed(link)
-      if (result.posts) return { link, posts: result.posts, validators: result.validators }
-    } catch {}
+
+  // Metadata often saw the publisher's alternate link before this job was due.
+  if (options.hints?.length) {
+    const hints = options.hints.filter((link) => {
+      const url = safeUrl(link)
+      return url && domain(url) === domain(page)
+    })
+    const found = await tryLinks(hints)
+    if (found) return found
   }
+
+  async function inspect(target: URL) {
+    const { url, bytes, validators, linkHeader } = await download(target, 'discovery', 3, signal())
+    visited.add(url.href)
+    const content = new TextDecoder().decode(bytes)
+    if (/<(?:rss|feed|rdf:rdf)\b/i.test(content.slice(0, 1024))) {
+      try {
+        const posts = parseFeed(content, url)
+        if (posts.some((post) => post.published))
+          return { url, found: { link: target.href, posts, validators } }
+      } catch {}
+    }
+    const { links, archive } = scanPage(content, url, linkHeader)
+    return { url, found: await tryLinks(links), archive }
+  }
+  let base = page
+  try {
+    const result = await inspect(page)
+    if (result.found) return result.found
+    base = result.url
+    // Only follow one explicitly linked archive, never crawl arbitrary navigation.
+    if (single && result.archive && !visited.has(result.archive) && probes < 6) {
+      const archive = await inspect(new URL(result.archive))
+      if (archive.found) return archive.found
+    }
+  } catch (error) {
+    if (!(error instanceof HttpError) || error.retryAfter || ![404, 410].includes(error.status))
+      throw error
+  }
+
+  // Rotate small sets of guesses. Keep them scoped to the collection on shared hosts.
+  if (
+    !base.search &&
+    (base.pathname === '/' ||
+      single ||
+      /\/(?:blog|news|articles|posts|research|engineering)\/?$/i.test(base.pathname))
+  ) {
+    const root = new URL(base)
+    root.pathname = root.pathname.replace(/\/?$/, '/')
+    const start = ((options.misses ?? 0) * 4) % commonPaths.length
+    const found = await tryLinks(
+      commonPaths.slice(start, start + 4).map((path) => new URL(path, root).href)
+    )
+    if (found) return found
+  }
+  if (temporary) throw temporary
 }

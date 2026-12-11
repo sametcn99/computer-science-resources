@@ -3,16 +3,23 @@ import { hackerNews } from './rss/hacker-news'
 import type { Source } from '../shared/rss/posts'
 
 // Compile the editorial inventory only. Discovery and its history belong to the worker.
-type Site = { url: string; name: string; topic?: string }
+type Site = { url: string; name: string; topic?: string; feedUrl?: string }
+export type CatalogSource = Source & { feedUrl?: string }
 async function load(): Promise<Site[]> {
   if (Bun.env.WORKER_CATALOG) return Bun.file(Bun.env.WORKER_CATALOG).json()
-  const { categories } = await import('../shared/editorial-catalog')
+  const { categories, feedUrls } = await import('../shared/editorial-catalog')
   const inventory = new Map<string, Site>()
-  for (const category of categories) {
+  // Prefer editorial publications when a course or exercise shares a publisher URL.
+  const ordered = categories.toSorted(
+    (a, b) => Number(b.id === 'articles-research') - Number(a.id === 'articles-research')
+  )
+  for (const category of ordered) {
     for (const { url, name, topic } of category.rows) {
-      if (category.id === 'articles-research' && (topic !== 'Hacker News' || hackerNews.has(url)))
-        inventory.set(url, { url, name, topic })
-      else if (!inventory.has(url)) inventory.set(url, { url, name })
+      if (inventory.has(url)) continue
+      const feedUrl = feedUrls.get(url) ?? hackerNews.get(url)
+      // HN comment and archive pages advertise the unrelated front page feed.
+      if (topic === 'Hacker News' && !feedUrl) inventory.set(url, { url, name })
+      else inventory.set(url, { url, name, topic, feedUrl })
     }
   }
   return [...inventory.values()]
@@ -23,7 +30,7 @@ export function sites() {
   return catalog
 }
 export async function catalogSources() {
-  return (await sites()).filter((row): row is Source => !!row.topic)
+  return (await sites()).filter((row): row is CatalogSource => !!row.topic)
 }
 export async function rankingCatalog(): Promise<RankCatalog> {
   if (Bun.env.WORKER_RANK_CATALOG) return Bun.file(Bun.env.WORKER_RANK_CATALOG).json()

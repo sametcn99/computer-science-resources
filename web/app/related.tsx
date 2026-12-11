@@ -7,11 +7,15 @@ import type { Entry, Section } from './shared'
 import { getJson } from './load-resource-rows'
 
 export function Related({
+  topic,
+  category,
   slug,
   initial,
   sections,
   hasMore
 }: {
+  topic: string
+  category: string
   slug: string
   initial: Entry[]
   sections: Section[]
@@ -38,6 +42,13 @@ export function Related({
         {rows.map((row) => (
           <Card
             related
+            reason={
+              row.category === category
+                ? row.topic === topic
+                  ? 'Same topic'
+                  : 'Same category'
+                : undefined
+            }
             row={row}
             section={sections.find((s) => s.id === row.category)!}
             key={row.url}

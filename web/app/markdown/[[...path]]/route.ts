@@ -24,7 +24,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
     )
   }
   const entry = pages.get(path)
-  if (!entry || entry.collection.saved) return new Response('Not found', { status: 404 })
+  if (!entry) return new Response('Not found', { status: 404 })
   const { collection: c, page } = entry
   const parts = [
     frontMatter(),

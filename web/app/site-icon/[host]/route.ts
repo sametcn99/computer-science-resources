@@ -1,3 +1,4 @@
+import { conditional } from '../../api/v1/conditional'
 import { iconFor } from '../../live-metadata'
 
 export async function GET(request: Request, { params }: { params: Promise<{ host: string }> }) {
@@ -19,8 +20,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ host
     .replace(/^www\./, '')
     .charAt(0)
     .toUpperCase()
-  return new Response(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#193331"/><text x="16" y="22" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#77d7ca">${initial}</text></svg>`,
-    { headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=60' } }
+  return conditional(
+    request,
+    new Response(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#193331"/><text x="16" y="22" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#77d7ca">${initial}</text></svg>`,
+      { headers: { 'Content-Type': 'image/svg+xml' } }
+    ),
+    'public, max-age=3600'
   )
 }

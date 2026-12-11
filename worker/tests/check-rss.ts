@@ -1,5 +1,6 @@
-import { expect } from 'bun:test'
-import { discover, parseFeed, safeUrl } from '../rss/feeds'
+import { expect, spyOn } from 'bun:test'
+import { collectPosts } from '../rss/posts'
+import { discover, discoverFeed, parseFeed, safeUrl } from '../rss/feeds'
 
 const base = new URL('https://example.org/journal/')
 const html = `
@@ -12,6 +13,22 @@ const html = `
 expect(discover(html, base)).toStrictEqual([
   'https://example.org/journal/feed',
   'https://example.org/atom'
+])
+const footer = `<head></head><body>
+  <a href="https://other.net/rss.xml">External RSS</a>
+  <a href="/comments/feed/">Comments</a>
+  <a href="/news/rss.xml#top">RSS</a>
+  <a href="/news/rss.xml">RSS</a>
+  <a href="/updates.atom">Atom</a>
+</body>`
+expect(discover(footer, base)).toEqual([
+  'https://example.org/news/rss.xml',
+  'https://example.org/updates.atom'
+])
+expect(discover(footer + html, base)).toEqual([
+  'https://example.org/journal/feed',
+  'https://example.org/atom',
+  'https://example.org/news/rss.xml'
 ])
 for (const url of [
   'javascript:alert(1)',
@@ -33,6 +50,26 @@ expect(parseFeed(rss(item + item), base)).toStrictEqual([
     published: '2023-12-06T12:00:00.000Z'
   }
 ])
+expect(parseFeed(rss(item.replace('/post', 'http://example.org/post')), base)[0].url).toBe(
+  'https://example.org/post'
+)
+expect(() => parseFeed(rss(item.replace('/post', 'http://other.org/post')), base)).toThrow()
+const publisher = {
+  name: 'News',
+  url: 'https://example.org/news/',
+  topic: 'Engineering Publications'
+}
+const aggregator = { name: 'HN', url: 'https://news.ycombinator.com/', topic: 'Hacker News' }
+const feedUrl = 'https://example.org/news/rss.xml'
+const [post] = parseFeed(rss(item), base)
+const duplicate = { ...post, url: post.url + '/', title: 'HN submission' }
+expect(
+  collectPosts(
+    [aggregator, { ...publisher, url: base.href }, { ...publisher, feedUrl }],
+    { [aggregator.url]: 'hn', [base.href]: feedUrl, [publisher.url]: feedUrl },
+    { hn: [duplicate], [feedUrl]: [post] }
+  )
+).toEqual([{ ...post, source: publisher }])
 const atom =
   '<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom</title><link rel="self" href="/self"/><link href="entry"/><summary>Abstract</summary></entry></feed>'
 expect(parseFeed(atom, base)).toStrictEqual([
@@ -55,5 +92,59 @@ for (const invalid of [
   '<!DOCTYPE rss>' + rss(item)
 ])
   expect(() => parseFeed(invalid, base)).toThrow()
+
+expect(
+  discover(
+    `
+  <a href="/articles/editor">Working with Atom</a>
+  <a href="/blog/index.xml">Subscribe</a>
+  <a href="https://example.net/bad">RSS</a>
+  <a href="/api/stream" aria-label="RSS feed"></a>`,
+    base,
+    '</style.css>; rel=preload, <news>; type="application/atom+xml"; rel="alternate", <https://other.net/x>; rel=alternate; type="application/rss+xml"'
+  )
+).toEqual([
+  'https://example.org/journal/news',
+  'https://example.org/blog/index.xml',
+  'https://example.org/api/stream'
+])
+
+const dns = spyOn(Bun.dns, 'lookup').mockResolvedValue([{ address: '8.8.8.8', family: 4, ttl: 60 }])
+const request = spyOn(globalThis, 'fetch')
+try {
+  const page = 'https://example.org/'
+  request
+    .mockResolvedValueOnce(new Response('<a href="/blog/">Blog</a>'))
+    .mockResolvedValueOnce(
+      new Response('', {
+        headers: { Link: '<updates>; rel="alternate"; type="application/rss+xml"' }
+      })
+    )
+    .mockResolvedValueOnce(new Response(rss(item)))
+  expect((await discoverFeed(page, true))?.link).toBe(page + 'blog/updates')
+  expect(request).toHaveBeenCalledTimes(3)
+  request.mockClear()
+  request
+    .mockResolvedValueOnce(new Response(''))
+    .mockResolvedValueOnce(new Response(null, { status: 404 }))
+    .mockResolvedValueOnce(new Response(rss(item)))
+  expect((await discoverFeed(page + 'research/', false, { misses: 1 }))?.link).toBe(
+    page + 'research/index.xml'
+  )
+  expect(request).toHaveBeenCalledTimes(3)
+  request.mockClear()
+  request.mockResolvedValueOnce(new Response(''))
+  expect(await discoverFeed(page + 'journals/123', false)).toBeUndefined()
+  expect(request).toHaveBeenCalledTimes(1)
+  request.mockClear()
+  request
+    .mockResolvedValueOnce(new Response('<a href="/rss">RSS</a>'))
+    .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '7200' } }))
+  await expect(discoverFeed(page, true)).rejects.toThrow('HTTP 429')
+  expect(request).toHaveBeenCalledTimes(2)
+} finally {
+  request.mockRestore()
+  dns.mockRestore()
+}
 
 console.log('Verified RSS and Atom parsing and feed URL validation.')

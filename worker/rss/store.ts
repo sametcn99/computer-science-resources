@@ -1,14 +1,13 @@
-import { hackerNews } from './hacker-news'
+import type { CatalogSource } from '../catalog'
 import { buildFeed, removeUnpublishedArticles } from './search-index'
 import { openRuntime } from '../runtime'
 import { current } from '../../shared/rss/publication'
-import type { Source as CatalogSource } from '../../shared/rss/posts'
 import { collectPosts } from './posts'
 import { jobsByHost, singleHost } from './hosts'
 import { pageSize } from '../../shared/resources'
 import type { Publication } from '../../shared/rss/publication'
 import { discoverFeed, fetchFeed, type FeedPosts } from './feeds'
-import type { Validators } from '../download'
+import { HttpError, type Validators } from '../download'
 import { retryDelay } from '../retry'
 
 const minute = 60_000
@@ -24,6 +23,7 @@ function recentPosts(posts: FeedPosts, now: number) {
 }
 type Feed = Validators & { url: string; failures: number; interval: number }
 type Source = { url: string; feed: string | null }
+type Candidate = Source & { hints: string | null; misses: number; failures: number }
 export function intervalFor(posts: FeedPosts, now: number) {
   const dates = posts.flatMap((p) => (p.published ? [Date.parse(p.published)] : []))
   if (!dates.length) return 180 * minute
@@ -53,16 +53,25 @@ export function openStore(root: string, rows: CatalogSource[], now = Date.now())
     const active = new Set(rows.map((row) => row.url))
     for (const { url } of db.query<{ url: string }, []>('SELECT url FROM sources').all())
       if (!active.has(url)) db.run('DELETE FROM sources WHERE url=?', [url])
-    for (const url of active) {
-      const feed = hackerNews.get(url)
+    // Pinned feeds use the normal refresh and retry queues, never HTML rediscovery.
+    // Mark them so removing a pin returns the page to discovery on the next startup.
+    const pinned = Number.MAX_SAFE_INTEGER
+    for (const { url, feedUrl: feed } of rows) {
       if (feed) db.query("INSERT OR IGNORE INTO feeds(url,posts,due) VALUES(?,'[]',0)").run(feed)
       db.query(`INSERT INTO sources VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET feed=excluded.feed, discovery=excluded.discovery
-        WHERE sources.feed IS NULL AND excluded.feed IS NOT NULL`).run(
+        WHERE (excluded.feed IS NOT NULL AND (sources.feed IS NOT excluded.feed OR sources.discovery<>?))
+           OR (excluded.feed IS NULL AND sources.discovery=?)`).run(
         url,
         feed ?? null,
-        feed ? now + week : now
+        feed ? pinned : now,
+        pinned,
+        pinned
       )
     }
+    db.run(
+      'DELETE FROM rss_discovery WHERE source IN (SELECT url FROM sources WHERE discovery=?)',
+      [pinned]
+    )
     db.run('DELETE FROM feeds WHERE NOT EXISTS(SELECT 1 FROM sources WHERE feed=feeds.url)')
     publish(store, now)
   })()
@@ -184,10 +193,34 @@ export async function poll(
       'SELECT url,etag,modified,failures,interval FROM feeds WHERE due<=? ORDER BY due LIMIT 100'
     )
     .all(now)
-  const sources = db
-    .query<Source, [number]>(`SELECT sources.url,feed FROM sources LEFT JOIN feeds ON feed=feeds.url
-    WHERE discovery<=? AND (feed IS NULL OR failures>=6) ORDER BY discovery LIMIT 8`)
-    .all(now)
+  // Distribute each batch across publishers even when hundreds of their URLs are adjacent.
+  const limit = Math.min(32, concurrency * 2)
+  const sources: Candidate[] = []
+  const hosts = new Set<string>()
+  const pending = db.query<Candidate, [number]>(`
+    SELECT s.url,s.feed,d.hints,coalesce(d.misses,0) misses,coalesce(d.failures,0) failures
+    FROM sources s LEFT JOIN feeds f ON s.feed=f.url LEFT JOIN rss_discovery d ON d.source=s.url
+    WHERE s.discovery<=? AND (s.feed IS NULL OR f.failures>=6)
+    ORDER BY s.discovery`)
+  let backlog = feeds.length === 100
+  for (const source of pending.iterate(now)) {
+    if (sources.length === limit) {
+      backlog = true
+      break
+    }
+    const host = new URL(source.url).hostname
+    if (hosts.has(host)) {
+      backlog = true
+      continue
+    }
+    hosts.add(host)
+    sources.push(source)
+  }
+  const existing = db.query<{ success: number | null; failures: number }, [string]>(
+    'SELECT success,failures FROM feeds WHERE url=?'
+  )
+  let mapped = 0,
+    discoveryErrors = 0
   let changed = false,
     failures = 0,
     unchanged = 0
@@ -229,24 +262,72 @@ export async function poll(
     })
   for (const source of sources)
     enqueue(source.url, async () => {
-      const found = await discover(source.url, db.single(source.url))
+      let found: Awaited<ReturnType<typeof discoverFeed>>
+      try {
+        found = await discover(source.url, db.single(source.url), {
+          hints: source.hints ? JSON.parse(source.hints) : [],
+          misses: source.misses,
+          known(link) {
+            const saved = existing.get(link)
+            if (saved) return saved.success !== null && saved.failures < 6 ? 'ready' : 'unavailable'
+          }
+        })
+      } catch (error) {
+        discoveryErrors++
+        failures++
+        const delay =
+          error instanceof HttpError && [401, 403, 404, 410].includes(error.status)
+            ? Math.max(day, retryDelay(error, source.failures, now))
+            : retryDelay(error, source.failures, now)
+        db.transaction(() => {
+          db.run(
+            `INSERT INTO rss_discovery(source,failures) VALUES(?,1)
+            ON CONFLICT(source) DO UPDATE SET failures=failures+1`,
+            [source.url]
+          )
+          db.run('UPDATE sources SET discovery=? WHERE url=?', [now + delay, source.url])
+          // A rate limit on one course must also pause discovery for its siblings.
+          if (error instanceof HttpError && (error.status === 429 || error.retryAfter)) {
+            const host = new URL(source.url).hostname
+            const siblings = ['https://' + host + '/*', 'http://' + host + '/*']
+            // Keep preview hints from immediately requeueing a rate-limited hostname.
+            db.run(
+              `INSERT INTO rss_discovery(source,failures)
+              SELECT url,1 FROM sources WHERE feed IS NULL AND (url GLOB ? OR url GLOB ?)
+              ON CONFLICT(source) DO UPDATE SET failures=max(failures,1)`,
+              siblings
+            )
+            db.run(
+              `UPDATE sources SET discovery=?
+              WHERE discovery<? AND (url GLOB ? OR url GLOB ?)`,
+              [now + delay, now + delay, ...siblings]
+            )
+          }
+        })()
+        return
+      }
       db.transaction(() => {
         if (found) {
-          const { link, posts, validators } = found
-          const interval = intervalFor(posts, now)
-          db.run(
-            `INSERT OR IGNORE INTO feeds(url,posts,etag,modified,due,interval,checked,success) VALUES(?,?,?,?,?,?,?,?)`,
-            [
-              link,
-              JSON.stringify(recentPosts(posts, now)),
-              validators.etag,
-              validators.modified,
-              now + interval,
-              interval,
-              now,
-              now
-            ]
-          )
+          const { link } = found
+          if ('posts' in found) {
+            const { posts, validators } = found
+            const interval = intervalFor(posts, now)
+            db.run(
+              `INSERT OR IGNORE INTO feeds(url,posts,etag,modified,due,interval,checked,success) VALUES(?,?,?,?,?,?,?,?)`,
+              [
+                link,
+                JSON.stringify(recentPosts(posts, now)),
+                validators.etag,
+                validators.modified,
+                now + interval,
+                interval,
+                now,
+                now
+              ]
+            )
+          }
+          db.run('DELETE FROM rss_discovery WHERE source=?', [source.url])
+          mapped++
           db.run('UPDATE sources SET feed=? WHERE url=?', [link, source.url])
           if (source.feed)
             db.run(
@@ -254,10 +335,26 @@ export async function poll(
               [source.feed, source.feed]
             )
           changed = true
+        } else {
+          db.run(
+            `INSERT INTO rss_discovery(source,misses) VALUES(?,1)
+            ON CONFLICT(source) DO UPDATE SET misses=misses+1, failures=0, hints=NULL`,
+            [source.url]
+          )
         }
-        db.run('UPDATE sources SET discovery=? WHERE url=?', [now + week, source.url])
+        const delay = found ? week : ([6 * 60 * minute, day, 3 * day][source.misses] ?? week)
+        db.run('UPDATE sources SET discovery=? WHERE url=?', [now + delay, source.url])
       })()
     })
   await run(concurrency)
-  return { checked: feeds.length, discovery: sources.length, failures, unchanged, changed }
+  return {
+    checked: feeds.length,
+    discovery: sources.length,
+    mapped,
+    discoveryErrors,
+    backlog,
+    failures,
+    unchanged,
+    changed
+  }
 }

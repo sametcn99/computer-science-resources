@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, TrendingUp } from 'lucide-react'
+import { usePreferences } from './store'
 import { animate } from 'motion/mini'
 import { SpotlightWave } from './spotlight-wave'
 import { Mark } from './mark'
@@ -31,7 +32,8 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
   const touch = useRef<{ x: number; y: number } | null>(null)
   const multiple = picks.length > 1
   const [visible, setVisible] = useState(true)
-  const playing = running && !hover && multiple && visible
+  const previews = usePreferences((s) => s.animate)
+  const playing = previews && running && !hover && multiple && visible
   const current = picks[index]
   const domain = new URL(current.url).hostname.replace(/^www\./, '').split('.')[0]
   useEffect(() => {
@@ -155,7 +157,7 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
       </div>
       <div
         className="spotlight-label flex items-center text-(--tint) gap-[8px] text-[11px] tracking-[1.3px] uppercase font-[670]
-          m-[23px_28px_10px] [&_svg]:stroke-[2.2] [&_svg]:size-[16px] @max-[680px]:m-[19px_19px_10px]"
+          m-[23px_28px_10px] [&_svg]:stroke-[2.2] [&_svg]:size-[16px] @max-[680px]:m-[13px_16px_6px]"
       >
         <TrendingUp />
         Popular picks
@@ -172,7 +174,7 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
               [&[aria-hidden=true]]:pointer-events-none [&_h2]:text-[clamp(24px,2.6cqw,30px)] [&_h2]:font-[660]
               [&_h2]:leading-[1.22] [&_h2]:tracking-[-0.85px] [&_p]:text-[14px] [&_p]:text-[#c5c9d0] [&_p]:leading-[1.55]
               [&_p]:m-[8px_0_17px] @max-[680px]:w-full @max-[680px]:[&_h2]:max-w-[74%] @max-[680px]:[&_h2]:text-[22px]
-              @max-[680px]:[&_p]:max-w-[74%] @max-[680px]:[&_p]:text-[13px] @max-[680px]:[&_p]:m-[9px_0_14px]"
+              @max-[680px]:[&_p]:max-w-[74%] @max-[680px]:[&_p]:text-[13px] @max-[680px]:[&_p]:m-[6px_0_8px] @max-[680px]:[&_p]:line-clamp-2"
             key={row.slug}
             role="group"
             aria-roledescription="slide"
@@ -256,10 +258,11 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
             className="rotate [.slide-controls_&_svg]:fill-[currentColor] [.slide-controls_&_svg]:size-[14px]
               @max-[680px]:[.slide-controls_&]:absolute @max-[680px]:[.slide-controls_&]:right-[12px]"
             type="button"
-            aria-label={running ? 'Pause slideshow' : 'Play slideshow'}
+            disabled={!previews}
+            aria-label={previews && running ? 'Pause slideshow' : 'Play slideshow'}
             onClick={() => setRunning(!running)}
           >
-            {running ? <Pause /> : <Play />}
+            {previews && running ? <Pause /> : <Play />}
           </button>
         </div>
       )}

@@ -243,7 +243,12 @@ try {
     expect(
       await page.evaluate(() => (document.activeElement as HTMLAnchorElement | null)?.href)
     ).toBe(initial[i])
-    for (let j = 0; j < 3; j++) await page.keyboard.press('Tab')
+    const controls = page.locator(
+      '.card[aria-posinset="' + (i + 1) + '"] :is(a[href],button:enabled)'
+    )
+    const count = await controls.count()
+    expect(count).toBeGreaterThanOrEqual(3)
+    for (let j = 0; j < count; j++) await page.keyboard.press('Tab')
   }
   await page.waitForFunction(() => document.activeElement?.closest('.card')?.ariaPosInSet === '25')
   await deepScroll(20000)

@@ -19,6 +19,19 @@ export function currentCatalogOrder(catalog: string) {
       .get(catalog)?.version
 }
 
+export function hasCatalogOrder(catalog: string, version: string, base: string) {
+  const db = runtime()
+  return !!(
+    db &&
+    schemaVersion(db) >= 2 &&
+    db
+      .query(
+        'SELECT 1 FROM catalog_rank_order JOIN catalog_rank_sets USING(version) WHERE catalog=? AND version=? AND base=?'
+      )
+      .get(catalog, version, base)
+  )
+}
+
 export function catalogOrder(catalog: string, version: string, base: string) {
   const db = runtime()
   if (db && schemaVersion(db) >= 2)

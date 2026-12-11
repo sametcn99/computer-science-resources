@@ -24,6 +24,7 @@
     {
       "name": "Exercism",
       "url": "https://exercism.org/",
+      "feedUrl": "https://exercism.org/blog.rss",
       "description": "Free code mentorship and practice in 70+ programming languages with mentor feedback.",
       "summary": "Exercism’s language tracks pair bite-sized exercises with test suites and optional mentor feedback. A learner might implement a small string utility, run the tests, then revise the code after a mentor points out an idiom specific to the language. The format works for both first-time learners and programmers trying a new language.",
       "price": "free",

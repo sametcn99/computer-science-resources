@@ -2,7 +2,8 @@ import type { Entry } from '../../shared/resources'
 export * from '../../shared/resources'
 
 export const siteName = 'CSBuddy'
-export const siteLogoPath = '/logo.svg?v=2'
+export const siteLogoPath = process.env.CSBUDDY_LOGO_PATH ?? '/logo.svg'
+export const brandSpritePath = process.env.CSBUDDY_BRANDS_PATH ?? '/brands.svg'
 const site = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev')
 export const origin = site.origin
 export const repo = 'https://github.com/sametcn99/computer-science-resources'

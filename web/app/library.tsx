@@ -1,4 +1,7 @@
 'use client'
+import { focusAfterRemoval } from './archive-position'
+import { UndoNotice, notify } from './notice'
+
 import { useEffect, useId, useRef, useState } from 'react'
 import { priceLabels } from '../../data/pricing.json'
 import * as Dialog from '@radix-ui/react-dialog'
@@ -49,7 +52,7 @@ const srClasses =
   'absolute p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [border:0] size-px'
 
 type Navigation = {
-  collection: Pick<Collection, 'base' | 'category' | 'saved' | 'topic'>
+  collection: Pick<Collection, 'base' | 'category' | 'topic'>
   sections: NavigationSection[]
   total: number
   rssCount?: number
@@ -85,6 +88,17 @@ const icons: Record<string, LucideIcon> = {
   'practice-projects': FolderCode,
   'articles-research': Newspaper
 }
+let metadata: { until: number; value: Promise<{ count: number } | null> } | undefined
+function feedCount() {
+  if (!metadata || metadata.until < Date.now())
+    metadata = {
+      until: Date.now() + 60000,
+      value: fetch('/rss/meta.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+    }
+  return metadata.value
+}
 function Sidebar({
   collection: c,
   sections,
@@ -96,26 +110,20 @@ function Sidebar({
   const [liveCount, setLiveCount] = useState(rssCount)
   useEffect(() => {
     if (c.base === '/rss') return
-    const controller = new AbortController()
-    fetch('/rss/meta.json', { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((meta) => {
-        if (Number.isSafeInteger(meta?.count)) setLiveCount(meta.count)
-      })
-      .catch(() => {}) // Retain the build-time count when offline.
-    return () => controller.abort()
+    let current = true
+    feedCount().then((meta) => {
+      if (current && meta && Number.isSafeInteger(meta.count)) setLiveCount(meta.count)
+    })
+    return () => {
+      current = false
+    }
   }, [c.base])
-  const saved = usePreferences((s) => s.saved)
   return (
     <nav aria-label="Resource library">
       <h2>Library</h2>
       <SiteLink href="/" aria-current={c.base === '/' ? 'page' : undefined} beforeNavigate={close}>
         <LibraryBig />
         All resources<span>{total}</span>
-      </SiteLink>
-      <SiteLink href="/saved" aria-current={c.saved ? 'page' : undefined} beforeNavigate={close}>
-        <Bookmark />
-        Saved<span>{saved.length}</span>
       </SiteLink>
       <SiteLink
         href="/rss"
@@ -194,12 +202,14 @@ export function Card({
   section,
   position,
   size,
+  reason,
   related = false
 }: {
   row: Entry
   section: Section
   position?: number
   size?: number
+  reason?: string
   related?: boolean
 }) {
   const { saved, toggle } = usePreferences()
@@ -208,7 +218,7 @@ export function Card({
   const Heading = related ? 'h3' : 'h2'
   return (
     <li
-      className="card flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
+      className="card data-[returned=true]:border-(--mint-8) flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
         [transition:background_0.15s,border-color_0.15s] [&:hover]:border-(--slate-7)
         [&:hover]:[background:color-mix(in_srgb,var(--slate-2)_75%,var(--slate-3))] [&_:is(h2,h3)]:text-[16px]
         [&_:is(h2,h3)]:leading-[1.35] [&_:is(h2,h3)]:font-[620] [&_:is(h2,h3)]:tracking-[-0.35px] [&_:is(h2,h3)]:wrap-anywhere
@@ -251,7 +261,7 @@ export function Card({
           [.rss_.results[data-view=compact]_&]:min-h-[18px] [.rss_.results[data-view=compact]_&_strong]:text-[12px]"
       >
         <Mark row={r} />
-        <Heading>
+        <Heading className="[li[data-returned=true]_&]:text-(--accent) [li[data-returned=true]_&]:before:content-['Last_opened'] [li[data-returned=true]_&]:before:block [li[data-returned=true]_&]:before:text-xs">
           <SiteLink href={resourcePath(r)}>
             {r.name}
             <ChevronRight />
@@ -268,11 +278,22 @@ export function Card({
         aria-label={'Save ' + r.name}
         title={marked ? 'Remove from saved' : 'Save resource'}
         aria-pressed={marked}
-        onClick={() => toggle(r.url)}
+        onClick={(event) => {
+          if (
+            marked &&
+            location.pathname === '/' &&
+            new URLSearchParams(location.search).get('saved') === '1'
+          )
+            focusAfterRemoval(event.currentTarget)
+          toggle(r)
+        }}
       >
         <Bookmark />
       </button>
-      <p>{r.description}</p>
+      <p>
+        {reason && <span className="text-(--accent) text-xs">{reason} · </span>}
+        {r.description}
+      </p>
       <div
         className="details flex items-center justify-between gap-[8px] mt-auto text-[12px] text-(--soft) [&_a:hover]:text-(--accent)
           [&_a]:relative [&_a]:gap-[7px] [&_a]:min-h-[26px] [&_svg]:size-[15px] [.list_&]:col-2 [.list_&]:row-[1/3] [.list_&]:m-0
@@ -288,7 +309,18 @@ export function Card({
           <Icon />
           {section.name}
         </SiteLink>
-        <PriceBadge price={r.price} />
+        {r.price === 'freemium' ? (
+          <button
+            type="button"
+            className="relative z-1 min-h-8"
+            aria-label="What does Freemium mean?"
+            onClick={() => notify('Some features may cost extra. Check the provider.')}
+          >
+            <PriceBadge price={r.price} />
+          </button>
+        ) : (
+          <PriceBadge price={r.price} />
+        )}
       </div>
     </li>
   )
@@ -306,7 +338,7 @@ export function Shell({
   const [drawer, setDrawer] = useState(false)
 
   useEffect(() => {
-    usePreferences.persist?.rehydrate()
+    if (!usePreferences.persist?.hasHydrated()) usePreferences.persist?.rehydrate()
   }, [])
   return (
     <>
@@ -319,6 +351,7 @@ export function Shell({
       >
         Skip to resources
       </a>
+      <UndoNotice />
       <header
         className="[header:where(&)]:[background:var(--slate-1)] [header:where(&)]:[border-bottom:1px_solid_var(--line)]
           [header:where(&)]:sticky [header:where(&)]:top-0 [header:where(&)]:z-3"
@@ -517,7 +550,7 @@ export function DetailActions({ row }: { row: Entry }) {
           [&_button]:p-[0_14px] [&_button]:[background:var(--slate-3)] [&_button]:font-[550]
           [&_button:hover]:[background:var(--slate-4)] [&_button[aria-pressed=true]]:text-(--accent)
           [&_button[aria-pressed=true]_svg]:fill-[currentColor] max-800:[&>*]:flex-auto max-480:grid
-          max-480:grid-cols-[1fr_1.25fr] max-480:[&_button]:px-[6px]"
+          max-480:grid-cols-2 max-480:[&_button]:px-[6px]"
       >
         <a
           className="add [background:var(--accent)] text-(--mint-1) font-[630] p-[0_15px] h-[39px] rounded-[8px] gap-[6px]
@@ -534,7 +567,7 @@ export function DetailActions({ row }: { row: Entry }) {
           type="button"
           aria-label={'Save ' + row.name}
           aria-pressed={marked}
-          onClick={() => toggle(row.url)}
+          onClick={() => toggle(row)}
         >
           <Bookmark />
           {marked ? 'Saved' : 'Save'}

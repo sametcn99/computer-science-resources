@@ -112,11 +112,14 @@ async function delayedKeyboardPage() {
   const list = p.locator('.virtual-results')
   await list.locator('.card').first().waitFor()
   await list.evaluate((el) => scrollTo(0, scrollY + el.getBoundingClientRect().top + 1150))
-  await card.locator('.details a').focus()
+  await card.locator('.details :is(a,button)').last().focus()
   await p.keyboard.press('Tab')
-  expect(await card.locator('.details a').evaluate((el) => el === document.activeElement)).toBe(
-    true
-  )
+  expect(
+    await card
+      .locator('.details :is(a,button)')
+      .last()
+      .evaluate((el) => el === document.activeElement)
+  ).toBe(true)
   gate.resolve()
   await p.waitForFunction(() => document.activeElement?.closest('.card')?.ariaPosInSet === '25')
   await p.close()
@@ -326,20 +329,14 @@ async function feedWindows() {
       document.activeElement?.closest('.card')?.getAttribute('data-post-url') ===
       'https://example.org/post/0'
   )
-  for (const view of ['Compact view', 'List view', 'Grid view']) {
-    await p.getByRole('radio', { name: view }).click()
-    await p.keyboard.press('Control+End')
-    await feed.locator('.source-stack[data-position="239"]').waitFor()
-    expect(await feed.locator('.source-stack, .card').count()).toBeLessThan(75)
-    await p.setViewportSize({ width: 390, height: 800 })
-    // The viewport changes before ResizeObserver has measured the new column layout.
-    // Calculate the wheel distance from the settled mobile geometry.
+  // Give ResizeObserver a stable layout before both keyboard and wheel input.
+  async function waitForFeedLayout() {
     await feed.evaluate(async (el) => {
       let previous = ''
       let stableFrames = 0
       const deadline = performance.now() + 5000
       while (stableFrames < 5) {
-        if (performance.now() > deadline) throw Error('Mobile feed layout did not settle')
+        if (performance.now() > deadline) throw Error('Feed layout did not settle')
         await new Promise(requestAnimationFrame)
         const geometry = [
           el.clientWidth,
@@ -351,6 +348,15 @@ async function feedWindows() {
         previous = geometry
       }
     })
+  }
+  for (const view of ['Compact view', 'List view', 'Grid view']) {
+    await p.getByRole('radio', { name: view }).click()
+    await waitForFeedLayout()
+    await p.keyboard.press('Control+End')
+    await feed.locator('.source-stack[data-position="239"]').waitFor()
+    expect(await feed.locator('.source-stack, .card').count()).toBeLessThan(75)
+    await p.setViewportSize({ width: 390, height: 800 })
+    await waitForFeedLayout()
     // Use browser input so the resize anchor yields to the reader's next gesture.
     await p.mouse.move(195, 400)
     const toMiddle = await feed.evaluate((el) =>
@@ -422,6 +428,10 @@ try {
       document.querySelectorAll('.results > li').length === 24 && location.pathname.endsWith('/2')
   )
   const secondPage = await rankPage(2)
+  await grouped.waitForFunction(
+    (href) => document.querySelector('.results h2 a')?.getAttribute('href') === href,
+    secondPage[0]
+  )
   expect(await links()).toEqual(secondPage)
   expect(secondPage.every((href) => !firstPage.includes(href))).toBe(true)
   await grouped.getByLabel('Previous page').click()
@@ -429,6 +439,10 @@ try {
     (base) =>
       document.querySelectorAll('.results > li').length === 24 && location.pathname === base,
     collection
+  )
+  await grouped.waitForFunction(
+    (href) => document.querySelector('.results h2 a')?.getAttribute('href') === href,
+    firstPage[0]
   )
   expect(await links()).toEqual(firstPage)
 

@@ -22,7 +22,10 @@ flowchart LR
     Worker --> Publishers["Publishers, icon providers, Tranco and OpenPageScore"]
     Worker -->|writes| Runtime["Persistent runtime SQLite"]
     Runtime -->|read-only mount| Web
-    Browser --> Preferences["Local browser storage"]
+    Browser --> Preferences["Local bookmarks, pins and reader settings"]
+    Browser -->|explicit export and merge| Backup["Local JSON file"]
+    Web --> Windows["In-process order, recommendation and facet caches"]
+    Agents["MCP and WebMCP clients"] --> Web
 ```
 
 | Layer | Responsibilities | Owning code |
@@ -74,13 +77,15 @@ flowchart TD
     JSON --> Sites["Editorial source inventory"]
     Sites --> Bundle["Worker image with worker.js"]
     Bundle --> Rank["Runtime SQLite catalog order publications"]
-    Next --> Pages["Static archive and resource pages"]
+    Next --> Pages["Prerendered archive pages"]
+    Next --> Detail["Resource pages generated on first request"]
+    Preview["Runtime SQLite previews"] --> Detail
     Next --> Routes["Runtime route handlers"]
 ```
 
 - `web/.search/catalog.zst` stores a Bun-compatible structured serialization compressed with Zstandard. It preserves maps and shared rows. The compiler round-trips the snapshot and compares it with its inputs.
 - `web/.search/resources.sqlite` stores public card payloads, collection relationships, order and the FTS5 index. The catalog snapshot keeps long summaries available for detail and Markdown rendering. Resource cards and search response payloads use short descriptions.
-- `sites.input` is compiled directly from the editorial catalog and contains a compact inventory of URLs and names for the worker. Eligible RSS candidates also carry an RSS topic. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
+- `sites.input` is compiled directly from the editorial catalog and contains a compact inventory of URLs and names for the worker. RSS candidates also carry a topic and may include a verified `feedUrl`. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
 - Production loads the generated catalog and opens its search database read-only. Development imports the editable source and builds the resource index in memory. A catalog change reaches production through the next build. Publisher requests occur later in the worker, so the catalog can build offline after dependencies are installed.
 
 The compiler fingerprints the data, dependency versions and catalog and index code. It reuses both artifacts when their input fingerprint matches. Docker builds them in a separate cached stage and copies the pair into the Next.js build. CI restores the same pair from its catalog cache. The worker publishes live rankings independently and the browser upgrades the editorial fallback after hydration.
@@ -94,8 +99,8 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | Route | Purpose and rendering |
 | --- | --- |
 | `/` and `/resources/…` | All resources, category, topic, price and numbered collection routes. The build generates route parameters. Static HTML includes the initial cards, links and structured data. |
-| `/resource/[slug]` | Editorial summary, price, topic memberships, publisher link and similar resources. The interactive preview reads runtime enrichment when available. |
-| `/saved` | Resource bookmarks from the current browser. A static shell loads the browser's selection after hydration. |
+| `/resource/[slug]` | Editorial summary, price, topic memberships, publisher link and similar resources. The first request renders optional publisher text into the HTML from runtime SQLite. Next.js caches the page and revalidates it on demand after 300 seconds. |
+| `/?saved=1` | All resources with the local Saved filter. The legacy `/saved` path redirects here. The URL holds only a filter flag and public query settings. |
 | `/rss` | Dynamically renders the latest available publication and its first 24 articles. The reader handles article search, filters, views and later pages. |
 | `/api/v1/…` | JSON catalog, detail, recommendation, RSS, sponsor and statistics endpoints. Resource and RSS reads share the validated browser-tool queries. |
 | `/api-reference` | Standalone Scalar HTML with a monochrome theme and a self-hosted renderer. Loads the published OpenAPI document and sends requests to the current deployment. |
@@ -124,22 +129,26 @@ Canonical paths, metadata, JSON-LD, navigation labels and social card descriptor
 | `/rss/search.json` | RSS full-text search, source and topic filters, date cutoff, sorting and versioned cursor pagination. Also serves initial publication data, source facets, public keys and selections by ID. |
 | `/rss/meta.json` | Current RSS version, count and update time. The HTTP response has a 60-second public cache lifetime. |
 | `/rss/posts.json` | Full public RSS JSON export for bulk consumers. Supports gzip and ETag validation. |
-| `/preview.json` and `/site-icon/[host]` | Optional cached text preview and favicon. |
+| `/preview.json` and `/site-icon/[host]` | Compatibility endpoint for publisher metadata and a separate publisher icon endpoint. Detail pages read SQLite directly. |
 | `/worker.json` | Aggregate worker status, including runtime schema version, queue summaries and loop heartbeats. |
 
 Resource search uses normalized, quoted FTS5 expressions with short technology terms, aliases and prefix matching. Collection membership limits scope. Exact URL and normalized-name matches are boosted ahead of weighted BM25. The default browser order uses the pinned worker publication when available and the editorial order otherwise. Text matches use the active catalog order to break ties. Name sorting and price selection use the same server-paginated endpoint. [Search normalization](../shared/search.ts) · [Catalog queries](../web/app/search-db/catalog.ts) · [FTS expressions](../web/app/search-db/common.ts)
 
 RSS search covers article titles, publisher names, topics and summaries. A cursor carries a position within a publication and sort order. The browser sends the returned `version` and `next` using the same filters. A null cursor marks the end. If the version has expired, HTTP 409 tells the reader to restart from the newest publication. The date filter sends an absolute UTC `since` cutoff for the active selection, which remains stable while paging. Its comparison excludes undated posts. Repeat `topic` or `source` to select multiple values. Selections within one facet use OR. Different facets and text search combine with AND. [RSS search](../web/app/rss/search.json/route.ts) · [Reader requests](../web/app/rss/use-feed.ts)
 
+A public archive click starts the first grouped window in parallel with the Next route when the ranking and display preferences allow it. The browser shares a 60-second ranking lookup and pins the result for each archive. A 409 triggers a single new lookup. The server rechecks publication membership on cache hits. Only unfiltered root pages use the two-order [page boundary index](../web/app/search-db/windows.ts). The first request materializes the authoritative ID and URL order. Subsequent requests look up only the visible IDs. `rank=latest` returns the chosen hash in `X-Catalog-Rank` or `editorial` when no publication exists. `Server-Timing` reports hit, miss or bypass. Recommendation results use a separate 128-entry LRU for the first 13 candidates.
+
+The dynamic reader sends the default 24 posts and only the extra rows needed to finish the first 24 source groups, up to 96 articles total. Larger groups use the regular complete-group endpoint. The initial reader gets a publisher count. The full picker loads on demand. Topic counts and publishers are cached for at most two validated publications. An open, visible reader polls metadata once per minute and offers an explicit refresh. Unread filtering reuses available rows from the same publication, fetches missing IDs in batches of 24 with at most two requests at a time and assembles in public order before committing the window.
+
 Resource bookmarks, RSS unread filtering and bulk read actions can request public IDs and URLs through `mode=keys`. The browser matches public identities to local state and can ask for the next batch using `pick`. Saved feeds use locally stored article copies, so a saved article remains available after it leaves the active publication. [Resource page loader](../web/app/load-resource-rows.ts) · [RSS reader](../web/app/rss/reader.tsx)
 
 ## RSS and enrichment worker
 
-One Bun process starts independent RSS and metadata loops. Each loop opens a connection to the same SQLite file. On startup the worker reconciles the queues with the built inventory, keeps data for active sources and removes orphaned sources and jobs. The worker can also reconcile the inventory with `--init` without fetching publishers. Only eligible resources under **Articles & Research** enter RSS discovery. The Hacker News front page, New, Ask, Show and Jobs have pinned feeds. Comments and Past remain catalog links.
+One Bun process starts independent RSS and metadata loops. Each loop opens a connection to the same SQLite file. On startup the worker reconciles the queues with the built inventory, keeps data for active sources and removes orphaned sources and jobs. The worker can also reconcile the inventory with `--init` without fetching publishers. RSS discovery covers every category and prefers the **Articles & Research** listing for a repeated URL. The Hacker News front page, New, Ask, Show and Jobs have pinned feeds. Other Hacker News pages remain catalog links because they advertise the same front page feed.
 
 ```mermaid
 flowchart LR
-    Sites["Worker source inventory"] --> RSS["RSS loop"]
+    Sites["Worker source inventory with optional feed URLs"] --> RSS["RSS loop"]
     Sites --> Meta["Metadata loop"]
     RSS --> Discover["Discover RSS or Atom"]
     RSS --> Poll["Refresh due feeds"]
@@ -152,19 +161,20 @@ flowchart LR
     Meta --> Preview["Page preview and favicon jobs"]
     Meta --> Rank["Tranco rank job"]
     Preview --> DB
+    Preview -->|RSS and Atom hints| Discover
     Rank --> DB
     RSS --> Heartbeat["Heartbeats and batch history"]
     Meta --> Heartbeat
     Heartbeat --> DB
-    DB --> Web["RSS, icons, previews and status routes"]
+    DB --> Web["Resource pages, RSS, icons, previews and status routes"]
 ```
 
 ### RSS discovery and refresh
 
-1. On each cycle the worker selects up to 100 due feeds and eight due discovery candidates. It runs jobs in parallel across hostnames and sequentially within a hostname. The default RSS concurrency is eight.
-2. Discovery finds RSS or Atom advertisement links on eligible pages and tries common feed locations when applicable. The worker remembers the resolved feed and checks unresolved or persistently failing sources on a weekly schedule.
-3. It downloads feeds with ETag and Last-Modified validators where available. Parsing removes markup from display text and validates article URLs. It retains up to 20 entries per feed with a publication date in the last 30 days. Conditional responses avoid reparsing.
-4. Successful feeds receive a new interval based on publication cadence and age, from 10 minutes to one day. Failures retain cached articles, use increasing retry delays and respect a longer `Retry-After`. The process sleeps for one minute between RSS batches.
+1. Each cycle selects up to 100 due feeds and one discovery candidate per hostname, up to twice the configured concurrency (16 by default, capped at 32). Jobs for a hostname run sequentially. The worker waits five seconds between batches while work remains due and one minute otherwise.
+2. A verified `feedUrl` enters the refresh queue immediately. For other resources, discovery recognizes direct XML feeds and checks the first 512 KiB of HTML for same-domain links. Preview jobs queue feed hints in SQLite. Discovery checks hints, HTTP Link headers, HTML alternatives and labeled anchors. A standalone homepage can lead to one linked publication archive. Common paths rotate across attempts and stay scoped to the collection on shared hosts. The worker reuses verified mappings and accepts new feeds only after parsing dated entries.
+3. It downloads feeds with ETag and Last-Modified validators where available. Parsing removes markup from display text and validates article URLs. Legacy HTTP permalinks on the feed host are upgraded to HTTPS. When multiple pages advertise one feed, the explicitly mapped source gets credit. A publisher’s own entry takes precedence over a duplicate Hacker News link. It retains up to 20 entries per feed with a publication date in the last 30 days. Conditional responses avoid reparsing.
+4. Successful feeds receive a new interval based on publication cadence and age, from 10 minutes to one day. Failures retain cached articles, use increasing retry delays and respect a longer `Retry-After`. Unmatched sources retry after six hours, one day, three days and then weekly. Transient network failures use the shorter feed retry schedule.
 5. When content changes or a post expires, it trims cached feeds, deduplicates posts by article URL, orders by publication time, hashes the JSON and atomically publishes the manifest, positions, search rows, source facets and gzip export. An unchanged hash leaves the current version intact.
 
 [Feed parser and discovery](../worker/rss/feeds.ts) · [Scheduling and publication](../worker/rss/store.ts) · [Hostname scheduling](../worker/rss/hosts.ts)
@@ -222,10 +232,12 @@ flowchart TD
 | `web/.search/resources.sqlite` | Read-only image artifact with `items`, `collections`, `membership` and resource FTS5 `terms`. Rebuilt from Git. |
 | `web/.search/catalog.zst` | Read-only image artifact with ordered collections, routes, navigation, editorial descriptions and indexes used by page renderers. |
 | `/storage/csbuddy.sqlite` | Mutable runtime database. Stores the discovered feed mapping, retained feed posts, published exports, article search, website enrichment and worker state. Survives image replacement. |
-| `cs-resources` | Browser storage for resource bookmarks, grid or list choice and infinite-scroll preference. |
+| `cs-resources` | Browser storage for resource URLs, up to 150 recent card copies, three explicit public pins and layout and animation preferences. |
 | `cs-resources-rss` | Browser storage for saved article copies, read URLs, display choice, infinite-scroll preference and user-created RSS views. |
 
 The runtime database uses WAL mode and foreign keys. The web container has a read-only volume mount and its connection also enforces `query_only`. The worker owns the writes and the SQLite side files. Keep the main file, WAL and shared-memory files on the same local volume. Ordered migrations run through `PRAGMA user_version` within an immediate transaction. The version-1 migration adopts unversioned volumes, checks foreign keys and checks that existing article IDs have search rows. A failed migration rolls back. A runtime binary rejects versions it does not support. [Schema and migrations](../worker/runtime.ts) · [Read-only runtime connection](../shared/runtime/database.ts)
+
+A single saved resource can render from the browser for 24 hours when its catalog ID matches. Legacy URL-only saves, stale copies, multi-item ordering and text filters use the public identity index. A missing match leaves the bookmark intact. Saved exports contain bookmark URLs and saved RSS posts. They exclude read history, pins and display settings. Import validates the backup and merges only new URLs after preview. Undo for bulk read changes affects only previously unread matches.
 
 CSBuddy has no account database. Resource bookmarks and RSS read history stay in the browser. The RSS filter state can be shared as a URL with search text, topic and source selections, relative date range, sort and the selected tab. Applying a view reconstructs the controls, while the recipient's own storage determines what is unread or saved. Saved-view names stay local. The Views panel includes nine presets covering daily unread posts, engineering, research, Hacker News, technical articles, security and machine learning. Users can name, reopen and delete saved combinations. The filter panel stages changes before applying them and lists every publisher in the active RSS publication. The filter strip shows each topic once and keeps only active filters visible on narrow screens. The navigation drawer, RSS panels and agent card use entry and exit animations and honor reduced-motion preferences. [Filter state and presets](../web/app/rss/filters.ts) · [Filter controls](../web/app/rss/filter-controls.tsx)
 
@@ -238,9 +250,9 @@ All catalog representations use the same editorial source and search index. [The
 - `/llms.txt` outlines the archive and lists search entry points. `/llms-full.txt` enumerates distinct resources with short descriptions and links.
 - `/.well-known/search?q=…` returns up to 20 ranked Markdown results. `/openapi.json` describes the public catalog, RSS, project, export and agent operations. The API catalog links to the specification and standalone Scalar explorer.
 - The A2A Agent Card at `/.well-known/agent-card.json` declares a A2A 1.0 interface using JSON-RPC 2.0 at `/a2a`. A `SendMessage` call with text search terms returns a direct response from the same full-text query used by Markdown and MCP. DNS-AID uses `_index._agents.csbuddy.dev` as the discovery entry point. [Agent access guide](agent-access.md)
-- The MCP server card, agent skill index and checksum, ARD and AI catalog documents help clients discover the service.
+- Remote MCP shares the eight structured tools and also returns Markdown through `search_resources`. Immutable tool schemas are shared across requests. Each request has its own server and transport. The MCP server card, agent skill index and checksum, ARD and AI catalog documents help clients discover the service.
 - `/mcp` exposes one stateless, public Streamable HTTP tool named `search_resources`. It validates a query and uses the same search function as the public Markdown endpoint.
-- The search form exposes `search_resources` declaratively where catalog search is available. The root layout registers six structured WebMCP tools for category discovery, filtered catalog browsing, resource profiles, recommendations, RSS source discovery and RSS post search. Browsers with WebMCP load the tool definitions from `GET /api/webmcp`. The browser sends bounded, validated arguments to `POST /api/webmcp`. The handler uses the compiled catalog, its SQLite search index and the same runtime RSS query as the reader. The tools read public data without cookies or access to browser storage. [Tool definitions](../web/app/webmcp/schema.ts) · [Agent access guide](agent-access.md)
+- The search form exposes `search_resources` declaratively where catalog search is available. The root layout registers eight structured WebMCP tools for category discovery, filtered catalog browsing, single and batch profiles, recommendations, RSS source discovery, facets and post search. Browsers with WebMCP load the tool definitions from `GET /api/webmcp`. The browser sends bounded, validated arguments to `POST /api/webmcp`. The handler uses the compiled catalog, its SQLite search index and the same runtime RSS query as the reader. The tools read public data without cookies or access to browser storage. [Tool definitions](../web/app/webmcp/schema.ts) · [Agent access guide](agent-access.md)
 - The sidebar's agent card copies the public URL or a sample prompt.
 
 ## Security boundaries
@@ -277,6 +289,7 @@ Treat the persistent SQLite file as the deployment state that requires backup. T
 | --- | --- |
 | `bun run validate` and `bun run lint` | Editorial schema and consistency, TypeScript, application lint and Markdown lint |
 | `bun run check:search` and `bun run check:ranking` | Catalog normalization, blended ranking, editorial fallback, filters and suggestions |
+| `bun run check:preview-ui` | Inline publisher text, browser requests, conditional responses and versioned SVGs against the offline server fixture |
 | `bun run check:rss` and `bun run check:previews` | Feed parsing, scheduling, persistence, migrations, preview parsing, image handling and fetch restrictions |
 | `bun run check:site`, `bun run check:pagination`, `bun run check:agents` and `bun run check:api` | Production routes, metadata, full-text queries, cursor traversal, catalog discovery, A2A, WebMCP and remote MCP |
 | `bun run check:compose` | Production images on an empty volume, first RSS publication and continued web reads while the worker restarts |

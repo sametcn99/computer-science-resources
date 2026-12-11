@@ -8,6 +8,7 @@ import {
   filterParams,
   maxFilterLength,
   maxSources,
+  maxTopics,
   presets,
   toggle,
   type FeedFilters,
@@ -37,6 +38,10 @@ const rssViewListClasses = `[&_button[aria-pressed=true]]:border-(--mint-8) [&_b
     [list-style:none] [&_li]:grid [&_li]:grid-cols-[minmax(0,1fr)_auto] [&_li]:gap-[6px]`
 
 type Props = {
+  onSources: () => void
+  sourcesReady: boolean
+  sourceFailure: boolean
+  retrySources: () => void
   filters: Filters
   topics: string[]
   sources: [string, string][]
@@ -147,7 +152,16 @@ function SourcePicker({
   )
 }
 
-function FilterPanel({ filters, topics, sources, apply }: Props) {
+function FilterPanel({
+  sourcesReady,
+  sourceFailure,
+  retrySources,
+  onSources,
+  filters,
+  topics,
+  sources,
+  apply
+}: Props) {
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState<FeedFilters>(filters)
   const filterCount = filters.topics.length + filters.sources.length + Number(!!filters.days)
@@ -156,7 +170,10 @@ function FilterPanel({ filters, topics, sources, apply }: Props) {
     <Dialog.Root
       open={open}
       onOpenChange={(next) => {
-        if (next) setDraft(filters)
+        if (next) {
+          onSources()
+          setDraft(filters)
+        }
         setOpen(next)
       }}
     >
@@ -192,6 +209,14 @@ function FilterPanel({ filters, topics, sources, apply }: Props) {
               ))}
             </div>
           </fieldset>
+          {!sourcesReady &&
+            (sourceFailure ? (
+              <button type="button" onClick={retrySources}>
+                Retry publishers
+              </button>
+            ) : (
+              <p role="status">Loading publishers…</p>
+            ))}
           <SourcePicker
             sources={sources}
             selected={draft.sources}
@@ -242,7 +267,17 @@ function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'source
     <Dialog.Root
       open={open}
       onOpenChange={(next) => {
-        if (next) setName('')
+        if (next)
+          setName(
+            filters.sources.length === 1
+              ? (
+                  (sourceNames.get(filters.sources[0]) ?? displayHost(filters.sources[0])).slice(
+                    0,
+                    28
+                  ) + (filters.days ? ' · ' + dateLabel(filters.days) : '')
+                ).slice(0, 40)
+              : ''
+          )
         setOpen(next)
       }}
     >
@@ -360,6 +395,7 @@ function TopicChips({
         type="button"
         className={`rss-chip rss-topic-chip max-700:[.rss-filter-strip>&[aria-pressed=false]]:hidden ${rssChipClasses}`}
         key={topic}
+        disabled={!active && selected.length >= maxTopics}
         aria-pressed={active}
         onClick={() => onChange(topic)}
       >

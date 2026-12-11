@@ -1,3 +1,5 @@
+import { learningFormat } from '../learning'
+import { previewFor } from '../live-metadata'
 import { categoryRecord } from '../category-record'
 import { z } from 'zod'
 import { all, pages, sections } from '../catalog'
@@ -43,13 +45,27 @@ function rssError(response: Response) {
     : failure('The combined RSS filters exceed the supported limits.', 400)
 }
 
+function details(slug: string, include?: string) {
+  const profile = resources.get(slug)
+  if (!profile) return
+  const row = profile.row
+  return {
+    ...resource(row),
+    summary: profile.summary,
+    topics: profile.topics,
+    format: learningFormat(slug),
+    related: include?.includes('related') ? similarResources(profile).map(resource) : undefined,
+    preview: include?.includes('preview') ? previewFor(row.url) : undefined
+  }
+}
+
 const tools = {
   list_resource_categories: define(inputs.list_resource_categories, () => json(directory)),
   browse_collection: define(
     inputs.browse_collection,
     async ({ collection, query, price, sort, page }) => {
       const scope = pages.get(collection)?.collection
-      if (!scope || scope.saved || scope.base !== collection)
+      if (!scope || scope.base !== collection)
         return failure('Collection not found. Use a path from list_resource_categories.', 404)
       const result = await catalogDatabase()
       const order = { relevance: '0', name_asc: '1', name_desc: '2' }[sort]
@@ -65,10 +81,24 @@ const tools = {
       })
     }
   ),
-  get_resource_details: define(inputs.get_resource_details, ({ slug }) => {
-    const profile = resources.get(slug)
-    if (!profile) return failure('Resource not found. Use a slug from browse_collection.', 404)
-    return json({ ...resource(profile.row), summary: profile.summary, topics: profile.topics })
+  get_resource_details: define(inputs.get_resource_details, ({ slug, include }) => {
+    const result = details(slug, include)
+    return result
+      ? json(result)
+      : failure('Resource not found. Use a slug from browse_collection.', 404)
+  }),
+  get_resource_details_batch: define(inputs.get_resource_details_batch, ({ slugs }) =>
+    json({
+      results: slugs.map((slug) => details(slug) ?? { slug, error: 'Resource not found.' })
+    })
+  ),
+  get_rss_facets: define(inputs.get_rss_facets, async ({ version }) => {
+    const params = new URLSearchParams({ mode: 'facets' })
+    if (version) params.set('version', version)
+    const response = searchFeed(params)
+    if (!response.ok) return rssError(response)
+    const data = await response.json()
+    return json({ ...data, sources: data.sources.map(([url, name]: string[]) => ({ url, name })) })
   }),
   find_related_resources: define(inputs.find_related_resources, ({ slug, limit }) => {
     const profile = resources.get(slug)
@@ -98,7 +128,7 @@ const tools = {
   }),
   search_rss_posts: define(
     inputs.search_rss_posts,
-    ({ query, sources, topics, since, sort, version, after }) => {
+    ({ query, sources, topics, since, sort, version, after, limit }) => {
       if (after !== undefined && version === undefined)
         return failure('Include the publication version when using an RSS cursor.', 400)
       const params = new URLSearchParams({ q: query, sort: sort === 'oldest' ? 'old' : 'new' })
@@ -107,7 +137,7 @@ const tools = {
       if (since) params.set('since', since)
       if (version) params.set('version', version)
       if (after !== undefined) params.set('after', String(after))
-      const response = searchFeed(params)
+      const response = searchFeed(params, limit)
       return response.ok ? response : rssError(response)
     }
   )

@@ -1,8 +1,11 @@
+import { notify } from '../notice'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { SavedView } from './filters'
 import type { Post } from '../../../shared/rss/posts'
 
+// A later visit to a post confirms that read even while a bulk undo is visible.
+let undoable = new Set<string>()
 type View = 'grid' | 'list' | 'compact'
 
 type ReaderState = {
@@ -16,11 +19,11 @@ type ReaderState = {
   setInfinite: (enabled: boolean) => void
   setView: (view: View) => void
   save: (post: Post) => void
-  mark: (urls: string[], read: boolean) => void
+  mark: (urls: string[], read: boolean, explicit?: boolean) => void
 }
 export const useReader = create<ReaderState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       saved: [],
       read: [],
       view: 'grid',
@@ -31,21 +34,45 @@ export const useReader = create<ReaderState>()(
       removeView: (id) =>
         set((state) => ({ savedViews: state.savedViews.filter((view) => view.id !== id) })),
       setView: (view) => set({ view }),
-      save: (post) =>
-        set((state) => ({
-          saved: state.saved.some((p) => p.url === post.url)
-            ? state.saved.filter((p) => p.url !== post.url)
-            : [post, ...state.saved]
-        })),
-      mark: (urls, read) =>
-        set((state) => {
-          const next = new Set(state.read)
-          for (const url of urls) {
-            if (read) next.add(url)
-            else next.delete(url)
-          }
-          return { read: [...next] }
+      save: (post) => {
+        const { saved } = get()
+        const at = saved.findIndex((p) => p.url === post.url)
+        if (at < 0) return set({ saved: [post, ...saved] })
+        set({ saved: saved.filter((p) => p.url !== post.url) })
+        notify('Removed saved article', () => {
+          const next = [...get().saved]
+          if (next.some((p) => p.url === post.url)) return
+          next.splice(at, 0, post)
+          set({ saved: next })
         })
+      },
+      mark: (urls, read, explicit = false) => {
+        for (const url of urls) undoable.delete(url)
+        const next = new Set(get().read)
+        const changed = urls.filter((url) => next.has(url) !== read)
+        if (!changed.length) return
+        for (const url of changed)
+          if (read) next.add(url)
+          else next.delete(url)
+        set({ read: [...next] })
+        if (urls.length > 1 || explicit || !read) {
+          const delta = new Set(changed)
+          undoable = delta
+          notify(
+            'Marked ' +
+              changed.length +
+              (changed.length === 1 ? ' article' : ' articles') +
+              (read ? ' read' : ' unread'),
+            () => {
+              const current = new Set(get().read)
+              for (const url of delta)
+                if (read) current.delete(url)
+                else current.add(url)
+              set({ read: [...current] })
+            }
+          )
+        }
+      }
     }),
     { name: 'cs-resources-rss', skipHydration: true }
   )

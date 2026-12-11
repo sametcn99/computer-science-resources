@@ -1,3 +1,5 @@
+import { seedJobs } from '../metadata/schedule'
+import { refreshSites } from '../metadata/sites'
 import { retryDelay } from '../retry'
 import { hackerNews } from '../rss/hacker-news'
 import { current } from '../../shared/rss/publication'
@@ -19,7 +21,9 @@ try {
   expect(initial.initial.length).toBe(24)
   expect(db.query('SELECT count(*) n FROM positions').get()).toEqual({ n: initial.count })
   const ready = db
-    .query<{ url: string; posts: string }, []>('SELECT url,posts FROM feeds ORDER BY url LIMIT 1')
+    .query<{ url: string; posts: string }, []>(
+      'SELECT url,posts FROM feeds WHERE json_array_length(posts)>0 ORDER BY url LIMIT 1'
+    )
     .get()!
   const items: FeedPosts = JSON.parse(ready.posts)
   const validators = { etag: '"v1"', modified: null }
@@ -65,6 +69,10 @@ try {
   expect(retryDelay(Error(), 8, now)).toBe(86400000)
   expect(intervalFor([...latest, ...latest], now)).toBe(600000)
   const rows = db.rows
+  expect(rows.some((row) => row.topic === 'Open Courseware')).toBe(true)
+  expect(rows.find((row) => row.url === 'https://openai.com/news/')?.feedUrl).toBe(
+    'https://openai.com/news/rss.xml'
+  )
   const comments = 'https://news.ycombinator.com/newcomments'
   expect(rows.some((row) => row.url === comments)).toBe(false)
   expect(hackerNews.has(comments)).toBe(false)
@@ -80,7 +88,9 @@ try {
   ).toEqual(pending)
   for (const [url, feed] of hackerNews)
     expect(db.query('SELECT feed FROM sources WHERE url=?').get(url)).toEqual({ feed })
-  expect(db.query('SELECT feed FROM sources WHERE url=?').get(rows[0].url)).toEqual({
+  expect(
+    db.query('SELECT feed FROM sources WHERE url=?').get(rows.find((row) => !row.feedUrl)!.url)
+  ).toEqual({
     feed: ready.url
   })
   expect(await manifest()).toEqual(next)
@@ -127,6 +137,93 @@ try {
   expect(db.query('SELECT 1 FROM feeds WHERE url=?').get(commentFeed)).toBeNull()
   expect(db.query("SELECT 1 FROM terms WHERE terms MATCH 'Commentfixture'").get()).toBeNull()
   expect(db.query('SELECT 1 FROM articles WHERE source=?').get(comments)).toBeNull()
+  // A catalog pin must replace even a healthy, previously discovered feed on a persistent volume.
+  const pinRoot = root + '/pins'
+  const course = { name: 'Course', url: 'https://example.org/course', topic: 'Open Courseware' }
+  const pinned = { ...course, feedUrl: 'https://example.org/course/rss.xml' }
+  const old = openStore(pinRoot, [course], now)
+  await poll(old, 1, now, undefined, async () => ({ link: ready.url, posts: latest, validators }))
+  old.close()
+  const upgraded = openStore(pinRoot, [pinned], now)
+  expect(upgraded.query('SELECT url,due FROM feeds').values()).toEqual([[pinned.feedUrl, 0]])
+  const pinnedPoll = await poll(upgraded, 1, now, async () => ({ posts: latest, validators }))
+  expect(pinnedPoll.discovery).toBe(0)
+  publish(upgraded, now)
+  expect(current(upgraded).initial[0].source).toEqual(course)
+  upgraded.close()
+  const same = openStore(pinRoot, [pinned], now)
+  expect((await poll(same, 1, now)).checked).toBe(0)
+  same.close()
+  const unpinned = openStore(pinRoot, [course], now)
+  expect(unpinned.query('SELECT feed,discovery FROM sources').values()).toEqual([[null, now]])
+  unpinned.close()
+  const queueRoot = root + '/discovery'
+  const queueRows = ['a.org/1', 'a.org/2', 'b.org/1', 'c.org/1'].map((path) => ({
+    url: 'https://' + path,
+    name: path,
+    topic: 'Practice'
+  }))
+  const queue = openStore(queueRoot, queueRows, now)
+  const seen: string[] = []
+  const miss = async (url: string) => {
+    seen.push(url)
+    return undefined
+  }
+  const batch = await poll(queue, 2, now, undefined, miss)
+  expect(batch.discovery).toBe(3)
+  expect(batch.backlog).toBeTrue()
+  expect(new Set(seen.map((url) => new URL(url).hostname)).size).toBe(3)
+  expect((await poll(queue, 2, now, undefined, miss)).discovery).toBe(1)
+  expect((await poll(queue, 2, now + 1, undefined, miss)).discovery).toBe(0)
+  queue.close()
+  const retry = openStore(queueRoot, queueRows, now + 2)
+  const retryAt = now + 6 * 3600000
+  const limited = await poll(retry, 2, retryAt, undefined, async () => {
+    throw new HttpError(429, '7200')
+  })
+  expect(limited.discoveryErrors).toBe(3)
+  expect(
+    retry.query('SELECT count(*) FROM sources WHERE discovery=?').values(retryAt + 7200000)
+  ).toEqual([[4]])
+  const throttled = seedJobs(retry, queueRows, now)
+  retry.run("UPDATE jobs SET due=? WHERE kind='favicon'", [retryAt])
+  await refreshSites(retry, throttled, undefined, 1, async (url) => ({
+    url,
+    bytes: new TextEncoder().encode('<head><title>Course preview</title></head>'),
+    validators,
+    unchanged: false,
+    linkHeader: '</rss.xml>; rel=alternate; type="application/rss+xml"'
+  }))
+  expect((await poll(retry, 2, retryAt + 1, undefined, miss)).discovery).toBe(0)
+  retry.close()
+
+  // A preview can identify an existing feed without downloading the page or feed again.
+  const publisher = {
+    ...course,
+    url: 'https://example.org/',
+    feedUrl: 'https://example.org/rss.xml'
+  }
+  const shared = openStore(root + '/shared', [course, publisher], now)
+  shared.run('UPDATE sources SET discovery=? WHERE feed IS NULL', [now + 86400000])
+  await poll(shared, 1, now, async () => ({ posts: latest, validators }))
+  const jobs = seedJobs(shared, [course], now)
+  shared.run("UPDATE jobs SET due=? WHERE kind='favicon'", [now + 86400000])
+  const preview = await refreshSites(shared, jobs, undefined, 1, async (url) => ({
+    url,
+    bytes: new TextEncoder().encode('<head><title>Example course</title></head>'),
+    validators,
+    unchanged: false,
+    linkHeader: '</rss.xml>; rel=alternate; type="application/rss+xml"'
+  }))
+  expect(preview.attempts).toBe(1)
+  expect(preview.failures).toBe(0)
+  const reused = await poll(shared, 1, now + 1)
+  expect(reused.mapped).toBe(1)
+  expect(
+    shared.query('SELECT count(*) FROM sources WHERE feed=?').values(publisher.feedUrl)
+  ).toEqual([[2]])
+  expect(shared.query('SELECT count(*) FROM rss_discovery').values()).toEqual([[0]])
+  shared.close()
   const retentionRoot = root + '/retention'
   const sourceUrl = 'https://example.org/'
   const feedUrl = 'https://example.org/feed'

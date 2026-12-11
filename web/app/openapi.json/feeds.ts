@@ -133,10 +133,14 @@ export const dataPaths = {
       'getResourcePreview',
       'Read cached publisher metadata',
       ref('Preview'),
-      [slug],
+      [
+        slug,
+        parameter('If-None-Match', text, 'Previous preview ETag.', undefined, false, 'header')
+      ],
       {
-        description: 'Returns null when metadata is unavailable for a known resource.',
-        errors: missing
+        description:
+          'Returns null when metadata is unavailable for a known resource. Use /api/v1/resources/{slug}?include=related,preview for a combined read.',
+        errors: { ...missing, 304: empty('Preview unchanged.') }
       }
     )
   },
@@ -184,8 +188,8 @@ export const dataPaths = {
         ),
         parameter(
           'rank',
-          { ...text, pattern: '^[a-f0-9]{64}$' },
-          'Pin the version from mode=ranking.'
+          { ...text, pattern: '^(latest|[a-f0-9]{64})$' },
+          'Pin the version from mode=ranking or request latest and read X-Catalog-Rank (editorial means omit rank).'
         ),
         ids
       ],
@@ -262,6 +266,11 @@ export const dataPaths = {
       {
         anyOf: [
           ref('PostPage'),
+          object({
+            version: text,
+            sources: listOfPairs(text, text),
+            topics: array(object({ name: text, count: integer }))
+          }),
           object({ version: text, sources: listOfPairs(text, text) }),
           object({ rows: array(ref('Post')) }),
           array({ anyOf: [tuple(integer, url), tuple(integer, url, url)] }),
@@ -282,7 +291,7 @@ export const dataPaths = {
         parameter('version', text, 'Pin a publication version.'),
         parameter(
           'mode',
-          choice('page', 'keys', 'sources', 'initial'),
+          choice('page', 'keys', 'sources', 'facets', 'initial'),
           'Page of articles, ID/URL keys, URL/name publisher pairs, or initial publication manifest.'
         ),
         parameter('stack', choice('0', '1'), 'Group consecutive articles from one publisher.'),

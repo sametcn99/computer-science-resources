@@ -1,5 +1,5 @@
 import { ApiReference } from '@scalar/nextjs-api-reference'
-import { origin } from '../shared'
+import { origin, siteLogoPath } from '../shared'
 
 export const dynamic = 'force-static'
 export const GET = ApiReference(
@@ -43,7 +43,7 @@ export const GET = ApiReference(
     },
     agent: { disabled: true },
     telemetry: false,
-    favicon: '/logo.svg'
+    favicon: siteLogoPath
   },
   {
     headers: {

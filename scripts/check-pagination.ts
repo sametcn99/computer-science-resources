@@ -13,7 +13,7 @@ async function get(path: string, status = 200) {
 const catalog = '/collection-search.json?'
 const feed = '/rss/search.json?'
 for (const [path, { collection, page }] of pages) {
-  if (page !== 1 || collection.saved) continue
+  if (page !== 1) continue
   const data = await get(catalog + new URLSearchParams({ collection: path, page: '2' }))
   const offset = collection.rows.length > pageSize ? pageSize : 0
   expect(data.total).toBe(collection.rows.length)
@@ -103,7 +103,12 @@ for (const sort of ['new', 'old']) {
     groupedPosts.push(...batch.rows)
     cursor = batch.next
   } while (cursor)
-  expect(groupedPosts).toEqual(sort === 'new' ? posts : [...posts].reverse())
+  // Oldest-first preserves publication order for ties and puts legacy undated posts last.
+  const expected =
+    sort === 'new'
+      ? posts
+      : posts.toSorted((a, b) => (a.published ?? '9999').localeCompare(b.published ?? '9999'))
+  expect(groupedPosts).toEqual(expected)
 }
 const old = await get(feed + 'sort=old')
 expect(old.rows[0].published).toBe(posts.filter((p) => p.published).at(-1)!.published)

@@ -3,7 +3,14 @@ import { all, sections } from './catalog'
 import { SiteLink } from './navigation'
 import { SponsorDirectory } from './sponsor/directory'
 import sponsorSnapshot from './sponsor/github-sponsors.json'
-import { githubSponsorsUrl, repo, siteLogoPath, siteName, sponsorPath } from './shared'
+import {
+  brandSpritePath,
+  githubSponsorsUrl,
+  repo,
+  siteLogoPath,
+  siteName,
+  sponsorPath
+} from './shared'
 
 // Single-topic collections already have a link in the category list.
 const topics = sections
@@ -134,7 +141,7 @@ export default function Footer() {
         <div className="footer-bottom flex items-center flex-wrap gap-[6px_24px] p-[16px_0] [border-top:1px_solid_var(--line)] max-730:gap-[2px_16px]">
           <a href={repo} className="footer-github gap-[8px] [&_svg]:size-[17px]">
             <svg aria-hidden="true">
-              <use href="/brands.svg#github" />
+              <use href={brandSpritePath + '#github'} />
             </svg>
             Source code
           </a>

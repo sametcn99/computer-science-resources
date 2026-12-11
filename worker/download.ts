@@ -25,7 +25,7 @@ export const maxUrlLength = 4096
 export async function publicFetch(
   url: URL,
   signal: AbortSignal,
-  mode: boolean | 'feed' | 'ranks',
+  mode: boolean | 'discovery' | 'feed' | 'ranks',
   validators?: Validators
 ) {
   const feed = mode === 'feed'
@@ -62,20 +62,27 @@ export async function publicFetch(
             ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
             : image
               ? 'image/*'
-              : 'text/html'
+              : mode === 'discovery'
+                ? 'text/html, application/rss+xml, application/atom+xml, application/xml, text/xml'
+                : 'text/html'
     }
   })
 }
 
 export async function download(
   url: URL,
-  mode: boolean | 'feed' = false,
+  mode: boolean | 'discovery' | 'feed' = false,
   redirects = 3,
   signal = AbortSignal.timeout(5500),
   validators?: Validators
-): Promise<{ url: URL; bytes: Uint8Array; validators: Validators; unchanged: boolean }> {
+): Promise<{
+  url: URL
+  bytes: Uint8Array
+  validators: Validators
+  unchanged: boolean
+  linkHeader?: string
+}> {
   const image = mode === true
-  const feed = mode === 'feed'
   const response = await publicFetch(url, signal, mode, validators)
   const received = {
     etag: response.headers.get('etag'),
@@ -101,7 +108,15 @@ export async function download(
     }
     throw new HttpError(response.status, response.headers.get('retry-after'))
   }
-  const limit = feed ? 3 * 1024 * 1024 : image ? 512 * 1024 : 192 * 1024
+  // RSS links may be in the page footer. Metadata still only needs the head.
+  const discovery = mode === 'discovery'
+  const feed =
+    mode === 'feed' ||
+    (discovery &&
+      /^(?:application\/(?:rss\+|atom\+|rdf\+)?|text\/)xml\b/i.test(
+        response.headers.get('content-type') ?? ''
+      ))
+  const limit = feed ? 3 * 1024 * 1024 : image || discovery ? 512 * 1024 : 192 * 1024
   const chunks: Uint8Array[] = []
   const decoder = new TextDecoder()
   let size = 0
@@ -111,7 +126,7 @@ export async function download(
     if (size > limit && (feed || image)) throw Error(feed ? 'Large feed' : 'Large icon')
     chunks.push(chunk)
     if (!feed && size >= limit) break
-    if (!feed && !image) {
+    if (mode === false) {
       const text = tail + decoder.decode(chunk, { stream: true })
       if (/<\/head\s*>/i.test(text)) break
       tail = text.slice(-32)
@@ -121,6 +136,7 @@ export async function download(
     url,
     validators: received,
     unchanged: false,
+    linkHeader: response.headers.get('link')?.slice(0, 8192),
     bytes: new Uint8Array(Bun.concatArrayBuffers(chunks)).subarray(0, limit)
   }
 }

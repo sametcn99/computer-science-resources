@@ -3,9 +3,7 @@ import { pages, all } from './catalog'
 import { origin, resourcePath, sponsorPath } from './shared'
 export default function sitemap(): MetadataRoute.Sitemap {
   const collections = [...pages]
-    .filter(
-      ([path, { collection: c, canonical }]) => path === canonical && !c.saved && c.rows.length
-    )
+    .filter(([path, { collection: c, canonical }]) => path === canonical && c.rows.length)
     .map(([path]) => ({ url: origin + path }))
   return collections.concat(
     { url: origin + '/rss' },

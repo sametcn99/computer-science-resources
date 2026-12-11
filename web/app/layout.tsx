@@ -1,3 +1,4 @@
+import { catalogOrderId } from './catalog'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import Footer from './footer'
@@ -56,7 +57,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         max-700:[--gap:16px] max-700:scroll-pt-[130px] max-700:[:where(&)_h1]:text-[24px]
         motion-reduce:[transition:none]! motion-reduce:[:where(&)_*]:[transition:none]! dark ${inter.variable}`}
     >
-      <body id="top">
+      <body id="top" data-catalog={catalogOrderId}>
         <WebMcpTools />
         <NavigationProvider>
           {children}

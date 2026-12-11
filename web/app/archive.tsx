@@ -1,10 +1,13 @@
 'use client'
 
+import { Pin } from './pins'
+import { Transfer } from './transfer'
 import { gridViewClasses, resultsClasses } from './result-classes'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as Select from '@radix-ui/react-select'
 import * as Toggle from '@radix-ui/react-toggle-group'
 import {
+  ArrowDown,
   ArrowDownWideNarrow,
   ArrowUpRight,
   Bookmark,
@@ -35,8 +38,8 @@ import { SearchBox } from './search-box'
 import { maxQuery } from '../../shared/search'
 import Carousel from './carousel'
 import { VirtualResults } from './virtual-results'
-import { rememberPosition } from './archive-position'
-import { getJson, resourcePages, type ResourcePage } from './load-resource-rows'
+import { trackResource, restoreResource, rememberPosition } from './archive-position'
+import { firstRanking, activeRanking, resourcePages, type ResourcePage } from './load-resource-rows'
 import { SiteLink } from './navigation'
 import { Pagination } from './pagination'
 import { ResultsSkeleton, Skeleton } from './skeleton'
@@ -106,33 +109,47 @@ export default function Archive({
   page,
   total
 }: Props) {
-  const { view, setView, saved, infinite, setInfinite, stacked } = usePreferences()
-  const defaults = { query: '', price: c.price ?? 'all', sort: sorts[0], current: page }
+  const { view, setView, saved, snapshots, refresh, infinite, setInfinite, stacked } =
+    usePreferences()
+  const defaults = {
+    query: '',
+    price: c.price ?? 'all',
+    sort: sorts[0],
+    current: page,
+    savedOnly: false
+  }
   const [state, setState] = useState(defaults)
-  const [version, setVersion] = useState<string | null>(null)
-  const [rankingAttempt, retryRanking] = useState(0)
-  const refreshRanking = useCallback(() => retryRanking((n) => n + 1), [])
-  // Hold one worker publication for every page, source run and virtual window in this archive.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: An expired worker publication needs a fresh version.
+  const [version, setVersion] = useState<string | null>()
+  const retried = useRef(false)
+  const refreshRanking = useCallback(() => {
+    if (retried.current) return
+    retried.current = true
+    setVersion(undefined)
+    activeRanking(true).then(setVersion)
+  }, [])
   useEffect(() => {
-    const controller = new AbortController()
-    getJson<{ version: string | null }>('/collection-search.json?mode=ranking', controller.signal)
-      .then(({ version }) => {
-        if (!controller.signal.aborted) setVersion(version)
-      })
-      .catch(() => {})
-    return () => controller.abort()
-  }, [rankingAttempt])
+    let active = true
+    const order = usePreferences.getState()
+    const current = order.stacked && !order.infinite ? firstRanking() : activeRanking()
+    current.then((rank) => {
+      if (active) setVersion(rank)
+    })
+    document.addEventListener('click', trackResource, true)
+    return () => {
+      active = false
+      document.removeEventListener('click', trackResource, true)
+    }
+  }, [])
   const [mounted, setMounted] = useState(false)
-  const [restored, setRestored] = useState(!c.saved)
   const [searchPage, setSearchPage] = useState<{
     load: ReturnType<typeof resourcePages>
     requested: number
     data: ResourcePage
+    description: string
   }>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
-  const { query, price, sort, current } = state
+  const { query, price, sort, current, savedOnly } = state
   const main = useRef<HTMLHeadingElement>(null)
   const pendingPage = useRef<number | null>(null)
   const editing = useRef(false)
@@ -147,23 +164,28 @@ export default function Archive({
       const price = !c.topic && prices.some((p) => p === filter) ? filter! : (c.price ?? 'all')
       const sort = sorts[Number(params.get('sort'))] ?? sorts[0]
       const n = Number(params.get('page'))
-      const filtered = query.trim() || sort !== sorts[0] || price !== (c.price ?? 'all') || c.saved
+      const savedOnly = c.base === '/' && params.get('saved') === '1'
+      const filtered =
+        query.trim() || sort !== sorts[0] || price !== (c.price ?? 'all') || savedOnly
       const current =
         Number.isSafeInteger(n) && n > 0 ? n : filtered || location.pathname === c.base ? 1 : page
-      setState({ query, price, sort, current })
+      setState({ query, price, sort, current, savedOnly })
       editing.current = false
     }
     restore()
     setMounted(true)
-    setRestored(true)
     window.addEventListener('popstate', restore)
-    return () => window.removeEventListener('popstate', restore)
+    window.addEventListener('csbuddy:archive', restore)
+    return () => {
+      window.removeEventListener('csbuddy:archive', restore)
+      window.removeEventListener('popstate', restore)
+    }
   }, [c, page])
   const term = query.trim()
-  const local = !!(c.saved || term || price !== (c.price ?? 'all') || sort !== sorts[0])
-  const savedUrls = c.saved ? saved : undefined
+  const local = !!(savedOnly || term || price !== (c.price ?? 'all') || sort !== sorts[0])
+  const savedUrls = savedOnly ? saved : undefined
   const params = new URLSearchParams({
-    collection: c.saved ? '/' : c.base,
+    collection: c.base,
     q: term,
     price,
     sort: String(sorts.indexOf(sort))
@@ -175,9 +197,18 @@ export default function Archive({
     () => resourcePages(key, savedUrls, grouped, refreshRanking),
     [key, savedUrls, grouped, refreshRanking]
   )
-  const remote = !!version || grouped || local || current !== page
-  const quick =
-    remote && searchPage?.load === load && searchPage.requested === current
+  const snapshot =
+    mounted && savedOnly && saved.length === 1 && !term && price === 'all'
+      ? snapshots[saved[0]]
+      : undefined
+  const fresh =
+    snapshot &&
+    snapshot.catalog === document.body.dataset.catalog &&
+    Date.now() - snapshot.at < 86400000
+  const remote = version !== undefined && (!!version || grouped || local || current !== page)
+  const quick: ResourcePage | undefined = fresh
+    ? { rows: [snapshot.row], total: 1, page: 1 }
+    : remote && searchPage?.load === load && searchPage.requested === current
       ? searchPage.data
       : undefined
   // Keep the committed page in place while fetching another page of the same query.
@@ -186,7 +217,24 @@ export default function Archive({
     (!infinite && !failed && (local || version) && searchPage?.load === load
       ? searchPage.data
       : undefined)
-  const waiting = !restored || (remote && !displayed)
+  const waiting = !displayed && (remote || local || current !== page)
+  const ready = mounted && version !== undefined && !waiting
+  useEffect(() => {
+    if (!ready || !history.state?.returnCard) return
+    const observer = new MutationObserver(() => {
+      restoreResource()
+      if (!history.state?.returnCard) observer.disconnect()
+    })
+    const timer = setTimeout(() => observer.disconnect(), 5000)
+    const frame = requestAnimationFrame(restoreResource)
+    if (history.state?.returnCard)
+      observer.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      clearTimeout(timer)
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [ready])
   useLayoutEffect(() => {
     if (!quick || pendingPage.current !== current) return
     pendingPage.current = null
@@ -195,18 +243,26 @@ export default function Archive({
   }, [quick, current])
   // biome-ignore lint/correctness/useExhaustiveDependencies: Retry repeats the same page request.
   useEffect(() => {
-    if (!restored || !remote || quick) return
+    if (!remote || quick) return
     const controller = new AbortController()
     setFailed(false)
     load(current, controller.signal)
       .then((data) => {
-        if (!controller.signal.aborted) setSearchPage({ load, requested: current, data })
+        if (!controller.signal.aborted) {
+          if (savedUrls && data.rows.length) refresh(data.rows)
+          setSearchPage({
+            load,
+            requested: current,
+            data,
+            description: (term || c.title) + ' · ' + label(price)
+          })
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true)
       })
     return () => controller.abort()
-  }, [restored, remote, quick, load, current, attempt])
+  }, [remote, quick, load, current, attempt, savedUrls, refresh, term, c.title, price])
   const topicBase = '/resources/' + c.category + '/' + c.topic
   const topicParams = new URLSearchParams()
   if (term) topicParams.set('q', term)
@@ -218,16 +274,17 @@ export default function Archive({
     return { resources: rows, total }
   }
   const suggestion = displayed?.suggestion
-  const resultCount = displayed?.total ?? (c.saved ? 0 : rowCount)
+  const resultCount = displayed?.total ?? (savedOnly ? 0 : rowCount)
   const count = Math.ceil((displayed?.slots ?? resultCount) / pageSize)
   const active = displayed?.page ?? Math.min(current, count || 1)
-  const showHighlights = !c.saved && !term && sort === sorts[0] && active === 1
+  const showHighlights = !savedOnly && !term && sort === sorts[0] && active === 1
   const selectedPrice = prices.find((value) => value === price)
   const picks = selectedPrice && !c.price ? c.picksByPrice?.[selectedPrice] : c.picks
   const offset = (active - 1) * pageSize
   const results = displayed?.rows ?? initialRows
-  const continuous = infinite && count > 1
-  const globalSearch = '/?q=' + encodeURIComponent(term)
+  const continuous = infinite && count > 1 && version !== undefined
+  const globalSearch =
+    '/?q=' + encodeURIComponent(term) + (price === 'all' ? '' : '&price=' + price)
   function update(patch: Partial<typeof state>, typing = false) {
     if (patch.current === undefined) pendingPage.current = null
     const next = { ...state, current: 1, ...patch }
@@ -237,6 +294,7 @@ export default function Archive({
     url.hash = ''
     const params = url.searchParams
     for (const [key, value] of Object.entries({
+      saved: next.savedOnly ? '1' : '',
       q: next.query.trim(),
       price: c.topic || next.price === 'all' ? '' : next.price,
       sort: next.sort === sorts[0] ? '' : String(sorts.indexOf(next.sort)),
@@ -258,7 +316,7 @@ export default function Archive({
   }
   const focusResults = useCallback(() => {
     editing.current = false
-    if (waiting) {
+    if (waiting || version === undefined) {
       focusPending.current = true
       return
     }
@@ -268,15 +326,22 @@ export default function Archive({
     )
     const target = first ?? main.current
     target?.focus({ preventScroll: true })
-    window.scrollTo(0, 0)
-    target?.scrollIntoView({ block: 'nearest' })
-  }, [waiting])
+    if (target)
+      window.scrollTo({
+        top:
+          scrollY +
+          target.getBoundingClientRect().top -
+          (document.querySelector('header')?.getBoundingClientRect().bottom ?? 0) -
+          24,
+        behavior: 'instant'
+      })
+  }, [waiting, version])
   useEffect(() => {
-    if (!waiting && focusPending.current) {
+    if (!waiting && version !== undefined && focusPending.current) {
       focusPending.current = false
       focusResults()
     }
-  }, [waiting, focusResults])
+  }, [waiting, version, focusResults])
   return (
     <Shell
       collection={c}
@@ -285,9 +350,9 @@ export default function Archive({
       searchForm={
         <SearchBox
           archive={{
-            title: c.title,
+            title: savedOnly ? 'saved resources' : c.title,
             base: c.base,
-            saved: c.saved,
+            saved: savedOnly,
             value: query,
             onChange: (value) => update({ query: value }, true),
             onSubmit: focusResults,
@@ -321,7 +386,7 @@ export default function Archive({
         </nav>
       )}
       <div
-        className="heading flex items-center gap-[13px] [.profile_&]:wrap-anywhere [.profile_&]:min-w-0 [.identity_&]:flex-wrap
+        className="heading flex flex-wrap items-center gap-[13px] max-480:gap-1.5 max-440:gap-1 max-440:[&_h1]:text-[20px] max-440:[&_.count]:px-1.5 max-440:[&_.count]:text-xs [.profile_&]:wrap-anywhere [.profile_&]:min-w-0 [.identity_&]:flex-wrap
           [.identity_&]:gap-[8px_14px] [.rss_&>svg]:text-(--accent) [.rss_&>svg]:size-[25px] max-700:[.rss_&]:gap-[9px]"
       >
         <h1 ref={main} tabIndex={-1}>
@@ -342,14 +407,7 @@ export default function Archive({
           )}
         </h1>
         {waiting ? (
-          <Skeleton
-            className={
-              restored
-                ? 'skeleton-pill block-[20px] rounded-[20px]'
-                : 'skeleton-pill js-skeleton block-[20px] rounded-[20px] [@media(scripting:_none)]:hidden'
-            }
-            width={44}
-          />
+          <Skeleton className="skeleton-pill block-[20px] rounded-[20px]" width={44} />
         ) : (
           <span
             className="count [background:var(--slate-3)] rounded-[20px] text-(--soft) text-[13px] font-[550] p-[2px_10px]
@@ -360,7 +418,42 @@ export default function Archive({
             <span className={`sr ${srClasses}`}> results</span>
           </span>
         )}
+        <div className="ms-auto flex shrink-0 items-center gap-2 max-440:gap-1 [@media(scripting:_none)]:hidden">
+          {!savedOnly && (
+            <button
+              type="button"
+              className="text-xs text-(--accent) min-h-9 min-[701px]:hidden max-[540px]:size-9 max-359:size-8"
+              aria-label="Jump to results ↓"
+              title="Jump to results"
+              onClick={focusResults}
+            >
+              <span className="max-[540px]:hidden">Jump to results ↓</span>
+              <ArrowDown aria-hidden="true" className="min-[540px]:hidden" />
+            </button>
+          )}
+          {savedOnly && <Transfer />}
+          {c.base === '/' && (
+            <button
+              type="button"
+              className="saved-filter gap-1.5 min-h-[36px] px-3 rounded-lg border border-solid border-(--slate-6)
+                text-[13px] font-medium bg-(--slate-2) hover:bg-(--slate-4) hover:border-(--slate-8)
+                aria-pressed:border-(--mint-7) aria-pressed:bg-(--mint-3) aria-pressed:text-(--accent)
+                [&_svg]:size-4 aria-pressed:[&_svg]:fill-current max-440:px-2 max-359:px-1.5"
+              aria-label="Saved"
+              aria-pressed={savedOnly}
+              onClick={() => update({ savedOnly: !savedOnly })}
+            >
+              <Bookmark aria-hidden="true" /> Saved
+              {saved.length > 0 && !savedOnly && (
+                <span className="text-(--soft) tabular-nums max-480:hidden">{saved.length}</span>
+              )}
+            </button>
+          )}
+        </div>
       </div>
+      {mounted && !savedOnly && (term || c.topic) && (
+        <Pin label={(term || c.title) + (price === 'all' ? '' : ' · ' + label(price))} />
+      )}
       {!term && c.category && !c.price && active === 1 && (
         <p className="collection-intro text-(--soft) max-w-[82ch] mt-[8px]">{c.description}</p>
       )}
@@ -373,7 +466,16 @@ export default function Archive({
           <span>
             {c.base === '/' ? 'All resources' : c.title} · <strong>“{term}”</strong>
           </span>
-          {(c.category || c.saved) && (
+          {savedOnly && (
+            <button
+              type="button"
+              className="text-(--accent) min-h-8"
+              onClick={() => update({ savedOnly: false })}
+            >
+              Search all resources <ArrowRight />
+            </button>
+          )}
+          {c.category && (
             <SiteLink href={globalSearch}>
               Search all resources <ArrowRight />
             </SiteLink>
@@ -407,8 +509,8 @@ export default function Archive({
               [&::before]:[content:''] [&::before]:absolute [&::before]:inset-0 [&::before]:z-[-1] [&::before]:rounded-[inherit]
               [&::before]:[background:radial-gradient(ellipse_at_78%_45%,#9169c640,transparent_77%)] [&::before]:opacity-[0]
               [&::before]:pointer-events-none [&:is(:hover,:focus-visible)]:border-[#9a7dc9]
-              [&:is(:hover,:focus-visible)::before]:opacity-[1] max-620:grid-cols-[minmax(0,1fr)] max-620:gap-[11px]
-              max-620:p-[13px_14px] motion-safe:[transition:border-color_200ms_ease]
+              [&:is(:hover,:focus-visible)::before]:opacity-[1] max-620:grid-cols-[minmax(0,1fr)] max-620:gap-[7px]
+              max-620:p-[10px_13px] max-620:mt-[14px] motion-safe:[transition:border-color_200ms_ease]
               motion-safe:[&::before]:[transition:opacity_230ms_ease-out]"
             href={resourcesSponsorPath}
           >
@@ -430,7 +532,7 @@ export default function Archive({
                 </span>
               </span>
               <strong>Build a Redis clone from scratch</strong>
-              <span className="sponsor-description max-w-[50ch] text-[#c8bfd7] text-[14px] leading-[1.45]">
+              <span className="sponsor-description max-620:hidden max-w-[50ch] text-[#c8bfd7] text-[14px] leading-[1.45]">
                 Put networking, protocol design, and persistence into practice in one project.
               </span>
             </span>
@@ -465,99 +567,115 @@ export default function Archive({
           {!!picks?.length && <Carousel key={price} picks={picks} />}
         </>
       )}
-      <div
-        className="toolbar flex items-center gap-[14px] m-[24px_0_21px] flex-wrap max-700:gap-[8px] max-700:m-[16px_0]
-          max-440:flex-wrap [@media(max-width:_1050px)_and_(min-width:_951px),(max-width:_760px)]:flex-wrap
-          [.rss_&]:flex-wrap [.rss_&]:gap-[8px_12px] [.rss_&]:m-[18px_0_16px]"
-      >
-        <div
-          className="filters flex items-center gap-[5px] mr-auto [&>*:hover]:[background:var(--slate-3)] [&>*:hover]:text-(--slate-12)
+      {(!savedOnly || saved.length > 0) && (
+        <div className="toolbar @container flex items-center gap-x-[14px] gap-y-2 m-[24px_0_21px] flex-wrap max-700:m-[12px_0]">
+          <div className="flex flex-auto flex-wrap items-center gap-2 @max-[340px]:gap-1">
+            <div
+              className="filters flex items-center gap-[5px] mr-auto [&>*:hover]:[background:var(--slate-3)] [&>*:hover]:text-(--slate-12)
             [&>*]:h-[34px] [&>*]:p-[0_15px] [&>*]:rounded-[7px] [&>*]:text-[13px] [&>*]:font-[520] [&>*]:text-(--soft)
             [&>[aria-pressed=true]]:[background:var(--slate-4)] [&>[aria-pressed=true]]:text-(--slate-12)
             [&>[aria-pressed=true]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)] [&>[aria-current]]:[background:var(--slate-4)]
             [&>[aria-current]]:text-(--slate-12) [&>[aria-current]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)]
             max-700:gap-[2px] max-700:[&>*]:p-[0_10px] max-440:[&>*]:text-[12px] max-440:[&>*]:p-[0_7px]
-            max-359:w-full [@media(max-width:_1050px)_and_(min-width:_951px),(max-width:_760px)]:w-full [.rss_&]:gap-[2px]
-            [.rss_&]:w-auto [.rss_&]:mr-0 [.rss_&>button]:h-[34px] [.rss_&>button]:px-[10px] max-440:[.rss_&]:gap-0"
-          role="group"
-          aria-label="Pricing"
-        >
-          {['all', ...prices].map((p) =>
-            c.topic ? (
-              <SiteLink
-                key={p}
-                href={
-                  topicBase +
-                  (p === 'all' ? '' : '/' + p) +
-                  (topicParams.size ? '?' + topicParams.toString() : '')
-                }
-                aria-current={price === p ? 'page' : undefined}
-              >
-                {label(p)}
-              </SiteLink>
-            ) : (
-              <button
-                type="button"
-                key={p}
-                aria-pressed={price === p}
-                onClick={() => {
-                  update({ price: p })
-                }}
-              >
-                {label(p)}
-              </button>
-            )
-          )}
-        </div>
-        <BrowsingSwitches infinite={infinite} setInfinite={setInfinite} />
-        <SortMenu
-          sort={sort}
-          onChange={(v) => {
-            update({ sort: v })
-          }}
-        />
-        <Toggle.Root
-          className="views flex items-center rounded-[8px] [border:1px_solid_var(--slate-6)] [background:var(--slate-2)] text-(--soft)
+            @max-[340px]:[&>*]:px-[5px]"
+              role="group"
+              aria-label="Pricing"
+            >
+              {['all', ...prices].map((p) =>
+                c.topic ? (
+                  <SiteLink
+                    key={p}
+                    href={
+                      topicBase +
+                      (p === 'all' ? '' : '/' + p) +
+                      (topicParams.size ? '?' + topicParams.toString() : '')
+                    }
+                    aria-current={price === p ? 'page' : undefined}
+                  >
+                    {label(p)}
+                  </SiteLink>
+                ) : (
+                  <button
+                    type="button"
+                    key={p}
+                    aria-pressed={price === p}
+                    onClick={() => {
+                      update({ price: p })
+                    }}
+                  >
+                    {label(p)}
+                  </button>
+                )
+              )}
+            </div>
+            <SortMenu
+              sort={sort}
+              onChange={(v) => {
+                update({ sort: v })
+              }}
+            />
+            <Toggle.Root
+              className="views flex items-center rounded-[8px] [border:1px_solid_var(--slate-6)] [background:var(--slate-2)] text-(--soft)
             text-[13px] font-medium p-[3px] gap-[2px] [&_button:hover]:[background:var(--slate-3)]
             [&_button:hover]:text-(--slate-12) [&_button]:h-[28px] [&_button]:w-[32px] [&_button]:rounded-[5px]
             [&_button[data-state=on]]:[background:var(--slate-5)] [&_button[data-state=on]]:text-(--slate-12)
             max-440:[&_button]:w-[27px] max-440:gap-0 max-440:p-[2px]"
-          type="single"
-          aria-label="Display"
-          value={view}
-          onValueChange={(v) => {
-            if (v === 'grid' || v === 'list') setView(v)
-          }}
-        >
-          <Toggle.Item value="grid" aria-label="Grid view">
-            <LayoutGrid />
-          </Toggle.Item>
-          <Toggle.Item value="list" aria-label="List view">
-            <List />
-          </Toggle.Item>
-        </Toggle.Root>
-      </div>
-      {!restored && (
-        <noscript>
-          <div className={`empty ${emptyClasses}`}>
-            <h2>No saved resources yet</h2>
-            <p>Enable JavaScript to view resources saved in this browser.</p>
-            <SiteLink href="/">Browse all resources</SiteLink>
+              type="single"
+              aria-label="Display"
+              value={view}
+              onValueChange={(v) => {
+                if (v === 'grid' || v === 'list') setView(v)
+              }}
+            >
+              <Toggle.Item value="grid" aria-label="Grid view">
+                <LayoutGrid />
+              </Toggle.Item>
+              <Toggle.Item value="list" aria-label="List view">
+                <List />
+              </Toggle.Item>
+            </Toggle.Root>
           </div>
+          <BrowsingSwitches infinite={infinite} setInfinite={setInfinite} />
+        </div>
+      )}
+      {snapshot && !fresh && (
+        <p role="status">
+          Saved {new Date(snapshot.at).toLocaleDateString()} ·{' '}
+          {waiting ? 'Checking availability…' : 'No longer listed. Your bookmark is still saved.'}
+        </p>
+      )}
+      {c.base === '/' && (
+        <noscript>
+          <p>Enable JavaScript to filter by resources saved in this browser.</p>
         </noscript>
       )}
       {waiting ? (
         failed ? (
           <div className={`empty ${emptyClasses}`} role="alert">
             <p>Couldn’t load resources.</p>
+            {snapshot && (
+              <p>
+                Last saved {new Date(snapshot.at).toLocaleDateString()} ·{' '}
+                <SiteLink href={'/resource/' + snapshot.row.slug}>{snapshot.row.name}</SiteLink> ·
+                Price unconfirmed
+              </p>
+            )}
+            {searchPage && (
+              <details>
+                <summary>Previous results for {searchPage.description}</summary>
+                {searchPage.data.rows.map((row) => (
+                  <p key={row.url}>
+                    <SiteLink href={'/resource/' + row.slug}>{row.name}</SiteLink>
+                  </p>
+                ))}
+              </details>
+            )}
             <button type="button" onClick={() => setAttempt(attempt + 1)}>
               Retry
             </button>
           </div>
         ) : (
-          <div className={restored ? undefined : 'js-skeleton [@media(scripting:_none)]:hidden'}>
-            <ResultsSkeleton view={view} />
-          </div>
+          <ResultsSkeleton view={view} />
         )
       ) : continuous ? (
         <>
@@ -584,7 +702,7 @@ export default function Archive({
       ) : results.length ? (
         <ul
           className={`${resultsClasses} ${view === 'grid' ? gridViewClasses : 'list'}`}
-          aria-busy={remote && !quick}
+          aria-busy={version === undefined || (remote && !quick)}
         >
           <SourceStacks
             rows={results}
@@ -601,17 +719,35 @@ export default function Archive({
         </ul>
       ) : (
         <div className={`empty ${emptyClasses}`}>
-          {c.saved && !saved.length ? (
+          {savedOnly && !saved.length ? (
             <>
-              <Bookmark />
+              <span className="inline-grid place-items-center size-14 rounded-2xl bg-(--mint-3) text-(--accent) [&_svg]:size-6">
+                <Bookmark aria-hidden="true" />
+              </span>
               <h2>No saved resources yet</h2>
-              <p>Use the bookmark on a resource to save it in this browser.</p>
-              <SiteLink href="/">Browse all resources</SiteLink>
+              <p className="text-(--soft)">
+                Select the bookmark on a resource to keep it in this browser.
+              </p>
+              <button
+                type="button"
+                className="gap-1"
+                onClick={() => update({ ...defaults, current: 1 })}
+              >
+                Browse all resources <ArrowRight aria-hidden="true" />
+              </button>
             </>
           ) : (
             <>
               <Search />
               <h2>No matching resources</h2>
+              {term.includes(' ') && (
+                <Recovery
+                  term={term}
+                  requestKey={key}
+                  saved={savedUrls}
+                  change={(query) => update({ query })}
+                />
+              )}
               {suggestion ? (
                 <p>
                   Did you mean{' '}
@@ -656,6 +792,7 @@ export default function Archive({
           page={active}
           count={count}
           local={local || !!version}
+          grouped={grouped}
           canJump={mounted}
           onChange={(n) => {
             if (n === current) return
@@ -665,5 +802,58 @@ export default function Archive({
         />
       )}
     </Shell>
+  )
+}
+
+function Recovery({
+  term,
+  requestKey,
+  saved,
+  change
+}: {
+  term: string
+  requestKey: string
+  saved?: string[]
+  change: (query: string) => void
+}) {
+  const words = term.split(/\s+/)
+  const shorter =
+    words.find((w) => /^(sql|go|rust|css|python|react|docker|java|javascript)$/i.test(w)) ??
+    words[0]
+  const [match, setMatch] = useState<{ key: string; count: number }>()
+  useEffect(() => {
+    if (saved || shorter === term) return
+    const controller = new AbortController()
+    const params = new URLSearchParams(requestKey)
+    params.set('q', shorter)
+    resourcePages(params.toString())(1, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted && data.total)
+          setMatch({ key: requestKey, count: data.total })
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [requestKey, shorter, saved, term])
+  return (
+    <div>
+      {match?.key === requestKey && (
+        <button type="button" onClick={() => change(shorter)}>
+          Try “{shorter}” · {match.count} results
+        </button>
+      )}
+      <p className="flex flex-wrap gap-2 justify-center">
+        {[...new Set(words)].map((word) => (
+          <button
+            key={word}
+            className="px-3 bg-(--slate-3) rounded-full"
+            type="button"
+            aria-label={'Remove ' + word}
+            onClick={() => change(words.filter((w) => w !== word).join(' '))}
+          >
+            {word} ×
+          </button>
+        ))}
+      </p>
+    </div>
   )
 }

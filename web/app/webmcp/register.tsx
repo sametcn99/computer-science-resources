@@ -3,6 +3,10 @@
 import { useEffect } from 'react'
 import type { definitions } from './schema'
 
+import { create } from 'zustand'
+export const useRegistration = create<{ status: 'pending' | 'unsupported' | 'failed' | 'ready' }>(
+  () => ({ status: 'pending' })
+)
 const endpoint = '/api/webmcp'
 
 type Definition = (typeof definitions)[number]
@@ -19,7 +23,10 @@ type Registry = {
 export function WebMcpTools() {
   useEffect(() => {
     const registry = (document as Document & { modelContext?: Registry }).modelContext
-    if (!registry) return
+    if (!registry) {
+      useRegistration.setState({ status: 'unsupported' })
+      return
+    }
     const registration = new AbortController()
     const { signal } = registration
     const ready = fetch(endpoint, { credentials: 'omit', signal })
@@ -42,7 +49,8 @@ export function WebMcpTools() {
                       body: JSON.stringify({ tool: tool.name, input }),
                       signal
                     })
-                    return await response.json()
+                    const data = await response.json()
+                    return response.ok ? data : { ...data, status: response.status }
                   } catch (error) {
                     if (signal?.aborted) throw error
                     return { error: 'CSBuddy could not load this result. Try again.' }
@@ -54,11 +62,18 @@ export function WebMcpTools() {
           )
         )
       })
+      .then(() => {
+        if (!signal.aborted) useRegistration.setState({ status: 'ready' })
+      })
       .catch((error: unknown) => {
+        if (!signal.aborted) useRegistration.setState({ status: 'failed' })
         if (!signal.aborted) console.warn('Could not register CSBuddy WebMCP tools', error)
       })
     registry.waitForToolsUntil?.(ready)
-    return () => registration.abort()
+    return () => {
+      registration.abort()
+      useRegistration.setState({ status: 'pending' })
+    }
   }, [])
   return null
 }

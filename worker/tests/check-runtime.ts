@@ -109,16 +109,28 @@ try {
   expect(() => reader.run('DELETE FROM feeds')).toThrow()
   reader.close()
   const before = current(writer)
-  writer.run(`
+  writer.run('UPDATE sources SET discovery=12345 WHERE feed IS NULL')
+  writer.run('DROP TABLE rss_discovery; PRAGMA user_version=2')
+  writer.close()
+  const migrated = openRuntime(base)
+  expect(schemaVersion(migrated)).toBe(3)
+  expect(
+    migrated.query('SELECT DISTINCT discovery FROM sources WHERE feed IS NULL').values()
+  ).toEqual([[1]])
+  expect(current(migrated)).toEqual(before)
+  migrated.close()
+  const legacyRanks = openRuntime(base)
+  legacyRanks.run(`
+    DROP TABLE rss_discovery;
     DROP TABLE catalog_rank_active;
     DROP TABLE catalog_rank_order;
     DROP TABLE catalog_rank_sets;
     DROP TABLE catalog_authority;
     PRAGMA user_version=1;
   `)
-  writer.close()
+  legacyRanks.close()
   const upgraded = openRuntime(base)
-  expect(schemaVersion(upgraded)).toBe(2)
+  expect(schemaVersion(upgraded)).toBe(3)
   expect(upgraded.query('SELECT count(*) n FROM catalog_rank_order').get()).toEqual({ n: 0 })
   expect(current(upgraded)).toEqual(before)
   expect(upgraded.query("SELECT count(*) n FROM terms WHERE terms MATCH 'New'").get()).toEqual({

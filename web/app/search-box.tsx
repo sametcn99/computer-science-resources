@@ -1,5 +1,6 @@
 'use client'
 
+import { Pins } from './pins'
 import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { ArrowRight, Search, X } from 'lucide-react'
 import { maxQuery } from '../../shared/search'
@@ -83,7 +84,6 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
       event.preventDefault()
       const q = String(new FormData(event.currentTarget).get('q') ?? '')
       if (archive) {
-        archive.onChange(q)
         request.respondWith(archive.matches(q))
       } else
         request.respondWith(
@@ -139,7 +139,9 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
         {...{ toolparamdescription: 'A keyword, topic, or platform name' }}
         aria-label={'Search ' + (archive?.title ?? 'all resources')}
         placeholder={
-          archive && archive.base !== '/' ? 'Search ' + archive.title + '…' : 'Search resources…'
+          archive && (archive.saved || archive.base !== '/')
+            ? 'Search ' + archive.title + '…'
+            : 'Search resources…'
         }
         {...(!archive
           ? {
@@ -184,6 +186,7 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
           }
         }}
       />
+      {open && !value && <Pins close={() => setOpen(false)} />}
       {value ? (
         <button
           type="button"

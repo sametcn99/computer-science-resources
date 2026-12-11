@@ -178,7 +178,7 @@ export const agentPaths = {
     get: operation(
       agents,
       'listBrowserTools',
-      'Inspect the six browser tool definitions',
+      'Inspect the eight browser tool definitions',
       array(ref('ToolDefinition'))
     ),
     post: {
@@ -240,7 +240,7 @@ export const agentPaths = {
     post: {
       ...operation(agents, 'callMcp', 'Call the stateless MCP search server', ref('RpcReply'), [], {
         description:
-          'Use a Streamable HTTP MCP client with Accept: application/json, text/event-stream. Initialize, list tools, then call search_resources with q. Browser requests must come from the configured site origin.',
+          'Use a Streamable HTTP MCP client with Accept: application/json, text/event-stream. Initialize, list tools, then call search_resources with q for Markdown or any WebMCP tool for JSON. Browser requests must come from the configured site origin.',
         errors: {
           ...rpcErrors,
           202: empty('Notification accepted.'),

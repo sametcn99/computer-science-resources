@@ -7,7 +7,7 @@ export function buildCatalog(
   path?: string,
   collections: Iterable<{
     page: number
-    collection: { base: string; rows: Entry[]; saved?: boolean }
+    collection: { base: string; rows: Entry[] }
   }> = pages.values(),
   labels = new Map(sections.map((s) => [s.id, s.name]))
 ) {
@@ -27,9 +27,9 @@ export function buildCatalog(
   db.transaction(() => {
     for (const {
       page,
-      collection: { base, rows, saved }
+      collection: { base, rows }
     } of collections) {
-      if (page !== 1 || saved) continue
+      if (page !== 1) continue
       db.query('INSERT INTO collections VALUES(?,?)').run(base, rows.length)
       for (const [position, row] of rows.entries()) {
         if (!ids.has(row)) ids.set(row, ids.size + 1)

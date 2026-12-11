@@ -1,3 +1,5 @@
+import { publisherCount, searchFeed } from './query'
+import type { Post } from '../../../shared/rss/posts'
 import { all, categories, sections } from '../catalog'
 import { metadataFor, schemaPage } from '../seo'
 import { siteName } from '../shared'
@@ -13,6 +15,18 @@ export const metadata = metadataFor({ path: '/rss', canonical: '/rss', title, de
 export default async function Page() {
   await connection()
   const { initial, updated, count, version } = await current()
+  const sourceCount = publisherCount(version)
+  const grouped =
+    process.env.CSBUDDY_RSS_SEED === '0'
+      ? undefined
+      : searchFeed(new URLSearchParams({ version, stack: '1' }))
+  const first: { rows: Post[]; next: number | null } | undefined = grouped?.ok
+    ? await grouped.json()
+    : undefined
+  const seed =
+    first && first.rows.length <= 96 && initial.every((post, i) => post.url === first.rows[i]?.url)
+      ? { extra: first.rows.slice(initial.length), next: first.next }
+      : undefined
   const schema = {
     ...schemaPage('/rss', '/rss', title, description, [
       { name: 'All resources', path: '/' },
@@ -38,6 +52,8 @@ export default async function Page() {
       />
       <Reader
         initial={initial}
+        seed={seed}
+        sourceCount={sourceCount}
         version={version}
         updated={updated}
         topics={topics}

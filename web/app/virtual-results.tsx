@@ -28,6 +28,11 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
     backwards.current = false
     pendingFocus.current = position
   }
+  useLayoutEffect(() => {
+    const target = history.state?.returnCard
+    if (!target || target.path !== location.href) return
+    if (target.expanded?.length) setOpenStarts(new Set<number>(target.expanded))
+  }, [])
   const [pages, setPages] = useState(() => new Map([[offset / pageSize, rows]]))
   const [runs, setRuns] = useState<[number, number][]>()
   const [failed, setFailed] = useState(false)
@@ -168,6 +173,7 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
       <div
         className={`virtual-results [&.list]:gap-[9px] relative [overflow-anchor:none] [&>ul]:absolute [&>ul]:inset-[0_0_auto]
           ${view === 'grid' ? gridViewClasses : 'list'}`}
+        data-expanded={[...openStarts].join(',')}
         ref={container}
         role="list"
         aria-label="Resources"

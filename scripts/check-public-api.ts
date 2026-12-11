@@ -109,3 +109,76 @@ console.log(
     ids.size +
     ' documented operations, JSON response contracts, catalog and RSS navigation, CORS and error responses.'
 )
+
+const facets = await read('/api/v1/rss/facets')
+expect(facets.topics).toEqual(topics.topics)
+expect(facets.sources.length).toBe(sources.total)
+await read('/api/v1/rss/facets', '/api/v1/rss/facets?version=expired-test', 409)
+for (const path of ['/api/v1/categories', '/api/v1/rss/facets', '/api/v1/rss/topics']) {
+  const first = await fetch(new URL(path, base))
+  const etag = first.headers.get('etag')
+  expect(etag).toBeTruthy()
+  expect((await fetch(new URL(path, base), { headers: { 'If-None-Match': etag! } })).status).toBe(
+    304
+  )
+}
+const expanded = await read('/api/v1/resources/{slug}', path + '?include=related,preview')
+expect(expanded.related.slice(0, 2)).toEqual(related.resources)
+expect(expanded).toHaveProperty('preview')
+const batchUrl = new URL('/api/v1/resources/batch', base)
+const pre = await fetch(batchUrl, {
+  method: 'OPTIONS',
+  headers: { Origin: externalOrigin, 'Access-Control-Request-Method': 'POST' }
+})
+expect(pre.headers.get('access-control-allow-methods')).toContain('POST')
+for (const [slugs, status] of [
+  [[detail.slug, 'not-found', detail.slug], 200],
+  [[], 400],
+  [Array(7).fill(detail.slug), 400],
+  [['x'.repeat(8200)], 413]
+] as const) {
+  const result = await fetch(batchUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: externalOrigin },
+    body: JSON.stringify({ slugs })
+  })
+  expect(result.status).toBe(status)
+  expect(result.headers.get('access-control-allow-origin')).toBe('*')
+  const data = await result.json()
+  const schema =
+    spec.paths['/api/v1/resources/batch'].post.responses[status].content['application/json'].schema
+  expect(ajv.compile({ components: spec.components, ...schema })(data)).toBeTrue()
+  if (status === 200)
+    expect(data.results).toEqual([
+      detail,
+      { slug: 'not-found', error: 'Resource not found.' },
+      detail
+    ])
+}
+for (const limit of [0, 25])
+  await read('/api/v1/rss/posts', '/api/v1/rss/posts?limit=' + limit, 400)
+const small = await read('/api/v1/rss/posts', '/api/v1/rss/posts?limit=5')
+expect(small.rows).toEqual(posts.rows.slice(0, 5))
+if (small.next) {
+  const next = await read(
+    '/api/v1/rss/posts',
+    '/api/v1/rss/posts?limit=5&version=' + small.version + '&after=' + small.next
+  )
+  expect(next.rows).toEqual(posts.rows.slice(5, 10))
+}
+
+if (posts.total <= 120 && posts.total > 5) {
+  const limited: string[] = []
+  for (let cursor: number | null = 0; cursor !== null; ) {
+    const response = await read(
+      '/api/v1/rss/posts',
+      '/api/v1/rss/posts?limit=5&version=' + posts.version + (cursor ? '&after=' + cursor : '')
+    )
+    expect(response.rows.length).toBeLessThanOrEqual(5)
+    limited.push(...response.rows.map((post: { url: string }) => post.url))
+    if (response.next !== null) expect(response.next).toBeGreaterThan(cursor)
+    cursor = response.next
+  }
+  expect(limited.length).toBe(posts.total)
+  expect(new Set(limited).size).toBe(posts.total)
+}

@@ -28,7 +28,10 @@ function StackMeta({
         [.rss_.results[data-view=compact]_&_svg]:size-[14px]"
     >
       <Layers />
-      {count} {noun}
+      {count} {noun}{' '}
+      <span aria-hidden="true" className="text-xs [.rss_.results[data-view=compact]_&]:hidden">
+        · {active + 1} of {count}
+      </span>
       {count <= 5 && (
         <span
           className="stack-dots inline-flex items-center gap-[4px] [&>span]:rounded-[999px] [&>span]:[background:var(--slate-8)]
@@ -72,9 +75,11 @@ function StackPreview<T extends { url: string }>({
   noun: string
 }) {
   const element = useRef<HTMLSpanElement>(null)
+  const animate = usePreferences((state) => state.animate)
   const [index, setIndex] = useState(0)
   // biome-ignore lint/correctness/useExhaustiveDependencies: Each new preview gets a fresh playback clock.
   useEffect(() => {
+    if (!animate) return
     const preview = element.current!
     const summary = preview.closest('summary')!
     const details = summary.parentElement as HTMLDetailsElement
@@ -91,10 +96,13 @@ function StackPreview<T extends { url: string }>({
     )
     playback.onfinish = () => setIndex((current) => (current + 1) % rows.length)
     let visible = false
+    let stopped = false
     function refresh() {
+      if (summary.matches(':focus-visible')) stopped = true
       if (playback.playState === 'finished') return
       if (
         visible &&
+        !stopped &&
         !document.hidden &&
         !motion.matches &&
         !details.open &&
@@ -123,7 +131,7 @@ function StackPreview<T extends { url: string }>({
       document.removeEventListener('visibilitychange', refresh)
       motion.removeEventListener('change', refresh)
     }
-  }, [rows.length, index])
+  }, [rows.length, index, animate])
   const active = index % rows.length
   const row = rows[active]
   return (
@@ -209,6 +217,10 @@ export function SourceStacks<T extends { url: string }>({
         >
           <details
             onToggle={({ currentTarget }) => {
+              if (currentTarget.dataset.restore) {
+                delete currentTarget.dataset.restore
+                return
+              }
               if (currentTarget.open && onExpand) {
                 onExpand((offset ?? 0) + groupStart + 1)
                 return

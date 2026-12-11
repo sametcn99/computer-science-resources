@@ -36,6 +36,7 @@
     {
       "name": "Spotify Engineering",
       "url": "https://engineering.atspotify.com/",
+      "feedUrl": "https://engineering.atspotify.com/feed",
       "description": "Read engineering articles on audio platforms, experimentation and infrastructure.",
       "summary": "The archive includes case studies on the services and tooling that support a streaming product, as well as analysis of experiments and data. It is useful for comparing how platform teams make trade-offs between latency, developer efficiency and operating cost.",
       "price": "free"
@@ -351,6 +352,7 @@
     {
       "name": "Hugging Face Blog",
       "url": "https://huggingface.co/blog",
+      "feedUrl": "https://huggingface.co/blog/feed.xml",
       "description": "Read technical posts on machine learning models, libraries, datasets and evaluation.",
       "summary": "The archive includes research explanations, implementation notes and examples contributed by Hugging Face and its community. Written posts can link to models or code so readers can compare a result with its implementation.",
       "price": "free"
@@ -2017,6 +2019,7 @@
     {
       "name": "DeepMind Blog",
       "url": "https://deepmind.google/blog/",
+      "feedUrl": "https://deepmind.google/blog/rss.xml",
       "description": "Written articles and engineering notes on algorithms and computational methods.",
       "summary": "DeepMind Blog publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2024,6 +2027,7 @@
     {
       "name": "Mistral AI News Engineering Blog",
       "url": "https://mistral.ai/news/",
+      "feedUrl": "https://mistral.ai/news/rss",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Mistral AI News Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2159,6 +2163,617 @@
       "url": "https://severalnines.com/blog",
       "description": "Written articles and engineering notes on database internals and data management.",
       "summary": "SeveralNines Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Ramp Builders Blog",
+      "url": "https://engineering.ramp.com/",
+      "description": "Read engineering articles on engineering financial software and developer infrastructure.",
+      "summary": "Read how teams deliver features that depend on reliable data. Look for the operational constraints behind the design of an internal platform.",
+      "price": "free"
+    },
+    {
+      "name": "Block Engineering",
+      "url": "https://engineering.block.xyz/blog/",
+      "description": "Explore how the team approaches payment systems and the infrastructure supporting them.",
+      "summary": "Follow engineering decisions about service boundaries and reliability. Check how failures in one component affect a larger transaction.",
+      "price": "free"
+    },
+    {
+      "name": "Intercom Engineering",
+      "url": "https://www.intercom.com/blog/category/engineering",
+      "description": "Read about building and operating customer messaging systems.",
+      "summary": "Read the engineering accounts behind messaging features. Compare the requirements of delivering a message with those of storing and searching its history.",
+      "price": "free"
+    },
+    {
+      "name": "Spotify Engineering – Data",
+      "url": "https://engineering.atspotify.com/category/data",
+      "description": "Study engineering decisions behind data pipelines and analytics infrastructure.",
+      "summary": "Study how teams collect, process and serve data for different workloads. Identify the guarantees a downstream consumer expects from a pipeline.",
+      "price": "free"
+    },
+    {
+      "name": "Cloudflare – Incident Reports",
+      "url": "https://blog.cloudflare.com/tag/post-mortem/",
+      "description": "Read engineering articles on network outages and service recovery.",
+      "summary": "Use the timelines to reconstruct the sequence of events behind an outage. Compare the immediate mitigation with the changes proposed to prevent recurrence.",
+      "price": "free"
+    },
+    {
+      "name": "Meta – Production Engineering",
+      "url": "https://engineering.fb.com/category/production-engineering/",
+      "description": "Explore how the team approaches reliability, capacity and production operations.",
+      "summary": "Look for case studies where a small change has a fleet-wide effect. Examine how engineers measured a rollout and detected regressions.",
+      "price": "free"
+    },
+    {
+      "name": "PagerDuty Engineering",
+      "url": "https://www.pagerduty.com/eng/",
+      "description": "Read about incident response and reliable service delivery.",
+      "summary": "Read how engineers handle operational work on a platform used during outages. Follow a failure from detection through recovery and review.",
+      "price": "free"
+    },
+    {
+      "name": "Mercari Engineering",
+      "url": "https://engineering.mercari.com/en/",
+      "description": "Study engineering decisions behind marketplace infrastructure, mobile applications and data processing.",
+      "summary": "Browse engineering reports from teams responsible for different parts of a marketplace. Compare the constraints of a user-facing change with a backend migration.",
+      "price": "free"
+    },
+    {
+      "name": "LY Corporation Tech Blog",
+      "url": "https://techblog.lycorp.co.jp/en/",
+      "description": "Read engineering articles on messaging, search and web infrastructure.",
+      "summary": "Find English-language articles about operating large consumer services. Compare the metrics used to assess frontend responsiveness and backend throughput.",
+      "price": "free"
+    },
+    {
+      "name": "Tailscale Blog",
+      "url": "https://tailscale.com/blog",
+      "description": "Explore how the team approaches network connectivity, NAT traversal and Go.",
+      "summary": "Follow the path of a packet between devices on different networks. Use the technical deep dives to understand why a direct connection sometimes needs a relay.",
+      "price": "free"
+    },
+    {
+      "name": "Signal Blog",
+      "url": "https://signal.org/blog/",
+      "description": "Read about private messaging and encrypted communication.",
+      "summary": "Explore how messaging features interact with privacy requirements. Look for the information a server needs to deliver a message and the data it can avoid retaining.",
+      "price": "free"
+    },
+    {
+      "name": "Matrix Blog",
+      "url": "https://matrix.org/blog/",
+      "description": "Study engineering decisions behind federation and decentralized messaging.",
+      "summary": "Read about changes to the protocol and server implementations. Trace how independent servers reconcile events when their views of a room diverge.",
+      "price": "free"
+    },
+    {
+      "name": "Zed Engineering Blog",
+      "url": "https://zed.dev/blog",
+      "description": "Read engineering articles on editor performance, collaboration and Rust.",
+      "summary": "Examine how a code editor renders text and handles simultaneous edits. Compare the latency constraints of local interaction with network synchronization.",
+      "price": "free"
+    },
+    {
+      "name": "Warp Engineering and Product Blog",
+      "url": "https://www.warp.dev/blog",
+      "description": "Explore how the team approaches terminal rendering and developer workflows.",
+      "summary": "Use the engineering posts to follow how commands, output and user input are represented. Compare implementation choices for interactive terminal sessions.",
+      "price": "free"
+    },
+    {
+      "name": "Cursor Blog",
+      "url": "https://cursor.com/blog",
+      "description": "Read about code search and AI-assisted software development.",
+      "summary": "Read accounts of indexing repositories and evaluating coding models. Look for how the system selects context from a codebase before suggesting a change.",
+      "price": "free"
+    },
+    {
+      "name": "Bun Blog",
+      "url": "https://bun.com/blog",
+      "description": "Study engineering decisions behind JavaScript runtime design, bundling and package management.",
+      "summary": "Read the release articles alongside their benchmarks. Inspect which part of installation, startup or execution a runtime change improves.",
+      "price": "free"
+    },
+    {
+      "name": "Vite Blog",
+      "url": "https://vite.dev/blog",
+      "description": "Read engineering articles on frontend build tools and development servers.",
+      "summary": "Trace how module handling and bundling evolve across releases. Check which changes affect the development loop and which affect production output.",
+      "price": "free"
+    },
+    {
+      "name": "The Vue Point",
+      "url": "https://blog.vuejs.org/",
+      "description": "Explore how the team approaches Vue reactivity and compiler development.",
+      "summary": "Read the technical explanations behind framework changes. Compare what the compiler can infer from a template with the work left for the runtime.",
+      "price": "free"
+    },
+    {
+      "name": "Nuxt Updates",
+      "url": "https://nuxt.com/updates",
+      "description": "Read about server rendering and full-stack Vue applications.",
+      "summary": "Follow examples of routing, data loading and deployment changes. Determine which parts of a page run on the server and which are deferred to a browser.",
+      "price": "free"
+    },
+    {
+      "name": "Biome Blog",
+      "url": "https://biomejs.dev/blog/",
+      "description": "Study engineering decisions behind JavaScript parsing, linting and formatting.",
+      "summary": "Explore how a toolchain processes source code and reports diagnostics. Compare the scope of a syntax check with rules that need information from other files.",
+      "price": "free"
+    },
+    {
+      "name": "Chromium Blog",
+      "url": "https://blog.google/chromium/",
+      "description": "Read engineering articles on browser architecture and the web platform.",
+      "summary": "Study changes to how browsers load, isolate and execute web content. Check how a change affects developers and people using existing sites.",
+      "price": "free"
+    },
+    {
+      "name": "WebKit – JavaScript Articles",
+      "url": "https://webkit.org/blog/category/javascript/",
+      "description": "Explore how the team approaches JavaScriptCore, JIT compilation and runtime optimization.",
+      "summary": "Follow the engine’s handling of a small JavaScript example. Compare specialized execution paths with the fallback used when assumptions stop holding.",
+      "price": "free"
+    },
+    {
+      "name": "V8 – JavaScript and WebAssembly Features",
+      "url": "https://v8.dev/features",
+      "description": "Read about new language features in the V8 engine.",
+      "summary": "Read focused examples of language additions and their implementation. Check the supported engine version before trying a feature in a browser or Node.js.",
+      "price": "free"
+    },
+    {
+      "name": "W3C Blog",
+      "url": "https://www.w3.org/blog/",
+      "description": "Study engineering decisions behind web standards and interoperability.",
+      "summary": "Read reports from groups developing web specifications. Follow how implementation feedback and compatibility tests shape a proposed feature.",
+      "price": "free"
+    },
+    {
+      "name": "Godot Engine – Development Blog",
+      "url": "https://godotengine.org/blog/",
+      "description": "Read engineering articles on open source game engine development.",
+      "summary": "Browse progress reports on rendering, physics and editor tooling. Look for examples where a compatibility requirement constrains an engine change.",
+      "price": "free"
+    },
+    {
+      "name": "QEMU Blog",
+      "url": "https://www.qemu.org/blog/",
+      "description": "Explore how the team approaches virtualization and hardware emulation.",
+      "summary": "Read how virtual devices and execution backends are implemented. Compare which operations run on the host and which must be emulated.",
+      "price": "free"
+    },
+    {
+      "name": "Bootlin – Embedded Linux Articles",
+      "url": "https://bootlin.com/",
+      "description": "Read about Linux drivers, board support and real-time behavior.",
+      "summary": "Follow kernel development examples on embedded hardware. Relate latency measurements to the scheduling and device behavior behind them.",
+      "price": "free"
+    },
+    {
+      "name": "OpenBSD Journal",
+      "url": "https://undeadly.org/",
+      "description": "Study engineering decisions behind OpenBSD kernel, networking and userland development.",
+      "summary": "Read developer accounts and hackathon reports. Track how a proposed system change moves from an experiment to a patch that other developers test.",
+      "price": "free"
+    },
+    {
+      "name": "Zig Development Logs",
+      "url": "https://ziglang.org/devlog/",
+      "description": "Read engineering articles on compiler implementation and the Zig toolchain.",
+      "summary": "Browse logs by year to follow the development of compiler backends. Compare the engineering work behind a change with its impact on compilation time.",
+      "price": "free"
+    },
+    {
+      "name": "TinyGo Blog",
+      "url": "https://tinygo.org/blog/",
+      "description": "Explore how the team approaches compiling Go for microcontrollers and WebAssembly.",
+      "summary": "Explore posts about constrained targets and hardware support. Check how memory limits and peripheral interfaces influence a program’s design.",
+      "price": "free"
+    },
+    {
+      "name": "Gleam News",
+      "url": "https://gleam.run/news/",
+      "description": "Read about language development for the Erlang and JavaScript runtimes.",
+      "summary": "Read release walkthroughs of type checking and code generation. Compare the generated behavior of a language feature on the two targets.",
+      "price": "free"
+    },
+    {
+      "name": "Crystal Language Blog",
+      "url": "https://crystal-lang.org/blog/",
+      "description": "Study engineering decisions behind static typing and native compilation in Crystal.",
+      "summary": "Examine compiler and standard library changes through the examples in release articles. Look for how type inference affects everyday code.",
+      "price": "free"
+    },
+    {
+      "name": "Inside Rust",
+      "url": "https://blog.rust-lang.org/inside-rust/",
+      "description": "Read engineering articles on Rust compiler, tooling and language team projects.",
+      "summary": "Use team reports and design updates to follow a proposal through implementation. Compare the compiler work with the testing needed before stabilization.",
+      "price": "free"
+    },
+    {
+      "name": "Racket Blog",
+      "url": "https://blog.racket-lang.org/",
+      "description": "Explore how the team approaches language-oriented programming and the Racket runtime.",
+      "summary": "Read explanations of compiler and library changes. Follow how developers use macros and language extensions to build new forms of notation.",
+      "price": "free"
+    },
+    {
+      "name": "The Julia Language Blog",
+      "url": "https://julialang.org/blog/",
+      "description": "Read about multiple dispatch and scientific computing.",
+      "summary": "Follow numerical examples and compiler improvements from the Julia community. Compare the high-level expression of a calculation with the code the runtime can specialize.",
+      "price": "free"
+    },
+    {
+      "name": "Haskell.org Blog",
+      "url": "https://blog.haskell.org/",
+      "description": "Study engineering decisions behind the Haskell toolchain and developer experience.",
+      "summary": "Browse articles on compiler tooling, packages and the language server. Follow how a change to a tool affects the feedback available while editing a program.",
+      "price": "free"
+    },
+    {
+      "name": "JetBrains – Kotlin Blog",
+      "url": "https://blog.jetbrains.com/kotlin/",
+      "description": "Read engineering articles on Kotlin language features and multiplatform development.",
+      "summary": "Work through code samples explaining language and compiler changes. Check what can be shared between targets and what still depends on a platform.",
+      "price": "free"
+    },
+    {
+      "name": "JetBrains – IntelliJ Platform Blog",
+      "url": "https://blog.jetbrains.com/platform/",
+      "description": "Explore how the team approaches IDE infrastructure and plugin development.",
+      "summary": "Explore how plugins participate in analysis and editing. Track the responsibilities of an extension when work moves off the user interface thread.",
+      "price": "free"
+    },
+    {
+      "name": "Saeloun – Ruby and Rails Engineering",
+      "url": "https://blog.saeloun.com/",
+      "description": "Read about Ruby and Rails implementation changes.",
+      "summary": "Read short comparisons of framework behavior across versions. Reproduce a query or migration example to see what changes for an existing application.",
+      "price": "free"
+    },
+    {
+      "name": "Fly.io – The Ruby Dispatch",
+      "url": "https://fly.io/ruby-dispatch/",
+      "description": "Study engineering decisions behind deploying and scaling Ruby applications.",
+      "summary": "Follow articles about running Rails on distributed infrastructure. Compare approaches to process management, storage and request routing.",
+      "price": "free"
+    },
+    {
+      "name": "Industrial Logic – Technical Articles",
+      "url": "https://www.industriallogic.com/blog/",
+      "description": "Read engineering articles on refactoring, test design and incremental software delivery.",
+      "summary": "Use examples from software teams to practice breaking a large change into smaller steps. Check where tests provide feedback during a refactoring.",
+      "price": "free"
+    },
+    {
+      "name": "ACM SIGPLAN Blog",
+      "url": "https://blog.sigplan.org/",
+      "description": "Explore how the team approaches programming languages, compilers and verification.",
+      "summary": "Read research explanations by language designers and compiler authors. Follow references from a high-level idea to the formal construction in a paper.",
+      "price": "free"
+    },
+    {
+      "name": "Berkeley Artificial Intelligence Research Blog",
+      "url": "https://bair.berkeley.edu/blog/",
+      "description": "Read about robotics, vision and learning algorithms.",
+      "summary": "Lab members explain methods from their papers with figures and experiments. Compare what a demonstration shows with the evidence in the linked research.",
+      "price": "free"
+    },
+    {
+      "name": "Machine Learning at Carnegie Mellon Blog",
+      "url": "https://blog.ml.cmu.edu/",
+      "description": "Study engineering decisions behind statistical learning and AI research.",
+      "summary": "Read accessible explanations of research projects and follow the links to technical papers. Check how an experiment distinguishes a new method from its baseline.",
+      "price": "free"
+    },
+    {
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/",
+      "feedUrl": "https://openai.com/news/rss.xml",
+      "description": "Follow OpenAI model releases, research findings, deployment reports and safety evaluations.",
+      "summary": "OpenAI News brings together model announcements, engineering articles and safety reports. Follow the links to system cards and technical papers to compare evaluation methods, benchmark results and limitations across model releases.",
+      "price": "free"
+    },
+    {
+      "name": "OpenAI Engineering",
+      "url": "https://openai.com/news/engineering/",
+      "feedUrl": "https://openai.com/news/engineering/rss.xml",
+      "description": "Read engineering articles on infrastructure and tools for AI applications.",
+      "summary": "Read case studies on scaling developer tools and reducing latency. Compare the bottleneck engineers measured with the changes they made to address it.",
+      "price": "free"
+    },
+    {
+      "name": "Together AI Blog",
+      "url": "https://www.together.ai/blog",
+      "description": "Explore how the team approaches distributed training and model inference.",
+      "summary": "Explore technical reports about serving and training models. Inspect how changes to precision, batching and hardware affect throughput.",
+      "price": "free"
+    },
+    {
+      "name": "Modal Blog",
+      "url": "https://modal.com/blog",
+      "description": "Read about cloud execution and GPU infrastructure.",
+      "summary": "Trace what happens between a remote function call and the start of a workload. Compare the costs of loading code, moving data and initializing a GPU.",
+      "price": "free"
+    },
+    {
+      "name": "LMSYS Org Blog",
+      "url": "https://www.lmsys.org/blog/",
+      "description": "Study engineering decisions behind language model serving and evaluation.",
+      "summary": "Read reports about comparing models and scheduling inference requests. Examine how prompt choice or traffic patterns affect the reported ranking or speed.",
+      "price": "free"
+    },
+    {
+      "name": "vLLM Blog",
+      "url": "https://vllm.ai/blog",
+      "description": "Read engineering articles on high-throughput inference for language models.",
+      "summary": "Study how inference engines schedule requests and reuse cached attention state. Compare latency and throughput across workloads before interpreting a benchmark.",
+      "price": "free"
+    },
+    {
+      "name": "MLflow Blog",
+      "url": "https://mlflow.org/blog",
+      "description": "Explore how the team approaches experiment tracking and model evaluation.",
+      "summary": "Follow examples of recording model runs and evaluating outputs. Identify which inputs and artifacts are needed to reproduce a comparison.",
+      "price": "free"
+    },
+    {
+      "name": "TensorFlow Blog",
+      "url": "https://blog.tensorflow.org/",
+      "description": "Read about model training and deployment across devices.",
+      "summary": "Read engineering walkthroughs of machine learning projects. Compare the execution constraints of training a model on a server and running it on a device.",
+      "price": "free"
+    },
+    {
+      "name": "Redis Blog",
+      "url": "https://redis.io/blog/",
+      "description": "Study engineering decisions behind in-memory data structures and distributed caching.",
+      "summary": "Find technical articles on memory use and data access. Compare how a chosen data structure affects latency and storage for a workload.",
+      "price": "free"
+    },
+    {
+      "name": "DuckDB Engineering Blog",
+      "url": "https://duckdb.org/news/",
+      "description": "Read engineering articles on analytical SQL and columnar query execution.",
+      "summary": "Explore query optimization and file format internals. Use the SQL examples to connect a change in a query plan to the amount of data read.",
+      "price": "free"
+    },
+    {
+      "name": "Tiger Data – Engineering",
+      "url": "https://www.tigerdata.com/blog/tag/engineering",
+      "description": "Explore how the team approaches time-series storage and PostgreSQL internals.",
+      "summary": "Read engineering explanations of compression and query execution. Compare the access patterns of recent measurements and historical aggregates.",
+      "price": "free"
+    },
+    {
+      "name": "DBOS Blog",
+      "url": "https://www.dbos.dev/blog",
+      "description": "Read about durable execution and database-backed workflows.",
+      "summary": "Follow the execution of a workflow across a failure. Identify which operations are recorded in a database and which may run again during recovery.",
+      "price": "free"
+    },
+    {
+      "name": "Polars Blog",
+      "url": "https://pola.rs/posts/",
+      "description": "Study engineering decisions behind DataFrame execution and query optimization.",
+      "summary": "Read about expression planning, streaming and memory use. Compare an eager computation with a plan that can push filters closer to the input.",
+      "price": "free"
+    },
+    {
+      "name": "Ibis Project Blog",
+      "url": "https://ibis-project.org/posts",
+      "description": "Read engineering articles on portable analytics with Python expressions.",
+      "summary": "Use the examples to see how one expression translates to different database backends. Check where computation happens and when data moves into Python.",
+      "price": "free"
+    },
+    {
+      "name": "Trino Blog",
+      "url": "https://trino.io/blog/",
+      "description": "Explore how the team approaches distributed SQL and federated query execution.",
+      "summary": "Study connector behavior and query planning. Follow what work is delegated to a source system and what must happen on Trino workers.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Hudi Blog",
+      "url": "https://hudi.apache.org/blog/",
+      "description": "Read about incremental data processing and table storage.",
+      "summary": "Read how updates and deletes are recorded in analytical tables. Compare the work done during ingestion with the cost of serving a later read.",
+      "price": "free"
+    },
+    {
+      "name": "Apache Doris Blog",
+      "url": "https://doris.apache.org/blog/",
+      "description": "Study engineering decisions behind analytical databases and columnar storage.",
+      "summary": "Browse implementation articles and workload studies. Connect data partitioning and indexing decisions to query latency and resource use.",
+      "price": "free"
+    },
+    {
+      "name": "StarRocks Blog",
+      "url": "https://www.starrocks.io/blog/",
+      "description": "Read engineering articles on real-time analytics and SQL optimization.",
+      "summary": "Follow accounts of analytical workloads and database migrations. Check how the shape and freshness of source data influence the query plan.",
+      "price": "free"
+    },
+    {
+      "name": "Citus Data Blog",
+      "url": "https://www.citusdata.com/blog/",
+      "description": "Explore how the team approaches distributed PostgreSQL and sharding.",
+      "summary": "Study examples of distributing tables across workers. Compare queries that stay on one shard with joins requiring data from several nodes.",
+      "price": "free"
+    },
+    {
+      "name": "pganalyze Blog",
+      "url": "https://pganalyze.com/blog",
+      "description": "Read about PostgreSQL performance and query planning.",
+      "summary": "Read investigations of real query plans. Identify an inaccurate estimate or an expensive scan and examine what the proposed change does to the plan.",
+      "price": "free"
+    },
+    {
+      "name": "Prisma Blog",
+      "url": "https://www.prisma.io/blog",
+      "description": "Study engineering decisions behind typed database access and ORM implementation.",
+      "summary": "Follow engineering posts on translating application queries into SQL. Compare the convenience of a generated client with the work performed by the database.",
+      "price": "free"
+    },
+    {
+      "name": "EDB – PostgreSQL Blog",
+      "url": "https://www.enterprisedb.com/blog",
+      "description": "Read engineering articles on PostgreSQL internals and operations.",
+      "summary": "Browse articles about database administration, performance and replication. Examine the workload and configuration behind each operational recommendation.",
+      "price": "free"
+    },
+    {
+      "name": "Crunchy Data – PostgreSQL Blog",
+      "url": "https://www.crunchydata.com/blog",
+      "description": "Explore how the team approaches SQL, PostGIS and PostgreSQL operations.",
+      "summary": "Use the runnable examples to explore queries and extensions. Compare how different SQL formulations process the same set of records.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft Agent Framework Blog",
+      "url": "https://devblogs.microsoft.com/agent-framework/",
+      "description": "Read about AI agent orchestration and workflow execution.",
+      "summary": "Follow examples of coordinating model calls with application code. Track how state passes between steps and where a workflow can pause.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft for Java Developers",
+      "url": "https://devblogs.microsoft.com/java/",
+      "description": "Study engineering decisions behind Java tooling, application development and JVM workloads.",
+      "summary": "Read engineering articles on Java runtimes and development environments. Compare the effect of a tooling change on building and running an application.",
+      "price": "free"
+    },
+    {
+      "name": "Microsoft for Go Developers",
+      "url": "https://devblogs.microsoft.com/go/",
+      "description": "Read engineering articles on Go runtime integration and developer tools.",
+      "summary": "Read technical posts from the Go team at Microsoft. Check how runtime, build and platform choices affect compiling and distributing a Go application.",
+      "price": "free"
+    },
+    {
+      "name": "Aspire Blog",
+      "url": "https://devblogs.microsoft.com/aspire/",
+      "description": "Explore how the team approaches composing and testing distributed applications.",
+      "summary": "Follow examples that connect several services in a development environment. Trace how configuration and telemetry move across process boundaries.",
+      "price": "free"
+    },
+    {
+      "name": "Azure SDK Blog",
+      "url": "https://devblogs.microsoft.com/azure-sdk/",
+      "description": "Read about client library design and cloud APIs.",
+      "summary": "Compare how SDKs in different languages expose similar services. Look for shared approaches to authentication, retries and long-running operations.",
+      "price": "free"
+    },
+    {
+      "name": "Azure VM Runtime Team Blog",
+      "url": "https://devblogs.microsoft.com/azure-vm-runtime/",
+      "description": "Study engineering decisions behind virtual machine runtimes and cloud infrastructure.",
+      "summary": "Read accounts of engineering work close to the virtual machine boundary. Examine how host and guest behavior influence compatibility and reliability.",
+      "price": "free"
+    },
+    {
+      "name": "Azure Cosmos DB Blog",
+      "url": "https://devblogs.microsoft.com/cosmosdb/",
+      "description": "Read engineering articles on distributed data modeling and partitioning.",
+      "summary": "Follow examples of choosing partition keys and indexing policies. Compare the request cost of accessing a single partition with a query spanning many partitions.",
+      "price": "free"
+    },
+    {
+      "name": "Azure DevOps Blog",
+      "url": "https://devblogs.microsoft.com/devops/",
+      "description": "Explore how the team approaches continuous integration and release pipelines.",
+      "summary": "Read technical walkthroughs of build and deployment workflows. Identify how a pipeline selects work, produces artifacts and reports failures.",
+      "price": "free"
+    },
+    {
+      "name": "OData Blog",
+      "url": "https://devblogs.microsoft.com/odata/",
+      "description": "Read about queryable HTTP services and data models.",
+      "summary": "Work through server and client examples. Trace how a filter or projection expressed in a URL translates into operations on application data.",
+      "price": "free"
+    },
+    {
+      "name": "Windows Command Line Blog",
+      "url": "https://devblogs.microsoft.com/commandline/",
+      "description": "Study engineering decisions behind Windows Terminal, console internals and WSL.",
+      "summary": "Follow explanations of terminal rendering and Linux integration. Compare what a shell writes with what the terminal displays.",
+      "price": "free"
+    },
+    {
+      "name": "#ifdef Windows",
+      "url": "https://devblogs.microsoft.com/ifdef-windows/",
+      "description": "Read engineering articles on Windows application development and native APIs.",
+      "summary": "Explore code examples from Windows platform engineers. Trace how a desktop application interacts with the operating system and its user interface services.",
+      "price": "free"
+    },
+    {
+      "name": "Windows MIDI and Music Development Blog",
+      "url": "https://devblogs.microsoft.com/windows-music-dev/",
+      "description": "Explore how the team approaches MIDI services and low-latency music software.",
+      "summary": "Read about the route a musical event takes between software and a device. Look for the timing and compatibility constraints of each interface.",
+      "price": "free"
+    },
+    {
+      "name": "React Native for Windows Blog",
+      "url": "https://devblogs.microsoft.com/react-native/",
+      "description": "Read about cross-platform React Native applications.",
+      "summary": "Follow articles about native components and rendering on Windows. Identify which parts of an application can share JavaScript and which require platform code.",
+      "price": "free"
+    },
+    {
+      "name": "Performance and Diagnostics Blog",
+      "url": "https://devblogs.microsoft.com/performance-diagnostics/",
+      "description": "Study engineering decisions behind profiling and debugging applications.",
+      "summary": "Read examples of investigating memory use and execution time. Connect the evidence shown in a diagnostic view with the code responsible for a slowdown.",
+      "price": "free"
+    },
+    {
+      "name": "PIX on Windows Blog",
+      "url": "https://devblogs.microsoft.com/pix/",
+      "description": "Read engineering articles on GPU profiling and Direct3D frame debugging.",
+      "summary": "Follow examples of inspecting a frame capture and timing GPU work. Look for bottlenecks caused by resource use or synchronization between commands.",
+      "price": "free"
+    },
+    {
+      "name": "Google Testing Blog",
+      "url": "https://testing.googleblog.com/",
+      "description": "Explore how the team approaches test automation and software quality at Google.",
+      "summary": "Use the Testing on the Toilet posts to investigate a single testing habit. Compare short examples of tests that communicate intent with ones that are hard to maintain.",
+      "price": "free"
+    },
+    {
+      "name": "Agile Alliance – Experience Reports",
+      "url": "https://agilealliance.org/resources/experience-reports/",
+      "description": "Read about agile software delivery in practice.",
+      "summary": "Browse conference reports written by practitioners who changed how their teams work. Check the stated goals, organizational constraints and outcomes of each change.",
+      "price": "free"
+    },
+    {
+      "name": "Crisp – Software Development Blog",
+      "url": "https://blog.crisp.se/",
+      "description": "Study engineering decisions behind team collaboration, facilitation and agile development.",
+      "summary": "Read accounts of teams experimenting with planning and coordination. Compare how the authors adapt a practice to different organizations.",
+      "price": "free"
+    },
+    {
+      "name": "CocoaPods Blog",
+      "url": "https://blog.cocoapods.org/",
+      "description": "Read engineering articles on dependency management for Apple platforms.",
+      "summary": "Read historical engineering articles about distributing libraries and maintaining the package index. Trace how repository growth affected the design of the tooling.",
+      "price": "free"
+    },
+    {
+      "name": "ByteDance Seed – AI Infrastructure",
+      "url": "https://seed.bytedance.com/en/blog_list/ai-infra",
+      "description": "Study distributed model training and communication between GPUs.",
+      "summary": "Start with VeOmni and COMET to compare two kinds of engineering work. One addresses how to train models across modalities, while the other targets communication overhead in mixture-of-experts workloads.",
       "price": "free"
     }
   ]

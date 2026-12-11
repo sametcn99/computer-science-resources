@@ -22,6 +22,7 @@ import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
 import { ResultsSkeleton, Skeleton } from '../skeleton'
 import type { Post } from '../../../shared/rss/posts'
+import { focusAfterRemoval } from '../archive-position'
 import { useFeed } from './use-feed'
 import { maxQuery, normalize } from '../../../shared/search'
 import { usePreferences } from '../store'
@@ -63,6 +64,8 @@ function orderPosts(posts: Post[], oldest: boolean) {
 
 export default function Reader({
   initial,
+  seed,
+  sourceCount,
   updated: initialUpdated,
   version,
   topics,
@@ -71,6 +74,8 @@ export default function Reader({
   rssCount
 }: {
   initial: Post[]
+  seed?: { extra: Post[]; next: number | null }
+  sourceCount: number
   updated: string
   version: string
   topics: string[]
@@ -82,6 +87,8 @@ export default function Reader({
   const [filters, setFilters] = useState(defaults)
   const { tab, query, topics: selectedTopics, sources: selectedSources, oldest } = filters
   const stackPreference = usePreferences((state) => state.stacked)
+  const [needSources, setNeedSources] = useState(false)
+  const [paused, setPaused] = useState(false)
   const [mounted, setMounted] = useState(false)
   const stacked = mounted && stackPreference
   const [limit, setLimit] = useState(pageSize)
@@ -142,6 +149,8 @@ export default function Reader({
     tab === 'Unread' && read.length ? readSet : undefined,
     isSaved,
     stacked,
+    needSources || selectedSources.length > 0,
+    seed,
     infinite ? resetLimit : undefined
   )
   const updated = feed.latest.updated || initialUpdated
@@ -155,7 +164,7 @@ export default function Reader({
       ].sort((a, b) => a[1].localeCompare(b[1], 'en')),
     [saved, feed.facets]
   )
-  const active = feed.facets?.sources.length ?? 0
+  const active = feed.facets?.sources.length ?? sourceCount
   const local = useMemo(() => {
     if (!isSaved) return []
     const words = normalize(query).split(' ')
@@ -187,7 +196,14 @@ export default function Reader({
   }, [limit])
   useEffect(() => {
     const button = nextPage.current
-    if (!infinite || !canLoadMore || !button || typeof IntersectionObserver === 'undefined') return
+    if (
+      paused ||
+      !infinite ||
+      !canLoadMore ||
+      !button ||
+      typeof IntersectionObserver === 'undefined'
+    )
+      return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return
@@ -198,7 +214,7 @@ export default function Reader({
     )
     observer.observe(button)
     return () => observer.disconnect()
-  }, [infinite, canLoadMore, loadMore])
+  }, [paused, infinite, canLoadMore, loadMore])
   function apply(patch: Partial<Filters>, replace = false) {
     const next = { ...filters, ...patch }
     const params = filterParams(next)
@@ -212,7 +228,16 @@ export default function Reader({
     setFilters(next)
     setLimit(pageSize)
   }
-  const controls = { filters, topics, sources, apply }
+  const controls = {
+    sourcesReady: !!feed.facets,
+    sourceFailure: feed.error,
+    retrySources: feed.retry,
+    onSources: () => setNeedSources(true),
+    filters,
+    topics,
+    sources,
+    apply
+  }
   return (
     <Shell
       collection={{ base: '/rss' }}
@@ -301,83 +326,144 @@ export default function Reader({
             ' · Waiting for the first feed update'
           )}
         </p>
-        <div
-          className="toolbar flex items-center gap-[14px] m-[24px_0_21px] flex-wrap max-700:gap-[8px] max-700:m-[16px_0]
-            max-440:flex-wrap [@media(max-width:_1050px)_and_(min-width:_951px),(max-width:_760px)]:flex-wrap
-            [.rss_&]:flex-wrap [.rss_&]:gap-[8px_12px] [.rss_&]:m-[18px_0_16px]"
-        >
+        <div className="toolbar @container flex flex-wrap items-center gap-x-4 gap-y-2.5 mt-[18px] mb-4">
           <div
-            className="filters flex items-center gap-[5px] mr-auto [&>*:hover]:[background:var(--slate-3)] [&>*:hover]:text-(--slate-12)
-              [&>*]:h-[34px] [&>*]:p-[0_15px] [&>*]:rounded-[7px] [&>*]:text-[13px] [&>*]:font-[520] [&>*]:text-(--soft)
-              [&>[aria-pressed=true]]:[background:var(--slate-4)] [&>[aria-pressed=true]]:text-(--slate-12)
-              [&>[aria-pressed=true]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)] [&>[aria-current]]:[background:var(--slate-4)]
-              [&>[aria-current]]:text-(--slate-12) [&>[aria-current]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)]
-              max-700:gap-[2px] max-700:[&>*]:p-[0_10px] max-440:[&>*]:text-[12px] max-440:[&>*]:p-[0_7px]
-              max-359:w-full [@media(max-width:_1050px)_and_(min-width:_951px),(max-width:_760px)]:w-full [.rss_&]:gap-[2px]
-              [.rss_&]:w-auto [.rss_&]:mr-0 [.rss_&>button]:h-[34px] [.rss_&>button]:px-[10px] max-440:[.rss_&]:gap-0"
+            className="flex flex-auto flex-wrap items-center gap-x-3 gap-y-2 [&_.rss-agent-control]:ms-auto
+            @max-[600px]:[&_.rss-options]:order-last @max-[600px]:[&_.rss-options]:w-full
+            @max-[360px]:[&_.rss-control]:px-1.5"
           >
-            {tabs.map((label) => (
+            <div
+              className="filters flex items-center gap-0.5 [&>*:hover]:bg-(--slate-3) [&>*:hover]:text-(--slate-12)
+              [&>*]:h-[34px] [&>*]:px-2.5 [&>*]:rounded-[7px] [&>*]:text-[13px] [&>*]:font-[520] [&>*]:text-(--soft)
+              [&>[aria-pressed=true]]:bg-(--slate-4) [&>[aria-pressed=true]]:text-(--slate-12)
+              [&>[aria-pressed=true]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)]
+              max-440:gap-0 max-440:[&>*]:text-xs max-440:[&>*]:px-2"
+            >
+              {tabs.map((label) => (
+                <button
+                  type="button"
+                  key={label}
+                  aria-pressed={tab === label}
+                  onClick={() => apply({ tab: label })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <FeedControls
+              {...controls}
+              topics={[
+                ...new Set([
+                  ...topics,
+                  ...(feed.facets?.topics.map(({ name }) => name) ?? []),
+                  ...saved.map((post) => post.source.topic),
+                  ...selectedTopics
+                ])
+              ]}
+            />
+            <AgentCard area="rss" />
+          </div>
+          <div className="flex flex-auto flex-wrap items-center justify-between gap-2">
+            <BrowsingSwitches
+              infinite={infinite}
+              setInfinite={(value) => {
+                setPaused(false)
+                setInfinite(value)
+              }}
+            >
+              {infinite && (
+                <button
+                  type="button"
+                  className="text-xs text-(--accent) min-h-9"
+                  aria-label={paused ? 'Resume scrolling' : 'Stop after this batch'}
+                  title={paused ? 'Resume scrolling' : 'Stop after this batch'}
+                  aria-pressed={paused}
+                  onClick={() => setPaused(!paused)}
+                >
+                  <span className="@min-[640px]:@max-[800px]:hidden">
+                    {paused ? 'Resume scrolling' : 'Stop after this batch'}
+                  </span>
+                  <span className="hidden @min-[640px]:@max-[800px]:inline">
+                    {paused ? 'Resume' : 'Stop'}
+                  </span>
+                </button>
+              )}
+            </BrowsingSwitches>
+            <div className="rss-tools flex items-center gap-3 @max-[640px]:w-full @max-[640px]:justify-between">
               <button
                 type="button"
-                key={label}
-                aria-pressed={tab === label}
-                onClick={() => apply({ tab: label })}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <FeedControls {...controls} />
-          <BrowsingSwitches infinite={infinite} setInfinite={setInfinite} />
-          <AgentCard area="rss" />
-          <div className="rss-tools flex items-center gap-[9px] ms-auto max-440:ms-0">
-            <button
-              type="button"
-              className="rss-mark text-[13px] font-[550] gap-[6px] min-h-[34px] text-(--soft) whitespace-nowrap disabled:opacity-[0.6]
+                aria-label="Mark all as read"
+                title={'Mark all ' + matches + ' matching posts as read'}
+                className="rss-mark text-[13px] font-[550] gap-[6px] min-h-[34px] text-(--soft) whitespace-nowrap disabled:opacity-[0.6]
                 disabled:cursor-default [&:enabled:hover]:text-(--accent)"
-              disabled={
-                status !== 'ready' ||
-                feed.marking ||
-                !matches ||
-                (matches === filtered.length && filtered.every((p) => readSet.has(p.url)))
-              }
-              onClick={() =>
-                isSaved || matches === filtered.length
-                  ? mark(
-                      filtered.map((p) => p.url),
-                      true
-                    )
-                  : void feed.markAll(mark)
-              }
-            >
-              <CheckCheck />
-              Mark all as read
-            </button>
-            <Toggle.Root
-              className="views flex items-center rounded-[8px] [border:1px_solid_var(--slate-6)] [background:var(--slate-2)] text-(--soft)
+                disabled={
+                  status !== 'ready' ||
+                  feed.marking ||
+                  !matches ||
+                  (matches === filtered.length && filtered.every((p) => readSet.has(p.url)))
+                }
+                onClick={() =>
+                  isSaved || matches === filtered.length
+                    ? mark(
+                        filtered.map((p) => p.url),
+                        true,
+                        true
+                      )
+                    : void feed.markAll(mark)
+                }
+              >
+                <CheckCheck />
+                Mark all as read{' '}
+                <span
+                  aria-hidden="true"
+                  className={
+                    infinite
+                      ? 'text-xs max-440:hidden @min-[640px]:@max-[690px]:hidden'
+                      : 'text-xs max-440:hidden'
+                  }
+                >
+                  ({matches})
+                </span>
+              </button>
+              <Toggle.Root
+                className="views flex items-center rounded-[8px] [border:1px_solid_var(--slate-6)] [background:var(--slate-2)] text-(--soft)
                 text-[13px] font-medium p-[3px] gap-[2px] [&_button:hover]:[background:var(--slate-3)]
                 [&_button:hover]:text-(--slate-12) [&_button]:h-[28px] [&_button]:w-[32px] [&_button]:rounded-[5px]
                 [&_button[data-state=on]]:[background:var(--slate-5)] [&_button[data-state=on]]:text-(--slate-12)
                 max-440:[&_button]:w-[27px] max-440:gap-0 max-440:p-[2px]"
-              type="single"
-              aria-label="Display"
-              value={view}
-              onValueChange={(value) => {
-                if (value === 'grid' || value === 'list' || value === 'compact') setView(value)
-              }}
-            >
-              <Toggle.Item value="grid" aria-label="Grid view" title="Grid view">
-                <LayoutGrid aria-hidden="true" />
-              </Toggle.Item>
-              <Toggle.Item value="list" aria-label="List view" title="List view">
-                <List aria-hidden="true" />
-              </Toggle.Item>
-              <Toggle.Item value="compact" aria-label="Compact view" title="Compact view">
-                <AlignJustify aria-hidden="true" />
-              </Toggle.Item>
-            </Toggle.Root>
+                type="single"
+                aria-label="Display"
+                value={view}
+                onValueChange={(value) => {
+                  if (value === 'grid' || value === 'list' || value === 'compact') setView(value)
+                }}
+              >
+                <Toggle.Item value="grid" aria-label="Grid view" title="Grid view">
+                  <LayoutGrid aria-hidden="true" />
+                </Toggle.Item>
+                <Toggle.Item value="list" aria-label="List view" title="List view">
+                  <List aria-hidden="true" />
+                </Toggle.Item>
+                <Toggle.Item value="compact" aria-label="Compact view" title="Compact view">
+                  <AlignJustify aria-hidden="true" />
+                </Toggle.Item>
+              </Toggle.Root>
+            </div>
           </div>
         </div>
+        {feed.newer && (
+          <button
+            type="button"
+            className="mb-3 text-(--accent)"
+            onClick={() => {
+              resetLimit()
+              window.scrollTo(0, 0)
+              feed.refresh()
+            }}
+          >
+            New feed available · Refresh from the top
+          </button>
+        )}
         <ActiveFilters {...controls} />
         {status === 'loading' && tab !== 'Saved' && !waitingForFilter && (
           <span
@@ -460,7 +546,15 @@ export default function Reader({
                   >
                     <Mark row={source} />
                     <div>
-                      <strong>{source.name}</strong>
+                      <button
+                        type="button"
+                        className="relative z-1 min-w-0 max-w-full text-left hover:text-(--accent) min-h-6"
+                        title="Filter by this publisher"
+                        aria-label={'Only ' + source.name}
+                        onClick={() => apply({ sources: [source.url] })}
+                      >
+                        <strong>{source.name}</strong>
+                      </button>
                       {published && (
                         <>
                           <time
@@ -525,7 +619,10 @@ export default function Reader({
                         aria-label={'Save ' + title}
                         title={marked ? 'Remove from saved' : 'Save post'}
                         aria-pressed={marked}
-                        onClick={() => save(post)}
+                        onClick={(event) => {
+                          if (marked && isSaved) focusAfterRemoval(event.currentTarget)
+                          save(post)
+                        }}
                       >
                         <Bookmark />
                       </button>
@@ -534,7 +631,10 @@ export default function Reader({
                         className="rss-toggle [&:hover]:text-(--accent) relative mr-[-7px] size-[36px] [.rss_.results:not(.grid-view)_&]:m-0"
                         aria-label={action + ' — ' + title}
                         title={action}
-                        onClick={() => mark([url], !seen)}
+                        onClick={(event) => {
+                          if (tab === 'Unread' && !seen) focusAfterRemoval(event.currentTarget)
+                          mark([url], !seen, true)
+                        }}
                       >
                         {seen ? <MailOpen /> : <Mail />}
                       </button>
@@ -556,6 +656,15 @@ export default function Reader({
                     ? 'You’re all caught up'
                     : 'No posts yet'}
             </h2>
+            {since && (
+              <button
+                type="button"
+                className="text-(--accent) min-h-9"
+                onClick={() => apply({ days: '' })}
+              >
+                Search all dates
+              </button>
+            )}
             <button type="button" onClick={() => apply(defaults)}>
               Show all posts
             </button>

@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from 'react'
 import { brands } from '../../shared/brands'
-import type { Entry } from './shared'
+import { brandSpritePath, type Entry } from './shared'
 
 const brandClasses = 'flex-none size-[32px] max-700:[.list_&]:size-[23px]'
 
@@ -15,7 +15,7 @@ export function Mark({ row }: { row: Pick<Entry, 'name' | 'url'> }) {
   if (brands.has(brand))
     return (
       <svg aria-hidden="true" className={`brand ${brandClasses}`}>
-        <use href={'/brands.svg#' + brand} />
+        <use href={brandSpritePath + '#' + brand} />
       </svg>
     )
   const src = '/site-icon/' + host

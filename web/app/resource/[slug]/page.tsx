@@ -12,10 +12,10 @@ import { Shell, DetailActions, PriceBadge } from '../../library'
 import { SiteLink } from '../../navigation'
 
 type Props = { params: Promise<{ slug: string }> }
-export const dynamicParams = false
-export function generateStaticParams() {
-  return all.map(({ slug }) => ({ slug }))
-}
+// The worker database is mounted at runtime, after the image is built.
+export const dynamic = 'force-static'
+export const revalidate = 300
+
 async function resolve({ params }: Props) {
   const resource = resources.get((await params).slug)
   if (!resource) notFound()
@@ -117,7 +117,7 @@ export default async function Detail(props: Props) {
           <DetailActions row={row} />
         </div>
         <p>{summary}</p>
-        <SourcePreview key={row.slug} row={row} />
+        <SourcePreview row={row} />
         <nav
           className="topics flex items-center gap-[8px] flex-wrap mt-[18px] [&_a:hover]:[background:var(--slate-3)]
             [&_a:hover]:text-(--slate-12) [&_a[aria-current]]:[background:color-mix(in_srgb,var(--mint-9)_10%,transparent)]
@@ -151,6 +151,8 @@ export default async function Detail(props: Props) {
           </div>
           <Related
             key={row.slug}
+            topic={row.topic}
+            category={row.category}
             slug={row.slug}
             initial={related}
             sections={sections}
