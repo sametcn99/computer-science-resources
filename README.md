@@ -81,4 +81,4 @@ Support development through [GitHub Sponsors](https://github.com/sponsors/sametc
 
 ## License and attribution
 
-The CSBuddy application is distributed under the [GNU Affero General Public License v3.0 only](LICENSE). The [curated resource catalog](data/resources) and earlier application versions are available under the [Apache License 2.0](licenses/Apache-2.0.txt). Brand artwork comes from [Simple Icons](https://simpleicons.org/) (CC0). External learning materials, previews, icons and trademarks remain subject to their owners’ terms.
+CSBuddy, including its application code and [curated resource catalog](data/resources), is distributed under the [GNU Affero General Public License v3.0 only](LICENSE). Brand artwork comes from [Simple Icons](https://simpleicons.org/) (CC0). External learning materials, previews, icons and trademarks remain subject to their owners’ terms.
