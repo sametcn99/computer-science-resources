@@ -110,7 +110,7 @@ bun run check:site
 bun run check:agents
 ```
 
-The default test target is `http://127.0.0.1:3000`. To use another port, start with `bun run start -p 3217` and set `SITE_URL=http://127.0.0.1:3217` in the test terminal. The [site checks](../scripts/check-site.ts) cover canonical URLs, metadata, structured summaries, sitemap coverage, resource links and recommendations. The [agent checks](../scripts/check-agents.ts) cover discovery, Markdown and MCP.
+The default test target is `http://127.0.0.1:3000`. To use another port, start with `bun run start -p 3217` and set `SITE_URL=http://127.0.0.1:3217` in the test terminal. The [site checks](../scripts/check-site.ts) cover canonical URLs, metadata, structured summaries, sitemap coverage, resource links and recommendations. The [agent checks](../scripts/check-agents.ts) cover discovery, Markdown, A2A and MCP.
 
 For a local browser regression check, run `bun --bun x playwright install chromium` once, then `bun run check:scrolling` against the running server. It checks pagination without JavaScript, preference persistence, keyboard focus, history navigation, responsive layout and the number of cards in the DOM.
 

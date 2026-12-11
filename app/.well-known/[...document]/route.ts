@@ -1,3 +1,4 @@
+import { a2aCard } from '../../a2a/card'
 import { indexText, searchDescription, serverInfo } from '../../agent-content'
 import { origin, siteName } from '../../shared'
 
@@ -43,6 +44,7 @@ const documents = {
       }
     ]
   },
+  'agent-card.json': a2aCard,
   'mcp/server-card.json': {
     serverInfo,
     description: searchDescription,
@@ -89,7 +91,14 @@ export async function GET(
       : key === 'api-catalog'
         ? 'application/linkset+json'
         : 'application/json'
-  return new Response(typeof doc === 'string' ? doc : JSON.stringify(doc), {
-    headers: { 'Content-Type': type, 'Access-Control-Allow-Origin': '*' }
-  })
+  const body = typeof doc === 'string' ? doc : JSON.stringify(doc)
+  const headers: Record<string, string> = {
+    'Content-Type': type,
+    'Access-Control-Allow-Origin': '*'
+  }
+  if (key === 'agent-card.json') {
+    headers['Cache-Control'] = 'public, max-age=300'
+    headers.ETag = '"' + Bun.SHA256.hash(body, 'hex') + '"'
+  }
+  return new Response(body, { headers })
 }

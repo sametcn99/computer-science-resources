@@ -111,3 +111,61 @@ try {
   await client.close()
 }
 console.log(`Verified agent discovery, Markdown, ${urls.size} links, skill digests and MCP search.`)
+
+const a2aCardResponse = await get('/.well-known/agent-card.json', 'application/json')
+expect(a2aCardResponse.headers.get('cache-control')).toContain('max-age=')
+expect(a2aCardResponse.headers.get('etag')).toBeTruthy()
+const a2aCard = await a2aCardResponse.json()
+expect(a2aCard.name).toBe('CSBuddy Search')
+expect(a2aCard.version).toMatch(/^\d+\.\d+\.\d+$/)
+expect(a2aCard.description).toBeTruthy()
+expect(a2aCard.capabilities).toMatchObject({ streaming: false, pushNotifications: false })
+expect(a2aCard.skills[0]).toMatchObject({
+  id: 'search_resources',
+  name: expect.any(String),
+  description: expect.any(String)
+})
+const a2a = a2aCard.supportedInterfaces[0]
+expect(a2a.protocolBinding).toBe('JSONRPC')
+expect(a2a.protocolVersion).toBe('1.0')
+const a2aUrl = new URL(new URL(a2a.url).pathname, base)
+const message = { messageId: 'check-search', role: 'ROLE_USER', parts: [{ text: q }] }
+const rpc = { jsonrpc: '2.0', id: 'catalog-search', method: 'SendMessage', params: { message } }
+async function sendA2a(payload: unknown, version = a2a.protocolVersion) {
+  return fetch(a2aUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'A2A-Version': version },
+    body: JSON.stringify(payload)
+  })
+}
+const reply = await sendA2a(rpc)
+expect(reply.status).toBe(200)
+expect(await reply.json()).toMatchObject({
+  jsonrpc: '2.0',
+  id: rpc.id,
+  result: {
+    message: {
+      messageId: expect.any(String),
+      role: 'ROLE_AGENT',
+      parts: [{ text: results.trimEnd(), mediaType: 'text/markdown' }]
+    }
+  }
+})
+for (const [request, version, code] of [
+  [rpc, '0.3', -32009],
+  [{ ...rpc, method: 'SendStreamingMessage' }, '1.0', -32004],
+  [{ ...rpc, method: 'unknown' }, '1.0', -32601],
+  [{ ...rpc, params: { message: { ...message, parts: [{ text: '  ' }] } } }, '1.0', -32602],
+  [
+    { ...rpc, params: { message: { ...message, parts: [{ url: 'https://example.org/' }] } } },
+    '1.0',
+    -32005
+  ]
+] as const) {
+  expect(await (await sendA2a(request, version)).json()).toMatchObject({
+    id: rpc.id,
+    error: { code }
+  })
+}
+expect((await sendA2a({ ...rpc, padding: 'x'.repeat(8192) })).status).toBe(413)
+console.log('Verified A2A Agent Card, live catalog search, and protocol error responses.')

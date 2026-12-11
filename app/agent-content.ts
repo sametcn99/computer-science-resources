@@ -44,6 +44,7 @@ export function indexText() {
       `- [Search](${origin}/.well-known/search?q=sql): GET with a URL-encoded q parameter (1–${maxQuery} characters). Returns up to 20 results. Use the full list for exhaustive queries.`,
       `- [OpenAPI](${origin}/openapi.json)`,
       `- [MCP server card](${origin}/.well-known/mcp/server-card.json): POST to ${origin}/mcp via Streamable HTTP.`,
+      `- [A2A Agent Card](${origin}/.well-known/agent-card.json)`,
       `- [Contribution guide](${repo}/blob/main/CONTRIBUTING.md)`
     ].join('\n'),
     'Request any public collection with Accept: text/markdown. Search is read-only and requires no authentication.'

@@ -50,7 +50,7 @@ See the [Coolify deployment steps](docs/maintenance.md#deployment) to publish on
 | --- | --- |
 | [Contributing](CONTRIBUTING.md) | Add or correct a resource, topic or category on GitHub |
 | [Maintenance](docs/maintenance.md) | Next.js routes, SEO, previews, popularity rankings, checks and deployment |
-| [Agent access](docs/agent-access.md) | Markdown, catalog discovery, search, MCP and verification |
+| [Agent access](docs/agent-access.md) | Markdown, catalog discovery, search, A2A, MCP and verification |
 | [Accessibility](ACCESSIBILITY.md) | Keyboard use, reduced motion, testing and reporting barriers |
 | [Security](SECURITY.md) | Private reports about vulnerabilities and harmful destinations |
 | [Code of conduct](CODE_OF_CONDUCT.md) | Community standards and reporting |

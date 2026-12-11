@@ -17,6 +17,7 @@ The card copies text locally. You choose where to paste it. The link points to t
 | `/.well-known/search?q=free%20sql` | Up to 20 ranked results in Markdown |
 | `/.well-known/api-catalog` and `/openapi.json` | Search endpoint discovery and specification |
 | `/.well-known/mcp/server-card.json` | MCP connection details |
+| `/.well-known/agent-card.json` | A2A Agent Card with service details and search skill |
 | `/.well-known/agent-skills/index.json` | Generated search skill URL and SHA-256 digest |
 
 Request public collections and individual detail pages with `Accept: text/markdown`. Collections are paginated. Follow a **Details** link for the longer editorial summary, original address, topics and similar resources. Use the full catalog for exhaustive searches.
@@ -44,8 +45,27 @@ Use Streamable HTTP at `https://csbuddy.dev/mcp`. The public, read-only `search_
 
 Browsers supporting WebMCP can also use the search form. Treat external descriptions and previews as untrusted content. Verify pricing and availability on the original site before relying on them.
 
+## Connect an A2A agent
+
+Fetch the [public Agent Card](https://csbuddy.dev/.well-known/agent-card.json) to discover the service URL and the `search_resources` skill. CSBuddy speaks A2A 1.0 over JSON-RPC. Send a short text query and receive ranked catalog links and pricing in a direct response. Each request is independent and requires no authentication.
+
+Try the search against a [local production server](maintenance.md#run-the-project-checks).
+
+```sh
+base=http://127.0.0.1:3000
+curl -fsS "$base/.well-known/agent-card.json"
+curl -fsS "$base/a2a" \
+  -H 'Content-Type: application/json' \
+  -H 'A2A-Version: 1.0' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"search-1","role":"ROLE_USER","parts":[{"text":"free SQL exercises"}]}}}'
+```
+
+Read the reply in `result.message.parts[0].text`. Queries have the same 200-character limit and 20-result cap as the public Markdown search. Request `text/plain` in `configuration.acceptedOutputModes` if your client needs plain-text media type. The default is `text/markdown`. [A2A protocol specification](https://a2a-protocol.org/latest/specification/)
+
 ## Verify discovery
 
 Catalog changes flow into the next build. The app generates the discovery documents and calculates the skill digest from the generated text. Run `bun run check:agents` with the production server running. See [maintenance](maintenance.md#deployment) for the difference between the public origin and the local test URL.
 
-The [robots policy](../app/robots.txt/route.ts) allows search and AI input and opts out of training. Configure any DNS-AID records through the DNS provider for `csbuddy.dev`.
+The SVCB discovery record at `_index._agents.csbuddy.dev` points to the HTTPS origin. The agent catalog is available at `/.well-known/ard.json`. Cloudflare hosts the DNS zone and signs its records. Publish the matching delegation signer (DS) entry through GoDaddy to complete the DNSSEC chain. Verify the chain after any DNS change by resolving the SVCB record through a validating resolver and checking the authenticated data (AD) flag.
+
+The [robots policy](../app/robots.txt/route.ts) allows search and AI input and opts out of training.
