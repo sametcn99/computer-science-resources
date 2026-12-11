@@ -21,8 +21,10 @@ type Props = {
 export function VirtualResults({ ref, rows, total, load, offset, sections, view }: Props) {
   const stacked = usePreferences((state) => state.stacked)
   const pendingFocus = useRef<number | null>(null)
+  const backwards = useRef(false)
   function expandStack(position: number) {
     setOpenStarts((previous) => new Set(previous).add(position - 1))
+    backwards.current = false
     pendingFocus.current = position
   }
   const [pages, setPages] = useState(() => new Map([[offset / pageSize, rows]]))
@@ -71,9 +73,16 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
   })
   useLayoutEffect(() => {
     if (pendingFocus.current === null) return
-    container.current
-      ?.querySelector<HTMLAnchorElement>('.card[aria-posinset="' + pendingFocus.current + '"] a')
-      ?.focus({ preventScroll: true })
+    const cell = container.current?.querySelector(
+      '[aria-posinset="' +
+        pendingFocus.current +
+        '"], .source-stack[data-position="' +
+        pendingFocus.current +
+        '"]'
+    )
+    const controls = cell?.querySelectorAll<HTMLElement>('summary,a,button')
+    if (!controls?.length) return
+    controls[backwards.current ? controls.length - 1 : 0].focus({ preventScroll: true })
     pendingFocus.current = null
   })
   const items = virtual.getVirtualItems()
@@ -158,8 +167,38 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
         role="list"
         aria-label="Resources"
         style={{ height: virtual.getTotalSize() }}
+        onKeyDown={(event) => {
+          if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return
+          const target = event.target as HTMLElement
+          const cell = target.closest<HTMLElement>(
+            '.card[aria-posinset], .source-stack[data-position]'
+          )
+          if (!cell) return
+          const controls = cell.querySelectorAll('summary,a,button')
+          if (target !== controls[event.shiftKey ? 0 : controls.length - 1]) return
+          const start = Number(cell.ariaPosInSet ?? cell.dataset.position) - 1
+          const index = slots.findIndex((slot) => slot.start === start) + (event.shiftKey ? -1 : 1)
+          const next = slots[index]
+          if (!next) return
+          const pos = next.start + 1
+          if (
+            event.currentTarget.querySelector(
+              '[aria-posinset="' + pos + '"],.source-stack[data-position="' + pos + '"]'
+            )
+          )
+            return
+          // Keep focus on the current control until the adjacent measured row has loaded.
+          if (failed) return
+          event.preventDefault()
+          backwards.current = event.shiftKey
+          pendingFocus.current = pos
+          virtual.scrollToIndex(Math.floor(index / columns), { align: 'auto', behavior: 'instant' })
+        }}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(undefined)
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            pendingFocus.current = null
+            setFocused(undefined)
+          }
         }}
       >
         {items.map((item) => {

@@ -48,6 +48,8 @@ try {
         return Math.abs(distance - gap) < 1
       })
     })
+    // Geometry can settle while a newly requested window still contains loading placeholders.
+    await cards.first().waitFor({ state: 'attached' })
     const indices = await cards.evaluateAll((nodes) =>
       nodes.map((node) => Number(node.getAttribute('aria-posinset')))
     )
@@ -107,7 +109,11 @@ try {
   await staticPage.close()
 
   // Click the sticky agent trigger after scrolling, then check every way to dismiss its dialog.
-  const agentPage = await browser.newPage({ baseURL, viewport: { width: 1400, height: 800 } })
+  const agentPage = await browser.newPage({
+    baseURL,
+    viewport: { width: 1400, height: 800 },
+    reducedMotion: 'reduce'
+  })
   await agentPage.goto('/')
   const agent = agentPage.getByRole('button', { name: 'Ask your AI agent' })
   const dialog = agentPage.getByRole('dialog', { name: 'Ask your AI agent' })
@@ -235,9 +241,7 @@ try {
     ).toBe(initial[i])
     for (let j = 0; j < 3; j++) await page.keyboard.press('Tab')
   }
-  expect(await page.evaluate(() => document.activeElement?.closest('.card')?.ariaPosInSet)).toBe(
-    '25'
-  )
+  await page.waitForFunction(() => document.activeElement?.closest('.card')?.ariaPosInSet === '25')
   await deepScroll(20000)
   expect(await page.evaluate(() => document.activeElement?.closest('.card')?.ariaPosInSet)).toBe(
     '25'

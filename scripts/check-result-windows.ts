@@ -26,6 +26,34 @@ async function waitForVisibleRows(page: Page, selector: string) {
   }, selector)
 }
 
+async function delayedKeyboardPage() {
+  const p = await page()
+  await p.addInitScript(() =>
+    localStorage.setItem(
+      'cs-resources',
+      JSON.stringify({ version: 0, state: { stacked: false, infinite: true } })
+    )
+  )
+  const gate = Promise.withResolvers<void>()
+  await p.route('**/collection-search.json?**page=2', async (route) => {
+    await gate.promise
+    await route.continue()
+  })
+  await p.goto('/')
+  const card = p.locator('.virtual-results .card[aria-posinset="24"]')
+  const list = p.locator('.virtual-results')
+  await list.locator('.card').first().waitFor()
+  await list.evaluate((el) => scrollTo(0, scrollY + el.getBoundingClientRect().top + 1150))
+  await card.locator('.details a').focus()
+  await p.keyboard.press('Tab')
+  expect(await card.locator('.details a').evaluate((el) => el === document.activeElement)).toBe(
+    true
+  )
+  gate.resolve()
+  await p.waitForFunction(() => document.activeElement?.closest('.card')?.ariaPosInSet === '25')
+  await p.close()
+}
+
 async function filteredPagination() {
   const p = await page()
   await p.goto('/?q=python&sort=1')
@@ -303,6 +331,7 @@ try {
     )
   }
   await grouped.close()
+  await delayedKeyboardPage()
   await filteredPagination()
   await archiveWindows()
   await liveCursors()
