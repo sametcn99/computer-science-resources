@@ -1955,12 +1955,6 @@ footer nav svg {
   margin-top: 12px;
 }
 
-.stack-first-title {
-  font-weight: 650;
-}
-.stack-first-title:has(+ .stack-preview) {
-  display: none;
-}
 .stack-preview-copy {
   display: grid;
   gap: 6px;

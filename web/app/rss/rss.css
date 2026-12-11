@@ -227,12 +227,26 @@
   gap: 5px;
   margin: 0;
 }
-.rss .results[data-view='compact'] .stack-first-title {
+.rss .results[data-view='compact'] .stack-preview {
   grid-area: title;
-  line-height: 1.35;
+  min-width: 0;
+}
+.rss .results[data-view='compact'] .stack-preview-copy {
+  gap: 0;
+}
+.rss .results[data-view='compact'] .stack-preview-copy > * {
+  display: block;
+  height: auto;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rss .results[data-view='compact'] .stack-preview-copy > strong {
   font-weight: 620;
   letter-spacing: -0.35px;
-  overflow-wrap: anywhere;
+}
+.rss .results[data-view='compact'] .stack-preview-copy > span {
+  height: 1.4em;
+  font-size: 12px;
 }
 .rss .results[data-view='compact'] .stack-source {
   grid-area: source;

@@ -491,7 +491,6 @@ export default function Archive({
             label={resourceSource}
             title={entryTitle}
             description={(row) => row.description}
-            grid={view === 'grid'}
             noun="resources"
           >
             {(r) => (

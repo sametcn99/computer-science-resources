@@ -15,14 +15,14 @@ function StackMeta({
 }: {
   rows: { url: string }[]
   noun: string
-  active?: number
+  active: number
 }) {
   const count = rows.length
   return (
     <span className="stack-meta">
       <Layers />
       {count} {noun}
-      {active !== undefined && count <= 5 && (
+      {count <= 5 && (
         <span className="stack-dots" aria-hidden="true">
           {rows.map((row, position) => (
             <span key={row.url} data-active={active === position}>
@@ -121,7 +121,6 @@ export function SourceStacks<T extends { url: string }>({
   label,
   title,
   description,
-  grid,
   noun,
   children,
   offset,
@@ -134,7 +133,6 @@ export function SourceStacks<T extends { url: string }>({
   label: (row: T) => string
   title: (row: T) => string
   description: (row: T) => string
-  grid: boolean
   noun: string
   children: (row: T, index: number) => ReactNode
   sourceUrl?: (row: T) => string
@@ -189,12 +187,7 @@ export function SourceStacks<T extends { url: string }>({
                 {name}
                 <ChevronDown />
               </span>
-              <span className="stack-first-title">{title(first)}</span>
-              {grid ? (
-                <StackPreview rows={members} title={title} description={description} noun={noun} />
-              ) : (
-                <StackMeta rows={members} noun={noun} />
-              )}
+              <StackPreview rows={members} title={title} description={description} noun={noun} />
             </summary>
             <ul className="stack-members">{members.map((row, i) => children(row, start + i))}</ul>
           </details>

@@ -283,7 +283,6 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
                 label={resourceSource}
                 title={entryTitle}
                 description={(row) => row.description}
-                grid={view === 'grid'}
                 noun="resources"
                 offset={start}
                 expanded={expanded}

@@ -346,7 +346,6 @@ export default function Reader({
               label={(post) => post.source.name}
               title={(post) => post.title}
               description={(post) => post.summary}
-              grid={view === 'grid'}
               noun="posts"
             >
               {(post) => {
