@@ -1,4 +1,5 @@
 import { expect } from 'bun:test'
+import snapshot from '../data/tranco.json'
 import { all, pages } from '../web/app/catalog'
 import { pageSize, type Entry } from '../web/app/shared'
 import type { Post } from '../shared/rss/posts'
@@ -11,8 +12,13 @@ async function get(path: string, status = 200) {
 }
 const catalog = '/collection-search.json?'
 const feed = '/rss/search.json?'
+const ranks = new Map(Object.entries(snapshot.ranks))
 for (const [path, { collection, page }] of pages) {
   if (page !== 1 || collection.saved) continue
+  const order = collection.rows.map(
+    ({ url }) => ranks.get(new URL(url).hostname.replace(/^www\./, '')) ?? Infinity
+  )
+  expect(order, path).toEqual(order.toSorted((a, b) => a - b))
   const data = await get(catalog + new URLSearchParams({ collection: path, page: '2' }))
   const offset = collection.rows.length > pageSize ? pageSize : 0
   expect(data.total).toBe(collection.rows.length)

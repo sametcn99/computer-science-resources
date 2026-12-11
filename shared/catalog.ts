@@ -1,3 +1,4 @@
+import snapshot from '../data/tranco.json'
 import { readCatalog } from '../data/catalog'
 import { popularPicks, popularPicksByPrice } from './popular'
 import { pagePath, pageSize, prices, type Entry, type Price, type Section } from './resources'
@@ -108,9 +109,24 @@ const first = [
   'CodeChef'
 ]
 const order = new Map(first.map((name, i) => [name, i]))
-export const all = unique(categories.flatMap((c) => c.topics.flatMap((t) => t.rows))).sort(
+const editorial = unique(categories.flatMap((c) => c.topics.flatMap((t) => t.rows))).sort(
   (a, b) => (order.get(a.name) ?? first.length) - (order.get(b.name) ?? first.length)
 )
+// One order per published snapshot keeps static pages and virtual windows in agreement.
+const ranks = new Map(Object.entries(snapshot.ranks))
+const positions = new Map(
+  editorial.map(({ url }) => {
+    const rank = ranks.get(new URL(url).hostname.replace(/^www\./, ''))
+    const shuffle = rank === undefined ? Bun.SHA256.hash(snapshot.id + '\n' + url, 'hex') : ''
+    return [url, { rank: rank ?? Infinity, shuffle }] as const
+  })
+)
+function byTranco(a: Entry, b: Entry) {
+  const left = positions.get(a.url)!
+  const right = positions.get(b.url)!
+  return left.rank - right.rank || left.shuffle.localeCompare(right.shuffle, 'en')
+}
+export const all = editorial.toSorted(byTranco)
 export type Collection = {
   base: string
   searchTitle?: string
@@ -133,6 +149,7 @@ function add(collection: Collection) {
     if (!collection.topic)
       collection.picksByPrice = popularPicksByPrice(collection.rows, {}, global)
   }
+  collection.rows = collection.rows.toSorted(byTranco)
   const count = collection.saved ? 1 : Math.max(1, Math.ceil(collection.rows.length / pageSize))
   // A category with one topic exposes the same list at both legacy paths.
   const canonicalBase =
@@ -150,7 +167,7 @@ add({
   base: '/',
   title: 'All resources',
   description: `Explore ${all.length} computer science resources, including coding exercises, courses, labs, interview prep, technical articles and research papers.`,
-  rows: all
+  rows: editorial
 })
 add({
   base: '/saved',

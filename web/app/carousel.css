@@ -346,8 +346,29 @@
   background: #ffffff80;
 }
 .slide-dots [aria-current]::after {
+  display: none;
+}
+.pick-track {
+  width: 19px;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tint) 45%, transparent);
+}
+.pick-progress {
+  display: block;
+  height: 100%;
   background: var(--tint);
-  transform: scaleX(1);
+  transform-origin: left;
+  animation: pick-progress linear both;
+}
+@keyframes pick-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sponsor-card {

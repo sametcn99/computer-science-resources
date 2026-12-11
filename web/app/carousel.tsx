@@ -47,7 +47,8 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
   const refocus = useRef(false)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const multiple = picks.length > 1
-  const playing = running && !hover && multiple
+  const [visible, setVisible] = useState(true)
+  const playing = running && !hover && multiple && visible
   const current = picks[index]
   const domain = new URL(current.url).hostname.replace(/^www\./, '').split('.')[0]
   useEffect(() => {
@@ -58,14 +59,11 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
     return () => motion.removeEventListener('change', sync)
   }, [])
   useEffect(() => {
-    if (!playing) return
-    const id = window.setInterval(() => {
-      if (!document.hidden) {
-        setSlide(({ index }) => ({ index: (index + 1) % picks.length, direction: 1 }))
-      }
-    }, slideInterval)
-    return () => window.clearInterval(id)
-  }, [playing, picks.length])
+    const sync = () => setVisible(!document.hidden)
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    return () => document.removeEventListener('visibilitychange', sync)
+  }, [])
   useLayoutEffect(() => {
     const slide = slides.current?.children[index]
     const mark = emblem.current
@@ -204,7 +202,22 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
                 aria-label={'Show ' + row.name}
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => select(i)}
-              />
+              >
+                {i === index && (
+                  <span className="pick-track" aria-hidden="true">
+                    <span
+                      className="pick-progress"
+                      style={{
+                        animationDuration: slideInterval + 'ms',
+                        animationPlayState: playing ? 'running' : 'paused'
+                      }}
+                      onAnimationEnd={() =>
+                        setSlide({ index: (i + 1) % picks.length, direction: 1 })
+                      }
+                    />
+                  </span>
+                )}
+              </button>
             ))}
           </div>
           <button type="button" aria-label="Next resource" onClick={() => select(index + 1)}>

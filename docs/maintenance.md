@@ -202,3 +202,7 @@ Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun 
 ### Operations
 
 Use `docker compose logs worker` to check discovery, failures, unchanged responses and publication times. A heartbeat older than 15 minutes fails the worker health check. A healthy worker can have an old publication date when no posts changed. For a consistent volume backup, stop only the worker, snapshot the entire volume including SQLite side files, then restart the worker. Restore with both services stopped. Keep the volume across deployments. Removing the volume loses feed history. The worker will start fetching again from the known addresses.
+
+## Resource listing order
+
+Default browsing uses ascending Tranco host rank. Unlisted URLs follow in a reproducible shuffle seeded by the list ID so pagination stays consistent. To publish updated ranks, run `bun run refresh:ranks --snapshot` and commit `data/tranco.json` with the next build.

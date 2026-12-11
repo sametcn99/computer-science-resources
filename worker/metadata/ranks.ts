@@ -66,7 +66,22 @@ export async function refreshRanks(db: Database, signal?: AbortSignal) {
 if (import.meta.main) {
   const db = openRuntime()
   try {
-    await refreshRanks(db)
+    if (await refreshRanks(db)) {
+      if (Bun.argv.includes('--snapshot')) {
+        const { id } = db.query<{ id: string }, []>('SELECT id FROM tranco').get()!
+        const rows = db
+          .query<{ host: string; rank: number }, []>('SELECT host,rank FROM ranks ORDER BY rank')
+          .all()
+        await Bun.write(
+          'data/tranco.json',
+          JSON.stringify(
+            { id, ranks: Object.fromEntries(rows.map(({ host, rank }) => [host, rank])) },
+            null,
+            2
+          ) + '\n'
+        )
+      }
+    } else process.exitCode = 1
   } finally {
     db.close()
   }

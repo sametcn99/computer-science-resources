@@ -233,6 +233,28 @@ async function feedWindows() {
   await p.close()
 }
 try {
+  const carousel = await page()
+  await carousel.emulateMedia({ reducedMotion: 'no-preference' })
+  await carousel.goto('/')
+  const active = carousel.locator('.slide-dots [aria-current]')
+  const initial = await active.getAttribute('aria-label')
+  await carousel.waitForFunction(
+    () => Number(document.querySelector('.pick-progress')?.getAnimations()[0]?.currentTime) > 100
+  )
+  await active.hover()
+  await carousel.waitForFunction(
+    () => document.querySelector('.pick-progress')?.getAnimations()[0]?.playState === 'paused'
+  )
+  await carousel.mouse.move(0, 0)
+  await carousel.waitForFunction(
+    (label) =>
+      document.querySelector('.slide-dots [aria-current]')?.getAttribute('aria-label') !== label,
+    initial
+  )
+  await carousel.getByLabel('Previous resource').click()
+  expect(await active.getAttribute('aria-label')).toBe(initial)
+  await carousel.getByLabel('Play slideshow').waitFor()
+  await carousel.close()
   await filteredPagination()
   await archiveWindows()
   await liveCursors()
