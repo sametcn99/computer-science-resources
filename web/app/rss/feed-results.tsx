@@ -1,3 +1,4 @@
+import { gridViewClasses, resultsClasses } from '../result-classes'
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Post } from '../../../shared/rss/posts'
 import { pageSize } from '../shared'
@@ -78,12 +79,14 @@ export function FeedResults({ posts, view, sponsor, children }: Props) {
       </SourceStacks>
     )
   }
-  const className = view === 'grid' ? 'results grid' : 'results'
+  const className = view === 'grid' ? `${resultsClasses} ${gridViewClasses}` : resultsClasses
   return (
     // biome-ignore lint/a11y/useSemanticElements: One accessible list spans multiple measured presentation rows.
     <div
       ref={container}
-      className={'feed-results ' + (view === 'grid' ? 'grid' : '')}
+      className={`feed-results [&[data-windowed=true]]:relative [&[data-windowed=true]]:[overflow-anchor:none]
+        [&[data-view=list]]:gap-y-[9px] [&[data-view=compact]]:gap-y-[5px] [&[data-windowed=true]>ul]:absolute
+        [&[data-windowed=true]>ul]:inset-[0_0_auto] ${view === 'grid' ? gridViewClasses : ''}`}
       data-view={view}
       data-windowed={windowed}
       role="list"

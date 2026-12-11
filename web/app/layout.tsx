@@ -9,8 +9,7 @@ import '@radix-ui/colors/mint-dark.css'
 import '@radix-ui/colors/green-dark.css'
 import '@radix-ui/colors/amber-dark.css'
 import '@radix-ui/colors/violet-dark.css'
-import './style.css'
-import './skeleton.css'
+import '../.tailwind/csbuddy-tailwind.css'
 
 const inter = localFont({
   src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
@@ -37,7 +36,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         }
       : { url: UMAMI_SCRIPT_URL, siteId: UMAMI_WEBSITE_ID }
   return (
-    <html lang="en" className={`dark ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`box-border [--header-height:75px] [--side:258px] [--gap:clamp(24px,3vw,52px)] [--line:var(--slate-5)]
+        [--soft:var(--slate-11)] [--accent:var(--mint-9)] [background:var(--slate-1)] text-(--slate-12) scheme-dark
+        [font:14px/1.5_var(--inter),system-ui,sans-serif] scroll-pt-[90px] [:where(&)_*]:box-border [:where(&)_body]:m-0
+        [:where(&)_body]:p-0 [:where(&)_h1]:m-0 [:where(&)_h1]:p-0 [:where(&)_h1]:text-[29px] [:where(&)_h1]:leading-[1.28]
+        [:where(&)_h1]:tracking-[-1px] [:where(&)_h1]:font-[660] [:where(&)_h1]:[outline:none] [:where(&)_h2]:m-0
+        [:where(&)_h2]:p-0 [:where(&)_h3]:m-0 [:where(&)_h3]:p-0 [:where(&)_ul]:m-0 [:where(&)_ul]:p-0 [:where(&)_p]:m-0
+        [:where(&)_p]:p-0 [:where(&)_button]:[font:inherit] [:where(&)_button]:text-inherit [:where(&)_button]:[background:none]
+        [:where(&)_button]:[border:0] [:where(&)_button]:p-0 [:where(&)_button]:cursor-pointer
+        [:where(&)_button]:[text-decoration:none] [:where(&)_button]:touch-manipulation [:where(&)_button]:flex
+        [:where(&)_button]:items-center [:where(&)_button]:justify-center [:where(&)_input]:[font:inherit]
+        [:where(&)_input]:text-inherit [:where(&)_input]:[background:none] [:where(&)_input]:[border:0] [:where(&)_input]:p-0
+        [:where(&)_a]:[font:inherit] [:where(&)_a]:text-inherit [:where(&)_a]:cursor-pointer [:where(&)_a]:[text-decoration:none]
+        [:where(&)_a]:touch-manipulation [:where(&)_a]:flex [:where(&)_a]:items-center [:where(&)_svg]:flex-none
+        [:where(&)_svg]:stroke-[1.8] [:where(&)_svg]:size-[18px] [:where(&)_:focus-visible]:[outline:2px_solid_var(--accent)]
+        [:where(&)_:focus-visible]:outline-offset-[3px] max-1200:[--side:252px] max-1200:[--gap:24px]
+        max-700:[--gap:16px] max-700:scroll-pt-[130px] max-700:[:where(&)_h1]:text-[24px]
+        motion-reduce:[transition:none]! motion-reduce:[:where(&)_*]:[transition:none]! dark ${inter.variable}`}
+    >
       <body id="top">
         <WebMcpTools />
         <NavigationProvider>

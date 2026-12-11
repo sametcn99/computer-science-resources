@@ -71,7 +71,8 @@ web_modules/
 .cache
 .parcel-cache
 
-# Next.js build output
+# Next.js and Tailwind build output
+/web/.tailwind/
 .next
 out
 

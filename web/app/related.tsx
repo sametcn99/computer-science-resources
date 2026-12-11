@@ -1,4 +1,6 @@
 'use client'
+
+import { gridViewClasses, resultsClasses } from './result-classes'
 import { useState } from 'react'
 import { Card } from './library'
 import type { Entry, Section } from './shared'
@@ -32,7 +34,7 @@ export function Related({
   }
   return (
     <>
-      <ul className="results grid">
+      <ul className={`${resultsClasses} ${gridViewClasses}`}>
         {rows.map((row) => (
           <Card
             related
@@ -43,7 +45,12 @@ export function Related({
         ))}
       </ul>
       {more && (
-        <div className="pagination">
+        <div
+          className="pagination flex items-center justify-center gap-[6px] mt-[30px] [&>*:is(a,button):hover]:[background:var(--slate-3)]
+            [&>*:is(a,button):hover]:text-(--slate-12) [&_:is(a,button)]:justify-center [&_:is(a,button)]:min-w-[36px]
+            [&_:is(a,button)]:h-[36px] [&_:is(a,button)]:rounded-[7px] [&_[aria-current]]:[background:var(--slate-4)]
+            [&_[aria-current]]:text-(--accent) max-700:gap-[2px] max-700:[&_:is(a,button)]:min-w-[31px]"
+        >
           <button type="button" disabled={status === 'loading'} onClick={load}>
             {status === 'loading'
               ? 'Loading…'

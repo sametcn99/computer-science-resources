@@ -1,4 +1,6 @@
 'use client'
+
+import { gridViewClasses, resultsClasses } from './result-classes'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as Select from '@radix-ui/react-select'
 import * as Toggle from '@radix-ui/react-toggle-group'
@@ -39,6 +41,12 @@ import { rememberPosition } from './archive-position'
 import { getJson, resourcePages, type ResourcePage } from './load-resource-rows'
 import { SiteLink } from './navigation'
 import { ResultsSkeleton, Skeleton } from './skeleton'
+
+const srClasses =
+  'absolute p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [border:0] size-px'
+const emptyClasses = `text-center p-[80px_12px] [&_p]:m-[12px_0] [&_h2]:m-[12px_0] [&_a]:inline-flex [&_a]:text-(--accent)
+    [&_button]:text-(--accent) [&_button]:font-[550] [&_button]:text-[13px] [&_button]:min-h-[32px] [&_button]:inline-flex
+    [&_button:hover]:[text-decoration:underline] [&>:is(a,button)]:m-[0_10px]`
 const sorts = ['Default', 'Name A–Z', 'Name Z–A']
 type Props = {
   collection: Omit<Collection, 'rows'>
@@ -51,7 +59,13 @@ type Props = {
 function SortMenu({ sort, onChange }: { sort: string; onChange: (value: string) => void }) {
   return (
     <Select.Root value={sort} onValueChange={onChange}>
-      <Select.Trigger className="sort" aria-label={'Sort by ' + sort}>
+      <Select.Trigger
+        className="sort flex items-center rounded-[8px] [border:1px_solid_var(--slate-6)] [background:var(--slate-2)] text-(--soft)
+          text-[13px] font-medium gap-[9px] h-[36px] p-[0_11px] [&:hover]:[background:var(--slate-3)] [&:hover]:text-(--slate-12)
+          [&_svg]:size-[16px] [&_span]:flex max-700:w-[36px] max-700:p-0 max-700:[&_span]:hidden
+          max-440:size-[34px] max-359:ml-auto"
+        aria-label={'Sort by ' + sort}
+      >
         <ArrowDownWideNarrow />
         <Select.Value>{sort}</Select.Value>
         <Select.Icon>
@@ -59,7 +73,16 @@ function SortMenu({ sort, onChange }: { sort: string; onChange: (value: string) 
         </Select.Icon>
       </Select.Trigger>
       <Select.Portal>
-        <Select.Content position="popper" sideOffset={6} className="menu">
+        <Select.Content
+          position="popper"
+          sideOffset={6}
+          className="menu rounded-[8px] [border:1px_solid_var(--slate-6)] [background:var(--slate-2)] text-(--soft) text-[13px]
+            font-medium z-6 p-[4px] min-w-[145px] [box-shadow:0_8px_28px_#0006] [&_svg]:size-[16px]
+            [&_[role=option]]:cursor-pointer [&_[role=option]]:flex [&_[role=option]]:justify-between
+            [&_[role=option]]:items-center [&_[role=option]]:p-[9px] [&_[role=option]]:rounded-[5px]
+            [&_[data-highlighted]]:[outline:none] [&_[data-highlighted]]:text-(--slate-12)
+            [&_[data-highlighted]]:[background:var(--slate-4)]"
+        >
           <Select.Viewport>
             {sorts.map((value) => (
               <Select.Item key={value} value={value}>
@@ -111,7 +134,13 @@ function Pagination({
     else if (i === 2 || i === count - 1) items.push(<span key={i}>…</span>)
   }
   return (
-    <nav className="pagination" aria-label="Pages">
+    <nav
+      className="pagination flex items-center justify-center gap-[6px] mt-[30px] [&>*:is(a,button):hover]:[background:var(--slate-3)]
+        [&>*:is(a,button):hover]:text-(--slate-12) [&_:is(a,button)]:justify-center [&_:is(a,button)]:min-w-[36px]
+        [&_:is(a,button)]:h-[36px] [&_:is(a,button)]:rounded-[7px] [&_[aria-current]]:[background:var(--slate-4)]
+        [&_[aria-current]]:text-(--accent) max-700:gap-[2px] max-700:[&_:is(a,button)]:min-w-[31px]"
+      aria-label="Pages"
+    >
       {page > 1 && item(page - 1, 'Previous page', <ChevronLeft />)}
       {items}
       {page < count && item(page + 1, 'Next page', <ChevronRight />)}
@@ -323,7 +352,11 @@ export default function Archive({
     >
       {' '}
       {c.category && !term && (
-        <nav className="crumbs" aria-label="Breadcrumb">
+        <nav
+          className="crumbs flex items-center gap-[8px] flex-wrap mb-[15px] text-(--soft) text-[13px] [&_a:hover]:text-(--accent)
+            [&_svg]:size-[14px] [&_a]:gap-[8px] [&_span]:wrap-anywhere [&_span]:min-w-0"
+          aria-label="Breadcrumb"
+        >
           <SiteLink href="/">All resources</SiteLink>
           <ChevronRight />
           {c.topic && (
@@ -337,7 +370,10 @@ export default function Archive({
           <span>{c.title}</span>
         </nav>
       )}
-      <div className="heading">
+      <div
+        className="heading flex items-center gap-[13px] [.profile_&]:wrap-anywhere [.profile_&]:min-w-0 [.identity_&]:flex-wrap
+          [.identity_&]:gap-[8px_14px] [.rss_&>svg]:text-(--accent) [.rss_&>svg]:size-[25px] max-700:[.rss_&]:gap-[9px]"
+      >
         <h1 ref={main} tabIndex={-1}>
           {term ? (
             'Search results'
@@ -346,32 +382,44 @@ export default function Archive({
               {c.price && label(c.price) + ' '}
               {c.base === '/' ? (
                 <>
-                  All <span className="sr">computer science </span>resources
+                  All <span className={`sr ${srClasses}`}>computer science </span>resources
                 </>
               ) : (
                 c.title
               )}
-              {active > 1 && <span className="sr"> – Page {active}</span>}
+              {active > 1 && <span className={`sr ${srClasses}`}> – Page {active}</span>}
             </>
           )}
         </h1>
         {waiting ? (
           <Skeleton
-            className={restored ? 'skeleton-pill' : 'skeleton-pill js-skeleton'}
+            className={
+              restored
+                ? 'skeleton-pill block-[20px] rounded-[20px]'
+                : 'skeleton-pill js-skeleton block-[20px] rounded-[20px] [@media(scripting:_none)]:hidden'
+            }
             width={44}
           />
         ) : (
-          <span className="count" role="status">
+          <span
+            className="count [background:var(--slate-3)] rounded-[20px] text-(--soft) text-[13px] font-[550] p-[2px_10px]
+              [font-variant-numeric:tabular-nums] max-700:[.rss_.heading_&]:text-[12px]"
+            role="status"
+          >
             {resultCount}
-            <span className="sr"> results</span>
+            <span className={`sr ${srClasses}`}> results</span>
           </span>
         )}
       </div>
       {!term && c.category && !c.price && active === 1 && (
-        <p className="collection-intro">{c.description}</p>
+        <p className="collection-intro text-(--soft) max-w-[82ch] mt-[8px]">{c.description}</p>
       )}
       {term && (
-        <div className="search-context">
+        <div
+          className="search-context flex items-center gap-[8px] flex-wrap mt-[8px] text-(--soft) wrap-anywhere [&_a]:flex
+            [&_a]:items-center [&_a]:gap-[8px] [&_a]:text-(--accent) [&_a]:font-[550] [&_a]:text-[13px] [&_a]:min-h-[32px]
+            [&_strong]:text-(--slate-12) [&_strong]:font-medium [&_svg]:w-[16px] [&_a:hover]:[text-decoration:underline]"
+        >
           <span>
             {c.base === '/' ? 'All resources' : c.title} · <strong>“{term}”</strong>
           </span>
@@ -383,7 +431,17 @@ export default function Archive({
         </div>
       )}
       {!term && c.topics && !c.topic && (
-        <nav className="topics" aria-label="Topics">
+        <nav
+          className="topics flex items-center gap-[8px] flex-wrap mt-[18px] [&_a:hover]:[background:var(--slate-3)]
+            [&_a:hover]:text-(--slate-12) [&_a[aria-current]]:[background:color-mix(in_srgb,var(--mint-9)_10%,transparent)]
+            [&_a[aria-current]]:text-(--accent) [&_a]:h-[34px] [&_a]:p-[0_15px] [&_a]:rounded-[7px] [&_a]:text-[13px]
+            [&_a]:font-[520] [&_a]:text-(--soft) [&_a]:[border:1px_solid_var(--line)] [.profile_&_svg]:size-[15px]
+            [.profile_&]:mt-[22px] [.profile_&]:pt-[20px] [.profile_&]:[border-top:1px_solid_var(--line)]
+            [.profile_&_a]:gap-[8px] [.profile_&_a]:p-0 [.profile_&_a]:[border:0] [.profile_&_a]:h-auto
+            [.profile_&_a]:min-h-[28px] [.profile_&_a:hover]:text-(--accent) [.profile_&_a:hover]:[background:none]
+            max-800:[.profile_&]:pt-[12px] max-800:[.profile_&]:mt-[15px]"
+          aria-label="Topics"
+        >
           {c.topics.map((t) => (
             <SiteLink key={t.id} href={'/resources/' + c.category + '/' + t.id}>
               {t.name}
@@ -393,34 +451,87 @@ export default function Archive({
       )}
       {showHighlights && (
         <>
-          <SiteLink className="sponsor-card" href={resourcesSponsorPath}>
-            <span className="sponsor-copy">
-              <span className="sponsor-byline">
-                <span className="sponsor-mark">
+          <SiteLink
+            className="sponsor-card relative isolate grid grid-cols-[minmax(0,1fr)_auto] gap-[16px] mt-[22px] p-[17px_20px]
+              [border:1px_solid_#46375f] rounded-[13px] [background:linear-gradient(105deg,#191623_30%,#252039_100%)]
+              [&::before]:[content:''] [&::before]:absolute [&::before]:inset-0 [&::before]:z-[-1] [&::before]:rounded-[inherit]
+              [&::before]:[background:radial-gradient(ellipse_at_78%_45%,#9169c640,transparent_77%)] [&::before]:opacity-[0]
+              [&::before]:pointer-events-none [&:is(:hover,:focus-visible)]:border-[#9a7dc9]
+              [&:is(:hover,:focus-visible)::before]:opacity-[1] max-620:grid-cols-[minmax(0,1fr)] max-620:gap-[11px]
+              max-620:p-[13px_14px] motion-safe:[transition:border-color_200ms_ease]
+              motion-safe:[&::before]:[transition:opacity_230ms_ease-out]"
+            href={resourcesSponsorPath}
+          >
+            <span
+              className="sponsor-copy grid gap-[6px] min-w-0 [&_strong]:w-fit [&_strong]:text-[#fbf7ff]
+                [&_strong]:text-[clamp(17px,2.3vw,22px)] [&_strong]:font-[650] [&_strong]:tracking-[-0.45px]
+                [&_strong]:leading-[1.2]"
+            >
+              <span className="sponsor-byline flex flex-wrap items-center gap-[6px_8px] text-[#ede5fb] text-[12px] font-semibold">
+                <span
+                  className="sponsor-mark grid place-items-center flex-none [border:1px_solid_#685687] rounded-[6px] [background:#362a4d]
+                    text-[#e1ccff] size-[25px] [&_svg]:size-[15px]"
+                >
                   <Terminal aria-hidden="true" />
                 </span>
                 <span>{siteName} Labs</span>
-                <span className="sponsor-label">Sponsored preview</span>
+                <span className="sponsor-label p-[2px_7px] [border:1px_solid_#534667] rounded-[4px] text-[#cabbdf] text-[10.5px] font-[550]">
+                  Sponsored preview
+                </span>
               </span>
               <strong>Build a Redis clone from scratch</strong>
-              <span className="sponsor-description">
+              <span className="sponsor-description max-w-[50ch] text-[#c8bfd7] text-[14px] leading-[1.45]">
                 Put networking, protocol design, and persistence into practice in one project.
               </span>
             </span>
-            <span className="sponsor-art" aria-hidden="true">
-              <span className="sponsor-art-tile">
+            <span
+              className="sponsor-art absolute z-[-1] inset-[1px_clamp(135px,14vw,185px)_1px_auto] grid w-[min(31%,320px)]
+                place-items-center overflow-hidden pointer-events-none
+                [background:radial-gradient(ellipse_at_center,#9169c642,transparent_64%),radial-gradient(circle,#d7b6ff52_1px,transparent_1.3px)_center/13px_13px]
+                mask-[linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)] max-1050:hidden"
+              aria-hidden="true"
+            >
+              <span
+                className="sponsor-art-tile grid place-items-center -rotate-12 [border:1px_solid_#aa89d7] rounded-[16px]
+                  [background:linear-gradient(145deg,#5b467a,#282037)] text-[#e9d5ff]
+                  [box-shadow:inset_0_1px_#ffffff35,3px_4px_#302441,4px_5px_#745c95,7px_8px_#302441,8px_9px_#60497b,0_15px_24px_#130b24aa]
+                  size-[70px] [&_svg]:size-[38px] motion-safe:[transition:transform_300ms_cubic-bezier(0.16,1,0.3,1)]
+                  motion-safe:[.sponsor-card:is(:hover,:focus-visible)_&]:transform-[translateY(-3px)_rotate(8deg)_scale(1.09)]"
+              >
                 <Database />
               </span>
             </span>
-            <span className="sponsor-cta">
+            <span
+              className="sponsor-cta inline-flex items-center [justify-self:start] gap-[6px] p-[8px_11px] [border:1px_solid_#d9c3fb]
+                rounded-[7px] [background:#d9c3fb] text-[#26143c] text-[13px] font-[650]
+                [.sponsor-card:is(:hover,:focus-visible)_&]:[background:#ede0ff] [&_svg]:size-[15px]
+                motion-safe:[transition:background-color_180ms_ease] motion-safe:[&_svg]:[transition:transform_180ms_ease-out]
+                motion-safe:[.sponsor-card:is(:hover,:focus-visible)_&_svg]:transform-[translate(2px,-2px)]
+                motion-safe:[.sponsor-card:active_&_svg]:transform-[scale(0.9)]"
+            >
               Sponsor this spot <ArrowUpRight aria-hidden="true" />
             </span>
           </SiteLink>
           {!!picks?.length && <Carousel key={price} picks={picks} />}
         </>
       )}
-      <div className="toolbar">
-        <div className="filters" role="group" aria-label="Pricing">
+      <div
+        className="toolbar flex items-center gap-[14px] m-[24px_0_21px] flex-wrap max-700:gap-[8px] max-700:m-[16px_0]
+          max-440:flex-wrap [@media(max-width:_1050px)_and_(min-width:_951px),(max-width:_760px)]:flex-wrap
+          [.rss_&]:flex-wrap [.rss_&]:gap-[8px_12px] [.rss_&]:m-[18px_0_16px]"
+      >
+        <div
+          className="filters flex items-center gap-[5px] mr-auto [&>*:hover]:[background:var(--slate-3)] [&>*:hover]:text-(--slate-12)
+            [&>*]:h-[34px] [&>*]:p-[0_15px] [&>*]:rounded-[7px] [&>*]:text-[13px] [&>*]:font-[520] [&>*]:text-(--soft)
+            [&>[aria-pressed=true]]:[background:var(--slate-4)] [&>[aria-pressed=true]]:text-(--slate-12)
+            [&>[aria-pressed=true]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)] [&>[aria-current]]:[background:var(--slate-4)]
+            [&>[aria-current]]:text-(--slate-12) [&>[aria-current]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)]
+            max-700:gap-[2px] max-700:[&>*]:p-[0_10px] max-440:[&>*]:text-[12px] max-440:[&>*]:p-[0_7px]
+            max-359:w-full [@media(max-width:_1050px)_and_(min-width:_951px),(max-width:_760px)]:w-full [.rss_&]:gap-[2px]
+            [.rss_&]:w-auto [.rss_&]:mr-0 [.rss_&>button]:h-[34px] [.rss_&>button]:px-[10px] max-440:[.rss_&]:gap-0"
+          role="group"
+          aria-label="Pricing"
+        >
           {['all', ...prices].map((p) =>
             c.topic ? (
               <SiteLink
@@ -456,7 +567,11 @@ export default function Archive({
           }}
         />
         <Toggle.Root
-          className="views"
+          className="views flex items-center rounded-[8px] [border:1px_solid_var(--slate-6)] [background:var(--slate-2)] text-(--soft)
+            text-[13px] font-medium p-[3px] gap-[2px] [&_button:hover]:[background:var(--slate-3)]
+            [&_button:hover]:text-(--slate-12) [&_button]:h-[28px] [&_button]:w-[32px] [&_button]:rounded-[5px]
+            [&_button[data-state=on]]:[background:var(--slate-5)] [&_button[data-state=on]]:text-(--slate-12)
+            max-440:[&_button]:w-[27px] max-440:gap-0 max-440:p-[2px]"
           type="single"
           aria-label="Display"
           value={view}
@@ -474,7 +589,7 @@ export default function Archive({
       </div>
       {!restored && (
         <noscript>
-          <div className="empty">
+          <div className={`empty ${emptyClasses}`}>
             <h2>No saved resources yet</h2>
             <p>Enable JavaScript to view resources saved in this browser.</p>
             <SiteLink href="/">Browse all resources</SiteLink>
@@ -483,21 +598,25 @@ export default function Archive({
       )}
       {waiting ? (
         failed ? (
-          <div className="empty" role="alert">
+          <div className={`empty ${emptyClasses}`} role="alert">
             <p>Couldn’t load resources.</p>
             <button type="button" onClick={() => setAttempt(attempt + 1)}>
               Retry
             </button>
           </div>
         ) : (
-          <div className={restored ? undefined : 'js-skeleton'}>
+          <div className={restored ? undefined : 'js-skeleton [@media(scripting:_none)]:hidden'}>
             <ResultsSkeleton view={view} />
           </div>
         )
       ) : continuous ? (
         <>
           {offset > 0 && (
-            <button type="button" className="from-start" onClick={() => update({ current: 1 })}>
+            <button
+              type="button"
+              className="from-start text-[13px] text-(--soft) text-center mt-[24px] m-[0_0_16px] [text-decoration:underline]"
+              onClick={() => update({ current: 1 })}
+            >
               Browse from the first result
             </button>
           )}
@@ -513,7 +632,10 @@ export default function Archive({
           />
         </>
       ) : results.length ? (
-        <ul className={'results ' + view} aria-busy={remote && !quick}>
+        <ul
+          className={`${resultsClasses} ${view === 'grid' ? gridViewClasses : 'list'}`}
+          aria-busy={remote && !quick}
+        >
           <SourceStacks
             rows={results}
             source={resourceSource}
@@ -528,7 +650,7 @@ export default function Archive({
           </SourceStacks>
         </ul>
       ) : (
-        <div className="empty">
+        <div className={`empty ${emptyClasses}`}>
           {c.saved && !saved.length ? (
             <>
               <Bookmark />

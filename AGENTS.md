@@ -26,6 +26,10 @@ Keep the project documentation current in every change. Review `docs/`, `README.
 - `data/` owns the editorial catalog. `scripts/` contains repository checks and maintenance commands.
 - Run the public Bun scripts from the repository root. See [the architecture guide](docs/architecture.md) for build and storage boundaries.
 
+## Web styling
+
+Use Tailwind utility classes in the relevant React component's `className`. Keep complete class names in source, including responsive and state variants. Use static maps for conditional styles. Do not add or edit project-owned CSS files. The web build generates its Tailwind entry automatically.
+
 ## Before committing or pushing
 
 Run `bun run format` from the repository root before every commit and push. Include the resulting Biome formatting changes in the commit.

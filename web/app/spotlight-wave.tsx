@@ -1,7 +1,13 @@
 export function SpotlightWave() {
   return (
     <svg
-      className="wave"
+      className="wave [.spotlight_&]:absolute [.spotlight_&]:stroke-(--tint) [.spotlight_&]:stroke-[0.85] [.spotlight_&]:opacity-[0.36]
+        [.spotlight_&]:mask-[linear-gradient(90deg,transparent,#000_45%,#000_90%,#0008)] [.spotlight_&]:size-full
+        @max-[680px]:[.spotlight_&]:opacity-[0.2] [.feed-sponsor-art_&]:absolute [.feed-sponsor-art_&]:stroke-(--sponsor-accent)
+        [.feed-sponsor-art_&]:stroke-[1.15] [.feed-sponsor-art_&]:opacity-[0.42] [.feed-sponsor-art_&]:size-full
+        motion-safe:[.feed-sponsor-art_&]:[transition:transform_450ms_ease,opacity_320ms_ease]
+        motion-safe:[.feed-sponsor-link:is(:hover,:focus-visible)_&]:transform-[translateX(-5%)_scale(1.06)]
+        motion-safe:[.feed-sponsor-link:is(:hover,:focus-visible)_&]:opacity-[0.68]"
       aria-hidden="true"
       viewBox="0 0 640 240"
       preserveAspectRatio="none"

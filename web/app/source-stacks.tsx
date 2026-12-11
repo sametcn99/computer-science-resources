@@ -20,19 +20,42 @@ function StackMeta({
 }) {
   const count = rows.length
   return (
-    <span className="stack-meta">
+    <span
+      className="stack-meta flex items-center gap-[8px] wrap-anywhere mt-auto text-[13px] text-(--soft) flex-wrap [&_svg]:w-[16px]
+        [.rss_.results[data-view=compact]_&]:[grid-area:details] [.rss_.results[data-view=compact]_&]:m-0
+        [.rss_.results[data-view=compact]_&]:gap-[5px] [.rss_.results[data-view=compact]_&]:text-[12px]
+        [.rss_.results[data-view=compact]_&]:min-h-[32px] [.rss_.results[data-view=compact]_&]:whitespace-nowrap
+        [.rss_.results[data-view=compact]_&_svg]:size-[14px]"
+    >
       <Layers />
       {count} {noun}
       {count <= 5 && (
-        <span className="stack-dots" aria-hidden="true">
+        <span
+          className="stack-dots inline-flex items-center gap-[4px] [&>span]:rounded-[999px] [&>span]:[background:var(--slate-8)]
+            [&>span]:size-[5px] [&>[data-active=true]]:w-[22px] [&>[data-active=true]]:overflow-hidden
+            [&>[data-active=true]]:[background:var(--mint-6)] motion-reduce:[&>[data-active=true]]:[background:var(--accent)]
+            motion-safe:[&>span]:[transition:width_180ms_ease,background-color_180ms]"
+          aria-hidden="true"
+        >
           {rows.map((row, position) => (
             <span key={row.url} data-active={active === position}>
-              {active === position && <span className="stack-dot-fill" />}
+              {active === position && (
+                <span className="stack-dot-fill block h-full [background:var(--accent)] transform-[scaleX(0)] origin-[left]" />
+              )}
             </span>
           ))}
         </span>
       )}
-      <span className="stack-hint">Click to expand</span>
+      <span
+        className="stack-hint ml-auto opacity-[0] text-(--accent) [.source-stack_summary:is(:hover,:focus-visible)_&]:opacity-[1]
+          [.rss_.results[data-view=compact]_&]:absolute [.rss_.results[data-view=compact]_&]:bottom-[calc(100%-2px)]
+          [.rss_.results[data-view=compact]_&]:right-[6px] [.rss_.results[data-view=compact]_&]:p-[2px_7px]
+          [.rss_.results[data-view=compact]_&]:[border:1px_solid_var(--line)] [.rss_.results[data-view=compact]_&]:rounded-[5px]
+          [.rss_.results[data-view=compact]_&]:[background:var(--slate-2)]
+          [.rss_.results[data-view=compact]_&]:pointer-events-none [.rss_.results[data-view=compact]_&]:z-1"
+      >
+        Click to expand
+      </span>
     </span>
   )
 }
@@ -105,8 +128,21 @@ function StackPreview<T extends { url: string }>({
   const row = rows[active]
   return (
     <>
-      <span ref={element} className="stack-preview" aria-hidden="true">
-        <span key={row.url} className="stack-preview-copy">
+      <span
+        ref={element}
+        className="stack-preview [.rss_.results[data-view=compact]_&]:[grid-area:title] [.rss_.results[data-view=compact]_&]:min-w-0"
+        aria-hidden="true"
+      >
+        <span
+          key={row.url}
+          className="stack-preview-copy grid gap-[6px] [&>*]:leading-[1.4] [&>*]:h-[2.8em] [&>*]:wrap-anywhere [&>*]:line-clamp-2
+            [&>span]:text-[13px] [&>span]:text-(--soft) motion-safe:animate-stack-preview-in
+            [.rss_.results[data-view=compact]_&]:gap-0 [.rss_.results[data-view=compact]_&>*]:block
+            [.rss_.results[data-view=compact]_&>*]:h-auto [.rss_.results[data-view=compact]_&>*]:whitespace-nowrap
+            [.rss_.results[data-view=compact]_&>*]:text-ellipsis [.rss_.results[data-view=compact]_&>strong]:font-[620]
+            [.rss_.results[data-view=compact]_&>strong]:tracking-[-0.35px] [.rss_.results[data-view=compact]_&>span]:h-[1.4em]
+            [.rss_.results[data-view=compact]_&>span]:text-[12px]"
+        >
           <strong>{title(row)}</strong>
           <span>{description(row)}</span>
         </span>
@@ -154,7 +190,20 @@ export function SourceStacks<T extends { url: string }>({
       const members = rows.slice(start, end)
       items.push(
         <li
-          className="source-stack"
+          className="source-stack min-w-0 [list-style:none] pb-[8px] [&_details]:h-full [&_summary]:relative [&_summary]:flex
+            [&_summary]:flex-col [&_summary]:gap-[12px] [&_summary]:h-full [&_summary]:min-h-[96px] [&_summary]:p-[16px_20px]
+            [&_summary]:[background:var(--slate-2)] [&_summary]:[border:1px_solid_var(--line)] [&_summary]:rounded-[13px]
+            [&_summary]:[box-shadow:0_5px_0_-2px_var(--slate-4),0_6px_0_-2px_var(--line),0_10px_0_-4px_var(--slate-3),0_11px_0_-4px_var(--line)]
+            [&_summary]:cursor-pointer [&_summary::-webkit-details-marker]:hidden
+            [&_summary:is(:hover,:focus-visible)]:border-(--accent) [.results_&:has(>details[open])]:contents
+            [&_details[open]]:contents [&_details[open]::details-content]:contents [&_details[open]_summary]:hidden
+            [&:has(details[open])]:pb-0 [.rss_.results[data-view=compact]_&_details:not([open])_summary]:grid
+            [.rss_.results[data-view=compact]_&_details:not([open])_summary]:grid-cols-[minmax(0,1fr)_auto]
+            [.rss_.results[data-view=compact]_&_details:not([open])_summary]:items-center
+            [.rss_.results[data-view=compact]_&_details:not([open])_summary]:h-auto
+            [.rss_.results[data-view=compact]_&_details:not([open])_summary]:min-h-0
+            [.rss_.results[data-view=compact]_&_details:not([open])_summary]:[box-shadow:0_3px_0_-1px_var(--slate-4)]
+            [.rss_.results[data-view=compact]_&]:pb-0"
           key={first.url}
           data-position={offset === undefined ? undefined : offset + start + 1}
         >
@@ -176,7 +225,13 @@ export function SourceStacks<T extends { url: string }>({
             }}
           >
             <summary aria-label={name + ', ' + (end - start) + ' ' + noun}>
-              <span className="stack-source">
+              <span
+                className="stack-source flex items-center gap-[8px] wrap-anywhere font-semibold [&>svg:last-child]:w-[16px]
+                  [&>svg:last-child]:ml-auto [&>svg:last-child]:shrink-0 [.rss_.results[data-view=compact]_&]:[grid-area:source]
+                  [.rss_.results[data-view=compact]_&]:text-(--soft) [.rss_.results[data-view=compact]_&]:gap-[7px]
+                  [.rss_.results[data-view=compact]_&]:min-h-[18px] [.rss_.results[data-view=compact]_&]:text-[12px]
+                  [.rss_.results[data-view=compact]_&>svg:last-child]:hidden"
+              >
                 <Mark row={{ name, url: sourceUrl(first) }} />
                 {name}
                 <ChevronDown />
@@ -184,7 +239,13 @@ export function SourceStacks<T extends { url: string }>({
               <StackPreview rows={members} title={title} description={description} noun={noun} />
             </summary>
             {!onExpand && (
-              <ul className="stack-members">{members.map((row, i) => children(row, start + i))}</ul>
+              <ul
+                className="stack-members [.source-stack_details[open]>&]:contents [list-style:none] grid
+                  grid-cols-[repeat(var(--columns,1),minmax(0,1fr))] gap-[12px] mt-[12px]
+                  [.rss_.results[data-view=compact]_&]:gap-[5px] [.rss_.results[data-view=compact]_&]:m-0"
+              >
+                {members.map((row, i) => children(row, start + i))}
+              </ul>
             )}
           </details>
         </li>

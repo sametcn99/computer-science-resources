@@ -1,3 +1,4 @@
+import { gridViewClasses, resultsClasses } from './result-classes'
 import { useEffect, useMemo, type Ref, useLayoutEffect, useRef, useState } from 'react'
 import { useResultWindow } from './use-result-window'
 import { ResultsSkeleton } from './skeleton'
@@ -148,7 +149,10 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
       {!ready && !failed && <ResultsSkeleton view={view} />}
       {/* biome-ignore lint/a11y/useValidAnchor: This skip link moves focus to its real fragment without leaving a stale scroll destination in history. */}
       <a
-        className="skip"
+        className="skip [&:not(:focus)]:absolute [&:not(:focus)]:p-0 [&:not(:focus)]:-m-px [&:not(:focus)]:overflow-hidden
+          [&:not(:focus)]:[clip-path:inset(50%)] [&:not(:focus)]:whitespace-nowrap [&:not(:focus)]:[border:0]
+          [&:not(:focus)]:size-px [&:focus]:fixed [&:focus]:left-[14px] [&:focus]:top-[14px] [&:focus]:z-10
+          [&:focus]:text-[black] [&:focus]:[background:var(--accent)] [&:focus]:p-[12px]"
         href="#archive-footer"
         onClick={(event) => {
           const footer = document.getElementById('archive-footer')
@@ -162,7 +166,8 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
         Skip results and go to footer
       </a>
       <div
-        className={'virtual-results ' + view}
+        className={`virtual-results [&.list]:gap-[9px] relative [overflow-anchor:none] [&>ul]:absolute [&>ul]:inset-[0_0_auto]
+          ${view === 'grid' ? gridViewClasses : 'list'}`}
         ref={container}
         role="list"
         aria-label="Resources"
@@ -209,7 +214,7 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
               key={item.key}
               data-index={item.index}
               ref={virtual.measureElement}
-              className={'results ' + view}
+              className={`${resultsClasses} ${view === 'grid' ? gridViewClasses : 'list'}`}
               onFocus={() => setFocused(item.index)}
               style={{ transform: 'translateY(' + (item.start - margin) + 'px)' }}
             >
@@ -221,7 +226,31 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
                     return (
                       <li
                         key={start}
-                        className="skeleton skeleton-card"
+                        className="skeleton skeleton-card block block-[12px] max-inline-full rounded-[5px] [background:var(--slate-5)]
+                          [.skeleton-toolbar_&]:block-[34px] [.skeleton-toolbar_&]:rounded-[8px]
+                          [.skeleton-results[data-skeleton-feed]_.skeleton-post-title_&]:block-[16px]
+                          [.skeleton-identity>.skeleton+&]:mt-[8px] [.route-skeleton_.detail-actions_&]:block-[40px]
+                          [.route-skeleton_.detail-actions_&]:rounded-[8px]
+                          [.route-skeleton_.detail-actions_&]:[background:var(--slate-5)]
+                          [.route-skeleton_.collection-intro_&]:my-[13px] motion-safe:animate-skeleton-pulse flex relative
+                          flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
+                          [transition:background_0.15s,border-color_0.15s] [.list_&]:grid [.list_&]:grid-cols-[1fr_auto]
+                          [.list_&]:gap-x-[20px] [.list_&]:p-[16px_60px_16px_18px] max-950:[.list_&]:flex
+                          max-950:[.list_&]:p-[17px] [.skeleton-results_&]:pointer-events-none
+                          [.skeleton-results[data-skeleton-feed=grid]_&]:pbe-[10px]
+                          [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:grid
+                          [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:grid-cols-[minmax(0,1fr)_auto]
+                          [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-template-areas:'source_details'_'title_details'_'summary_details']
+                          [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:items-center
+                          [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:gap-[5px_16px]
+                          [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:p-[12px_16px]
+                          [.skeleton-results[data-skeleton-feed=compact]_&]:[grid-template-areas:'title_details'_'source_details']
+                          [.skeleton-results[data-skeleton-feed=compact]_&]:gap-[3px_10px]
+                          [.skeleton-results[data-skeleton-feed=compact]_&]:p-[7px_10px_7px_14px]
+                          [.skeleton-results[data-skeleton-feed=compact]_&]:rounded-[8px]
+                          max-700:[.skeleton-results[data-skeleton-feed=list]_&]:grid-cols-[minmax(0,1fr)]
+                          max-700:[.skeleton-results[data-skeleton-feed=list]_&]:[grid-template-areas:'source'_'title'_'summary'_'details']
+                          max-700:[.skeleton-results[data-skeleton-feed=compact]_&]:[grid-template-areas:'title_title'_'source_details']"
                         aria-hidden="true"
                         style={{ minHeight: view === 'grid' ? 220 : 128 }}
                       />
@@ -257,18 +286,26 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
         })}
       </div>
       {failed && (
-        <div className="empty" role="alert">
+        <div
+          className="empty text-center p-[80px_12px] [&_p]:m-[12px_0] [&_h2]:m-[12px_0] [&_a]:inline-flex [&_a]:text-(--accent)
+            [&_button]:text-(--accent) [&_button]:font-[550] [&_button]:text-[13px] [&_button]:min-h-[32px]
+            [&_button]:inline-flex [&_button:hover]:[text-decoration:underline] [&>:is(a,button)]:m-[0_10px]"
+          role="alert"
+        >
           Couldn’t load resources.{' '}
           <button type="button" onClick={() => setAttempt((n) => n + 1)}>
             Retry
           </button>
         </div>
       )}
-      <div className="results-end">End of results · {total} resources</div>
+      <div className="results-end text-[13px] text-(--soft) text-center mt-[24px]">
+        End of results · {total} resources
+      </div>
       {virtual.range && virtual.range.startIndex > 3 && (
         <button
           type="button"
-          className="return-top"
+          className="return-top fixed right-[18px] bottom-[18px] [border:1px_solid_var(--slate-7)] rounded-[50%]
+            [background:var(--slate-3)] [box-shadow:0_3px_12px_#0005] z-2 size-[42px] [&:hover]:text-(--accent)"
           aria-label="Back to filters"
           onClick={() => {
             const mode = document.querySelector<HTMLButtonElement>('.scroll-mode')

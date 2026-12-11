@@ -89,6 +89,8 @@ Compiled build files stay out of Git. The analytics report is tracked in Git. Bu
 
 ## Web application and navigation
 
+React components use Tailwind utility classes. Both `bun run dev` and the web production build compile Tailwind into `web/.tailwind/` before Next.js starts. The dev command watches component sources and updates the generated stylesheet.
+
 | Route | Purpose and rendering |
 | --- | --- |
 | `/` and `/resources/…` | All resources, category, topic, price and numbered collection routes. The build generates route parameters. Static HTML includes the initial cards, links and structured data. |

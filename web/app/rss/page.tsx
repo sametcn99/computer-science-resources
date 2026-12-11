@@ -4,7 +4,6 @@ import { siteName } from '../shared'
 import { connection } from 'next/server'
 import { current } from '../../../shared/rss/publication'
 import Reader from './reader'
-import './rss.css'
 
 const topics = categories.find((c) => c.id === 'articles-research')!.topics.map((t) => t.name)
 const title = 'RSS Feed | ' + siteName

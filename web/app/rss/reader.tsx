@@ -30,6 +30,12 @@ import { useReader } from './state'
 import { ActiveFilters, FeedControls } from './filter-controls'
 import { defaults, filterParams, maxFilterLength, readFilters, tabs, type Filters } from './filters'
 
+const srClasses =
+  'absolute p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [border:0] size-px'
+const emptyClasses = `text-center p-[80px_12px] [&_p]:m-[12px_0] [&_h2]:m-[12px_0] [&_a]:inline-flex [&_a]:text-(--accent)
+    [&_button]:text-(--accent) [&_button]:font-[550] [&_button]:text-[13px] [&_button]:min-h-[32px] [&_button]:inline-flex
+    [&_button:hover]:[text-decoration:underline] [&>:is(a,button)]:m-[0_10px]`
+
 const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
 const fullDate = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'long',
@@ -214,7 +220,13 @@ export default function Reader({
       total={total}
       rssCount={feed.latest.count}
       searchForm={
-        <div className="search">
+        <div
+          className="search flex items-center [background:var(--slate-2)] [border:1px_solid_var(--slate-6)] h-[40px] p-[0_12px] gap-[10px]
+            rounded-[9px] flex-1 min-w-0 max-w-[530px] text-(--soft) relative focus-within:[outline:2px_solid_var(--accent)]
+            focus-within:outline-offset-[3px] [&_input]:text-(--slate-12) [&_input]:w-full [&_input]:min-w-0
+            [&_input]:[outline:none] [&_input::placeholder]:text-(--soft) [&_button]:min-w-[28px] [&_button]:h-[32px]
+            [&_input::-webkit-search-cancel-button]:hidden max-700:max-w-none max-700:[&_input]:text-[16px]"
+        >
           <Search />
           <input
             type="search"
@@ -240,14 +252,26 @@ export default function Reader({
         </div>
       }
     >
-      <div className="rss">
-        <div className="heading">
+      <div
+        className="rss [&_[data-read=true]_h2]:text-(--soft) [&_[data-read=false]_h2::before]:[content:'']
+          [&_[data-read=false]_h2::before]:inline-block [&_[data-read=false]_h2::before]:m-[0_8px_2px_0]
+          [&_[data-read=false]_h2::before]:rounded-[50%] [&_[data-read=false]_h2::before]:[background:var(--accent)]
+          [&_[data-read=false]_h2::before]:size-[7px]"
+      >
+        <div
+          className="heading flex items-center gap-[13px] [.profile_&]:wrap-anywhere [.profile_&]:min-w-0 [.identity_&]:flex-wrap
+            [.identity_&]:gap-[8px_14px] [.rss_&>svg]:text-(--accent) [.rss_&>svg]:size-[25px] max-700:[.rss_&]:gap-[9px]"
+        >
           <Rss />
           <h1>RSS Feed</h1>
-          <span className="count" aria-live="polite">
+          <span
+            className="count [background:var(--slate-3)] rounded-[20px] text-(--soft) text-[13px] font-[550] p-[2px_10px]
+              [font-variant-numeric:tabular-nums] max-700:[.rss_.heading_&]:text-[12px]"
+            aria-live="polite"
+          >
             {status === 'loading' && tab !== 'Saved' ? (
               <>
-                <Skeleton className="js-skeleton" width={54} />
+                <Skeleton className="js-skeleton [@media(scripting:_none)]:hidden" width={54} />
                 <noscript>{rssCount.toLocaleString('en')} posts</noscript>
               </>
             ) : (
@@ -255,14 +279,14 @@ export default function Reader({
             )}
           </span>
         </div>
-        <p className="collection-intro">
+        <p className="collection-intro text-(--soft) max-w-[82ch] mt-[8px]">
           Articles &amp; Research
           {status === 'ready' ? (
             <> · {active} sources</>
           ) : status === 'loading' ? (
-            <span className="js-skeleton">
+            <span className="js-skeleton [@media(scripting:_none)]:hidden">
               {' '}
-              · <Skeleton className="rss-source-skeleton" width={72} />
+              · <Skeleton className="rss-source-skeleton inline-block align-[-1px]" width={72} />
             </span>
           ) : null}
           {updated ? (
@@ -277,8 +301,21 @@ export default function Reader({
             ' · Waiting for the first feed update'
           )}
         </p>
-        <div className="toolbar">
-          <div className="filters">
+        <div
+          className="toolbar flex items-center gap-[14px] m-[24px_0_21px] flex-wrap max-700:gap-[8px] max-700:m-[16px_0]
+            max-440:flex-wrap [@media(max-width:_1050px)_and_(min-width:_951px),(max-width:_760px)]:flex-wrap
+            [.rss_&]:flex-wrap [.rss_&]:gap-[8px_12px] [.rss_&]:m-[18px_0_16px]"
+        >
+          <div
+            className="filters flex items-center gap-[5px] mr-auto [&>*:hover]:[background:var(--slate-3)] [&>*:hover]:text-(--slate-12)
+              [&>*]:h-[34px] [&>*]:p-[0_15px] [&>*]:rounded-[7px] [&>*]:text-[13px] [&>*]:font-[520] [&>*]:text-(--soft)
+              [&>[aria-pressed=true]]:[background:var(--slate-4)] [&>[aria-pressed=true]]:text-(--slate-12)
+              [&>[aria-pressed=true]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)] [&>[aria-current]]:[background:var(--slate-4)]
+              [&>[aria-current]]:text-(--slate-12) [&>[aria-current]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)]
+              max-700:gap-[2px] max-700:[&>*]:p-[0_10px] max-440:[&>*]:text-[12px] max-440:[&>*]:p-[0_7px]
+              max-359:w-full [@media(max-width:_1050px)_and_(min-width:_951px),(max-width:_760px)]:w-full [.rss_&]:gap-[2px]
+              [.rss_&]:w-auto [.rss_&]:mr-0 [.rss_&>button]:h-[34px] [.rss_&>button]:px-[10px] max-440:[.rss_&]:gap-0"
+          >
             {tabs.map((label) => (
               <button
                 type="button"
@@ -293,10 +330,11 @@ export default function Reader({
           <FeedControls {...controls} />
           <BrowsingSwitches infinite={infinite} setInfinite={setInfinite} />
           <AgentCard area="rss" />
-          <div className="rss-tools">
+          <div className="rss-tools flex items-center gap-[9px] ms-auto max-440:ms-0">
             <button
               type="button"
-              className="rss-mark"
+              className="rss-mark text-[13px] font-[550] gap-[6px] min-h-[34px] text-(--soft) whitespace-nowrap disabled:opacity-[0.6]
+                disabled:cursor-default [&:enabled:hover]:text-(--accent)"
               disabled={
                 status !== 'ready' ||
                 feed.marking ||
@@ -316,7 +354,11 @@ export default function Reader({
               Mark all as read
             </button>
             <Toggle.Root
-              className="views"
+              className="views flex items-center rounded-[8px] [border:1px_solid_var(--slate-6)] [background:var(--slate-2)] text-(--soft)
+                text-[13px] font-medium p-[3px] gap-[2px] [&_button:hover]:[background:var(--slate-3)]
+                [&_button:hover]:text-(--slate-12) [&_button]:h-[28px] [&_button]:w-[32px] [&_button]:rounded-[5px]
+                [&_button[data-state=on]]:[background:var(--slate-5)] [&_button[data-state=on]]:text-(--slate-12)
+                max-440:[&_button]:w-[27px] max-440:gap-0 max-440:p-[2px]"
               type="single"
               aria-label="Display"
               value={view}
@@ -338,12 +380,15 @@ export default function Reader({
         </div>
         <ActiveFilters {...controls} />
         {status === 'loading' && tab !== 'Saved' && !waitingForFilter && (
-          <span className="sr js-skeleton" role="status">
+          <span
+            className={`sr js-skeleton [@media(scripting:_none)]:hidden ${srClasses}`}
+            role="status"
+          >
             Loading articles…
           </span>
         )}
         {status === 'error' && (
-          <div className="empty" role="alert">
+          <div className={`empty ${emptyClasses}`} role="alert">
             Couldn’t load articles.{' '}
             <button type="button" onClick={feed.retry}>
               Retry
@@ -367,24 +412,74 @@ export default function Reader({
               const marked = savedSet.has(url)
               const action = seen ? 'Mark as unread' : 'Mark as read'
               return (
-                <li className="card" key={url} data-read={seen} data-post-url={url}>
-                  <div className="resource">
+                <li
+                  className="card flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)]
+                    rounded-[13px] [transition:background_0.15s,border-color_0.15s] [&:hover]:border-(--slate-7)
+                    [&:hover]:[background:color-mix(in_srgb,var(--slate-2)_75%,var(--slate-3))] [&_:is(h2,h3)]:text-[16px]
+                    [&_:is(h2,h3)]:leading-[1.35] [&_:is(h2,h3)]:font-[620] [&_:is(h2,h3)]:tracking-[-0.35px]
+                    [&_:is(h2,h3)]:wrap-anywhere [&_:is(h2,h3)_a]:inline [&_:is(h2,h3)_svg]:ml-[5px]
+                    [&_:is(h2,h3)_svg]:text-[#969ca4] [&_:is(h2,h3)_svg]:align-[-2px] [&_:is(h2,h3)_svg]:size-[15px]
+                    [&_:is(h2,h3)_a::after]:[content:''] [&_:is(h2,h3)_a::after]:absolute [&_:is(h2,h3)_a::after]:inset-0
+                    [&_:is(h2,h3)_a::after]:rounded-[13px] [&_:is(h2,h3)_a:focus-visible]:[outline:0]
+                    [&_:is(h2,h3)_a:focus-visible::after]:[outline:2px_solid_var(--accent)]
+                    [&_:is(h2,h3)_a:focus-visible::after]:outline-offset-2 [&_p]:text-(--soft) [&_p]:text-[13.5px]
+                    [&_p]:leading-[1.6] [&_p]:m-[15px_0_22px] [&_p]:wrap-anywhere [.list_&]:grid [.list_&]:grid-cols-[1fr_auto]
+                    [.list_&]:gap-x-[20px] [.list_&]:p-[16px_60px_16px_18px] [.list_&_p]:col-1 [.list_&_p]:m-[5px_0_0_44px]
+                    max-950:[.list_&]:flex max-950:[.list_&]:p-[17px] max-700:p-[18px]
+                    max-700:[&_p]:m-[12px_0_17px] max-700:[&_p]:text-[14px] max-700:[.list_&_p]:ml-0
+                    max-700:[.list_&]:p-[10px_14px] [.rss_&_p]:m-[9px_0_0] [.rss_&_p]:line-clamp-2 [.rss_&]:pb-[10px]
+                    [.rss_.results:not(.grid-view)_&]:grid [.rss_.results:not(.grid-view)_&]:grid-cols-[minmax(0,1fr)_auto]
+                    [.rss_.results:not(.grid-view)_&]:[grid-template-areas:'source_details'_'title_details'_'summary_details']
+                    [.rss_.results:not(.grid-view)_&]:items-center [.rss_.results:not(.grid-view)_&]:gap-[5px_16px]
+                    [.rss_.results:not(.grid-view)_&]:p-[12px_16px] [.rss_.results:not(.grid-view)_&_p]:[grid-area:summary]
+                    [.rss_.results:not(.grid-view)_&_p]:m-0 [.rss_.results[data-view=compact]_&_h2]:text-[14px]
+                    max-700:[.rss_.results[data-view=list]_&]:grid-cols-[minmax(0,1fr)]
+                    max-700:[.rss_.results[data-view=list]_&]:[grid-template-areas:'source'_'title'_'summary'_'details']"
+                  key={url}
+                  data-read={seen}
+                  data-post-url={url}
+                >
+                  <div
+                    className="resource flex items-center gap-[12px] mr-[31px] min-h-[34px] [.list_&]:m-0 max-950:[.list_&]:mr-[30px]
+                      [.skeleton-results[data-skeleton-feed=grid]_&]:mbe-[16px]
+                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-area:source]
+                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:min-h-[24px]
+                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:m-0 [.rss_&]:gap-[10px] [.rss_&]:mb-[16px]
+                      [.rss_&_div]:min-w-0 [.rss_&_strong]:block [.rss_&_strong]:text-[13px] [.rss_&_strong]:font-[550]
+                      [.rss_&_strong]:truncate [.rss_&_time]:block [.rss_&_time]:mt-px [.rss_&_time]:text-[12px]
+                      [.rss_&_time]:text-(--soft) [.rss_.results:not(.grid-view)_&]:[grid-area:source]
+                      [.rss_.results:not(.grid-view)_&]:m-0 [.rss_.results:not(.grid-view)_&]:min-h-[24px]
+                      [.rss_.results:not(.grid-view)_&>div]:flex [.rss_.results:not(.grid-view)_&>div]:items-baseline
+                      [.rss_.results:not(.grid-view)_&>div]:gap-[8px] [.rss_.results:not(.grid-view)_&_time]:m-0
+                      [.rss_.results:not(.grid-view)_&_time]:whitespace-nowrap
+                      [.rss_.results:not(.grid-view)_&_:is(.brand,.initial)]:text-[13px]
+                      [.rss_.results:not(.grid-view)_&_:is(.brand,.initial)]:rounded-[5px]
+                      [.rss_.results:not(.grid-view)_&_:is(.brand,.initial)]:size-[22px]
+                      [.rss_.results[data-view=compact]_&]:gap-[7px] [.rss_.results[data-view=compact]_&]:min-h-[18px]
+                      [.rss_.results[data-view=compact]_&_strong]:text-[12px]"
+                  >
                     <Mark row={source} />
                     <div>
                       <strong>{source.name}</strong>
                       {published && (
                         <>
                           <time
-                            className="rss-post-date"
+                            className="rss-post-date relative z-1 w-fit cursor-help"
                             dateTime={published}
                             title={publishedAt}
                             // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus also reveals the publication date.
                             tabIndex={0}
                           >
                             {posted}
-                            <span className="sr"> · {publishedAt}</span>
+                            <span className={`sr ${srClasses}`}> · {publishedAt}</span>
                           </time>
-                          <span className="rss-date-tip" aria-hidden="true">
+                          <span
+                            className="rss-date-tip hidden absolute inset-s-[12px] inset-bs-[calc(100%-20px)] z-2 max-w-[calc(100%-24px)]
+                              p-[5px_8px] [border:1px_solid_var(--slate-7)] rounded-[6px] [background:var(--slate-1)]
+                              text-(--slate-12) text-[12px] pointer-events-none
+                              [.rss-post-date:focus-visible:not(:hover)+&]:block"
+                            aria-hidden="true"
+                          >
                             {publishedAt}
                           </span>
                         </>
@@ -406,12 +501,27 @@ export default function Reader({
                     </a>
                   </h2>
                   {summary && view !== 'compact' && <p>{summary}</p>}
-                  <div className="details">
+                  <div
+                    className="details flex items-center justify-between gap-[8px] mt-auto text-[12px] text-(--soft)
+                      [&_a:hover]:text-(--accent) [&_a]:relative [&_a]:gap-[7px] [&_a]:min-h-[26px] [&_svg]:size-[15px]
+                      [.list_&]:col-2 [.list_&]:row-[1/3] [.list_&]:m-0 [.list_&]:gap-[18px]
+                      max-950:[.list_&]:m-[8px_0_0_44px] max-700:[.list_&]:ml-0 [.skeleton-results_&]:min-h-[26px]
+                      [.skeleton-results.list_&]:min-w-[105px] [.skeleton-results[data-skeleton-feed=grid]_&]:min-h-[36px]
+                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-area:details]
+                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:m-0 [.rss_&]:pt-[13px]
+                      [.rss_.results:not(.grid-view)_&]:[grid-area:details] [.rss_.results:not(.grid-view)_&]:gap-[12px]
+                      [.rss_.results:not(.grid-view)_&]:m-0 [.rss_.results:not(.grid-view)_&]:p-0"
+                  >
                     {view !== 'compact' && <span>{source.topic}</span>}
-                    <div className="rss-actions">
+                    <div className="rss-actions flex gap-[4px] [.rss_.results[data-view=compact]_&_button]:size-[32px]">
                       <button
                         type="button"
-                        className="bookmark"
+                        className="bookmark absolute top-[16px] right-[12px] text-[#a1a7ae] rounded-[7px] z-1 size-[36px]
+                          [&:hover]:text-(--accent) [&:hover]:[background:var(--slate-3)] aria-pressed:text-(--accent)
+                          aria-pressed:[background:var(--slate-3)] [&[aria-pressed=true]_svg]:fill-[currentColor]
+                          [.list_&]:top-[calc(50%-18px)] max-950:[.list_&]:top-[16px] max-700:[.list_&]:top-[9px]
+                          [.rss-actions_&_svg]:size-[18px] [.rss_.results:not(.grid-view)_&]:relative
+                          [.rss_.results:not(.grid-view)_&]:inset-auto"
                         aria-label={'Save ' + title}
                         title={marked ? 'Remove from saved' : 'Save post'}
                         aria-pressed={marked}
@@ -421,7 +531,7 @@ export default function Reader({
                       </button>
                       <button
                         type="button"
-                        className="rss-toggle"
+                        className="rss-toggle [&:hover]:text-(--accent) relative mr-[-7px] size-[36px] [.rss_.results:not(.grid-view)_&]:m-0"
                         aria-label={action + ' — ' + title}
                         title={action}
                         onClick={() => mark([url], !seen)}
@@ -436,7 +546,7 @@ export default function Reader({
           </FeedResults>
         )}
         {!filtered.length && status === 'ready' && (
-          <div className="empty">
+          <div className={`empty ${emptyClasses}`}>
             <h2>
               {query || selectedTopics.length || selectedSources.length || since
                 ? 'No matching posts'
@@ -452,12 +562,22 @@ export default function Reader({
           </div>
         )}
         {canLoadMore && (
-          <button type="button" className="rss-more" ref={nextPage} onClick={loadMore}>
+          <button
+            type="button"
+            className="rss-more [font:inherit] text-[13px] text-inherit rounded-[8px] [border:1px_solid_var(--slate-6)]
+              [background:var(--slate-2)] p-[0_12px] min-w-0 h-[40px] cursor-pointer text-ellipsis m-[26px_auto_0] px-[24px]
+              [&:hover]:text-(--accent)"
+            ref={nextPage}
+            onClick={loadMore}
+          >
             Load more
           </button>
         )}
         {status === 'loading' && !waitingForFilter && matches > filtered.length && (
-          <Skeleton className="rss-more-skeleton js-skeleton" width={118} />
+          <Skeleton
+            className="rss-more-skeleton js-skeleton m-[26px_auto_0] h-[40px] rounded-[8px] [@media(scripting:_none)]:hidden"
+            width={118}
+          />
         )}
       </div>
     </Shell>

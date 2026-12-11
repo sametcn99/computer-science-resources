@@ -33,7 +33,20 @@ export default function Monitor({ initial }: { initial?: WorkerStatus }) {
     }
   }, [])
   return (
-    <main className="worker-stats" id="main">
+    <main
+      className="worker-stats [main:where(&)]:p-[34px_var(--gap)] [main:where(&)]:min-w-0 max-700:[main:where(&)]:pt-[23px]
+        max-w-[1000px] m-auto p-[40px_5%_72px] [font-variant-numeric:tabular-nums] [&_nav]:flex [&_nav]:justify-between
+        [&_a]:text-(--mint-11) [&_p[data-healthy=true]]:text-(--mint-11) [&_h1]:text-[clamp(30px,5vw,44px)] [&_h1]:m-[40px_0_6px]
+        [&_h1]:tracking-[-0.045em] [&_p]:text-(--soft) [&_dt]:text-(--soft) [&_thead]:text-(--soft)
+        [&_p[data-healthy=false]]:text-(--amber-11) [&_h2]:m-[36px_0_8px] [&_h2]:text-[20px] [&_dl]:grid
+        [&_dl]:grid-cols-[repeat(auto-fit,minmax(145px,1fr))] [&_dl]:gap-[12px] [&_dl]:m-[28px_0]
+        [&_dl_div]:[border:1px_solid_var(--line)] [&_dl_div]:[background:var(--slate-2)] [&_dl_div]:rounded-[14px]
+        [&_dl_div]:p-[16px] [&_dd]:m-[4px_0_0] [&_dd]:text-[28px] [&_dd]:font-[650] [&_section]:overflow-auto
+        [&_section]:m-[12px_0] [&_table]:w-full [&_table]:border-collapse [&_table]:whitespace-nowrap
+        [&_:is(td,th)]:p-[13px_10px] [&_:is(td,th)]:[border-bottom:1px_solid_var(--line)] [&_:is(td,th)]:text-right
+        [&_th:first-child]:text-left [&_th:first-child]:pl-0"
+      id="main"
+    >
       <nav>
         <a href="/">← CSBuddy</a>
         <a href="/worker.json">View JSON ↗</a>

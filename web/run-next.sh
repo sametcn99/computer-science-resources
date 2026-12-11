@@ -9,5 +9,27 @@ esac
 CSBUDDY_RESOURCE_ROOT="$PWD/data/resources"
 export CSBUDDY_STORAGE CSBUDDY_RESOURCE_ROOT
 
+case "${1:-}" in
+  dev|build)
+    bun web/scripts/prepare-tailwind.ts
+    bun node_modules/.bin/tailwindcss --input web/.tailwind/input.css --output web/.tailwind/csbuddy-tailwind.css
+    ;;
+esac
+
+case "${1:-}" in
+  dev)
+    bun node_modules/.bin/tailwindcss --input web/.tailwind/input.css --output web/.tailwind/csbuddy-tailwind.css --watch=always &
+    tailwind_pid=$!
+    cd web
+    bun --bun ../node_modules/next/dist/bin/next "$@" &
+    next_pid=$!
+    trap 'kill "$tailwind_pid" "$next_pid" 2>/dev/null || true' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    wait "$next_pid"
+    exit
+    ;;
+esac
+
 cd web
 exec bun --bun ../node_modules/next/dist/bin/next "$@"

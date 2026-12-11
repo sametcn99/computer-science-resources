@@ -4,10 +4,9 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, TrendingUp } from '
 import { animate } from 'motion/mini'
 import { SpotlightWave } from './spotlight-wave'
 import { Mark } from './mark'
-import { label } from './library'
+import { PriceBadge } from './library'
 import { SiteLink } from './navigation'
 import { resourcePath, type Entry } from './shared'
-import './carousel.css'
 
 const slideInterval = 4000
 const colors = ['#76aaff', '#ffc16a', '#9e92ff', '#67deb5', '#ff8989']
@@ -94,7 +93,11 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
   }
   return (
     <section
-      className="spotlight"
+      className="spotlight [.sponsor-card+&]:mt-[12px] relative isolate @container
+        [border:1px_solid_color-mix(in_srgb,var(--tint)_22%,var(--slate-3))]
+        [background:radial-gradient(ellipse_45%_150%_at_78%_35%,color-mix(in_srgb,var(--tint)_18%,transparent),transparent),linear-gradient(105deg,var(--slate-2)_14%,color-mix(in_srgb,var(--tint)_6%,var(--slate-1)))]
+        rounded-[15px] m-[22px_0_0] overflow-hidden [touch-action:pan-y_pinch-zoom]
+        motion-safe:[transition:--tint_260ms_ease-out]"
       aria-label="Popular resources"
       aria-roledescription="carousel"
       style={{ '--tint': tints[domain] ?? colors[index % colors.length] } as CSSProperties}
@@ -127,25 +130,49 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
           select(index + (dx < 0 ? 1 : -1))
       }}
     >
-      <div className="spotlight-art" aria-hidden="true">
+      <div
+        className="spotlight-art absolute inset-[0_0_0_39%] pointer-events-none z-[-1] [&::before]:[content:''] [&::before]:absolute
+          [&::before]:inset-0
+          [&::before]:[background:radial-gradient(circle,color-mix(in_srgb,var(--tint)_23%,transparent)_0.85px,transparent_1px)_0_0/16px_16px]
+          [&::before]:mask-[linear-gradient(90deg,transparent,#000_58%)] @max-[680px]:left-[61%]"
+        aria-hidden="true"
+      >
         <SpotlightWave />
-        <div className="emblem" key={current.slug} ref={emblem}>
+        <div
+          className="emblem absolute left-[62%] top-[42%] w-[clamp(86px,10cqw,110px)] aspect-[1] [translate:-50%_-50%] rotate-[9deg] grid
+            place-items-center rounded-[24%]
+            [background:linear-gradient(135deg,color-mix(in_srgb,var(--tint)_16%,#16181d),#121418)]
+            [border:1px_solid_color-mix(in_srgb,var(--tint)_52%,#202227)]
+            [box-shadow:inset_0_2px_2px_#ffffff15,0_5px_0_-1px_#17191d,0_6px_0_0_color-mix(in_srgb,var(--tint)_34%,#131518),0_16px_30px_#0007,0_0_48px_color-mix(in_srgb,var(--tint)_20%,transparent)]
+            [&_:is(.brand,.initial)]:text-[42px] [&_:is(.brand,.initial)]:text-(--tint)
+            [&_:is(.brand,.initial)]:[background:none] [&_:is(.brand,.initial)]:leading-none [&_:is(.brand,.initial)]:size-[57%]
+            @max-[680px]:left-[60%] @max-[680px]:top-[36%] @max-[680px]:w-[clamp(56px,17cqw,85px)]"
+          key={current.slug}
+          ref={emblem}
+        >
           <Mark row={current} />
         </div>
       </div>
-      <div className="spotlight-label">
+      <div
+        className="spotlight-label flex items-center text-(--tint) gap-[8px] text-[11px] tracking-[1.3px] uppercase font-[670]
+          m-[23px_28px_10px] [&_svg]:stroke-[2.2] [&_svg]:size-[16px] @max-[680px]:m-[19px_19px_10px]"
+      >
         <TrendingUp />
         Popular picks
       </div>
       <div
-        className="slides"
+        className="slides grid p-[0_28px_23px] @max-[680px]:p-[0_19px_8px]"
         ref={slides}
         aria-live={playing ? 'off' : 'polite'}
         aria-atomic="true"
       >
         {picks.map((row, i) => (
           <div
-            className="slide"
+            className="slide [grid-area:1/1] min-w-0 w-[59%] max-w-[570px] flex flex-col wrap-anywhere [&[aria-hidden=true]]:invisible
+              [&[aria-hidden=true]]:pointer-events-none [&_h2]:text-[clamp(24px,2.6cqw,30px)] [&_h2]:font-[660]
+              [&_h2]:leading-[1.22] [&_h2]:tracking-[-0.85px] [&_p]:text-[14px] [&_p]:text-[#c5c9d0] [&_p]:leading-[1.55]
+              [&_p]:m-[8px_0_17px] @max-[680px]:w-full @max-[680px]:[&_h2]:max-w-[74%] @max-[680px]:[&_h2]:text-[22px]
+              @max-[680px]:[&_p]:max-w-[74%] @max-[680px]:[&_p]:text-[13px] @max-[680px]:[&_p]:m-[9px_0_14px]"
             key={row.slug}
             role="group"
             aria-roledescription="slide"
@@ -155,30 +182,45 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
             <h2>
               <SiteLink
                 ref={i === index ? activeLink : undefined}
-                className="pick-link"
+                className="pick-link inline [&::after]:[content:''] [&::after]:absolute [&::after]:inset-0 [&::after]:rounded-[14px]
+                  focus-visible:[outline:0] [&:focus-visible::after]:[outline:2px_solid_var(--accent)]
+                  [&:focus-visible::after]:-outline-offset-4 [&_svg]:inline-block [&_svg]:align-[-1px] [&_svg]:ml-[9px]
+                  [&_svg]:text-(--tint) [&_svg]:size-[20px]"
                 href={resourcePath(row)}
                 tabIndex={i === index ? 0 : -1}
               >
-                <span className="pick-title">
+                <span className="pick-title inline-block max-w-full">
                   {row.name}
                   <ArrowRight aria-hidden="true" />
                 </span>
               </SiteLink>
             </h2>
             <p>{row.description}</p>
-            <div className="pick-meta">
-              <span className={'badge ' + row.price}>{label(row.price)}</span>
+            <div className="pick-meta flex items-center mt-auto gap-[11px] text-[12px] text-(--soft)">
+              <PriceBadge price={row.price} />
               {row.topic}
             </div>
           </div>
         ))}
       </div>
       {multiple && (
-        <div className="slide-controls">
+        <div
+          className="slide-controls flex items-center absolute right-[19px] bottom-[14px] gap-[5px] [&_button]:text-(--slate-12)
+            [&_button]:rounded-[7px] [&_button]:size-[32px] [&_button:hover]:[background:#ffffff12]
+            [&_button:focus-visible]:outline-offset-0 motion-safe:[&>button_svg]:[transition:transform_180ms_ease-out]
+            motion-safe:[&>button:is(:hover,:focus-visible)_svg]:transform-[scale(1.14)] @max-[680px]:relative
+            @max-[680px]:bottom-auto @max-[680px]:right-auto @max-[680px]:justify-center @max-[680px]:m-[3px_0_10px]
+            @max-[680px]:[&_button]:h-[36px]"
+        >
           <button type="button" aria-label="Previous resource" onClick={() => select(index - 1)}>
             <ChevronLeft />
           </button>
-          <div className="slide-dots">
+          <div
+            className="slide-dots flex items-center [&_button]:w-[24px] [&_button::after]:[content:''] [&_button::after]:w-[19px]
+              [&_button::after]:transform-[scaleX(0.37)] [&_button::after]:h-[7px] [&_button::after]:rounded-[10px]
+              [&_button::after]:[background:#ffffff80] [&_[aria-current]::after]:hidden
+              motion-safe:[&_button::after]:[transition:transform_180ms_ease-out,background-color_180ms_ease]"
+          >
             {picks.map((row, i) => (
               <button
                 key={row.slug}
@@ -188,9 +230,12 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
                 onClick={() => select(i)}
               >
                 {i === index && (
-                  <span className="pick-track" aria-hidden="true">
+                  <span
+                    className="pick-track w-[19px] h-[7px] overflow-hidden rounded-[10px] [background:color-mix(in_srgb,var(--tint)_45%,transparent)]"
+                    aria-hidden="true"
+                  >
                     <span
-                      className="pick-progress"
+                      className="pick-progress block h-full [background:var(--tint)] origin-[left] animate-pick-progress"
                       style={{
                         animationDuration: slideInterval + 'ms',
                         animationPlayState: playing ? 'running' : 'paused'
@@ -208,7 +253,8 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
             <ChevronRight />
           </button>
           <button
-            className="rotate"
+            className="rotate [.slide-controls_&_svg]:fill-[currentColor] [.slide-controls_&_svg]:size-[14px]
+              @max-[680px]:[.slide-controls_&]:absolute @max-[680px]:[.slide-controls_&]:right-[12px]"
             type="button"
             aria-label={running ? 'Pause slideshow' : 'Play slideshow'}
             onClick={() => setRunning(!running)}

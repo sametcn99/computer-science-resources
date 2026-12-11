@@ -101,7 +101,11 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
   }
   return (
     <form
-      className="search"
+      className="search flex items-center [background:var(--slate-2)] [border:1px_solid_var(--slate-6)] h-[40px] p-[0_12px] gap-[10px]
+        rounded-[9px] flex-1 min-w-0 max-w-[530px] text-(--soft) relative focus-within:[outline:2px_solid_var(--accent)]
+        focus-within:outline-offset-[3px] [&_input]:text-(--slate-12) [&_input]:w-full [&_input]:min-w-0 [&_input]:[outline:none]
+        [&_input::placeholder]:text-(--soft) [&_button]:min-w-[28px] [&_button]:h-[32px]
+        [&_input::-webkit-search-cancel-button]:hidden max-700:max-w-none max-700:[&_input]:text-[16px]"
       role="search"
       action={archive?.base ?? '/'}
       method="get"
@@ -192,22 +196,51 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
           <X />
         </button>
       ) : (
-        <span className="search-shortcut" aria-hidden="true">
+        <span
+          className="search-shortcut inline-flex flex-none gap-[3px] [&_kbd]:grid [&_kbd]:min-w-[19px] [&_kbd]:h-[20px]
+            [&_kbd]:place-items-center [&_kbd]:p-[0_4px] [&_kbd]:[border:1px_solid_var(--slate-6)] [&_kbd]:rounded-[5px]
+            [&_kbd]:[background:var(--slate-3)] [&_kbd]:text-(--slate-11)
+            [&_kbd]:[font:550_11px/1_var(--inter),system-ui,sans-serif] max-700:hidden"
+          aria-hidden="true"
+        >
           <kbd>{modifier}</kbd>
           <kbd>K</kbd>
         </span>
       )}
       {show && (
-        <div className="quick-search">
+        <div
+          className="quick-search [&_li]:flex [&_li]:items-center [&_li]:gap-[8px] [&_li]:justify-between [&_li]:p-[9px_12px]
+            [&_li]:rounded-[7px] [&_li]:cursor-pointer [&_li]:text-(--slate-12) [&_li]:font-[550] [&_li]:wrap-anywhere [&_a]:flex
+            [&_a]:items-center [&_a]:gap-[8px] [&_a]:text-(--accent) [&_a]:font-[550] [&_a]:text-[13px] [&_a]:min-h-[32px]
+            [&_a]:justify-between [&_a]:p-[9px_12px] [&_a]:rounded-[7px] [&_svg]:w-[16px] [&_a:hover]:[text-decoration:underline]
+            absolute z-1 top-[calc(100%+10px)] -left-px -right-px p-[6px] [border:1px_solid_var(--slate-6)] rounded-[12px]
+            [background:var(--slate-2)] [box-shadow:0_16px_48px_#0008] max-h-[min(55dvh,420px)] overflow-y-auto
+            overscroll-contain [&_p]:p-[10px_12px] [&_small]:block [&_small]:font-normal [&_small]:text-(--soft)
+            [&_small]:text-[12px] [&_li:hover]:[background:var(--slate-4)] [&_li:hover]:text-(--accent)
+            [&_li[aria-selected=true]]:[background:var(--slate-4)] [&_li[aria-selected=true]]:text-(--accent)
+            [&_li>span:not(.initial)]:flex-1 [&_li_:is(.brand,.initial)]:text-[14px] [&_li_:is(.brand,.initial)]:size-[24px]"
+        >
           {!current ? (
             <>
-              <span className="sr" role="status">
+              <span
+                className="sr absolute p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [border:0] size-px"
+                role="status"
+              >
                 Searching…
               </span>
               <div aria-hidden="true">
                 {['64%', '53%', '71%'].map((width) => (
-                  <div className="skeleton-option" key={width}>
-                    <Skeleton className="skeleton-icon" />
+                  <div
+                    className="skeleton-option [.quick-search_&]:flex [.quick-search_&]:items-center [.quick-search_&]:gap-[10px]
+                      [.quick-search_&]:min-h-[43px] [.quick-search_&]:p-[9px_12px]"
+                    key={width}
+                  >
+                    <Skeleton
+                      className="skeleton-icon inline-[32px] block-[32px] flex-none rounded-[8px]
+                        [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:inline-[22px]
+                        [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:block-[22px] [.skeleton-option_&]:inline-[24px]
+                        [.skeleton-option_&]:block-[24px] [.skeleton-option_&]:rounded-[6px]"
+                    />
                     <Skeleton width={width} />
                   </div>
                 ))}
