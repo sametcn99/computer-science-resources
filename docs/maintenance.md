@@ -219,3 +219,9 @@ The RSS reader also counts consecutive publisher groups when loading more. Curso
 ## Catalog analytics
 
 The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) regenerates [the report](catalog-analytics.md) after changes to `data/` on `main` and accepts manual runs from GitHub Actions. The job summary shows headline counts and links to the full report. A changed report becomes a documentation commit on `main` using the workflow's repository token. Each run reads the latest branch and retries against a fresh checkout if a concurrent push arrives first. Run `bun run report:catalog` followed by `bun run format` to reproduce the document locally.
+
+## Sponsorship
+
+The [sponsor page](https://csbuddy.dev/sponsor) explains the Resources spotlight and the in-feed RSS card. Both spots link to their respective section on that page. Placement inquiries use `sametcn99@gmail.com` and community contributions go to [GitHub Sponsors](https://github.com/sponsors/sametcn99).
+
+The [GitHub Sponsors workflow](../.github/workflows/github-sponsors.yml) queries active public sponsorships daily and accepts manual runs. It updates [the footer snapshot](../web/app/sponsor/github-sponsors.json) only when the public roster changes. Individuals and organizations are displayed separately. The workflow uses its GitHub token by default. Set the `CSBUDDY_SPONSORS_TOKEN` repository secret if the installation token cannot read the sponsor listing.

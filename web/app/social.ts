@@ -1,5 +1,5 @@
 import { all, categories, pages } from './catalog'
-import { origin, pageSize, resourcePath, siteName } from './shared'
+import { origin, pageSize, resourcePath, siteName, sponsorPath } from './shared'
 import { priceLabels } from '../../data/pricing.json'
 
 export type SocialCard = {
@@ -74,6 +74,14 @@ register('/rss', {
   category: 'articles-research',
   footer: siteName,
   badge: 'Latest posts'
+})
+register(sponsorPath, {
+  title: 'Sponsor CSBuddy',
+  label: 'Sponsorship',
+  description:
+    'Support the open-source archive or feature your project in Resources and the RSS Feed.',
+  footer: siteName,
+  badge: 'GitHub Sponsors'
 })
 for (const row of all) {
   const host = new URL(row.url).hostname.replace(/^www\./, '')

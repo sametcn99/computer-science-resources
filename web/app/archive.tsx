@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import type { Collection } from './catalog'
 import {
-  sponsorshipUrl,
+  resourcesSponsorPath,
   pagePath,
   pageSize,
   prices,
@@ -393,7 +393,7 @@ export default function Archive({
       )}
       {showHighlights && (
         <>
-          <a className="sponsor-card" href={sponsorshipUrl}>
+          <SiteLink className="sponsor-card" href={resourcesSponsorPath}>
             <span className="sponsor-copy">
               <span className="sponsor-byline">
                 <span className="sponsor-mark">
@@ -415,7 +415,7 @@ export default function Archive({
             <span className="sponsor-cta">
               Sponsor this spot <ArrowUpRight aria-hidden="true" />
             </span>
-          </a>
+          </SiteLink>
           {!!picks?.length && <Carousel key={price} picks={picks} />}
         </>
       )}

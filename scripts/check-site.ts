@@ -119,6 +119,17 @@ async function checkPage(url: URL) {
     expect(crumbs.at(-1)?.item, url.pathname).toBe(target)
     for (const [i, crumb] of crumbs.entries()) expect(crumb.position).toBe(i + 1)
   }
+  if (url.pathname === '/sponsor') {
+    for (const fragment of [
+      'id="resources-spot"',
+      'id="rss-spot"',
+      'mailto:sametcn99@gmail.com?',
+      'https://github.com/sponsors/sametcn99'
+    ])
+      expect(html).toContain(fragment)
+    expect(html).toContain('AGPL 3.0')
+    return
+  }
   if (url.pathname === '/rss') {
     expect(schema['@type']).toBe('CollectionPage')
     const posts: Post[] = JSON.parse(await get('/rss/posts.json'))
@@ -201,9 +212,7 @@ async function checkPicks(path: string, resources: Set<string>) {
     (m) => details.get(urls[0].origin + m[1])
   )
   if (picks.length) {
-    const invitation = html.indexOf(
-      'class="sponsor-card" href="mailto:sametcn99@gmail.com?subject=CSBuddy%20sponsorship"'
-    )
+    const invitation = html.indexOf('class="sponsor-card" href="/sponsor#resources-spot"')
     expect(invitation >= 0 && invitation < html.indexOf('class="spotlight"'), path).toBeTruthy()
   }
   expect(picks.length <= 5, path).toBeTruthy()

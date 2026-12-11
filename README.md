@@ -70,6 +70,10 @@ See the [Coolify deployment steps](docs/maintenance.md#deployment) to publish on
 
 For search, navigation or display issues, [report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml).
 
+## Sponsorship
+
+Support development through [GitHub Sponsors](https://github.com/sponsors/sametcn99) or see [CSBuddy sponsorship placements](https://csbuddy.dev/sponsor) for the Resources and RSS spots.
+
 ## License and attribution
 
-CSBuddy uses the [Apache License 2.0](LICENSE). Brand artwork comes from [Simple Icons](https://simpleicons.org/) (CC0). External learning materials, previews, icons and trademarks remain subject to their owners’ terms.
+The CSBuddy application is distributed under the [GNU Affero General Public License v3.0 only](LICENSE). The [curated resource catalog](data/resources) and earlier application versions are available under the [Apache License 2.0](licenses/Apache-2.0.txt). Brand artwork comes from [Simple Icons](https://simpleicons.org/) (CC0). External learning materials, previews, icons and trademarks remain subject to their owners’ terms.

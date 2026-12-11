@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { pages, all } from './catalog'
-import { origin, resourcePath } from './shared'
+import { origin, resourcePath, sponsorPath } from './shared'
 export default function sitemap(): MetadataRoute.Sitemap {
   const collections = [...pages]
     .filter(
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map(([path]) => ({ url: origin + path }))
   return collections.concat(
     { url: origin + '/rss' },
+    { url: origin + sponsorPath },
     all.filter((row) => !row.canonicalSlug).map((row) => ({ url: origin + resourcePath(row) }))
   )
 }

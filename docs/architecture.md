@@ -60,7 +60,7 @@ The [catalog model](../shared/catalog.ts) builds category, topic and price colle
 
 Tranco matches the hostname first and falls back to the registered domain. OpenPageScore uses the registered domain. Both use the public suffix list with private suffixes when finding registered domains. Stack boundaries use consecutive matching source hostnames. The worker uses the checked-in provider snapshots at startup and publishes a complete order for each collection in runtime SQLite. It refreshes Tranco through the metadata loop and queries OpenPageScore weekly or when the catalog changes. A single transaction publishes all collection orders and advances their version pointer. The browser pins one version for a set of numbered pages or virtual windows. The static HTML, search index and no-worker fallback use the editorial order. Popular Picks continue to read Tranco from runtime metadata.
 
-The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) runs when `data/` changes on `main`. It regenerates [the catalog analytics report](catalog-analytics.md) from the same catalog and ranking inputs. The report counts each exact URL once globally, rolls pages up to their registered domain, and shows category, pricing and ranking coverage. The workflow commits the generated document if its content changes. The site footer links to that document.
+The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) runs when `data/` changes on `main`. It regenerates [the catalog analytics report](catalog-analytics.md) from the same catalog and ranking inputs. The report counts each exact URL once globally, rolls pages up to their registered domain, and shows category, pricing and ranking coverage. The workflow commits the generated document if its content changes. The site footer links to that document. The [GitHub Sponsors workflow](../.github/workflows/github-sponsors.yml) separately mirrors active, public sponsorships for the footer.
 
 ```mermaid
 flowchart TD
@@ -95,6 +95,7 @@ Compiled build files stay out of Git. The analytics report is tracked in Git. Bu
 | `/resource/[slug]` | Editorial summary, price, topic memberships, publisher link and similar resources. The interactive preview reads runtime enrichment when available. |
 | `/saved` | Resource bookmarks from the current browser. A static shell loads the browser's selection after hydration. |
 | `/rss` | Dynamically renders the latest available publication and its first 24 articles. The reader handles article search, filters, views and later pages. |
+| `/sponsor` | Sponsorship options, example placements, GitHub Sponsors and contact details. Static HTML. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |
 | `/og/[id]` | On-demand Open Graph and Twitter PNG rendering for known content hashes. |
 | `/robots.txt` and `/sitemap.xml` | Crawler policy and canonical discovery. |

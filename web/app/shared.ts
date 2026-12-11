@@ -7,6 +7,10 @@ const site = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev')
 export const origin = site.origin
 export const repo = 'https://github.com/sametcn99/computer-science-resources'
 export const contactEmail = 'sametcn99@gmail.com'
+export const githubSponsorsUrl = 'https://github.com/sponsors/sametcn99'
+export const sponsorPath = '/sponsor'
+export const resourcesSponsorPath = sponsorPath + '#resources-spot'
+export const rssSponsorPath = sponsorPath + '#rss-spot'
 export const sponsorshipUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(siteName + ' sponsorship')}`
 export function referralUrl(href: string) {
   const url = new URL(href)

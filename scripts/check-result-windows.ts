@@ -364,10 +364,28 @@ try {
   const sponsor = grouped.getByRole('link', { name: 'Sponsor this spot' })
   for (const view of ['Grid view', 'List view', 'Compact view']) {
     await grouped.getByRole('radio', { name: view }).click()
-    expect(await sponsor.getAttribute('href')).toBe(
-      'mailto:sametcn99@gmail.com?subject=CSBuddy%20sponsorship'
-    )
+    expect(await sponsor.getAttribute('href')).toBe('/sponsor#rss-spot')
   }
+  await sponsor.click()
+  await grouped.waitForURL('**/sponsor#rss-spot')
+  await grouped.getByRole('heading', { name: 'Sponsor CSBuddy' }).waitFor()
+  expect(
+    await grouped.getByRole('link', { name: 'Email about a spot' }).getAttribute('href')
+  ).toContain('mailto:sametcn99@gmail.com?subject=CSBuddy%20sponsorship')
+  await grouped.goto('/')
+  await grouped.locator('.sponsor-card').click()
+  await grouped.waitForURL('**/sponsor#resources-spot')
+  await grouped.getByRole('heading', { name: 'Individuals', exact: true }).waitFor()
+  await grouped.getByRole('heading', { name: 'Organizations', exact: true }).waitFor()
+  expect(
+    await grouped
+      .getByRole('link', { name: 'Sponsor on GitHub', exact: true })
+      .first()
+      .getAttribute('href')
+  ).toBe('https://github.com/sponsors/sametcn99')
+  expect(await grouped.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+    true
+  )
   await grouped.close()
   await delayedKeyboardPage()
   await filteredPagination()

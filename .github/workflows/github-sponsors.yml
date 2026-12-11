@@ -1,0 +1,49 @@
+name: GitHub Sponsors
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/github-sponsors.yml'
+      - 'scripts/sync-github-sponsors.ts'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-sponsors
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Update the public sponsor directory
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Publish GitHub Sponsors
+        env:
+          GH_TOKEN: ${{ secrets.CSBUDDY_SPONSORS_TOKEN || github.token }}
+        run: |
+          bun scripts/sync-github-sponsors.ts
+          bun run format
+          git add -- web/app/sponsor/github-sponsors.json
+          git restore --worktree -- .
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update the public GitHub sponsor directory"
+          bun run format
+          git diff --exit-code HEAD -- web/app/sponsor/github-sponsors.json
+          git restore --worktree -- .
+          git pull --rebase origin main
+          git push origin HEAD:main

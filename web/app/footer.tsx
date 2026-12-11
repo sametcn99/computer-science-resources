@@ -1,7 +1,9 @@
-import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake, ImagePlus } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake } from 'lucide-react'
 import { all, sections } from './catalog'
 import { SiteLink } from './navigation'
-import { repo, siteLogoPath, siteName } from './shared'
+import { SponsorDirectory } from './sponsor/directory'
+import sponsorSnapshot from './sponsor/github-sponsors.json'
+import { githubSponsorsUrl, repo, siteLogoPath, siteName, sponsorPath } from './shared'
 
 // Single-topic collections already have a link in the category list.
 const topics = sections
@@ -19,7 +21,6 @@ const community = [
   ['Report an issue', 'issues/new?template=bug.yml'],
   ['Accessibility', 'blob/main/ACCESSIBILITY.md']
 ]
-const sponsorsUrl = 'https://github.com/sponsors/sametcn99'
 
 export default function Footer() {
   return (
@@ -27,24 +28,17 @@ export default function Footer() {
       <div className="footer-inner">
         <section className="footer-sponsors" aria-labelledby="footer-sponsors">
           <div className="footer-sponsors-heading">
-            <h2 id="footer-sponsors">Community sponsorship</h2>
-            <a href={sponsorsUrl} className="footer-sponsors-cta">
+            <h2 id="footer-sponsors">GitHub Sponsors</h2>
+            <a href={githubSponsorsUrl} className="footer-sponsors-cta">
               <HeartHandshake aria-hidden="true" />
               Sponsor on GitHub
               <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
-          <a href={sponsorsUrl} className="footer-sponsors-link">
-            <span className="sr">Sponsor CSBuddy on GitHub</span>
-            <ul className="footer-sponsor-slots" aria-hidden="true">
-              {['one', 'two', 'three', 'four'].map((slot) => (
-                <li key={slot}>
-                  <ImagePlus />
-                  <span>Your logo here</span>
-                </li>
-              ))}
-            </ul>
-          </a>
+          <SponsorDirectory sponsors={sponsorSnapshot} />
+          <SiteLink href={sponsorPath}>
+            Explore sponsorship placements <ArrowRight aria-hidden="true" />
+          </SiteLink>
         </section>
         <div className="footer-grid">
           <div className="footer-about">
@@ -101,9 +95,9 @@ export default function Footer() {
             <svg aria-hidden="true">
               <use href="/brands.svg#github" />
             </svg>
-            GitHub
+            Source code
           </a>
-          <a href={repo + '/blob/main/LICENSE'}>Apache 2.0</a>
+          <a href={repo + '/blob/main/LICENSE'}>AGPL 3.0</a>
           <a href="/sitemap.xml">Sitemap</a>
           <a href="/llms.txt">AI agent guide</a>
           <a className="footer-top" href="#top">

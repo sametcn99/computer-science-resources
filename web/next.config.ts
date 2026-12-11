@@ -43,7 +43,7 @@ export default {
       "frame-ancestors 'none'",
       "frame-src 'none'",
       "form-action 'self'",
-      "img-src 'self' data: blob:",
+      "img-src 'self' data: blob: https://avatars.githubusercontent.com",
       "style-src 'self' 'unsafe-inline'",
       "script-src-attr 'none'",
       'script-src ' + scriptSources.join(' '),
