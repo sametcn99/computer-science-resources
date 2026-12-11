@@ -75,6 +75,13 @@ register('/rss', {
   footer: siteName,
   badge: 'Latest posts'
 })
+register('/agents', {
+  title: 'Use CSBuddy with AI agents',
+  label: 'Agent guide',
+  description: 'Connect a client, explore the tools and build a source-backed learning plan.',
+  footer: siteName,
+  badge: 'WebMCP / MCP'
+})
 register(sponsorPath, {
   title: 'Sponsor CSBuddy',
   label: 'Sponsorship',

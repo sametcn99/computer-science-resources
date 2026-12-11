@@ -119,6 +119,11 @@ async function checkPage(url: URL) {
     expect(crumbs.at(-1)?.item, url.pathname).toBe(target)
     for (const [i, crumb] of crumbs.entries()) expect(crumb.position).toBe(i + 1)
   }
+  if (url.pathname === '/agents') {
+    for (const tool of ['browse_collection', 'search_rss_posts', 'search_resources'])
+      expect(html).toContain(tool)
+    return
+  }
   if (url.pathname === '/sponsor') {
     for (const fragment of [
       'id="resources-spot"',

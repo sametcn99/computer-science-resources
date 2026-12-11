@@ -228,6 +228,8 @@ CSBuddy has no account database. Resource bookmarks and RSS read history stay in
 
 ## Agent and crawler interfaces
 
+The public `/agents` guide documents connection options, browser tools, prompts and workflows. Both agent dialogs link to their corresponding guide section.
+
 All catalog representations use the same editorial source and search index. [The request proxy](../web/proxy.ts) serves Markdown for matching archive and resource routes when the client prefers `text/markdown`. HTML and Markdown share the same collection and detail identities. The site advertises discovery links and exposes these surfaces.
 
 - `/llms.txt` outlines the archive and lists search entry points. `/llms-full.txt` enumerates distinct resources with short descriptions and links.

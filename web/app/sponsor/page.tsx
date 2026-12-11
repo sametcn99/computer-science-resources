@@ -8,6 +8,7 @@ import {
   Rss
 } from 'lucide-react'
 import { all, sections } from '../catalog'
+import { GuideHero } from '../guide-hero'
 import { Shell } from '../library'
 import { metadataFor, schemaPage } from '../seo'
 import { contactEmail, githubSponsorsUrl, sponsorPath, sponsorshipUrl } from '../shared'
@@ -47,31 +48,51 @@ export default function Sponsor() {
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Escaped JSON-LD for structured data.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
         />
-        <section
-          className="sponsor-hero p-[clamp(26px,6vw,64px)] [border:1px_solid_var(--mint-6)] rounded-[18px]
-            [background:radial-gradient(ellipse_at_88%_0%,var(--mint-4),transparent_65%),var(--slate-2)] [&>svg]:text-(--mint-11)
-            [&_h1]:m-[12px_0_8px] [&_h1]:text-[clamp(34px,6vw,64px)] [&_h1]:tracking-[-0.045em] [&_h1]:leading-[1.04]
-            [&_p]:text-[16px]"
-        >
-          <HeartHandshake aria-hidden="true" />
-          <h1>{title}</h1>
-          <p className="max-w-[55ch]">
-            Help maintain the open-source computer science archive, or introduce your project to
-            readers who browse Resources and follow the RSS Feed.
-          </p>
-          <div
-            className="sponsor-actions flex items-center flex-wrap gap-[14px] mt-[22px] [.sponsor-page_&_a]:inline-flex
+        <GuideHero
+          tone="mint"
+          label="CSBuddy / Sponsorship"
+          title={title}
+          actions={
+            <div
+              className="sponsor-actions flex items-center flex-wrap gap-[14px] mt-[22px] [.sponsor-page_&_a]:inline-flex
               [.sponsor-page_&_a]:items-center [.sponsor-page_&_a]:gap-[8px] [.sponsor-page_&_a]:w-fit
               [.sponsor-page_&_a]:min-h-[40px] [.sponsor-page_&_a]:font-[650]"
-          >
-            <a className={`sponsor-primary ${sponsorPrimaryClasses}`} href="#placements">
-              Compare placements <ArrowDown aria-hidden="true" />
-            </a>
-            <a href={githubSponsorsUrl}>
-              Sponsor on GitHub <ArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
-        </section>
+            >
+              <a className={`sponsor-primary ${sponsorPrimaryClasses}`} href="#placements">
+                Compare placements <ArrowDown aria-hidden="true" />
+              </a>
+              <a href={githubSponsorsUrl}>
+                Sponsor on GitHub <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+          }
+          illustration={
+            <>
+              <div className="mb-4 flex items-center gap-2 font-mono text-xs text-(--mint-11)">
+                <HeartHandshake /> Where your project appears
+              </div>
+              <a
+                href="#resources-spot"
+                className="mb-2 flex items-center gap-3 rounded-lg bg-(--mint-3) p-4"
+              >
+                <PanelsTopLeft />
+                <strong>Resources spotlight</strong>
+                <ArrowDown className="ml-auto" />
+              </a>
+              <a
+                href="#rss-spot"
+                className="flex items-center gap-3 rounded-lg bg-(--violet-3) p-4"
+              >
+                <Rss />
+                <strong>RSS Feed card</strong>
+                <ArrowDown className="ml-auto" />
+              </a>
+            </>
+          }
+        >
+          Support the open-source computer science archive, or introduce your project to readers
+          looking for their next course, tool or technical read.
+        </GuideHero>
 
         <section id="placements" aria-labelledby="placement-heading">
           <h2 id="placement-heading">Sponsored placements</h2>
@@ -80,7 +101,7 @@ export default function Sponsor() {
           </p>
           <div className="sponsor-placements grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-[14px] mt-[16px]">
             <article id="resources-spot" className={`sponsor-placement ${sponsorPlacementClasses}`}>
-              <div className="sponsor-placement-icon text-(--mint-11)">
+              <div className="sponsor-placement-icon grid size-11 place-items-center rounded-xl bg-(--mint-3) text-(--mint-11)">
                 <PanelsTopLeft aria-hidden="true" />
               </div>
               <h3>Resources spotlight</h3>
@@ -107,7 +128,7 @@ export default function Sponsor() {
               </div>
             </article>
             <article id="rss-spot" className={`sponsor-placement ${sponsorPlacementClasses}`}>
-              <div className="sponsor-placement-icon text-(--mint-11)">
+              <div className="sponsor-placement-icon grid size-11 place-items-center rounded-xl bg-(--violet-3) text-(--violet-11)">
                 <Rss aria-hidden="true" />
               </div>
               <h3>RSS Feed card</h3>
@@ -120,7 +141,9 @@ export default function Sponsor() {
                 This spot fits a release, event or article with a specific date or call to action.
                 For example, a tool team could link to release notes for a new open-source debugger.
               </p>
-              <div className={`sponsor-example sponsor-example-rss ${sponsorExampleClasses}`}>
+              <div
+                className={`sponsor-example sponsor-example-rss [&.sponsor-example-rss]:bg-(--violet-3) ${sponsorExampleClasses}`}
+              >
                 <span>Example · Sponsored</span>
                 <strong>Try the new trace debugger</strong>
                 <p className="max-w-[70ch]">

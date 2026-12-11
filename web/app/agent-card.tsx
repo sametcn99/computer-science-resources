@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { CopyButton } from './copy-button'
 import * as Dialog from '@radix-ui/react-dialog'
-import { ArrowUpRight, Bot, Check, ChevronRight, Copy, Link2, X } from 'lucide-react'
+import { ArrowUpRight, Bot, ChevronRight, X } from 'lucide-react'
 import { agentGuides, type AgentArea } from './agent-guidance'
 
 const overlayClasses = `fixed inset-0 z-4 [background:#0009] motion-safe:[&[data-state=open]]:animate-overlay-enter
@@ -27,67 +28,6 @@ const agentCardClasses = `[&_h2_svg]:text-(--violet-11) [--panel-offset-y:-8px] 
     [.agent-card-rss&]:z-25 min-[951px]:[.agent-card-rss&]:fixed min-[951px]:[.agent-card-rss&]:inset-[50%_auto_auto_50%]
     min-[951px]:[.agent-card-rss&]:transform-[translate(-50%,-50%)]
     min-[951px]:[.agent-card-rss&]:w-[min(488px,calc(100vw-32px))] min-[951px]:[.agent-card-rss&]:max-h-[calc(100dvh-48px)]`
-
-function CopyButton({
-  value,
-  label,
-  link = false
-}: {
-  value: string
-  label: string
-  link?: boolean
-}) {
-  const manual = useRef<HTMLTextAreaElement>(null)
-  const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle')
-  useEffect(() => {
-    if (state === 'manual') manual.current?.focus()
-    if (state !== 'copied') return
-    const timer = window.setTimeout(() => setState('idle'), 2200)
-    return () => window.clearTimeout(timer)
-  }, [state])
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value)
-      setState('copied')
-    } catch {
-      setState('manual')
-    }
-  }
-  const Icon = state === 'copied' ? Check : link ? Link2 : Copy
-  return (
-    <>
-      <button
-        className="agent-copy gap-[7px] font-[550] [background:var(--mint-3)] [border:1px_solid_var(--mint-6)] rounded-[7px] min-h-[40px]
-          w-full text-(--mint-11) [&:hover]:[background:var(--mint-4)] [&_svg]:size-[15px]"
-        type="button"
-        onClick={copy}
-      >
-        <Icon aria-hidden="true" />
-        {state === 'copied' ? 'Copied' : label}
-      </button>
-      <span
-        className="sr absolute p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [border:0] size-px"
-        role="status"
-      >
-        {state === 'copied'
-          ? 'Copied to clipboard'
-          : state === 'manual'
-            ? 'Select the text below to copy it manually.'
-            : ''}
-      </span>
-      {state === 'manual' && (
-        <textarea
-          ref={manual}
-          aria-label="Select and copy manually"
-          readOnly
-          rows={link ? 2 : 6}
-          value={value}
-          onFocus={(event) => event.currentTarget.select()}
-        />
-      )}
-    </>
-  )
-}
 
 export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
   const [open, setOpen] = useState(false)
@@ -125,6 +65,12 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
           </Dialog.Close>
         </div>
         <Dialog.Description>{guide.description}</Dialog.Description>
+        <a
+          className="my-3 gap-2 font-semibold text-(--violet-11) hover:underline"
+          href={'/agents#' + area}
+        >
+          Explore the full agent guide <ArrowUpRight aria-hidden="true" />
+        </a>
         <section
           className="agent-tool-section [&_dl]:grid [&_dl]:gap-[8px] [&_dl]:m-0 [&_dl_div]:p-[7px_9px]
             [&_dl_div]:[border:1px_solid_var(--slate-6)] [&_dl_div]:rounded-[7px] [&_dl_div]:[background:var(--slate-2)]
