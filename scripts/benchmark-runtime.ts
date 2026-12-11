@@ -1,5 +1,5 @@
-import { GET } from '../app/rss/search.json/route'
-import { current } from '../app/rss/publication'
+import { GET } from '../web/app/rss/search.json/route'
+import { current } from '../shared/rss/publication'
 
 const { count, version } = await current()
 if (!count) throw Error('Populate CSBUDDY_STORAGE with the worker or the offline fixture first')

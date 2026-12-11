@@ -13,7 +13,7 @@ type Topic = Named & {
 }
 type CheckFile = (kind: 'category' | 'topic', data: unknown, file: string) => void
 
-export const resourceRoot = 'data/resources'
+export const resourceRoot = process.env.CSBUDDY_RESOURCE_ROOT ?? 'data/resources'
 const entries = new Bun.Glob('*')
 const directories = new Bun.Glob('*/')
 

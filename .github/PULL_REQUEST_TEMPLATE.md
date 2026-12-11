@@ -1,18 +1,28 @@
-## What changed?
+## Summary
 
-<!-- Link the issue if there is one. For a catalog edit, include the topic and original URL. For a moved resource, include both URLs. -->
+<!-- Explain what changed, why it matters, and which parts of CSBuddy are affected. -->
 
-## How did you check it?
+## Related issues
 
-<!-- Describe how you verified the material and price, or list the checks you ran. Mention any limitations. GitHub web edits can rely on CI for local checks. -->
+<!-- Link relevant issues. Use “Closes #123” only when this PR fully resolves that issue. Delete this section if there are no related issues. -->
 
-## Review checklist
+## Verification
 
-<!-- Keep only the items that apply. See CONTRIBUTING.md for the catalog example. -->
+<!-- List the commands or manual steps you ran and their results. Note any checks still pending. For GitHub web edits, say which checks you expect CI to run. -->
 
-- [ ] I checked the archive and open pull requests for this URL.
-- [ ] The destination leads directly to learning material. I updated the relevant file in `data/resources/<category>/topics/`.
-- [ ] The entry has a short description, a distinct original English summary and the correct price. All listings for this URL share the same summary.
-- [ ] I reviewed any generated preview or icon changes included in this pull request.
-- [ ] I tested interface changes with a keyboard and a narrow viewport.
-- [ ] I updated affected documentation or examples.
+## Change-specific details
+
+<!--
+Keep this section if one or more prompts applies. Describe the checks and evidence in your own words.
+
+- Catalog addition or correction. Include the resource URL and affected topics. Explain how you verified the destination, summary, and pricing. For a move, include both URLs.
+- Catalog removal. Include the resource, removal reason, and affected topics. Check other listings for the same URL and say which ones should remain.
+- Bug fix or user interface. Include the reproduction steps and expected behavior after the fix. Add screenshots for visible changes and note relevant keyboard and narrow-viewport checks.
+- Search or performance. Report before and after results using the same query or workload. Include the environment, data size, and metric.
+- RSS, worker, API, or agent tools. Identify changed inputs, outputs, filters, or scheduling. Note how you verified compatibility and relevant failure or restart behavior.
+- Documentation. Name the affected guides and verify changed examples, commands, and links.
+-->
+
+## Deployment and compatibility
+
+<!-- Keep this section for changes that affect deployment, persistent data, public URLs or API consumers. Describe any migration, configuration, rollout or rollback steps, and how to verify the deployment. -->

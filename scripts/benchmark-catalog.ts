@@ -4,7 +4,7 @@ const modes = ['development', 'production'] as const
 const samples = { development: [] as number[], production: [] as number[] }
 const probe = `
   const start = performance.now()
-  const { all, pages } = await import('./app/catalog')
+  const { all, pages } = await import('./web/app/catalog')
   console.log(JSON.stringify([performance.now()-start, all.length, pages.size]))
 `
 let counts: number[] | undefined
@@ -12,7 +12,7 @@ let counts: number[] | undefined
 for (let i = 0; i <= 15; i++) {
   for (const mode of i % 2 ? modes : [...modes].reverse()) {
     const result = Bun.spawnSync([process.execPath, '-e', probe], {
-      env: { ...process.env, NODE_ENV: mode }
+      env: { ...process.env, NODE_ENV: mode, CSBUDDY_CATALOG_DIR: 'web/.search' }
     })
     if (result.exitCode) throw Error(result.stderr.toString())
     const [ms, ...size]: number[] = JSON.parse(result.stdout.toString())
@@ -27,8 +27,8 @@ for (const mode of modes) {
 }
 console.log(
   'Catalog artifact',
-  Bun.file('.search/catalog.zst').size,
+  Bun.file('web/.search/catalog.zst').size,
   'bytes. Search index',
-  Bun.file('.search/resources.sqlite').size,
+  Bun.file('web/.search/resources.sqlite').size,
   'bytes.'
 )

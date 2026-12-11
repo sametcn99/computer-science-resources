@@ -57,9 +57,9 @@ jobs:
       - name: Cache Turbopack compilation
         uses: actions/cache@v5
         with:
-          path: .next/cache/turbopack
-          key: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'next.config.ts', 'tsconfig.json') }}-${{ hashFiles('app/**', 'pages/**', 'data/**', 'public/*.svg', 'proxy.ts') }}
-          restore-keys: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'next.config.ts', 'tsconfig.json') }}-
+          path: web/.next/cache/turbopack
+          key: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'web/next.config.ts', 'web/tsconfig.json', 'tsconfig.json') }}-${{ hashFiles('web/app/**', 'web/pages/**', 'data/**', 'shared/**', 'web/public/*.svg', 'web/proxy.ts') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'web/next.config.ts', 'web/tsconfig.json', 'tsconfig.json') }}-
 
       - name: Compile the catalog and type-check the site offline
         run: bun run build:site
@@ -67,8 +67,8 @@ jobs:
       - name: Verify sitemap, legacy routes and agent access
         run: |
           export CSBUDDY_STORAGE="$RUNNER_TEMP/csbuddy-rss"
-          bun scripts/rss-fixture.ts
-          bun node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
+          bun worker/tests/rss-fixture.ts
+          sh web/run-next.sh start --hostname 127.0.0.1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3000/robots.txt

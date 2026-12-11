@@ -1,0 +1,86 @@
+import { maxQuery } from '../../../shared/search'
+
+export const tabs = ['All', 'Unread', 'Saved'] as const
+export const dateRanges = [
+  ['', 'Any time'],
+  ['1', 'Last 24 hours'],
+  ['7', 'Last 7 days'],
+  ['30', 'Last 30 days']
+] as const
+
+export const maxSources = 12
+export const maxTopics = 12
+export const maxFilterLength = 5500
+
+export type Filters = {
+  tab: (typeof tabs)[number]
+  query: string
+  topics: string[]
+  sources: string[]
+  days: (typeof dateRanges)[number][0]
+  oldest: boolean
+}
+
+export type FeedFilters = Pick<Filters, 'topics' | 'sources' | 'days'>
+export type SavedView = { id: string; name: string; filters: Filters }
+
+export const defaults: Filters = {
+  tab: 'All',
+  query: '',
+  topics: [],
+  sources: [],
+  days: '',
+  oldest: false
+}
+
+export const presets: SavedView[] = [
+  { id: 'morning', name: 'Morning briefing', filters: { ...defaults, tab: 'Unread', days: '1' } },
+  {
+    id: 'engineering',
+    name: 'Engineering weekly',
+    filters: { ...defaults, topics: ['Engineering Publications'], days: '7' }
+  },
+  {
+    id: 'research',
+    name: 'Research roundup',
+    filters: { ...defaults, topics: ['Academic Journals', 'Research Archives'], days: '30' }
+  }
+]
+
+function selected(values: string[], size: number, limit: number) {
+  return [...new Set(values.filter((value) => value && value.length <= size))].slice(0, limit)
+}
+
+export function readFilters(params: URLSearchParams): Filters {
+  return {
+    tab: tabs.find((tab) => tab.toLowerCase() === params.get('view')) ?? 'All',
+    query: (params.get('q') ?? '').slice(0, maxQuery),
+    topics: selected(params.getAll('topic'), 256, maxTopics),
+    sources: selected(params.getAll('source'), 2048, maxSources),
+    days: dateRanges.find(([value]) => value === params.get('days'))?.[0] ?? '',
+    oldest: params.get('sort') === 'old'
+  }
+}
+
+export function filterParams(filters: Filters, since?: string) {
+  const params = new URLSearchParams()
+  if (filters.query.trim()) params.set('q', filters.query.trim())
+  for (const topic of [...filters.topics].sort()) params.append('topic', topic)
+  for (const source of [...filters.sources].sort()) params.append('source', source)
+  if (filters.oldest) params.set('sort', 'old')
+  if (since !== undefined) {
+    if (since) params.set('since', since)
+  } else {
+    if (filters.days) params.set('days', filters.days)
+    if (filters.tab !== 'All') params.set('view', filters.tab.toLowerCase())
+  }
+  return params
+}
+
+export function dateLabel(days: Filters['days']) {
+  return dateRanges.find(([value]) => value === days)![1]
+}
+
+export function toggle(values: string[], value: string) {
+  return values.includes(value) ? values.filter((item) => item !== value) : [...values, value]
+}

@@ -1,8 +1,8 @@
 import { expect } from 'bun:test'
 import { validateSummaries } from './catalog-validation'
 import { readCatalog } from '../data/catalog'
-import { all as searchIndex } from '../app/catalog'
-import type { Post } from '../app/rss/posts'
+import { all as searchIndex } from '../web/app/catalog'
+import type { Post } from '../shared/rss/posts'
 
 type PageSchema = {
   '@type': string
@@ -245,7 +245,14 @@ for (const category of categories) {
     ).toBeTruthy()
     for (const r of topic.resources) expected.add(r.url)
     await checkPicks(path + topic.id, new Set(topic.resources.map((r) => r.url)))
-    for (const suffix of ['free/', 'freemium/', 'paid/']) await get(path + topic.id + '/' + suffix)
+    for (const price of ['free', 'freemium', 'paid']) {
+      const matching = new Set(
+        topic.resources.filter((row) => row.price === price).map((row) => row.url)
+      )
+      const count = await checkPicks(path + topic.id + '/' + price, matching)
+      if (category.id === 'interactive' && topic.id === 'coding-exercises')
+        expect(count, 'Price-filtered topics include popular picks').toBeGreaterThan(0)
+    }
   }
 }
 expect((await checkPicks('/', expected)) > 0, 'Missing popular picks').toBeTruthy()

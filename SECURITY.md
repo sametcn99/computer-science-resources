@@ -15,7 +15,7 @@ Remove tokens, cookies, personal data and private URLs from logs or screenshots.
 
 ## Scope and follow-up
 
-The maintained version is the current default branch and its production deployment. Reports can cover catalog rendering, the build-time preview and favicon fetcher, Markdown responses, public search and MCP endpoints, or GitHub and deployment workflows. For a problem involving a catalog entry, identify the archive detail page and affected topic file if known.
+The maintained version is the current default branch and its production deployment. Reports can cover catalog rendering, the background worker’s RSS, preview and favicon fetchers, Markdown responses, public search and MCP endpoints, or GitHub and deployment workflows. See the [architecture security boundaries](docs/architecture.md#security-boundaries) for the deployed controls. For a problem involving a catalog entry, identify the archive detail page and affected topic file if known.
 
 The maintainer can ask follow-up questions and coordinate a fix in the private report. Please use that thread to agree on disclosure timing.
 

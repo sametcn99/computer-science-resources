@@ -36,15 +36,15 @@
   "overrides": [
     {
       "includes": [
-        "app/archive.tsx",
-        "app/carousel.tsx",
-        "app/search-box.tsx",
-        "app/virtual-results.tsx"
+        "web/app/archive.tsx",
+        "web/app/carousel.tsx",
+        "web/app/search-box.tsx",
+        "web/app/virtual-results.tsx"
       ],
       "linter": { "rules": { "a11y": { "useSemanticElements": "off" } } }
     },
     {
-      "includes": ["app/search-box.tsx"],
+      "includes": ["web/app/search-box.tsx"],
       "linter": {
         "rules": {
           "a11y": {
@@ -56,19 +56,24 @@
       }
     },
     {
-      "includes": ["app/virtual-results.tsx"],
+      "includes": ["web/app/virtual-results.tsx"],
       "linter": { "rules": { "a11y": { "noStaticElementInteractions": "off" } } }
     },
     {
-      "includes": ["app/footer.tsx", "app/library.tsx", "app/mark.tsx", "app/og/render.tsx"],
+      "includes": [
+        "web/app/footer.tsx",
+        "web/app/library.tsx",
+        "web/app/mark.tsx",
+        "web/app/og/render.tsx"
+      ],
       "linter": { "rules": { "performance": { "noImgElement": "off" } } }
     },
     {
-      "includes": ["app/og/render.tsx", "public/brands.svg", "public/logo.svg"],
+      "includes": ["web/app/og/render.tsx", "web/public/brands.svg", "web/public/logo.svg"],
       "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
     },
     {
-      "includes": ["app/style.css"],
+      "includes": ["web/app/style.css"],
       "linter": { "rules": { "complexity": { "noImportantStyles": "off" } } }
     },
     {

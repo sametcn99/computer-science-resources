@@ -1,6 +1,6 @@
 # CSBuddy
 
-[Browse the archive](https://csbuddy.dev/) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml)
+[Browse the archive](https://csbuddy.dev/) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) · [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml)
 
 CSBuddy is a community-maintained archive of computer science courses, coding exercises, labs, interview practice, projects and [written articles and research](https://csbuddy.dev/resources/articles-research). Each resource has a page with a summary, pricing, topics and related resources.
 
@@ -11,7 +11,7 @@ CSBuddy is a community-maintained archive of computer science courses, coding ex
 - **Choose how to browse.** Pages show 24 resources at a time. Turn on **Infinite scroll** beside the sorting controls for a continuous list. The browser remembers your choice.
 - **Compare options.** Filter by price, switch between grid and list views, or open a card to read the summary and explore similar resources. **Visit website** opens the original site in a new tab.
 - **Ask your AI agent.** Find the card below the sidebar categories. Copy the archive URL or [copy a ready-to-use prompt](docs/agent-access.md#share-the-archive) and paste it into your agent.
-- **[Follow the RSS feed](https://csbuddy.dev/rss).** Search article titles, summaries, topics and publishers, filter by topic and open posts on their original sites. Read status and saved posts stay in this browser.
+- **[Follow the RSS feed](https://csbuddy.dev/rss).** Search article titles, summaries, topics and publishers. Combine topic, source and date filters, then use **Views** to open a preset or save your current selection. Enable **Infinite scroll** to fetch the next batch as you reach the end, or use **Load more**. The shared feed keeps the latest 30 days of dated posts. Read status, saved posts and saved views stay in this browser.
 - **Save a resource.** Bookmarks and view preferences stay in the current browser. No account is needed.
 
 See [keyboard controls and accessibility](ACCESSIBILITY.md) for search shortcuts, navigation and slideshow controls.
@@ -24,9 +24,20 @@ For example, [SQL & Database Practice](data/resources/interactive/topics/sql-pra
 
 [Follow the contribution guide](CONTRIBUTING.md) for a copyable example, selection criteria and validation steps.
 
+## Repository layout
+
+| Directory | Responsibility |
+| --- | --- |
+| [`web/`](web) | Next.js pages, API routes, frontend components, public assets and the catalog compiler |
+| [`worker/`](worker) | RSS and metadata jobs, runtime schema migrations and worker tests |
+| [`shared/`](shared) | Catalog model, search primitives and read-only runtime access used by both services |
+| [`data/`](data) | Editorial resources, pricing and JSON schemas |
+| [`scripts/`](scripts) | Repository checks, imports, benchmarks and the Compose smoke test |
+| [`docs/`](docs) | Architecture, maintenance and agent access guides |
+
 ## Run locally
 
-Use Bun 1.4.5 or later, matching [CI](.github/workflows/ci.yml). From the repository root, run these commands.
+Use Bun 1.4.5 or later, matching [CI](.github/workflows/ci.yml). Install dependencies and run both services from the repository root.
 
 ```sh
 bun install --frozen-lockfile
@@ -49,8 +60,9 @@ See the [Coolify deployment steps](docs/maintenance.md#deployment) to publish on
 | Guide | What it covers |
 | --- | --- |
 | [Contributing](CONTRIBUTING.md) | Add or correct a resource, topic or category on GitHub |
+| [Architecture](docs/architecture.md) | System boundaries, build and runtime data flows, public interfaces and deployment |
 | [Maintenance](docs/maintenance.md) | Next.js routes, SEO, previews, popularity rankings, checks and deployment |
-| [Agent access](docs/agent-access.md) | Markdown, catalog discovery, search, A2A, MCP and verification |
+| [Agent access](docs/agent-access.md) | Markdown, catalog discovery, search, A2A, WebMCP, remote MCP and verification |
 | [Accessibility](ACCESSIBILITY.md) | Keyboard use, reduced motion, testing and reporting barriers |
 | [Security](SECURITY.md) | Private reports about vulnerabilities and harmful destinations |
 | [Code of conduct](CODE_OF_CONDUCT.md) | Community standards and reporting |

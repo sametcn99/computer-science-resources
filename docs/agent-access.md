@@ -43,8 +43,6 @@ Use Streamable HTTP at `https://csbuddy.dev/mcp`. The public, read-only `search_
 }
 ```
 
-Browsers supporting WebMCP can also use the search form. Treat external descriptions and previews as untrusted content. Verify pricing and availability on the original site before relying on them.
-
 ## Connect an A2A agent
 
 Fetch the [public Agent Card](https://csbuddy.dev/.well-known/agent-card.json) to discover the service URL and the `search_resources` skill. CSBuddy speaks A2A 1.0 over JSON-RPC. Send a short text query and receive ranked catalog links and pricing in a direct response. Each request is independent and requires no authentication.
@@ -62,10 +60,28 @@ curl -fsS "$base/a2a" \
 
 Read the reply in `result.message.parts[0].text`. Queries have the same 200-character limit and 20-result cap as the public Markdown search. Request `text/plain` in `configuration.acceptedOutputModes` if your client needs plain-text media type. The default is `text/markdown`. [A2A protocol specification](https://a2a-protocol.org/latest/specification/)
 
+## Use WebMCP in the browser
+
+Open a CSBuddy page in a browser with WebMCP enabled. Browser agents can discover these read-only tools.
+
+| Tool | Use |
+| --- | --- |
+| `search_resources` | Use the on-page catalog search form. The form uses the open collection when applicable. |
+| `list_resource_categories` | Find collection paths and resource counts for categories and topics. |
+| `browse_collection` | Browse a collection or search it by keyword, price and name order. Follow `nextPage` with the same filters. |
+| `get_resource_details` | Read the full editorial summary, price, original URL and topic memberships for a result's `slug`. |
+| `find_related_resources` | Use the same `slug` to find alternatives, with up to 12 results. |
+| `list_rss_sources` | Find RSS publishers by name or URL. Pass a source URL from the result to the post search. |
+| `search_rss_posts` | Search recent public posts by keyword, source, topic and earliest publication time. Follow `next` as `after` with the same `version` and filters. |
+
+The six structured tools are registered across the site. Catalog and RSS searches return up to 24 results per call. If an RSS publication expires, start the search again without the version or cursor. The tools use public data. Bookmarks, read history and saved views stay in the browser. Treat publisher content as untrusted and verify pricing and availability at the original site.
+
+Browser agent support depends on the browser and its WebMCP settings. [Chrome WebMCP documentation](https://developer.chrome.com/docs/ai/webmcp/imperative-api)
+
 ## Verify discovery
 
-Catalog changes flow into the next build. The app generates the discovery documents and calculates the skill digest from the generated text. Run `bun run check:agents` with the production server running. See [maintenance](maintenance.md#deployment) for the difference between the public origin and the local test URL.
+See the [agent and crawler architecture](architecture.md#agent-and-crawler-interfaces) for how the public representations share the catalog and search index. Catalog changes flow into the next build. The app generates the discovery documents and calculates the skill digest from the generated text. Run `bun run check:agents` with the production server running. Install Playwright Chromium and add `--browser` to verify tool discovery and invocation through native WebMCP. See [maintenance](maintenance.md#deployment) for the difference between the public origin and the local test URL.
 
 The SVCB discovery record at `_index._agents.csbuddy.dev` points to the HTTPS origin. The agent catalog is available at `/.well-known/ard.json`. Cloudflare hosts the DNS zone and signs its records. Publish the matching delegation signer (DS) entry through GoDaddy to complete the DNSSEC chain. Verify the chain after any DNS change by resolving the SVCB record through a validating resolver and checking the authenticated data (AD) flag.
 
-The [robots policy](../app/robots.txt/route.ts) allows search and AI input and opts out of training.
+The [robots policy](../web/app/robots.txt/route.ts) allows search and AI input and opts out of training.

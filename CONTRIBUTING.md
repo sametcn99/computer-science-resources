@@ -1,6 +1,6 @@
 # Contributing to CSBuddy
 
-You can suggest a link, correct a listing or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+You can suggest a link, ask to correct or remove a listing, or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Choose a contribution
 
@@ -8,6 +8,7 @@ You can suggest a link, correct a listing or edit the catalog directly on GitHub
 | --- | --- |
 | Recommend learning material | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) |
 | Fix a link, price, summary, category or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) |
+| Remove a resource from the catalog or specific topics | [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml) |
 | Report an interface or search problem | [Report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) |
 | Suggest a new feature or improvement | [Request a feature](https://github.com/sametcn99/computer-science-resources/issues/new?template=feature.yml) |
 | Improve project documentation | [Report a documentation issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=documentation.yml) |
@@ -71,6 +72,10 @@ grep -rF 'https://sqlzoo.net/' -- data/resources
 - **Incorrect previews** come from the destination site. Include the archive detail page and describe what looks wrong. See [preview maintenance](docs/maintenance.md#site-previews-and-icons) for refresh options.
 - **Harmful redirects** belong in a [private report](SECURITY.md). Avoid posting the destination in a public issue.
 
+## Request a removal
+
+Use the [removal form](.github/ISSUE_TEMPLATE/resource-removal.yml) for permanently unavailable resources, entries outside the archive's scope, or redundant listings. Include the CSBuddy detail page or resource name, where it should be removed, and why. A URL can appear in several appropriate topics. For a partial removal, name the affected topics. For a full removal PR, search all topic files for the URL and review every listing.
+
 ## Add a topic or category
 
 The [catalog reader](data/catalog.ts) discovers folders and files automatically. This example shows part of the existing tree.
@@ -88,6 +93,10 @@ data/resources/
 - **IDs and order** — Start each ID with a lowercase English letter and use only lowercase letters, digits and hyphens. The ID `page` is reserved. Optional `order` values are nonnegative integers. Lower values come first, missing values come last and ties use the ID.
 
 The example maps to `/resources/interactive/sql-practice`. Changing a folder or filename changes the public path. Edit the display name to change wording while keeping links stable. Keep supporting files outside the catalog tree.
+
+## Prepare a pull request
+
+Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) to explain the change, link related issues and record your verification. Keep the sections that apply. Include deployment and rollback details when the change affects persistent data, public URLs or API consumers.
 
 ## Check a change locally
 

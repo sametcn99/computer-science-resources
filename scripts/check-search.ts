@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
-import { buildCatalog } from '../app/search-db/build'
-import { queryCatalog } from '../app/search-db/catalog'
-import type { Entry } from '../app/shared'
+import { buildCatalog } from '../web/app/search-db/build'
+import { queryCatalog } from '../web/app/search-db/catalog'
+import type { Entry } from '../web/app/shared'
 
 function row(name: string, description: string, price = 'free'): Entry {
   const slug = name.toLowerCase().replaceAll(' ', '')

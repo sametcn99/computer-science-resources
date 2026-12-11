@@ -14,20 +14,14 @@ README.md
 
 .github/PULL_REQUEST_TEMPLATE.md
 
-<!-- BEGIN:nextjs-agent-rules -->
+## Documentation maintenance
 
-## This is NOT the Next.js you know
+Keep the project documentation current in every change. Review `docs/`, `README.md` and any other affected project documents, including contribution, accessibility and security guides. Update descriptions, commands, examples, links and Mermaid diagrams alongside the code or configuration that changes them. Use the current implementation as the source of truth. Check the documentation before handing off the change.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Repository layout
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+- `web/` owns the Next.js app, routes, public assets and web build.
+- `worker/` owns RSS ingestion, metadata enrichment, scheduling, and runtime schema writes.
+- `shared/` contains code used by both services. It must stay independent of either service's entry points.
+- `data/` owns the editorial catalog. `scripts/` contains repository checks and maintenance commands.
+- Run the public Bun scripts from the repository root. See [the architecture guide](docs/architecture.md) for build and storage boundaries.

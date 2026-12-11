@@ -169,3 +169,133 @@ for (const [request, version, code] of [
 }
 expect((await sendA2a({ ...rpc, padding: 'x'.repeat(8192) })).status).toBe(413)
 console.log('Verified A2A Agent Card, live catalog search, and protocol error responses.')
+
+async function callWebMcp(tool: string, input: unknown, status = 200) {
+  const response = await fetch(new URL('/api/webmcp', base), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tool, input })
+  })
+  expect(response.status, tool).toBe(status)
+  return response.json()
+}
+
+const webMcpTools = await (await get('/api/webmcp', 'application/json')).json()
+expect(webMcpTools.map((tool: { name: string }) => tool.name)).toStrictEqual([
+  'list_resource_categories',
+  'browse_collection',
+  'get_resource_details',
+  'find_related_resources',
+  'list_rss_sources',
+  'search_rss_posts'
+])
+const directory = await callWebMcp('list_resource_categories', {})
+expect(directory.all).toStrictEqual({ path: '/', count: urls.size })
+expect(directory.categories.map(({ id }: { id: string }) => id)).toStrictEqual(
+  categories.map(({ id }) => id)
+)
+const collection = directory.categories[0].topics[0].path
+const browse = await callWebMcp('browse_collection', {
+  collection,
+  price: 'free',
+  sort: 'name_asc'
+})
+expect(browse.collection).toBe(collection)
+expect(browse.resources.length).toBeLessThanOrEqual(24)
+expect(browse.resources.length).toBeGreaterThan(0)
+for (const resource of browse.resources) expect(resource.price).toBe('free')
+const { slug } = browse.resources[0]
+const profile = await callWebMcp('get_resource_details', { slug })
+expect(profile.path).toBe('/resource/' + slug)
+expect(profile.summary.length).toBeGreaterThan(0)
+expect(profile.topics.some((topic: { path: string }) => topic.path === collection)).toBe(true)
+const related = await callWebMcp('find_related_resources', { slug, limit: 3 })
+expect(related.resources).toHaveLength(3)
+expect(related.resources.some((resource: { slug: string }) => resource.slug === slug)).toBe(false)
+const allResources = await callWebMcp('browse_collection', {})
+const second = await callWebMcp('browse_collection', { page: allResources.nextPage })
+expect(second.page).toBe(2)
+expect(second.resources[0].slug).not.toBe(allResources.resources[0].slug)
+
+const rssSources = await callWebMcp('list_rss_sources', {})
+const rss = await callWebMcp('search_rss_posts', { version: rssSources.version })
+expect(rss.rows.length).toBeLessThanOrEqual(24)
+if (rssSources.sources.length) {
+  const source = rssSources.sources[0].url
+  const filtered = await callWebMcp('search_rss_posts', { sources: [source], version: rss.version })
+  expect(filtered.rows.length).toBeGreaterThan(0)
+  for (const row of filtered.rows) expect(row.source.url).toBe(source)
+}
+if (rss.next !== null) {
+  const older = await callWebMcp('search_rss_posts', { version: rss.version, after: rss.next })
+  const firstPage = new Set(rss.rows.map((row: { url: string }) => row.url))
+  expect(older.rows.length).toBeGreaterThan(0)
+  for (const row of older.rows) expect(firstPage.has(row.url)).toBe(false)
+}
+
+await callWebMcp('search_rss_posts', { after: 24 }, 400)
+await callWebMcp('search_rss_posts', { version: 'expired-version' }, 409)
+await callWebMcp('browse_collection', { collection: '/saved' }, 404)
+await callWebMcp('browse_collection', { price: 'unknown' }, 400)
+await callWebMcp('get_resource_details', { slug: 'missing-resource.test' }, 404)
+await callWebMcp('list_resource_categories', { extra: 'x'.repeat(8192) }, 413)
+await callWebMcp('toString', {}, 404)
+console.log('Verified all six WebMCP tool endpoints, pagination, filters and error responses.')
+
+if (process.argv.includes('--browser')) {
+  const { chromium } = await import('playwright')
+  const browser = await chromium.launch({ args: ['--enable-features=WebMCP'] })
+  try {
+    const page = await browser.newPage({ baseURL: base })
+    await page.goto('/')
+    async function invoke(name: string, input = {}) {
+      return page.evaluate(
+        async ({ name, input }) => {
+          type Tool = { name: string; annotations?: { readOnlyHint?: boolean } }
+          const context = (
+            document as Document & {
+              modelContext?: {
+                getTools(): Promise<Tool[]>
+                executeTool(tool: Tool, input: object): Promise<string>
+              }
+            }
+          ).modelContext
+          if (!context) throw new Error('Chromium does not expose WebMCP on this origin')
+          const tool = (await context.getTools()).find((registered) => registered.name === name)
+          if (!tool?.annotations?.readOnlyHint) throw new Error('Missing read-only tool ' + name)
+          return JSON.parse(await context.executeTool(tool, input))
+        },
+        { name, input }
+      )
+    }
+    await page.waitForFunction(async () => {
+      const context = (
+        document as Document & {
+          modelContext?: { getTools(): Promise<{ name: string }[]> }
+        }
+      ).modelContext
+      return (await context?.getTools())?.some((tool) => tool.name === 'find_related_resources')
+    })
+    expect((await invoke('list_resource_categories')).all).toStrictEqual(directory.all)
+    expect(
+      (await invoke('browse_collection', { collection, price: 'free', sort: 'name_asc' })).resources
+    ).toStrictEqual(browse.resources)
+    expect((await invoke('get_resource_details', { slug })).summary).toBe(profile.summary)
+    expect((await invoke('find_related_resources', { slug, limit: 3 })).resources).toStrictEqual(
+      related.resources
+    )
+    expect((await invoke('list_rss_sources', { version: rss.version })).sources).toStrictEqual(
+      rssSources.sources
+    )
+    await page.locator('aside a[href="/rss"]').click()
+    await page.waitForURL('**/rss')
+    expect((await invoke('search_rss_posts', { version: rss.version })).rows).toStrictEqual(
+      rss.rows
+    )
+    console.log(
+      'Verified native WebMCP registration and invocation in Chromium ' + browser.version() + '.'
+    )
+  } finally {
+    await browser.close()
+  }
+}

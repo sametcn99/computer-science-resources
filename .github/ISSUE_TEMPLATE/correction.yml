@@ -1,10 +1,11 @@
 name: Correct a resource
-description: Report a broken link, inaccurate summary, pricing change, preview issue or unsuitable entry.
+description: Report a broken link, inaccurate summary, pricing change, or preview issue.
 title: '[Correction] '
 body:
   - type: markdown
     attributes:
-      value: If a link has become dangerous, use a [private report](https://github.com/sametcn99/computer-science-resources/security/advisories/new) instead.
+      value: |
+        If a listing should be deleted, [request removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml). If a destination is dangerous, [report it privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new) and avoid posting the link here.
   - type: input
     id: resource
     attributes:
@@ -20,7 +21,6 @@ body:
         - Broken or outdated link
         - Price or access changed
         - Duplicate entry
-        - Standalone tool or unrelated content
         - Incorrect description or detailed summary
         - Wrong category or topic
         - Missing or incorrect icon or source preview

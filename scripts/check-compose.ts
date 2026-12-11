@@ -1,6 +1,6 @@
 import { $ } from 'bun'
 import { expect } from 'bun:test'
-import type { WorkerStatus } from '../data/worker-status'
+import type { WorkerStatus } from '../shared/runtime/worker-status'
 
 // Always isolate volumes, networks and images from any running Compose project.
 const project = 'csbuddy-smoke-' + crypto.randomUUID()
@@ -20,6 +20,15 @@ try {
   const address = (await $`${compose} port app 3000`.text()).trim()
   const get = (path: string) =>
     fetch('http://' + address + path, { signal: AbortSignal.timeout(5000) })
+  // Validate that the standalone layout contains the app assets and the OG font files.
+  const home = await get('/')
+  expect(home.ok).toBe(true)
+  const image = (await home.text()).match(/property="og:image" content="([^"]+)"/)?.[1]
+  if (!image) throw Error('Missing home Open Graph image')
+  const preview = await get(new URL(image).pathname)
+  expect(preview.headers.get('content-type')).toBe('image/png')
+  expect([...new Uint8Array(await preview.arrayBuffer()).slice(0, 4)]).toEqual([137, 80, 78, 71])
+  expect((await get('/logo.svg')).headers.get('content-type')).toContain('image/svg+xml')
   expect((await get('/worker.json')).status).toBe(503)
   expect((await (await get('/rss/meta.json')).json()).count).toBe(0)
   async function ready(since = 0) {

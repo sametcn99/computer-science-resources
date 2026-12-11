@@ -1,6 +1,6 @@
 import { expect } from 'bun:test'
-import { chromium } from 'playwright'
-import { pageSize } from '../app/shared'
+import { chromium, type Locator } from 'playwright'
+import { pageSize } from '../web/app/shared'
 
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 const browser = await chromium.launch()
@@ -99,6 +99,81 @@ try {
   expect(await staticPage.locator('.results .card').count()).toBe(24)
   expect(await staticPage.getByLabel('Next page').getAttribute('href')).toBe('/resources/page/2')
   await staticPage.close()
+
+  // Click the sticky agent trigger after scrolling, then check every way to dismiss its dialog.
+  const agentPage = await browser.newPage({ baseURL, viewport: { width: 1400, height: 800 } })
+  await agentPage.goto('/')
+  const agent = agentPage.getByRole('button', { name: 'Ask your AI agent' })
+  const dialog = agentPage.getByRole('dialog', { name: 'Ask your AI agent' })
+  async function clickInPlace(target: Locator) {
+    const box = await target.boundingBox()
+    if (!box) throw Error('Expected a visible agent dialog control')
+    // Locator.click may scroll a sticky header before dispatching pointer events.
+    await agentPage.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  }
+  for (const width of [1400, 390]) {
+    await agentPage.setViewportSize({ width, height: 800 })
+    await agentPage.evaluate(async () => {
+      scrollTo(0, 700)
+      await new Promise(requestAnimationFrame)
+      await new Promise(requestAnimationFrame)
+    })
+    const position = await agentPage.evaluate(() => scrollY)
+    expect(position).toBeGreaterThan(300)
+    for (const dismiss of [
+      () => clickInPlace(dialog.getByRole('button', { name: 'Close AI agent card' })),
+      () => agentPage.keyboard.press('Escape'),
+      () => agentPage.mouse.click(10, 160)
+    ]) {
+      await clickInPlace(agent)
+      await dialog.waitFor()
+      await agentPage.waitForFunction(() => document.activeElement?.closest('.agent-card'))
+      await agentPage.evaluate(async () => {
+        await new Promise(requestAnimationFrame)
+        await new Promise(requestAnimationFrame)
+      })
+      expect(await agentPage.evaluate(() => scrollY)).toBe(position)
+      await dismiss()
+      await dialog.waitFor({ state: 'hidden' })
+      await agentPage.waitForFunction(() => document.activeElement?.matches('.agent-trigger'))
+      expect(await agentPage.evaluate(() => scrollY)).toBe(position)
+    }
+  }
+  await agentPage.close()
+
+  const filterPage = await browser.newPage({ baseURL, viewport: { width: 1400, height: 800 } })
+  for (const pathname of [
+    '/',
+    '/resources/interactive',
+    '/resources/interactive/coding-exercises'
+  ]) {
+    await filterPage.goto(pathname)
+    const pricing = filterPage.getByRole('group', { name: 'Pricing' })
+    for (const price of ['free', 'freemium', 'paid']) {
+      const name = new RegExp('^' + price + '$', 'i')
+      const link = pricing.getByRole('link', { name })
+      if (await link.count()) {
+        await link.click()
+        await filterPage.waitForURL('**/' + price)
+      } else {
+        await pricing.getByRole('button', { name }).click()
+        await filterPage.waitForURL((url) => url.searchParams.get('price') === price)
+      }
+      await filterPage.getByText('Sponsored preview', { exact: true }).waitFor()
+      const picks = filterPage.getByRole('region', { name: 'Popular resources' })
+      await picks.waitFor()
+      expect(await picks.locator('.pick-meta .badge').allTextContents()).not.toHaveLength(0)
+      expect(
+        await picks
+          .locator('.pick-meta .badge')
+          .evaluateAll(
+            (badges, price) => badges.every((badge) => badge.classList.contains(price)),
+            price
+          )
+      ).toBe(true)
+    }
+  }
+  await filterPage.close()
 
   await page.goto('/')
   expect(await mode.getAttribute('aria-checked')).toBe('false')

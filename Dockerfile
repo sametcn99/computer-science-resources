@@ -6,13 +6,13 @@ RUN --mount=type=cache,id=csbuddy-bun-${TARGETARCH},target=/root/.bun/install/ca
     bun install --frozen-lockfile
 
 FROM dependencies AS catalog-inputs
-COPY app ./app
 COPY data ./data
-COPY scripts ./scripts
+COPY shared ./shared
 
 FROM catalog-inputs AS worker-build
-RUN bun scripts/worker-catalog.ts && \
-    bun build scripts/worker.ts --target=bun --external sharp --outfile=worker.js --minify
+COPY worker ./worker
+RUN bun worker/catalog.ts && \
+    bun build worker/main.ts --target=bun --external sharp --outfile=worker.js --minify
 
 FROM oven/bun:1.4.5-slim AS worker
 WORKDIR /app
@@ -27,24 +27,25 @@ USER bun
 CMD ["bun", "worker.js", "--watch"]
 
 FROM catalog-inputs AS build
-COPY next.config.ts proxy.ts tsconfig.json ./
-COPY pages ./pages
-COPY public ./public
+COPY tsconfig.json ./
+COPY web ./web
+COPY scripts/validate.ts scripts/catalog-validation.ts ./scripts/
 ARG NEXT_PUBLIC_SITE_URL=https://csbuddy.dev
 ARG UMAMI_SCRIPT_URL
 ARG UMAMI_WEBSITE_ID
 ARG CSBUDDY_BUILD_WORKERS=2
 ENV NEXT_TELEMETRY_DISABLED=1 CSBUDDY_STANDALONE=1
-RUN --mount=type=cache,id=csbuddy-turbopack-${TARGETARCH},target=/app/.next/cache/turbopack,sharing=locked \
+RUN --mount=type=cache,id=csbuddy-turbopack-${TARGETARCH},target=/app/web/.next/cache/turbopack,sharing=locked \
     bun run validate && bun run build:site
 
 FROM oven/bun:1.4.5-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
-COPY --from=build --chown=bun:bun /app/.next/standalone ./
-COPY --from=build --chown=bun:bun /app/.next/static ./.next/static
-COPY --from=build --chown=bun:bun /app/.search ./.search
-COPY --from=build --chown=bun:bun /app/public ./public
+COPY --from=build --chown=bun:bun /app/web/.next/standalone ./
+WORKDIR /app/web
+COPY --from=build --chown=bun:bun /app/web/.next/static ./.next/static
+COPY --from=build --chown=bun:bun /app/web/.search ./.search
+COPY --from=build --chown=bun:bun /app/web/public ./public
 RUN mkdir /storage && chown bun:bun /storage
 USER bun
 EXPOSE 3000

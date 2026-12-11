@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
-import { all, pages } from '../app/catalog'
-import { pageSize, type Entry } from '../app/shared'
-import type { Post } from '../app/rss/posts'
+import { all, pages } from '../web/app/catalog'
+import { pageSize, type Entry } from '../web/app/shared'
+import type { Post } from '../shared/rss/posts'
 
 const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 async function get(path: string, status = 200) {
@@ -67,6 +67,27 @@ const filtered = await get(
   feed + new URLSearchParams({ source: publisher.url, topic: publisher.topic })
 )
 expect(filtered.total).toBe(posts.filter((p) => p.source.url === publisher.url).length)
+const combinedFilters = new URLSearchParams({ since: posts[49].published! })
+const sources = [...new Set(posts.map((post) => post.source.url))].slice(0, 2)
+const topics = [...new Set(posts.map((post) => post.source.topic))]
+for (const source of sources) combinedFilters.append('source', source)
+for (const topic of topics) combinedFilters.append('topic', topic)
+const expectedPosts = posts.filter(
+  (post) =>
+    sources.includes(post.source.url) &&
+    topics.includes(post.source.topic) &&
+    post.published &&
+    post.published >= combinedFilters.get('since')!
+)
+const scoped = await get(feed + combinedFilters)
+expect(scoped.total).toBe(expectedPosts.length)
+expect(scoped.rows).toEqual(expectedPosts.slice(0, pageSize))
+const scopedKeys = await get(feed + combinedFilters + '&mode=keys')
+expect(scopedKeys.map(([, url]: [number, string]) => url)).toEqual(
+  expectedPosts.map((post) => post.url)
+)
+await get(feed + 'since=not-a-date', 400)
+await get(feed + Array(13).fill('source=x').join('&'), 400)
 const keys = await get(feed + 'mode=keys&q=python')
 const pick = keys.slice(0, 3).map(([id]: [number]) => id)
 expect((await get(feed + 'pick=' + pick.join(','))).rows.map((p: Post) => p.url)).toEqual(

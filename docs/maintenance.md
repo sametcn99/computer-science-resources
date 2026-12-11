@@ -1,11 +1,11 @@
 # Maintaining CSBuddy
 
-For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This guide covers changes to the application, catalog structure and generated data.
+For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This guide covers changes to the application, catalog structure and generated data. See the [architecture guide](architecture.md) for system boundaries, data ownership and request flows.
 
 ## From a topic file to a page
 
 1. [The catalog reader](../data/catalog.ts) discovers each category folder and its topic files. `bun run validate` checks the [schemas](../data/schemas), folder names and summaries across topics.
-2. [The site catalog](../app/catalog-source.ts) builds collections in display order. Within each collection the first listing for a URL wins. One detail page collects all topic memberships for that exact URL.
+2. [The site catalog](../shared/catalog.ts) builds collections in display order. Within each collection the first listing for a URL wins. One detail page collects all topic memberships for that exact URL.
 3. Next.js App Router renders static collection and resource pages. The short description feeds cards and search. Detail metadata uses complete sentences from the summary when they fit, with the short description as a fallback. The longer summary appears in the detail body, its `LearningResource` structured data and [Markdown](agent-access.md). Search results omit the longer summaries.
 4. Collection pages send the visible page and its total count. SQLite FTS5 handles resource search, price filters and sorting. Infinite scrolling requests visible pages and keeps up to 12 pages in memory. Detail pages show five search suggestions at most and load similar resources six at a time. Radix UI supplies controls and the dark palette. Zustand persists saved URLs and the chosen view in local storage.
 
@@ -22,28 +22,28 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 
 A plain HTTPS root URL uses the hostname as its slug. Other URLs include a digest to distinguish paths, queries and fragments. Renaming a resource keeps its detail path stable. Changing its original URL can invalidate saved links and the old detail path.
 
-A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. When two source URLs redirect to the same material, the verified aliases in [the catalog](../app/catalog-source.ts) preserve both detail paths and point to a single canonical URL. Saved and empty collections use `noindex`. The site checks also cover legacy paths.
+A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../web/app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. When two source URLs redirect to the same material, the verified aliases in [the catalog](../shared/catalog.ts) preserve both detail paths and point to a single canonical URL. Saved and empty collections use `noindex`. The site checks also cover legacy paths.
 
-Page titles and descriptions, Open Graph tags, Twitter cards and structured data share the [SEO helpers](../app/seo.ts). Price filters and subsequent pages use examples from the current result set. The optional `searchTitle` on a category, topic or resource gives editors control over ambiguous names. Topic descriptions appear above the results and in page metadata. Category pages interleave topics so their first results cover more than one subject.
+Page titles and descriptions, Open Graph tags, Twitter cards and structured data share the [SEO helpers](../web/app/seo.ts). Price filters and subsequent pages use examples from the current result set. The optional `searchTitle` on a category, topic or resource gives editors control over ambiguous names. Topic descriptions appear above the results and in page metadata. Category pages interleave topics so their first results cover more than one subject.
 
-The server-rendered [footer](../app/footer.tsx) links to every category. For categories with several topics it highlights the largest topic by resource count, up to five links. New categories and resource counts come from the catalog.
+The server-rendered [footer](../web/app/footer.tsx) links to every category. For categories with several topics it highlights the largest topic by resource count, up to five links. New categories and resource counts come from the catalog.
 
 ### Recommendations and popular picks
 
-[Similar resources](../app/recommendations.ts) uses shared topics, categories, distinctive description terms, platform coverage and price. It returns up to six alternatives from different hosts, excluding the current host and same-name resources.
+[Similar resources](../web/app/recommendations.ts) uses shared topics, categories, distinctive description terms, platform coverage and price. It returns alternatives from different hosts in pages of up to six, excluding the current host and same-name resources.
 
-[Popular picks](../app/popular.ts) combines [Tranco domain rankings](https://tranco-list.eu/) with catalog order and subject diversity. The carousel can show up to five distinct hosts on the first page of the archive, a category or a topic. Shared hosts such as GitHub and YouTube are excluded. Unranked sites can fill remaining slots. The ranking measures domain popularity independently of archive clicks.
+[Popular picks](../shared/popular.ts) combines [Tranco domain rankings](https://tranco-list.eu/) with catalog order and subject diversity. The carousel can show up to five distinct hosts on the first page of the archive, a category or a topic. Price filters keep the sponsorship preview visible and select popular picks from the chosen price tier. The carousel appears when the price tier has eligible picks. Shared hosts such as GitHub and YouTube are excluded. Unranked sites can fill remaining slots. The ranking measures domain popularity independently of archive clicks.
 
 ## Site previews and icons
 
 The editable catalog lives in `data/resources`. Run `bun run worker` to populate the local SQLite database at `.storage/csbuddy.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_STORAGE` to change the shared directory. Only use a trusted local cache. A fresh checkout works offline with editorial descriptions, catalog order, bundled brand marks and initials.
 
-[Site discovery](../scripts/refresh-sites.ts) visits new URLs first, retries older entries after 30 days and keeps previous previews on network errors. It tries publisher icons and then a Google favicon lookup using only the public hostname. The app serves 64 × 64 WebP blobs directly from SQLite with content hashes as ETags. [Tranco refresh](../scripts/refresh-ranks.ts) checks for a new list daily when the metadata step runs and replaces ranks only after reading a complete list.
+[Site discovery](../worker/metadata/sites.ts) visits new URLs first, retries older entries after 30 days and keeps previous previews on network errors. It tries publisher icons and then a Google favicon lookup using only the public hostname. The app serves 64 × 64 WebP blobs directly from SQLite with content hashes as ETags. [Tranco refresh](../worker/metadata/ranks.ts) checks for a new list daily when the metadata step runs and replaces ranks only after reading a complete list.
 
 | Task | Command |
 | --- | --- |
 | Start RSS and metadata refresh in one process | `bun run worker` |
-| Retry missing icons | `bun scripts/refresh-sites.ts --missing` |
+| Retry missing icons | `bun worker/metadata/sites.ts --missing` |
 | Revisit all catalog URLs without the build deadline | `bun run refresh:sites` |
 | Check preview parsing, destination restrictions and local icons | `bun run check:previews` |
 | Refresh Tranco rankings | `bun run refresh:ranks` |
@@ -53,9 +53,9 @@ Manual refresh commands update the local database. Stop the background worker be
 
 ### Social sharing images
 
-The [share card catalog](../app/social.ts) derives Open Graph and Twitter image URLs from the page path and displayed content. Every collection, filter, page number and resource has its own card. Editing the catalog updates affected URLs at build time. The saved page uses a generic preview to keep bookmarks private.
+The [share card catalog](../web/app/social.ts) derives Open Graph and Twitter image URLs from the page path and displayed content. Every collection, filter, page number and resource has its own card. Editing the catalog updates affected URLs at build time. The saved page uses a generic preview to keep bookmarks private.
 
-Next.js renders each 1200 × 630 PNG on its first request and caches the result. The [renderer](../app/og/render.tsx) uses bundled Inter fonts, local brand marks and optimized favicons. A category symbol covers missing icons. No external image service or per-resource graphics are required.
+Next.js renders each 1200 × 630 PNG on its first request and caches the result. The [renderer](../web/app/og/render.tsx) uses bundled Inter fonts, local brand marks and optimized favicons. A category symbol covers missing icons. No external image service or per-resource graphics are required.
 
 Run `bun run check:social` against the local production server to verify every page’s image tags, PNG dimensions and uniqueness. This requests every image, so the first run takes longer than a cached run.
 
@@ -90,7 +90,7 @@ git diff -- data/resources
 
 Use `bun run format` to apply the [Biome configuration](../biome.json). `bun run format:check` verifies formatting, and `bun run lint` runs Biome lint, TypeScript and Markdownlint.
 
-Use Bun 1.4.5 or later. Stop any development server sharing the same build directory. From the repository root, run the following in one terminal.
+Use Bun 1.4.5 or later. Stop any development server sharing the same build directory. Run the commands from the repository root so the launcher can resolve the shared data paths. Next.js builds under `web/.next` and the compiler writes under `web/.search`.
 
 ```sh
 bun install --frozen-lockfile
@@ -110,7 +110,7 @@ bun run check:site
 bun run check:agents
 ```
 
-The default test target is `http://127.0.0.1:3000`. To use another port, start with `bun run start -p 3217` and set `SITE_URL=http://127.0.0.1:3217` in the test terminal. The [site checks](../scripts/check-site.ts) cover canonical URLs, metadata, structured summaries, sitemap coverage, resource links and recommendations. The [agent checks](../scripts/check-agents.ts) cover discovery, Markdown, A2A and MCP.
+The default test target is `http://127.0.0.1:3000`. To use another port, start with `bun run start -p 3217` and set `SITE_URL=http://127.0.0.1:3217` in the test terminal. The [site checks](../scripts/check-site.ts) cover canonical URLs, metadata, structured summaries, sitemap coverage, resource links and recommendations. The [agent checks](../scripts/check-agents.ts) cover discovery, Markdown, A2A, MCP and WebMCP tool requests. Run `bun run check:agents --browser` with Playwright Chromium installed to verify tool discovery and invocation in the browser.
 
 For a local browser regression check, run `bun --bun x playwright install chromium` once, then `bun run check:scrolling` against the running server. It checks pagination without JavaScript, preference persistence, keyboard focus, history navigation, responsive layout and the number of cards in the DOM.
 
@@ -136,10 +136,10 @@ The benchmark opens each page in a fresh Chromium context. It measures the home 
 
 1. In the DNS provider for `csbuddy.dev`, point the apex `A` record at the VPS. Add an `AAAA` record if the VPS serves public IPv6.
 2. In Coolify, create an application from this repository with the **Docker Compose** build pack. Set **Base Directory** to `/` and **Docker Compose Location** to `/compose.yaml`.
-3. Under **Domains**, assign `https://csbuddy.dev:3000` to the `app` service. Coolify uses `3000` as the internal port and serves the site publicly at `https://csbuddy.dev`.
-4. Deploy and check the home page, `/rss`, and `/sitemap.xml`. Keep one `worker` replica on the same host as `app`. The worker needs no domain, cron job or webhook. Verify that both services mount the same persistent `storage` volume and that `/rss/meta.json` reports a content hash. After verifying the new site, configure permanent, path-preserving redirects on the old Vercel deployment if it is still active.
+3. Under **Domains**, assign `https://csbuddy.dev:3000` to the `web/app` service. Coolify uses `3000` as the internal port and serves the site publicly at `https://csbuddy.dev`.
+4. Deploy and check the home page, `/rss`, and `/sitemap.xml`. Keep one `worker` replica on the same host as `web/app`. The worker needs no domain, cron job or webhook. Verify that both services mount the same persistent `storage` volume and that `/rss/meta.json` reports a content hash. After verifying the new site, configure permanent, path-preserving redirects on the old Vercel deployment if it is still active.
 
-The container health check requests `/robots.txt` on the internal port. [Coolify Docker Compose documentation](https://coolify.io/docs/applications/builds/docker-compose) · [Automatic deployments](https://coolify.io/docs/applications/deployments/automatic-deployments)
+The web container health check runs a catalog search on the internal port. The worker health check verifies both loop heartbeats and a nonempty RSS publication. [Coolify Docker Compose documentation](https://coolify.io/docs/applications/builds/docker-compose) · [Automatic deployments](https://coolify.io/docs/applications/deployments/automatic-deployments)
 
 One Bun worker runs RSS and metadata loops on independent schedules. It writes to `/storage/csbuddy.sqlite` in WAL mode. The app mounts the same local volume read-only and opens a read-only SQLite connection. Keep the WAL and shared-memory side files together with the database. The app image holds the compiled catalog. The worker image holds the source inventory.
 
@@ -161,17 +161,17 @@ CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and
 
 - Run `bun run check:compose` with Docker Compose v2 or newer. It builds both production images in an isolated project, starts the web service on an empty volume, checks for a first RSS publication, stops the worker, verifies search and export, then restarts it and waits for both heartbeats to advance. The test mounts a simulated publisher on an internal network. Cleanup removes only that temporary project, including its volume. GitHub Actions runs this alongside Quality.
 - The web health check queries the compiled catalog through `/collection-search.json?q=python`. It can pass before RSS is available. Monitor `/worker.json` separately. Expect HTTP 200, the expected `schemaVersion` and a positive `posts` count. HTTP 503 means the first publication is missing or a loop has not reported within 15 minutes. The worker clears each loop's previous heartbeat at startup. Status responses can lag by ten seconds. A stopped worker can still have recent heartbeats.
-- The worker alone migrates `csbuddy.sqlite`. Unversioned volumes start at zero. Append SQL to the ordered migrations in `scripts/runtime.ts` and keep released migrations unchanged. SQLite applies pending steps and `PRAGMA user_version` in one immediate transaction. Newer schemas are rejected. Test both empty and populated volumes with `bun run check:rss` and retain a regression case for each upgrade.
+- The worker alone migrates `csbuddy.sqlite`. Unversioned volumes start at zero. Append SQL to the ordered migrations in `worker/runtime.ts` and keep released migrations unchanged. SQLite applies pending steps and `PRAGMA user_version` in one immediate transaction. Newer schemas are rejected. Test both empty and populated volumes with `bun run check:rss` and retain a regression case for each upgrade.
 - Before deploying a schema change, use SQLite's online backup API to save a consistent copy outside the volume. Verify `PRAGMA integrity_check` returns `ok` and `PRAGMA foreign_key_check` returns no rows. Keep a separate off-host copy for host failure. After deploy, check both container health states, RSS search and the latest publication. Coolify's push webhook and GitHub Actions can run concurrently.
 - On migration failure, inspect worker logs and the version before touching storage. A failed transaction rolls back. If a rollback requires an incompatible older schema, stop both services, preserve the current database and WAL sidecars together, and restore a verified backup into an empty storage directory with the worker's ownership. Start the matching image pair and repeat the checks. Never replace a live SQLite file or delete the production volume.
 
 ## Search and pagination
 
-`bun run build:site` runs the [catalog compiler](../scripts/build-catalog.ts) before Next.js. It serializes the ordered catalog, shared entries, aliases, initial popular picks and page map into `.search/catalog.zst` and creates `.search/resources.sqlite` for FTS5. The compiler checks the decompressed catalog against the source. Use the pinned Bun version for both compilation and runtime. Rebuild both artifacts together after changes. The production app reads these files without scanning resource JSON. Development reads editable files and uses an in-memory search index. The static collection pages still include 24 cards, pagination links and JSON-LD for crawlers and browsers without JavaScript.
+`bun run build:site` runs the [catalog compiler](../web/scripts/build-catalog.ts) before Next.js. It serializes the ordered catalog, shared entries, aliases, initial popular picks and page map into `web/.search/catalog.zst` and creates `web/.search/resources.sqlite` for FTS5. The compiler checks the decompressed catalog against the source. Use the pinned Bun version for both compilation and runtime. Rebuild both artifacts together after changes. The production app reads these files without scanning resource JSON. Development reads editable files and uses an in-memory search index. The static collection pages still include 24 cards, pagination links and JSON-LD for crawlers and browsers without JavaScript.
 
 - `/collection-search.json?collection=/&q=python&price=free&sort=1&page=2` returns up to 24 rows, the matching count and the effective page. Collection paths scope the search to a category, topic or price. Sort values 0, 1 and 2 select relevance or catalog order, name ascending and name descending.
 - The catalog indexes names, categories, topics, search titles, descriptions, summaries and URLs. It boosts exact links and names, then ranks by weighted BM25. Language names such as C++ and C# retain punctuation. Search terms are quoted before FTS evaluation.
-- `/rss/search.json?q=python&sort=new` matches titles, publishers, topics and summaries. Send the returned `version` and `next` as `version` and `after` on the next request. A null cursor ends the list. An expired version returns 409 and the reader restarts against the new publication. Use `sort=old`, `topic` and `source` for additional filtering.
+- `/rss/search.json?q=python&sort=new` matches titles, publishers, topics and summaries. Send the returned `version` and `next` as `version` and `after` on the next request. A null cursor ends the list. An expired version returns 409 and the reader restarts against the new publication. Use `sort=old` for oldest first. Repeat `topic` and `source` for multiple selections, and send an ISO UTC `since` value for the date cutoff.
 - Saved resources, unread filtering and bulk read actions can request the matching public IDs and URLs with `mode=keys`. The browser intersects them with local state and requests up to 24 public IDs per page. Saved RSS articles are filtered locally so older saved content remains accessible after it leaves the feed.
 - `/related.json?slug=leetcode.com&page=2` returns the next six similar resources. The full RSS export remains available at `/rss/posts.json`.
 
@@ -181,21 +181,21 @@ After `bun run build:catalog`, run `bun run benchmark:catalog` to compare source
 
 The worker image contains a compact catalog of site URLs, names and RSS topics. The worker discovers feeds at runtime and stores their mappings only in `csbuddy.sqlite`. On an empty volume, pinned Hacker News feeds start immediately and the other eligible sources enter the discovery queue. Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
 
-Every minute after the previous batch finishes, the worker checks up to 100 due feeds and 8 discovery candidates. Set `RSS_REFRESH_CONCURRENCY` from 1 to 48 (default 8). Jobs with the same hostname run sequentially. HTTPS requests validate public addresses on each redirect and limit feeds to 3 MiB. Publication frequency and age set the next interval between 10 minutes and one day. Conditional requests reuse ETag and Last-Modified. Failures retain the last 20 entries at most, back off from 15 minutes to one day and respect longer Retry-After values. Missing feeds and persistently failing sources are eligible for weekly rediscovery.
+Every minute after the previous batch finishes, the worker checks up to 100 due feeds and 8 discovery candidates. Set `RSS_REFRESH_CONCURRENCY` from 1 to 48 (default 8). Jobs with the same hostname run sequentially. HTTPS requests validate public addresses on each redirect and limit feeds to 3 MiB. Publication frequency and age set the next interval between 10 minutes and one day. Conditional requests reuse ETag and Last-Modified. Failures retain up to 20 previously fetched entries within the 30-day window, back off from 15 minutes to one day and respect longer Retry-After values. The worker ignores undated articles and applies retention by publication date at startup and as entries expire, even if every publisher returns unchanged. Expired entries are removed from feeds, publication versions, search and the export. Saved article copies in the browser remain available. Missing feeds and persistently failing sources are eligible for weekly rediscovery.
 
-The worker commits the FTS5 index, positions, source filters, manifest and compressed export in one transaction. The last two versions share unchanged articles and FTS rows. The previous version remains available for in-flight requests. The app mounts the volume read-only. The first 24 cards and JSON-LD are rendered on request. The reader uses `/rss/search.json` for subsequent pages and keeps saved and read state in `cs-resources-rss`. The worker generates `/rss/posts.json` with gzip and ETag support for bulk consumers. Static catalog pages refresh the sidebar count from `/rss/meta.json` with a 60-second browser cache.
+The worker commits the FTS5 index, positions, source filters, manifest and compressed export in one transaction. The last two versions share unchanged articles and FTS rows. The previous version remains available for in-flight requests. The app mounts the volume read-only. The first 24 cards and JSON-LD are rendered on request. The reader uses `/rss/search.json` for subsequent pages and keeps saved articles, read state and named views in `cs-resources-rss`. Topic chips apply immediately and the filter panel applies its draft in one step. The Views panel opens recommended combinations and lets users save or delete local views. Infinite scroll is off by default and persisted in the same store when enabled. An intersection observer advances the existing cursor when the Load more button approaches the viewport. Without observer support, the button still loads the next batch. The web app serves the worker’s precompressed publication at `/rss/posts.json` with gzip and ETag support. Static catalog pages refresh the sidebar count from `/rss/meta.json` with a 60-second browser cache.
 
 ### Local verification
 
 ```sh
 bun run check:rss
 export CSBUDDY_STORAGE="$(mktemp -d)"
-bun scripts/rss-fixture.ts
+bun worker/tests/rss-fixture.ts
 bun run build:site
 bun run start
 ```
 
-Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `CSBUDDY_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default local directory is `.storage`. Run `bun scripts/worker.ts --init` to reconcile both queues without contacting publishers. Run `bun run benchmark:runtime` with a stationary dataset for 20 warm-ups and 300 timed requests per case, excluding HTTP transport.
+Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `CSBUDDY_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default local directory is `.storage`. Run `bun worker/main.ts --init` to reconcile both queues without contacting publishers. Run `bun run benchmark:runtime` with a stationary dataset for 20 warm-ups and 300 timed requests per case, excluding HTTP transport.
 
 [Hacker News](https://news.ycombinator.com/) uses its official front-page feed and [HNRSS](https://hnrss.github.io/) for New, Ask HN, Show HN and Jobs. Comments and Past remain in the resource catalog only.
 

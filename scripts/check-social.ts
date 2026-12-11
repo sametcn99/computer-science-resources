@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
 import sharp from 'sharp'
-import { all, pages } from '../app/catalog'
-import { origin, resourcePath } from '../app/shared'
+import { all, pages } from '../web/app/catalog'
+import { origin, resourcePath } from '../web/app/shared'
 
 const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 const paths = ['/rss', ...pages.keys(), ...all.map(resourcePath)]

@@ -11,9 +11,12 @@ We aim for [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) across the archive
 | Search a collection | Press `Ctrl+K` or `⌘K` to focus search. Type a query and press `Enter` or `↓` to focus the first match. **Search all resources** expands a scoped search. |
 | Search from a detail page | Use `↑` and `↓` to select a suggestion, then `Enter` to open it. Press `Enter` without a selection for all results. `Escape` dismisses suggestions. |
 | Control popular picks | Use the previous and next buttons, the left and right arrow keys within the carousel, or swipe. Hover to pause and move away to resume. Keyboard focus stops rotation. Choose **Play slideshow** to restart. Reduced motion starts the slideshow paused. |
-| Choose how to scroll | Focus **Infinite scroll** and press Space to switch modes. In continuous mode, **Back to filters** returns focus to the switch. Use search to find resources outside the currently rendered rows. Turn the switch off for numbered pages. |
+| Choose how to scroll | Focus **Infinite scroll** and press Space to switch modes. In continuous mode, **Back to filters** returns focus to the switch. Press `End` to jump to the final rows. Use search to find resources outside the currently rendered rows. Turn the switch off for numbered pages. |
 | Read and save | **List view** uses one column. Follow a resource title for the summary and alternatives. **Visit website** opens a new tab. The bookmark button exposes its pressed state. |
-| Share with an agent | Below the categories, choose **Copy archive URL** or expand **Example prompt**. If the clipboard is unavailable, copy the text from the fallback field. |
+| Filter the RSS feed | Tab to **Filters**. Use Space to toggle source checkboxes or category and date buttons, then choose **Apply filters**. **Views** opens the shortcuts and saved combinations. Escape closes each panel and returns focus to its trigger. |
+| Read an RSS publication date | Hover over the short date or Tab to it to see the full date and time in UTC. |
+| Read later RSS pages | Press Space on **Infinite scroll** to enable automatic batches near the end of the list. **Load more** is also available for keyboard activation. |
+| Share with an agent | Open **Ask your AI agent** and choose **Copy archive URL** or expand **Example prompt**. If the clipboard is unavailable, copy the text from the fallback field. Escape closes the dialog and returns focus to its trigger without changing the page position. |
 
 ## Check an interface change
 

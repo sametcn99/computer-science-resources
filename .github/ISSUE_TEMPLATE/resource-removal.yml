@@ -1,0 +1,51 @@
+name: Request removal of a resource
+description: Request that a resource be removed from the catalog or from specific topics.
+title: '[Resource removal] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For an entry that can be fixed, [request a correction](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). If a destination is dangerous, [report it privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new) and avoid posting the link here.
+  - type: input
+    id: resource
+    attributes:
+      label: Resource name or CSBuddy detail URL
+      description: Use the CSBuddy page if multiple resources have a similar name.
+      placeholder: https://csbuddy.dev/resource/example.org
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Where should the resource be removed?
+      options:
+        - From the entire catalog
+        - From specific topics only
+        - Unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Why should it be removed?
+      options:
+        - Permanently unavailable
+        - Learning material was removed or replaced
+        - Outside the scope of the catalog or topic
+        - Redundant with another listing
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What did you find?
+      description: Explain why removal is appropriate. Name the affected topics if the request is limited to them, and share supporting evidence if available.
+      placeholder: The publisher discontinued the course. The linked page now shows a product landing page.
+    validations:
+      required: true
+  - type: input
+    id: alternative
+    attributes:
+      label: Replacement resource or listing to keep (optional)
+      description: Share a public URL if you know a suitable alternative or can point to the listing that should remain.
