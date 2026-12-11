@@ -111,6 +111,13 @@
 .sponsor-example > p {
   font-size: 13px;
 }
+.sponsor-contact p a {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+.sponsor-contact > .sponsor-primary {
+  margin-top: 12px;
+}
 .sponsor-contact blockquote {
   max-width: 70ch;
   margin: 14px 0;
