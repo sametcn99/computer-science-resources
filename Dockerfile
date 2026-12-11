@@ -16,27 +16,34 @@ RUN bun worker/catalog.ts && \
 
 FROM oven/bun:1.4.5-slim AS worker
 WORKDIR /app
-COPY --from=worker-build /app/sites.input /app/worker.js ./
+COPY --from=worker-build /app/sites.input /app/ranking.input /app/worker.js ./
 COPY --from=worker-build /app/node_modules/sharp ./node_modules/sharp
 COPY --from=worker-build /app/node_modules/@img ./node_modules/@img
 COPY --from=worker-build /app/node_modules/detect-libc ./node_modules/detect-libc
 COPY --from=worker-build /app/node_modules/semver ./node_modules/semver
 RUN mkdir /storage && chown bun:bun /storage
-ENV CSBUDDY_STORAGE=/storage WORKER_CATALOG=/app/sites.input
+ENV CSBUDDY_STORAGE=/storage WORKER_CATALOG=/app/sites.input WORKER_RANK_CATALOG=/app/ranking.input
 USER bun
 CMD ["bun", "worker.js", "--watch"]
+
+FROM catalog-inputs AS compiled-catalog
+COPY web/scripts/build-catalog.ts ./web/scripts/
+COPY web/app/shared.ts ./web/app/
+COPY web/app/search-db/build.ts web/app/search-db/common.ts ./web/app/search-db/
+COPY scripts/validate.ts scripts/catalog-validation.ts ./scripts/
+RUN bun run validate && bun run build:catalog
 
 FROM catalog-inputs AS build
 COPY tsconfig.json ./
 COPY web ./web
-COPY scripts/validate.ts scripts/catalog-validation.ts ./scripts/
+COPY --from=compiled-catalog /app/web/.search ./web/.search
 ARG NEXT_PUBLIC_SITE_URL=https://csbuddy.dev
 ARG UMAMI_SCRIPT_URL
 ARG UMAMI_WEBSITE_ID
 ARG CSBUDDY_BUILD_WORKERS=2
 ENV NEXT_TELEMETRY_DISABLED=1 CSBUDDY_STANDALONE=1
 RUN --mount=type=cache,id=csbuddy-turbopack-${TARGETARCH},target=/app/web/.next/cache/turbopack,sharing=locked \
-    bun run validate && bun run build:site
+    sh web/run-next.sh build
 
 FROM oven/bun:1.4.5-slim AS runtime
 WORKDIR /app

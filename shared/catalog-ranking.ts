@@ -1,7 +1,6 @@
 import openPageScore from '../data/openpagescore.json'
 import tranco from '../data/tranco.json'
 import { registeredDomain } from './domains'
-import type { Entry } from './resources'
 import { sourceHost } from './source-runs'
 
 const trancoRanks = new Map(Object.entries(tranco.ranks))
@@ -16,11 +15,14 @@ export function rankingSignals(url: string) {
   }
 }
 
-export function rankResources(rows: Entry[]) {
+export function rankResources<T extends { url: string }>(
+  rows: T[],
+  signalsFor = rankingSignals
+): T[] {
   const scale = Math.log(Math.max(2, rows.length))
   return rows
     .map((row, index) => {
-      const signals = rankingSignals(row.url)
+      const signals = signalsFor(row.url)
       const popularity = signals.trancoRank ? 1 - Math.log10(signals.trancoRank) / 6 : 0
       const authority = (signals.openPageScore ?? 0) / 100
       // Keep high-priority editorial entries distinct even in large collections.

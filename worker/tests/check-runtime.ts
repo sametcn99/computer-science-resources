@@ -109,9 +109,17 @@ try {
   expect(() => reader.run('DELETE FROM feeds')).toThrow()
   reader.close()
   const before = current(writer)
-  writer.run('PRAGMA user_version=0')
+  writer.run(`
+    DROP TABLE catalog_rank_active;
+    DROP TABLE catalog_rank_order;
+    DROP TABLE catalog_rank_sets;
+    DROP TABLE catalog_authority;
+    PRAGMA user_version=1;
+  `)
   writer.close()
   const upgraded = openRuntime(base)
+  expect(schemaVersion(upgraded)).toBe(2)
+  expect(upgraded.query('SELECT count(*) n FROM catalog_rank_order').get()).toEqual({ n: 0 })
   expect(current(upgraded)).toEqual(before)
   expect(upgraded.query("SELECT count(*) n FROM terms WHERE terms MATCH 'New'").get()).toEqual({
     n: 10

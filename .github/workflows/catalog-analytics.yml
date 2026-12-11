@@ -6,7 +6,9 @@ on:
     paths:
       - 'data/**'
       - 'scripts/catalog-analytics.ts'
-      - 'shared/catalog*.ts'
+      - 'shared/catalog-ranking.ts'
+      - 'shared/editorial-catalog.ts'
+      - 'shared/resources.ts'
       - 'shared/domains.ts'
       - 'shared/source-runs.ts'
       - '.github/workflows/catalog-analytics.yml'

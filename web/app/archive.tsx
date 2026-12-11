@@ -36,7 +36,7 @@ import { maxQuery } from '../../shared/search'
 import Carousel from './carousel'
 import { VirtualResults } from './virtual-results'
 import { rememberPosition } from './archive-position'
-import { resourcePages, type ResourcePage } from './load-resource-rows'
+import { getJson, resourcePages, type ResourcePage } from './load-resource-rows'
 import { SiteLink } from './navigation'
 import { ResultsSkeleton, Skeleton } from './skeleton'
 const sorts = ['Default', 'Name A–Z', 'Name Z–A']
@@ -130,6 +130,20 @@ export default function Archive({
   const { view, setView, saved, infinite, setInfinite, stacked } = usePreferences()
   const defaults = { query: '', price: c.price ?? 'all', sort: sorts[0], current: page }
   const [state, setState] = useState(defaults)
+  const [version, setVersion] = useState<string | null>(null)
+  const [rankingAttempt, retryRanking] = useState(0)
+  const refreshRanking = useCallback(() => retryRanking((n) => n + 1), [])
+  // Hold one worker publication for every page, source run and virtual window in this archive.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: An expired worker publication needs a fresh version.
+  useEffect(() => {
+    const controller = new AbortController()
+    getJson<{ version: string | null }>('/collection-search.json?mode=ranking', controller.signal)
+      .then(({ version }) => {
+        if (!controller.signal.aborted) setVersion(version)
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [rankingAttempt])
   const [mounted, setMounted] = useState(false)
   const [restored, setRestored] = useState(!c.saved)
   const [searchPage, setSearchPage] = useState<{
@@ -155,13 +169,8 @@ export default function Archive({
       const sort = sorts[Number(params.get('sort'))] ?? sorts[0]
       const n = Number(params.get('page'))
       const filtered = query.trim() || sort !== sorts[0] || price !== (c.price ?? 'all') || c.saved
-      const current = filtered
-        ? Number.isSafeInteger(n) && n > 0
-          ? n
-          : 1
-        : location.pathname === c.base
-          ? 1
-          : page
+      const current =
+        Number.isSafeInteger(n) && n > 0 ? n : filtered || location.pathname === c.base ? 1 : page
       setState({ query, price, sort, current })
       editing.current = false
     }
@@ -174,15 +183,20 @@ export default function Archive({
   const term = query.trim()
   const local = !!(c.saved || term || price !== (c.price ?? 'all') || sort !== sorts[0])
   const savedUrls = c.saved ? saved : undefined
-  const key = new URLSearchParams({
+  const params = new URLSearchParams({
     collection: c.saved ? '/' : c.base,
     q: term,
     price,
     sort: String(sorts.indexOf(sort))
-  }).toString()
+  })
+  if (version) params.set('rank', version)
+  const key = params.toString()
   const grouped = mounted && stacked && !infinite
-  const load = useMemo(() => resourcePages(key, savedUrls, grouped), [key, savedUrls, grouped])
-  const remote = grouped || local || current !== page
+  const load = useMemo(
+    () => resourcePages(key, savedUrls, grouped, refreshRanking),
+    [key, savedUrls, grouped, refreshRanking]
+  )
+  const remote = !!version || grouped || local || current !== page
   const quick =
     remote && searchPage?.load === load && searchPage.requested === current
       ? searchPage.data
@@ -190,7 +204,9 @@ export default function Archive({
   // Keep the committed page in place while fetching another page of the same query.
   const displayed =
     quick ??
-    (!infinite && !failed && local && searchPage?.load === load ? searchPage.data : undefined)
+    (!infinite && !failed && (local || version) && searchPage?.load === load
+      ? searchPage.data
+      : undefined)
   const waiting = !restored || (remote && !displayed)
   useLayoutEffect(() => {
     if (!quick || pendingPage.current !== current) return
@@ -567,7 +583,7 @@ export default function Archive({
           base={c.base}
           page={active}
           count={count}
-          local={local}
+          local={local || !!version}
           onChange={(n) => {
             if (n === current) return
             pendingPage.current = n

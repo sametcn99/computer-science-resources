@@ -57,6 +57,9 @@ try {
   const initial = await ready()
   expect(initial.schemaVersion).toBeGreaterThanOrEqual(1)
   const version = await read()
+  const { version: ranking } = await (await get('/collection-search.json?mode=ranking')).json()
+  expect(ranking).toMatch(/^[a-f0-9]{64}$/)
+  expect((await (await get('/collection-search.json?rank=' + ranking)).json()).rows.length).toBe(24)
   await $`${compose} stop worker`
   expect(await read()).toBe(version)
   await $`${compose} up -d --no-build --wait --wait-timeout 120 worker`

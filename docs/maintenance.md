@@ -36,7 +36,7 @@ The server-rendered [footer](../web/app/footer.tsx) links to every category. For
 
 ## Site previews and icons
 
-The editable catalog lives in `data/resources`. Run `bun run worker` to populate the local SQLite database at `.storage/csbuddy.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_STORAGE` to change the shared directory. Only use a trusted local cache. A fresh checkout works offline with editorial descriptions, the checked-in ranking snapshots, bundled brand marks and initials.
+The editable catalog lives in `data/resources`. Run `bun run worker` to populate the local SQLite database at `.storage/csbuddy.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_STORAGE` to change the shared directory. Only use a trusted local cache. A fresh checkout serves the editorial catalog with bundled brand marks and initials. The worker can publish the first ranking from the checked-in data while external services are unavailable.
 
 [Site discovery](../worker/metadata/sites.ts) visits new URLs first, retries older entries after 30 days and keeps previous previews on network errors. It tries publisher icons and then a Google favicon lookup using only the public hostname. The app serves 64 × 64 WebP blobs directly from SQLite with content hashes as ETags. [Tranco refresh](../worker/metadata/ranks.ts) checks for a new list daily when the metadata step runs and replaces ranks only after reading a complete list.
 
@@ -208,7 +208,9 @@ Use `docker compose logs worker` to check discovery, failures, unchanged respons
 
 ## Resource listing order
 
-Default browsing combines editorial priority, Tranco and OpenPageScore. External ranking snapshots apply at build time. To update them, run `bun run refresh:ranks --snapshot` and `bun run refresh:openpagescore` from the repository root. The commands write `data/tranco.json` and `data/openpagescore.json`. Review the changed scores and commit both snapshots for the next build. Newly added domains use catalog priority and any available domain match until the next refresh. The OpenPageScore command queries the public bulk endpoint and replaces the snapshot after every batch succeeds. [Tranco](https://tranco-list.eu/) · [OpenPageScore](https://openpagescore.com/methodology)
+The worker combines editorial priority, Tranco and OpenPageScore and publishes the active ordering in `csbuddy.sqlite`. The metadata loop refreshes Tranco daily. The ranking loop refreshes OpenPageScore weekly and whenever the editorial catalog changes, retries a failed refresh after an hour, and checks for changed inputs every five minutes. It uses the last valid data on a failed refresh. When no worker publication is available, the archive serves editorial order. Each browser archive pins the worker version for pagination and scrolling. Ranking updates can take effect without rebuilding the site. [Tranco](https://tranco-list.eu/) · [OpenPageScore](https://openpagescore.com/methodology)
+
+Use `bun run refresh:ranks --snapshot` and `bun run refresh:openpagescore` to refresh the versioned startup data and the coverage used in the analytics report. These commands write `data/tranco.json` and `data/openpagescore.json`. Run `bun run report:catalog` and `bun run format` to update the documentation locally.
 
 With source stacks enabled, resource pagination counts each consecutive host group as one visible result. The last page can be shorter. The total count continues to include every resource in each stack.
 

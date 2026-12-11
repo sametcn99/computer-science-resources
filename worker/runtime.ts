@@ -33,7 +33,21 @@ export const runtimeV1 =
     CREATE TABLE IF NOT EXISTS tranco(id TEXT PRIMARY KEY,checked INTEGER NOT NULL);
     ` + ftsSchema
 
-const migrations = [runtimeV1]
+const runtimeV2 = `
+  CREATE TABLE IF NOT EXISTS catalog_rank_sets(
+    version TEXT PRIMARY KEY, catalog TEXT NOT NULL, published INTEGER NOT NULL);
+  CREATE INDEX IF NOT EXISTS catalog_rank_latest ON catalog_rank_sets(catalog,published DESC);
+  CREATE TABLE IF NOT EXISTS catalog_rank_active(
+    catalog TEXT PRIMARY KEY, version TEXT NOT NULL REFERENCES catalog_rank_sets(version));
+  CREATE TABLE IF NOT EXISTS catalog_rank_order(
+    version TEXT REFERENCES catalog_rank_sets(version) ON DELETE CASCADE, base TEXT, urls TEXT NOT NULL,
+    PRIMARY KEY(version,base)) WITHOUT ROWID;
+  CREATE TABLE IF NOT EXISTS catalog_authority(
+    id INTEGER PRIMARY KEY CHECK(id=1), catalog TEXT NOT NULL, release TEXT NOT NULL,
+    checked INTEGER NOT NULL, scores TEXT NOT NULL);
+`
+
+const migrations = [runtimeV1, runtimeV2]
 
 function migrate(db: Database) {
   // Take the writer lock before reading the version, including on concurrent first boot.

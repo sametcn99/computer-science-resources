@@ -296,7 +296,8 @@ try {
   await carousel.getByLabel('Play slideshow').waitFor()
   await carousel.close()
   const grouped = await page()
-  await grouped.goto('/')
+  const collection = '/resources/interactive'
+  await grouped.goto(collection)
   const slots = grouped.locator('.results > li')
   await grouped.waitForFunction(
     () =>
@@ -307,7 +308,10 @@ try {
     slots.locator('h2 a').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')))
   const rankPage = async (page: number) => {
     const { rows }: { rows: Entry[] } = await (
-      await grouped.request.get('/collection-search.json?mode=stacked&page=' + page)
+      await grouped.request.get(
+        '/collection-search.json?' +
+          new URLSearchParams({ mode: 'stacked', collection, page: String(page) })
+      )
     ).json()
     return rows.map(resourcePath)
   }
@@ -323,7 +327,9 @@ try {
   expect(secondPage.every((href) => !firstPage.includes(href))).toBe(true)
   await grouped.getByLabel('Previous page').click()
   await grouped.waitForFunction(
-    () => document.querySelectorAll('.results > li').length === 24 && location.pathname === '/'
+    (base) =>
+      document.querySelectorAll('.results > li').length === 24 && location.pathname === base,
+    collection
   )
   expect(await links()).toEqual(firstPage)
 

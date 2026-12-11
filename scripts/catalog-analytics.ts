@@ -1,12 +1,13 @@
 import openPageScore from '../data/openpagescore.json'
 import tranco from '../data/tranco.json'
-import { all, categories } from '../shared/catalog'
+import { categories, unique } from '../shared/editorial-catalog'
 import { rankingSignals } from '../shared/catalog-ranking'
 import { registeredDomain } from '../shared/domains'
 import { prices } from '../shared/resources'
 import { sourceHost } from '../shared/source-runs'
 
 const path = 'docs/catalog-analytics.md'
+const all = unique(categories.flatMap((c) => c.topics.flatMap((t) => t.rows)))
 const domains = new Map<string, { pages: number; hosts: Set<string> }>()
 const priceCounts = new Map<string, number>()
 let both = 0
@@ -68,7 +69,7 @@ const report = [
   '',
   '## Ranking coverage',
   '',
-  'Every resource has a catalog priority. This table shows which resources also have external domain data.',
+  'Every resource has a catalog priority. This table shows which resources have external domain data in the checked-in snapshots. The worker refreshes the live ranking independently.',
   '',
   '| External signal | Unique URLs |',
   '| --- | ---: |',

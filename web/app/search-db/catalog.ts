@@ -1,4 +1,6 @@
 import type { Database } from 'bun:sqlite'
+import { catalogOrder, currentCatalogOrder } from '../../../shared/runtime/catalog-order'
+import { catalogOrderId } from '../catalog'
 import { sourceRuns, sourcePage } from '../../../shared/source-runs'
 import { normalize, suggestName, maxQuery } from '../../../shared/search'
 import { pageSize, prices, type Entry } from '../shared'
@@ -13,6 +15,10 @@ async function open() {
 
 export async function catalogPage(request: Request, suggest = false) {
   const params = new URL(request.url).searchParams
+  if (!suggest && params.get('mode') === 'ranking')
+    return json({ version: currentCatalogOrder(catalogOrderId) ?? null })
+  const rank = suggest ? null : params.get('rank')
+  if (rank && !/^[a-f0-9]{64}$/.test(rank)) return invalid()
   const base = suggest ? '/' : (params.get('collection') ?? '/')
   const term = params.get('q')?.trim() ?? ''
   const sort = suggest ? '0' : (params.get('sort') ?? '0')
@@ -29,6 +35,8 @@ export async function catalogPage(request: Request, suggest = false) {
     return invalid()
   const db = await catalogDatabase()
   if (!suggest && params.has('pick')) return selected<Entry>(db, params.get('pick')!)
+  const ranking = rank ? catalogOrder(catalogOrderId, rank, base) : undefined
+  if (rank && ranking === undefined) return invalid(409)
   const result = queryCatalog(
     db,
     term,
@@ -38,7 +46,8 @@ export async function catalogPage(request: Request, suggest = false) {
     requested,
     suggest,
     !suggest && ['keys', 'runs'].includes(params.get('mode') ?? ''),
-    !suggest && params.get('mode') === 'stacked'
+    !suggest && params.get('mode') === 'stacked',
+    ranking
   )
   if (!result) return invalid(404)
   if (result.keys && params.get('mode') === 'runs')
@@ -60,7 +69,8 @@ export function queryCatalog(
   requested = 1,
   suggest = false,
   keysOnly = false,
-  stacked = false
+  stacked = false,
+  ranking?: string
 ) {
   const collection = db
     .query<{ total: number }, [string]>('SELECT total FROM collections WHERE base=?')
@@ -87,16 +97,25 @@ export function queryCatalog(
       ? collection.total
       : db.query<{ n: number }, string[]>('SELECT count(*) AS n' + from).get(...args)!.n
   const page = Math.min(requested, Math.max(1, Math.ceil(total / pageSize)))
-  let order = ' ORDER BY m.position'
+  const live = ranking !== undefined && sort === '0'
+  const prefix = live
+    ? 'WITH ranked AS MATERIALIZED (SELECT i.id,k.key AS position FROM json_each(?) k JOIN items i ON i.url=k.value) '
+    : ''
+  const orderedFrom = live
+    ? from.replace(' WHERE m.base=?', ' LEFT JOIN ranked r ON r.id=i.id WHERE m.base=?')
+    : from
+  const position = live ? 'COALESCE(r.position,m.position),m.position' : 'm.position'
+  let order = ' ORDER BY ' + position
   if (sort !== '0')
     order = ' ORDER BY i.nameOrder ' + (sort === '1' ? 'ASC' : 'DESC') + ',m.position'
   else if (text) {
-    order = ' ORDER BY (i.url=?) DESC,(i.compact=?) DESC, bm25(terms,12,4,1,8),m.position'
+    order = ' ORDER BY (i.url=?) DESC,(i.compact=?) DESC, bm25(terms,12,4,1,8),' + position
     args.push(term, normalize(text).replaceAll(' ', ''))
   }
+  const orderedArgs = live ? [ranking, ...args] : args
   if (keysOnly)
     return {
-      keys: db.query('SELECT i.id,i.url' + from + order).values(...args),
+      keys: db.query(prefix + 'SELECT i.id,i.url' + orderedFrom + order).values(...orderedArgs),
       rows: [] as Entry[],
       total,
       page
@@ -104,8 +123,8 @@ export function queryCatalog(
   const window = stacked
     ? sourcePage(
         db
-          .query<{ url: string }, string[]>('SELECT i.url' + from + order)
-          .all(...args)
+          .query<{ url: string }, string[]>(prefix + 'SELECT i.url' + orderedFrom + order)
+          .all(...orderedArgs)
           .map((row) => row.url),
         requested,
         pageSize
@@ -113,10 +132,10 @@ export function queryCatalog(
     : undefined
   const rows = db
     .query<{ payload: string }, (string | number)[]>(
-      'SELECT i.payload' + from + order + ' LIMIT ? OFFSET ?'
+      prefix + 'SELECT i.payload' + orderedFrom + order + ' LIMIT ? OFFSET ?'
     )
     .all(
-      ...args,
+      ...orderedArgs,
       window ? window.end - window.start : suggest ? 5 : pageSize,
       window?.start ?? (page - 1) * pageSize
     )

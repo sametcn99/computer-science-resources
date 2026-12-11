@@ -19,7 +19,7 @@ flowchart LR
     Agent["Crawler or AI agent"] --> Proxy
     Proxy --> Web
     Web --> Catalog["Compiled catalog and resource FTS5"]
-    Worker --> Publishers["Publishers, icon providers and Tranco"]
+    Worker --> Publishers["Publishers, icon providers, Tranco and OpenPageScore"]
     Worker -->|writes| Runtime["Persistent runtime SQLite"]
     Runtime -->|read-only mount| Web
     Browser --> Preferences["Local browser storage"]
@@ -31,7 +31,7 @@ flowchart LR
 | Catalog analytics | Count unique pages, domains, categories, pricing and ranking coverage from Git | [Report generator](../scripts/catalog-analytics.ts), [catalog report](catalog-analytics.md) |
 | Build | Construct the page map and search index, compile the catalog and produce the standalone web and worker images | [Catalog compiler](../web/scripts/build-catalog.ts), [Dockerfile](../Dockerfile) |
 | Web application | HTML and JSON routes, search, RSS reads, recommendations, icons, agent discovery, A2A and MCP | [App Router](../web/app), [Next.js configuration](../web/next.config.ts) |
-| Worker | RSS discovery and refresh, preview and favicon enrichment, Tranco downloads, scheduling and publication | [Worker entry point](../worker/main.ts), [RSS loop](../worker/rss/loop.ts), [metadata loop](../worker/metadata/loop.ts) |
+| Worker | RSS discovery and refresh, preview and favicon enrichment, ranking data refresh, versioned catalog ordering, scheduling and publication | [Worker entry point](../worker/main.ts), [RSS loop](../worker/rss/loop.ts), [metadata loop](../worker/metadata/loop.ts) |
 | Persistent runtime storage | Feed data, two publication versions, runtime FTS5, enrichment and worker health | [Runtime schema](../worker/runtime.ts), [read connection](../shared/runtime/database.ts) |
 | Browser | Resource bookmarks, article bookmarks, read history, RSS views and display preferences | [Catalog store](../web/app/store.ts), [RSS store](../web/app/rss/state.ts) |
 
@@ -58,7 +58,7 @@ The [catalog model](../shared/catalog.ts) builds category, topic and price colle
 
 [Default resource ranking](../shared/catalog-ranking.ts) combines the catalog sequence with Tranco popularity and OpenPageScore link authority. The catalog supplies up to 70 points on a logarithmic scale that gives the earliest editorial entries more separation. Tranco contributes up to 15 points on a logarithmic scale and OpenPageScore contributes up to 15 points from its published score. Missing external values contribute zero points. Equal totals follow the original catalog sequence. Global and category collections start with their own editorial sequences, and price filters inherit the unfiltered collection order.
 
-Tranco matches the hostname first and falls back to the registered domain. OpenPageScore uses the registered domain. Both use the public suffix list with private suffixes when finding registered domains. Stack boundaries use consecutive matching source hostnames. The two ranking snapshots in Git feed the offline build. Runtime metadata updates can affect Popular Picks as pages render, while the compiled catalog order stays fixed throughout a deployment.
+Tranco matches the hostname first and falls back to the registered domain. OpenPageScore uses the registered domain. Both use the public suffix list with private suffixes when finding registered domains. Stack boundaries use consecutive matching source hostnames. The worker uses the checked-in provider snapshots at startup and publishes a complete order for each collection in runtime SQLite. It refreshes Tranco through the metadata loop and queries OpenPageScore weekly or when the catalog changes. A single transaction publishes all collection orders and advances their version pointer. The browser pins one version for a set of numbered pages or virtual windows. The static HTML, search index and no-worker fallback use the editorial order. Popular Picks continue to read Tranco from runtime metadata.
 
 The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) runs when `data/` changes on `main`. It regenerates [the catalog analytics report](catalog-analytics.md) from the same catalog and ranking inputs. The report counts each exact URL once globally, rolls pages up to their registered domain, and shows category, pricing and ranking coverage. The workflow commits the generated document if its content changes. The site footer links to that document.
 
@@ -66,21 +66,24 @@ The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) run
 flowchart TD
     JSON["Category and topic JSON"] --> Validate["Schema and editorial checks"]
     Validate --> Model["Ordered collections and stable resource identities"]
-    Snapshots["Versioned Tranco and OpenPageScore data"] --> Model
+    Seeds["Versioned Tranco and OpenPageScore seeds"] --> Bundle
     Model --> Binary["web/.search/catalog.zst"]
     Model --> FTS["web/.search/resources.sqlite"]
     Binary --> Next["Next.js standalone build"]
     FTS --> Next
-    Model --> Sites["sites.input"]
+    JSON --> Sites["Editorial source inventory"]
     Sites --> Bundle["Worker image with worker.js"]
+    Bundle --> Rank["Runtime SQLite catalog order publications"]
     Next --> Pages["Static archive and resource pages"]
     Next --> Routes["Runtime route handlers"]
 ```
 
 - `web/.search/catalog.zst` stores a Bun-compatible structured serialization compressed with Zstandard. It preserves maps and shared rows. The compiler round-trips the snapshot and compares it with its inputs.
 - `web/.search/resources.sqlite` stores public card payloads, collection relationships, order and the FTS5 index. The catalog snapshot keeps long summaries available for detail and Markdown rendering. Resource cards and search response payloads use short descriptions.
-- `sites.input` contains a compact inventory of URLs and names for the worker. Eligible RSS candidates also carry an RSS topic. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
+- `sites.input` is compiled directly from the editorial catalog and contains a compact inventory of URLs and names for the worker. Eligible RSS candidates also carry an RSS topic. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
 - Production loads the generated catalog and opens its search database read-only. Development imports the editable source and builds the resource index in memory. A catalog change reaches production through the next build. Publisher requests occur later in the worker, so the catalog can build offline after dependencies are installed.
+
+The compiler fingerprints the data, dependency versions and catalog and index code. It reuses both artifacts when their input fingerprint matches. Docker builds them in a separate cached stage and copies the pair into the Next.js build. CI restores the same pair from its catalog cache. The worker publishes live rankings independently and the browser upgrades the editorial fallback after hydration.
 
 Compiled build files stay out of Git. The analytics report is tracked in Git. Build the catalog snapshot and search database together from the same input and Bun version. [Build script](../web/scripts/build-catalog.ts) · [Catalog loader](../web/app/catalog.ts) · [Worker catalog](../worker/catalog.ts)
 
@@ -109,7 +112,7 @@ Canonical paths, metadata, JSON-LD, navigation labels and social card descriptor
 
 | Endpoint | Role |
 | --- | --- |
-| `/collection-search.json` | Resource search by collection, query, price and order. Returns the matching total and effective page. Flat pages contain up to 24 cards. Stacked pages contain up to 24 visible slots and include complete source groups. |
+| `/collection-search.json` | Resource search by collection, query, price and order. Returns the matching total and effective page. Flat pages contain up to 24 cards. Stacked pages contain up to 24 visible slots and include complete source groups. `mode=ranking` returns the active publication and `rank` pins it for the selected result set. |
 | `/suggestions.json` | Up to five ranked catalog matches for quick suggestions. |
 | `/related.json` | Additional similar resources for a resource slug, six at a time. |
 | `/rss/search.json` | RSS full-text search, source and topic filters, date cutoff, sorting and versioned cursor pagination. Also serves initial publication data, source facets, public keys and selections by ID. |
@@ -118,7 +121,7 @@ Canonical paths, metadata, JSON-LD, navigation labels and social card descriptor
 | `/preview.json` and `/site-icon/[host]` | Optional cached text preview and favicon. |
 | `/worker.json` | Aggregate worker status, including runtime schema version, queue summaries and loop heartbeats. |
 
-Resource search uses normalized, quoted FTS5 expressions with short technology terms, aliases and prefix matching. Collection membership limits scope. Exact URL and normalized-name matches are boosted ahead of weighted BM25. Default browsing uses the compiled catalog ranking. Text matches use the catalog ranking to break ties. Name sorting and price selection use the same server-paginated endpoint. [Search normalization](../shared/search.ts) · [Catalog queries](../web/app/search-db/catalog.ts) · [FTS expressions](../web/app/search-db/common.ts)
+Resource search uses normalized, quoted FTS5 expressions with short technology terms, aliases and prefix matching. Collection membership limits scope. Exact URL and normalized-name matches are boosted ahead of weighted BM25. The default browser order uses the pinned worker publication when available and the editorial order otherwise. Text matches use the active catalog order to break ties. Name sorting and price selection use the same server-paginated endpoint. [Search normalization](../shared/search.ts) · [Catalog queries](../web/app/search-db/catalog.ts) · [FTS expressions](../web/app/search-db/common.ts)
 
 RSS search covers article titles, publisher names, topics and summaries. A cursor carries a position within a publication and sort order. The browser sends the returned `version` and `next` using the same filters. A null cursor marks the end. If the version has expired, HTTP 409 tells the reader to restart from the newest publication. The date filter sends an absolute UTC `since` cutoff for the active selection, which remains stable while paging. Its comparison excludes undated posts. Repeat `topic` or `source` to select multiple values. Selections within one facet use OR. Different facets and text search combine with AND. [RSS search](../web/app/rss/search.json/route.ts) · [Reader requests](../web/app/rss/use-feed.ts)
 
@@ -256,7 +259,7 @@ flowchart TD
 
 Coolify builds the repository's [Compose definition](../compose.yaml) on the VPS and attaches `storage` to the app and one worker replica. The app listens on port 3000 inside the deployment. The build defaults to `https://csbuddy.dev` as the canonical origin. Build arguments cover the public origin, Umami and build concurrency. Runtime settings cover the shared storage path and worker concurrency. The production webhook can deploy in parallel with GitHub Actions. CI verifies the revision independently of Coolify.
 
-The app health check runs a real resource FTS query, so an empty RSS store can coexist with a healthy catalog. The worker health check expects a published feed and fresh RSS and metadata heartbeats. Each long-running loop clears its previous heartbeat at startup. `/worker.json` returns 503 while readiness is incomplete. `/stats` exposes aggregate counters and job activity from the same database. The worker retains up to 1,440 recorded active batches per loop. Healthy loops can still have individual failed publishers or an older publication when the feed is unchanged.
+The app health check runs a real resource FTS query, so an empty RSS store can coexist with a healthy catalog. The worker health check expects a published feed and fresh RSS and metadata heartbeats. Each long-running loop clears its previous heartbeat at startup. `/worker.json` returns 503 while readiness is incomplete. `/stats` exposes aggregate counters and job activity from the same database. The worker retains up to 1,440 recorded active batches per loop. Catalog rank publications retain recent active and historical versions for browsers already browsing results. Healthy loops can still have individual failed publishers or an older publication when the feed is unchanged.
 
 Treat the persistent SQLite file as the deployment state that requires backup. Take a consistent online SQLite backup before changing the schema and verify integrity and foreign keys. Recover an incompatible schema with the appropriate image pair and a verified backup while both services are stopped. Build artifacts can be rebuilt from Git. Browser preferences are outside the server backup. The [deployment runbook](maintenance.md#deployment-checks-and-recovery) covers the commands and checks.
 

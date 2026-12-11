@@ -22,7 +22,7 @@ export async function runMetadata() {
         .get(start)
       const [batch, ranks] = await Promise.all([
         refreshSites(db, catalog, signal, concurrency),
-        rank ? refreshRanks(db, signal) : undefined
+        rank ? refreshRanks(db, signal, true) : undefined
       ])
       if (rank) finish(db, rank, Date.now(), ranks ? undefined : Error('Tranco unavailable'))
       record(

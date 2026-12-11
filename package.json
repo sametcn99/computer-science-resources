@@ -31,6 +31,7 @@
     "lint": "bun run lint:code && bun --bun tsc --noEmit",
     "lint:code": "bun --bun biome lint . && bun --bun markdownlint-cli2 \"*.md\" \"docs/**/*.md\" .github/PULL_REQUEST_TEMPLATE.md",
     "check:previews": "bun worker/tests/check-previews.ts",
+    "check:ranking-runtime": "bun scripts/check-ranking-runtime.ts",
     "check:ranking": "bun scripts/check-ranking.ts",
     "check:search": "bun scripts/check-search.ts",
     "check:result-windows": "bun scripts/check-result-windows.ts",

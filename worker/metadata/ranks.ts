@@ -33,7 +33,7 @@ export async function refreshRanks(db: Database, signal?: AbortSignal, includeDo
     for await (const chunk of download('top-1m-id', 128)) value += chunk
     const id = value.trim()
     if (!/^[A-Z0-9]+$/.test(id)) throw new Error('Invalid list ID')
-    if (signal && db.query('SELECT 1 FROM tranco WHERE id=?').get(id)) {
+    if (signal && !includeDomains && db.query('SELECT 1 FROM tranco WHERE id=?').get(id)) {
       db.run('UPDATE tranco SET checked=?', [Date.now()])
       return true
     }

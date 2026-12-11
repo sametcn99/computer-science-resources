@@ -11,4 +11,5 @@ async function load(): Promise<typeof Source> {
   return deserialize(Bun.zstdDecompressSync(bytes))
 }
 
-export const { all, categories, pages, searchTitles, sections, summaries } = await load()
+export const { all, catalogOrderId, categories, pages, searchTitles, sections, summaries } =
+  await load()

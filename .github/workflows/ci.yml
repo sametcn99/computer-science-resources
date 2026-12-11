@@ -61,6 +61,12 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'web/next.config.ts', 'web/tsconfig.json', 'tsconfig.json') }}-${{ hashFiles('web/app/**', 'web/pages/**', 'data/**', 'shared/**', 'web/public/*.svg', 'web/proxy.ts') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-turbopack-bun-${{ hashFiles('package.json', 'bun.lock', 'web/next.config.ts', 'web/tsconfig.json', 'tsconfig.json') }}-
 
+      - name: Cache the compiled catalog
+        uses: actions/cache@v5
+        with:
+          path: web/.search
+          key: ${{ runner.os }}-${{ runner.arch }}-catalog-${{ hashFiles('package.json', 'bun.lock', 'data/**', 'shared/**', 'web/scripts/build-catalog.ts', 'web/app/shared.ts', 'web/app/search-db/build.ts', 'web/app/search-db/common.ts') }}
+
       - name: Compile the catalog and type-check the site offline
         run: bun run build:site
 
@@ -79,6 +85,7 @@ jobs:
           bun run check:pagination
           bun run check:result-windows
           bun run check:agents
+          bun run check:ranking-runtime
 
   compose:
     name: Production smoke

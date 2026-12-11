@@ -16,6 +16,7 @@ export function buildCatalog(
     ftsSchema +
       `
     CREATE TABLE items(id INTEGER PRIMARY KEY,url TEXT,price TEXT,compact TEXT,nameOrder INTEGER,payload TEXT);
+    CREATE INDEX items_by_url ON items(url);
     CREATE TABLE membership(base TEXT,id INTEGER,position INTEGER,PRIMARY KEY(base,id)) WITHOUT ROWID;
     CREATE INDEX by_position ON membership(base,position);
     CREATE TABLE collections(base TEXT PRIMARY KEY,total INTEGER);
