@@ -26,6 +26,13 @@ export default {
     const analytics = Bun.env.UMAMI_SCRIPT_URL ?? 'https://umami.sametcc.me/script.js'
     const tracker = analytics && URL.canParse(analytics) ? new URL(analytics).origin : ''
     const dev = process.env.NODE_ENV === 'development'
+    const publicOrigin = new URL(Bun.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev').origin
+    const cloudflareBeacon = 'https://static.cloudflareinsights.com/beacon.min.js'
+    const scriptSources = ["'self'", "'unsafe-inline'"]
+    if (dev) scriptSources.push("'unsafe-eval'")
+    if (tracker) scriptSources.push(tracker)
+    if (!dev && publicOrigin === 'https://csbuddy.dev')
+      scriptSources.push(cloudflareBeacon, cloudflareBeacon + '/')
     const csp = [
       "default-src 'self'",
       "base-uri 'none'",
@@ -36,7 +43,7 @@ export default {
       "img-src 'self' data: blob:",
       "style-src 'self' 'unsafe-inline'",
       "script-src-attr 'none'",
-      `script-src 'self' 'unsafe-inline' ${dev ? "'unsafe-eval'" : ''} ${tracker}`,
+      'script-src ' + scriptSources.join(' '),
       `connect-src 'self' ${dev ? 'ws: wss:' : ''} ${tracker}`
     ].join('; ')
     const pages = ['/', '/resources/:path*', '/resource/:slug'].map((source) => ({

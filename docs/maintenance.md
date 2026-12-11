@@ -155,7 +155,7 @@ Docker uses up to two Next.js prerender workers by default, each rendering up to
 
 The default public origin is `https://csbuddy.dev`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` at build time. This sets canonical links, social images, the sitemap, agent endpoints and shared URLs. `SITE_URL` only selects the server used by verification scripts.
 
-CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and `UMAMI_WEBSITE_ID` at build time to use a different Umami site. Set either value to an empty string to disable analytics.
+CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and `UMAMI_WEBSITE_ID` at build time to use a different Umami site. Set either value to an empty string to disable Umami. For production builds at `https://csbuddy.dev`, the content security policy allows the exact Cloudflare Web Analytics beacon path and its versioned subpaths. Cloudflare injects the script at the edge and collects measurements through the same origin.
 
 ### Deployment checks and recovery
 
