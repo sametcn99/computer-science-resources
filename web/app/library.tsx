@@ -426,13 +426,17 @@ export function Shell({
           </div>
           <div className="actions flex items-center ml-auto whitespace-nowrap">
             <a
-              className="suggest-resource min-h-[40px] gap-[8px] p-[0_11px_0_6px] rounded-[9px]
-                text-(--mint-12) text-[13px] font-[630] [&:hover_.suggest-icon]:bg-(--mint-10)
-                min-[951px]:gap-0 min-[951px]:px-[8px] max-700:pr-[9px] max-700:gap-[6px]"
+              className="suggest-resource min-h-[40px] gap-[8px] p-[0_10px_0_5px] rounded-[9px] [border:1px_solid_transparent]
+                text-(--mint-12) text-[13px] font-[630] motion-safe:[transition:background-color_200ms_ease,border-color_200ms_ease]
+                hover:bg-(--slate-2) hover:border-(--slate-7) focus-visible:bg-(--slate-2) focus-visible:border-(--slate-7)
+                min-[951px]:gap-0 min-[951px]:px-[7px] max-700:pr-[8px] max-700:gap-[6px]"
               href={repo + '/issues/new?template=resource.yml'}
               aria-label="Suggest a resource"
             >
-              <span className="suggest-icon grid place-items-center rounded-[6px] [background:var(--mint-9)] text-(--mint-1) size-[26px] [&_svg]:size-[16px]">
+              <span
+                className="suggest-icon grid place-items-center rounded-[6px] bg-(--mint-9) text-(--mint-1) size-[26px] [&_svg]:size-[16px]
+                  motion-safe:transition-colors [.suggest-resource:is(:hover,:focus-visible)_&]:bg-(--mint-10)"
+              >
                 <Plus aria-hidden="true" />
               </span>
               <span
