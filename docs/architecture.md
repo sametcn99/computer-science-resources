@@ -10,6 +10,9 @@ This document describes the repository implementation. The [maintenance guide](m
 flowchart LR
     Editor["Maintainers and contributors"] --> Git["Git repository"]
     Git --> Build["Bun and Next.js build"]
+    Git --> Analytics["Catalog analytics workflow"]
+    Analytics -->|updates| Report["docs/catalog-analytics.md"]
+    Report --> Git
     Build --> Web["Web image"]
     Build --> Worker["Worker image"]
     Browser["Browser"] --> Proxy["Coolify HTTPS proxy"]
@@ -25,6 +28,7 @@ flowchart LR
 | Layer | Responsibilities | Owning code |
 | --- | --- | --- |
 | Source catalog | Categories, topics, resource facts, editorial summaries, price and schema validation | [Catalog reader](../data/catalog.ts), [resource data](../data/resources), [schemas](../data/schemas) |
+| Catalog analytics | Count unique pages, domains, categories, pricing and ranking coverage from Git | [Report generator](../scripts/catalog-analytics.ts), [catalog report](catalog-analytics.md) |
 | Build | Construct the page map and search index, compile the catalog and produce the standalone web and worker images | [Catalog compiler](../web/scripts/build-catalog.ts), [Dockerfile](../Dockerfile) |
 | Web application | HTML and JSON routes, search, RSS reads, recommendations, icons, agent discovery, A2A and MCP | [App Router](../web/app), [Next.js configuration](../web/next.config.ts) |
 | Worker | RSS discovery and refresh, preview and favicon enrichment, Tranco downloads, scheduling and publication | [Worker entry point](../worker/main.ts), [RSS loop](../worker/rss/loop.ts), [metadata loop](../worker/metadata/loop.ts) |
@@ -39,9 +43,9 @@ The application uses TypeScript, Next.js App Router and React on Bun. Radix UI s
 web/             Next.js project, route handlers, UI, assets and the catalog compiler
 worker/          Bun entry point, RSS and metadata loops, database writes and tests
 shared/          Shared catalog, resource types, search primitives and SQLite readers
-data/            Editorial JSON, schemas and catalog file loading
+data/            Editorial JSON, ranking snapshots, schemas and catalog file loading
 scripts/         Repository checks, benchmarks, import tools and Compose test fixtures
-docs/            Architecture, maintenance and agent access guides
+docs/            Architecture, maintenance, agent access and generated catalog analytics
 ```
 
 The web and worker builds consume the editorial model and read contracts from `shared/`. Neither service imports the other service's implementation. The single root Bun lockfile and package manifest keep common versions and commands centralized. The Next.js launcher runs from `web/` while resolving the local storage and editorial input from the repository root. The two images use a common Dockerfile with separate build stages. Build outputs live in `web/.next` and `web/.search`. Local worker state stays in the existing root `.storage` directory.
@@ -52,10 +56,17 @@ Git tracks one category file and a directory of topic files per category under `
 
 The [catalog model](../shared/catalog.ts) builds category, topic and price collections, navigation counts, the route map and compact card entries. It deduplicates identical URLs within each collection and interleaves topics on category pages. A detail page aggregates topic membership across the catalog. A plain HTTPS root URL uses the hostname as its slug. Other URLs use the hostname, a path stem when present and a digest of the original URL. Explicit aliases account for verified redirects. Route identity depends on the underlying URL.
 
+[Default resource ranking](../shared/catalog-ranking.ts) combines the catalog sequence with Tranco popularity and OpenPageScore link authority. The catalog supplies up to 70 points on a logarithmic scale that gives the earliest editorial entries more separation. Tranco contributes up to 15 points on a logarithmic scale and OpenPageScore contributes up to 15 points from its published score. Missing external values contribute zero points. Equal totals follow the original catalog sequence. Global and category collections start with their own editorial sequences, and price filters inherit the unfiltered collection order.
+
+Tranco matches the hostname first and falls back to the registered domain. OpenPageScore uses the registered domain. Both use the public suffix list with private suffixes when finding registered domains. Stack boundaries use consecutive matching source hostnames. The two ranking snapshots in Git feed the offline build. Runtime metadata updates can affect Popular Picks as pages render, while the compiled catalog order stays fixed throughout a deployment.
+
+The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) runs when `data/` changes on `main`. It regenerates [the catalog analytics report](catalog-analytics.md) from the same catalog and ranking inputs. The report counts each exact URL once globally, rolls pages up to their registered domain, and shows category, pricing and ranking coverage. The workflow commits the generated document if its content changes. The site footer links to that document.
+
 ```mermaid
 flowchart TD
     JSON["Category and topic JSON"] --> Validate["Schema and editorial checks"]
     Validate --> Model["Ordered collections and stable resource identities"]
+    Snapshots["Versioned Tranco and OpenPageScore data"] --> Model
     Model --> Binary["web/.search/catalog.zst"]
     Model --> FTS["web/.search/resources.sqlite"]
     Binary --> Next["Next.js standalone build"]
@@ -71,7 +82,7 @@ flowchart TD
 - `sites.input` contains a compact inventory of URLs and names for the worker. Eligible RSS candidates also carry an RSS topic. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
 - Production loads the generated catalog and opens its search database read-only. Development imports the editable source and builds the resource index in memory. A catalog change reaches production through the next build. Publisher requests occur later in the worker, so the catalog can build offline after dependencies are installed.
 
-Generated files stay out of Git. Build the catalog snapshot and search database together from the same input and Bun version. [Build script](../web/scripts/build-catalog.ts) · [Catalog loader](../web/app/catalog.ts) · [Worker catalog](../worker/catalog.ts)
+Compiled build files stay out of Git. The analytics report is tracked in Git. Build the catalog snapshot and search database together from the same input and Bun version. [Build script](../web/scripts/build-catalog.ts) · [Catalog loader](../web/app/catalog.ts) · [Worker catalog](../worker/catalog.ts)
 
 ## Web application and navigation
 
@@ -98,7 +109,7 @@ Canonical paths, metadata, JSON-LD, navigation labels and social card descriptor
 
 | Endpoint | Role |
 | --- | --- |
-| `/collection-search.json` | Resource search by collection, query, price and order. Returns at most 24 cards, the matching total and the effective page. |
+| `/collection-search.json` | Resource search by collection, query, price and order. Returns the matching total and effective page. Flat pages contain up to 24 cards. Stacked pages contain up to 24 visible slots and include complete source groups. |
 | `/suggestions.json` | Up to five ranked catalog matches for quick suggestions. |
 | `/related.json` | Additional similar resources for a resource slug, six at a time. |
 | `/rss/search.json` | RSS full-text search, source and topic filters, date cutoff, sorting and versioned cursor pagination. Also serves initial publication data, source facets, public keys and selections by ID. |
@@ -107,7 +118,7 @@ Canonical paths, metadata, JSON-LD, navigation labels and social card descriptor
 | `/preview.json` and `/site-icon/[host]` | Optional cached text preview and favicon. |
 | `/worker.json` | Aggregate worker status, including runtime schema version, queue summaries and loop heartbeats. |
 
-Resource search uses normalized, quoted FTS5 expressions with short technology terms, aliases and prefix matching. Collection membership limits scope. Exact URL and normalized-name matches are boosted ahead of weighted BM25. Default browsing uses editorial order. Name sorting and price selection use the same server-paginated endpoint. [Search normalization](../shared/search.ts) · [Catalog queries](../web/app/search-db/catalog.ts) · [FTS expressions](../web/app/search-db/common.ts)
+Resource search uses normalized, quoted FTS5 expressions with short technology terms, aliases and prefix matching. Collection membership limits scope. Exact URL and normalized-name matches are boosted ahead of weighted BM25. Default browsing uses the compiled catalog ranking. Text matches use the catalog ranking to break ties. Name sorting and price selection use the same server-paginated endpoint. [Search normalization](../shared/search.ts) · [Catalog queries](../web/app/search-db/catalog.ts) · [FTS expressions](../web/app/search-db/common.ts)
 
 RSS search covers article titles, publisher names, topics and summaries. A cursor carries a position within a publication and sort order. The browser sends the returned `version` and `next` using the same filters. A null cursor marks the end. If the version has expired, HTTP 409 tells the reader to restart from the newest publication. The date filter sends an absolute UTC `since` cutoff for the active selection, which remains stable while paging. Its comparison excludes undated posts. Repeat `topic` or `source` to select multiple values. Selections within one facet use OR. Different facets and text search combine with AND. [RSS search](../web/app/rss/search.json/route.ts) · [Reader requests](../web/app/rss/use-feed.ts)
 
@@ -254,7 +265,7 @@ Treat the persistent SQLite file as the deployment state that requires backup. T
 | Check | What it exercises |
 | --- | --- |
 | `bun run validate` and `bun run lint` | Editorial schema and consistency, TypeScript, application lint and Markdown lint |
-| `bun run check:search` | Catalog normalization, ranking, filters and suggestions |
+| `bun run check:search` and `bun run check:ranking` | Catalog normalization, blended ranking, editorial fallback, filters and suggestions |
 | `bun run check:rss` and `bun run check:previews` | Feed parsing, scheduling, persistence, migrations, preview parsing, image handling and fetch restrictions |
 | `bun run check:site`, `bun run check:pagination` and `bun run check:agents` | Production routes, metadata, full-text queries, cursor traversal, catalog discovery, A2A, WebMCP and remote MCP |
 | `bun run check:compose` | Production images on an empty volume, first RSS publication and continued web reads while the worker restarts |

@@ -36,7 +36,7 @@ The server-rendered [footer](../web/app/footer.tsx) links to every category. For
 
 ## Site previews and icons
 
-The editable catalog lives in `data/resources`. Run `bun run worker` to populate the local SQLite database at `.storage/csbuddy.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_STORAGE` to change the shared directory. Only use a trusted local cache. A fresh checkout works offline with editorial descriptions, catalog order, bundled brand marks and initials.
+The editable catalog lives in `data/resources`. Run `bun run worker` to populate the local SQLite database at `.storage/csbuddy.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_STORAGE` to change the shared directory. Only use a trusted local cache. A fresh checkout works offline with editorial descriptions, the checked-in ranking snapshots, bundled brand marks and initials.
 
 [Site discovery](../worker/metadata/sites.ts) visits new URLs first, retries older entries after 30 days and keeps previous previews on network errors. It tries publisher icons and then a Google favicon lookup using only the public hostname. The app serves 64 × 64 WebP blobs directly from SQLite with content hashes as ETags. [Tranco refresh](../worker/metadata/ranks.ts) checks for a new list daily when the metadata step runs and replaces ranks only after reading a complete list.
 
@@ -46,7 +46,10 @@ The editable catalog lives in `data/resources`. Run `bun run worker` to populate
 | Retry missing icons | `bun worker/metadata/sites.ts --missing` |
 | Revisit all catalog URLs without the build deadline | `bun run refresh:sites` |
 | Check preview parsing, destination restrictions and local icons | `bun run check:previews` |
-| Refresh Tranco rankings | `bun run refresh:ranks` |
+| Refresh runtime Tranco rankings | `bun run refresh:ranks` |
+| Refresh catalog Tranco ranks | `bun run refresh:ranks --snapshot` |
+| Refresh OpenPageScore | `bun run refresh:openpagescore` |
+| Generate the catalog analytics report | `bun run report:catalog` followed by `bun run format` |
 | Rebuild the production artifacts from local data | `bun run build:catalog` |
 
 Manual refresh commands update the local database. Stop the background worker before running a manual refresh. Keep generated databases out of Git. Cache loss removes optional enrichment until a later refresh. Report dangerous destinations [privately](../SECURITY.md).
@@ -205,8 +208,12 @@ Use `docker compose logs worker` to check discovery, failures, unchanged respons
 
 ## Resource listing order
 
-Default browsing uses ascending Tranco host rank. Unlisted URLs follow in a reproducible shuffle seeded by the list ID so pagination stays consistent. To publish updated ranks, run `bun run refresh:ranks --snapshot` and commit `data/tranco.json` with the next build.
+Default browsing combines editorial priority, Tranco and OpenPageScore. External ranking snapshots apply at build time. To update them, run `bun run refresh:ranks --snapshot` and `bun run refresh:openpagescore` from the repository root. The commands write `data/tranco.json` and `data/openpagescore.json`. Review the changed scores and commit both snapshots for the next build. Newly added domains use catalog priority and any available domain match until the next refresh. The OpenPageScore command queries the public bulk endpoint and replaces the snapshot after every batch succeeds. [Tranco](https://tranco-list.eu/) · [OpenPageScore](https://openpagescore.com/methodology)
 
 With source stacks enabled, resource pagination counts each consecutive host group as one visible result. The last page can be shorter. The total count continues to include every resource in each stack.
 
 The RSS reader also counts consecutive publisher groups when loading more. Cursors point to the last article of a complete group. Saved and unread selections apply the same grouping after filtering, and sponsorship does not consume a content slot.
+
+## Catalog analytics
+
+The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) regenerates [the report](catalog-analytics.md) after changes to `data/` on `main` and accepts manual runs from GitHub Actions. The job summary shows headline counts and links to the full report. A changed report becomes a documentation commit on `main` using the workflow's repository token. Each run reads the latest branch and retries against a fresh checkout if a concurrent push arrives first. Run `bun run report:catalog` followed by `bun run format` to reproduce the document locally.

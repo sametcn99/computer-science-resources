@@ -15,6 +15,7 @@ const community = [
   ['Suggest a resource', 'issues/new?template=resource.yml'],
   ['Correct a listing', 'issues/new?template=correction.yml'],
   ['Contribution guide', 'blob/main/CONTRIBUTING.md'],
+  ['Catalog analytics', 'blob/main/docs/catalog-analytics.md'],
   ['Report an issue', 'issues/new?template=bug.yml'],
   ['Accessibility', 'blob/main/ACCESSIBILITY.md']
 ]

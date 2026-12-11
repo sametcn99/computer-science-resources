@@ -2,6 +2,7 @@ import { expect } from 'bun:test'
 import { chromium, type Page } from 'playwright'
 import { pageSize } from '../shared/resources'
 import { sourceRuns } from '../shared/source-runs'
+import { resourcePath, type Entry } from '../web/app/shared'
 
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 const browser = await chromium.launch()
@@ -302,26 +303,57 @@ try {
       document.querySelectorAll('.results > li').length === 24 &&
       document.querySelector('.results > .source-stack')
   )
-  const labels = () =>
-    slots.evaluateAll((nodes) =>
-      nodes.map(
-        (node) =>
-          node.querySelector('summary')?.ariaLabel ??
-          node.querySelector('h2 a')?.getAttribute('href')
-      )
-    )
-  const firstPage = await labels()
+  const links = () =>
+    slots.locator('h2 a').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')))
+  const rankPage = async (page: number) => {
+    const { rows }: { rows: Entry[] } = await (
+      await grouped.request.get('/collection-search.json?mode=stacked&page=' + page)
+    ).json()
+    return rows.map(resourcePath)
+  }
+  const firstPage = await rankPage(1)
+  expect(await links()).toEqual(firstPage)
   await grouped.getByLabel('Next page').click()
   await grouped.waitForFunction(
     () =>
       document.querySelectorAll('.results > li').length === 24 && location.pathname.endsWith('/2')
   )
-  expect(await labels()).not.toEqual(firstPage)
+  const secondPage = await rankPage(2)
+  expect(await links()).toEqual(secondPage)
+  expect(secondPage.every((href) => !firstPage.includes(href))).toBe(true)
   await grouped.getByLabel('Previous page').click()
   await grouped.waitForFunction(
     () => document.querySelectorAll('.results > li').length === 24 && location.pathname === '/'
   )
-  expect(await labels()).toEqual(firstPage)
+  expect(await links()).toEqual(firstPage)
+
+  for (const [view, width] of [
+    ['Grid view', 1400],
+    ['List view', 390]
+  ] as const) {
+    await grouped.setViewportSize({ width, height: 800 })
+    await grouped.getByRole('radio', { name: view }).click()
+    const summary = grouped.locator('.results > .source-stack summary').first()
+    await summary.press('Enter')
+    await grouped.locator('.results > .source-stack details[open] .card').first().waitFor()
+    expect(await links()).toEqual(firstPage)
+    await grouped.reload()
+    await summary.waitFor()
+  }
+  await grouped.getByRole('switch', { name: 'Infinite scroll' }).click()
+  const virtual = grouped.locator('.virtual-results')
+  const first = virtual.locator('[aria-posinset="1"] h2 a')
+  expect(await first.getAttribute('href')).toBe(firstPage[0])
+  await grouped.keyboard.press('End')
+  await grouped.waitForFunction(() => {
+    const windowed = document.querySelector('.virtual-results')
+    const footer = document.querySelector('footer')
+    return (
+      !!windowed?.querySelector('.card, summary') &&
+      footer!.getBoundingClientRect().top < innerHeight
+    )
+  })
+  expect(await virtual.locator('.card, .source-stack').count()).toBeLessThan(75)
   await grouped.goto('/rss')
   const sponsor = grouped.getByRole('link', { name: 'Sponsor this spot' })
   for (const view of ['Grid view', 'List view', 'Compact view']) {

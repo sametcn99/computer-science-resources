@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
-import snapshot from '../data/tranco.json'
 import { all, pages } from '../web/app/catalog'
 import { pageSize, type Entry } from '../web/app/shared'
+import { sourceRuns } from '../shared/source-runs'
 import type { Post } from '../shared/rss/posts'
 
 const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
@@ -12,13 +12,8 @@ async function get(path: string, status = 200) {
 }
 const catalog = '/collection-search.json?'
 const feed = '/rss/search.json?'
-const ranks = new Map(Object.entries(snapshot.ranks))
 for (const [path, { collection, page }] of pages) {
   if (page !== 1 || collection.saved) continue
-  const order = collection.rows.map(
-    ({ url }) => ranks.get(new URL(url).hostname.replace(/^www\./, '')) ?? Infinity
-  )
-  expect(order, path).toEqual(order.toSorted((a, b) => a - b))
   const data = await get(catalog + new URLSearchParams({ collection: path, page: '2' }))
   const offset = collection.rows.length > pageSize ? pageSize : 0
   expect(data.total).toBe(collection.rows.length)
@@ -26,25 +21,26 @@ for (const [path, { collection, page }] of pages) {
 }
 // Walking stacked pages must cover the exact flat sequence, including long boundary runs.
 const scope = '/resources/interactive/coding-exercises'
-const flat = await get(
-  catalog + new URLSearchParams({ collection: scope, mode: 'keys', sort: '1' })
-)
-const seen: string[] = []
-let lastHost = ''
-for (let page = 1; ; page++) {
-  const data = await get(
-    catalog +
-      new URLSearchParams({ collection: scope, mode: 'stacked', sort: '1', page: String(page) })
-  )
-  const hosts = data.rows.map((r: Entry) => new URL(r.url).hostname.replace(/^www\./, ''))
-  expect(hosts[0]).not.toBe(lastHost)
-  lastHost = hosts.at(-1)
-  const visible = hosts.filter((host: string, index: number) => host !== hosts[index - 1]).length
-  expect(visible).toBe(Math.min(pageSize, data.slots - (page - 1) * pageSize))
-  seen.push(...data.rows.map((r: Entry) => r.url))
-  if (page * pageSize >= data.slots) break
+for (const sort of ['0', '1']) {
+  const query = catalog + new URLSearchParams({ collection: scope, sort })
+  const flat: [number, string][] = await get(query + '&mode=keys')
+  const urls = flat.map(([, url]) => url)
+  expect(await get(query + '&mode=runs')).toEqual(sourceRuns(urls))
+  if (sort === '0') expect(urls).toEqual(pages.get(scope)!.collection.rows.map(({ url }) => url))
+  const seen: string[] = []
+  let lastHost = ''
+  for (let page = 1; ; page++) {
+    const data = await get(query + '&mode=stacked&page=' + page)
+    const hosts = data.rows.map((r: Entry) => new URL(r.url).hostname.replace(/^www\./, ''))
+    expect(hosts[0]).not.toBe(lastHost)
+    lastHost = hosts.at(-1)
+    const visible = hosts.filter((host: string, index: number) => host !== hosts[index - 1]).length
+    expect(visible).toBe(Math.min(pageSize, data.slots - (page - 1) * pageSize))
+    seen.push(...data.rows.map((r: Entry) => r.url))
+    if (page * pageSize >= data.slots) break
+  }
+  expect(seen).toEqual(urls)
 }
-expect(seen).toEqual(flat.map(([, url]: [number, string]) => url))
 const python = await get(catalog + 'q=python&price=free&sort=1')
 const second = await get(catalog + 'q=python&price=free&sort=1&page=2')
 const combined: Entry[] = [...python.rows, ...second.rows]

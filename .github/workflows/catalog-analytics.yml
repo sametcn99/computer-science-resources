@@ -1,0 +1,65 @@
+name: Catalog analytics
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/catalog-analytics.ts'
+      - 'shared/catalog*.ts'
+      - 'shared/domains.ts'
+      - 'shared/source-runs.ts'
+      - '.github/workflows/catalog-analytics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-analytics
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Generate and commit catalog analytics
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - name: Publish the report
+        shell: bash
+        run: |
+          set -euo pipefail
+          report=docs/catalog-analytics.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout --detach FETCH_HEAD
+            bun install --frozen-lockfile
+            bun run report:catalog
+            bun run format
+            git add -- "$report"
+            git restore --worktree -- .
+            if git diff --cached --quiet; then
+              break
+            fi
+            git commit -m "Update catalog analytics"
+            bun run format
+            git diff --exit-code HEAD -- "$report"
+            git restore --worktree -- .
+            if git push origin HEAD:refs/heads/main; then
+              break
+            fi
+            if [[ "$attempt" == 3 ]]; then
+              exit 1
+            fi
+          done
+          printf '[Catalog analytics](%s/%s/blob/main/%s)\n\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$report" >> "$GITHUB_STEP_SUMMARY"
+          sed '/^## Ranking coverage/,$d' "$report" >> "$GITHUB_STEP_SUMMARY"

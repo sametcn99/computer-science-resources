@@ -55,7 +55,7 @@ For [Articles & Research](https://csbuddy.dev/resources/articles-research), link
 | `summary` | Write 100–800 characters of original English prose for the detail page. Explain the material, how learners use it and who benefits. Give a concrete example when possible. |
 | `price` | Use `free` for full free access, `freemium` for a free tier with paid features or `paid` when payment is required. |
 
-Keep the summary distinct from the description. Avoid marketing copy, unsupported claims and details you could not confirm. The [topic schema](data/schemas/topic.json) lists the accepted fields. The build handles icons, previews, recommendations, search, SEO and agent discovery. A typical addition changes one topic file.
+Keep the summary distinct from the description. Avoid marketing copy, unsupported claims and details you could not confirm. The [topic schema](data/schemas/topic.json) lists the accepted fields. The build handles icons, previews, recommendations, search, SEO and agent discovery. A typical addition changes one topic file. The [catalog analytics report](docs/catalog-analytics.md) is regenerated after catalog changes reach `main`.
 
 Search titles are generated automatically. If a name is ambiguous, you can add an optional `searchTitle` on the resource, topic or category. Use a concise English title that describes the actual material. For a new topic, add a short `description` to explain what learners can practice.
 

@@ -222,6 +222,9 @@ expect(
 ).toBeTruthy()
 const footer = home.match(/<footer id="archive-footer" tabindex="-1">(.*?)<\/footer>/s)?.[1]
 if (!footer) throw new Error('Missing server-rendered footer')
+expect(footer).toContain(
+  'href="https://github.com/sametcn99/computer-science-resources/blob/main/docs/catalog-analytics.md"'
+)
 for (const category of categories)
   expect(footer.includes('href="/resources/' + category.id + '"'), category.id).toBeTruthy()
 for (const [, href] of footer.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {

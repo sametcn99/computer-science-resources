@@ -3,10 +3,12 @@ import { saveRanks } from './store'
 import { openRuntime } from '../runtime'
 import type { Database } from 'bun:sqlite'
 import { sites } from '../catalog'
-export async function refreshRanks(db: Database, signal?: AbortSignal) {
+import { registeredDomain } from '../../shared/domains'
+export async function refreshRanks(db: Database, signal?: AbortSignal, includeDomains = false) {
   const hosts = new Set(
     (await sites()).map((row) => new URL(row.url).hostname.replace(/^www\./, ''))
   )
+  if (includeDomains) for (const host of [...hosts]) hosts.add(registeredDomain(host))
   async function* download(path: string, limit: number) {
     const timeout = AbortSignal.timeout(20000)
     const response = await publicFetch(
@@ -66,8 +68,9 @@ export async function refreshRanks(db: Database, signal?: AbortSignal) {
 if (import.meta.main) {
   const db = openRuntime()
   try {
-    if (await refreshRanks(db)) {
-      if (Bun.argv.includes('--snapshot')) {
+    const snapshot = Bun.argv.includes('--snapshot')
+    if (await refreshRanks(db, undefined, snapshot)) {
+      if (snapshot) {
         const { id } = db.query<{ id: string }, []>('SELECT id FROM tranco').get()!
         const rows = db
           .query<{ host: string; rank: number }, []>('SELECT host,rank FROM ranks ORDER BY rank')
