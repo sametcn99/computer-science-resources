@@ -8,6 +8,15 @@ Open the sidebar or the mobile navigation menu. Under **Ask your AI agent**, cho
 
 The card copies text locally. You choose where to paste it. The link points to the public archive and excludes your current query and saved resources. If clipboard access fails, select the text shown in the card and copy it manually.
 
+## Use the public JSON API
+
+Open [Scalar](https://csbuddy.dev/api-reference) or import [the OpenAPI document](https://csbuddy.dev/openapi.json) into a client. Public data reads require no API key. The versioned GET endpoints accept cross-origin browser requests.
+
+- Start at `/api/v1/categories`. Pass a returned collection path, `query` and `price` to `/api/v1/resources`. Follow `nextPage` until it is null.
+- Use the returned slug at `/api/v1/resources/{slug}` for summaries and topic memberships or append `/related` for alternatives. `/api/v1/popular` returns the collection's spotlight recommendations.
+- Discover publishers and topic names at `/api/v1/rss/sources` and `/api/v1/rss/topics`. Pass repeated `sources` and `topics` to `/api/v1/rss/posts`. Send the returned `version` and `next` as `version` and `after` for subsequent pages. Restart from the first page after HTTP 409.
+- Use `/api/v1/stats` for catalog totals, `/api/v1/sponsors` for public credits and placement links, and `/worker.json` for live worker metrics.
+
 ## Read the catalog
 
 | Endpoint | Content |
@@ -15,8 +24,8 @@ The card copies text locally. You choose where to paste it. The link points to t
 | `/llms.txt` | Category links, counts and search instructions |
 | `/llms-full.txt` | All distinct URLs with short descriptions, pricing, topics and detail links |
 | `/.well-known/search?q=free%20sql` | Up to 20 ranked results in Markdown |
-| [Scalar API reference](https://csbuddy.dev/api-reference) | Inspect parameters and code examples and send a catalog search from the browser. |
-| `/.well-known/api-catalog` and `/openapi.json` | Search endpoint discovery and specification |
+| [Scalar API reference](https://csbuddy.dev/api-reference) | Explore and try catalog, RSS, project, export and agent operations. |
+| `/.well-known/api-catalog` and `/openapi.json` | Public API discovery and OpenAPI 3.1 specification |
 | `/.well-known/mcp/server-card.json` | MCP connection details |
 | `/.well-known/agent-card.json` | A2A Agent Card with service details and search skill |
 | `/.well-known/agent-skills/index.json` | Generated search skill URL and SHA-256 digest |

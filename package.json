@@ -39,6 +39,7 @@
     "check:site": "bun scripts/check-site.ts",
     "check:compose": "bun scripts/check-compose.ts",
     "check:social": "bun scripts/check-social.ts",
+    "check:api": "bun scripts/check-public-api.ts",
     "check:agents": "bun scripts/check-agents.ts"
   },
   "keywords": [

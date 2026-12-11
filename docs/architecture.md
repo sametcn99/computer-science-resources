@@ -97,7 +97,8 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/resource/[slug]` | Editorial summary, price, topic memberships, publisher link and similar resources. The interactive preview reads runtime enrichment when available. |
 | `/saved` | Resource bookmarks from the current browser. A static shell loads the browser's selection after hydration. |
 | `/rss` | Dynamically renders the latest available publication and its first 24 articles. The reader handles article search, filters, views and later pages. |
-| `/api-reference` | Standalone Scalar HTML and a self-hosted renderer for the public search API. Loads the published OpenAPI document and sends requests to the current deployment. |
+| `/api/v1/…` | JSON catalog, detail, recommendation, RSS, sponsor and statistics endpoints. Resource and RSS reads share the validated browser-tool queries. |
+| `/api-reference` | Standalone Scalar HTML and a self-hosted renderer for the public API. Loads the published OpenAPI document and sends requests to the current deployment. |
 | `/about` | Project background, catalog counts, subject index and contribution links. |
 | `/sponsor` | Sponsorship options, example placements, GitHub Sponsors and contact details. Static HTML. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |
@@ -235,7 +236,7 @@ The public `/agents` guide documents connection options, browser tools, prompts 
 All catalog representations use the same editorial source and search index. [The request proxy](../web/proxy.ts) serves Markdown for matching archive and resource routes when the client prefers `text/markdown`. HTML and Markdown share the same collection and detail identities. The site advertises discovery links and exposes these surfaces.
 
 - `/llms.txt` outlines the archive and lists search entry points. `/llms-full.txt` enumerates distinct resources with short descriptions and links.
-- `/.well-known/search?q=…` returns up to 20 ranked Markdown results. `/openapi.json` describes this interface and the API catalog links to it.
+- `/.well-known/search?q=…` returns up to 20 ranked Markdown results. `/openapi.json` describes the public catalog, RSS, project, export and agent operations. The API catalog links to the specification and standalone Scalar explorer.
 - The A2A Agent Card at `/.well-known/agent-card.json` declares a A2A 1.0 interface using JSON-RPC 2.0 at `/a2a`. A `SendMessage` call with text search terms returns a direct response from the same full-text query used by Markdown and MCP. DNS-AID uses `_index._agents.csbuddy.dev` as the discovery entry point. [Agent access guide](agent-access.md)
 - The MCP server card, agent skill index and checksum, ARD and AI catalog documents help clients discover the service.
 - `/mcp` exposes one stateless, public Streamable HTTP tool named `search_resources`. It validates a query and uses the same search function as the public Markdown endpoint.
@@ -277,7 +278,7 @@ Treat the persistent SQLite file as the deployment state that requires backup. T
 | `bun run validate` and `bun run lint` | Editorial schema and consistency, TypeScript, application lint and Markdown lint |
 | `bun run check:search` and `bun run check:ranking` | Catalog normalization, blended ranking, editorial fallback, filters and suggestions |
 | `bun run check:rss` and `bun run check:previews` | Feed parsing, scheduling, persistence, migrations, preview parsing, image handling and fetch restrictions |
-| `bun run check:site`, `bun run check:pagination` and `bun run check:agents` | Production routes, metadata, full-text queries, cursor traversal, catalog discovery, A2A, WebMCP and remote MCP |
+| `bun run check:site`, `bun run check:pagination`, `bun run check:agents` and `bun run check:api` | Production routes, metadata, full-text queries, cursor traversal, catalog discovery, A2A, WebMCP and remote MCP |
 | `bun run check:compose` | Production images on an empty volume, first RSS publication and continued web reads while the worker restarts |
 | `bun run check:scrolling`, `bun run check:rss-ui` and `bun run check:loading-ui` | Browser navigation, focus, result windows, filter and view persistence, responsive layouts and loading states |
 | `bun run benchmark`, `bun run benchmark:catalog` and `bun run benchmark:runtime` | Browser scenarios, compiled catalog load and SQLite-backed runtime route costs |

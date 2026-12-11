@@ -77,6 +77,41 @@ export default {
       },
       ...pages,
       {
+        source: '/api/webmcp',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Access-Control-Allow-Methods', value: 'GET, POST, OPTIONS' },
+          { key: 'Access-Control-Allow-Headers', value: 'Content-Type, Accept' }
+        ]
+      },
+      ...[
+        '/api/v1/:path*',
+        '/collection-search.json',
+        '/suggestions.json',
+        '/related.json',
+        '/preview.json',
+        '/rss/posts.json',
+        '/rss/meta.json',
+        '/rss/search.json',
+        '/worker.json',
+        '/site-icon/:host',
+        '/.well-known/:path*',
+        '/og/:id',
+        '/sitemap.xml',
+        '/robots.txt',
+        '/llms.txt',
+        '/llms-full.txt',
+        '/markdown/:path*'
+      ].map((source) => ({
+        source,
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Access-Control-Allow-Methods', value: 'GET, HEAD, OPTIONS' },
+          { key: 'Access-Control-Allow-Headers', value: 'If-None-Match, Accept' },
+          { key: 'Access-Control-Expose-Headers', value: 'ETag, X-RSS-Updated' }
+        ]
+      })),
+      {
         source: '/:asset([a-z0-9-]+\\.(?:png|svg|ico))',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }]
       }

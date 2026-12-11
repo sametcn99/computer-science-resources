@@ -32,22 +32,29 @@ async function standaloneApiReference() {
   await p.goto('/agents')
   await p.getByRole('link', { name: 'Interactive API reference', exact: true }).click()
   await p.waitForURL('**/api-reference')
-  await p.getByRole('heading', { name: 'CSBuddy Search', exact: true }).waitFor()
+  await p.getByRole('heading', { name: 'CSBuddy Public API', exact: true }).waitFor()
   expect(await p.locator('iframe, #archive-footer').count()).toBe(0)
   await p
-    .getByRole('button', { name: /test request/i })
+    .getByRole('link', { name: /Browse and search resources/ })
+    .first()
+    .click()
+  await p
+    .getByRole('button', { name: /^test request \(get \/api\/v1\/resources\)$/i })
     .first()
     .click()
   const [response] = await Promise.all([
-    p.waitForResponse(new URL('/.well-known/search?q=SQL', baseURL).href),
+    p.waitForResponse((r) => {
+      const url = new URL(r.url())
+      return url.pathname === '/api/v1/resources' && url.searchParams.get('query') === 'SQL'
+    }),
     p
       .getByRole('button', { name: /^send( |$)/i })
       .first()
       .click()
   ])
   expect(response.status()).toBe(200)
-  expect(response.headers()['content-type']).toContain('text/markdown')
-  expect(await response.text()).toContain('Search results for: "SQL"')
+  expect(response.headers()['content-type']).toContain('application/json')
+  expect((await response.json()).resources.length).toBeGreaterThan(0)
   await p.close()
 }
 

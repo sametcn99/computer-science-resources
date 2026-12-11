@@ -80,7 +80,7 @@ for (const row of searchIndex.filter((r) => r.canonicalSlug)) {
 async function checkPage(url: URL) {
   const html = await get(url.pathname)
   if (url.pathname === '/api-reference') {
-    expect(html).toContain('<title>CSBuddy Search API Reference</title>')
+    expect(html).toContain('<title>CSBuddy Public API Reference</title>')
     expect(html).toContain('src="/api-reference/scalar.js"')
     expect(html).toContain('/openapi.json')
     expect(html).not.toContain('id="archive-footer"')

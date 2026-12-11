@@ -4,7 +4,7 @@ import { origin } from '../shared'
 export const dynamic = 'force-static'
 export const GET = ApiReference(
   {
-    pageTitle: 'CSBuddy Search API Reference',
+    pageTitle: 'CSBuddy Public API Reference',
     url: '/openapi.json',
     cdn: '/api-reference/scalar.js',
     theme: 'purple',
@@ -12,6 +12,10 @@ export const GET = ApiReference(
     darkMode: true,
     servers: [{ url: '/', description: 'Current CSBuddy instance' }],
     showDeveloperTools: 'never',
+    onRequestBuilt: ({ request }) => {
+      if (new URL(request.url).pathname === '/mcp')
+        request.headers.set('Accept', 'application/json, text/event-stream')
+    },
     agent: { disabled: true },
     telemetry: false,
     favicon: '/logo.svg'

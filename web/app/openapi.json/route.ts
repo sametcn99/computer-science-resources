@@ -1,54 +1,47 @@
-import { maxQuery, searchDescription, serverInfo } from '../agent-content'
 import { origin, siteName } from '../shared'
+import { agentPaths } from './agents'
+import { dataPaths } from './feeds'
+import { schemas } from './models'
+import { resourceOperations } from './operations'
+
 export const dynamic = 'force-static'
 export function GET() {
   return Response.json(
     {
       openapi: '3.1.0',
       info: {
-        title: siteName + ' Search',
-        version: serverInfo.version,
+        title: siteName + ' Public API',
+        version: '1.0.0',
         description:
-          'Search public courses, labs and practice resources by keyword. Results include the original URL and a link to the catalog entry.'
+          'Browse the public computer science catalog, follow RSS publishers and build clients for CSBuddy. Start with the category directory, search its collection paths, then use a returned slug for full details and related resources. RSS pagination returns a version and a next cursor. Bookmarks, read history and custom views are stored in each browser.'
       },
-      externalDocs: { description: 'Interactive API reference', url: origin + '/api-reference' },
+      externalDocs: { description: 'CSBuddy agent guide', url: origin + '/agents' },
       servers: [{ url: origin }],
-      paths: {
-        '/.well-known/search': {
-          get: {
-            operationId: 'searchResources',
-            summary: 'Search the resource catalog',
-            description:
-              searchDescription +
-              ' Returns up to 20 matches. A valid query with no matches returns an empty search report.',
-            parameters: [
-              {
-                name: 'q',
-                in: 'query',
-                required: true,
-                description: 'A keyword, topic or platform name.',
-                example: 'SQL',
-                schema: { type: 'string', minLength: 1, maxLength: maxQuery }
-              }
-            ],
-            responses: {
-              200: {
-                description: 'Matching resources',
-                content: { 'text/markdown': { schema: { type: 'string' } } }
-              },
-              400: {
-                description: 'Missing, blank or overlong query',
-                content: {
-                  'text/plain': {
-                    schema: { type: 'string' },
-                    example: 'Provide q with 1–' + maxQuery + ' characters.'
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      security: [],
+      tags: [
+        {
+          name: 'Catalog',
+          description: 'Resource search, pricing, topic membership and recommendations.'
+        },
+        {
+          name: 'RSS reader',
+          description: 'Publishers, topic counts, saved-view presets and versioned article feeds.'
+        },
+        {
+          name: 'Archive views',
+          description:
+            'Advanced ranking, grouped pagination and row selection used by the web interface.'
+        },
+        { name: 'Project', description: 'Public sponsors, site icons and operational status.' },
+        {
+          name: 'Discovery and exports',
+          description:
+            'Downloadable catalog text, Markdown and machine-readable discovery documents.'
+        },
+        { name: 'Agent protocols', description: 'Browser tools, MCP and A2A.' }
+      ],
+      paths: { ...resourceOperations(), ...dataPaths, ...agentPaths },
+      components: { schemas }
     },
     { headers: { 'Access-Control-Allow-Origin': '*' } }
   )

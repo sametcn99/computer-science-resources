@@ -1,0 +1,152 @@
+import { definitions, type ToolName } from '../webmcp/schema'
+import { array, ref, type Schema } from './models'
+
+export function parameter(
+  name: string,
+  schema: Schema,
+  description: string,
+  example?: unknown,
+  required = false,
+  location: 'query' | 'path' | 'header' = 'query'
+) {
+  return {
+    name,
+    in: location,
+    required: location === 'path' || required,
+    description,
+    schema,
+    ...(example === undefined ? {} : { example })
+  }
+}
+export function content(description: string, schema: Schema, media = 'application/json') {
+  return { description, content: { [media]: { schema } } }
+}
+export const empty = (description: string) => ({ description })
+export function operation(
+  tag: string,
+  operationId: string,
+  summary: string,
+  schema: Schema,
+  parameters: ReturnType<typeof parameter>[] = [],
+  options: { description?: string; media?: string; errors?: Record<string, unknown> } = {}
+) {
+  return {
+    tags: [tag],
+    operationId,
+    summary,
+    description: options.description,
+    parameters,
+    responses: { 200: content('Successful response', schema, options.media), ...options.errors }
+  }
+}
+export const bad = { 400: empty('Invalid parameter or combination of filters.') }
+export const missing = { 404: empty('No matching resource or collection.') }
+export const stale = { 409: empty('Snapshot expired. Restart without the cursor and version.') }
+const toolErrors = {
+  400: content('Invalid parameter or combination of filters.', ref('Error')),
+  404: content('Resource or collection not found.', ref('Error')),
+  409: content('Publication expired. Restart without a version or cursor.', ref('Error'))
+}
+const restReads: Record<ToolName, [string, string, string, string, number[]]> = {
+  list_resource_categories: [
+    '/api/v1/categories',
+    'Catalog',
+    'List categories and topics',
+    'Categories',
+    [400]
+  ],
+  browse_collection: [
+    '/api/v1/resources',
+    'Catalog',
+    'Browse and search resources',
+    'ResourcePage',
+    [400, 404]
+  ],
+  get_resource_details: [
+    '/api/v1/resources/{slug}',
+    'Catalog',
+    'Read a resource and its topic memberships',
+    'ResourceDetail',
+    [400, 404]
+  ],
+  find_related_resources: [
+    '/api/v1/resources/{slug}/related',
+    'Catalog',
+    'Find related learning resources',
+    'Related',
+    [400, 404]
+  ],
+  list_rss_sources: [
+    '/api/v1/rss/sources',
+    'RSS reader',
+    'List and search publishers',
+    'SourcePage',
+    [400, 409]
+  ],
+  search_rss_posts: [
+    '/api/v1/rss/posts',
+    'RSS reader',
+    'Search articles with a versioned cursor',
+    'PostPage',
+    [400, 409]
+  ]
+}
+const hints: Record<string, string> = {
+  query: 'Words to search for.',
+  collection: 'Collection path from the category directory.',
+  price: 'Access price filter.',
+  sort: 'Result order.',
+  page: 'One-based page number. Pages contain up to 24 results.',
+  slug: 'Resource slug returned by a catalog search.',
+  limit: 'Maximum number of related entries.',
+  version: 'Publication version returned by the previous request.',
+  after: 'Pass the previous next value together with its version.',
+  since: 'Earliest timestamp in UTC with milliseconds.',
+  sources: 'Repeat the parameter for each publisher URL.',
+  topics: 'Repeat the parameter for each RSS topic name.'
+}
+export function resourceOperations() {
+  const paths: Record<string, { get: ReturnType<typeof operation> }> = {}
+  for (const item of definitions) {
+    const [path, tag, summary, model, statuses] = restReads[item.name]
+    const parameters = Object.entries(item.inputSchema.properties ?? {}).map(([key, schema]) =>
+      parameter(
+        key,
+        schema as Schema,
+        hints[key],
+        key === 'slug'
+          ? 'leetcode.com'
+          : key === 'query' && item.name === 'browse_collection'
+            ? 'SQL'
+            : undefined,
+        false,
+        key === 'slug' ? 'path' : 'query'
+      )
+    )
+    paths[path] = {
+      get: operation(tag, item.name, summary, ref(model), parameters, {
+        description: item.description,
+        errors: Object.fromEntries(
+          statuses.map((s) => [s, toolErrors[s as keyof typeof toolErrors]])
+        )
+      })
+    }
+  }
+  return paths
+}
+export const readToolBody = {
+  oneOf: definitions.map(({ name, inputSchema }) => ({
+    type: 'object',
+    properties: { tool: { const: name }, input: inputSchema },
+    required: ['tool', 'input'],
+    additionalProperties: false
+  }))
+}
+export const readToolResult = { oneOf: Object.values(restReads).map(([, , , model]) => ref(model)) }
+export const tuple = (...items: Schema[]) => ({
+  type: 'array',
+  prefixItems: items,
+  minItems: items.length,
+  maxItems: items.length
+})
+export const listOfPairs = (first: Schema, second: Schema) => array(tuple(first, second))

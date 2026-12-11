@@ -41,10 +41,10 @@ const paths = [
     '/.well-known/mcp/server-card.json'
   ],
   [
-    'HTTP or Markdown',
-    'Start with the short index for collection links. Send a URL-encoded query to the search endpoint, or request a collection with Accept: text/markdown. Use the full text archive for exhaustive catalog work.',
-    'Try a SQL search',
-    '/.well-known/search?q=SQL'
+    'Public REST API and Markdown',
+    'Open Scalar to try catalog, RSS and project endpoints without an API key. Start with GET /api/v1/categories, search /api/v1/resources and open a returned slug. For a Markdown brief, send a URL-encoded q to /.well-known/search.',
+    'Explore the public API',
+    '/api-reference'
   ],
   [
     'Agent-to-agent search',

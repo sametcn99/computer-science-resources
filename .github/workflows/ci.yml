@@ -85,6 +85,7 @@ jobs:
           bun run check:pagination
           bun run check:result-windows
           bun run check:agents
+          bun run check:api
           bun run check:ranking-runtime
 
   compose:

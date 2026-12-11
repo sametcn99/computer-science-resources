@@ -4,6 +4,8 @@
 
 CSBuddy is a community-maintained archive of computer science courses, coding exercises, labs, interview practice, projects and [written articles and research](https://csbuddy.dev/resources/articles-research). Each resource has a page with a summary, pricing, topics and related resources.
 
+Public catalog, RSS and project data are also available as JSON. [Explore the API in Scalar](https://csbuddy.dev/api-reference) or [download the OpenAPI document](https://csbuddy.dev/openapi.json).
+
 ## Find a resource
 
 - **Browse by topic.** Expand a sidebar category to see its topics. The first page highlights popular resources when picks are available.

@@ -1,0 +1,152 @@
+import { prices } from '../shared'
+
+export type Schema = Record<string, unknown>
+export const text = { type: 'string' }
+export const integer = { type: 'integer' }
+export const nullableText = { type: ['string', 'null'] }
+export const nullableInt = { type: ['integer', 'null'] }
+export const bool = { type: 'boolean' }
+export const url = { type: 'string', format: 'uri' }
+export const array = (items: Schema) => ({ type: 'array', items })
+export const ref = (name: string) => ({ $ref: '#/components/schemas/' + name })
+export function object(properties: Record<string, Schema>, required = Object.keys(properties)) {
+  return { type: 'object', properties, required }
+}
+export const choice = (...values: string[]) => ({ type: 'string', enum: values })
+const price = choice(...prices)
+const entry = { name: text, url, slug: text, description: text, price, category: text, topic: text }
+const node = { id: text, name: text, count: integer, path: text }
+const source = object({ name: text, url })
+const numbered = { page: integer, nextPage: nullableInt, total: integer }
+const filters = object({
+  tab: choice('All', 'Unread', 'Saved'),
+  query: text,
+  topics: array(text),
+  sources: array(url),
+  days: text,
+  oldest: bool
+})
+const metrics = { type: ['object', 'null'], additionalProperties: true }
+const loop = object({
+  healthy: bool,
+  heartbeat: nullableInt,
+  last: {
+    anyOf: [
+      object({ finished: integer, duration: integer, attempts: integer, failures: integer }),
+      { type: 'null' }
+    ]
+  },
+  metrics
+})
+export const schemas = {
+  Error: object({ error: text }),
+  Entry: object({ ...entry, canonicalSlug: text }, Object.keys(entry)),
+  Resource: object({ ...entry, path: text }),
+  ResourceDetail: object({
+    ...entry,
+    path: text,
+    summary: text,
+    topics: array(object({ id: text, name: text, path: text, category: text }))
+  }),
+  Category: object({ ...node, topics: array(object(node)) }),
+  Categories: object({
+    all: object({ path: text, count: integer }),
+    categories: array(ref('Category'))
+  }),
+  ResourcePage: object(
+    { ...numbered, collection: text, suggestion: text, resources: array(ref('Resource')) },
+    [...Object.keys(numbered), 'collection', 'resources']
+  ),
+  Related: object({ slug: text, resources: array(ref('Resource')) }),
+  SourcePage: object({ ...numbered, version: text, sources: array(source) }),
+  Post: object({
+    title: text,
+    url,
+    summary: text,
+    published: nullableText,
+    source: object({ name: text, url, topic: text })
+  }),
+  PostPage: object({ version: text, total: integer, rows: array(ref('Post')), next: nullableInt }),
+  Publication: object({ count: integer, updated: text, version: text }),
+  RssTopics: object({ version: text, topics: array(object({ name: text, count: integer })) }),
+  Preset: object({ id: text, name: text, filters }),
+  Preview: {
+    anyOf: [object({ title: text, description: text, site: text }, ['title']), { type: 'null' }]
+  },
+  CatalogStats: object({
+    resources: integer,
+    categories: integer,
+    topics: integer,
+    byPrice: object({ free: integer, freemium: integer, paid: integer })
+  }),
+  Sponsors: object({
+    sponsors: array(
+      object({
+        login: text,
+        name: nullableText,
+        avatarUrl: url,
+        kind: choice('User', 'Organization')
+      })
+    ),
+    githubSponsorsUrl: url,
+    contact: url,
+    placements: array(object({ name: text, url }))
+  }),
+  Popular: object({ collection: text, resources: array(ref('Entry')) }),
+  CatalogRows: object(
+    { rows: array(ref('Entry')), total: integer, page: integer, slots: integer, suggestion: text },
+    ['rows', 'total', 'page']
+  ),
+  Worker: object(
+    {
+      healthy: bool,
+      asOf: integer,
+      schemaVersion: integer,
+      rss: loop,
+      metadata: loop,
+      queues: array(
+        object({
+          kind: text,
+          total: integer,
+          checked: integer,
+          failed: integer,
+          due: integer,
+          next: nullableInt,
+          lastSuccess: nullableInt
+        })
+      ),
+      sources: object({ total: integer, mapped: integer, pending: integer }),
+      previews: integer,
+      hosts: integer,
+      images: integer,
+      ranks: integer,
+      posts: integer,
+      published: text
+    },
+    ['healthy']
+  ),
+  ToolDefinition: object({
+    name: text,
+    description: text,
+    inputSchema: { type: 'object' },
+    annotations: object({ readOnlyHint: bool, untrustedContentHint: bool })
+  }),
+  RpcRequest: object(
+    {
+      jsonrpc: { const: '2.0' },
+      id: { type: ['string', 'number', 'null'] },
+      method: text,
+      params: { type: 'object' }
+    },
+    ['jsonrpc', 'method']
+  ),
+  RpcReply: object(
+    {
+      jsonrpc: { const: '2.0' },
+      id: { type: ['string', 'number', 'null'] },
+      result: {},
+      error: object({ code: integer, message: text })
+    },
+    ['jsonrpc', 'id']
+  )
+}

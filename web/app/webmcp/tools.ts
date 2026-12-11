@@ -1,3 +1,4 @@
+import { categoryRecord } from '../category-record'
 import { z } from 'zod'
 import { all, pages, sections } from '../catalog'
 import { resources, similarResources } from '../recommendations'
@@ -29,16 +30,7 @@ function resource(row: Entry) {
 
 const directory = {
   all: { path: '/', count: all.length },
-  categories: sections.map(({ id, name, count, topics }) => {
-    const path = '/resources/' + id
-    return {
-      id,
-      name,
-      count,
-      path,
-      topics: topics.map((topic) => ({ ...topic, path: path + '/' + topic.id }))
-    }
-  })
+  categories: sections.map(categoryRecord)
 }
 
 function nextPage(page: number, total: number) {
