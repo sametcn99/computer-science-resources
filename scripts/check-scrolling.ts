@@ -175,7 +175,26 @@ try {
   }
   await filterPage.close()
 
+  await page.goto('/?q=github')
+  const stacks = page.getByRole('switch', { name: 'Stack by source' })
+  expect(await stacks.getAttribute('aria-checked')).toBe('true')
+  const stack = page.locator('.source-stack').first()
+  const summary = stack.locator('summary')
+  await summary.press('Enter')
+  expect(await stack.locator('.card').first().isVisible()).toBe(true)
+  expect(await summary.isVisible()).toBe(false)
+  expect(
+    await stack
+      .locator('.stack-members a')
+      .first()
+      .evaluate((link) => link === document.activeElement)
+  ).toBe(true)
+  await stacks.click()
   await page.goto('/')
+  await page
+    .locator('.scroll-mode[aria-checked="false"]')
+    .filter({ hasText: 'Stack by source' })
+    .waitFor()
   expect(await mode.getAttribute('aria-checked')).toBe('false')
   const initial = await cards
     .locator('h2 a')

@@ -212,7 +212,62 @@
 .rss .results[data-view='compact'] {
   gap: 5px;
 }
-.rss .results[data-view='compact'] .card {
+.rss .results[data-view='compact'] .source-stack details:not([open]) summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  height: auto;
+  min-height: 0;
+  box-shadow: 0 3px 0 -1px var(--slate-4);
+}
+.rss .results[data-view='compact'] .source-stack {
+  padding-bottom: 0;
+}
+.rss .results[data-view='compact'] .stack-members {
+  gap: 5px;
+  margin: 0;
+}
+.rss .results[data-view='compact'] .stack-first-title {
+  grid-area: title;
+  line-height: 1.35;
+  font-weight: 620;
+  letter-spacing: -0.35px;
+  overflow-wrap: anywhere;
+}
+.rss .results[data-view='compact'] .stack-source {
+  grid-area: source;
+  color: var(--soft);
+  gap: 7px;
+  min-height: 18px;
+  font-size: 12px;
+}
+.rss .results[data-view='compact'] .stack-source > svg:last-child {
+  display: none;
+}
+.rss .results[data-view='compact'] .stack-meta {
+  grid-area: details;
+  margin: 0;
+  gap: 5px;
+  font-size: 12px;
+  min-height: 32px;
+  white-space: nowrap;
+}
+.rss .results[data-view='compact'] .stack-meta svg {
+  width: 14px;
+  height: 14px;
+}
+.rss .results[data-view='compact'] .stack-hint {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  right: 6px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--slate-2);
+  pointer-events: none;
+  z-index: 1;
+}
+.rss .results[data-view='compact'] :is(.card, .source-stack summary) {
   grid-template-areas: 'title details' 'source details';
   gap: 3px 10px;
   padding: 7px 10px 7px 14px;
@@ -231,7 +286,7 @@
 .rss .results[data-view='compact'] .resource strong {
   font-size: 12px;
 }
-.rss .results[data-view='compact'] .resource :is(.brand, .initial) {
+.rss .results[data-view='compact'] :is(.resource, .stack-source) :is(.brand, .initial) {
   width: 17px;
   height: 17px;
   font-size: 10px;
@@ -251,7 +306,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'source' 'title' 'summary' 'details';
   }
-  .rss .results[data-view='compact'] .card {
+  .rss .results[data-view='compact'] :is(.card, .source-stack summary) {
     grid-template-areas: 'title title' 'source details';
   }
 }

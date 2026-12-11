@@ -15,6 +15,8 @@ import {
   X
 } from 'lucide-react'
 import { Shell } from '../library'
+import { BrowsingSwitches } from '../browsing-switches'
+import { SourceStacks } from '../source-stacks'
 import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
 import { ResultsSkeleton, Skeleton } from '../skeleton'
@@ -275,16 +277,7 @@ export default function Reader({
             ))}
           </div>
           <FeedControls {...controls} />
-          <button
-            type="button"
-            className="scroll-mode"
-            role="switch"
-            aria-checked={infinite}
-            onClick={() => setInfinite(!infinite)}
-          >
-            <span aria-hidden="true" />
-            Infinite scroll
-          </button>
+          <BrowsingSwitches infinite={infinite} setInfinite={setInfinite} />
           <div className="rss-tools">
             <button
               type="button"
@@ -346,80 +339,91 @@ export default function Reader({
           <ResultsSkeleton feed view={view} />
         ) : (
           <ul className={view === 'grid' ? 'results grid' : 'results'} data-view={view}>
-            {filtered.slice(0, limit).map((post) => {
-              const { url, title, source, published, summary } = post
-              const posted = published ? age(published, now) : ''
-              const publishedAt = published ? fullDate.format(new Date(published)) + ' UTC' : ''
-              const seen = readSet.has(url)
-              const marked = savedSet.has(url)
-              const action = seen ? 'Mark as unread' : 'Mark as read'
-              return (
-                <li className="card" key={url} data-read={seen}>
-                  <div className="resource">
-                    <Mark row={source} />
-                    <div>
-                      <strong>{source.name}</strong>
-                      {published && (
-                        <>
-                          <time
-                            className="rss-post-date"
-                            dateTime={published}
-                            title={publishedAt}
-                            // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus also reveals the publication date.
-                            tabIndex={0}
-                          >
-                            {posted}
-                            <span className="sr"> · {publishedAt}</span>
-                          </time>
-                          <span className="rss-date-tip" aria-hidden="true">
-                            {publishedAt}
-                          </span>
-                        </>
-                      )}
+            <SourceStacks
+              rows={filtered.slice(0, limit)}
+              source={(post) => post.source.url}
+              sourceUrl={(post) => post.source.url}
+              label={(post) => post.source.name}
+              title={(post) => post.title}
+              description={(post) => post.summary}
+              grid={view === 'grid'}
+              noun="posts"
+            >
+              {(post) => {
+                const { url, title, source, published, summary } = post
+                const posted = published ? age(published, now) : ''
+                const publishedAt = published ? fullDate.format(new Date(published)) + ' UTC' : ''
+                const seen = readSet.has(url)
+                const marked = savedSet.has(url)
+                const action = seen ? 'Mark as unread' : 'Mark as read'
+                return (
+                  <li className="card" key={url} data-read={seen}>
+                    <div className="resource">
+                      <Mark row={source} />
+                      <div>
+                        <strong>{source.name}</strong>
+                        {published && (
+                          <>
+                            <time
+                              className="rss-post-date"
+                              dateTime={published}
+                              title={publishedAt}
+                              // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus also reveals the publication date.
+                              tabIndex={0}
+                            >
+                              {posted}
+                              <span className="sr"> · {publishedAt}</span>
+                            </time>
+                            <span className="rss-date-tip" aria-hidden="true">
+                              {publishedAt}
+                            </span>
+                          </>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <h2>
-                    <a
-                      href={referralUrl(url)}
-                      target="_blank"
-                      rel="noopener"
-                      onClick={() => mark([url], true)}
-                      onAuxClick={(e) => {
-                        if (e.button === 1) mark([url], true)
-                      }}
-                    >
-                      {title}
-                      <ArrowUpRight />
-                    </a>
-                  </h2>
-                  {summary && view !== 'compact' && <p>{summary}</p>}
-                  <div className="details">
-                    {view !== 'compact' && <span>{source.topic}</span>}
-                    <div className="rss-actions">
-                      <button
-                        type="button"
-                        className="bookmark"
-                        aria-label={'Save ' + title}
-                        title={marked ? 'Remove from saved' : 'Save post'}
-                        aria-pressed={marked}
-                        onClick={() => save(post)}
+                    <h2>
+                      <a
+                        href={referralUrl(url)}
+                        target="_blank"
+                        rel="noopener"
+                        onClick={() => mark([url], true)}
+                        onAuxClick={(e) => {
+                          if (e.button === 1) mark([url], true)
+                        }}
                       >
-                        <Bookmark />
-                      </button>
-                      <button
-                        type="button"
-                        className="rss-toggle"
-                        aria-label={action + ' — ' + title}
-                        title={action}
-                        onClick={() => mark([url], !seen)}
-                      >
-                        {seen ? <MailOpen /> : <Mail />}
-                      </button>
+                        {title}
+                        <ArrowUpRight />
+                      </a>
+                    </h2>
+                    {summary && view !== 'compact' && <p>{summary}</p>}
+                    <div className="details">
+                      {view !== 'compact' && <span>{source.topic}</span>}
+                      <div className="rss-actions">
+                        <button
+                          type="button"
+                          className="bookmark"
+                          aria-label={'Save ' + title}
+                          title={marked ? 'Remove from saved' : 'Save post'}
+                          aria-pressed={marked}
+                          onClick={() => save(post)}
+                        >
+                          <Bookmark />
+                        </button>
+                        <button
+                          type="button"
+                          className="rss-toggle"
+                          aria-label={action + ' — ' + title}
+                          title={action}
+                          onClick={() => mark([url], !seen)}
+                        >
+                          {seen ? <MailOpen /> : <Mail />}
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </li>
-              )
-            })}
+                  </li>
+                )
+              }}
+            </SourceStacks>
           </ul>
         )}
         {!filtered.length && status === 'ready' && (

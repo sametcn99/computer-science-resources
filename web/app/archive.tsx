@@ -29,6 +29,8 @@ import {
 } from './shared'
 import { usePreferences } from './store'
 import { Shell, Card, label } from './library'
+import { BrowsingSwitches } from './browsing-switches'
+import { SourceStacks, entryTitle, resourceSource } from './source-stacks'
 import { SearchBox } from './search-box'
 import { maxQuery } from '../../shared/search'
 import Carousel from './carousel'
@@ -125,7 +127,7 @@ export default function Archive({
   page,
   total
 }: Props) {
-  const { view, setView, saved, infinite, setInfinite } = usePreferences()
+  const { view, setView, saved, infinite, setInfinite, stacked } = usePreferences()
   const defaults = { query: '', price: c.price ?? 'all', sort: sorts[0], current: page }
   const [state, setState] = useState(defaults)
   const [restored, setRestored] = useState(!c.saved)
@@ -250,7 +252,9 @@ export default function Archive({
       return
     }
     if (focusVirtual.current) return focusVirtual.current()
-    const first = document.querySelector<HTMLAnchorElement>('.results .resource a')
+    const first = document.querySelector<HTMLAnchorElement>(
+      '.results summary, .results .resource a'
+    )
     const target = first ?? main.current
     target?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
@@ -415,16 +419,7 @@ export default function Archive({
             )
           )}
         </div>
-        <button
-          type="button"
-          className="scroll-mode"
-          role="switch"
-          aria-checked={infinite}
-          onClick={() => setInfinite(!infinite)}
-        >
-          <span aria-hidden="true" />
-          Infinite scroll
-        </button>
+        <BrowsingSwitches infinite={infinite} setInfinite={setInfinite} />
         <SortMenu
           sort={sort}
           onChange={(v) => {
@@ -479,7 +474,7 @@ export default function Archive({
           )}
           <VirtualResults
             ref={focusVirtual}
-            key={JSON.stringify([key, active, view, savedUrls])}
+            key={JSON.stringify([key, active, view, savedUrls, stacked])}
             rows={results}
             total={resultCount}
             load={load}
@@ -490,9 +485,19 @@ export default function Archive({
         </>
       ) : results.length ? (
         <ul className={'results ' + view}>
-          {results.map((r) => (
-            <Card key={r.url} row={r} section={sections.find((s) => s.id === r.category)!} />
-          ))}
+          <SourceStacks
+            rows={results}
+            source={resourceSource}
+            label={resourceSource}
+            title={entryTitle}
+            description={(row) => row.description}
+            grid={view === 'grid'}
+            noun="resources"
+          >
+            {(r) => (
+              <Card key={r.url} row={r} section={sections.find((s) => s.id === r.category)!} />
+            )}
+          </SourceStacks>
         </ul>
       ) : (
         <div className="empty">

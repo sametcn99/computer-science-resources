@@ -1,6 +1,16 @@
-import { useEffect, type Ref, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useEffect,
+  useMemo,
+  type Ref,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState
+} from 'react'
 import { defaultRangeExtractor, useWindowVirtualizer } from '@tanstack/react-virtual'
 import { ArrowUp } from 'lucide-react'
+import { SourceStacks, entryTitle, resourceSource } from './source-stacks'
+import { usePreferences } from './store'
 import { Card } from './library'
 import { rememberPosition } from './archive-position'
 import type { resourcePages } from './load-resource-rows'
@@ -20,11 +30,43 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
   const container = useRef<HTMLDivElement>(null)
   const [layout, setLayout] = useState({ columns: 1, width: 0, margin: 0, gap: 0 })
   const { columns, width, margin, gap } = layout
+  const stacked = usePreferences((state) => state.stacked)
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
+  const pendingFocus = useRef<number | null>(null)
+  function expandStack(urls: string[], position: number) {
+    pendingFocus.current = position
+    setExpanded((previous) => new Set([...previous, ...urls]))
+  }
+  useLayoutEffect(() => {
+    if (pendingFocus.current === null) return
+    container.current
+      ?.querySelector<HTMLAnchorElement>('.card[aria-posinset="' + pendingFocus.current + '"] a')
+      ?.focus({ preventScroll: true })
+    pendingFocus.current = null
+  })
+  const [pages, setPages] = useState(() => new Map([[offset / pageSize, rows]]))
+  // Unfetched entries reserve individual slots so End and deep links can skip pages.
+  const slots = useMemo(() => {
+    const result: { start: number; rows: Entry[] }[] = []
+    let previous: string | undefined
+    for (let index = offset; index < total; index++) {
+      const row = pages.get(Math.floor(index / pageSize))?.[index % pageSize]
+      const source = stacked && row && !expanded.has(row.url) ? resourceSource(row) : undefined
+      if (row && source && source === previous) result[result.length - 1].rows.push(row)
+      else result.push({ start: index, rows: row ? [row] : [] })
+      previous = source
+    }
+    return result
+  }, [pages, offset, total, stacked, expanded])
+  const slotMap = useRef(slots)
+  useLayoutEffect(() => {
+    slotMap.current = slots
+  }, [slots])
   const [focusFirst, setFocusFirst] = useState(false)
   const [focused, setFocused] = useState<number>()
   const anchor = useRef<{ index: number; top: number } | null>(null)
   const virtual = useWindowVirtualizer<HTMLUListElement>({
-    count: Math.ceil((total - offset) / columns),
+    count: Math.ceil(slots.length / columns),
     enabled: width > 0,
     useFlushSync: false,
     estimateSize: () => (view === 'grid' ? 220 : 128),
@@ -54,7 +96,7 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
         const item = virtual.getVirtualItemForOffset(scrollY + top)
         if (item && scrollY > layout.margin - top) {
           anchor.current = {
-            index: offset + item.index * layout.columns,
+            index: slotMap.current[item.index * layout.columns]?.start ?? offset,
             top: item.start - scrollY
           }
         }
@@ -116,7 +158,7 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
   useLayoutEffect(() => {
     if (!width) return
     virtual.measure()
-    container.current!.querySelectorAll<HTMLUListElement>('ul').forEach((row) => {
+    container.current!.querySelectorAll<HTMLUListElement>(':scope > ul').forEach((row) => {
       virtual.resizeItem(Number(row.dataset.index), row.offsetHeight)
     })
     const saved = anchor.current
@@ -124,7 +166,9 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
     if (saved && saved.index >= offset && saved.index < total) {
       if (history.state?.archivePosition)
         history.replaceState({ ...history.state, archivePosition: null }, '')
-      const index = Math.floor((saved.index - offset) / columns)
+      const index = Math.floor(
+        slotMap.current.findLastIndex((slot) => slot.start <= saved.index) / columns
+      )
       virtual.scrollToIndex(index, {
         align: 'start',
         onSettled(ok) {
@@ -139,21 +183,28 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
   useImperativeHandle(ref, () => () => setFocusFirst(true), [])
   useLayoutEffect(() => {
     if (!focusFirst || !width) return
-    const link = container.current!.querySelector<HTMLAnchorElement>('[data-index="0"] .resource a')
+    const link = container.current!.querySelector<HTMLAnchorElement>(
+      '[data-index="0"] summary, [data-index="0"] .resource a'
+    )
     window.scrollTo(0, 0)
     link?.focus({ preventScroll: true })
     link?.scrollIntoView({ block: 'nearest' })
     setFocusFirst(false)
   }, [focusFirst, width])
   const items = virtual.getVirtualItems()
-  const [pages, setPages] = useState(() => new Map([[offset / pageSize, rows]]))
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const required = new Set<number>()
   for (const item of items) {
-    const start = offset + item.index * columns
-    required.add(Math.floor(start / pageSize))
-    required.add(Math.floor(Math.min(total - 1, start + columns - 1) / pageSize))
+    for (const slot of slots.slice(item.index * columns, (item.index + 1) * columns)) {
+      const last = slot.start + Math.max(0, slot.rows.length - 1)
+      for (
+        let page = Math.floor(slot.start / pageSize);
+        page <= Math.floor(last / pageSize);
+        page++
+      )
+        required.add(page)
+    }
   }
   const rangeKey = [...required].join(',')
   // Fetch only windows around visible rows, even after End or a restored deep scroll.
@@ -183,10 +234,6 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
     }
     return () => controller.abort()
   }, [rangeKey, load, offset, attempt])
-  function rowAt(index: number) {
-    return pages.get(Math.floor(index / pageSize))?.[index % pageSize]
-  }
-
   return (
     <>
       <a className="skip" href="#archive-footer">
@@ -203,11 +250,9 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
         }}
       >
         {items.map((item) => {
-          const start = offset + item.index * columns
-          const group = Array.from({ length: Math.min(columns, total - start) }, (_, i) =>
-            rowAt(start + i)
-          )
-          if (group.some((row) => !row))
+          const group = slots.slice(item.index * columns, (item.index + 1) * columns)
+          const start = group[0]?.start ?? offset
+          if (group.some((slot) => !slot.rows.length))
             return (
               <div
                 key={item.key}
@@ -232,18 +277,28 @@ export function VirtualResults({ ref, rows, total, load, offset, sections, view 
               onFocus={() => setFocused(item.index)}
               style={{ transform: 'translateY(' + (item.start - margin) + 'px)' }}
             >
-              {group.map(
-                (row, i) =>
-                  row && (
-                    <Card
-                      key={row.url}
-                      row={row}
-                      section={sections.find((s) => s.id === row.category)!}
-                      position={start + i + 1}
-                      size={total}
-                    />
-                  )
-              )}
+              <SourceStacks
+                rows={group.flatMap((slot) => slot.rows)}
+                source={resourceSource}
+                label={resourceSource}
+                title={entryTitle}
+                description={(row) => row.description}
+                grid={view === 'grid'}
+                noun="resources"
+                offset={start}
+                expanded={expanded}
+                onExpand={expandStack}
+              >
+                {(row, i) => (
+                  <Card
+                    key={row.url}
+                    row={row}
+                    section={sections.find((s) => s.id === row.category)!}
+                    position={start + i + 1}
+                    size={total}
+                  />
+                )}
+              </SourceStacks>
             </ul>
           )
         })}

@@ -3,6 +3,8 @@ import { persist } from 'zustand/middleware'
 
 type Preferences = {
   saved: string[]
+  stacked: boolean
+  setStacked: (stacked: boolean) => void
   infinite: boolean
   setInfinite: (infinite: boolean) => void
   view: 'grid' | 'list'
@@ -13,6 +15,8 @@ export const usePreferences = create<Preferences>()(
   persist(
     (set) => ({
       saved: [],
+      stacked: true,
+      setStacked: (stacked) => set({ stacked }),
       infinite: false,
       setInfinite: (infinite) => set({ infinite }),
       view: 'grid',
