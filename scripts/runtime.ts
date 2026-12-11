@@ -1,10 +1,10 @@
 import { Database } from 'bun:sqlite'
 import { mkdirSync } from 'node:fs'
-import { storage } from '../data/runtime'
+import { storage, schemaVersion } from '../data/runtime'
 import { schema } from '../app/search-db/common'
-import { metadataSchema } from '../data/metadata'
 
-const tables =
+// Version 1 adopts the unversioned installation in place. Append future changes below.
+export const runtimeV1 =
   `
     CREATE TABLE IF NOT EXISTS feeds(
       url TEXT PRIMARY KEY, posts TEXT NOT NULL, etag TEXT, modified TEXT,
@@ -26,18 +26,44 @@ const tables =
     CREATE TABLE IF NOT EXISTS worker_state(kind TEXT PRIMARY KEY, heartbeat INTEGER, metrics TEXT);
     CREATE TABLE IF NOT EXISTS job_runs(id INTEGER PRIMARY KEY, kind TEXT, finished INTEGER, duration INTEGER, attempts INTEGER, failures INTEGER);
     CREATE INDEX IF NOT EXISTS recent_runs ON job_runs(kind,id);
-    ` +
-  metadataSchema +
-  schema
+    CREATE TABLE IF NOT EXISTS previews(url TEXT PRIMARY KEY, preview TEXT, checked INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS images(id TEXT PRIMARY KEY, webp BLOB NOT NULL);
+    CREATE TABLE IF NOT EXISTS icons(host TEXT PRIMARY KEY,id TEXT NOT NULL REFERENCES images(id));
+    CREATE TABLE IF NOT EXISTS ranks(host TEXT PRIMARY KEY,rank INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS tranco(id TEXT PRIMARY KEY,checked INTEGER NOT NULL);
+    ` + schema
+
+const migrations = [runtimeV1]
+
+function migrate(db: Database) {
+  // Take the writer lock before reading the version, including on concurrent first boot.
+  db.transaction(() => {
+    const version = schemaVersion(db)
+    if (version < 0 || version > migrations.length)
+      throw Error('Unsupported runtime schema ' + version + ', expected up to ' + migrations.length)
+    if (version === migrations.length) return
+    for (let i = version; i < migrations.length; i++) {
+      db.run(migrations[i])
+      db.run('PRAGMA user_version = ' + (i + 1))
+    }
+    if (db.query('PRAGMA foreign_key_check').get()) throw Error('Broken runtime foreign key')
+    // A partial legacy database must not acquire an empty search index over existing posts.
+    if (db.query('SELECT id FROM articles EXCEPT SELECT rowid FROM terms LIMIT 1').get())
+      throw Error('Incomplete runtime search index')
+  }).immediate()
+}
 
 export function openRuntime(root = storage) {
   mkdirSync(root, { recursive: true })
-  const path = root + '/csbuddy.sqlite'
-  const db = new Database(path, { create: true })
-  db.run(
-    'PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA synchronous=NORMAL;'
-  )
-  if (!db.query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='terms'").get())
-    db.transaction(() => db.run(tables))()
-  return db
+  const db = new Database(root + '/csbuddy.sqlite', { create: true })
+  try {
+    db.run(
+      'PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA synchronous=NORMAL;'
+    )
+    migrate(db)
+    return db
+  } catch (error) {
+    db.close()
+    throw error
+  }
 }

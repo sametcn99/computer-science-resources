@@ -33,7 +33,8 @@ services:
         - bun
         - -e
         - >-
-          if (!(await fetch("http://127.0.0.1:3000/robots.txt")).ok) throw new Error("Site unhealthy")
+          const r=await fetch("http://127.0.0.1:3000/collection-search.json?q=python");
+          if (!r.ok || !(await r.json()).rows?.length) throw Error("Catalog search unavailable")
       interval: 30s
       timeout: 5s
       retries: 3
@@ -64,13 +65,7 @@ services:
       - storage:/storage
     restart: unless-stopped
     healthcheck:
-      test:
-        - CMD
-        - bun
-        - -e
-        - >-
-          const db=new (require('bun:sqlite').Database)('/storage/csbuddy.sqlite',{readonly:true});
-          if(db.query("SELECT count(*) n FROM worker_state WHERE kind IN ('rss','metadata') AND heartbeat>?").get(Date.now()-900000).n!==2) throw Error('Stalled worker')
+      test: [CMD, bun, worker.js, --health]
       interval: 60s
       timeout: 5s
       retries: 3

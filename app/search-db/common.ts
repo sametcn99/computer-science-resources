@@ -8,7 +8,7 @@ export function database(path?: string, readOnly = false): SQLite {
   return new Database(path ?? ':memory:', readOnly ? { readonly: true } : { create: true })
 }
 
-export const schema = `CREATE VIRTUAL TABLE terms USING fts5(
+export const schema = `CREATE VIRTUAL TABLE IF NOT EXISTS terms USING fts5(
   title, subject, body, compact, tokenize="unicode61 tokenchars '+#'", prefix='2 3'
 );`
 

@@ -1,5 +1,5 @@
 import type { Database } from 'bun:sqlite'
-import { runtime } from './runtime'
+import { runtime, schemaVersion } from './runtime'
 import { current } from '../app/rss/publication'
 
 type Loop = { kind: string; heartbeat: number; metrics: string }
@@ -51,7 +51,8 @@ export function workerStatus(db: Database, now = Date.now()) {
       .get()!
     return {
       asOf: now,
-      healthy: rss.healthy && metadata.healthy,
+      schemaVersion: schemaVersion(db),
+      healthy: rss.healthy && metadata.healthy && publication.count > 0,
       rss,
       metadata,
       queues,

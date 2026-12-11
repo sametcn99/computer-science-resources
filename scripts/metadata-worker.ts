@@ -13,6 +13,7 @@ export async function runMetadata() {
   try {
     const catalog = seedJobs(db, await sites())
     if (Bun.argv.includes('--init')) return
+    if (watch) db.run("DELETE FROM worker_state WHERE kind='metadata'")
     do {
       const start = Date.now()
       const signal = AbortSignal.timeout(30000)

@@ -5,6 +5,10 @@ export const storage = process.env.CSBUDDY_STORAGE ?? '.storage'
 export const runtimePath = storage + '/csbuddy.sqlite'
 let reader: Database | undefined
 
+export function schemaVersion(db: Database) {
+  return db.query<{ user_version: number }, []>('PRAGMA user_version').get()!.user_version
+}
+
 export function runtime() {
   if (reader) return reader
   if (!existsSync(/* turbopackIgnore: true */ runtimePath)) return

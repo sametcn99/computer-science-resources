@@ -46,7 +46,9 @@ export default function Monitor({ initial }: { initial?: WorkerStatus }) {
             ? 'Waiting for the first reading'
             : data.healthy
               ? 'Both loops healthy'
-              : 'Waiting for a fresh heartbeat'}
+              : !data.posts
+                ? 'Waiting for the first RSS publication'
+                : 'Waiting for a fresh heartbeat'}
         {data && ' · ' + time(data.asOf) + ' UTC'}
       </p>
       {data && (

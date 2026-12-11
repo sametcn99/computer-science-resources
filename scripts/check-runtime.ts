@@ -2,7 +2,8 @@ import { expect } from 'bun:test'
 import { Database } from 'bun:sqlite'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { openRuntime } from './runtime'
+import { openRuntime, runtimeV1 } from './runtime'
+import { schemaVersion } from '../data/runtime'
 import { saveRanks } from '../data/metadata'
 import { workerStatus } from '../data/worker-status'
 import { seedJobs, record, day, finish, type Job } from './schedule'
@@ -15,9 +16,21 @@ import { current } from '../app/rss/publication'
 const root = mkdtempSync(tmpdir() + '/csbuddy-runtime-')
 const now = Date.now()
 try {
+  const path = root + '/csbuddy.sqlite'
+  const legacy = new Database(path, { create: true })
+  legacy.run(runtimeV1)
+  legacy.run("INSERT INTO feeds(url,posts,due) VALUES('feed','[]',42)")
+  legacy.run(
+    "INSERT INTO images VALUES('id',X'010203'); INSERT INTO icons VALUES('example.org','id');"
+  )
+  legacy.run('DROP TABLE job_runs; DROP INDEX due_sources')
+  expect(schemaVersion(legacy)).toBe(0)
+  legacy.close()
   const db = openRuntime(root)
-  db.run("INSERT INTO feeds(url,posts,due) VALUES('feed','[]',42)")
-  db.run("INSERT INTO images VALUES('id',X'010203'); INSERT INTO icons VALUES('example.org','id');")
+  expect(schemaVersion(db)).toBeGreaterThanOrEqual(1)
+  expect(db.query('SELECT due FROM feeds').get()).toEqual({ due: 42 })
+  expect(db.query("SELECT name FROM sqlite_schema WHERE name='due_sources'").get()).toBeTruthy()
+  expect(db.query('SELECT count(*) n FROM job_runs').get()).toEqual({ n: 0 })
   saveRanks(db, 'abc', { 'example.org': 23 })
   const url = 'https://example.org/'
   db.run('INSERT INTO previews VALUES(?,?,?)', [url, '{"title":"Saved"}', now])
@@ -56,7 +69,8 @@ try {
   expect(workerStatus(db).healthy).toBe(false)
   record(db, 'rss', now, 1, 0)
   const info = workerStatus(db)
-  expect(info.healthy).toBe(true)
+  expect(info.healthy).toBe(false)
+  expect(info.rss.healthy && info.metadata.healthy).toBe(true)
   expect(info.metadata.last?.failures).toBe(3)
   expect(JSON.stringify(info)).not.toContain('example.org')
   expect(workerStatus(db, Date.now() + 900001).healthy).toBe(false)
@@ -69,6 +83,10 @@ try {
   const base = root + '/test'
   const writer = await fixture(base, now)
   const reader = new Database(base + '/csbuddy.sqlite', { readonly: true })
+  record(writer, 'metadata', now, 1, 0)
+  record(writer, 'rss', now, 1, 0)
+  expect(workerStatus(reader).healthy).toBe(true)
+  expect(workerStatus(reader, Date.now() + 900001).healthy).toBe(false)
   const initial = current(reader)
   reader.run('BEGIN')
   expect(current(reader)).toEqual(initial)
@@ -90,7 +108,35 @@ try {
   expect(reader.query('PRAGMA foreign_key_check').get()).toBeNull()
   expect(() => reader.run('DELETE FROM feeds')).toThrow()
   reader.close()
+  const before = current(writer)
+  writer.run('PRAGMA user_version=0')
   writer.close()
+  const upgraded = openRuntime(base)
+  expect(current(upgraded)).toEqual(before)
+  expect(upgraded.query("SELECT count(*) n FROM terms WHERE terms MATCH 'New'").get()).toEqual({
+    n: 10
+  })
+  expect(upgraded.query('PRAGMA integrity_check').get()).toEqual({ integrity_check: 'ok' })
+  upgraded.run('PRAGMA user_version=9999')
+  upgraded.close()
+  expect(() => openRuntime(base)).toThrow(/Unsupported runtime schema/)
+  const future = new Database(base + '/csbuddy.sqlite', { readonly: true })
+  expect(schemaVersion(future)).toBe(9999)
+  expect(current(future)).toEqual(before)
+  future.close()
+
+  // A failed migration must roll back both its DDL and its version stamp.
+  const broken = new Database(path)
+  broken.run(
+    "PRAGMA foreign_keys=OFF; PRAGMA user_version=0; DROP TABLE job_runs; INSERT INTO icons VALUES('bad','missing')"
+  )
+  broken.close()
+  expect(() => openRuntime(root)).toThrow(/foreign key/)
+  const unchanged = new Database(path, { readonly: true })
+  expect(schemaVersion(unchanged)).toBe(0)
+  expect(unchanged.query("SELECT name FROM sqlite_schema WHERE name='job_runs'").get()).toBeNull()
+  expect(unchanged.query('SELECT due FROM feeds').get()).toEqual({ due: 123 })
+  unchanged.close()
   console.log(
     'Verified runtime persistence, retry isolation, heartbeat expiry, read-only snapshots and FTS cleanup.'
   )

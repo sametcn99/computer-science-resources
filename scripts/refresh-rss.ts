@@ -11,6 +11,7 @@ export async function runRSS() {
   try {
     if (!Bun.argv.includes('--init')) {
       const watch = Bun.argv.includes('--watch')
+      if (watch) db.run("DELETE FROM worker_state WHERE kind='rss'")
       do {
         const start = Date.now()
         const result = await poll(db, concurrency)

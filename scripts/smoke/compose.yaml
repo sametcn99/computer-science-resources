@@ -1,0 +1,11 @@
+services:
+  app:
+    ports: ['127.0.0.1::3000']
+  worker:
+    command: [bun, --preload, /smoke.ts, worker.js, --watch]
+    volumes:
+      - ./scripts/smoke/publishers.ts:/smoke.ts:ro
+
+networks:
+  discovery:
+    internal: true
