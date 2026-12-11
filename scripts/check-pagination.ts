@@ -87,6 +87,28 @@ do {
   after = result.next
 } while (after < count)
 expect(urls).toEqual(posts.map((p) => p.url))
+for (const sort of ['new', 'old']) {
+  const groupedPosts: Post[] = []
+  let cursor = 0
+  let lastSource = ''
+  do {
+    const batch = await get(
+      feed + new URLSearchParams({ version, stack: '1', sort, after: String(cursor) })
+    )
+    expect(batch.rows[0].source.url).not.toBe(lastSource)
+    const groups = batch.rows.filter(
+      (post: Post, i: number) => post.source.url !== batch.rows[i - 1]?.source.url
+    ).length
+    if (batch.next !== null) {
+      expect(groups).toBe(pageSize)
+      expect(batch.next).toBeGreaterThan(cursor)
+    } else expect(groups).toBeLessThanOrEqual(pageSize)
+    lastSource = batch.rows.at(-1).source.url
+    groupedPosts.push(...batch.rows)
+    cursor = batch.next
+  } while (cursor)
+  expect(groupedPosts).toEqual(sort === 'new' ? posts : [...posts].reverse())
+}
 const old = await get(feed + 'sort=old')
 expect(old.rows[0].published).toBe(posts.filter((p) => p.published).at(-1)!.published)
 const publisher = posts[0].source

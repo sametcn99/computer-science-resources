@@ -13,11 +13,13 @@ export async function fixture(root: string, now: number) {
     const url = 'https://example.org/feed/' + group
     const rows = Array.from({ length: 20 }, (_, index) => {
       const n = group * 20 + index
+      // Two long runs followed by interleaved publishers exercise grouped cursor boundaries.
+      const position = group < 2 ? n : 40 + index * 3 + group - 2
       return {
         title: 'Offline test article ' + n,
         url: 'https://example.org/articles/' + n,
         summary: 'Python and JavaScript examples',
-        published: new Date(now - 60000 * (n + 1)).toISOString()
+        published: new Date(now - 60000 * (position + 1)).toISOString()
       }
     })
     db.run('INSERT INTO feeds(url,posts,due) VALUES(?,?,?)', [url, JSON.stringify(rows), now])

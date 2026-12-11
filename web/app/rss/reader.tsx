@@ -23,6 +23,8 @@ import { ResultsSkeleton, Skeleton } from '../skeleton'
 import type { Post } from '../../../shared/rss/posts'
 import { useFeed } from './use-feed'
 import { maxQuery, normalize } from '../../../shared/search'
+import { usePreferences } from '../store'
+import { groupedLength } from '../../../shared/source-runs'
 import { useReader } from './state'
 import { ActiveFilters, FeedControls } from './filter-controls'
 import { defaults, filterParams, maxFilterLength, readFilters, tabs, type Filters } from './filters'
@@ -72,12 +74,16 @@ export default function Reader({
   const [now, setNow] = useState(Date.parse(initialUpdated) || 0)
   const [filters, setFilters] = useState(defaults)
   const { tab, query, topics: selectedTopics, sources: selectedSources, oldest } = filters
+  const stackPreference = usePreferences((state) => state.stacked)
+  const [mounted, setMounted] = useState(false)
+  const stacked = mounted && stackPreference
   const [limit, setLimit] = useState(pageSize)
   const input = useRef<HTMLInputElement>(null)
   const nextPage = useRef<HTMLButtonElement>(null)
   const { saved, read, mark, save, view, setView, infinite, setInfinite } = useReader()
   const resetLimit = useCallback(() => setLimit(pageSize), [])
   useEffect(() => {
+    setMounted(true)
     useReader.persist?.rehydrate()
     function restoreFilters() {
       const parsed = readFilters(new URLSearchParams(location.search))
@@ -128,6 +134,7 @@ export default function Reader({
     limit,
     tab === 'Unread' && read.length ? readSet : undefined,
     isSaved,
+    stacked,
     infinite ? resetLimit : undefined
   )
   const updated = feed.latest.updated || initialUpdated
@@ -157,11 +164,16 @@ export default function Reader({
     )
   }, [saved, isSaved, selectedTopics, selectedSources, since, query, oldest])
   const filtered = isSaved ? local : (feed.page?.rows ?? [])
-  const visiblePosts = useMemo(() => filtered.slice(0, limit), [filtered, limit])
+  const visiblePosts = useMemo(() => {
+    if (!isSaved) return filtered
+    const end = stacked ? groupedLength(filtered, limit, (post) => post.source.url) : limit
+    return filtered.slice(0, end)
+  }, [filtered, limit, isSaved, stacked])
   const matches = isSaved ? local.length : (feed.page?.total ?? 0)
   const status = isSaved ? 'ready' : feed.error ? 'error' : feed.loading ? 'loading' : 'ready'
   const waitingForFilter = status === 'loading' && !feed.page
-  const canLoadMore = status === 'ready' && matches > limit
+  const canLoadMore =
+    status === 'ready' && (isSaved ? visiblePosts.length < matches : feed.page?.next != null)
   const loadMore = useCallback(() => {
     // The observer and keyboard activation can both arrive for the same page.
     setLimit((value) => (value === limit ? value + pageSize : value))

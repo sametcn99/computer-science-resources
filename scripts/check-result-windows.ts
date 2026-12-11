@@ -114,6 +114,16 @@ async function liveCursors() {
     }
   })
   await p.goto('/rss')
+  await p.waitForFunction(
+    () => document.querySelectorAll('.feed-results > ul > li:not(.feed-sponsor)').length === 24
+  )
+  await p.getByRole('button', { name: 'Load more' }).click()
+  await p.waitForFunction(
+    () => document.querySelectorAll('.feed-results > ul > li:not(.feed-sponsor)').length === 48
+  )
+  await p.reload()
+  await p.getByRole('button', { name: 'Load more' }).waitFor()
+  cursors.length = 0
   await p.getByRole('switch', { name: 'Stack by source' }).click()
   const more = p.getByRole('button', { name: 'Load more' })
   await more.click()
@@ -174,7 +184,8 @@ async function feedWindows() {
   await p.goto('/rss')
   await p.getByRole('button', { name: 'Saved', exact: true }).click()
   const more = p.getByRole('button', { name: 'Load more' })
-  for (let loaded = pageSize; loaded < total; loaded += pageSize) await more.click()
+  // Each group contains two articles. A fetch now reveals 24 groups.
+  for (let groups = pageSize; groups < total / 2; groups += pageSize) await more.click()
   const feed = p.locator('.feed-results[data-windowed=true]')
   await feed.waitFor()
   await p.evaluate(() => scrollTo(0, 0))

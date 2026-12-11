@@ -2,6 +2,7 @@ import type { Database } from 'bun:sqlite'
 import { runtime } from '../../../shared/runtime/database'
 import { current } from '../../../shared/rss/publication'
 import { expression, invalid, json } from '../search-db/common'
+import { groupedLength } from '../../../shared/source-runs'
 import { pageSize } from '../shared'
 import { maxQuery } from '../../../shared/search'
 import { maxFilterLength, maxSources, maxTopics } from './filters'
@@ -17,6 +18,7 @@ function search(params: URLSearchParams, db?: Database) {
   const since = params.get('since') ?? ''
   const sort = params.get('sort') ?? 'new'
   const after = Number(params.get('after') ?? 0)
+  const stacked = params.get('stack') === '1'
   const mode = params.get('mode') ?? 'page'
   if (
     !Number.isSafeInteger(after) ||
@@ -94,7 +96,11 @@ function search(params: URLSearchParams, db?: Database) {
   const scoped = sources.length || topics.length || since
   const from = positions + join + filter
   if (mode === 'keys')
-    return json(db.query('SELECT i.id,a.url' + from + ' ORDER BY ' + column).values(...args))
+    return json(
+      db
+        .query('SELECT i.id,a.url' + (stacked ? ',a.source' : '') + from + ' ORDER BY ' + column)
+        .values(...args)
+    )
   const total =
     !term && !scoped && version === publication.version
       ? publication.count
@@ -116,14 +122,25 @@ function search(params: URLSearchParams, db?: Database) {
     '>? ORDER BY ' +
     column +
     ' LIMIT ?'
+  const take = stacked
+    ? groupedLength(
+        db
+          .query<{ source: string }, (string | number)[]>(
+            'SELECT a.source' + from + ' AND ' + column + '>? ORDER BY ' + column
+          )
+          .iterate(...args, after),
+        pageSize,
+        (row) => row.source
+      )
+    : pageSize
   const batch = db
     .query<{ payload: string; position: number }, (number | string)[]>(
       'SELECT a.payload,p.position FROM (' +
         page +
         ') p CROSS JOIN articles a ON a.id=p.article ORDER BY p.position'
     )
-    .all(...args, after, pageSize + 1)
-  const more = batch.length > pageSize
+    .all(...args, after, take + 1)
+  const more = batch.length > take
   if (more) batch.pop()
   return json({
     version,

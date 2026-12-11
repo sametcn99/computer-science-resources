@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
+import { groupedLength } from '../../../shared/source-runs'
 import { pageSize } from '../shared'
 import type { Post } from '../../../shared/rss/posts'
 
 type Page = { rows: Post[]; total: number; next: number | null }
-type Batch = Page & { key: string; read?: Set<string>; ids?: number[]; limit: number }
-type Keys = [number, string][]
+type Batch = Page & { key: string; read?: Set<string>; ids?: Keys; limit: number }
+type Keys = [number, string, string?][]
 type Facets = { sources: [string, string][]; version: string }
 const endpoint = '/rss/search.json?'
 
@@ -24,6 +25,7 @@ export function useFeed(
   limit: number,
   read: Set<string> | undefined,
   saved: boolean,
+  stacked: boolean,
   onRefresh?: () => void
 ) {
   const [attempt, retry] = useState(0)
@@ -37,7 +39,7 @@ export function useFeed(
   const [expiredError, setExpiredError] = useState(false)
   const [refresh, setRefresh] = useState(false)
   const [latest, setLatest] = useState({ version, count, initial, updated: '' })
-  const query = 'version=' + latest.version + (key ? '&' + key : '')
+  const query = 'version=' + latest.version + (key ? '&' + key : '') + (stacked ? '&stack=1' : '')
   const first = useMemo<Batch>(
     () => ({
       key: 'version=' + latest.version,
@@ -115,17 +117,23 @@ export function useFeed(
               : await request<Keys>(query + '&mode=keys', signal)
           if (signal.aborted) return
           keys.current = { query, data }
-          ids = data.filter(([, url]) => !read.has(url)).map(([id]) => id)
+          ids = data.filter(([, url]) => !read.has(url))
         }
-        const pick = ids.slice(after, after + pageSize)
-        const rows = pick.length
-          ? (await request<Page>('version=' + latest.version + '&pick=' + pick.join(','), signal))
-              .rows
-          : []
+        const remaining = ids.slice(after)
+        const end = stacked ? groupedLength(remaining, pageSize, (key) => key[2]!) : pageSize
+        const pick = remaining.slice(0, end).map(([id]) => id)
+        const rows: Post[] = []
+        for (let i = 0; i < pick.length; i += pageSize) {
+          const batch = await request<Page>(
+            'version=' + latest.version + '&pick=' + pick.slice(i, i + pageSize).join(','),
+            signal
+          )
+          rows.push(...batch.rows)
+        }
         result = {
           rows,
           total: ids.length,
-          next: after + pageSize < ids.length ? after + pageSize : null
+          next: after + pick.length < ids.length ? after + pick.length : null
         }
       } else result = await request<Page>(query + '&after=' + after, signal)
       if (!signal.aborted)
@@ -144,7 +152,7 @@ export function useFeed(
       else setFailure(true)
     })
     return () => controller.abort()
-  }, [page, query, needsPage, read, latest.version, attempt, refresh, expiredError])
+  }, [page, query, needsPage, read, latest.version, attempt, refresh, expiredError, stacked])
   async function markAll(mark: (urls: string[], seen: boolean) => void) {
     setMarking(true)
     try {

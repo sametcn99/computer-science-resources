@@ -36,3 +36,17 @@ export function sourcePage(urls: string[], requested: number, size: number) {
     end: starts[page * size] ?? urls.length
   }
 }
+
+// Count all members of the last visible group so the next cursor starts at a new source.
+export function groupedLength<T>(rows: Iterable<T>, limit: number, source: (row: T) => string) {
+  let previous: string | undefined
+  let groups = 0
+  let length = 0
+  for (const row of rows) {
+    const key = source(row)
+    if (key !== previous && ++groups > limit) break
+    previous = key
+    length++
+  }
+  return length
+}
