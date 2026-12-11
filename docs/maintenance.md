@@ -185,7 +185,7 @@ bun run start
 
 Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `CSBUDDY_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default local directory is `.storage`. Run `bun scripts/worker.ts --init` to reconcile both queues without contacting publishers. Run `bun run benchmark:runtime` with a stationary dataset for 20 warm-ups and 300 timed requests per case, excluding HTTP transport.
 
-[Hacker News](https://news.ycombinator.com/) uses its official front-page feed and [HNRSS](https://hnrss.github.io/) for New, Ask HN, Show HN, Jobs and Comments. Past is a date archive and is excluded from feed discovery.
+[Hacker News](https://news.ycombinator.com/) uses its official front-page feed and [HNRSS](https://hnrss.github.io/) for New, Ask HN, Show HN and Jobs. Comments and Past remain in the resource catalog only.
 
 ### Operations
 

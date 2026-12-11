@@ -46,6 +46,7 @@ export function retryDelay(error: unknown, failures: number, now: number) {
 export function openStore(root: string, rows: CatalogSource[], now = Date.now()) {
   if (!rows.length) throw Error('Missing RSS catalog')
   const db = openRuntime(root)
+  const store = Object.assign(db, { rows, single: singleHost(rows) })
   db.transaction(() => {
     const active = new Set(rows.map((row) => row.url))
     for (const { url } of db.query<{ url: string }, []>('SELECT url FROM sources').all())
@@ -61,9 +62,14 @@ export function openStore(root: string, rows: CatalogSource[], now = Date.now())
       )
     }
     db.run('DELETE FROM feeds WHERE NOT EXISTS(SELECT 1 FROM sources WHERE feed=feeds.url)')
+    // Never serve removed sources through a previous cursor, compressed export or FTS row.
+    if (
+      db.query('SELECT 1 FROM articles WHERE source NOT IN (SELECT url FROM sources) LIMIT 1').get()
+    ) {
+      db.run('DELETE FROM positions; DELETE FROM publications')
+    }
+    publish(store)
   })()
-  const store = Object.assign(db, { rows, single: singleHost(rows) })
-  publish(store)
   return store
 }
 
@@ -83,7 +89,10 @@ export function publish(db: ReturnType<typeof openStore>) {
       .map((r) => [r.url, JSON.parse(r.posts)])
   )
   const posts = collectPosts(db.rows, links, entries)
-  if (!posts.length) return
+  if (!posts.length) {
+    if (!current(db).count) db.run('DELETE FROM terms; DELETE FROM articles')
+    return
+  }
   const full = JSON.stringify(posts)
   const version = Bun.SHA256.hash(full, 'hex')
   const previous = current(db)

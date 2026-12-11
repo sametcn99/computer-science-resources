@@ -64,6 +64,10 @@ try {
   expect(retryDelay(Error(), 8, now)).toBe(86400000)
   expect(intervalFor([...latest, ...latest], now)).toBe(600000)
   const rows = db.rows
+  const comments = 'https://news.ycombinator.com/newcomments'
+  expect(rows.some((row) => row.url === comments)).toBe(false)
+  expect(hackerNews.has(comments)).toBe(false)
+  expect(rows.filter((row) => row.topic === 'Hacker News').length).toBe(5)
   const pending = db
     .query('SELECT url,discovery FROM sources WHERE feed IS NULL ORDER BY url')
     .all()
@@ -96,6 +100,32 @@ try {
   expect(db.query('SELECT feed FROM sources WHERE url=?').get(source.url)).toEqual({
     feed: ready.url
   })
+  const commentFeed = 'https://hnrss.org/newcomments'
+  const fakeComment = {
+    ...items[0],
+    title: 'Commentfixture',
+    url: 'https://news.ycombinator.com/item?id=1'
+  }
+  db.run('INSERT INTO feeds(url,posts,due) VALUES(?,?,?)', [
+    commentFeed,
+    JSON.stringify([fakeComment]),
+    now
+  ])
+  db.run('INSERT INTO sources VALUES(?,?,?)', [comments, commentFeed, now])
+  db.rows = [...rows, { name: 'Comments', topic: 'Hacker News', url: comments }]
+  publish(db)
+  const withComment = current(db)
+  expect(db.query("SELECT count(*) n FROM terms WHERE terms MATCH 'Commentfixture'").get()).toEqual(
+    { n: 1 }
+  )
+  db.close()
+  db = openStore(root, rows, now)
+  expect(current(db).count).toBe(withComment.count - 1)
+  expect(current(db).previous).toBeUndefined()
+  expect(db.query('SELECT 1 FROM publications WHERE version=?').get(withComment.version)).toBeNull()
+  expect(db.query('SELECT 1 FROM feeds WHERE url=?').get(commentFeed)).toBeNull()
+  expect(db.query("SELECT 1 FROM terms WHERE terms MATCH 'Commentfixture'").get()).toBeNull()
+  expect(db.query('SELECT 1 FROM articles WHERE source=?').get(comments)).toBeNull()
   console.log(
     'Verified RSS bootstrap, conditional fetch, backoff, persistence, discovery and publication.'
   )

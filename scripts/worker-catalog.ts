@@ -1,3 +1,4 @@
+import { hackerNews } from './hacker-news'
 import type { Source } from '../app/rss/posts'
 
 // Compile the editorial inventory only. Discovery and its history belong to the worker.
@@ -8,7 +9,7 @@ async function load(): Promise<Site[]> {
   const inventory = new Map<string, Site>()
   for (const category of categories) {
     for (const { url, name, topic } of category.rows) {
-      if (category.id === 'articles-research' && url !== 'https://news.ycombinator.com/front')
+      if (category.id === 'articles-research' && (topic !== 'Hacker News' || hackerNews.has(url)))
         inventory.set(url, { url, name, topic })
       else if (!inventory.has(url)) inventory.set(url, { url, name })
     }
