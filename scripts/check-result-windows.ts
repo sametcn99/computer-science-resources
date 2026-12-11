@@ -157,6 +157,38 @@ async function filteredPagination() {
   await p.close()
 }
 
+async function numberedPageJump() {
+  const p = await page()
+  await p.route('**/collection-search.json?mode=ranking', (route) =>
+    route.fulfill({ json: { version: null } })
+  )
+  await p.setViewportSize({ width: 320, height: 780 })
+  await p.goto('/')
+  const nav = p.getByRole('navigation', { name: 'Pages' })
+  const field = nav.getByRole('textbox', { name: 'Go to page' })
+  await field.fill('0')
+  await field.press('Enter')
+  await nav.getByRole('alert').waitFor()
+  expect(await field.getAttribute('aria-invalid')).toBe('true')
+  expect(new URL(p.url()).pathname).toBe('/')
+  await field.fill('3')
+  await field.press('Enter')
+  await p.waitForURL('**/resources/page/3')
+  await nav.locator('[aria-current=page][aria-label="Page 3"]').waitFor()
+  expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+
+  await p.goto('/?q=python&sort=1')
+  await nav.getByRole('button', { name: 'Page 1', exact: true }).waitFor()
+  await field.fill('2')
+  await nav.getByRole('button', { name: 'Go', exact: true }).click()
+  await nav.locator('[aria-current=page][aria-label="Page 2"]').waitFor()
+  const url = new URL(p.url())
+  expect(url.searchParams.get('q')).toBe('python')
+  expect(url.searchParams.get('sort')).toBe('1')
+  expect(url.searchParams.get('page')).toBe('2')
+  await p.close()
+}
+
 async function archiveWindows() {
   const p = await page()
   const scope = '/resources/interactive/coding-exercises'
@@ -460,6 +492,7 @@ try {
   await standaloneApiReference()
   await delayedKeyboardPage()
   await filteredPagination()
+  await numberedPageJump()
   await archiveWindows()
   await liveCursors()
   await feedWindows()

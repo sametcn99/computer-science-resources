@@ -10,7 +10,6 @@ import {
   Bookmark,
   Check,
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
   Database,
   LayoutGrid,
@@ -22,7 +21,6 @@ import {
 import type { Collection } from './catalog'
 import {
   resourcesSponsorPath,
-  pagePath,
   pageSize,
   prices,
   siteName,
@@ -40,6 +38,7 @@ import { VirtualResults } from './virtual-results'
 import { rememberPosition } from './archive-position'
 import { getJson, resourcePages, type ResourcePage } from './load-resource-rows'
 import { SiteLink } from './navigation'
+import { Pagination } from './pagination'
 import { ResultsSkeleton, Skeleton } from './skeleton'
 
 const srClasses =
@@ -96,55 +95,6 @@ function SortMenu({ sort, onChange }: { sort: string; onChange: (value: string) 
         </Select.Content>
       </Select.Portal>
     </Select.Root>
-  )
-}
-
-function Pagination({
-  base,
-  page,
-  count,
-  local,
-  onChange
-}: {
-  base: string
-  page: number
-  count: number
-  local: boolean
-  onChange: (n: number) => void
-}) {
-  if (count < 2) return null
-  function item(n: number, title: string, content: React.ReactNode) {
-    const props = {
-      'aria-label': title,
-      'aria-current': n === page ? ('page' as const) : undefined
-    }
-    return local ? (
-      <button key={title} {...props} onClick={() => onChange(n)}>
-        {content}
-      </button>
-    ) : (
-      <SiteLink key={title} {...props} href={pagePath(base, n)}>
-        {content}
-      </SiteLink>
-    )
-  }
-  const items = []
-  for (let i = 1; i <= count; i++) {
-    if (i === 1 || i === count || Math.abs(i - page) <= 1) items.push(item(i, 'Page ' + i, i))
-    else if (i === 2 || i === count - 1) items.push(<span key={i}>…</span>)
-  }
-  return (
-    <nav
-      className="pagination flex items-center justify-center gap-[6px] mt-[30px] [&>*:is(a,button):hover]:[background:var(--slate-3)]
-        [&>*:is(a,button):hover]:text-(--slate-12) [&_:is(a,button)]:justify-center [&_:is(a,button)]:min-w-[36px]
-        [&_:is(a,button)]:h-[36px] [&_:is(a,button)]:rounded-[7px] [&_[aria-current]]:[background:var(--slate-4)]
-        [&_[aria-current]]:text-(--accent) max-700:gap-[2px] max-700:[&_:is(a,button)]:min-w-[31px]"
-      aria-label="Pages"
-    >
-      {page > 1 && item(page - 1, 'Previous page', <ChevronLeft />)}
-      {items}
-      {page < count && item(page + 1, 'Next page', <ChevronRight />)}
-    </nav>
   )
 }
 
@@ -706,6 +656,7 @@ export default function Archive({
           page={active}
           count={count}
           local={local || !!version}
+          canJump={mounted}
           onChange={(n) => {
             if (n === current) return
             pendingPage.current = n
