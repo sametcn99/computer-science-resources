@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises'
+import type { Database } from 'bun:sqlite'
+import { runtime } from '../../data/runtime'
 import type { Post } from './posts'
 
 export type Publication = {
@@ -8,13 +9,11 @@ export type Publication = {
   count: number
   initial: Post[]
 }
-export const directory = process.env.RSS_PUBLIC_DIR ?? '.rss/public'
-
-export async function current(): Promise<Publication> {
-  try {
-    return JSON.parse(await readFile(directory + '/current.json', 'utf8'))
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-    return { version: 'empty', updated: '', count: 0, initial: [] }
-  }
+export function current(db: Database | undefined = runtime()): Publication {
+  const row = db
+    ?.query<{ manifest: string }, []>(
+      'SELECT manifest FROM publications ORDER BY slot DESC LIMIT 1'
+    )
+    .get()
+  return row ? JSON.parse(row.manifest) : { version: 'empty', updated: '', count: 0, initial: [] }
 }

@@ -1,10 +1,11 @@
-import { liveMetadata, publicMetadata } from '../../live-metadata'
+import { iconFor } from '../../live-metadata'
 
 export async function GET(request: Request, { params }: { params: Promise<{ host: string }> }) {
   const { host } = await params
   if (!/^[a-z0-9.-]{1,253}$/.test(host)) return new Response(null, { status: 400 })
-  const id = liveMetadata()?.icons[host]
-  if (id && /^[a-f0-9]{20}$/.test(id)) {
+  const icon = iconFor(host)
+  if (icon) {
+    const { id, webp } = icon
     const headers = {
       'Cache-Control': 'public, max-age=3600',
       'Content-Type': 'image/webp',
@@ -12,8 +13,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ host
     }
     if (request.headers.get('if-none-match') === headers.ETag)
       return new Response(null, { status: 304, headers })
-    const file = Bun.file(publicMetadata + '/icons/' + id + '.webp')
-    if (await file.exists()) return new Response(file, { headers })
+    return new Response(Buffer.from(webp), { headers })
   }
   const initial = host
     .replace(/^www\./, '')

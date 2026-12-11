@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { readFile } from 'node:fs/promises'
-import { current, directory } from '../../../app/rss/publication'
+import { runtime } from '../../../data/runtime'
+import { current } from '../../../app/rss/publication'
 
 // App Router strips Content-Encoding. Use the Node response for precompressed files.
 export const config = { api: { responseLimit: false, bodyParser: false } }
@@ -9,7 +9,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     res.setHeader('Allow', 'GET, HEAD')
     return res.status(405).end()
   }
-  const publication = await current()
+  const db = runtime()
+  const publication = current(db)
   res.setHeader('Content-Type', 'application/json')
   res.setHeader('Cache-Control', 'public, no-cache')
   res.setHeader('X-Robots-Tag', 'noindex')
@@ -26,9 +27,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       .split(/\s*;\s*q=/)
     return encoding === 'gzip' && Number(quality) > 0
   })
-  const data = await readFile(
-    directory + '/' + publication.version + '/posts.json' + (gzip ? '.gz' : '')
-  )
+  const row = db
+    ?.query<{ gzip: Uint8Array<ArrayBuffer> }, [string]>(
+      'SELECT gzip FROM publications WHERE version=?'
+    )
+    .get(publication.version)
+  if (!row) return res.status(503).end()
+  const data = Buffer.from(gzip ? row.gzip : Bun.gunzipSync(row.gzip))
   if (gzip) res.setHeader('Content-Encoding', 'gzip')
   res.setHeader('Content-Length', data.length)
   res.end(req.method === 'HEAD' ? undefined : data)

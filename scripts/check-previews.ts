@@ -1,7 +1,10 @@
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { publishMetadata } from './metadata-worker'
-import { metadataPath, openMetadata, readMetadata, saveRanks } from '../data/metadata'
+
+import { saveRanks } from '../data/metadata'
+import { runtimePath } from '../data/runtime'
+import { openRuntime } from './runtime'
+import { Database } from 'bun:sqlite'
 import { expect } from 'bun:test'
 import sharp from 'sharp'
 import { download, fallbackIcon, optimizeIcon, parseHead, publicAddress } from './site-preview'
@@ -65,9 +68,7 @@ await expect(optimizeIcon(blank)).rejects.toThrow(/Invisible/)
 // Exercise the SQLite -> public asset path even on a checkout without cached publisher data.
 const root = mkdtempSync(tmpdir() + '/csbuddy-metadata-')
 try {
-  const path = root + '/metadata.sqlite'
-  expect(Object.keys(readMetadata(path).pages)).toEqual([])
-  const db = openMetadata(path)
+  const db = openRuntime(root)
   const webp = await sharp({
     create: { width: 64, height: 64, channels: 3, background: '#208080' }
   })
@@ -85,26 +86,26 @@ try {
     ])
     saveRanks(db, 'TEST', { 'example.org': 10 })
     expect(() => saveRanks(db, 'BAD', { 'example.org': Number.NaN })).toThrow()
+    expect(db.query('SELECT preview FROM previews WHERE url=?').get(url.href)).toEqual({
+      preview: JSON.stringify(head.preview)
+    })
+    expect(db.query('SELECT rank FROM ranks').get()).toEqual({ rank: 10 })
+    expect(db.query('SELECT count(DISTINCT id) n FROM icons').get()).toEqual({ n: 1 })
+    expect(
+      db
+        .query('SELECT webp FROM icons JOIN images USING(id) WHERE host=?')
+        .values('example.org')[0][0]
+    ).toEqual(new Uint8Array(webp))
   } finally {
     db.close()
   }
-  const cached = readMetadata(path)
-  expect(cached.pages[url.href]).toEqual(head.preview)
-  expect(cached.ranks['example.org']).toBe(10)
-  expect(new Set(Object.values(cached.icons)).size).toBe(1)
-  publishMetadata(path, root)
-  const published = readMetadata(root + '/current.sqlite')
-  expect(published.pages[url.href]).toEqual(head.preview)
-  expect(published.icons['example.org']).toBe(id)
-  expect(published.ranks['example.org']).toBe(10)
-  expect(await Bun.file(root + '/icons/' + id + '.webp').bytes()).toEqual(new Uint8Array(webp))
 } finally {
   rmSync(root, { recursive: true, force: true })
 }
 
 let count = 0
-if (existsSync(metadataPath)) {
-  const db = openMetadata()
+if (existsSync(runtimePath)) {
+  const db = new Database(runtimePath, { readonly: true })
   try {
     expect(db.query('PRAGMA foreign_key_check').get()).toBeNull()
     const images = db

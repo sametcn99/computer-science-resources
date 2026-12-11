@@ -26,7 +26,7 @@ COPY --from=worker-build /app/node_modules/@img ./node_modules/@img
 COPY --from=worker-build /app/node_modules/detect-libc ./node_modules/detect-libc
 COPY --from=worker-build /app/node_modules/semver ./node_modules/semver
 RUN mkdir /storage && chown bun:bun /storage
-ENV RSS_STORAGE=/storage/rss RSS_SEED=/app/feeds.sqlite METADATA_CATALOG=/app/sites.input CSBUDDY_METADATA_DB=/storage/metadata/metadata.sqlite METADATA_PUBLIC_DIR=/storage/metadata/public
+ENV CSBUDDY_STORAGE=/storage RSS_SEED=/app/feeds.sqlite METADATA_CATALOG=/app/sites.input
 USER bun
 CMD ["bun", "worker.js", "--watch"]
 

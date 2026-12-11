@@ -1,22 +1,14 @@
-import { statSync } from 'node:fs'
-import { readMetadata } from '../data/metadata'
-
-export const publicMetadata = process.env.METADATA_PUBLIC_DIR ?? '.cache/public'
-let snapshot: ReturnType<typeof readMetadata> | undefined
-let revision: string | undefined
-let nextCheck = 0
-
-// The worker atomically replaces this file after publishing all referenced icons.
-export function liveMetadata() {
-  if (Date.now() >= nextCheck) {
-    nextCheck = Date.now() + 5000
-    const path = publicMetadata + '/current.sqlite'
-    const file = statSync(/* turbopackIgnore: true */ path, { throwIfNoEntry: false })
-    const version = file && file.ino + ':' + file.mtimeMs
-    if (version && version !== revision) {
-      snapshot = readMetadata(path)
-      revision = version
-    }
-  }
-  return snapshot
+import { runtime } from '../data/runtime'
+export function iconFor(host: string) {
+  return runtime()
+    ?.query<{ id: string; webp: Uint8Array }, [string]>(
+      'SELECT id,webp FROM icons JOIN images USING(id) WHERE host=?'
+    )
+    .get(host)
+}
+export function liveRanks() {
+  const ranks = runtime()
+    ?.query<{ host: string; rank: number }, []>('SELECT host,rank FROM ranks')
+    .all()
+  if (ranks?.length) return Object.fromEntries(ranks.map((r) => [r.host, r.rank]))
 }

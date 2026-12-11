@@ -66,8 +66,7 @@ jobs:
 
       - name: Verify sitemap, legacy routes and agent access
         run: |
-          export RSS_STORAGE="$RUNNER_TEMP/csbuddy-rss"
-          export RSS_PUBLIC_DIR="$RSS_STORAGE/public"
+          export CSBUDDY_STORAGE="$RUNNER_TEMP/csbuddy-rss"
           bun scripts/rss-fixture.ts
           bun node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
           server_pid=$!

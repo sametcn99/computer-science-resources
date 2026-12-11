@@ -1,44 +1,45 @@
+import type { Database } from 'bun:sqlite'
 import type { Post } from '../rss/posts'
 import { normalize } from '../search'
-import { database, schema } from './common'
 
-export function buildFeed(posts: Post[], path?: string) {
-  const db = database(path)
-  db.run(
-    schema +
-      `
-    CREATE TABLE items(id INTEGER PRIMARY KEY,url TEXT,source TEXT,topic TEXT,oldest INTEGER,payload TEXT);
-    CREATE TABLE sources(url TEXT PRIMARY KEY,name TEXT);
-  `
-  )
+// Keep two cursor generations but index each unchanged article only once.
+export function buildFeed(db: Database, posts: Post[], slot: number) {
   const oldest = posts.toSorted((a, b) =>
     (a.published ?? '9999').localeCompare(b.published ?? '9999')
   )
   const order = new Map(oldest.map((post, index) => [post, index + 1]))
-  db.transaction(() => {
-    for (const [index, post] of posts.entries()) {
+  const known = new Map(
+    db
+      .query<{ id: number; payload: string }, []>('SELECT id,payload FROM articles')
+      .all()
+      .map((r) => [r.payload, r.id])
+  )
+  for (const [index, post] of posts.entries()) {
+    const payload = JSON.stringify(post)
+    let id = known.get(payload)
+    if (!id) {
       const { source, title, summary, url } = post
-      db.query('INSERT INTO items VALUES(?,?,?,?,?,?)').run(
-        index + 1,
-        url,
-        source.url,
-        source.topic,
-        order.get(post)!,
-        JSON.stringify(post)
+      id = Number(
+        db
+          .query('INSERT INTO articles(url,source,name,topic,payload) VALUES(?,?,?,?,?)')
+          .run(url, source.url, source.name, source.topic, payload).lastInsertRowid
       )
-      db.query('INSERT OR IGNORE INTO sources VALUES(?,?)').run(source.url, source.name)
       db.query('INSERT INTO terms(rowid,title,subject,body,compact) VALUES(?,?,?,?,?)').run(
-        index + 1,
+        id,
         normalize(title),
         normalize(source.name + ' ' + source.topic),
         normalize(summary),
         ''
       )
     }
-    db.run(`CREATE UNIQUE INDEX by_oldest ON items(oldest);
-    CREATE INDEX by_source ON items(source);
-    CREATE INDEX by_topic ON items(topic);
-    INSERT INTO terms(terms) VALUES('optimize');`)
-  })()
-  return db
+    db.query('INSERT INTO positions VALUES(?,?,?,?)').run(slot, index + 1, order.get(post)!, id)
+  }
+  for (const { id } of db
+    .query<{ id: number }, []>(
+      'SELECT id FROM articles WHERE NOT EXISTS(SELECT 1 FROM positions WHERE article=articles.id)'
+    )
+    .all()) {
+    db.query('DELETE FROM terms WHERE rowid=?').run(id)
+    db.query('DELETE FROM articles WHERE id=?').run(id)
+  }
 }

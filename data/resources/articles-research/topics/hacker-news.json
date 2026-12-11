@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 50,
+  "name": "Hacker News",
+  "searchTitle": "Hacker News Discussions, Projects and Jobs",
+  "description": "Follow Hacker News stories, ask technical questions, try community projects and explore startup jobs.",
+  "resources": [
+    {
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com/",
+      "description": "Browse front-page stories about computing, science and startups.",
+      "summary": "Follow links selected by the Hacker News community and open the discussion alongside each submission. Compare a technical claim with comments from practitioners who have worked on similar systems.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – New",
+      "url": "https://news.ycombinator.com/newest",
+      "description": "See the newest submissions before they reach the front page.",
+      "summary": "Browse recent submissions in chronological order to find early project releases, research notes and technical writing. Open a story’s discussion to see the first questions from readers.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Ask HN",
+      "url": "https://news.ycombinator.com/ask",
+      "description": "Explore community questions about engineering decisions, careers and tools.",
+      "summary": "Read how developers approach a practical problem and compare the tradeoffs in their answers. Look for details about team size, workloads and constraints before applying a recommendation.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Show HN",
+      "url": "https://news.ycombinator.com/show",
+      "description": "Try projects shared by their creators and read the technical feedback.",
+      "summary": "Find prototypes, developer tools and open-source projects that people have built. Follow the discussion to learn why the author chose a particular design and how early users tested it.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Jobs",
+      "url": "https://news.ycombinator.com/jobs",
+      "description": "Find startup openings posted by Y Combinator companies.",
+      "summary": "Explore roles at startups and follow each listing to the employer’s description. Compare the engineering responsibilities, experience requirements and location policies across teams.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Comments",
+      "url": "https://news.ycombinator.com/newcomments",
+      "description": "Follow the latest replies across active Hacker News threads.",
+      "summary": "Read recent comments as they arrive across different discussions. Use the parent and story links to reconstruct the context of a reply before following a technical debate.",
+      "price": "free"
+    },
+    {
+      "name": "Hacker News – Past",
+      "url": "https://news.ycombinator.com/front",
+      "description": "Revisit popular submissions and discussions from previous days.",
+      "summary": "Browse a historical front page by date to see how developers responded to a release or research result at the time. Compare those early reactions with later reports and adoption.",
+      "price": "free"
+    }
+  ]
+}

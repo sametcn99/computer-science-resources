@@ -1,4 +1,4 @@
-import { liveMetadata } from '../live-metadata'
+import { liveRanks } from '../live-metadata'
 import { popularPicks } from '../popular'
 import { collectionCopy, metadataFor, schemaPage } from '../seo'
 import type { Metadata } from 'next'
@@ -37,7 +37,7 @@ export default async function Page(props: Props) {
   } = await resolve(props)
   const crumbs = [{ name: 'All resources', path: '/' }]
   const { rows: catalogRows, ...collection } = c
-  const ranks = page === 1 && c.picks ? liveMetadata()?.ranks : undefined
+  const ranks = page === 1 && c.picks ? liveRanks() : undefined
   if (ranks) collection.picks = popularPicks(catalogRows, ranks, c.base === '/')
   if (c.category)
     crumbs.push({

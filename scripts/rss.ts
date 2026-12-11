@@ -1,3 +1,4 @@
+import { hackerNews } from './hacker-news'
 import { Parser } from 'htmlparser2'
 import { SaxesParser } from 'saxes'
 import { domain, download, type Validators } from './download'
@@ -158,6 +159,14 @@ export async function fetchFeed(href: string, previous?: Validators, signal?: Ab
 
 export async function discoverFeed(href: string, single: boolean, signal?: AbortSignal) {
   const timeout = () => (signal ? AbortSignal.any([signal, AbortSignal.timeout(5500)]) : undefined)
+  const pinned = hackerNews.get(href)
+  if (pinned) {
+    try {
+      const { posts, validators } = await fetchFeed(pinned, undefined, timeout())
+      if (posts) return { link: pinned, posts, validators }
+    } catch {}
+    return
+  }
   const page = new URL(href)
   page.protocol = 'https:'
   let links: string[] = []

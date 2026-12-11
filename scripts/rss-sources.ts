@@ -8,7 +8,8 @@ export async function catalogSources() {
   const { categories } = await import('../app/catalog-source')
   return categories
     .find((c) => c.id === 'articles-research')!
-    .rows.map(({ url, name, topic }) => ({ url, name, topic }))
+    .rows.filter((row) => row.url !== 'https://news.ycombinator.com/front')
+    .map(({ url, name, topic }) => ({ url, name, topic }))
 }
 
 export function readSeed(path: string): Seed {

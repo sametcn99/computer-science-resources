@@ -1,7 +1,7 @@
+import { hackerNews } from './hacker-news'
 import { buildFeed } from '../app/search-db/feed'
-import { existsSync } from 'node:fs'
-import { Database } from 'bun:sqlite'
-import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { openRuntime } from './runtime'
+import { current } from '../app/rss/publication'
 import { collectPosts } from '../app/rss/posts'
 import { jobsByHost, singleHost, type Seed } from './rss-sources'
 import { pageSize } from '../app/shared'
@@ -44,19 +44,7 @@ export function retryDelay(error: unknown, failures: number, now: number) {
 }
 
 export function openStore(root: string, { rows, links }: Seed, now = Date.now()) {
-  mkdirSync(root + '/public', { recursive: true })
-  const db = new Database(root + '/rss.sqlite', { create: true })
-  // One writer. Store each bounded feed as a unit so a failed poll never clears posts.
-  db.run(`PRAGMA journal_mode=WAL;
-    PRAGMA foreign_keys=ON;
-    CREATE TABLE IF NOT EXISTS feeds(
-      url TEXT PRIMARY KEY, posts TEXT NOT NULL, etag TEXT, modified TEXT,
-      due INTEGER NOT NULL, interval INTEGER NOT NULL DEFAULT 3600000,
-      checked INTEGER, success INTEGER, failures INTEGER NOT NULL DEFAULT 0, error TEXT);
-    CREATE TABLE IF NOT EXISTS sources(url TEXT PRIMARY KEY, feed TEXT REFERENCES feeds(url), discovery INTEGER NOT NULL);
-    CREATE INDEX IF NOT EXISTS due_feeds ON feeds(due);
-    CREATE INDEX IF NOT EXISTS due_sources ON sources(discovery);
-    CREATE INDEX IF NOT EXISTS by_feed ON sources(feed);`)
+  const db = openRuntime(root)
   let immediate = 8
   db.transaction(() => {
     const active = new Set(rows.map((row) => row.url))
@@ -68,7 +56,11 @@ export function openStore(root: string, { rows, links }: Seed, now = Date.now())
         db.query('INSERT OR IGNORE INTO feeds(url,posts,due) VALUES(?,?,?)').run(
           feed,
           '[]',
-          immediate-- > 0 ? now : now + Math.floor(Math.random() * 10 * minute)
+          hackerNews.has(url)
+            ? 0
+            : immediate-- > 0
+              ? now
+              : now + Math.floor(Math.random() * 10 * minute)
         )
       db.query(`INSERT INTO sources VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET feed=excluded.feed, discovery=excluded.discovery
         WHERE sources.feed IS NULL AND excluded.feed IS NOT NULL`).run(
@@ -80,11 +72,11 @@ export function openStore(root: string, { rows, links }: Seed, now = Date.now())
     db.run('DELETE FROM feeds WHERE NOT EXISTS(SELECT 1 FROM sources WHERE feed=feeds.url)')
   })()
   const store = Object.assign(db, { rows, single: singleHost(rows) })
-  publish(store, root + '/public')
+  publish(store)
   return store
 }
 
-export function publish(db: ReturnType<typeof openStore>, dir: string) {
+export function publish(db: ReturnType<typeof openStore>) {
   const links = Object.fromEntries(
     db
       .query<Source, []>('SELECT url,feed FROM sources')
@@ -103,36 +95,37 @@ export function publish(db: ReturnType<typeof openStore>, dir: string) {
   if (!posts.length) return
   const full = JSON.stringify(posts)
   const version = Bun.SHA256.hash(full, 'hex')
-  const path = dir + '/current.json'
-  let previous: Publication | undefined
-  try {
-    previous = JSON.parse(readFileSync(path, 'utf8'))
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-  }
-  if (previous?.version === version && existsSync(dir + '/' + version + '/search.sqlite')) return
-  // A single manifest swap publishes all representations. Keep the previous generation for concurrent readers.
-  const folder = dir + '/' + version
-  mkdirSync(folder, { recursive: true })
-  const temporary = folder + '/search.tmp'
-  rmSync(temporary, { force: true })
-  buildFeed(posts, temporary).close()
-  renameSync(temporary, folder + '/search.sqlite')
-  writeFileSync(folder + '/posts.json', full)
-  writeFileSync(folder + '/posts.json.gz', Bun.gzipSync(full, { level: 6 }))
+  const previous = current(db)
+  if (previous.version === version) return
   const manifest: Publication = {
     version,
     count: posts.length,
     initial: posts.slice(0, pageSize),
-    previous: previous?.version === version ? previous.previous : previous?.version,
-    updated: previous?.version === version ? previous.updated : new Date().toISOString()
+    previous: previous.count ? previous.version : undefined,
+    updated: new Date().toISOString()
   }
-  writeFileSync(path + '.tmp', JSON.stringify(manifest))
-  renameSync(path + '.tmp', path)
-  for (const name of readdirSync(dir))
-    if (/^[a-f0-9]{64}$/.test(name) && name !== version && name !== previous?.version)
-      rmSync(dir + '/' + name, { recursive: true })
-  console.log('Published RSS', manifest.count, manifest.updated)
+  const gzip = Bun.gzipSync(full, { level: 6 })
+  db.transaction(() => {
+    const slot = db
+      .query<{ n: number }, []>('SELECT coalesce(max(slot),0)+1 n FROM publications')
+      .get()!.n
+    db.run('DELETE FROM publications WHERE slot<?', [slot - 1])
+    db.run('DELETE FROM positions WHERE slot<?', [slot - 1])
+    buildFeed(db, posts, slot)
+    const facets = db
+      .query(
+        'SELECT DISTINCT a.source,a.name FROM positions i JOIN articles a ON a.id=i.article WHERE i.slot=? ORDER BY a.name COLLATE NOCASE'
+      )
+      .values(slot)
+    db.run('INSERT INTO publications VALUES(?,?,?,?,?)', [
+      slot,
+      version,
+      JSON.stringify(manifest),
+      gzip,
+      JSON.stringify(facets)
+    ])
+  })()
+  console.log('Published RSS', manifest.count, manifest.updated, version)
 }
 
 export async function poll(

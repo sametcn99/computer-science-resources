@@ -1,3 +1,5 @@
+import { hackerNews } from './hacker-news'
+import { current } from '../app/rss/publication'
 import { buildSeed } from './build-rss'
 import { readSeed } from './rss-sources'
 import { expect } from 'bun:test'
@@ -9,15 +11,14 @@ import { fixture } from './rss-fixture'
 import type { FeedPosts } from './rss'
 
 const root = mkdtempSync(tmpdir() + '/csbuddy-rss-')
-const dir = root + '/public'
 const now = Date.now()
-const manifest = () => Bun.file(dir + '/current.json').json()
+const manifest = () => current(db)
 let db = await fixture(root, now)
 try {
   const seed = await manifest()
   expect(seed.count).toBe(100)
   expect(seed.initial.length).toBe(24)
-  expect((await Bun.file(dir + '/' + seed.version + '/posts.json').json()).length).toBe(seed.count)
+  expect(db.query('SELECT count(*) n FROM positions').get()).toEqual({ n: seed.count })
   const ready = db
     .query<{ url: string; posts: string }, []>('SELECT url,posts FROM feeds ORDER BY url LIMIT 1')
     .get()!
@@ -37,14 +38,16 @@ try {
   const latest = [{ ...items[0], published: new Date(now).toISOString(), title: 'Worker update' }]
   const result = await poll(db, 2, now, async () => ({ posts: latest, validators }))
   expect(result.changed).toBe(true)
-  publish(db, dir)
+  publish(db)
   const next = await manifest()
   expect(next.version).not.toBe(seed.version)
   expect(next.initial.some((item: { title: string }) => item.title === 'Worker update')).toBe(true)
-  const path = dir + '/' + next.version + '/posts.json'
-  expect(new TextDecoder().decode(Bun.gunzipSync(await Bun.file(path + '.gz').bytes()))).toBe(
-    await Bun.file(path).text()
-  )
+  const gzip = db
+    .query<{ gzip: Uint8Array<ArrayBuffer> }, [string]>(
+      'SELECT gzip FROM publications WHERE version=?'
+    )
+    .get(next.version)!.gzip
+  expect(Bun.SHA256.hash(Bun.gunzipSync(gzip), 'hex')).toBe(next.version)
   due()
   const hit = await poll(db, 2, now, async (url, prior) => {
     expect(url).toBe(ready.url)
@@ -78,6 +81,7 @@ try {
   expect(cached).toEqual({ sources: 2, mapped: 2, feeds: 1, checked: 0 })
   await buildSeed(pathSeed, rows, 0)
   const rebuilt = readSeed(pathSeed)
+  for (const [url, feed] of hackerNews) expect(rebuilt.links.get(url)).toBe(feed)
   expect(rebuilt.rows.map((r) => r.url)).toEqual(rows.map((r) => r.url))
   db.close()
   db = openStore(root, rebuilt, now)

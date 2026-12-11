@@ -8,8 +8,7 @@ services:
         UMAMI_WEBSITE_ID:
         CSBUDDY_BUILD_WORKERS: ${CSBUDDY_BUILD_WORKERS:-2}
     environment:
-      RSS_PUBLIC_DIR: /storage/rss/public
-      METADATA_PUBLIC_DIR: /storage/metadata/public
+      CSBUDDY_STORAGE: /storage
     volumes:
       - storage:/storage:ro
     expose:
@@ -45,8 +44,8 @@ services:
         - bun
         - -e
         - >-
-          for (const path of ['rss/heartbeat','metadata/public/heartbeat'])
-            if (!(Date.now() - Number(await Bun.file('/storage/' + path).text()) < 900000)) throw Error('Stalled ' + path)
+          const db=new (require('bun:sqlite').Database)('/storage/csbuddy.sqlite',{readonly:true});
+          if(db.query("SELECT count(*) n FROM worker_state WHERE kind IN ('rss','metadata') AND heartbeat>?").get(Date.now()-900000).n!==2) throw Error('Stalled worker')
       interval: 60s
       timeout: 5s
       retries: 3

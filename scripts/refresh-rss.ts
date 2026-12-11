@@ -1,8 +1,10 @@
+import { storage } from '../data/runtime'
+import { record } from './schedule'
 import { catalogSources, readSeed, seedPath } from './rss-sources'
 import { openStore, poll, publish } from './rss-store'
 
 export async function runRSS() {
-  const root = Bun.env.RSS_STORAGE ?? '.rss'
+  const root = storage
   const concurrency = Number(Bun.env.RSS_REFRESH_CONCURRENCY ?? 8)
   if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 48)
     throw Error('RSS_REFRESH_CONCURRENCY must be an integer from 1 to 48')
@@ -19,10 +21,11 @@ export async function runRSS() {
     if (!Bun.argv.includes('--init')) {
       const watch = Bun.argv.includes('--watch')
       do {
+        const start = Date.now()
         const result = await poll(db, concurrency)
-        if (result.changed) publish(db, root + '/public')
+        if (result.changed) publish(db)
         if (result.checked || result.discovery) console.log(result)
-        await Bun.write(root + '/heartbeat', String(Date.now()))
+        record(db, 'rss', start, result.checked + result.discovery, result.failures, result)
         if (!watch) break
         await Bun.sleep(60000)
       } while (watch)

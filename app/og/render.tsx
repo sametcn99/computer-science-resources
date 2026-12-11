@@ -1,4 +1,4 @@
-import { liveMetadata, publicMetadata } from '../live-metadata'
+import { iconFor } from '../live-metadata'
 import { ImageResponse } from 'next/og'
 import sharp from 'sharp'
 import type { SocialCard } from '../social'
@@ -72,11 +72,10 @@ async function logo(card: SocialCard) {
   if (!card.host) return
   const paths = (await brandIcons).get(card.host.split('.')[0])
   if (paths) return svg(96, 96, paths, '0 0 24 24')
-  const icons = liveMetadata()?.icons
-  const id = icons?.[card.host] ?? icons?.['www.' + card.host]
-  if (id) {
+  const image = iconFor(card.host) ?? iconFor('www.' + card.host)
+  if (image) {
     try {
-      const icon = sharp(publicMetadata + '/icons/' + id + '.webp')
+      const icon = sharp(image.webp)
       // Give dark, transparent marks a light surface without washing out white logos.
       const pixels = await icon.clone().ensureAlpha().raw().toBuffer()
       let brightness = 0,

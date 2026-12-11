@@ -1,3 +1,4 @@
+import { hackerNews } from './hacker-news'
 import { Database } from 'bun:sqlite'
 import { mkdirSync } from 'node:fs'
 import type { Source } from '../app/rss/posts'
@@ -24,6 +25,8 @@ export async function buildSeed(
           'INSERT INTO sources(url,metadata,position) VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET metadata=excluded.metadata,position=excluded.position'
         ).run(row.url, JSON.stringify(row), position)
       db.run('DELETE FROM sources WHERE position=-1')
+      for (const [url, feed] of hackerNews)
+        db.query('UPDATE sources SET feed=?,checked=? WHERE url=?').run(feed, Date.now(), url)
     })()
     const now = Date.now()
     const pending = db
