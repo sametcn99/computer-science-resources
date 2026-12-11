@@ -7,16 +7,15 @@ We aim for [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) across the archive
 | Task | Controls |
 | --- | --- |
 | Skip navigation | Press `Tab` at the start of the page and activate **Skip to resources**. |
-| Browse topics | Use the disclosure next to a category. On mobile, choose **Open navigation** and press `Escape` to close the drawer. |
+| Browse topics | Press Enter or Space on a category’s disclosure to expand or collapse its topics. Reduced motion makes this transition instant. On mobile, choose **Open navigation** and press `Escape` to close the drawer. |
 | Search a collection | Press `Ctrl+K` or `⌘K` to focus search. Type a query and press `Enter` or `↓` to focus the first match. **Search all resources** expands a scoped search. |
 | Search from a detail page | Use `↑` and `↓` to select a suggestion, then `Enter` to open it. Press `Enter` without a selection for all results. `Escape` dismisses suggestions. |
 | Return to a result | Use **Jump to results** on mobile. Returning from a detail opened with the keyboard restores the resource link when it is still available. |
 | Undo an action | An Undo notification stays available until dismissed or replaced by another notice. |
-| Stop motion | Toggle **Animate previews** beside the stack switch. Keyboard focus stops a stack preview. Reduced motion keeps stack previews still. |
 | Control popular picks | Use the previous and next buttons, the left and right arrow keys within the carousel, or swipe. Hover to pause and move away to resume. Keyboard focus stops rotation. Choose **Play slideshow** to restart. Reduced motion starts the slideshow paused. |
 | Browse source stacks | Use Enter or Space on a stack to reveal its cards. In any view, hover or focus the closed stack to pause its title and description. Reduced motion keeps the preview still. Use **Stack by source** to show individual cards throughout Resources and RSS. |
 | Choose how to scroll | Focus **Infinite scroll** and press Space to switch modes. In continuous mode, **Back to filters** returns focus to the switch. Press `End` to jump to the final rows. Use search to find resources outside the currently rendered rows. Turn the switch off for numbered pages. |
-| Jump to a results page | Use the numbered links or enter a number in **Go to page** and press Enter. The pager shows the current page and the allowed range. |
+| Jump to a results page | Use the numbered links or enter a number in **Go to page** and press Enter. The current page uses bold text, a highlighted border and `aria-current="page"`. An invalid entry shows the allowed range. |
 | Read and save | **List view** uses one column. Follow a resource title for the summary and alternatives. **Visit website** opens a new tab. The bookmark button exposes its pressed state. |
 | Read publisher text | On a resource page, focus **Source preview** when present. Press Enter or Space to expand or close it. This native control works with JavaScript disabled. |
 | Filter bookmarks | In **All resources**, toggle **Saved** with Space. Choose **Import & export** to download a copy or use **Choose JSON file** to preview a backup. Escape closes the dialog and returns focus to its trigger. |

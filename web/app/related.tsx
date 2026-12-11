@@ -1,5 +1,6 @@
 'use client'
 
+import { LoaderCircle, Plus, RotateCcw } from 'lucide-react'
 import { gridViewClasses, resultsClasses } from './result-classes'
 import { useState } from 'react'
 import { Card } from './library'
@@ -24,6 +25,8 @@ export function Related({
   const [rows, setRows] = useState(initial)
   const [more, setMore] = useState(hasMore)
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
+  const loading = status === 'loading'
+  const Icon = loading ? LoaderCircle : status === 'error' ? RotateCcw : Plus
   async function load() {
     setStatus('loading')
     try {
@@ -56,20 +59,19 @@ export function Related({
         ))}
       </ul>
       {more && (
-        <div
-          className="pagination flex items-center justify-center gap-[6px] mt-[30px] [&>*:is(a,button):hover]:[background:var(--slate-3)]
-            [&>*:is(a,button):hover]:text-(--slate-12) [&_:is(a,button)]:justify-center [&_:is(a,button)]:min-w-[36px]
-            [&_:is(a,button)]:h-[36px] [&_:is(a,button)]:rounded-[7px] [&_[aria-current]]:[background:var(--slate-4)]
-            [&_[aria-current]]:text-(--accent) max-700:gap-[2px] max-700:[&_:is(a,button)]:min-w-[31px]"
+        <button
+          type="button"
+          onClick={load}
+          disabled={loading}
+          aria-busy={loading}
+          className="mx-auto mt-[26px] min-h-[40px] w-[240px] max-w-full max-480:w-full gap-[8px] px-[14px] rounded-[8px]
+            [border:1px_solid_var(--slate-6)] bg-(--slate-3) text-(--slate-12) text-[13px] font-[550]
+            enabled:hover:bg-(--slate-4) enabled:active:bg-(--slate-5)
+            motion-safe:transition-colors disabled:cursor-wait [&_svg]:shrink-0"
         >
-          <button type="button" disabled={status === 'loading'} onClick={load}>
-            {status === 'loading'
-              ? 'Loading…'
-              : status === 'error'
-                ? 'Retry'
-                : 'Load more similar resources'}
-          </button>
-        </div>
+          <Icon aria-hidden="true" className={loading ? 'motion-safe:animate-spin' : undefined} />
+          {loading ? 'Loading…' : status === 'error' ? 'Retry' : 'Load more similar resources'}
+        </button>
       )}
     </>
   )

@@ -6,8 +6,11 @@ import { SiteLink, useSiteNavigation } from './navigation'
 import { pagePath } from './shared'
 
 const control =
-  'inline-flex min-h-[44px] min-w-[44px] shrink-0 justify-center font-medium tabular-nums motion-safe:transition-colors hover:text-(--accent) aria-[current=page]:font-bold aria-[current=page]:text-(--accent) aria-[current=page]:underline underline-offset-[6px] decoration-2'
-const direction = control + ' gap-2'
+  'inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[8px] [border:1px_solid_var(--slate-6)] bg-(--slate-3) text-(--slate-12) text-[13px] font-[550] tabular-nums motion-safe:transition-colors hover:bg-(--slate-4) active:bg-(--slate-5) @max-[608px]:min-h-[44px] @max-[608px]:min-w-[44px]'
+const number =
+  control +
+  ' aria-[current=page]:border-(--mint-7) aria-[current=page]:bg-(--mint-3) aria-[current=page]:font-bold aria-[current=page]:text-(--accent)'
+const direction = control + ' gap-2 @min-[608px]:px-[14px]'
 
 function PageJump({
   page,
@@ -36,8 +39,8 @@ function PageJump({
   }
 
   return (
-    <form noValidate onSubmit={jump} className="min-w-0">
-      <div className="flex flex-wrap items-center gap-2">
+    <form noValidate onSubmit={jump} className="min-w-0 @max-[336px]:w-full">
+      <div className="flex items-center gap-2">
         <label htmlFor={id} className="font-medium text-(--slate-12)">
           Go to page
         </label>
@@ -52,12 +55,11 @@ function PageJump({
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? id + '-error' : undefined}
           onInput={() => setInvalid(false)}
-          className="h-[44px] w-[60px] text-center tabular-nums underline decoration-dotted underline-offset-4 caret-(--accent) aria-invalid:text-(--amber-11) placeholder:text-(--soft)"
+          className="h-[40px] w-[60px] min-w-0 rounded-[8px] [border:1px_solid_var(--slate-6)] bg-(--slate-2)
+            text-center tabular-nums caret-(--accent) focus:border-(--mint-7) aria-invalid:border-(--amber-9)
+            aria-invalid:text-(--amber-11) placeholder:text-(--soft) @max-[608px]:h-[44px] @max-[336px]:flex-1"
         />
-        <button
-          type="submit"
-          className="h-[44px] min-w-[44px] gap-1 font-semibold text-(--accent) hover:underline underline-offset-4"
-        >
+        <button type="submit" className={control + ' gap-1.5 px-3'}>
           Go <ArrowRight aria-hidden="true" className="size-4" />
         </button>
       </div>
@@ -125,12 +127,12 @@ export function Pagination({
 
   return (
     <nav aria-label="Pages" className="pagination @container mt-8">
-      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
         <p className="font-medium tabular-nums text-(--soft)">
           <span className="text-(--slate-12)">Page {page}</span> of {count}
           {grouped && (
-            <span className="text-xs max-700:block">
-              <span className="max-700:hidden"> · </span>grouped by source
+            <span className="text-xs @min-[336px]:@max-[540px]:block">
+              <span className="@min-[336px]:@max-[540px]:hidden"> · </span>grouped by source
             </span>
           )}
         </p>
@@ -143,7 +145,7 @@ export function Pagination({
           />
         )}
       </div>
-      <div className="grid grid-cols-[minmax(44px,1fr)_auto_minmax(44px,1fr)] items-center gap-1.5 mt-2 @min-[608px]:gap-4">
+      <div className="grid grid-cols-[minmax(44px,1fr)_auto_minmax(44px,1fr)] items-center gap-1.5 mt-3 @min-[608px]:gap-4">
         <div className="justify-self-start">
           {item(
             page - 1,
@@ -155,7 +157,7 @@ export function Pagination({
             direction
           )}
         </div>
-        <div className="flex items-center gap-1 @min-[448px]:gap-1.5">
+        <div className="flex items-center gap-1.5 @min-[608px]:gap-2">
           {pages.map((n, index) => (
             <div
               key={n}
@@ -173,7 +175,7 @@ export function Pagination({
                   …
                 </span>
               )}
-              {item(n, 'Page ' + n, n, control)}
+              {item(n, 'Page ' + n, n, number)}
             </div>
           ))}
         </div>

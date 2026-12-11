@@ -232,7 +232,7 @@ flowchart TD
 | `web/.search/resources.sqlite` | Read-only image artifact with `items`, `collections`, `membership` and resource FTS5 `terms`. Rebuilt from Git. |
 | `web/.search/catalog.zst` | Read-only image artifact with ordered collections, routes, navigation, editorial descriptions and indexes used by page renderers. |
 | `/storage/csbuddy.sqlite` | Mutable runtime database. Stores the discovered feed mapping, retained feed posts, published exports, article search, website enrichment and worker state. Survives image replacement. |
-| `cs-resources` | Browser storage for resource URLs, up to 150 recent card copies, three explicit public pins and layout and animation preferences. |
+| `cs-resources` | Browser storage for resource URLs, up to 150 recent card copies, three explicit public pins and layout preferences. |
 | `cs-resources-rss` | Browser storage for saved article copies, read URLs, display choice, infinite-scroll preference and user-created RSS views. |
 
 The runtime database uses WAL mode and foreign keys. The web container has a read-only volume mount and its connection also enforces `query_only`. The worker owns the writes and the SQLite side files. Keep the main file, WAL and shared-memory files on the same local volume. Ordered migrations run through `PRAGMA user_version` within an immediate transaction. The version-1 migration adopts unversioned volumes, checks foreign keys and checks that existing article IDs have search rows. A failed migration rolls back. A runtime binary rejects versions it does not support. [Schema and migrations](../worker/runtime.ts) · [Read-only runtime connection](../shared/runtime/database.ts)

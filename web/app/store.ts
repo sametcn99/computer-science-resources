@@ -7,8 +7,6 @@ type Preferences = {
   saved: string[]
   pins: { href: string; label: string }[]
   snapshots: Record<string, { row: Entry; at: number; catalog?: string }>
-  animate: boolean
-  setAnimate: (value: boolean) => void
   refresh: (rows: Entry[]) => void
   stacked: boolean
   setStacked: (stacked: boolean) => void
@@ -24,8 +22,6 @@ export const usePreferences = create<Preferences>()(
       saved: [],
       pins: [],
       snapshots: {},
-      animate: true,
-      setAnimate: (animate) => set({ animate }),
       refresh: (rows) =>
         set((state) => {
           const snapshots = { ...state.snapshots }
@@ -67,6 +63,15 @@ export const usePreferences = create<Preferences>()(
       },
       setView: (view) => set({ view })
     }),
-    { name: 'cs-resources', skipHydration: true }
+    {
+      name: 'cs-resources',
+      skipHydration: true,
+      version: 1,
+      migrate: (stored) => {
+        const preferences = { ...(stored as Preferences & { animate?: boolean }) }
+        delete preferences.animate
+        return preferences
+      }
+    }
   )
 )

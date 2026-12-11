@@ -1,7 +1,6 @@
 'use client'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, TrendingUp } from 'lucide-react'
-import { usePreferences } from './store'
 import { animate } from 'motion/mini'
 import { SpotlightWave } from './spotlight-wave'
 import { Mark } from './mark'
@@ -32,8 +31,7 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
   const touch = useRef<{ x: number; y: number } | null>(null)
   const multiple = picks.length > 1
   const [visible, setVisible] = useState(true)
-  const previews = usePreferences((s) => s.animate)
-  const playing = previews && running && !hover && multiple && visible
+  const playing = running && !hover && multiple && visible
   const current = picks[index]
   const domain = new URL(current.url).hostname.replace(/^www\./, '').split('.')[0]
   useEffect(() => {
@@ -258,11 +256,10 @@ export default function Carousel({ picks }: { picks: Entry[] }) {
             className="rotate [.slide-controls_&_svg]:fill-[currentColor] [.slide-controls_&_svg]:size-[14px]
               @max-[680px]:[.slide-controls_&]:absolute @max-[680px]:[.slide-controls_&]:right-[12px]"
             type="button"
-            disabled={!previews}
-            aria-label={previews && running ? 'Pause slideshow' : 'Play slideshow'}
+            aria-label={running ? 'Pause slideshow' : 'Play slideshow'}
             onClick={() => setRunning(!running)}
           >
-            {previews && running ? <Pause /> : <Play />}
+            {running ? <Pause /> : <Play />}
           </button>
         </div>
       )}

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Check, Pause, Play } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { usePreferences } from './store'
 
 function Switch({
@@ -55,7 +55,7 @@ export function BrowsingSwitches({
   infinite: boolean
   setInfinite: (value: boolean) => void
 }) {
-  const { stacked, setStacked, animate, setAnimate } = usePreferences()
+  const { stacked, setStacked } = usePreferences()
   return (
     <div
       className="flex flex-wrap items-center gap-2 @max-[780px]:[&_.scroll-mode]:px-1.5 @max-[780px]:[&_.scroll-mode]:gap-1.5
@@ -63,18 +63,6 @@ export function BrowsingSwitches({
     >
       <Switch label="Infinite scroll" checked={infinite} onChange={setInfinite} />
       <Switch label="Stack by source" checked={stacked} onChange={setStacked} />
-      {stacked && (
-        <button
-          type="button"
-          className="size-9 rounded-full text-(--soft) bg-(--slate-2) border border-(--slate-6) motion-reduce:hidden hover:text-(--accent) [&_svg]:size-4"
-          aria-label="Animate previews"
-          aria-pressed={animate}
-          title={animate ? 'Pause previews' : 'Animate previews'}
-          onClick={() => setAnimate(!animate)}
-        >
-          {animate ? <Pause /> : <Play />}
-        </button>
-      )}
       {children}
     </div>
   )

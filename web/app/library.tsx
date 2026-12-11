@@ -165,30 +165,38 @@ function Sidebar({
               {s.name}
               <span>{s.count}</span>
             </SiteLink>
-            <details name={categoryGroup} open={active}>
+            <details
+              name={categoryGroup}
+              open={active}
+              className="[&::details-content]:grid [&::details-content]:grid-rows-[0fr] [&::details-content]:opacity-0
+                [&[open]::details-content]:grid-rows-[1fr] [&[open]::details-content]:opacity-100
+                motion-safe:[&::details-content]:[transition:grid-template-rows_220ms_cubic-bezier(0.2,0.7,0.3,1),opacity_160ms_ease,content-visibility_220ms_allow-discrete]"
+            >
               <summary aria-label={s.name + ' subcategories'}>
                 <ChevronRight aria-hidden="true" />
               </summary>
-              <ul>
-                {s.topics.map((topic) => {
-                  const path = base + '/' + topic.id
-                  const selected = active && c.topic === topic.id
-                  return (
-                    <li key={topic.id}>
-                      <SiteLink
-                        href={path}
-                        beforeNavigate={close}
-                        aria-current={
-                          selected ? (c.base === path ? 'page' : 'location') : undefined
-                        }
-                      >
-                        {topic.name}
-                        <span>{topic.count}</span>
-                      </SiteLink>
-                    </li>
-                  )
-                })}
-              </ul>
+              <div className="min-h-0 overflow-hidden">
+                <ul>
+                  {s.topics.map((topic) => {
+                    const path = base + '/' + topic.id
+                    const selected = active && c.topic === topic.id
+                    return (
+                      <li key={topic.id}>
+                        <SiteLink
+                          href={path}
+                          beforeNavigate={close}
+                          aria-current={
+                            selected ? (c.base === path ? 'page' : 'location') : undefined
+                          }
+                        >
+                          {topic.name}
+                          <span>{topic.count}</span>
+                        </SiteLink>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
             </details>
           </div>
         )
@@ -418,10 +426,9 @@ export function Shell({
           </div>
           <div className="actions flex items-center ml-auto whitespace-nowrap">
             <a
-              className="suggest-resource min-h-[40px] gap-[8px] p-[0_10px_0_5px] [border:1px_solid_var(--mint-7)] rounded-[9px]
-                [background:linear-gradient(180deg,var(--mint-4),var(--mint-3))] [box-shadow:inset_0_1px_0_#86ead416]
-                text-(--mint-12) text-[13px] font-[630] [&:hover]:border-(--mint-8) [&:hover]:[background:var(--mint-4)]
-                min-[951px]:gap-0 min-[951px]:px-[7px] max-700:pr-[8px] max-700:gap-[6px]"
+              className="suggest-resource min-h-[40px] gap-[8px] p-[0_11px_0_6px] rounded-[9px]
+                text-(--mint-12) text-[13px] font-[630] [&:hover_.suggest-icon]:bg-(--mint-10)
+                min-[951px]:gap-0 min-[951px]:px-[8px] max-700:pr-[9px] max-700:gap-[6px]"
               href={repo + '/issues/new?template=resource.yml'}
               aria-label="Suggest a resource"
             >

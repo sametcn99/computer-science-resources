@@ -214,7 +214,9 @@ async function archiveWindows() {
   await retry.click()
   const stack = p.locator('.virtual-results .source-stack[data-position="' + (run[0] + 1) + '"]')
   await stack.waitFor()
-  expect(await stack.locator('.stack-meta').textContent()).toContain(run[1] + ' resources')
+  const meta = await stack.locator('.stack-meta').textContent()
+  expect(meta).toContain(run[1] + ' resources')
+  expect(meta).not.toMatch(/\d+ of \d+/)
   expect(await stack.locator('.card').count()).toBe(0)
   await stack.locator('summary').press('Enter')
   await p.waitForFunction(
@@ -323,6 +325,14 @@ async function feedWindows() {
   await feed.waitFor()
   await p.evaluate(() => scrollTo(0, 0))
   const stack = feed.locator('.source-stack[data-position="1"]')
+  await stack.scrollIntoViewIfNeeded()
+  expect(await stack.locator('.stack-meta').textContent()).not.toMatch(/\d+ of \d+/)
+  expect(await stack.locator('.stack-dots > span').count()).toBe(2)
+  expect(await p.locator('[aria-label="Animate previews"]').count()).toBe(0)
+  await p.mouse.move(0, 0)
+  await p.emulateMedia({ reducedMotion: 'no-preference' })
+  await stack.locator('.stack-dots > span:nth-child(2)[data-active=true]').waitFor()
+  await p.emulateMedia({ reducedMotion: 'reduce' })
   await stack.locator('summary').press('Enter')
   const first = feed.locator('[data-post-url="https://example.org/post/0"]')
   await first.waitFor()
@@ -382,7 +392,20 @@ async function feedWindows() {
 try {
   const carousel = await page()
   await carousel.emulateMedia({ reducedMotion: 'no-preference' })
+  await carousel.addInitScript(() => {
+    const state = { animate: false, stacked: true, saved: ['https://sqlbolt.com/'] }
+    localStorage.setItem('cs-resources', JSON.stringify({ version: 0, state }))
+  })
   await carousel.goto('/')
+  await carousel.waitForFunction(
+    () => JSON.parse(localStorage.getItem('cs-resources')!).version === 1
+  )
+  const preferences = await carousel.evaluate(
+    () => JSON.parse(localStorage.getItem('cs-resources')!).state
+  )
+  expect(preferences).not.toHaveProperty('animate')
+  expect(preferences.saved).toEqual(['https://sqlbolt.com/'])
+  expect(await carousel.locator('[aria-label="Animate previews"]').count()).toBe(0)
   const active = carousel.locator('.slide-dots [aria-current]')
   const initial = await active.getAttribute('aria-label')
   await carousel.waitForFunction(

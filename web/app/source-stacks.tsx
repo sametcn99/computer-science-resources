@@ -28,10 +28,7 @@ function StackMeta({
         [.rss_.results[data-view=compact]_&_svg]:size-[14px]"
     >
       <Layers />
-      {count} {noun}{' '}
-      <span aria-hidden="true" className="text-xs [.rss_.results[data-view=compact]_&]:hidden">
-        · {active + 1} of {count}
-      </span>
+      {count} {noun}
       {count <= 5 && (
         <span
           className="stack-dots inline-flex items-center gap-[4px] [&>span]:rounded-[999px] [&>span]:[background:var(--slate-8)]
@@ -75,11 +72,9 @@ function StackPreview<T extends { url: string }>({
   noun: string
 }) {
   const element = useRef<HTMLSpanElement>(null)
-  const animate = usePreferences((state) => state.animate)
   const [index, setIndex] = useState(0)
   // biome-ignore lint/correctness/useExhaustiveDependencies: Each new preview gets a fresh playback clock.
   useEffect(() => {
-    if (!animate) return
     const preview = element.current!
     const summary = preview.closest('summary')!
     const details = summary.parentElement as HTMLDetailsElement
@@ -131,7 +126,7 @@ function StackPreview<T extends { url: string }>({
       document.removeEventListener('visibilitychange', refresh)
       motion.removeEventListener('change', refresh)
     }
-  }, [rows.length, index, animate])
+  }, [rows.length, index])
   const active = index % rows.length
   const row = rows[active]
   return (
