@@ -89,7 +89,6 @@ export default function About() {
             blogs by subject, catch up on new posts in the RSS reader and share a writer you think
             more people should know about.
           </p>
-          <p className="mt-4! text-(--soft)">— Samet</p>
           <div className="mt-6 flex flex-wrap gap-4">
             <a
               href="/resources/articles-research/personal-blogs"
