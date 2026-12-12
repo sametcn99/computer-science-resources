@@ -76,6 +76,7 @@ try {
     await $`${compose} exec -T telegram bun -e ${`
     import {Database} from 'bun:sqlite'
     const db = new Database('/data/telegram.sqlite',{readonly:true})
+    db.run('PRAGMA busy_timeout=3000')
     console.log(JSON.stringify({cursor:db.query('SELECT cursor FROM progress').get()?.cursor,
       receipt:db.query("SELECT message FROM queue WHERE url='https://example.org/new'").get()?.message}))
   `}`.json()
@@ -84,6 +85,7 @@ try {
   await $`${compose} exec -T worker bun -e ${`
     import {Database} from 'bun:sqlite'
     const db = new Database('/storage/csbuddy.sqlite')
+    db.run('PRAGMA busy_timeout=3000')
     const url = 'https://example.org/new'
     const payload = JSON.parse(db.query('SELECT payload FROM rss_events LIMIT 1').get().payload)
     db.run('INSERT INTO rss_events(url,payload,discovered) VALUES(?,?,?)',[url,JSON.stringify({...payload,url}),Date.now()])
