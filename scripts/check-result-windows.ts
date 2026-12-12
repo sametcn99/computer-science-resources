@@ -477,20 +477,36 @@ try {
   await carousel.close()
   const grouped = await page()
   const videos = '/resources/courses/video-courses'
-  await grouped.goto(videos + '/page/3')
+  await grouped.goto(videos)
   await grouped.locator('.results[aria-busy=false]').waitFor()
   expect(await grouped.locator('.results > li').count()).toBe(pageSize)
-  await grouped.getByLabel('Previous page').click()
+  await grouped.getByLabel('Next page').click()
   await grouped.waitForURL('**' + videos + '/page/2')
   await grouped.locator('.results[aria-busy=false]').waitFor()
-  expect(await grouped.locator('.results > li').count()).toBe(pageSize)
-  const stack = grouped.locator('.results > .source-stack').first()
-  const members = await stack.locator('.card').count()
-  expect(members).toBeGreaterThan(1)
+  const keys: [number, string][] = await (
+    await grouped.request.get(
+      '/collection-search.json?' + new URLSearchParams({ collection: videos, mode: 'keys' })
+    )
+  ).json()
+  const runs = sourceRuns(keys.map(([, url]) => url))
+  const positions = keys.length - runs.reduce((sum, [, n]) => sum + n - 1, 0)
+  const visible = Math.min(pageSize, positions - pageSize)
+  expect(await grouped.locator('.results > li').count()).toBe(visible)
+  const [start, members] = runs.find(([, length]) => length > pageSize)!
+  const stack = grouped.locator('.results > .source-stack').filter({
+    has: grouped.locator(
+      'summary[aria-label="' +
+        new URL(keys[start][1]).hostname.replace(/^www\./, '') +
+        ', ' +
+        members +
+        ' resources"]'
+    )
+  })
+  expect(await stack.locator('.card').count()).toBe(members)
   await stack.locator('summary').click()
   await stack.locator('details[open] .card').first().waitFor()
   expect(await grouped.locator('.results .card:visible, .results summary:visible').count()).toBe(
-    pageSize + members - 1
+    visible + members - 1
   )
   await grouped.getByRole('switch', { name: 'Stack by source' }).click()
   await grouped.locator('.results[aria-busy=false]').waitFor()

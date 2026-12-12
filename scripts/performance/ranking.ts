@@ -20,7 +20,7 @@ const db = new Database('web/.search/resources.sqlite', { readonly: true })
 try {
   const start = performance.now()
   const urls: string[] = JSON.parse(order)
-  const starts = sourceSlots(urls, pageSize)
+  const starts = sourceSlots(urls)
   const pageCount = Math.ceil(starts.length / pageSize)
   const setupMs = performance.now() - start
   const statement = db.query<{ payload: string }, [string]>(

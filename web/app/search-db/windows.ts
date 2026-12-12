@@ -23,10 +23,7 @@ export function indexedPage(
   const hit = !!index
   if (!index) {
     const keys = build()
-    const starts = sourceSlots(
-      keys.map(([, url]) => url),
-      pageSize
-    )
+    const starts = sourceSlots(keys.map(([, url]) => url))
     index = { keys, starts }
     if (cache.size >= 2) cache.delete(cache.keys().next().value!)
     cache.set(version, index)

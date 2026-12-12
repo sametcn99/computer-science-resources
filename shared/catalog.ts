@@ -46,10 +46,7 @@ function add(collection: Collection, equivalent?: string) {
   collection.picks = popularPicks(collection.rows, {}, global)
   if (!collection.topic) collection.picksByPrice = popularPicksByPrice(collection.rows, {}, global)
   const total = collection.rows.length
-  const starts = sourceSlots(
-    collection.rows.map((r) => r.url),
-    pageSize
-  )
+  const starts = sourceSlots(collection.rows.map((r) => r.url))
   const count = Math.max(1, Math.ceil(starts.length / pageSize))
   // A category with one topic exposes the same list at both legacy paths.
   const canonicalBase =

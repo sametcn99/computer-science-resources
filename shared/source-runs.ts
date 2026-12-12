@@ -19,18 +19,14 @@ export function sourceRuns(urls: string[]) {
   return runs
 }
 
-// Plan the complete ordered collection before slicing. A run that can fill a
-// whole page stays browsable as individual cards, even at either cut edge.
-export function sourceSlots(urls: string[], size: number) {
+// Only a host change starts a new position, regardless of run or page size.
+export function sourceSlots(urls: string[]) {
   const starts: number[] = []
-  for (let start = 0; start < urls.length; ) {
-    const host = sourceHost(urls[start])
-    let end = start + 1
-    while (end < urls.length && sourceHost(urls[end]) === host) end++
-    starts.push(start)
-    if (end - start >= size || (start === 0 && end === urls.length))
-      for (let i = start + 1; i < end; i++) starts.push(i)
-    start = end
+  let previous = ''
+  for (const [index, url] of urls.entries()) {
+    const host = sourceHost(url)
+    if (host !== previous) starts.push(index)
+    previous = host
   }
   return starts
 }
@@ -40,8 +36,7 @@ export function slotWindow(starts: number[], total: number, requested: number, s
   const offset = (page - 1) * size
   const start = starts[offset] ?? 0
   const end = starts[offset + size] ?? total
-  // Local indices let the renderer distinguish a short stack from the tail
-  // of a long run, without sending the entire collection to the client.
+  // Send only stack lengths and local row offsets for this window.
   const stacks: Record<number, number> = {}
   for (let i = offset; i < Math.min(offset + size, starts.length); i++) {
     const length = (starts[i + 1] ?? total) - starts[i]
@@ -51,7 +46,7 @@ export function slotWindow(starts: number[], total: number, requested: number, s
 }
 
 export function sourcePage(urls: string[], requested: number, size: number) {
-  return slotWindow(sourceSlots(urls, size), urls.length, requested, size)
+  return slotWindow(sourceSlots(urls), urls.length, requested, size)
 }
 
 // Count all members of the last visible group so the next cursor starts at a new source.

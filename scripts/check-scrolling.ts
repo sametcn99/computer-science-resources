@@ -106,7 +106,7 @@ try {
   await staticPage.goto('/resources')
   expect(await staticPage.locator('.results > li').count()).toBe(pageSize)
   expect(await staticPage.getByLabel('Next page').getAttribute('href')).toBe('/resources/page/2')
-  await staticPage.goto('/resources/courses/video-courses/page/2')
+  await staticPage.goto('/resources/courses/video-courses')
   expect(await staticPage.locator('.results > li').count()).toBe(pageSize)
   expect(await staticPage.locator('.results .card').count()).toBeGreaterThan(pageSize)
   await staticPage.close()

@@ -133,7 +133,7 @@ try {
   for (const path of [
     '/resources',
     '/resources/page/2',
-    '/resources/page/207',
+    pagePath('/', Math.ceil(last / 2)),
     pagePath('/', last),
     '/resources/articles-research/research-archives',
     sql,

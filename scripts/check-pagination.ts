@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
 import { all, legacyPages, pages } from '../web/app/catalog'
 import { pageSize, type Entry } from '../web/app/shared'
-import { sourceRuns } from '../shared/source-runs'
+import { sourcePage, sourceRuns } from '../shared/source-runs'
 import type { Post } from '../shared/rss/posts'
 
 const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
@@ -12,6 +12,23 @@ async function get(path: string, status = 200) {
 }
 const catalog = '/collection-search.json?'
 const feed = '/rss/search.json?'
+// Both a full page and a longer single-host collection must produce just one stack.
+for (const length of [2, pageSize - 1, pageSize, pageSize * 6]) {
+  const urls = Array.from({ length }, (_, i) => 'https://example.org/' + i)
+  expect(sourcePage(urls, 1, pageSize)).toEqual({
+    page: 1,
+    slots: 1,
+    start: 0,
+    end: length,
+    stacks: { 0: length }
+  })
+  const prefix = Array.from({ length: pageSize - 1 }, (_, i) => 'https://' + i + '.example.org/')
+  const mixed = [...prefix, ...urls, 'https://other.example.org/']
+  const first = sourcePage(mixed, 1, pageSize)
+  expect(first.stacks).toEqual({ [pageSize - 1]: length })
+  expect(first.end).toBe(mixed.length - 1)
+  expect(sourcePage(mixed, 2, pageSize).start).toBe(first.end)
+}
 // Verify every public collection, including topic, price and alias routes.
 const offsets = new Map<string, number>()
 for (const [path, { collection, page, window }] of pages) {
@@ -36,7 +53,7 @@ for (const [path, { collection, page }] of pages) {
   expect(data.total).toBe(collection.rows.length)
   expect(data.rows).toEqual(collection.rows.slice(offset, offset + pageSize))
 }
-// A page boundary can cut a long unstacked run, never a collapsed stack.
+// Every run stays together, including runs longer than a page.
 for (const scope of [
   '/resources/interactive/coding-exercises',
   '/resources/courses/video-courses'
@@ -48,7 +65,7 @@ for (const scope of [
     const runs = sourceRuns(urls)
     expect(await get(query + '&mode=runs')).toEqual(runs)
     if (sort === '0') expect(urls).toEqual(pages.get(scope)!.collection.rows.map(({ url }) => url))
-    const collapsed = new Map(runs.filter(([, n]) => n < pageSize && n < urls.length))
+    const collapsed = new Map(runs)
     const seen: string[] = []
     for (let page = 1; ; page++) {
       const data = await get(query + '&mode=stacked&page=' + page)
