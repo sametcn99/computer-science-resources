@@ -20,6 +20,7 @@ Keep this section if one or more prompts applies. Describe the checks and eviden
 - Catalog removal. Include the resource, removal reason, and affected topics. Check other listings for the same URL and say which ones should remain.
 - Bug fix or user interface. Include the reproduction steps and expected behavior after the fix. Add screenshots for visible changes and note relevant keyboard and narrow-viewport checks.
 - Search or performance. Report before and after results using the same query or workload. Include the environment, data size, and metric.
+- RSS quality. Link the report and name the publisher, affected JSON file and rule. Compare a reported post and a useful post to preserve before and after the change. State the effect on other listings sharing the feed. Include results from `bun run validate` and `bun run check:rss` and note any live verification still pending.
 - RSS, worker, API, or agent tools. Identify changed inputs, outputs, filters, or scheduling. Note how you verified compatibility and relevant failure or restart behavior.
 - Documentation. Name the affected guides and verify changed examples, commands, and links.
 -->

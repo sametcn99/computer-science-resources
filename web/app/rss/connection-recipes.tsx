@@ -1,3 +1,5 @@
+import type { Recipe } from '../../../data/rss-schemas'
+import recipeData from '../../../data/rss/recipes.json'
 import { useState } from 'react'
 import { preset as payloadPreset } from '../../../shared/payloads'
 import { telegramDefaults } from '../../../shared/telegram'
@@ -21,141 +23,26 @@ import {
 import { templateFor, initial, render, sampleFor, type Config } from '../../../shared/connections'
 import { connectionSelection, presets } from './filters'
 
-export const recipes = [
-  {
-    preset: 'technical-articles',
-    title: 'Telegram Tech Digest',
-    icon: Send,
-    description: 'Technical articles in your Telegram chat or channel every morning.',
-    schedule: 'Daily',
-    provider: 'Telegram' as const
-  },
-  {
-    preset: 'most-read-day',
-    title: 'Most Read Daily',
-    icon: TrendingUp,
-    description: 'The top 5 articles by CSBuddy opens in the last 24 hours.',
-    schedule: 'Daily',
-    limit: 5
-  },
-  {
-    preset: 'most-read-week',
-    title: 'Most Read Weekly',
-    icon: TrendingUp,
-    description: 'The top 10 articles by CSBuddy opens over the last 7 days.',
-    schedule: 'Weekly'
-  },
-  {
-    preset: 'most-read-day',
-    title: 'Telegram Most Read',
-    icon: Send,
-    description: 'Send the top 5 articles from the last 24 hours to Telegram every morning.',
-    schedule: 'Daily',
-    provider: 'Telegram' as const,
-    limit: 5
-  },
-  {
-    preset: 'most-read-week',
-    title: 'Slack Most Read in Engineering',
-    icon: Hash,
-    description: 'Share the top 10 engineering articles by opens over the last 7 days on Mondays.',
-    schedule: 'Weekly',
-    topics: ['Engineering Publications'],
-    provider: 'Slack' as const
-  },
-  {
-    preset: 'hacker-news-today',
-    title: 'Hacker News Daily',
-    icon: Newspaper,
-    description: 'Hacker News posts every morning.',
-    schedule: 'Daily'
-  },
-  {
-    preset: 'research',
-    title: 'AI Research Radar',
-    icon: BrainCircuit,
-    description: 'New AI and machine learning papers as they appear.',
-    schedule: 'Instant',
-    include: 'AI, machine learning, artificial intelligence, LLM, deep learning'
-  },
-  {
-    preset: 'engineering',
-    title: 'Engineering Weekly',
-    icon: Code2,
-    description: 'A Monday digest from engineering publications.',
-    schedule: 'Weekly'
-  },
-  {
-    preset: 'show-hn',
-    title: 'Show HN Projects',
-    icon: Rocket,
-    description: 'New project launches from Show HN.',
-    schedule: 'Instant'
-  },
-  {
-    preset: 'security',
-    title: 'Security Briefing',
-    icon: ShieldCheck,
-    description: 'Articles matching “security” every morning.',
-    schedule: 'Daily'
-  },
-  {
-    preset: 'show-hn',
-    title: 'Discord Project Watch',
-    icon: MessagesSquare,
-    description: 'Post Show HN launches to a Discord channel.',
-    schedule: 'Instant',
-    provider: 'Discord' as const
-  },
-  {
-    preset: 'engineering',
-    title: 'Slack Engineering Digest',
-    icon: Hash,
-    description: 'Share engineering articles with your team on Mondays.',
-    schedule: 'Weekly',
-    provider: 'Slack' as const
-  },
-  {
-    preset: 'research',
-    title: 'n8n Research Pipeline',
-    icon: Workflow,
-    description: 'Trigger a workflow for each new research paper.',
-    schedule: 'Instant',
-    provider: 'n8n' as const
-  },
-  {
-    preset: 'technical-articles',
-    title: 'Make Article Roundup',
-    icon: Blocks,
-    description: 'Send an hourly batch to a Make scenario.',
-    schedule: 'Hourly',
-    provider: 'Make' as const
-  },
-  {
-    preset: 'hacker-news-today',
-    title: 'Zapier Hacker News',
-    icon: Zap,
-    description: 'Trigger a Zap for each Hacker News post.',
-    schedule: 'Instant',
-    provider: 'Zapier' as const
-  },
-  {
-    preset: 'security',
-    title: 'Gotify Security Alerts',
-    icon: Bell,
-    description: 'Push new security articles to your Gotify server.',
-    schedule: 'Instant',
-    provider: 'Gotify' as const
-  },
-  {
-    preset: 'machine-learning',
-    title: 'ntfy Machine Learning',
-    icon: Radio,
-    description: 'Publish a daily machine learning digest to your topic.',
-    schedule: 'Daily',
-    provider: 'ntfy' as const
-  }
-]
+const icons = {
+  Bell,
+  Blocks,
+  Hash,
+  MessagesSquare,
+  Radio,
+  Workflow,
+  Zap,
+  BrainCircuit,
+  Code2,
+  Newspaper,
+  Rocket,
+  Send,
+  TrendingUp,
+  ShieldCheck
+}
+export const recipes = (recipeData.recipes as Recipe[]).map((recipe) => ({
+  ...recipe,
+  icon: icons[recipe.icon]
+}))
 export function recipeConfig({
   preset,
   title,

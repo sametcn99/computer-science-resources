@@ -15,8 +15,10 @@ function fixture() {
   source.run(
     'CREATE TABLE rss_events(sequence INTEGER PRIMARY KEY AUTOINCREMENT,url TEXT,payload TEXT)'
   )
-  const add = (url: string, payload = JSON.stringify({ ...sample, url })) =>
-    source.run('INSERT INTO rss_events(url,payload) VALUES(?,?)', [url, payload])
+  const add = (
+    url: string,
+    payload = JSON.stringify({ ...sample, url, source: { ...sample.source, url } })
+  ) => source.run('INSERT INTO rss_events(url,payload) VALUES(?,?)', [url, payload])
   add('https://example.org/archive')
   const queue = store(':memory:', settings.channel, () => Date.parse(sample.published!))
   queue.ingest(source)
@@ -102,6 +104,9 @@ test('skip archive, deliver in order, survive restarts and deduplicate by URL', 
     queue = open()
     const sent: string[] = []
     const deliver = delivery(settings, queue, {
+      publishStack: async () => {
+        throw Error('Unexpected stack')
+      },
       check: async () => -12,
       send: async (_, body) => {
         sent.push(body.entities.find((entity) => entity.type === 'text_link')!.url)
@@ -137,6 +142,9 @@ test('quarantine malformed events, persist rate limits, pause on missing access 
   queue.ingest(source)
   let code = 429
   const deliver = delivery(settings, queue, {
+    publishStack: async () => {
+      throw Error('Unexpected stack')
+    },
     check: async () => -123,
     send: async () => {
       if (code) throw new TelegramError(code, 60)
@@ -167,6 +175,9 @@ test('rejected credentials disable delivery without dropping or delaying the que
       queue.ingest(source)
       const pending = queue.next()
       const deliver = delivery(settings, queue, {
+        publishStack: async () => {
+          throw Error('Unexpected stack')
+        },
         check: async () => {
           if (rejectedAt === 'check') throw new TelegramError(code)
           return -123

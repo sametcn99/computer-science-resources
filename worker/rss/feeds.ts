@@ -1,13 +1,11 @@
+import { rules } from './rules'
+import { cleanSummary, differentLanguage, eligible, inSection, revisionTarget } from './quality'
+import { sectionLinks, datedPosts } from './indexes'
+import type { Post } from '../../shared/rss/posts'
 import { signed } from '../../shared/rss/links'
 import { Parser } from 'htmlparser2'
 import { SaxesParser } from 'saxes'
 import { domain, download, HttpError, maxUrlLength, type Validators } from '../download'
-
-// Every English Wikibooks page advertises the same unrelated site-wide edit log.
-export function isWikiEditLog(href: string) {
-  if (!href.startsWith('https://en.wikibooks.org/w/index.php?')) return false
-  return new URL(href).searchParams.get('title') === 'Special:RecentChanges'
-}
 
 export function safeUrl(value: string | undefined, base?: URL) {
   if (!value || value.length > maxUrlLength || !value.trim()) return
@@ -54,7 +52,7 @@ export function scanPage(html: string, page: URL, header = '') {
     if (!link || domain(link) !== pageDomain || /\bcomments?\b/i.test(link.pathname + link.search))
       return
     link.hash = ''
-    if (link.href === page.href || isWikiEditLog(link.href)) return
+    if (link.href === page.href || rules.blocked(link.href)) return
     if (alternate && typed) advertised.add(link.href)
     else if (
       typed ||
@@ -134,15 +132,13 @@ function plain(value: string | undefined, limit: number) {
   return text.replace(/\s+/g, ' ').trim().slice(0, limit)
 }
 
-export type FeedPosts = {
-  publisherUrl?: string
-  title: string
-  url: string
-  summary: string
-  published: string | null
-}[]
+export type FeedPosts = Omit<Post, 'source'>[]
 
-export function parseFeed(xml: string, base: URL): FeedPosts {
+export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPosts {
+  const elements = rules.summaries.get(base.hostname)?.literalElements
+  const literal = elements && new RegExp('<(?=(?:' + elements.join('|') + ')>)', 'gi')
+  let categories: string[] = []
+  let usable = false
   const parser = new SaxesParser()
   const stack: { name: string; url: URL }[] = []
   const posts = new Map<string, FeedPosts[number]>()
@@ -170,8 +166,11 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
         (name === 'item' && ['channel', 'rdf:rdf'].includes(parent?.name ?? '')))
     ) {
       if (++entries > 2048) throw Error('Too many feed entries')
+      categories = []
       item = {}
       depth = stack.length
+    } else if (item && stack.length === depth + 1 && name === 'category') {
+      item.category = attributes.term
     } else if (
       item &&
       stack.length === depth + 1 &&
@@ -190,6 +189,9 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
         'title',
         'link',
         'description',
+        'abstract',
+        'comments',
+        'category',
         'summary',
         'pubdate',
         'published',
@@ -204,16 +206,33 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
   parser.on('cdata', add)
   parser.on('closetag', () => {
     const node = stack.pop()
-    if (!node || !item || stack.length !== depth - 1) return
-    const title = plain(item.title, 300)
+    if (!node || !item) return
+    if (
+      stack.length === depth &&
+      node.name === 'category' &&
+      item.category &&
+      categories.length < 64
+    )
+      categories.push(item.category.trim().slice(0, 128))
+    if (stack.length !== depth - 1) return
+    const title = plain(literal ? item.title?.replace(literal, '&lt;') : item.title, 300)
     const url = articleUrl(
       item.link || (/^https?:\/\//i.test(item.guid ?? '') ? item.guid : ''),
       node.url
     )
     const date = Date.parse(item.pubdate || item.published || item.updated || item['dc:date'] || '')
-    const summary = plain(item.summary || item.description, 240)
+    const description = item.summary || item.abstract || item.description
+    const comments = item.comments
     item = undefined
     if (!title || !url || url.href === base.href || date > Date.now()) return
+    usable = true
+    if (
+      !eligible(url, title) ||
+      (url.hostname === base.hostname && !inSection(url, title, categories))
+    )
+      return
+    if (section && !section.has(url.href)) return
+    revisionTarget(url)
     // Preserve publisher campaign parameters for outbound navigation while
     // keeping the existing canonical deduplication and saved-state key.
     const publisher = new URL(url)
@@ -226,16 +245,20 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
     const published = Number.isFinite(date) ? new Date(date).toISOString() : null
     if (url.href.length > maxUrlLength) return
     const publisherUrl = publisher.href
-    posts.set(url.href, {
+    const record: FeedPosts[number] = {
       title,
       url: url.href,
       published,
-      summary,
+      summary: plain(description, 8192),
       ...(publisherUrl !== url.href ? { publisherUrl } : {})
-    })
+    }
+    cleanSummary(record, base.hostname, comments)
+    if (differentLanguage(base.hostname, record)) return
+    const previous = posts.get(record.url)
+    if (!previous || (previous.published ?? '') < (published ?? '')) posts.set(record.url, record)
   })
   parser.write(xml).close()
-  if (!posts.size) throw Error('No usable entries')
+  if (!usable) throw Error('No usable entries')
   return [...posts.values()]
     .sort((a, b) => (b.published ?? '').localeCompare(a.published ?? ''))
     .slice(0, 20)
@@ -249,10 +272,18 @@ export async function fetchFeed(href: string, previous?: Validators, signal?: Ab
     signal,
     previous
   )
-  return {
-    validators,
-    posts: unchanged ? undefined : parseFeed(new TextDecoder().decode(bytes), url)
+  if (rules.blocked(url.href)) throw Error('Excluded feed')
+  if (unchanged) return { validators, posts: undefined }
+  const body = new TextDecoder().decode(bytes)
+  const adapter = rules.adapters.get(href)
+  if (adapter?.datedIndex) return { validators, posts: datedPosts(body, href, adapter.datedIndex) }
+  const section = adapter?.sectionIndex
+  let allowed: Set<string> | undefined
+  if (section) {
+    const page = await download(new URL(section.url), 'discovery', 3, signal)
+    allowed = sectionLinks(new TextDecoder().decode(page.bytes), section)
   }
+  return { validators, posts: parseFeed(body, url, allowed) }
 }
 
 type DiscoveryOptions = {
@@ -286,6 +317,7 @@ export async function discoverFeed(
   const page = new URL(href)
   page.protocol = 'https:'
   page.hash = ''
+  if (rules.blocked(page.href)) return
   const deadline = AbortSignal.timeout(12000)
   const signal = () => AbortSignal.any([deadline, AbortSignal.timeout(5500)])
   const visited = new Set([page.href])
@@ -294,7 +326,7 @@ export async function discoverFeed(
 
   async function tryLinks(links: string[]) {
     for (const link of links) {
-      if (visited.has(link) || isWikiEditLog(link)) continue
+      if (visited.has(link) || rules.blocked(link)) continue
       visited.add(link)
       const known = options.known?.(link)
       if (known === 'ready') return { link }
@@ -328,6 +360,7 @@ export async function discoverFeed(
 
   async function inspect(target: URL) {
     const { url, bytes, validators, linkHeader } = await download(target, 'discovery', 3, signal())
+    if (rules.blocked(url.href)) return { url, found: undefined, archive: undefined }
     visited.add(url.href)
     const content = new TextDecoder().decode(bytes)
     if (/<(?:rss|feed|rdf:rdf)\b/i.test(content.slice(0, 1024))) {

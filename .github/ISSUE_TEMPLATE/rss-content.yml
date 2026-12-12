@@ -1,0 +1,50 @@
+name: Report unwanted or incorrectly filtered RSS posts
+description: Flag off-topic posts, promotions, language mismatches, suspected spam or overly broad filters.
+title: '[RSS content] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report one pattern per issue. A single example is welcome. For a wrong publisher or an entire feed, [report the source](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml).
+        Share public examples only. Omit tokens, personal feeds and webhook URLs. [Report harmful links privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new) without posting the destination here.
+  - type: input
+    id: source
+    attributes:
+      label: Publisher or source page
+      description: Use the name shown in the reader or the public page where the article belongs.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Which pattern did you notice?
+      options:
+        - Unrelated subject or section
+        - Coupons, advertising or sales copy
+        - Non-English content
+        - Repeated solicitations or suspected spam
+        - Activity logs, account notices or other automated messages
+        - A useful article appears to be filtered out
+        - Other content quality issue
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Which posts illustrate the problem?
+      description: Give public article links or titles and dates. Mention the section, language or recurring pattern you observed. Avoid copying full articles.
+      placeholder: Two posts under /deals/ list only coupon codes. I saw both in the engineering feed this week.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Which posts should the reader include or exclude, and why?
+      placeholder: Skip the coupon listings. Keep technical articles about implementing a discount engine.
+    validations:
+      required: true
+  - type: input
+    id: keep
+    attributes:
+      label: A useful post from the same source to keep (optional)
+      description: A public link or title helps us test that the filter stays narrow.

@@ -54,13 +54,6 @@
             "maxLength": 800,
             "pattern": "\\S"
           },
-          "feedUrl": {
-            "type": "string",
-            "description": "Verified HTTPS RSS or Atom endpoint for this resource",
-            "format": "uri",
-            "pattern": "^https://",
-            "maxLength": 4096
-          },
           "description": {
             "type": "string",
             "description": "Brief description of the resource",

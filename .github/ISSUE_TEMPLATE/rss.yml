@@ -1,32 +1,49 @@
-name: Report an RSS feed issue
-description: Report missing, outdated or duplicate posts from an RSS or Atom source.
+name: Report a missing or stale RSS feed
+description: A listed publisher has no feed in CSBuddy, updates have stopped or recent articles are missing.
 title: '[RSS] '
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Check **All** in the [public reader](https://csbuddy.dev/rss) with filters cleared. CSBuddy keeps up to 20 dated posts per feed from the last 30 days.
+        For other reports, choose [source or publisher](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml), [content filtering](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-content.yml) or [article details and duplicates](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-metadata.yml).
+        Share public URLs only. Omit private feeds, tokens and webhook URLs. [Report harmful destinations privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
   - type: input
     id: publisher
     attributes:
-      label: Publisher name or feed URL
-      placeholder: https://example.org/engineering/feed.xml
+      label: Publisher name or catalog page
+      placeholder: https://example.org/engineering/
     validations:
       required: true
   - type: dropdown
     id: problem
     attributes:
-      label: What is wrong with the feed?
+      label: What is missing?
       options:
-        - The feed is missing for a listed source
-        - Recent posts are missing
-        - Posts are duplicated
-        - Posts appear under the wrong publisher
-        - Post dates or links are incorrect
-        - Other
+        - No feed appears for a listed source
+        - An existing feed stopped updating
+        - Some recent posts are missing
+        - The public reader has stopped updating across sources
     validations:
       required: true
+  - type: input
+    id: feed
+    attributes:
+      label: Public RSS or Atom URL (if known)
+      placeholder: https://example.org/engineering/feed.xml
   - type: textarea
     id: examples
     attributes:
-      label: What did you find?
-      description: Include a public post URL and its publication date if you have them.
+      label: What did you expect to see, and what appeared instead?
+      description: Include a recent public article URL or title and publication date if available. Mention the last visible post and any filters you tried.
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: When did you check the reader?
+      description: An approximate date and time with timezone helps us compare refreshes.
+      placeholder: '12 December, around 16:00 UTC'
     validations:
       required: true

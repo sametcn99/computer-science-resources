@@ -1,11 +1,20 @@
 import { Database } from 'bun:sqlite'
 
+import type { Active, Stack } from './stack'
+
 type Event = { sequence: number; url: string; payload: string }
-export type Pending = { id: number; payload: string; attempts: number }
+export type Pending = {
+  id: number
+  payload: string
+  attempts: number
+  expires: number
+  solo: number
+}
 
 export function store(path: string, channel: string, clock = Date.now) {
   const db = new Database(path, { create: true, strict: true })
   db.run(`PRAGMA busy_timeout=3000;PRAGMA secure_delete=ON;
+    CREATE TABLE IF NOT EXISTS channel_stack(channel TEXT PRIMARY KEY,message INTEGER,body TEXT,expires INTEGER);
     CREATE TABLE IF NOT EXISTS progress(channel TEXT PRIMARY KEY, cursor INTEGER, chat INTEGER, resume INTEGER DEFAULT 0);
     CREATE TABLE IF NOT EXISTS queue(id INTEGER PRIMARY KEY, channel TEXT, url TEXT, payload TEXT,
       attempts INTEGER DEFAULT 0, message INTEGER, failed INTEGER, UNIQUE(channel,url));
@@ -19,9 +28,36 @@ export function store(path: string, channel: string, clock = Date.now) {
         "UPDATE queue SET expires=coalesce(json_extract(payload,'$.expiresAt'),cast(unixepoch(json_extract(payload,'$.published'),'subsec')*1000 as integer)+2592000000,0) WHERE json_valid(payload)"
       )
     }
+    if (!db.query("SELECT 1 FROM pragma_table_info('queue') WHERE name='solo'").get())
+      db.run('ALTER TABLE queue ADD COLUMN solo INTEGER DEFAULT 0')
     db.run('CREATE INDEX IF NOT EXISTS queue_expiry ON queue(expires)')
   }).immediate()
-  const purge = () => db.run('DELETE FROM queue WHERE expires<=? OR expires IS NULL', [clock()])
+  const purge = () => {
+    const now = clock()
+    db.run('DELETE FROM queue WHERE expires<=? OR expires IS NULL', [now])
+    db.run('DELETE FROM channel_stack WHERE expires<=?', [now])
+  }
+  const closeStack = () => db.run('DELETE FROM channel_stack WHERE channel=?', [channel])
+  const pending = (limit: number) => {
+    purge()
+    return db
+      .query<Pending, [string, number]>(
+        'SELECT id,payload,attempts,expires,solo FROM queue WHERE channel=? AND payload IS NOT NULL ORDER BY id LIMIT ?'
+      )
+      .all(channel, limit)
+  }
+  const finish = (id: number, message: number | null) => {
+    db.run('UPDATE queue SET payload=NULL,message=?,failed=? WHERE channel=? AND id=?', [
+      message,
+      Number(message === null),
+      channel,
+      id
+    ])
+  }
+  const delay = (until: number, id?: number) => {
+    db.run('UPDATE progress SET resume=? WHERE channel=?', [until, channel])
+    if (id) db.run('UPDATE queue SET attempts=attempts+1 WHERE id=? AND channel=?', [id, channel])
+  }
   purge()
   db.run('INSERT OR IGNORE INTO progress(channel) VALUES(?)', [channel])
   const progress = () =>
@@ -78,24 +114,38 @@ export function store(path: string, channel: string, clock = Date.now) {
         console.warn('RSS sequence gap, events may have expired')
       save(events, events.at(-1)?.sequence ?? latest)
     },
-    next() {
-      purge()
-      return db
-        .query<Pending, [string]>(
-          'SELECT id,payload,attempts FROM queue WHERE channel=? AND payload IS NOT NULL ORDER BY id LIMIT 1'
+    next: () => pending(1)[0] ?? null,
+    pending,
+    finish,
+    delay,
+    closeStack,
+    active(): Active | undefined {
+      const row = db
+        .query<{ message: number; body: string }, [string, number]>(
+          'SELECT message,body FROM channel_stack WHERE channel=? AND expires>?'
         )
-        .get(channel)
+        .get(channel, clock())
+      if (row) return { id: row.message, stack: JSON.parse(row.body) }
     },
-    finish(id: number, message: number | null) {
-      db.run('UPDATE queue SET payload=NULL,message=?,failed=? WHERE id=?', [
-        message,
-        Number(message === null),
-        id
-      ])
-    },
-    delay(until: number, id?: number) {
-      db.run('UPDATE progress SET resume=? WHERE channel=?', [until, channel])
-      if (id) db.run('UPDATE queue SET attempts=attempts+1 WHERE id=?', [id])
-    }
+    acknowledge: db.transaction(
+      (rows: Pending[], message: number, stack: Stack | undefined, until: number) => {
+        for (const row of rows) finish(row.id, message)
+        closeStack()
+        if (stack)
+          db.run('INSERT INTO channel_stack(channel,message,body,expires) VALUES(?,?,?,?)', [
+            channel,
+            message,
+            JSON.stringify(stack),
+            stack.expires
+          ])
+        delay(until)
+      }
+    ),
+    retrySeparate: db.transaction((until: number, soloId?: number) => {
+      closeStack()
+      if (soloId)
+        db.run('UPDATE queue SET solo=1,attempts=0 WHERE channel=? AND id=?', [channel, soloId])
+      delay(until)
+    })
   }
 }

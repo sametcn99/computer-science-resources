@@ -1,0 +1,13 @@
+# Repository scripts
+
+Run the commands defined in [package.json](../package.json) from the repository root. Choose checks according to the data or service involved.
+
+| Task | Command | Setup |
+| --- | --- | --- |
+| Validate editorial data, RSS settings and generated schemas | `bun run validate` | Local [catalog](../data/README.md) |
+| Regenerate RSS editor schemas | `bun run schemas:rss` | [RSS format definitions](../data/rss/README.md) |
+| Check feed processing and storage | `bun run check:rss` | [Worker checks](../worker/tests/README.md) |
+| Check public routes and API reference | `bun run check:api` | Running site with `SITE_URL` set to its origin |
+| Test the container stack | `bun run check:compose` | Docker with Compose and the [smoke fixtures](smoke/README.md) |
+
+For repeatable measurements, see [performance scripts](performance/README.md). For operations that modify catalog files or runtime data, review the [maintenance guide](../docs/maintenance.md) and the relevant script before running it.

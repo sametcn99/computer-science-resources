@@ -34,8 +34,8 @@ Apply these filters before recommending anything.
 Search by name, distinctive title words, hostname, original URL and final URL. For example, substitute the real values in these read-only checks.
 
 ```sh
-rg -inF -- 'publisher.example' data/resources data/paused.json shared/resource-moves.json
-rg -inF -- 'Course title' data/resources data/paused.json shared/resource-moves.json
+rg -inF -- 'publisher.example' data/resources data/paused.json data/resource-moves.json
+rg -inF -- 'Course title' data/resources data/paused.json data/resource-moves.json
 ```
 
 Also search the [public archive](https://csbuddy.dev/), repository issues and open pull requests by name and URL. Report any checks that were unavailable. Compare candidates within the batch too. Inspect alternate domains, trailing slashes, redirects, language routes and mirrors for the same activity. Different courses on one host can be distinct.
@@ -48,7 +48,7 @@ Draft complete entries using the [batch format](../../../docs/maintenance.md#imp
 
 - Supply `name`, `url`, `addedAt`, `description`, `summary` and `price`. Include the UTC addition time (`date -u +%FT%TZ`) in the preview. Write an original English description of 10–200 characters naming the activity and subject. Write a distinct English summary of 100–800 characters explaining the content, how learners use it and who benefits. Include a verified example. Avoid promotional claims.
 - When the resource supports a specific hands-on task, include an optional English `exercise` (10–800 characters) in the preview and the approved resource. Keep the exercise identical across repeated URLs, including when omitted.
-- Only add `searchTitle` for ambiguous names (1–80 characters). Omit `feedUrl` unless a public HTTPS RSS or Atom feed belongs to the publication and contains dated posts. Keep the readable page in `url`. Repeated exact URLs need identical summaries and consistent explicit feeds.
+- Only add `searchTitle` for ambiguous names (1–80 characters). Keep the readable page in `url`. Only pin a verified public HTTPS feed with dated posts in `data/rss/sources.json` under `pins`. Repeated exact URLs need identical summaries and share one pin. See `data/rss/README.md` for publisher rules.
 - Reuse the repository's Bun checks. Inspect `scripts/merge_resources.ts` and `scripts/catalog-validation.ts` for the import logic, `validateFile` and `validateSummaries`. Run the following preview for existing topics before presenting the list.
 
 ```sh

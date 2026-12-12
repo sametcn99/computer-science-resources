@@ -84,7 +84,21 @@ const runtimeV7 = `
     path TEXT PRIMARY KEY, content_hash TEXT NOT NULL, updated_at INTEGER
   ) WITHOUT ROWID;
 `
-const migrations = [runtimeV1, runtimeV2, runtimeV3, runtimeV4, runtimeV5, runtimeV6, runtimeV7]
+const runtimeV8 = `
+  CREATE TABLE IF NOT EXISTS rss_parser_rules(
+    feed TEXT PRIMARY KEY REFERENCES feeds(url) ON DELETE CASCADE, digest TEXT NOT NULL
+  ) WITHOUT ROWID;
+`
+const migrations = [
+  runtimeV1,
+  runtimeV2,
+  runtimeV3,
+  runtimeV4,
+  runtimeV5,
+  runtimeV6,
+  runtimeV7,
+  runtimeV8
+]
 
 function migrate(db: Database) {
   // Take the writer lock before reading the version, including on concurrent first boot.

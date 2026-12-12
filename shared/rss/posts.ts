@@ -1,6 +1,8 @@
 export type Source = { name: string; url: string; topic: string }
 export type Post = {
   publisherUrl?: string
+  discussion?: { id: number; url: string; label: string; points?: number; comments?: number }
+  tag?: string
   articleId?: string
   expiresAt?: number
   opens?: number

@@ -22,6 +22,7 @@ import { Connections } from './connections'
 import { Shell } from '../library'
 import { AgentCard } from '../agent-card'
 import { BrowsingSwitches } from '../browsing-switches'
+import { PostContext } from './post-context'
 import { FeedResults } from './feed-results'
 import { report } from './events'
 import { ArticleDetails, Share } from './article-actions'
@@ -579,8 +580,8 @@ export default function Reader({
                       [&_strong]:block [&_strong]:text-[13px] [&_strong]:font-[550] [&_strong]:truncate
                       [&_time]:block [&_time]:mt-px [&_time]:text-[12px] [&_time]:text-(--soft)
                       [.results:not(.grid-view)_&]:[grid-area:source] [.results:not(.grid-view)_&>div]:flex
-                      [.results:not(.grid-view)_&>div]:items-baseline [.results:not(.grid-view)_&>div]:gap-x-[8px]
-                      [.results:not(.grid-view)_&_time]:m-0 max-700:[.results[data-view=list]_&>div]:flex-wrap
+                      [.results:not(.grid-view)_&>div]:items-baseline [.results[data-view=list]_&>div]:flex-wrap [.results:not(.grid-view)_&>div]:gap-x-[8px]
+                      [.results:not(.grid-view)_&_time]:m-0
                       [.results:not(.grid-view)_&_:is(.brand,.initial)]:text-[13px]
                       [.results:not(.grid-view)_&_:is(.brand,.initial)]:rounded-[5px]
                       [.results:not(.grid-view)_&_:is(.brand,.initial)]:size-[22px]
@@ -622,6 +623,11 @@ export default function Reader({
                             {publishedAt}
                           </span>
                         </>
+                      )}
+                      {view !== 'compact' && (post.discussion || post.tag) && (
+                        <span className="block text-[12px] text-(--soft)">
+                          <PostContext post={post} />
+                        </span>
                       )}
                     </div>
                     {active && view !== 'compact' && <ArticleDetails post={post} />}

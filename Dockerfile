@@ -16,6 +16,7 @@ RUN bun worker/catalog.ts --legacy-dates && \
 
 FROM oven/bun:1.4.5-slim AS worker
 WORKDIR /app
+COPY --from=worker-build /app/data/rss ./data/rss
 COPY --from=worker-build /app/sites.input /app/revisions.input /app/ranking.input /app/worker.js ./
 COPY --from=worker-build /app/node_modules/sharp ./node_modules/sharp
 COPY --from=worker-build /app/node_modules/@img ./node_modules/@img

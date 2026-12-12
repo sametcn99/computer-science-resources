@@ -1,0 +1,20 @@
+# Editorial catalog
+
+[catalog.ts](catalog.ts) reads versioned categories, topics and resources from [resources/](resources/). The [worker](../worker/README.md) stores fetched articles, previews and rankings separately in SQLite.
+
+Follow the [editorial workflow](../docs/editorial-workflow.md) to review a candidate, edit a listing, maintain its links and check the resulting RSS behavior.
+
+## Configure sources
+
+- [RSS quality reports](../docs/rss-quality.md) explain how to choose an issue form and verify an editorial change.
+- [RSS settings](rss/README.md) control feed selection, publisher names, filters, article cleanup, reader views and Connections recipes.
+- [Resource moves](resource-moves.json) keep detail redirects, saved links and announcement history consistent.
+- [Catalog settings](catalog-settings/) control [editorial priority](catalog-settings/editorial-priority.json), the preferred publication category, shared ranking hosts, brand names, preview rules, video platforms, study guides and learning formats. Rebuild the affected web or worker image after editing these files.
+
+## Edit a resource
+
+1. Find the category’s `category.json` and the relevant file under `topics/`. For example, see [Interactive](resources/interactive/category.json) and [Coding Exercises](resources/interactive/topics/coding-exercises.json).
+2. Follow the [contribution rules](../CONTRIBUTING.md), including the English-language and video requirements. Check the [topic schema](schemas/topic.json) for resource fields and [pricing.json](pricing.json) for price labels.
+3. Run `bun run validate` from the repository root, then `bun run build:catalog` to regenerate the web catalog.
+
+For new categories, see the [category schema](schemas/category.json). Check [paused.json](paused.json) for the original topic and removal reason before restoring an entry.

@@ -2,6 +2,8 @@
 
 For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This guide covers changes to the application, catalog structure and generated data. See the [architecture guide](architecture.md) for system boundaries, data ownership and request flows.
 
+For a walkthrough of catalog and RSS decisions, see the [editorial workflow](editorial-workflow.md). It includes a [verification checklist](editorial-workflow.md#verify-and-review) and [recovery steps](editorial-workflow.md#recover-from-a-bad-change).
+
 ## From a topic file to a page
 
 1. [The catalog reader](../data/catalog.ts) discovers each category folder and its topic files. `bun run validate` checks the [schemas](../data/schemas), folder names, addition dates and summaries across topics.
@@ -29,7 +31,7 @@ Place video material in a topic whose filename begins with `video-` under the re
 
 A plain HTTPS root URL uses the hostname as its slug. Other URLs include a digest to distinguish paths, queries and fragments. Renaming a resource keeps its detail path stable. Changing its original URL can invalidate saved links and the old detail path.
 
-A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../web/app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. Verified replacements use [permanent redirects](../shared/resource-moves.json). When every resource has the same price, the entire price series points to the corresponding unfiltered pages. Empty public price routes return 404. Empty searches and personal lists remain usable. The old `/saved` URL redirects to the local filter on the canonical home page. The site checks also cover legacy paths.
+A category with a single topic uses the category as the canonical URL for the unfiltered topic listing. The [sitemap](../web/app/sitemap.ts) includes canonical, nonempty public collections and canonical detail pages. Verified replacements use [permanent redirects](../data/resource-moves.json). When every resource has the same price, the entire price series points to the corresponding unfiltered pages. Empty public price routes return 404. Empty searches and personal lists remain usable. The old `/saved` URL redirects to the local filter on the canonical home page. The site checks also cover legacy paths.
 
 Page titles and descriptions, Open Graph tags, Twitter cards and structured data share the [SEO helpers](../web/app/seo.ts). Price filters and subsequent pages use examples from the current result set. The optional `searchTitle` on a category, topic or resource gives editors control over ambiguous names. Topic descriptions appear above the results and in page metadata. Category pages interleave topics so their first results cover more than one subject.
 
@@ -297,13 +299,17 @@ With `bun run dev:connections` running on port 3010 and Playwright Chromium inst
 
 ## RSS reader
 
+For missing updates, source mismatches, filtering problems or duplicate articles, start with the [RSS quality forms and editorial review](rss-quality.md). Compare public examples before changing a rule. Check the source again after a successful refresh and record whether useful articles were preserved.
+
 On the first run with schema version 5, the RSS worker records the full active inventory in `resource_history` without announcing it. This includes `--init`. Deploy this baseline before adding resources you want announced. Preserve the storage volume. Replacing it starts a fresh baseline. Rebuild and restart the worker and web app together with the same `NEXT_PUBLIC_SITE_URL`.
 
 On subsequent starts, new URLs with an `addedAt` after the initial import and within the 30-day retention window generate one **New resource** post each. Keep the original date when restoring an old entry. Editing an existing date updates `resource_dates` and the seven-day **NEW** badge without creating another announcement. Inspect `SELECT count(*), count(announced_at) FROM resource_history` for all seen and announced URLs.
 
 Use the repository skill `$audit-live-rss` to review the live public reader for spam, advertising, off-topic posts and source mismatches. Run `bun .agents/skills/audit-live-rss/scripts/collect.ts` to capture the public export in a new directory under `.cache/`. The skill reviews candidates and unflagged posts, traces publishers to the catalog and reports evidence without changing feeds.
 
-The worker image includes site URLs, names, topics and any explicit `feedUrl` values from the resource files. All categories participate. Rebuild and restart the worker after editing the catalog. On startup it reconciles the existing `csbuddy.sqlite` volume, schedules new pinned feeds immediately and preserves unchanged refresh schedules. Changing a pin replaces the previous mapping. Removing one queues automatic discovery again. The worker stores discovered mappings in SQLite. To verify a publisher after refresh, filter `/rss/search.json` by its resource URL, for example [OpenAI News](https://csbuddy.dev/rss/search.json?source=https%3A%2F%2Fopenai.com%2Fnews%2F). Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
+The worker image contains a compiled site inventory and a separate copy of [RSS settings](../data/rss/README.md). Run `bun run validate` to check the six JSON files against [their schemas](../data/schemas/rss/) and catalog references. A running worker reads the four ingestion files between polling batches. Mount the directory read-only to edit them live in Docker, or redeploy the updated image. Rebuild the web app for reader views and Connections recipes. All categories participate. Rebuild and restart the worker after editing the catalog. On startup it reconciles the existing `csbuddy.sqlite` volume, schedules new pinned feeds immediately and preserves unchanged refresh schedules. Changing a pin replaces the previous mapping. When a previously discovered feed becomes an explicit pin at the same address, the worker drops its old nonempty cache and validators once to apply section filters before publication. Removing one queues automatic discovery again. The worker stores discovered mappings in SQLite. To verify a publisher after refresh, filter `/rss/search.json` by the publisher URL in the current feed, for example [OpenAI News](https://csbuddy.dev/rss/search.json?source=https%3A%2F%2Fopenai.com%2Fnews%2F). Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
+
+Schema version 8 stores each feed’s parser settings digest in `rss_parser_rules`. Changes clear affected ETags and Last-Modified values, preserve retry delays and queue fresh parsing. A change to publisher attribution alone republishes from the feed cache. Back up the volume before upgrading. An older worker rejects newer schema versions.
 
 Schema version 3 adds `rss_discovery` for preview hints, unsuccessful searches and error counts. The migration queues previously unmatched sources once. Preview jobs can promote a newly advertised feed to the front of the queue. RSS jobs validate candidates and reuse known feeds. The latest `/worker.json` response includes `rss.metrics.discovery`, `mapped`, `discoveryErrors` and `backlog` for the last batch. The top-level `sources` counts cover the full catalog.
 
@@ -325,7 +331,11 @@ bun run start
 
 Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `CSBUDDY_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default local directory is `.storage`. Run `bun worker/main.ts --init` to reconcile both queues without contacting publishers. Run `bun run benchmark:runtime` with a stationary dataset for 20 warm-ups and 300 timed requests per case, excluding HTTP transport.
 
-[Hacker News](https://news.ycombinator.com/) uses its official front-page feed and [HNRSS](https://hnrss.github.io/) for New, Ask HN, Show HN and Jobs. Comments and Past remain in the resource catalog only.
+[Hacker News](https://news.ycombinator.com/) uses its official front-page feed and [HNRSS](https://hnrss.github.io/) for New, Ask HN, Show HN and Jobs. Comments and Past remain in the resource catalog only. Posts can include a structured `discussion` with the Hacker News item ID and optional points and comment count, or a `tag` for a Google Research topic or journal issue contents. Journal submission notices are kept out of the paper list. The reader keeps those fields out of the summary.
+
+Check [publisher attribution settings](../data/rss/publishers.json) before diagnosing a missing course feed. For example, DevOps Daily posts use `https://devops-daily.com/` as their source. A source filter saved for its SQL simulator will no longer select the general posts. RWTH and Waterloo use computer science collections. Utrecht uses an OpenSearch title query. Research Square, Game Developer and Pew use scoped title, path or category rules. These selections can miss relevant interdisciplinary work. A valid feed can also have no recent entries, as with eBay Innovation Stories and Waterloo during verification.
+
+When reviewing a change, compare exports by source URL and article URL after 24 hours and again after seven days. Check new arrivals, preserved technical examples and publication dates separately. A change in the total alone can reflect normal expiration or the per-feed limit.
 
 ### Operations
 
@@ -344,6 +354,8 @@ A new database records an undated baseline. The Docker worker build attempts to 
 For the initial migration, run `bun run seo:backfill` from a full Git checkout with `tar` installed and `CSBUDDY_STORAGE` pointing at the intended worker storage. The command uses the final pre-migration catalog at `c570017` and the last catalog revision of each earlier Istanbul day. It compares editorial content with the current fingerprint function. These dates describe catalog edits, not verified deployment times. Only matching hashes with unknown dates are eligible. Rerunning the command preserves existing dates. Regular deployments need no Git history.
 
 ## Resource listing order
+
+The full catalog starts with the URLs in [editorial-priority.json](../data/catalog-settings/editorial-priority.json), then follows contributor order. Use each active URL once at most. Run `bun run validate` after moving, pausing or removing a priority entry. Category and topic pages have their own ordering.
 
 The worker combines editorial priority, Tranco and OpenPageScore and publishes the active ordering in `csbuddy.sqlite`. The metadata loop refreshes Tranco daily. The ranking loop refreshes OpenPageScore weekly and whenever the editorial catalog changes, retries a failed refresh after an hour, and checks for changed inputs every five minutes. It uses the last valid data on a failed refresh. When no worker publication is available, the archive serves editorial order. The Popularity view pins the worker version for pagination and scrolling. Ranking updates can take effect without rebuilding the site. [Tranco](https://tranco-list.eu/) · [OpenPageScore](https://openpagescore.com/methodology)
 

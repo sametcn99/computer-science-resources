@@ -1,0 +1,305 @@
+{
+  "title": "CSBuddy RSS filters",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "../schemas/rss/filters.json"
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hosts": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+            }
+          },
+          "hostSuffix": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\."
+          },
+          "url": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "path": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "title": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": ["url"]
+          },
+          {
+            "required": ["path"]
+          },
+          {
+            "required": ["title"]
+          }
+        ]
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hosts": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+            }
+          },
+          "excludeCategory": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "excludeTitle": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "includePath": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "includeTitle": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "includeTitleOrCategory": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": ["hosts"],
+        "additionalProperties": false,
+        "minProperties": 2
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+              },
+              "words": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "minimum": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["host", "words", "minimum"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+              },
+              "text": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "format": "regex",
+                  "description": "Case-insensitive JavaScript regular expression without delimiters.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              }
+            },
+            "required": ["host", "text"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+              },
+              "title": {
+                "format": "regex",
+                "description": "Case-insensitive JavaScript regular expression without delimiters.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "summary": {
+                "format": "regex",
+                "description": "Case-insensitive JavaScript regular expression without delimiters.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": ["host", "title", "summary"],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "sourceRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "host": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+          },
+          "sourcePath": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "sourceUrl": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "^https?:\\/\\/",
+            "format": "uri"
+          },
+          "excludeTitle": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "excludeSummary": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "excludePath": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "matchQuery": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requireTitleOrPath": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": ["topic"]
+              },
+              {
+                "required": ["host"]
+              },
+              {
+                "required": ["sourcePath"]
+              },
+              {
+                "required": ["sourceUrl"]
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "required": ["excludeTitle"]
+              },
+              {
+                "required": ["excludeSummary"]
+              },
+              {
+                "required": ["excludePath"]
+              },
+              {
+                "required": ["matchQuery"]
+              },
+              {
+                "required": ["requireTitleOrPath"]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": ["$schema", "exclude", "sections", "languages", "sourceRules"],
+  "additionalProperties": false
+}

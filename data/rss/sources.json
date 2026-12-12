@@ -1,0 +1,185 @@
+{
+  "$schema": "../schemas/rss/sources.json",
+  "catalogOnly": [
+    "https://en.wikibooks.org/wiki/Bash_Shell_Scripting",
+    "https://crackmes.one/",
+    "https://www.vetboss.com/"
+  ],
+  "pinnedOnlyTopics": ["Hacker News"],
+  "aggregatorTopics": ["Hacker News"],
+  "blockedFeeds": [
+    {
+      "url": "https://en.wikibooks.org/w/index.php",
+      "query": {
+        "title": "Special:RecentChanges"
+      }
+    }
+  ],
+  "pins": [
+    {
+      "url": "https://deepmind.google/blog/",
+      "feedUrl": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "url": "https://deploymentsafety.openai.com/",
+      "feedUrl": "https://deploymentsafety.openai.com/rss.xml"
+    },
+    {
+      "url": "https://diff.wikimedia.org/",
+      "feedUrl": "https://diff.wikimedia.org/category/technology/feed/"
+    },
+    {
+      "url": "https://discord.com/blog/",
+      "feedUrl": "https://discord.com/blog/rss.xml",
+      "sectionIndex": {
+        "url": "https://discord.com/category/engineering",
+        "pathPrefix": "/blog/"
+      }
+    },
+    {
+      "url": "https://dspace.library.uu.nl/",
+      "feedUrl": "https://dspace.library.uu.nl/server/opensearch/search?format=atom&sort=dc.date.accessioned&sort_direction=DESC&query=title%3A%28%22machine%20learning%22%20OR%20%22artificial%20intelligence%22%20OR%20%22deep%20learning%22%20OR%20software%20OR%20algorithms%20OR%20%22language%20models%22%29&rpp=20"
+    },
+    {
+      "url": "https://engineering.atspotify.com/",
+      "feedUrl": "https://engineering.atspotify.com/feed"
+    },
+    {
+      "url": "https://engineering.mercari.com/en/",
+      "feedUrl": "https://engineering.mercari.com/en/blog/feed.xml"
+    },
+    {
+      "url": "https://exercism.org/",
+      "feedUrl": "https://exercism.org/blog.rss"
+    },
+    {
+      "url": "https://huggingface.co/blog",
+      "feedUrl": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "url": "https://iceberg.apache.org/blog/",
+      "feedUrl": "https://iceberg.apache.org/blog/",
+      "datedIndex": "^/blog/[\\w.-]+/$"
+    },
+    {
+      "url": "https://innovation.ebayinc.com/stories/",
+      "feedUrl": "https://innovation.ebayinc.com/stories/rss/"
+    },
+    {
+      "url": "https://jessitron.com/",
+      "feedUrl": "https://jessitron.com/tag/software-development/feed/"
+    },
+    {
+      "url": "https://jvns.ca/",
+      "feedUrl": "https://jvns.ca/atom.xml"
+    },
+    {
+      "url": "https://karpathy.github.io/",
+      "feedUrl": "https://karpathy.github.io/feed.xml"
+    },
+    {
+      "url": "https://lilianweng.github.io/",
+      "feedUrl": "https://lilianweng.github.io/index.xml"
+    },
+    {
+      "url": "https://martinfowler.com/",
+      "feedUrl": "https://martinfowler.com/feed.atom"
+    },
+    {
+      "url": "https://mistral.ai/news/",
+      "feedUrl": "https://mistral.ai/news/rss"
+    },
+    {
+      "url": "https://news.ycombinator.com/",
+      "feedUrl": "https://news.ycombinator.com/rss"
+    },
+    {
+      "url": "https://news.ycombinator.com/ask",
+      "feedUrl": "https://hnrss.org/ask"
+    },
+    {
+      "url": "https://news.ycombinator.com/jobs",
+      "feedUrl": "https://hnrss.org/jobs"
+    },
+    {
+      "url": "https://news.ycombinator.com/newest",
+      "feedUrl": "https://hnrss.org/newest"
+    },
+    {
+      "url": "https://news.ycombinator.com/show",
+      "feedUrl": "https://hnrss.org/show"
+    },
+    {
+      "url": "https://openai.com/news/",
+      "feedUrl": "https://openai.com/news/rss.xml"
+    },
+    {
+      "url": "https://openai.com/news/engineering/",
+      "feedUrl": "https://openai.com/news/engineering/rss.xml"
+    },
+    {
+      "url": "https://overreacted.io/",
+      "feedUrl": "https://overreacted.io/rss.xml"
+    },
+    {
+      "url": "https://publications.rwth-aachen.de/",
+      "feedUrl": "https://publications.rwth-aachen.de/rss?cc=120000"
+    },
+    {
+      "url": "https://qwen.ai/research",
+      "feedUrl": "https://qwen.ai/research/rss"
+    },
+    {
+      "url": "https://research.google/blog/",
+      "feedUrl": "https://research.google/blog/rss/"
+    },
+    {
+      "url": "https://research.swtch.com/",
+      "feedUrl": "https://research.swtch.com/feed.atom"
+    },
+    {
+      "url": "https://sametcc.me/blog",
+      "feedUrl": "https://sametcc.me/rss.xml"
+    },
+    {
+      "url": "https://simonwillison.net/",
+      "feedUrl": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "url": "https://uwspace.uwaterloo.ca/",
+      "feedUrl": "https://dspacemainprd01.lib.uwaterloo.ca/server/opensearch/search?format=atom&query=*&scope=c003cff0-48b4-4ae1-a201-792bee6fcfa5&sort=dc.date.accessioned&sort_direction=DESC&rpp=20"
+    },
+    {
+      "url": "https://www.brendangregg.com/blog/",
+      "feedUrl": "https://www.brendangregg.com/blog/rss.xml"
+    },
+    {
+      "url": "https://www.freecodecamp.org/news/",
+      "feedUrl": "https://www.freecodecamp.org/news/rss/"
+    },
+    {
+      "url": "https://www.gamedeveloper.com/programming",
+      "feedUrl": "https://www.gamedeveloper.com/rss.xml"
+    },
+    {
+      "url": "https://www.hostinger.com/blog/engineering/",
+      "feedUrl": "https://www.hostinger.com/blog/engineering/feed/"
+    },
+    {
+      "url": "https://www.pewresearch.org/topic/internet-technology/",
+      "feedUrl": "https://www.pewresearch.org/feed/"
+    },
+    {
+      "url": "https://www.researchsquare.com/",
+      "feedUrl": "https://www.researchsquare.com/rss.xml"
+    },
+    {
+      "url": "https://www.salesforce.com/blog/category/ai-research/",
+      "feedUrl": "https://www.salesforce.com/blog/category/ai-research/feed/"
+    },
+    {
+      "url": "https://www.wired.com/",
+      "feedUrl": "https://www.wired.com/feed/rss"
+    }
+  ]
+}

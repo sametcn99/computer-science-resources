@@ -1,0 +1,184 @@
+{
+  "$schema": "../schemas/rss/publishers.json",
+  "publishers": [
+    {
+      "host": "aimlesslygoingforward.com",
+      "url": "https://aimlesslygoingforward.com/blog/",
+      "name": "Aimlessly Going Forward",
+      "topic": "Personal Blogs"
+    },
+    {
+      "host": "blog.beezwax.net",
+      "url": "https://blog.beezwax.net/",
+      "name": "Beezwax Blog",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "blog.mgechev.com",
+      "url": "https://blog.mgechev.com/",
+      "name": "Minko Gechev",
+      "topic": "Personal Blogs"
+    },
+    {
+      "host": "blog.scottlogic.com",
+      "url": "https://blog.scottlogic.com/",
+      "name": "Scott Logic Blog",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "codesignal.com",
+      "url": "https://codesignal.com/blog/",
+      "name": "CodeSignal Blog",
+      "topic": "Technical Articles",
+      "onlyPaths": ["/blog/"]
+    },
+    {
+      "host": "danishpraka.sh",
+      "url": "https://danishpraka.sh/",
+      "name": "Danish Prakash",
+      "topic": "Personal Blogs"
+    },
+    {
+      "host": "devops-daily.com",
+      "url": "https://devops-daily.com/",
+      "name": "DevOps Daily",
+      "topic": "Engineering Publications"
+    },
+    {
+      "host": "gamemaker.io",
+      "url": "https://gamemaker.io/en/blog",
+      "name": "GameMaker Blog",
+      "topic": "Technical Articles",
+      "onlyPaths": ["/blog/"]
+    },
+    {
+      "host": "luminousmen.com",
+      "url": "https://luminousmen.com/",
+      "name": "Luminousmen",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "pyimagesearch.com",
+      "url": "https://pyimagesearch.com/",
+      "name": "PyImageSearch",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "reactnative.dev",
+      "url": "https://reactnative.dev/blog/",
+      "name": "React Native Blog",
+      "topic": "Engineering Publications",
+      "onlyPaths": ["/blog/"]
+    },
+    {
+      "host": "realpython.com",
+      "url": "https://realpython.com/",
+      "name": "Real Python",
+      "topic": "Technical Articles",
+      "keepPaths": ["/quizzes/"]
+    },
+    {
+      "host": "research.ibm.com",
+      "url": "https://research.ibm.com/blog",
+      "name": "IBM Research Blog",
+      "topic": "Engineering Publications",
+      "onlyPaths": ["/blog/"]
+    },
+    {
+      "host": "tomasp.net",
+      "url": "https://tomasp.net/",
+      "name": "Tomas Petricek",
+      "topic": "Personal Blogs"
+    },
+    {
+      "host": "www.codermantra.com",
+      "url": "https://www.codermantra.com/",
+      "name": "CoderMantra",
+      "topic": "Technical Articles",
+      "keepPaths": ["/quiz/"]
+    },
+    {
+      "host": "www.cs.utah.edu",
+      "url": "https://www.cs.utah.edu/",
+      "name": "Kahlert School of Computing News",
+      "topic": "Technical Articles",
+      "keepSourcePath": true
+    },
+    {
+      "host": "www.eddywm.com",
+      "url": "https://www.eddywm.com/",
+      "name": "Eddy WM",
+      "topic": "Personal Blogs"
+    },
+    {
+      "host": "www.jamasoftware.com",
+      "url": "https://www.jamasoftware.com/blog/",
+      "name": "Jama Software Blog",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "www.kdnuggets.com",
+      "url": "https://www.kdnuggets.com/",
+      "name": "KDnuggets",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "www.netdevgroup.com",
+      "url": "https://www.netdevgroup.com/blog/",
+      "name": "NDG Blog",
+      "topic": "Technical Articles",
+      "onlyPaths": ["/blog/"]
+    },
+    {
+      "host": "www.pubnub.com",
+      "url": "https://www.pubnub.com/blog/",
+      "name": "PubNub Blog",
+      "topic": "Engineering Publications"
+    },
+    {
+      "host": "www.red-gate.com",
+      "url": "https://www.red-gate.com/simple-talk/",
+      "name": "Simple Talk",
+      "topic": "Technical Articles",
+      "keepSourcePath": true
+    },
+    {
+      "host": "www.sandia.gov",
+      "url": "https://newsreleases.sandia.gov/",
+      "name": "Sandia National Laboratories News",
+      "topic": "Technical Articles",
+      "keepSourcePath": true
+    },
+    {
+      "host": "www.simplilearn.com",
+      "url": "https://www.simplilearn.com/",
+      "name": "Simplilearn",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "www.skillveris.com",
+      "url": "https://www.skillveris.com/blog",
+      "name": "SkillVeris Blog",
+      "topic": "Technical Articles",
+      "onlyPaths": ["/blog/"]
+    },
+    {
+      "host": "www.techgeekbuzz.com",
+      "url": "https://www.techgeekbuzz.com/blog",
+      "name": "TechGeekBuzz",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "www.webdevdrops.com",
+      "url": "https://www.webdevdrops.com/",
+      "name": "Web Dev Drops",
+      "topic": "Technical Articles"
+    },
+    {
+      "host": "zapier.com",
+      "url": "https://zapier.com/blog/",
+      "name": "Zapier Blog",
+      "topic": "Technical Articles"
+    }
+  ]
+}

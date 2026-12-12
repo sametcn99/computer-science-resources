@@ -1,3 +1,4 @@
+import video from '../data/catalog-settings/video.json'
 import { resourceTimestamp } from '../shared/resources'
 import { basename } from 'node:path'
 import Ajv from 'ajv'
@@ -23,30 +24,24 @@ function checkVideoLink(value: string, topic: string) {
   const host = url.hostname.toLowerCase().replace(/\.$/, '')
   const on = (domain: string) => host === domain || host.endsWith('.' + domain)
   const path = url.pathname.replace(/\/+$/, '')
-  const youtube = on('youtube.com')
-  if (youtube) {
-    const lists = url.searchParams.getAll('list')
-    const playlist = path === '/playlist' && lists.length === 1 && /^[\w-]+$/.test(lists[0])
-    const channel = /^\/(?:@[^/]+|(?:channel|user|c)\/[^/]+)$/.test(path)
-    if ((!playlist && !channel) || url.searchParams.has('v'))
-      throw Error('Use a direct YouTube playlist or education-only channel URL: ' + value)
+  const platform = video.platforms.find((row) => on(row.host))
+  const collection = platform?.collection
+  if (collection) {
+    const lists = url.searchParams.getAll(collection.key)
+    const playlist = path === collection.path && lists.length === 1 && /^[\w-]+$/.test(lists[0])
+    if (
+      (!playlist && !new RegExp(collection.profile).test(path)) ||
+      url.searchParams.has(collection.excludeKey)
+    )
+      throw Error('Use a direct playlist or education-only channel URL: ' + value)
   }
-  const vimeo = on('vimeo.com')
-  const daily = on('dailymotion.com')
-  const twitch = on('twitch.tv')
   if (
-    on('youtu.be') ||
-    on('youtube-nocookie.com') ||
-    on('dai.ly') ||
-    (vimeo &&
-      (/^\/\d+(?:\/[\w-]+)?$/.test(path) ||
-        /\/(?:video|videos|channels\/[^/]+)\/\d+(?:\/[\w-]+)?$/.test(path))) ||
-    (daily && /^\/(?:embed\/)?video\//.test(path)) ||
-    (twitch && (on('clips.twitch.tv') || /^\/videos\//.test(path) || path.includes('/clip/'))) ||
+    video.blockedHosts.some(on) ||
+    (platform?.individual && new RegExp(platform.individual).test(path)) ||
     /\.(mp4|webm|mov|m4v)$/i.test(path)
   )
     throw Error('Individual videos are outside the catalog: ' + value)
-  if ((youtube || vimeo || daily || twitch) && !topic.startsWith('video-'))
+  if (platform && !topic.startsWith('video-'))
     throw Error('Place video collections in a video-* topic: ' + value)
 }
 
@@ -66,16 +61,14 @@ export function validateSummaries(
     url: string
     addedAt: string
     exercise?: string
-    feedUrl?: string
     summary: string
     description: string
   }>
 ) {
   const summaries = new Map<string, string>()
   const dates = new Map<string, string>()
-  const feeds = new Map<string, string>()
   const exercises = new Map<string, string | undefined>()
-  for (const { url, addedAt, exercise, feedUrl, summary, description } of entries) {
+  for (const { url, addedAt, exercise, summary, description } of entries) {
     if (exercises.has(url) && exercises.get(url) !== exercise)
       throw Error('Conflicting exercises for ' + url + '. Use the same exercise in every topic.')
     exercises.set(url, exercise)
@@ -85,14 +78,6 @@ export function validateSummaries(
         `Conflicting addedAt for ${url}. Keep the first addition date in every topic.`
       )
     dates.set(url, addedAt)
-    if (feedUrl) {
-      const endpoint = new URL(feedUrl)
-      if (endpoint.port || endpoint.hash || !endpoint.hostname || endpoint.protocol !== 'https:')
-        throw new Error(`Invalid HTTPS feed for ${url}`)
-      if (feeds.has(url) && feeds.get(url) !== feedUrl)
-        throw new Error(`Conflicting feeds for ${url}`)
-      feeds.set(url, feedUrl)
-    }
     if (summary.trim() === description.trim())
       throw new Error(`Summary repeats description for ${url}`)
     if (summaries.has(url) && summaries.get(url) !== summary)

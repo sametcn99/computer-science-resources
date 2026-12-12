@@ -1,18 +1,8 @@
+import sharedDomains from '../data/catalog-settings/shared-hosts.json'
 import { prices, type Entry, type Price } from './resources'
 
 // A hosting platform's global traffic says little about an individual post or repository.
-const sharedHosts = new Set([
-  'youtube.com',
-  'github.com',
-  'medium.com',
-  'sourceforge.net',
-  'linkedin.com',
-  'apple.com',
-  'cloudflare.com',
-  'behance.net',
-  'dribbble.com',
-  'dev.to'
-])
+const sharedHosts = new Set(sharedDomains)
 
 export function popularPicks(rows: Entry[], ranks: Record<string, number>, global = false) {
   const positions = new Map<string, number>()

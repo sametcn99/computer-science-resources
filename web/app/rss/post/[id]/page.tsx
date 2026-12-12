@@ -1,3 +1,4 @@
+import { PostContext } from '../../post-context'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Rss, Send, Library, Newspaper } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import { article, publisherPosts, relatedPosts, learningResources } from '../../article'
@@ -100,6 +101,7 @@ export default async function Page({ params }: Props) {
                 </span>
               </a>
               <Published post={post} />
+              <PostContext post={post} />
             </div>
             <h1 className="mt-6! mb-5! text-[clamp(26px,4.7cqw,44px)]! leading-[1.15]! tracking-[-0.035em]! text-balance">
               {post.title}

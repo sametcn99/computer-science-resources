@@ -1,3 +1,5 @@
+import priority from '../data/catalog-settings/editorial-priority.json'
+import moves from '../data/resource-moves.json'
 import { readCatalog } from '../data/catalog'
 import type { Entry } from './resources'
 import type { RankCatalog } from './runtime/catalog-order'
@@ -27,17 +29,12 @@ function slugFor(url: string) {
 const catalog = await readCatalog()
 export const searchTitles = new Map<string, string>()
 // Only group verified redirects. Distinct paths on the same host can teach different subjects.
-const aliases = new Map([
-  ['https://techinterviewhandbook.org/', 'https://www.techinterviewhandbook.org/'],
-  ['http://highscalability.com/', 'https://highscalability.com/']
-])
-export const feedUrls = new Map<string, string>()
+const aliases = new Map(moves.map((move) => [move.previous, move.current]))
 export const summaries = new Map<string, string>()
 for (const category of catalog)
   for (const topic of category.subcategories)
     for (const row of topic.resources) {
       if (!summaries.has(row.url)) summaries.set(row.url, row.summary)
-      if (row.feedUrl) feedUrls.set(row.url, row.feedUrl)
       if (row.searchTitle) searchTitles.set(row.url, row.searchTitle)
     }
 function canonicalSlug(url: string) {
@@ -84,29 +81,9 @@ export const categories = catalog.map((c) => {
 })
 
 // Lead with a mix of subjects, then follow contributor order.
-const first = [
-  'LeetCode',
-  'FreeCodeCamp',
-  'Coursera',
-  'HackerRank',
-  'The Odin Project',
-  'Exercism',
-  'Codewars',
-  'Khan Academy',
-  'Frontend Mentor',
-  'TryHackMe',
-  'Codecademy',
-  'GeeksforGeeks',
-  'Codeforces',
-  'Udemy',
-  'Hack The Box',
-  'edX',
-  'CodinGame',
-  'CodeChef'
-]
-const order = new Map(first.map((name, i) => [name, i]))
+const order = new Map(priority.map((url, i) => [url, i]))
 export const editorial = unique(categories.flatMap((c) => c.topics.flatMap((t) => t.rows))).sort(
-  (a, b) => (order.get(a.name) ?? first.length) - (order.get(b.name) ?? first.length)
+  (a, b) => (order.get(a.url) ?? priority.length) - (order.get(b.url) ?? priority.length)
 )
 
 const forRanking = (rows: Entry[]) => rows.map(({ url, price }) => ({ url, price }))

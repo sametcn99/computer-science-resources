@@ -4,7 +4,9 @@ title: '[Bug] '
 body:
   - type: markdown
     attributes:
-      value: For catalog errors, [correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). For security vulnerabilities, use a [private report](https://github.com/sametcn99/computer-science-resources/security/advisories/new). Remove personal data and credentials from examples.
+      value: |
+        For missing posts, incorrect publishers, unwanted articles or duplicates, [choose an RSS quality form](https://github.com/sametcn99/computer-science-resources/blob/main/docs/rss-quality.md#choose-a-report).
+        For catalog errors, [correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). For security vulnerabilities, use a [private report](https://github.com/sametcn99/computer-science-resources/security/advisories/new). Remove personal data and credentials from examples.
   - type: input
     id: page
     attributes:

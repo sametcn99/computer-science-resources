@@ -1,0 +1,174 @@
+{
+  "title": "CSBuddy RSS normalization",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "../schemas/rss/normalization.json"
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+          },
+          "pathPrefix": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\/"
+          },
+          "removeQuery": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": ["host", "pathPrefix", "removeQuery"],
+        "additionalProperties": false
+      }
+    },
+    "identities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "preferredHost": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+          },
+          "aliases": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+            }
+          },
+          "path": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": ["preferredHost", "aliases", "path"],
+        "additionalProperties": false
+      }
+    },
+    "summaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hosts": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+            }
+          },
+          "hide": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "trimFrom": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "literalElements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][\\w-]*$"
+            }
+          },
+          "titleTag": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "format": "regex",
+                "description": "Case-insensitive JavaScript regular expression without delimiters.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": ["pattern", "label"],
+            "additionalProperties": false
+          },
+          "frontMatter": {
+            "type": "boolean"
+          },
+          "discussion": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "urlPrefix": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": "^https:\\/\\/[^\\s@#/?]+(?:[/?][^\\s#]*)?$",
+                "format": "uri"
+              },
+              "metadata": {
+                "format": "regex",
+                "description": "Case-insensitive JavaScript regular expression without delimiters.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "articleSuffix": {
+                "format": "regex",
+                "description": "Case-insensitive JavaScript regular expression without delimiters.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": ["label", "urlPrefix", "metadata", "articleSuffix"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["hosts"],
+        "additionalProperties": false,
+        "minProperties": 2
+      }
+    }
+  },
+  "required": ["$schema", "revisions", "identities", "summaries"],
+  "additionalProperties": false
+}

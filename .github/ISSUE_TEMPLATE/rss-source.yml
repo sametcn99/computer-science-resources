@@ -1,0 +1,48 @@
+name: Correct an RSS source or publisher
+description: Suggest a better feed, correct attribution or exclude a feed while keeping its catalog page.
+title: '[RSS source] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for an existing publisher. For a new listing, [suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). For a few unwanted posts, [report RSS content](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-content.yml).
+        Share public links only. Keep tokens, personal feeds and webhook URLs private. [Report harmful destinations privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
+  - type: input
+    id: source
+    attributes:
+      label: Which source or catalog page is affected?
+      description: Copy the publisher name as shown in CSBuddy or link to the readable page.
+      placeholder: https://example.org/engineering/
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: What should change?
+      options:
+        - Use a different public feed or section
+        - Correct the publisher name, link or topic shown on posts
+        - Keep the resource in the catalog and exclude it from RSS
+        - Stop using a shared feed across unrelated resources
+        - Restore a previously excluded source or resume discovery
+        - Unsure which change would help
+    validations:
+      required: true
+  - type: input
+    id: current-feed
+    attributes:
+      label: Current public feed URL (if known)
+      description: Leave this blank if you only know the article or catalog page.
+  - type: input
+    id: proposed-feed
+    attributes:
+      label: Suggested public feed or section URL (optional)
+      placeholder: https://example.org/engineering/feed.xml
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What appears today and what should appear instead?
+      description: Give a public example and explain how it relates to the source. For attribution, include the expected name, URL or topic. For exclusions, describe the pattern and any useful posts to preserve.
+      placeholder: The course page gets every company announcement. The engineering section lists the course team's technical posts. Here are examples of each.
+    validations:
+      required: true

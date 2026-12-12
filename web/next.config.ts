@@ -1,4 +1,4 @@
-import moves from '../shared/resource-moves.json'
+import moves from '../data/resource-moves.json'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { NextConfig } from 'next'

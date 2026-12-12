@@ -1,7 +1,7 @@
 import type { Database } from 'bun:sqlite'
 import type { Post } from '../../shared/rss/posts'
 import { resourceTimestamp } from '../../shared/resources'
-import moves from '../../shared/resource-moves.json'
+import moves from '../../data/resource-moves.json'
 import type { Site } from '../catalog'
 
 // Run in the same transaction as the RSS publication and outbox insert.

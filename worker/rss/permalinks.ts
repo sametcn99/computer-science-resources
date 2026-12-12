@@ -1,3 +1,4 @@
+import { rules } from './rules'
 import type { Database } from 'bun:sqlite'
 import type { Post } from '../../shared/rss/posts'
 import { lifetime } from '../../shared/rss/links'
@@ -19,6 +20,12 @@ export function identify(db: Database, posts: Post[], now: number, backfill = fa
       '-' +
       Bun.SHA256.hash(post.url + '\n' + post.published, 'hex').slice(0, 32)
     if (old) {
+      // A revision URL may have been folded into its canonical page. Links already
+      // delivered for that event remain valid until the original deadline.
+      if (rules.revisions.has(URL.parse(post.url)?.hostname ?? '')) {
+        const prior: Post = JSON.parse(old)
+        if (prior.articleId && prior.expiresAt === expiry) post.articleId = prior.articleId
+      }
       const data = JSON.stringify(post)
       if (data !== old) update.run(data, post.url)
     }

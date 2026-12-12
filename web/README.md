@@ -1,0 +1,23 @@
+# CSBuddy web application
+
+The Next.js app serves the resource archive, RSS reader and public APIs. It combines a compiled [editorial catalog](../data/README.md) with read-only access to the [worker](../worker/README.md) database.
+
+## Run locally
+
+From the repository root, install dependencies and compile the catalog before starting Next.js.
+
+```sh
+bun install --frozen-lockfile
+bun run build:catalog
+bun run dev
+```
+
+Rebuild the catalog after editing resource data. To test RSS without polling publishers, prepare the [offline fixture](../worker/tests/README.md) before starting the server.
+
+## Where to make changes
+
+- [app/archive.tsx](app/archive.tsx) renders the archive. [app/rss/](app/rss/) contains the reader and its browser state. Its built-in views and Connections recipes come from [RSS settings](../data/rss/README.md). [Resource moves](../data/resource-moves.json) supply redirects and saved URL migrations.
+- [app/api/](app/api/) contains API handlers. See the [agent access guide](../docs/agent-access.md) for MCP, A2A and WebMCP.
+- [scripts/build-catalog.ts](scripts/build-catalog.ts) builds the catalog and search index. [run-next.sh](run-next.sh) resolves storage paths and compiles [tailwind.css](tailwind.css).
+
+Use `bun run build` for a validated production build and `bun run start` to serve it.

@@ -1,0 +1,13 @@
+# RSS ingestion and publication
+
+[loop.ts](loop.ts) opens the store with sources from [the worker catalog](../catalog.ts), polls due feeds and publishes when data changes or the current publication expires.
+
+Keep source-specific settings in [data/rss](../../data/rss/README.md). [rules.ts](rules.ts) checks for changes before each polling batch. [The loader](../../data/rss-config.ts) validates and indexes the files before the store applies them.
+
+## Trace a missing article
+
+1. Check [feeds.ts](feeds.ts) for feed discovery and parsing, then inspect [quality.ts](quality.ts) for section rules and summary cleanup. [indexes.ts](indexes.ts) reads dated article indexes and section links. [posts.ts](posts.ts) applies [publisher attribution](publishers.ts) and deduplicates entries before [permalinks.ts](permalinks.ts) assigns article IDs.
+2. Check [store.ts](store.ts) for polling, retention and publication decisions. [announcements.ts](announcements.ts) handles CSBuddy catalog announcements.
+3. Compare the resulting [publication](../../shared/rss/publication.ts) with what the [web reader](../../web/app/rss/) displays.
+
+From the repository root, run `bun run check:rss` for regression checks. To poll one batch against live sources, run `bun run refresh:rss`. This writes to the configured worker store. Use the [fixture](../tests/README.md) for offline reader testing.

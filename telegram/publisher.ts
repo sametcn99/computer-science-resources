@@ -1,3 +1,4 @@
+import type { RichStack } from './stack'
 import type { Directory } from './directory'
 import { Api, GrammyError } from 'grammy'
 import type { Settings } from './config'
@@ -80,9 +81,36 @@ export function publisher(settings: Settings, request: typeof fetch = fetch) {
         }
       })
     },
+    async publishStack(chatId: number, { blocks, keyboard }: RichStack, edit?: number) {
+      const result = await call(async () => {
+        if (edit === undefined)
+          return api.sendRichMessage(
+            chatId,
+            { blocks },
+            { disable_notification: settings.silent, reply_markup: keyboard }
+          )
+        try {
+          return await api.editMessageText(chatId, edit, { blocks }, { reply_markup: keyboard })
+        } catch (error) {
+          // A previous edit can have succeeded even if its response timed out.
+          if (
+            error instanceof GrammyError &&
+            error.error_code === 400 &&
+            /message is not modified/i.test(error.description)
+          )
+            return true as const
+          throw error
+        }
+      })
+      const id = result === true ? edit : result?.message_id
+      if (!id || !Number.isSafeInteger(id) || id < 1 || (edit !== undefined && edit !== id))
+        throw new TelegramError(0)
+      return id
+    },
     async send(chatId: number, { text, ...options }: ReturnType<typeof message>) {
       const result = await call(() => api.sendMessage(chatId, text, options))
-      if (!Number.isSafeInteger(result?.message_id)) throw new TelegramError(0)
+      if (!Number.isSafeInteger(result?.message_id) || result.message_id <= 0)
+        throw new TelegramError(0)
       return result.message_id
     }
   }

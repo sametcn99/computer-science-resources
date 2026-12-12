@@ -9,7 +9,6 @@ type Topic = Named & {
     addedAt: string
     accessCheck?: import('../shared/resources').AccessCheck
     exercise?: string
-    feedUrl?: string
     description: string
     summary: string
     price: string

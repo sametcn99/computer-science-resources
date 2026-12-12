@@ -1,7 +1,9 @@
+import type { Post } from '../../shared/rss/posts'
+import { identify } from '../rss/permalinks'
 import { seedJobs } from '../metadata/schedule'
 import { refreshSites } from '../metadata/sites'
 import { retryDelay } from '../retry'
-import { hackerNews } from '../rss/hacker-news'
+import { rules } from '../rss/rules'
 import { current } from '../../shared/rss/publication'
 import { expect } from 'bun:test'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -75,7 +77,7 @@ try {
   )
   const comments = 'https://news.ycombinator.com/newcomments'
   expect(rows.some((row) => row.url === comments)).toBe(false)
-  expect(hackerNews.has(comments)).toBe(false)
+  expect(rules.pins.has(comments)).toBe(false)
   expect(rows.filter((row) => row.topic === 'Hacker News').length).toBe(5)
   const pending = db
     .query('SELECT url,discovery FROM sources WHERE feed IS NULL ORDER BY url')
@@ -86,7 +88,7 @@ try {
   expect(
     db.query('SELECT url,discovery FROM sources WHERE feed IS NULL ORDER BY url').all()
   ).toEqual(pending)
-  for (const [url, feed] of hackerNews)
+  for (const { url, feedUrl: feed } of rules.pins.values())
     expect(db.query('SELECT feed FROM sources WHERE url=?').get(url)).toEqual({ feed })
   expect(
     db.query('SELECT feed FROM sources WHERE url=?').get(rows.find((row) => !row.feedUrl)!.url)
@@ -157,6 +159,72 @@ try {
   const unpinned = openStore(pinRoot, [course], now)
   expect(unpinned.query('SELECT feed,discovery FROM sources').values()).toEqual([[null, now]])
   unpinned.close()
+  // Pinning a previously discovered broad feed must force a fresh, scoped download.
+  const wired = { ...course, url: 'https://www.wired.com/' }
+  const wiredPin = { ...wired, feedUrl: wired.url + 'feed/rss' }
+  const broad = openStore(root + '/broad', [wired], now)
+  await poll(broad, 1, now, undefined, async () => ({
+    link: wiredPin.feedUrl,
+    posts: latest,
+    validators
+  }))
+  broad.close()
+  const scoped = openStore(root + '/broad', [wiredPin], now)
+  expect(scoped.query('SELECT posts,etag,due FROM feeds').values()).toEqual([['[]', null, 0]])
+  scoped.close()
+
+  const index = 'https://iceberg.apache.org/blog/'
+  const devops = {
+    ...course,
+    url: 'https://devops-daily.com/games/sql-terminal-simulator',
+    feedUrl: 'https://devops-daily.com/rss'
+  }
+  const archive = { ...course, url: index, feedUrl: index }
+  const legacy = openStore(root + '/dates', [archive, devops], now)
+  const release = { ...latest[0], url: index + 'release/' }
+  legacy.run('UPDATE feeds SET posts=? WHERE url=?', [JSON.stringify([release]), index])
+  legacy.run('UPDATE feeds SET posts=? WHERE url=?', [JSON.stringify(latest), devops.feedUrl])
+  publish(legacy, now)
+  const sequence = legacy.query('SELECT sequence FROM rss_events WHERE url=?').get(release.url)
+  const original = new Date(now - 86400000).toISOString()
+  legacy.run('UPDATE feeds SET posts=? WHERE url=?', [
+    JSON.stringify([{ ...release, published: original }]),
+    index
+  ])
+  publish(legacy, now)
+  expect(current(legacy).initial.find((p) => p.url === release.url)?.published).toBe(original)
+  expect(legacy.query('SELECT sequence FROM rss_events WHERE url=?').get(release.url)).toEqual(
+    sequence
+  )
+  const stable = current(legacy)
+  expect(stable.initial.some((p) => p.source.name === 'DevOps Daily')).toBeTrue()
+  publish(legacy, now)
+  expect(current(legacy)).toEqual(stable)
+  legacy.close()
+
+  const rosetta = {
+    ...course,
+    url: 'https://rosettacode.org/',
+    feedUrl: 'https://rosettacode.org/feed'
+  }
+  const task = rosetta.url + 'wiki/Task'
+  const revision: Post = { ...latest[0], url: task + '?diff=2&oldid=1', source: rosetta }
+  const changes = openStore(root + '/revisions', [rosetta], now)
+  identify(changes, [revision], now)
+  changes.run('INSERT INTO rss_events(url,payload,discovered) VALUES(?,?,?)', [
+    revision.url,
+    JSON.stringify(revision),
+    now
+  ])
+  changes.run('UPDATE feeds SET posts=?', [JSON.stringify([{ ...latest[0], url: revision.url }])])
+  changes.close()
+  for (let i = 0; i < 2; i++) {
+    const tasks = openStore(root + '/revisions', [rosetta], now)
+    expect(current(tasks).initial[0]).toMatchObject({ url: task, articleId: revision.articleId })
+    expect(tasks.query('SELECT sequence,url FROM rss_events').values()).toEqual([[1, task]])
+    tasks.close()
+  }
+
   const queueRoot = root + '/discovery'
   const queueRows = ['a.org/1', 'a.org/2', 'b.org/1', 'c.org/1'].map((path) => ({
     url: 'https://' + path,

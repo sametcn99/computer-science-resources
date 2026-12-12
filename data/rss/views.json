@@ -1,0 +1,93 @@
+{
+  "$schema": "../schemas/rss/views.json",
+  "views": [
+    {
+      "id": "most-read-day",
+      "name": "Most Read · Last 24 hours",
+      "filters": {
+        "tab": "Most Read",
+        "window": "24h"
+      }
+    },
+    {
+      "id": "most-read-week",
+      "name": "Most Read · Last 7 days",
+      "filters": {
+        "tab": "Most Read",
+        "window": "7d"
+      }
+    },
+    {
+      "id": "morning",
+      "name": "Morning briefing",
+      "filters": {
+        "tab": "Unread",
+        "days": "1"
+      }
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering weekly",
+      "filters": {
+        "topics": ["Engineering Publications"],
+        "days": "7"
+      }
+    },
+    {
+      "id": "research",
+      "name": "Research roundup",
+      "filters": {
+        "topics": ["Academic Journals", "Research Archives"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "hacker-news-today",
+      "name": "Hacker News today",
+      "filters": {
+        "topics": ["Hacker News"],
+        "days": "1"
+      }
+    },
+    {
+      "id": "show-hn",
+      "name": "Show HN projects",
+      "filters": {
+        "sources": ["https://news.ycombinator.com/show"],
+        "days": "7"
+      }
+    },
+    {
+      "id": "ask-hn",
+      "name": "Ask HN discussions",
+      "filters": {
+        "sources": ["https://news.ycombinator.com/ask"],
+        "days": "7"
+      }
+    },
+    {
+      "id": "technical-articles",
+      "name": "Technical deep dives",
+      "filters": {
+        "topics": ["Technical Articles"],
+        "days": "7"
+      }
+    },
+    {
+      "id": "security",
+      "name": "Security this week",
+      "filters": {
+        "query": "security",
+        "days": "7"
+      }
+    },
+    {
+      "id": "machine-learning",
+      "name": "Machine learning weekly",
+      "filters": {
+        "query": "machine learning",
+        "days": "7"
+      }
+    }
+  ]
+}

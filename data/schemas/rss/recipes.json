@@ -1,0 +1,90 @@
+{
+  "title": "CSBuddy RSS recipes",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "../schemas/rss/recipes.json"
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preset": {
+            "type": "string",
+            "minLength": 1
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "Bell",
+              "Blocks",
+              "Hash",
+              "MessagesSquare",
+              "Radio",
+              "Workflow",
+              "Zap",
+              "BrainCircuit",
+              "Code2",
+              "Newspaper",
+              "Rocket",
+              "Send",
+              "TrendingUp",
+              "ShieldCheck"
+            ]
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "Custom",
+              "Discord",
+              "Telegram",
+              "Slack",
+              "n8n",
+              "Make",
+              "Zapier",
+              "Gotify",
+              "ntfy"
+            ]
+          },
+          "schedule": {
+            "type": "string",
+            "enum": ["Instant", "15 minutes", "Hourly", "6 hours", "Daily", "Weekly", "Custom"]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "include": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topics": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": ["title", "description", "preset", "icon", "schedule"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["$schema", "recipes"],
+  "additionalProperties": false
+}

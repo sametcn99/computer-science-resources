@@ -1,19 +1,38 @@
 import { storage } from '../../shared/runtime/database'
 import { record } from '../metadata/schedule'
-import { catalogSources, sites } from '../catalog'
+import { validateSources } from '../../data/rss-config'
+import { rules, reloadRules } from './rules'
+import { selectSources, sites } from '../catalog'
 import { openStore, poll, publish } from './store'
 
 export async function runRSS() {
   const concurrency = Number(Bun.env.RSS_REFRESH_CONCURRENCY ?? 8)
   if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 48)
     throw Error('RSS_REFRESH_CONCURRENCY must be an integer from 1 to 48')
-  const db = openStore(storage, await catalogSources(), Date.now(), await sites())
+  const inventory = await sites()
+  validateSources(rules, inventory)
+  const open = () => openStore(storage, selectSources(inventory), Date.now(), inventory)
+  let db = open()
   try {
     if (!Bun.argv.includes('--init')) {
       const watch = Bun.argv.includes('--watch')
       if (watch) db.run("DELETE FROM worker_state WHERE kind='rss'")
       do {
         const start = Date.now()
+        if (watch) {
+          try {
+            if (
+              reloadRules(inventory, () => {
+                const previous = db
+                db = open()
+                previous.close()
+              })
+            )
+              console.log('Reloaded RSS rules')
+          } catch (error) {
+            console.warn('RSS configuration rejected, keeping previous rules', error)
+          }
+        }
         const result = await poll(db, concurrency)
         const finished = Date.now()
         if (result.changed || db.expiresAt <= finished) publish(db, finished)

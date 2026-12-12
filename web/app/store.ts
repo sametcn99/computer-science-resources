@@ -1,4 +1,4 @@
-import moves from '../../shared/resource-moves.json'
+import moves from '../../data/resource-moves.json'
 import type { Entry } from './shared'
 import { notify } from './notice'
 import { create } from 'zustand'

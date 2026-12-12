@@ -1,0 +1,52 @@
+name: Correct RSS article details or duplicates
+description: Report incorrect dates, broken article links, duplicates, summaries, tags or discussion links.
+title: '[RSS article] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for individual articles. For a course description or catalog preview, [correct the listing](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml).
+        Keep tokens, signed links, personal feeds and webhook URLs private. [Report harmful destinations privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
+  - type: input
+    id: source
+    attributes:
+      label: Publisher shown in the reader
+      description: Include both publisher names if the same article appears under two sources.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What needs correcting?
+      options:
+        - The same article appears more than once
+        - A revision or a tracking link appears as a new article
+        - Different articles have been merged
+        - The publication date is incorrect
+        - The article link is broken or points to the wrong page
+        - The title or summary is missing, garbled or contains markup
+        - A tag or discussion link is missing or incorrect
+        - Other article detail
+    validations:
+      required: true
+  - type: textarea
+    id: articles
+    attributes:
+      label: Which articles are affected?
+      description: Include public publisher links or titles and dates. For duplicate or merged entries, identify both versions. CSBuddy post links can expire.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What does CSBuddy show?
+      description: Quote only the short fragment needed to show the problem. For dates, include the timezone if known.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should appear instead?
+      description: Link to the publisher's evidence if available. For a duplicate, identify the original article. For a date, distinguish first publication from the last update.
+    validations:
+      required: true

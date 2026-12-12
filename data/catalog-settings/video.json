@@ -1,0 +1,20 @@
+{
+  "blockedHosts": ["youtu.be", "youtube-nocookie.com", "dai.ly", "clips.twitch.tv"],
+  "platforms": [
+    {
+      "host": "youtube.com",
+      "collection": {
+        "path": "/playlist",
+        "key": "list",
+        "profile": "^/(?:@[^/]+|(?:channel|user|c)/[^/]+)$",
+        "excludeKey": "v"
+      }
+    },
+    {
+      "host": "vimeo.com",
+      "individual": "^(?:/[0-9]+(?:/[\\w-]+)?)$|/(?:video|videos|channels/[^/]+)/[0-9]+(?:/[\\w-]+)?$"
+    },
+    { "host": "dailymotion.com", "individual": "^/(?:embed/)?video/" },
+    { "host": "twitch.tv", "individual": "^/videos/|/clip/" }
+  ]
+}

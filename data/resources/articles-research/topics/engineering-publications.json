@@ -41,7 +41,6 @@
       "name": "Spotify Engineering",
       "url": "https://engineering.atspotify.com/",
       "addedAt": "2026-12-10T00:09:41Z",
-      "feedUrl": "https://engineering.atspotify.com/feed",
       "description": "Read engineering articles on audio platforms, experimentation and infrastructure.",
       "summary": "The archive includes case studies on the services and tooling that support a streaming product, as well as analysis of experiments and data. It is useful for comparing how platform teams make trade-offs between latency, developer efficiency and operating cost.",
       "price": "free"
@@ -394,7 +393,6 @@
       "name": "Hugging Face Blog",
       "url": "https://huggingface.co/blog",
       "addedAt": "2026-12-10T00:22:00Z",
-      "feedUrl": "https://huggingface.co/blog/feed.xml",
       "description": "Read technical posts on machine learning models, libraries, datasets and evaluation.",
       "summary": "The archive includes research explanations, implementation notes and examples contributed by Hugging Face and its community. Written posts can link to models or code so readers can compare a result with its implementation.",
       "price": "free"
@@ -1480,11 +1478,11 @@
       "price": "free"
     },
     {
-      "name": "Wikimedia Tech Blog",
+      "name": "Wikimedia Diff – Technology",
       "url": "https://diff.wikimedia.org/",
       "addedAt": "2026-12-10T00:35:38Z",
-      "description": "Wikimedia platform engineering.",
-      "summary": "Wikimedia Tech Blog is an archive of technical writing on Wikimedia platform engineering. Use the collection to investigate how the infrastructure behind Wikipedia and its sister projects evolves.",
+      "description": "Read technology updates from Wikimedia projects and their contributors.",
+      "summary": "Diff covers the Wikimedia movement. Its Technology section features development reports, infrastructure changes and tools used by contributors across Wikipedia and its sister projects.",
       "price": "free"
     },
     {
@@ -2291,7 +2289,6 @@
       "name": "DeepMind Blog",
       "url": "https://deepmind.google/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
-      "feedUrl": "https://deepmind.google/blog/rss.xml",
       "description": "Written articles and engineering notes on algorithms and computational methods.",
       "summary": "DeepMind Blog publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2300,7 +2297,6 @@
       "name": "Mistral AI News Engineering Blog",
       "url": "https://mistral.ai/news/",
       "addedAt": "2026-12-10T05:33:03Z",
-      "feedUrl": "https://mistral.ai/news/rss",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Mistral AI News Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2805,7 +2801,6 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/",
       "addedAt": "2026-12-11T21:17:04Z",
-      "feedUrl": "https://openai.com/news/rss.xml",
       "description": "Follow OpenAI model releases, research findings, deployment reports and safety evaluations.",
       "summary": "OpenAI News brings together model announcements, engineering articles and safety reports. Follow the links to system cards and technical papers to compare evaluation methods, benchmark results and limitations across model releases.",
       "price": "free"
@@ -2814,7 +2809,6 @@
       "name": "OpenAI Engineering",
       "url": "https://openai.com/news/engineering/",
       "addedAt": "2026-12-11T21:17:04Z",
-      "feedUrl": "https://openai.com/news/engineering/rss.xml",
       "description": "Read engineering articles on infrastructure and tools for AI applications.",
       "summary": "Read case studies on scaling developer tools and reducing latency. Compare the bottleneck engineers measured with the changes they made to address it.",
       "price": "free"

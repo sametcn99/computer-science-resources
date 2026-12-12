@@ -1,0 +1,125 @@
+{
+  "$schema": "../schemas/rss/filters.json",
+  "exclude": [
+    {
+      "url": "\\$SITE_URL|%24SITE_URL"
+    },
+    {
+      "hosts": ["www.wired.com", "wired.com"],
+      "path": "^/story/(?:[^/]+-)?(?:promo-codes?|discount-codes?|coupons?(?:-codes?)?)/?$"
+    },
+    {
+      "hosts": [
+        "www.sqlskills.com",
+        "training.linuxfoundation.org",
+        "www.joshwcomeau.com",
+        "adamj.eu",
+        "blog.pythonlibrary.org",
+        "www.backblaze.com",
+        "blog.arduino.cc"
+      ],
+      "title": "(?:black friday|cyber monday).*(?:sale|deal)|deals? for black friday|^holiday gift guide|save up to \\d+%"
+    },
+    {
+      "hosts": ["www.simplilearn.com"],
+      "title": "^Test Webinar\\s*\\|"
+    },
+    {
+      "hosts": ["collabnix.com"],
+      "title": "\\bto exhibit\\b.+\\bat\\b"
+    },
+    {
+      "hosts": ["aws.amazon.com"],
+      "title": "^AWS positioned .+Gartner Magic Quadrant"
+    },
+    {
+      "hostSuffix": ".fivetran.com",
+      "title": "^(?:Fivetran value guide|What .+ acquisition of .+ means for you)"
+    },
+    {
+      "hosts": ["grafana.com"],
+      "path": "^/blog/jp-"
+    },
+    {
+      "hosts": ["blogs.perl.org"],
+      "title": "[\\u3040-\\u30ff]"
+    }
+  ],
+  "sections": [
+    {
+      "hosts": ["www.wired.com", "wired.com"],
+      "excludeCategory": "^Gear / (?:Deals|Buying Guides)$|^Science / (?:Space|Environment)$"
+    },
+    {
+      "hosts": ["www.pewresearch.org"],
+      "excludeTitle": "^(?:Acknowledge?ments|Appendix)\\b",
+      "includePath": "^/internet/",
+      "includeTitleOrCategory": "\\b(?:AI|artificial intelligence|internet|online search|search engines?|social media|emerging technology|technology policy|chatbots?|digital privacy|cybersecurity|smartphones?|data privacy|generative AI)\\b"
+    },
+    {
+      "hosts": ["www.gamedeveloper.com"],
+      "includePath": "^/(?:programming|tools|technology)/",
+      "includeTitle": "\\b(?:game engines?|unreal engine|games? dev tools?|developer initiatives|SDKs?|APIs?|debugging|rendering|porting|shaders?|Godot|Unity)\\b"
+    },
+    {
+      "hosts": ["www.researchsquare.com"],
+      "includeTitle": "\\b(?:computer science|computational (?:complexity|geometry)|algorithms?|software|programming|computer vision|cybersecurity|artificial intelligence|AI|LLMs?|language models?|machine learning|deep learning|neural networks?|transformers?|feature selection|support vector machines?|SVMs?|digital twins?|virtual[- ]reality|visual question answering|optimization|federated learning|reinforcement learning|data mining|robotics|image processing|blockchain|cryptograph\\w*)\\b"
+    }
+  ],
+  "languages": [
+    {
+      "host": "berthub.eu",
+      "words": [
+        "het",
+        "een",
+        "ik",
+        "dit",
+        "dat",
+        "bij",
+        "van",
+        "voor",
+        "niet",
+        "werd",
+        "onze",
+        "met",
+        "deze",
+        "toch",
+        "maar"
+      ],
+      "minimum": 4
+    },
+    {
+      "host": "journal.ugm.ac.id",
+      "text": ["\\b(?:yang|dalam|pada)\\b", "\\b(?:penelitian|menggunakan|berbasis)\\b"]
+    },
+    {
+      "host": "blog.lacnic.net",
+      "title": "\\b(?:cada|para|sobre)\\b",
+      "summary": "[¡¿]"
+    }
+  ],
+  "sourceRules": [
+    {
+      "host": "en.wikibooks.org",
+      "excludeTitle": "^User:",
+      "excludeSummary": "^User account .+ was (?:automatically )?created\\b"
+    },
+    {
+      "sourcePath": "/doku\\.php$",
+      "matchQuery": "id"
+    },
+    {
+      "sourceUrl": "https://ombosoft.com/games/ExeQuest",
+      "requireTitleOrPath": "exequest"
+    },
+    {
+      "topic": "Academic Journals",
+      "excludePath": "/announcement/view/"
+    },
+    {
+      "topic": "Academic Journals",
+      "host": "www.nejlt.org",
+      "excludePath": "-longer-processing-times"
+    }
+  ]
+}

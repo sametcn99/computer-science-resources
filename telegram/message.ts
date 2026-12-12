@@ -39,62 +39,73 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC'
 })
 
-export function message(
-  post: Post,
-  settings: Pick<Settings, 'silent' | 'previews'>,
-  category?: string
-) {
+export function article(post: Post, category?: string) {
   const url = new URL(post.url)
   if (!['https:', 'http:'].includes(url.protocol) || !post.title.trim())
     throw Error('Invalid article')
   const id = post.kind ? undefined : post.articleId
   const title = id ? referralUrl(post.publisherUrl ?? post.url, 'telegram', 'title') : post.url
-  const buttons = new InlineKeyboard().url(
-    post.kind === 'resource' ? 'View resource' : 'Read article',
-    id ? webOrigin + '/go/' + id + '?via=telegram' : post.url
-  )
-  if (id)
-    buttons
-      .url(
-        'Details',
-        webOrigin +
-          '/rss/post/' +
-          id +
-          '?utm_source=telegram&utm_medium=social&utm_campaign=csbuddy_feed&utm_content=details'
-      )
-      .row()
-  let body = FormattedString.b(FormattedString.link(clip(post.title, 500), title))
-  const summary = clip(post.summary, 300)
-  if (summary) body = body.plain('\n\n').blockquote(summary)
-
+  const read = id ? webOrigin + '/go/' + id + '?via=telegram' : post.url
+  const details = id
+    ? webOrigin +
+      '/rss/post/' +
+      id +
+      '?utm_source=telegram&utm_medium=social&utm_campaign=csbuddy_feed&utm_content=details'
+    : undefined
   const topic = post.source.topic.trim()
   const tag = hashtag(topic)
   const publisher = publisherTag(post.source.name, URL.parse(post.source.url)?.href ?? url.href)
   // Leave hashtags outside formatting entities for Telegram's native tag detection.
-  let footer = '\n\n' + publisher
+  let footer = publisher
   if (tag && tag.toLowerCase() !== publisher.toLowerCase()) footer += ' · ' + tag
   if (category && ![tag, publisher].some((t) => t.toLowerCase() === category.toLowerCase()))
     footer += ' · ' + category
   if (post.kind === 'resource') footer += ' · #NewResource'
   const published = Date.parse(post.published ?? '')
-  if (Number.isFinite(published)) footer += '\n📅 ' + dateFormat.format(published)
-
+  const date = Number.isFinite(published) ? '📅 ' + dateFormat.format(published) : ''
   const more = new URL('/rss', webOrigin)
   if (topic) more.searchParams.set('topic', topic)
+  return {
+    title: clip(post.title, 500),
+    href: title,
+    summary: clip(post.summary, 300),
+    read,
+    details,
+    tags: footer,
+    date,
+    more: more.href,
+    topic
+  }
+}
+
+export function message(
+  post: Post,
+  settings: Pick<Settings, 'silent' | 'previews'>,
+  category?: string
+) {
+  const { title, href, summary, read, details, tags, date, more, topic } = article(post, category)
+  const buttons = new InlineKeyboard().url(
+    post.kind === 'resource' ? 'View resource' : 'Read article',
+    read
+  )
+  if (details) buttons.url('Details', details).row()
+  let body = FormattedString.b(FormattedString.link(title, href))
+  if (summary) body = body.plain('\n\n').blockquote(summary)
+  const footer = '\n\n' + tags + (date ? '\n' + date : '')
   const { text, entities } = body.plain(footer)
   return {
     text,
     entities,
     disable_notification: settings.silent,
     protect_content: false,
-    link_preview_options: settings.previews ? { url: title } : { is_disabled: true },
+    link_preview_options: settings.previews ? { url: href } : { is_disabled: true },
     reply_markup: buttons.url(
       post.kind === 'resource'
         ? 'All resources'
         : topic === 'Personal Blogs'
           ? 'More blogs'
           : 'More articles',
-      post.kind === 'resource' ? post.source.url : more.href
+      post.kind === 'resource' ? post.source.url : more
     )
   }
 }

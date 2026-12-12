@@ -5,14 +5,14 @@ import { Database } from 'bun:sqlite'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { runtime } from '../shared/runtime/database'
 import { config, stateDir, type Settings } from './config'
-import { message } from './message'
+import { plan } from './stack'
 import { publisher, TelegramError } from './publisher'
 import { store } from './store'
 
 export function delivery(
   settings: Settings,
   queue: ReturnType<typeof store>,
-  api: Pick<ReturnType<typeof publisher>, 'check' | 'send'> = publisher(settings),
+  api: Pick<ReturnType<typeof publisher>, 'check' | 'send' | 'publishStack'> = publisher(settings),
   tags?: Map<string, string>,
   onVerified?: () => void
 ) {
@@ -20,7 +20,10 @@ export function delivery(
   let verifyAt = 0
   return async function deliver() {
     if (queue.progress().resume > Date.now()) return
-    const item = queue.next()
+    // Every article needs at least a details block and a link paragraph.
+    const rows = queue.pending(250)
+    const item = rows[0]
+    let batch: ReturnType<typeof plan> | undefined
     let sending = false
     try {
       if (!chat || Date.now() >= verifyAt) {
@@ -31,20 +34,24 @@ export function delivery(
         console.log('Telegram channel verified', settings.channel)
       }
       if (!item) return
-      let body: ReturnType<typeof message>
+      const active = queue.active()
       try {
-        const post = JSON.parse(item.payload)
-        body = message(post, settings, tags?.get(post.source.topic))
+        batch = plan(rows, active, settings, tags)
       } catch {
         console.warn('Invalid Telegram article', item.id)
         queue.finish(item.id, null)
         return
       }
       sending = true
-      const id = await api.send(chat, body)
-      queue.finish(item.id, id)
-      queue.delay(Date.now() + 1500)
-      console.log('Published Telegram article', item.id, id)
+      const id = batch.rich
+        ? await api.publishStack(chat, batch.rich, batch.edit)
+        : await api.send(chat, batch.single)
+      queue.acknowledge(rows.slice(0, batch.count), id, batch.stack, Date.now() + 1500)
+      console.log(
+        batch.edit ? 'Updated Telegram stack' : 'Published Telegram message',
+        id,
+        batch.count
+      )
     } catch (error) {
       if (!(error instanceof TelegramError)) throw error
       if (error.code === 401 || error.code === 404) {
@@ -52,7 +59,24 @@ export function delivery(
         return 'disabled'
       }
       console.error(error.message)
+      if (error.code === 403 && batch?.edit) {
+        // Recheck posting rights after the pause. An edit-only denial must
+        // not leave the queue retrying the same inaccessible target forever.
+        queue.retrySeparate(Date.now() + Math.max(300, error.retryAfter) * 1000)
+        verifyAt = 0
+        return
+      }
       if (sending && item && error.code === 400) {
+        // Never discard a batch on rejection. A missing or uneditable message
+        // starts a fresh stack. A rejected new stack falls back to one plain post.
+        if (batch?.rich) {
+          queue.retrySeparate(
+            Date.now() + Math.max(1500, error.retryAfter * 1000),
+            batch.edit ? undefined : item.id
+          )
+          verifyAt = 0
+          return
+        }
         // Confirm channel access before discarding a rejected article.
         verifyAt = 0
         if (item.attempts > 0) {
@@ -105,6 +129,19 @@ async function start() {
   lock.run('BEGIN EXCLUSIVE')
   const queue = store(stateDir + '/telegram.sqlite', settings.channel.toLowerCase())
   const api = publisher(settings)
+  // Close the editable tail before an intervening channel post, including
+  // when its acknowledgement is lost. Pin/unpin alone do not publish content.
+  const announcements = {
+    ...api,
+    postDirectory(...args: Parameters<typeof api.postDirectory>) {
+      queue.closeStack()
+      return api.postDirectory(...args)
+    },
+    send(...args: Parameters<typeof api.send>) {
+      queue.closeStack()
+      return api.send(...args)
+    }
+  }
   const index: Inventory | undefined = settings.directory
     ? process.env.TELEGRAM_INVENTORY
       ? await Bun.file(process.env.TELEGRAM_INVENTORY).json()
@@ -140,7 +177,7 @@ async function start() {
       try {
         const chat = queue.progress().chat
         const db = runtime()
-        if (chat && db && (await sync(chat, api, directory(index, activeSources(db))))) {
+        if (chat && db && (await sync(chat, announcements, directory(index, activeSources(db))))) {
           nextCheck = Date.now() + 1500
           queue.delay(nextCheck)
         }
@@ -163,7 +200,7 @@ async function start() {
       nextReportCheck = Date.now() + 60000
       try {
         const chat = queue.progress().chat
-        if (chat && (await reports(chat, api))) queue.delay(Date.now() + 1500)
+        if (chat && (await reports(chat, announcements))) queue.delay(Date.now() + 1500)
       } catch (error) {
         const wait = error instanceof TelegramError ? error.retryAfter : 0
         if (wait) queue.delay(Date.now() + wait * 1000)

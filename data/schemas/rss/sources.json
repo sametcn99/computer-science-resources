@@ -1,0 +1,126 @@
+{
+  "title": "CSBuddy RSS sources",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "../schemas/rss/sources.json"
+    },
+    "catalogOnly": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "pattern": "^https?:\\/\\/",
+        "format": "uri"
+      },
+      "uniqueItems": true
+    },
+    "pinnedOnlyTopics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "aggregatorTopics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "blockedFeeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "^https:\\/\\/[^\\s@#/?]+(?:[/?][^\\s#]*)?$",
+            "format": "uri"
+          },
+          "query": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": ["url"],
+        "additionalProperties": false
+      }
+    },
+    "pins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "^https?:\\/\\/",
+            "format": "uri"
+          },
+          "feedUrl": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "^https:\\/\\/[^\\s@#/?]+(?:[/?][^\\s#]*)?$",
+            "format": "uri"
+          },
+          "datedIndex": {
+            "format": "regex",
+            "description": "Case-insensitive JavaScript regular expression without delimiters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "sectionIndex": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": "^https:\\/\\/[^\\s@#/?]+(?:[/?][^\\s#]*)?$",
+                "format": "uri"
+              },
+              "pathPrefix": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\/"
+              }
+            },
+            "required": ["url", "pathPrefix"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["url", "feedUrl"],
+        "additionalProperties": false,
+        "not": {
+          "required": ["datedIndex", "sectionIndex"]
+        }
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "catalogOnly",
+    "pinnedOnlyTopics",
+    "aggregatorTopics",
+    "blockedFeeds",
+    "pins"
+  ],
+  "additionalProperties": false
+}

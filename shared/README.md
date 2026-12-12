@@ -1,0 +1,14 @@
+# Shared application code
+
+These modules define data formats and behavior used across CSBuddy services. Keep them independent of service entry points. Check the importing environments before adding Bun or SQLite dependencies to code used in the browser.
+
+## Find a shared contract
+
+[Catalog settings](../data/catalog-settings/) and [resource moves](../data/resource-moves.json) supply the editorial rules for shared catalog helpers.
+
+- [runtime/](runtime/) reads worker state, page dates and catalog order. Schema changes belong in [worker/runtime.ts](../worker/runtime.ts).
+- [rss/](rss/) contains article, link, ranking and publication helpers. Feed fetching and publishing live in [worker/rss/](../worker/rss/README.md).
+- [connection-schema.ts](connection-schema.ts), [destinations.ts](destinations.ts) and [payloads.ts](payloads.ts) support connection configuration and delivery.
+- [vault-protocol.ts](vault-protocol.ts) defines operations shared by the [Private client](../connections/README.md) and [relay](../vault-sync/README.md).
+
+Run checks from the repository root for the consumers you changed. Start with `bun run check:rss` for publication changes or `bun run check:connections` for delivery changes.

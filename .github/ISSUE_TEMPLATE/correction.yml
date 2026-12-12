@@ -5,6 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        For an article in the RSS reader, [correct its details](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-metadata.yml) or [correct the publisher](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml).
         If a listing should be deleted, [request removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml). If a destination is dangerous, [report it privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new) and avoid posting the link here.
   - type: input
     id: resource

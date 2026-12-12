@@ -1,3 +1,6 @@
+import { parserPolicy, rules } from './rules'
+import { revisionTarget } from './quality'
+import { publicationFor } from './publishers'
 import type { CatalogSource, Site } from '../catalog'
 import { resourceAnnouncements } from './announcements'
 import type { Post } from '../../shared/rss/posts'
@@ -10,7 +13,7 @@ import { collectPosts } from './posts'
 import { jobsByHost, singleHost } from './hosts'
 import { pageSize } from '../../shared/resources'
 import type { Publication } from '../../shared/rss/publication'
-import { discoverFeed, fetchFeed, isWikiEditLog, type FeedPosts } from './feeds'
+import { discoverFeed, fetchFeed, type FeedPosts } from './feeds'
 import { HttpError, type Validators } from '../download'
 import { retryDelay } from '../retry'
 
@@ -19,13 +22,23 @@ const day = 1440 * minute
 const week = 7 * day
 export const retention = lifetime
 
-function recentPosts(db: ReturnType<typeof openRuntime>, posts: FeedPosts, now: number) {
+function recentPosts(
+  db: ReturnType<typeof openRuntime>,
+  posts: FeedPosts,
+  now: number,
+  feed: string
+) {
   const existing = db.query<{ published: string }, [string]>(
     "SELECT json_extract(payload,'$.published') published FROM rss_events WHERE url=?"
   )
   return posts.filter((post) => {
     const previous = existing.get(post.url)
-    if (previous) post.published = previous.published
+    // A date from an article index supersedes the former site-wide update time.
+    if (
+      previous &&
+      (!rules.adapters.get(feed)?.datedIndex || previous.published < (post.published ?? ''))
+    )
+      post.published = previous.published
     const date = Date.parse(post.published ?? '')
     return date > now - retention
   })
@@ -68,47 +81,101 @@ export function openStore(
     expiresAt: Infinity,
     announcements: [] as Post[]
   })
-  db.transaction(() => {
-    if (inventory) store.announcements = resourceAnnouncements(db, inventory, now, retention)
-    db.run(
-      'INSERT OR IGNORE INTO rss_events(url,payload,discovered) SELECT url,payload,? FROM articles WHERE url NOT IN (SELECT url FROM rss_events)',
-      [now]
-    )
-    identify(db, [], now, true)
-    const active = new Set(rows.map((row) => row.url))
-    for (const { url } of db.query<{ url: string }, []>('SELECT url FROM sources').all())
-      if (!active.has(url)) db.run('DELETE FROM sources WHERE url=?', [url])
-    // Detach cached mappings too, otherwise a different book inherits the same posts.
-    for (const { url } of db
-      .query<{ url: string }, []>(
-        "SELECT url FROM feeds WHERE url LIKE 'https://en.wikibooks.org/%'"
+  try {
+    db.transaction(() => {
+      if (inventory) store.announcements = resourceAnnouncements(db, inventory, now, retention)
+      db.run(
+        'INSERT OR IGNORE INTO rss_events(url,payload,discovered) SELECT url,payload,? FROM articles WHERE url NOT IN (SELECT url FROM rss_events)',
+        [now]
       )
-      .all()) {
-      if (isWikiEditLog(url))
-        db.run('UPDATE sources SET feed=NULL, discovery=? WHERE feed=?', [now, url])
-    }
-    // Pinned feeds use the normal refresh and retry queues, never HTML rediscovery.
-    // Mark them so removing a pin returns the page to discovery on the next startup.
-    const pinned = Number.MAX_SAFE_INTEGER
-    for (const { url, feedUrl: feed } of rows) {
-      if (feed) db.query("INSERT OR IGNORE INTO feeds(url,posts,due) VALUES(?,'[]',0)").run(feed)
-      db.query(`INSERT INTO sources VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET feed=excluded.feed, discovery=excluded.discovery
+      // Retire old revision snapshots once so startup cannot backfill the old
+      // URLs as new events after the migration.
+      const revisions = new Set<string>()
+      // Reuse the delivery sequence when a cached revision becomes a canonical page.
+      for (const { url } of db
+        .query<{ url: string }, []>(
+          "SELECT url FROM rss_events WHERE instr(url,'?')>0 ORDER BY sequence DESC"
+        )
+        .all()) {
+        const parsed = URL.parse(url)
+        const task = parsed && revisionTarget(parsed)
+        if (!task) continue
+        revisions.add(url)
+        db.run(
+          "UPDATE OR IGNORE rss_events SET url=?,payload=json_set(json_remove(payload,'$.publisherUrl'),'$.url',?) WHERE url=?",
+          [task, task, url]
+        )
+      }
+      if (revisions.size) {
+        const retired = db
+          .query<{ slot: number }, [string]>(`
+        SELECT DISTINCT p.slot FROM articles a JOIN positions p ON p.article=a.id
+        WHERE a.url IN (SELECT value FROM json_each(?))`)
+          .all(JSON.stringify([...revisions]))
+        for (const { slot } of retired) {
+          db.run('DELETE FROM positions WHERE slot=?', [slot])
+          db.run('DELETE FROM publications WHERE slot=?', [slot])
+        }
+        if (retired.length) removeUnpublishedArticles(db)
+      }
+      identify(db, [], now, true)
+      const active = new Set(rows.map((row) => row.url))
+      for (const { url } of db.query<{ url: string }, []>('SELECT url FROM sources').all())
+        if (!active.has(url)) db.run('DELETE FROM sources WHERE url=?', [url])
+      // Detach cached mappings too, otherwise a different source inherits the same posts.
+      for (const { url } of db.query<{ url: string }, []>('SELECT url FROM feeds').all()) {
+        if (rules.blocked(url))
+          db.run('UPDATE sources SET feed=NULL, discovery=? WHERE feed=?', [now, url])
+      }
+      // Pinned feeds use the normal refresh and retry queues, never HTML rediscovery.
+      // Mark them so removing a pin returns the page to discovery on the next startup.
+      const pinned = Number.MAX_SAFE_INTEGER
+      for (const { url, feedUrl: feed } of rows) {
+        if (feed) db.query("INSERT OR IGNORE INTO feeds(url,posts,due) VALUES(?,'[]',0)").run(feed)
+        // A formerly discovered broad feed may return 304 for its unfiltered cache.
+        if (feed)
+          db.run(
+            "UPDATE feeds SET posts='[]',etag=NULL,modified=NULL,due=0 WHERE url=? AND posts<>'[]' AND EXISTS(SELECT 1 FROM sources WHERE url=? AND feed=? AND discovery<>?)",
+            [feed, url, feed, pinned]
+          )
+        db.query(`INSERT INTO sources VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET feed=excluded.feed, discovery=excluded.discovery
         WHERE (excluded.feed IS NOT NULL AND (sources.feed IS NOT excluded.feed OR sources.discovery<>?))
            OR (excluded.feed IS NULL AND sources.discovery=?)`).run(
-        url,
-        feed ?? null,
-        feed ? pinned : now,
-        pinned,
-        pinned
+          url,
+          feed ?? null,
+          feed ? pinned : now,
+          pinned,
+          pinned
+        )
+      }
+      db.run(
+        'DELETE FROM rss_discovery WHERE source IN (SELECT url FROM sources WHERE discovery=?)',
+        [pinned]
       )
-    }
-    db.run(
-      'DELETE FROM rss_discovery WHERE source IN (SELECT url FROM sources WHERE discovery=?)',
-      [pinned]
-    )
-    db.run('DELETE FROM feeds WHERE NOT EXISTS(SELECT 1 FROM sources WHERE feed=feeds.url)')
-    publish(store, now)
-  })()
+      db.run('DELETE FROM feeds WHERE NOT EXISTS(SELECT 1 FROM sources WHERE feed=feeds.url)')
+      // A 304 cannot restore entries removed before the feed limit. Reparse on
+      // policy changes while retaining the last successful refresh and retry delay.
+      const save = db.query('INSERT OR REPLACE INTO rss_parser_rules(feed,digest) VALUES(?,?)')
+      for (const { url, digest } of db
+        .query<{ url: string; digest: string | null }, []>(
+          'SELECT url,digest FROM feeds LEFT JOIN rss_parser_rules ON feed=url'
+        )
+        .all()) {
+        const { digest: next, scoped } = parserPolicy(url)
+        if (next === digest) continue
+        if (digest !== null || scoped)
+          db.run(
+            'UPDATE feeds SET etag=NULL,modified=NULL,due=CASE WHEN failures=0 THEN 0 ELSE due END WHERE url=?',
+            [url]
+          )
+        save.run(url, next)
+      }
+      publish(store, now)
+    })()
+  } catch (error) {
+    db.close()
+    throw error
+  }
   return store
 }
 
@@ -132,7 +199,7 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
         )
         .all()) {
         const cached: FeedPosts = JSON.parse(feed.posts)
-        const retained = recentPosts(db, cached, now)
+        const retained = recentPosts(db, cached, now, feed.url)
         const data = JSON.stringify(retained)
         if (data !== feed.posts) update.run(data, feed.url)
         for (const post of retained) oldest = Math.min(oldest, Date.parse(post.published!))
@@ -145,15 +212,26 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
       )
       db.announcements = db.announcements.filter((post) => post.published! > cutoff)
       const announcements = db.announcements
+      // A site-wide feed can be credited to a publisher outside the resource catalog.
+      const publishers = new Set<string>()
+      for (const row of db.rows) {
+        if (!links[row.url]) continue
+        const publisher = publicationFor(row)
+        if (publisher) publishers.add(publisher.url)
+      }
       // A cursor, facet list and compressed export must expire together.
       const expiredSlots = db
-        .query<{ slot: number }, [string, string]>(`
+        .query<{ slot: number }, [string, string, string]>(`
       SELECT DISTINCT p.slot FROM articles a JOIN positions p ON p.article=a.id
-      WHERE (a.source NOT IN (SELECT url FROM sources) AND a.url NOT IN (SELECT value FROM json_each(?)))
+      WHERE (a.source NOT IN (SELECT url FROM sources) AND a.source NOT IN (SELECT value FROM json_each(?)) AND a.url NOT IN (SELECT value FROM json_each(?)))
         OR json_extract(a.payload,'$.published') IS NULL
         OR json_extract(a.payload,'$.published') <= ?
     `)
-        .all(JSON.stringify(announcements.map((post) => post.url)), cutoff)
+        .all(
+          JSON.stringify([...publishers]),
+          JSON.stringify(announcements.map((post) => post.url)),
+          cutoff
+        )
       for (const { slot } of expiredSlots) {
         db.run('DELETE FROM positions WHERE slot=?', [slot])
         db.run('DELETE FROM publications WHERE slot=?', [slot])
@@ -301,7 +379,7 @@ export async function poll(
         : Math.min(day, Math.ceil(feed.interval * 1.25))
       db.transaction(() => {
         if (posts) {
-          const data = JSON.stringify(recentPosts(db, posts, now))
+          const data = JSON.stringify(recentPosts(db, posts, now, feed.url))
           if (
             db.query('UPDATE feeds SET posts=? WHERE url=? AND posts<>?').run(data, feed.url, data)
               .changes
@@ -370,7 +448,7 @@ export async function poll(
               `INSERT OR IGNORE INTO feeds(url,posts,etag,modified,due,interval,checked,success) VALUES(?,?,?,?,?,?,?,?)`,
               [
                 link,
-                JSON.stringify(recentPosts(db, posts, now)),
+                JSON.stringify(recentPosts(db, posts, now, link)),
                 validators.etag,
                 validators.modified,
                 now + interval,
@@ -380,6 +458,10 @@ export async function poll(
               ]
             )
           }
+          db.run('INSERT OR IGNORE INTO rss_parser_rules(feed,digest) VALUES(?,?)', [
+            link,
+            parserPolicy(link).digest
+          ])
           db.run('DELETE FROM rss_discovery WHERE source=?', [source.url])
           mapped++
           db.run('UPDATE sources SET feed=? WHERE url=?', [link, source.url])

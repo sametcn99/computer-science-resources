@@ -9,7 +9,6 @@
       "name": "Brendan Gregg's Performance Blog",
       "url": "https://www.brendangregg.com/blog/",
       "addedAt": "2026-12-10T00:09:41Z",
-      "feedUrl": "https://www.brendangregg.com/blog/rss.xml",
       "description": "Read technical articles on systems performance, profiling and observability.",
       "summary": "The archive explains how to investigate Linux and application performance using measurement techniques and diagnostic tools. Readers can learn to formulate hypotheses, read profiler output and interpret diagrams that summarize where time is spent.",
       "price": "free"
@@ -18,7 +17,6 @@
       "name": "research!rsc",
       "url": "https://research.swtch.com/",
       "addedAt": "2026-12-10T00:09:41Z",
-      "feedUrl": "https://research.swtch.com/feed.atom",
       "description": "Browse Russ Cox's articles on programming languages, algorithms and software development.",
       "summary": "The archive includes long-form explanations of implementation techniques and the history of computing ideas, including regular expressions and programming tools. It connects design ideas to code and traces how different approaches behave.",
       "price": "free"
@@ -35,7 +33,6 @@
       "name": "Julia Evans' Blog",
       "url": "https://jvns.ca/",
       "addedAt": "2026-12-10T00:09:41Z",
-      "feedUrl": "https://jvns.ca/atom.xml",
       "description": "Read illustrated explanations of Linux, networks, Git and software debugging.",
       "summary": "The written archive covers practical questions about development tools and operating systems. Many articles reconstruct a confusing observation and show how a small experiment or diagram can make the behavior understandable.",
       "price": "free"
@@ -92,7 +89,6 @@
       "name": "Simon Willison's Weblog",
       "url": "https://simonwillison.net/",
       "addedAt": "2026-12-10T00:22:00Z",
-      "feedUrl": "https://simonwillison.net/atom/everything/",
       "description": "Read written articles on data tooling, web development and language-model experiments.",
       "summary": "The archive combines long-form explainers with implementation notes and report links. Written examples show how the author evaluates behavior, builds small prototypes and documents practical results.",
       "price": "free"
@@ -301,7 +297,6 @@
       "name": "Lil'Log",
       "url": "https://lilianweng.github.io/",
       "addedAt": "2026-12-10T00:22:00Z",
-      "feedUrl": "https://lilianweng.github.io/index.xml",
       "description": "Browse written machine learning surveys and technical notes by Lilian Weng.",
       "summary": "The archive explains reinforcement learning, generative models and model evaluation through diagrams, mathematical context and references. Articles serve as a starting point for following full papers on a topic.",
       "price": "free"
@@ -1638,7 +1633,6 @@
       "name": "Andrej Karpathy – Technical Writing",
       "url": "https://karpathy.github.io/",
       "addedAt": "2026-12-10T05:33:03Z",
-      "feedUrl": "https://karpathy.github.io/feed.xml",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Andrej Karpathy – Technical Writing publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2423,7 +2417,6 @@
       "name": "Dan Abramov – Overreacted",
       "url": "https://overreacted.io/",
       "addedAt": "2026-12-11T21:17:04Z",
-      "feedUrl": "https://overreacted.io/rss.xml",
       "description": "Explore articles about React, rendering and mental models for JavaScript.",
       "summary": "Follow the examples of state and effects across successive renders. Predict which values an event handler will see before stepping through the explanation.",
       "price": "free"
@@ -3232,7 +3225,6 @@
       "name": "Samet Can Cıncık’s Blog",
       "url": "https://sametcc.me/blog",
       "addedAt": "2026-12-12T17:46:58Z",
-      "feedUrl": "https://sametcc.me/rss.xml",
       "description": "Explore React and TypeScript architecture and how to evaluate AI model benchmarks.",
       "summary": "Samet Can Cıncık’s English engineering posts compare a server-rendered Next.js inbox with a live Vite dashboard. Follow how each application loads data, handles forms and tests components. A separate essay examines how benchmark design shapes claims about new AI models.",
       "price": "free"

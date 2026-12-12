@@ -27,7 +27,6 @@
       "name": "Exercism",
       "url": "https://exercism.org/",
       "addedAt": "2026-05-16T21:47:34Z",
-      "feedUrl": "https://exercism.org/blog.rss",
       "description": "Free code mentorship and practice in 70+ programming languages with mentor feedback.",
       "summary": "Exercism’s language tracks pair bite-sized exercises with test suites and optional mentor feedback. A learner might implement a small string utility, run the tests, then revise the code after a mentor points out an idiom specific to the language. The format works for both first-time learners and programmers trying a new language.",
       "price": "free",
@@ -237,14 +236,6 @@
       "description": "Large collection of algorithmic problems with community solutions.",
       "summary": "Sphere Online Judge (SPOJ) hosts programming problems with specified input and output formats, time limits and memory limits. Submit a program in a supported language and use the judge’s verdict to distinguish wrong answers from performance problems. The archive is useful for practicing contest-style implementation.",
       "price": "free"
-    },
-    {
-      "name": "VetBoss",
-      "url": "https://www.vetboss.com/",
-      "addedAt": "2026-05-16T21:58:03Z",
-      "description": "System design and coding interview simulation with real-world scenarios.",
-      "summary": "VetBoss offers IT training and career support for eligible veterans. Its site covers technical education, eligibility and routes into technology jobs. The linked program has a different purpose from the mock coding and system design interviews originally associated with this entry.",
-      "price": "paid"
     },
     {
       "name": "AlgoExpert - Systems Expert",

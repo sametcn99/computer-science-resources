@@ -1,3 +1,5 @@
+import type { View } from '../../../data/rss-schemas'
+import viewData from '../../../data/rss/views.json'
 import { maxQuery } from '../../../shared/search'
 
 export const tabs = ['All', 'Unread', 'Saved', 'Most Read'] as const
@@ -45,59 +47,10 @@ export function connectionSelection(f: Filters) {
   }
 }
 
-export const presets: SavedView[] = [
-  {
-    id: 'most-read-day',
-    name: 'Most Read · Last 24 hours',
-    filters: { ...defaults, tab: 'Most Read', window: '24h' }
-  },
-  {
-    id: 'most-read-week',
-    name: 'Most Read · Last 7 days',
-    filters: { ...defaults, tab: 'Most Read', window: '7d' }
-  },
-  { id: 'morning', name: 'Morning briefing', filters: { ...defaults, tab: 'Unread', days: '1' } },
-  {
-    id: 'engineering',
-    name: 'Engineering weekly',
-    filters: { ...defaults, topics: ['Engineering Publications'], days: '7' }
-  },
-  {
-    id: 'research',
-    name: 'Research roundup',
-    filters: { ...defaults, topics: ['Academic Journals', 'Research Archives'], days: '30' }
-  },
-  {
-    id: 'hacker-news-today',
-    name: 'Hacker News today',
-    filters: { ...defaults, topics: ['Hacker News'], days: '1' }
-  },
-  {
-    id: 'show-hn',
-    name: 'Show HN projects',
-    filters: { ...defaults, sources: ['https://news.ycombinator.com/show'], days: '7' }
-  },
-  {
-    id: 'ask-hn',
-    name: 'Ask HN discussions',
-    filters: { ...defaults, sources: ['https://news.ycombinator.com/ask'], days: '7' }
-  },
-  {
-    id: 'technical-articles',
-    name: 'Technical deep dives',
-    filters: { ...defaults, topics: ['Technical Articles'], days: '7' }
-  },
-  {
-    id: 'security',
-    name: 'Security this week',
-    filters: { ...defaults, query: 'security', days: '7' }
-  },
-  {
-    id: 'machine-learning',
-    name: 'Machine learning weekly',
-    filters: { ...defaults, query: 'machine learning', days: '7' }
-  }
-]
+export const presets: SavedView[] = (viewData.views as View[]).map((view) => ({
+  ...view,
+  filters: { ...defaults, ...view.filters }
+}))
 
 function selected(values: string[], size: number, limit: number) {
   return [...new Set(values.filter((value) => value && value.length <= size))].slice(0, limit)

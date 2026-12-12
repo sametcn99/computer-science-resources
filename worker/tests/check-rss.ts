@@ -1,3 +1,4 @@
+import './check-rss-quality'
 import { expect, spyOn } from 'bun:test'
 import { catalogSources, sites } from '../catalog'
 import { collectPosts } from '../rss/posts'

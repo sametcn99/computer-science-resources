@@ -1,3 +1,4 @@
+import previewRules from '../../data/catalog-settings/preview.json'
 import { maxUrlLength } from '../download'
 import { parse } from 'tldts'
 import { Parser } from 'htmlparser2'
@@ -76,12 +77,12 @@ export function parseHead(html: string, url: URL, name?: string) {
   )
     return { preview: null, links: [], blocked: true }
   const site = clean(tags.get('og:site_name'), 55)
-  const generic = /^(home|home page|steam store|loading|login|welcome)$/i.test(heading ?? '')
-  const wrongGame =
-    url.hostname === 'store.steampowered.com' &&
+  const generic = previewRules.ignoredTitles.includes(heading?.toLowerCase() ?? '')
+  const wrongTitle =
+    previewRules.requireResourceName.includes(url.hostname) &&
     name !== undefined &&
     !heading?.toLowerCase().includes(name.toLowerCase())
-  const preview = heading && !generic && !wrongGame ? { title: heading, description, site } : null
+  const preview = heading && !generic && !wrongTitle ? { title: heading, description, site } : null
   icons.sort((a, b) => Math.abs(80 - a.size) - Math.abs(80 - b.size))
   const links = new Set(icons.map((i) => i.link.href).slice(0, 2))
   links.add(new URL('/favicon.ico', url).href)

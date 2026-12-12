@@ -1,3 +1,4 @@
+import publications from '../../data/catalog-settings/publications.json'
 import { all, categories, pages } from './catalog'
 import { origin, pageSize, resourcePath, siteName, sponsorPath } from './shared'
 import { priceLabels } from '../../data/pricing.json'
@@ -70,7 +71,7 @@ register('/rss', {
   label: 'Articles & Research',
   description:
     'Recent engineering articles, technical writing and research from across the archive.',
-  category: 'articles-research',
+  category: publications.category,
   footer: siteName,
   badge: 'Latest posts'
 })
@@ -85,7 +86,7 @@ register('/docs/rss-connections', {
   title: 'RSS Connections',
   label: 'RSS guide',
   description: 'Filter articles, schedule webhook deliveries and manage your connections.',
-  category: 'articles-research',
+  category: publications.category,
   footer: siteName,
   badge: 'Webhooks'
 })

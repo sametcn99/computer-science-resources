@@ -219,10 +219,16 @@ async function checkPage(url: URL) {
     expect(schema.mainEntity.itemListElement.map((item) => item.url)).toStrictEqual(
       posts.slice(0, 24).map((post) => post.url)
     )
-    const outbound = Array.from(
-      html.matchAll(/<h2><a href="([^"]+)" target="_blank" rel="noopener"/g),
-      (m) => m[1]
-    )
+    const outbound: string[] = []
+    new HTMLRewriter()
+      .on('li.card h2 > a[href]', {
+        element(link) {
+          expect(link.getAttribute('target')).toBe('_blank')
+          expect(link.getAttribute('rel')?.split(/\s+/)).toContain('noopener')
+          outbound.push(link.getAttribute('href')!)
+        }
+      })
+      .transform(html)
     expect(outbound.length).toBe(schema.mainEntity.itemListElement.length)
     outbound.forEach((href, i) => {
       checkReferral(

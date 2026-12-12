@@ -1,0 +1,75 @@
+{
+  "$schema": "../schemas/rss/normalization.json",
+  "revisions": [
+    {
+      "host": "rosettacode.org",
+      "pathPrefix": "/wiki/",
+      "removeQuery": ["diff", "oldid"]
+    }
+  ],
+  "identities": [
+    {
+      "preferredHost": "jair.org",
+      "aliases": ["www.jair.org"],
+      "path": "^/index\\.php/jair/article/view/(\\d+)/?$"
+    }
+  ],
+  "summaries": [
+    {
+      "hosts": ["news.ycombinator.com", "hnrss.org"],
+      "discussion": {
+        "label": "HN discussion",
+        "urlPrefix": "https://news.ycombinator.com/item?id=",
+        "metadata": "(?:^|\\s)Comments URL: https://news\\.ycombinator\\.com/item\\?id=(\\d{1,15})(?: Points: (\\d+) # Comments: (\\d+))?$",
+        "articleSuffix": "(?:^|\\s)Article URL: https?://\\S+$"
+      },
+      "hide": "^Comments$|^(?:Article|Comments) URL: https?://\\S+"
+    },
+    {
+      "hosts": ["research.google"],
+      "tags": [
+        "Health & Bioscience",
+        "Climate & Sustainability",
+        "General Science",
+        "Generative AI",
+        "Algorithms & Theory",
+        "Quantum",
+        "Education Innovation"
+      ]
+    },
+    {
+      "hosts": ["journals.tubitak.gov.tr", "journal.binus.ac.id"],
+      "titleTag": {
+        "pattern": "^(?:Cover and Contents|Editorial Page and Table of Contents?)$",
+        "label": "Issue contents"
+      }
+    },
+    {
+      "hosts": ["www.researchsquare.com"],
+      "hide": "^An article created on [\\d :-]+$"
+    },
+    {
+      "hosts": ["dev.to"],
+      "frontMatter": true
+    },
+    {
+      "hosts": ["rosettacode.org"],
+      "trimFrom": "← Older revision|Revision as of|Line [\\d,]+:"
+    },
+    {
+      "hosts": ["css-tricks.com"],
+      "literalElements": [
+        "audio",
+        "video",
+        "picture",
+        "source",
+        "track",
+        "input",
+        "output",
+        "canvas",
+        "select",
+        "button"
+      ]
+    }
+  ]
+}
