@@ -17,21 +17,7 @@ if (action === 'snapshot') {
   const changes = Object.keys({ ...prev, ...current }).filter(
     (path) => prev[path] !== current[path]
   )
-  if (action === 'dates') {
-    const dates: Record<string, { date: string; hash: string }> =
-      await Bun.file('data/page-updates.json').json()
-    for (const path of changes) {
-      if (!current[path]) delete dates[path]
-      else if (dates[path]?.hash !== current[path])
-        dates[path] = {
-          date: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(
-            new Date()
-          ),
-          hash: current[path]
-        }
-    }
-    await Bun.write('data/page-updates.json', JSON.stringify(dates, null, 2) + '\n')
-  } else if (action === 'submit') {
+  if (action === 'submit') {
     const key = Bun.env.INDEXNOW_KEY
     if (!key || !/^[a-zA-Z0-9-]{8,128}$/.test(key)) throw Error('Missing or invalid INDEXNOW_KEY')
     const urlList = [...new Set(selection)].map((path) => {
@@ -70,7 +56,7 @@ if (action === 'snapshot') {
     })
     if (!response.ok) throw Error('IndexNow status ' + response.status)
     console.log('IndexNow request status', response.status)
-  } else if (action) throw Error('Expected snapshot, dates, submit or no action for a dry run.')
+  } else if (action) throw Error('Expected snapshot, submit or no action for a dry run.')
   await Bun.write(root + '/changes.json', JSON.stringify(changes, null, 2) + '\n')
   console.log(changes.length, 'changed paths in', root + '/changes.json')
 }

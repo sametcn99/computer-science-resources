@@ -19,7 +19,8 @@
       "addedAt": "2026-05-16T21:58:03Z",
       "description": "Hands-on Kubernetes and DevOps courses with lab environments.",
       "summary": "KodeKloud pairs guided video courses with interactive labs across DevOps, Kubernetes, cloud, and related technologies. Learners watch a concept, then apply it in a temporary environment instead of relying on passive study alone. The course catalog serves students and working engineers preparing for technical roles or certifications.",
-      "price": "freemium"
+      "price": "freemium",
+      "exercise": "Choose a container lab and check its access requirements. Reproduce one command outside the guided steps and explain its output."
     }
   ]
 }

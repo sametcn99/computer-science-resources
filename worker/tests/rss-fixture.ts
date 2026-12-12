@@ -37,6 +37,10 @@ export const samplePreview = {
 if (import.meta.main) {
   if (!Bun.env.CSBUDDY_STORAGE) throw Error('Set CSBUDDY_STORAGE to a temporary test directory')
   const db = await fixture(Bun.env.CSBUDDY_STORAGE, Date.now())
+  const { catalogRevisions, syncRevisions } = await import('../page-revisions')
+  const hashes = await catalogRevisions()
+  syncRevisions(db, new Map([['/resource/sqlbolt.com', 'previous']]))
+  syncRevisions(db, hashes)
   const insert = db.query('INSERT INTO previews(url,preview,checked) VALUES(?,?,?)')
   insert.run('https://sqlbolt.com/', JSON.stringify(samplePreview), Date.now())
   insert.run('https://leetcode.com/', JSON.stringify({ title: 'LeetCode' }), Date.now())

@@ -11,7 +11,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "Interactive SQL tutorials and exercises.",
       "summary": "SQLZoo’s tutorial starts with simple SELECT questions, then uses tables such as World and movie data to introduce filtering, joins, and aggregation. Type a query, compare its result with the exercise target, and move on when it works. The sequence gives SQL beginners a hands-on path through common query patterns.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Before running a JOIN, predict the row count. Find a key that occurs more than once and explain how it changes your prediction."
     },
     {
       "name": "Select Star SQL",
@@ -19,7 +20,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free SQL tutorial based on real datasets.",
       "summary": "Select Star SQL teaches analysis through an interactive book built around real datasets. Each project starts with a question readers investigate by writing queries. Beginners can see how changing a filter or grouping the results differently changes the conclusion they draw from the data.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Turn a question about the dataset into a count. Add one condition at a time and explain which rows disappear."
     },
     {
       "name": "HackerRank - SQL",
@@ -27,7 +29,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "SQL practice problems from basic to advanced.",
       "summary": "HackerRank’s SQL domain offers graded challenges from basic SELECT statements to more advanced query topics. Submit a query and the platform checks it against test cases, making it easy to practice precision and edge cases. The exercises work well for learners strengthening SQL or preparing for technical screens.",
-      "price": "freemium"
+      "price": "freemium",
+      "exercise": "Solve a basic selection challenge, then change your ordering to break ties explicitly. Compare your output with the expected rows."
     },
     {
       "name": "LeetCode - SQL",
@@ -35,7 +38,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "SQL interview problems and solutions.",
       "summary": "LeetCode’s SQL problems supply table schemas, example rows and an expected result. Write a query to produce that result and submit it for checking against additional cases. The exercises give interview candidates practice with joins, grouping, ranking and the handling of missing or repeated values.",
-      "price": "freemium"
+      "price": "freemium",
+      "exercise": "Try a database problem with missing matches. Show why an inner join loses rows and write an alternative that keeps them."
     },
     {
       "name": "SQLBolt",
@@ -44,7 +48,8 @@
       "description": "Practise SELECT, filters and JOINs in an interactive browser editor.",
       "summary": "SQLBolt pairs concise explanations with an editor where each lesson’s query can be tried immediately. Early exercises cover SELECT, conditions, and sorting before moving into joins and other operations. This short-step format helps a first-time SQL learner connect a new clause with the rows it returns.",
       "price": "free",
-      "searchTitle": "SQLBolt SQL Lessons and Interactive JOIN Exercises"
+      "searchTitle": "SQLBolt SQL Lessons and Interactive JOIN Exercises",
+      "exercise": "Start with the movies table. Return only the titles, then add a year filter and explain why each remaining movie qualifies. Already know SELECT? Try lessons 6 and 7. Predict which rows disappear when you switch from an outer join to an inner join."
     },
     {
       "name": "Mode SQL Tutorial",
@@ -60,7 +65,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "SQL tutorial with interactive exercises.",
       "summary": "W3Schools breaks SQL into short lessons on statements, clauses and database operations. Open an example in the interactive editor, change the query and see how the returned rows change. Exercises let beginners check their understanding of filtering, sorting, joins and aggregate functions.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Edit a SELECT example to return two customer columns. Compare filtering by country with sorting by country."
     },
     {
       "name": "Schemaverse",
@@ -76,7 +82,8 @@
       "addedAt": "2026-05-16T21:58:03Z",
       "description": "PostgreSQL exercises from basic to advanced with a real database schema.",
       "summary": "pgExercises organizes practice around a sample PostgreSQL database, beginning with simple queries and extending through joins, subqueries, updates, aggregates, date functions, and recursion. Each task asks for a concrete result, so learners can test a technique as soon as they read about it. It suits anyone building practical PostgreSQL fluency.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Use the club bookings to calculate a total per member. Repeat with a window function and explain why individual bookings remain visible."
     },
     {
       "name": "SQL Practice",
@@ -84,7 +91,8 @@
       "addedAt": "2026-05-16T21:58:03Z",
       "description": "Browser-based SQL practice with instant query execution and results.",
       "summary": "SQL Practice provides an online terminal and a practice database for solving query questions. Learners write statements, run them, and inspect results while working through common SQL patterns. Its direct, browser-based format is appropriate for beginners who want to experiment without installing a database locally.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Write a query on the patients table that counts records by city. Decide how to represent a missing city before checking the answer."
     },
     {
       "name": "DataLemur",
@@ -92,7 +100,8 @@
       "addedAt": "2026-05-16T21:58:03Z",
       "description": "SQL interview questions from top tech companies with solutions.",
       "summary": "DataLemur centers its practice on SQL and data science interview prompts, with company-themed questions and difficulty labels. Candidates write a query for each scenario, then use explanations to compare their reasoning. The problem format is most useful after learning SQL basics, when preparing for analytics or data roles.",
-      "price": "freemium"
+      "price": "freemium",
+      "exercise": "Pick a SQL interview question about activity over time. Draw a timeline first and test the interval boundaries in your query."
     },
     {
       "name": "StrataScratch",
@@ -100,7 +109,8 @@
       "addedAt": "2026-05-16T21:58:03Z",
       "description": "Real SQL and Python interview questions from FAANG companies.",
       "summary": "StrataScratch combines SQL and Python interview questions with mock interviews, notebooks, and topic areas such as statistics and visualization. A learner can solve a practical prompt, then broaden the preparation into a simulated interview. The collection targets candidates for data analyst, data science, and machine learning positions.",
-      "price": "freemium"
+      "price": "freemium",
+      "exercise": "Work through a company interview question. State what one row represents before aggregating, then verify your result on a small sample."
     },
     {
       "name": "Learn SQL Online",

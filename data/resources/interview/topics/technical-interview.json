@@ -128,7 +128,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "System design interview preparation with visual architecture explanations.",
       "summary": "ByteByteGo uses diagrams and concise explanations to teach system architecture and technical interview topics. Learners can trace how components such as services, caches, and databases fit into a larger design, then apply that vocabulary in interview practice. It is particularly suited to engineers who find visual overviews helpful when learning system design.",
-      "price": "freemium"
+      "price": "freemium",
+      "exercise": "Redraw one architecture diagram from memory. Trace one write through the system and mark where retries could duplicate work."
     },
     {
       "name": "Grind 75",

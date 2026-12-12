@@ -126,7 +126,8 @@
       "description": "MIT graduate course on distributed systems with Go labs and classic academic readings.",
       "summary": "MIT’s distributed systems course, now listed as 6.5840, provides schedule information, labs, questions, and links to materials from current and past offerings. Learners study graduate-level distributed systems and complete programming labs that explore how distributed components behave. It is suited to students with strong programming foundations seeking rigorous systems work. The course materials are demanding and assume substantial technical preparation.",
       "price": "free",
-      "searchTitle": "MIT 6.824 – Distributed Systems Readings & Go Labs"
+      "searchTitle": "MIT 6.824 – Distributed Systems Readings & Go Labs",
+      "exercise": "Read a replication paper from the MIT schedule. Write down the invariant a lab must preserve if a leader fails during a write."
     },
     {
       "name": "Berkeley CS61A",

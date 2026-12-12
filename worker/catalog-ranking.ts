@@ -1,7 +1,5 @@
 import type { Database } from 'bun:sqlite'
-import trancoSnapshot from '../data/tranco.json'
-import authoritySnapshot from '../data/openpagescore.json'
-import { rankResources } from '../shared/catalog-ranking'
+import { rankResources, rankingSignals } from '../shared/catalog-ranking'
 import { registeredDomain } from '../shared/domains'
 import { prices } from '../shared/resources'
 import type { RankCatalog } from '../shared/runtime/catalog-order'
@@ -11,30 +9,28 @@ import { fetchAuthority } from './metadata/openpagescore'
 import { day } from './metadata/schedule'
 import { openRuntime } from './runtime'
 
-type Authority = { release: string; scores: string }
+type Authority = { release: string; scores: string; catalog: string; checked: number }
 
-export function publishCatalogOrder(db: Database, catalog: RankCatalog, authority?: Authority) {
-  const { tranco, ranks } = db.transaction(() => {
+export function rankingData(db: Database) {
+  return db.transaction(() => {
     const tranco = db.query<{ id: string }, []>('SELECT id FROM tranco').get()?.id
-    const ranks = tranco
-      ? new Map(
-          db.query('SELECT host,rank FROM ranks ORDER BY host').values() as [string, number][]
-        )
-      : new Map(Object.entries(trancoSnapshot.ranks))
-    return { tranco, ranks }
+    const ranks = new Map<string, number>(
+      tranco
+        ? (db.query('SELECT host,rank FROM ranks ORDER BY host').values() as [string, number][])
+        : []
+    )
+    const authority = db.query<Authority, []>('SELECT * FROM catalog_authority WHERE id=1').get()
+    const scores = new Map<string, number>(
+      Object.entries(authority ? JSON.parse(authority.scores) : {})
+    )
+    return { tranco, ranks, authority, scores, signals: rankingSignals(ranks, scores) }
   })()
-  const scores = new Map<string, number>(
-    Object.entries(authority ? JSON.parse(authority.scores) : authoritySnapshot.scores)
-  )
+}
+
+export function publishCatalogOrder(db: Database, catalog: RankCatalog) {
+  const { tranco, ranks, authority, scores, signals } = rankingData(db)
   const version = Bun.SHA256.hash(
-    JSON.stringify([
-      'rank-v1',
-      catalog.id,
-      tranco ?? trancoSnapshot.id,
-      authority?.release ?? authoritySnapshot.release,
-      [...ranks],
-      [...scores]
-    ]),
+    JSON.stringify(['rank-v1', catalog.id, tranco, authority?.release, [...ranks], [...scores]]),
     'hex'
   )
   const activate = db.query(
@@ -46,11 +42,7 @@ export function publishCatalogOrder(db: Database, catalog: RankCatalog, authorit
   }
   const orders = new Map<string, string>()
   for (const collection of catalog.collections) {
-    const rows = rankResources(collection.rows, (url) => {
-      const host = sourceHost(url)
-      const domain = registeredDomain(host)
-      return { trancoRank: ranks.get(host) ?? ranks.get(domain), openPageScore: scores.get(domain) }
-    })
+    const rows = rankResources(collection.rows, signals)
     orders.set(collection.base, JSON.stringify(rows.map(({ url }) => url)))
     if (collection.priceRoutes) {
       for (const price of prices)
@@ -85,10 +77,7 @@ export function publishCatalogOrder(db: Database, catalog: RankCatalog, authorit
   return version
 }
 
-export async function runCatalogRanking() {
-  if (Bun.argv.includes('--init')) return
-  const watch = Bun.argv.includes('--watch')
-  const catalog = await rankingCatalog()
+export async function refreshAuthority(db: Database, catalog: RankCatalog) {
   const domains = [
     ...new Set(
       catalog.collections.flatMap(({ rows }) =>
@@ -96,36 +85,41 @@ export async function runCatalogRanking() {
       )
     )
   ].sort()
+  const { release, scores } = await fetchAuthority(domains)
+  db.run('REPLACE INTO catalog_authority VALUES(1,?,?,?,?)', [
+    catalog.id,
+    release,
+    Date.now(),
+    JSON.stringify(scores)
+  ])
+  console.log(
+    'OpenPageScore',
+    release,
+    Object.keys(scores).length + '/' + domains.length,
+    'domains'
+  )
+}
+
+export async function runCatalogRanking() {
+  if (Bun.argv.includes('--init')) return
+  const watch = Bun.argv.includes('--watch')
+  const catalog = await rankingCatalog()
   const db = openRuntime()
   let retryAfter = 0
   try {
     do {
       try {
-        let authority = db
-          .query<Authority & { catalog: string; checked: number }, []>(
-            'SELECT * FROM catalog_authority WHERE id=1'
-          )
+        const authority = db
+          .query<Authority, []>('SELECT * FROM catalog_authority WHERE id=1')
           .get()
-        publishCatalogOrder(db, catalog, authority ?? undefined)
+        publishCatalogOrder(db, catalog)
         if (
           Date.now() >= retryAfter &&
           (authority?.catalog !== catalog.id || authority.checked < Date.now() - 7 * day)
         ) {
           try {
-            const snapshot = await fetchAuthority(domains)
-            authority = {
-              catalog: catalog.id,
-              checked: Date.now(),
-              release: snapshot.release,
-              scores: JSON.stringify(snapshot.scores)
-            }
-            db.run('REPLACE INTO catalog_authority VALUES(1,?,?,?,?)', [
-              authority.catalog,
-              authority.release,
-              authority.checked,
-              authority.scores
-            ])
-            publishCatalogOrder(db, catalog, authority)
+            await refreshAuthority(db, catalog)
+            publishCatalogOrder(db, catalog)
           } catch (error) {
             retryAfter = Date.now() + 60 * 60 * 1000
             console.warn(

@@ -1,11 +1,12 @@
-import openPageScore from '../data/openpagescore.json'
-import tranco from '../data/tranco.json'
+import { rankingData } from '../worker/catalog-ranking'
+import { runtime } from '../shared/runtime/database'
 import { categories, unique } from '../shared/editorial-catalog'
-import { rankingSignals } from '../shared/catalog-ranking'
 import { registeredDomain } from '../shared/domains'
 import { prices } from '../shared/resources'
 import { sourceHost } from '../shared/source-runs'
 
+const db = runtime()
+const data = db ? rankingData(db) : undefined
 const path = 'docs/catalog-analytics.md'
 const all = unique(categories.flatMap((c) => c.topics.flatMap((t) => t.rows)))
 const domains = new Map<string, { pages: number; hosts: Set<string> }>()
@@ -23,7 +24,7 @@ for (const { url, price } of all) {
   domains.set(domain, counts)
   priceCounts.set(price, (priceCounts.get(price) ?? 0) + 1)
 
-  const { trancoRank, openPageScore } = rankingSignals(url)
+  const { trancoRank, openPageScore } = data?.signals(url) ?? {}
   if (trancoRank !== undefined && openPageScore !== undefined) both++
   else if (trancoRank !== undefined) trancoOnly++
   else if (openPageScore !== undefined) openPageOnly++
@@ -69,23 +70,27 @@ const report = [
   '',
   '## Ranking coverage',
   '',
-  'Every resource has a catalog priority. This table shows which resources have external domain data in the checked-in snapshots. The worker refreshes the live ranking independently.',
-  '',
-  '| External signal | Unique URLs |',
-  '| --- | ---: |',
-  '| Both | ' + fmt(both) + ' |',
-  '| Tranco only | ' + fmt(trancoOnly) + ' |',
-  '| OpenPageScore only | ' + fmt(openPageOnly) + ' |',
-  '| Catalog priority only | ' + fmt(catalogOnly) + ' |',
-  '',
-  'Snapshots are [Tranco ' +
-    tranco.id +
-    '](https://tranco-list.eu/list/' +
-    tranco.id +
-    ') and [OpenPageScore](https://openpagescore.com/methodology) based on Common Crawl ' +
-    openPageScore.release +
-    '.',
-  '',
+  ...(data?.tranco && data.authority
+    ? [
+        'Coverage reflects the SQLite data available when this report was generated. The production worker refreshes independently.',
+        '',
+        '| External signal | Unique URLs |',
+        '| --- | ---: |',
+        '| Both | ' + fmt(both) + ' |',
+        '| Tranco only | ' + fmt(trancoOnly) + ' |',
+        '| OpenPageScore only | ' + fmt(openPageOnly) + ' |',
+        '| Catalog priority only | ' + fmt(catalogOnly) + ' |',
+        '',
+        'Snapshots are [Tranco ' +
+          data.tranco +
+          '](https://tranco-list.eu/list/' +
+          data.tranco +
+          ') and [OpenPageScore](https://openpagescore.com/methodology) based on Common Crawl ' +
+          data.authority.release +
+          '.',
+        ''
+      ]
+    : ['Coverage requires both provider datasets in the reporting SQLite database.', '']),
   '## Categories',
   '',
   'Category URL counts are unique within each category. A resource can appear in multiple categories.',

@@ -47,6 +47,7 @@ Exclude existing listings and pending submissions from new picks. Flag paused en
 Draft complete entries using the [batch format](../../../docs/maintenance.md#import-several-resources). Use a private temporary JSON file outside the checkout, e.g. `batch=$(mktemp)`. The top-level object maps each `category/topic` key to an array of entries. Keep research notes and selection IDs outside the JSON.
 
 - Supply `name`, `url`, `addedAt`, `description`, `summary` and `price`. Include the UTC addition time (`date -u +%FT%TZ`) in the preview. Write an original English description of 10–200 characters naming the activity and subject. Write a distinct English summary of 100–800 characters explaining the content, how learners use it and who benefits. Include a verified example. Avoid promotional claims.
+- When the resource supports a specific hands-on task, include an optional English `exercise` (10–800 characters) in the preview and the approved resource. Keep the exercise identical across repeated URLs, including when omitted.
 - Only add `searchTitle` for ambiguous names (1–80 characters). Omit `feedUrl` unless a public HTTPS RSS or Atom feed belongs to the publication and contains dated posts. Keep the readable page in `url`. Repeated exact URLs need identical summaries and consistent explicit feeds.
 - Reuse the repository's Bun checks. Inspect `scripts/merge_resources.ts` and `scripts/catalog-validation.ts` for the import logic, `validateFile` and `validateSummaries`. Run the following preview for existing topics before presenting the list.
 

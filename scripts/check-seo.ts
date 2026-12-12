@@ -4,7 +4,7 @@ import { pages, all, summaries, searchTitles } from '../shared/catalog'
 import { pageSize, pagePath } from '../shared/resources'
 import moves from '../shared/resource-moves.json'
 import { revisions } from '../shared/page-revisions'
-import updates from '../data/page-updates.json'
+import { pageDates } from '../shared/runtime/page-dates'
 import { origin } from '../web/app/shared'
 
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
@@ -55,12 +55,14 @@ expect(archive.pathname + archive.search).toBe('/resources?q=sql&page=2')
 expect((await get('/resources?q=sql&page=2')).status).toBe(200)
 const xml = await (await get('/sitemap.xml')).text()
 const hashes = revisions(all, pages, summaries, searchTitles)
-for (const [path, record] of Object.entries(updates)) {
-  if (record.hash !== hashes.get(path)) continue
-  const item = xml
-    .split('<loc>' + origin + (path === '/' ? '/resources' : path) + '</loc>')[1]
-    ?.split('</url>')[0]
-  expect(item, path).toContain('<lastmod>' + record.date)
+const expected = pageDates(hashes)
+const dated = xml.split('<url>').filter((item) => item.includes('<lastmod>'))
+expect(dated.length).toBe(expected.size)
+for (const item of dated) {
+  const path = new URL(item.match(/<loc>([^<]+)/)![1]).pathname
+  const date = expected.get(path === '/resources' ? '/' : path)
+  expect(date, path).toBeDefined()
+  expect(item, path).toContain('<lastmod>' + date)
 }
 const guide = await (await get('/resource/sqlbolt.com')).text()
 expect(guide).toContain('href="/resource/sqlzoo.net"')

@@ -1,6 +1,6 @@
 import { expect } from 'bun:test'
 import { all, categories, pages } from '../shared/catalog'
-import { rankResources, rankingSignals } from '../shared/catalog-ranking'
+import { rankResources, rankingSignals as createSignals } from '../shared/catalog-ranking'
 import { registeredDomain } from '../shared/domains'
 import type { Entry } from '../shared/resources'
 
@@ -18,15 +18,25 @@ function resource(url: string): Entry {
 }
 
 const urls = Array.from({ length: 40 }, (_, i) => resource('https://resource-' + i + '.invalid/'))
-expect(rankResources(urls)).toEqual(urls)
+const rankingSignals = createSignals(
+  new Map([
+    ['github.com', 10],
+    ['mit.edu', 77]
+  ]),
+  new Map([
+    ['github.com', 98],
+    ['mit.edu', 88]
+  ])
+)
+expect(rankResources(urls, rankingSignals)).toEqual(urls)
 const known = resource('https://github.com/learning/repository')
 expect(rankingSignals(known.url).trancoRank).toBeDefined()
 expect(rankingSignals(known.url).openPageScore).toBeDefined()
 const mixed = urls.with(8, known)
-const sorted = rankResources(mixed)
+const sorted = rankResources(mixed, rankingSignals)
 expect(sorted.indexOf(known)).toBeLessThan(mixed.indexOf(known))
 expect(sorted.indexOf(known)).toBeGreaterThan(-1)
-expect(rankResources([urls[0], known])).toEqual([urls[0], known])
+expect(rankResources([urls[0], known], rankingSignals)).toEqual([urls[0], known])
 expect(rankingSignals(urls[0].url)).toEqual({ trancoRank: undefined, openPageScore: undefined })
 expect(rankingSignals('https://unlisted-catalog-example.mit.edu/')).toEqual(
   rankingSignals('https://mit.edu/')

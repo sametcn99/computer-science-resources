@@ -33,7 +33,7 @@ All learning material must be available in English. We accept multi-video course
 
 You can [suggest a link](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) without writing JSON. To submit a pull request, choose a category in [data/resources](data/resources) and edit the relevant file in its `topics/` folder.
 
-For example, [SQL & Database Practice](data/resources/interactive/topics/sql-practice.json) contains the entries for that topic. Each entry has a name, URL, UTC addition timestamp (`addedAt`), short description, detailed summary and price. The build discovers the files and generates the pages, search index, recommendations, sitemap and agent views.
+For example, [SQL & Database Practice](data/resources/interactive/topics/sql-practice.json) contains the entries for that topic. Each entry has a name, URL, UTC addition timestamp (`addedAt`), short description, detailed summary and price. An optional `exercise` appears under **Try this exercise** on the resource page and in the detail API. The build generates the pages, search index, recommendations and agent views. The sitemap reads verified page dates from SQLite. The worker maintains those dates and provider rankings automatically.
 
 [Follow the contribution guide](CONTRIBUTING.md) for a copyable example, selection criteria and validation steps.
 

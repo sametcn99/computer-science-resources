@@ -11,7 +11,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "Step-by-step Docker tutorial for beginners.",
       "summary": "Docker Curriculum guides beginners through building and running containerized applications. The tutorial covers images, Dockerfiles, Compose, multi-container projects, and deployment, giving each concept a concrete role in a working app. Follow the steps to understand how containers fit together, then adapt the project to your own experiments.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Build the sample image locally and run two containers from it. Explain which files survive after you remove one of the containers."
     },
     {
       "name": "Play with Docker Classroom",
@@ -19,7 +20,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "Docker Classroom reading material for use with your own Docker environment.",
       "summary": "Play with Docker Classroom collects walkthroughs of images, containers and networking. The hosted playground was retired. Use a local Docker installation to run the commands and check version differences before following an older walkthrough.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Use your own Docker installation for a classroom walkthrough. Record the image tag and compare the published port with the port inside the container."
     },
     {
       "name": "KubeLearn",
@@ -47,7 +49,8 @@
       "addedAt": "2026-05-16T21:58:03Z",
       "description": "Official Kubernetes interactive tutorials for beginners and advanced users.",
       "summary": "The Kubernetes documentation’s Tutorials section organizes walkthroughs around goals, such as deploying applications and exploring cluster features. Each tutorial explains the steps and links to concepts needed along the way. It is a useful companion for learners who want authoritative instructions grounded in the Kubernetes project.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Choose a tutorial that matches your cluster version. Write down the namespace and the cleanup steps before creating any resources."
     },
     {
       "name": "Killer.sh",
@@ -63,7 +66,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "Step-by-step Docker tutorial from basics to production deployment.",
       "summary": "Docker Curriculum guides beginners through building and running containerized applications. The tutorial covers images, Dockerfiles, Compose, multi-container projects, and deployment, giving each concept a concrete role in a working app. Follow the steps to understand how containers fit together, then adapt the project to your own experiments.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Build the sample image locally and run two containers from it. Explain which files survive after you remove one of the containers."
     },
     {
       "name": "Kubernetes The Hard Way",
@@ -71,7 +75,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Tutorial that walks you through setting up Kubernetes manually to learn each component deeply.",
       "summary": "Kubernetes The Hard Way is a GitHub-hosted tutorial that walks learners through bootstrapping a Kubernetes cluster manually, without setup scripts. By assembling components step by step, readers gain a deeper understanding of cluster architecture and dependencies. It is intended for technically experienced learners who already know Linux and want internals-level context.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Draw the control plane before provisioning anything. Match each certificate to the component that uses it and check machine costs first."
     },
     {
       "name": "Killercoda",
@@ -79,7 +84,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Interactive browser-based environments for practicing Kubernetes Linux and DevOps scenarios.",
       "summary": "Killercoda offers browser-based environments for practicing Linux, Kubernetes, and DevOps through guided scenarios. Learners follow instructions in a temporary terminal, try commands, and use the scenario outcome to check their understanding. It is a practical option for exploring tools without provisioning a full local lab.",
-      "price": "freemium"
+      "price": "freemium",
+      "exercise": "Pick a browser scenario and check its session limit. Inspect the current namespace and available nodes before starting the task."
     },
     {
       "name": "Kubernetes Katas",
@@ -95,7 +101,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Practice exercises for the Certified Kubernetes Application Developer exam.",
       "summary": "CKAD Exercises is a repository of Kubernetes application development tasks aligned with the Certified Kubernetes Application Developer exam. Learners practice creating and managing common application resources, then use the prompts to identify gaps in their workflow. It is useful for self-study alongside access to a Kubernetes cluster.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Attempt a pod exercise without the solution. Compare your manifest with the example and explain any differences in restart behavior."
     },
     {
       "name": "Docker Get Started",
@@ -103,7 +110,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Official Docker documentation with beginner tutorials and hands-on learning guides.",
       "summary": "Docker Learn is Docker’s official collection of learning paths, videos, and hands-on guides. Learners can build foundational knowledge and then follow browser-based terminal exercises that apply Docker concepts directly. The material provides a current starting point for developers who want instruction from Docker’s documentation team.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Build the getting-started image and publish a local port. Change one source file and watch which build layers are reused."
     },
     {
       "name": "DockerLabs",
@@ -143,7 +151,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Comprehensive beginner guide to Kubernetes concepts deployment and operations.",
       "summary": "The Kubernetes Handbook is a beginner-oriented guide explaining Kubernetes concepts, container orchestration, and operational foundations. Learners read a structured article with examples that introduce the platform and its core components. It suits newcomers seeking a conceptual overview before moving on to hands-on labs and official documentation.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Trace the sample application from deployment to service. Explain how a replacement pod can receive traffic without clients changing their address."
     },
     {
       "name": "Kubectl Cheat Sheet",
@@ -151,7 +160,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Quick reference of commonly used kubectl commands for managing Kubernetes clusters.",
       "summary": "Kubernetes’ kubectl Quick Reference collects command examples for common cluster tasks, including shell completion and resource management. Operators can look up syntax while inspecting or changing resources and contexts. It is a practical companion at the terminal once a learner has basic familiarity with Kubernetes and kubectl.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Use the kubectl quick reference to list pods in two output formats. Extract the names alone and compare the result with the full table."
     },
     {
       "name": "Carpentries – Reproducible Environments with Containers",

@@ -1,7 +1,6 @@
 import type { Collection } from './catalog'
 import type { Entry } from './resources'
 import { pageSize } from './resources'
-import tasks from '../data/practice-tasks.json'
 
 export function fingerprint(data: unknown) {
   return Bun.SHA256.hash(JSON.stringify(data), 'hex').slice(0, 24)
@@ -16,7 +15,7 @@ export function detailRevision(row: Entry, summary?: string, title?: string) {
     row.accessCheck,
     summary,
     title,
-    (tasks as Record<string, string>)[row.url]
+    row.exercise
   ])
 }
 export function revisions(

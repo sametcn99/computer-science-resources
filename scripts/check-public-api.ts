@@ -81,6 +81,8 @@ const resource = page.resources[0],
 const detail = await read('/api/v1/resources/{slug}', path)
 expect(detail.url).toBe(resource.url)
 expect(detail.summary.length).toBeGreaterThan(0)
+const sql = await read('/api/v1/resources/{slug}', '/api/v1/resources/sqlbolt.com')
+expect(sql.exercise.length).toBeGreaterThan(10)
 const related = await read('/api/v1/resources/{slug}/related', path + '/related?limit=2')
 expect(related.resources.length).toBeLessThanOrEqual(2)
 await read('/api/v1/resources/{slug}', '/api/v1/resources/unknown-resource-check', 404)

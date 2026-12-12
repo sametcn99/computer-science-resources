@@ -3,6 +3,8 @@ import { Database } from 'bun:sqlite'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { openRuntime, runtimeV1 } from '../runtime'
+import { pageDates } from '../../shared/runtime/page-dates'
+import { syncRevisions } from '../page-revisions'
 import { schemaVersion } from '../../shared/runtime/database'
 import { saveRanks } from '../metadata/store'
 import { workerStatus } from '../../shared/runtime/worker-status'
@@ -54,6 +56,41 @@ try {
   expect(dates()).toEqual(expectedDates)
   expect(() => seedJobs(db, [{ ...rows[0], addedAt: 'bad' }])).toThrow('Invalid addedAt')
   expect(dates()).toEqual(expectedDates)
+  seedJobs(db, [
+    { ...rows[0], exercise: 'First task' },
+    { ...rows[1], exercise: 'Second task' }
+  ])
+  const tasks = () => db.query('SELECT exercise FROM resource_exercises ORDER BY url').values()
+  expect(tasks()).toEqual([['First task'], ['Second task']])
+  seedJobs(db, [{ ...rows[0], exercise: 'Revised task' }])
+  expect(tasks()).toEqual([['Revised task']])
+  seedJobs(db, rows)
+  expect(tasks()).toEqual([])
+  const original = new Map([
+    ['/known', 'a'],
+    ['/unknown', 'b'],
+    ['/removed', 'c']
+  ])
+  const firstDay = Date.parse('2026-05-05T12:00:00Z')
+  syncRevisions(db, original, now, new Map([['/known', firstDay]]))
+  expect([...pageDates(original, db)]).toEqual([['/known', '2026-05-05']])
+  const changed = new Map([
+    ['/known', 'a'],
+    ['/unknown', 'd'],
+    ['/new', 'e']
+  ])
+  syncRevisions(db, changed, Date.parse('2026-05-06T22:15:00Z'))
+  syncRevisions(db, changed, now)
+  expect(pageDates(changed, db)).toEqual(
+    new Map([
+      ['/known', '2026-05-05'],
+      ['/unknown', '2026-05-07'],
+      ['/new', '2026-05-07']
+    ])
+  )
+  expect([...pageDates(original, db)]).toEqual([['/known', '2026-05-05']])
+  expect(db.query('SELECT count(*) FROM page_revisions').values()).toEqual([[3]])
+  expect(() => syncRevisions(db, new Map())).toThrow()
   const job = (kind: string, target: string) =>
     db
       .query<Job, [string, string]>('SELECT * FROM jobs WHERE kind=? AND target=?')
@@ -125,20 +162,20 @@ try {
   writer.run('DROP TABLE resource_history; PRAGMA user_version=4')
   writer.close()
   const v5 = openRuntime(base)
-  expect(schemaVersion(v5)).toBe(6)
+  expect(schemaVersion(v5)).toBe(7)
   expect(v5.query('SELECT count(*) FROM resource_history').values()).toEqual([[0]])
   expect(current(v5)).toEqual(before)
   v5.run('DROP TABLE resource_dates; PRAGMA user_version=3')
   v5.close()
   const fromV3 = openRuntime(base)
-  expect(schemaVersion(fromV3)).toBe(6)
+  expect(schemaVersion(fromV3)).toBe(7)
   expect(fromV3.query('SELECT count(*) FROM resource_dates').values()).toEqual([[0]])
   expect(current(fromV3)).toEqual(before)
   fromV3.run('UPDATE sources SET discovery=12345 WHERE feed IS NULL')
   fromV3.run('DROP TABLE rss_discovery; PRAGMA user_version=2')
   fromV3.close()
   const migrated = openRuntime(base)
-  expect(schemaVersion(migrated)).toBe(6)
+  expect(schemaVersion(migrated)).toBe(7)
   expect(
     migrated.query('SELECT DISTINCT discovery FROM sources WHERE feed IS NULL').values()
   ).toEqual([[1]])
@@ -155,7 +192,7 @@ try {
   `)
   legacyRanks.close()
   const upgraded = openRuntime(base)
-  expect(schemaVersion(upgraded)).toBe(6)
+  expect(schemaVersion(upgraded)).toBe(7)
   expect(upgraded.query('SELECT count(*) n FROM catalog_rank_order').get()).toEqual({ n: 0 })
   expect(current(upgraded)).toEqual(before)
   expect(upgraded.query("SELECT count(*) n FROM terms WHERE terms MATCH 'New'").get()).toEqual({

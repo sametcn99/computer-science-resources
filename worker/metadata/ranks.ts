@@ -4,11 +4,11 @@ import { openRuntime } from '../runtime'
 import type { Database } from 'bun:sqlite'
 import { sites } from '../catalog'
 import { registeredDomain } from '../../shared/domains'
-export async function refreshRanks(db: Database, signal?: AbortSignal, includeDomains = false) {
+export async function refreshRanks(db: Database, signal?: AbortSignal) {
   const hosts = new Set(
     (await sites()).map((row) => new URL(row.url).hostname.replace(/^www\./, ''))
   )
-  if (includeDomains) for (const host of [...hosts]) hosts.add(registeredDomain(host))
+  for (const host of [...hosts]) hosts.add(registeredDomain(host))
   async function* download(path: string, limit: number) {
     const timeout = AbortSignal.timeout(20000)
     const response = await publicFetch(
@@ -33,10 +33,6 @@ export async function refreshRanks(db: Database, signal?: AbortSignal, includeDo
     for await (const chunk of download('top-1m-id', 128)) value += chunk
     const id = value.trim()
     if (!/^[A-Z0-9]+$/.test(id)) throw new Error('Invalid list ID')
-    if (signal && !includeDomains && db.query('SELECT 1 FROM tranco WHERE id=?').get(id)) {
-      db.run('UPDATE tranco SET checked=?', [Date.now()])
-      return true
-    }
     const ranks: Record<string, number> = {}
     let last = 0
     let pending = ''
@@ -68,23 +64,7 @@ export async function refreshRanks(db: Database, signal?: AbortSignal, includeDo
 if (import.meta.main) {
   const db = openRuntime()
   try {
-    const snapshot = Bun.argv.includes('--snapshot')
-    if (await refreshRanks(db, undefined, snapshot)) {
-      if (snapshot) {
-        const { id } = db.query<{ id: string }, []>('SELECT id FROM tranco').get()!
-        const rows = db
-          .query<{ host: string; rank: number }, []>('SELECT host,rank FROM ranks ORDER BY rank')
-          .all()
-        await Bun.write(
-          'data/tranco.json',
-          JSON.stringify(
-            { id, ranks: Object.fromEntries(rows.map(({ host, rank }) => [host, rank])) },
-            null,
-            2
-          ) + '\n'
-        )
-      }
-    } else process.exitCode = 1
+    if (!(await refreshRanks(db))) process.exitCode = 1
   } finally {
     db.close()
   }

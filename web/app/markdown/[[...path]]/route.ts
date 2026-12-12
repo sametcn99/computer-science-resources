@@ -19,6 +19,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
           ? ['Access unconfirmed on ' + row.accessCheck.date + '.']
           : []),
         plain(resource.summary),
+        ...(row.exercise ? ['## Try this exercise', plain(row.exercise)] : []),
         '[' + plain(row.name) + '](<' + new URL(row.url).href + '>) · ' + row.price,
         topics.map((t) => '[' + plain(t.name) + '](' + origin + t.path + ')').join(' · '),
         ...(recommendations.length ? ['## Similar resources', links(recommendations)] : [])

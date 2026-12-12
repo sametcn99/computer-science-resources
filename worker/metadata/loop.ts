@@ -1,3 +1,4 @@
+import { catalogRevisions, syncRevisions } from '../page-revisions'
 import { openRuntime } from '../runtime'
 import { sites } from '../catalog'
 import { refreshRanks } from './ranks'
@@ -12,6 +13,10 @@ export async function runMetadata() {
   const db = openRuntime()
   try {
     const catalog = seedJobs(db, await sites())
+    if (Bun.env.WORKER_REVISIONS) {
+      const { hashes, dates } = await Bun.file(Bun.env.WORKER_REVISIONS).json()
+      syncRevisions(db, new Map(hashes), Date.now(), new Map(dates))
+    } else if (!Bun.env.WORKER_CATALOG) syncRevisions(db, await catalogRevisions())
     if (Bun.argv.includes('--init')) return
     if (watch) db.run("DELETE FROM worker_state WHERE kind='metadata'")
     do {
@@ -22,7 +27,7 @@ export async function runMetadata() {
         .get(start)
       const [batch, ranks] = await Promise.all([
         refreshSites(db, catalog, signal, concurrency),
-        rank ? refreshRanks(db, signal, true) : undefined
+        rank ? refreshRanks(db, signal) : undefined
       ])
       if (rank) finish(db, rank, Date.now(), ranks ? undefined : Error('Tranco unavailable'))
       record(

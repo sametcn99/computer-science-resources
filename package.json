@@ -68,6 +68,7 @@
     "check:scrolling": "bun scripts/check-scrolling.ts",
     "check:site": "bun scripts/check-site.ts",
     "check:seo": "bun scripts/check-seo.ts",
+    "seo:backfill": "bun scripts/backfill-revisions.ts",
     "seo:changes": "bun scripts/seo-changes.ts",
     "check:compose": "bun scripts/check-compose.ts",
     "check:social": "bun scripts/check-social.ts",

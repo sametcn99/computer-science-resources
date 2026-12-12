@@ -47,6 +47,13 @@
             },
             "additionalProperties": false
           },
+          "exercise": {
+            "type": "string",
+            "description": "An optional practical exercise for the resource detail page.",
+            "minLength": 10,
+            "maxLength": 800,
+            "pattern": "\\S"
+          },
           "feedUrl": {
             "type": "string",
             "description": "Verified HTTPS RSS or Atom endpoint for this resource",

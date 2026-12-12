@@ -65,6 +65,7 @@ export function validateSummaries(
   entries: Iterable<{
     url: string
     addedAt: string
+    exercise?: string
     feedUrl?: string
     summary: string
     description: string
@@ -73,7 +74,11 @@ export function validateSummaries(
   const summaries = new Map<string, string>()
   const dates = new Map<string, string>()
   const feeds = new Map<string, string>()
-  for (const { url, addedAt, feedUrl, summary, description } of entries) {
+  const exercises = new Map<string, string | undefined>()
+  for (const { url, addedAt, exercise, feedUrl, summary, description } of entries) {
+    if (exercises.has(url) && exercises.get(url) !== exercise)
+      throw Error('Conflicting exercises for ' + url + '. Use the same exercise in every topic.')
+    exercises.set(url, exercise)
     resourceTimestamp({ url, addedAt })
     if (dates.has(url) && dates.get(url) !== addedAt)
       throw new Error(

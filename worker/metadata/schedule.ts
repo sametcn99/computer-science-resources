@@ -10,7 +10,7 @@ export type Job = {
   failures: number
   due: number
 }
-export type Site = { url: string; name: string; addedAt: string }
+export type Site = { url: string; name: string; addedAt: string; exercise?: string }
 export function seedJobs(db: Database, rows: Site[], now = Date.now()) {
   const hosts = new Map<string, Site>()
   const pages = new Map(rows.map((row) => [row.url, row]))
@@ -29,6 +29,14 @@ export function seedJobs(db: Database, rows: Site[], now = Date.now()) {
   const tranco = db.query<{ checked: number }, []>('SELECT checked FROM tranco').get()
   db.transaction(() => {
     // Mirror the complete inventory, including resources excluded from RSS discovery.
+    const saveExercise = db.query(`INSERT INTO resource_exercises VALUES(?,?)
+      ON CONFLICT(url) DO UPDATE SET exercise=excluded.exercise WHERE exercise<>excluded.exercise`)
+    const previous = new Set(
+      db
+        .query<{ url: string }, []>('SELECT url FROM resource_exercises')
+        .all()
+        .map((row) => row.url)
+    )
     const saveDate = db.query(`INSERT INTO resource_dates(url,added_at) VALUES(?,?)
       ON CONFLICT(url) DO UPDATE SET added_at=excluded.added_at
       WHERE added_at<>excluded.added_at`)
@@ -37,6 +45,9 @@ export function seedJobs(db: Database, rows: Site[], now = Date.now()) {
     const insert = db.query('INSERT OR IGNORE INTO jobs(kind,target,due,checked) VALUES(?,?,?,?)')
     for (const row of rows) {
       saveDate.run(row.url, resourceTimestamp(row))
+      if (row.exercise) saveExercise.run(row.url, row.exercise)
+      else if (previous.has(row.url))
+        db.query('DELETE FROM resource_exercises WHERE url=?').run(row.url)
       const host = new URL(row.url).hostname
       if (!brands.has(host.replace(/^www\./, '').split('.')[0]) && !hosts.has(host))
         hosts.set(host, row)

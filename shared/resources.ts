@@ -4,6 +4,7 @@ export type Price = (typeof prices)[number]
 export type AccessCheck = { status: 'unconfirmed' | 'reviewed'; date: string }
 export type Entry = {
   addedAt: string
+  exercise?: string
   accessCheck?: AccessCheck
   name: string
   url: string

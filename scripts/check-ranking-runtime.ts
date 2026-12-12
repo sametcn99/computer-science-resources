@@ -4,6 +4,7 @@ import { rankCatalog } from '../shared/editorial-catalog'
 import { sourceRuns } from '../shared/source-runs'
 import { resourcePath, type Entry } from '../web/app/shared'
 import { publishCatalogOrder } from '../worker/catalog-ranking'
+import { saveRanks } from '../worker/metadata/store'
 import { openRuntime } from '../worker/runtime'
 
 const url = (Bun.env.SITE_URL ?? 'http://127.0.0.1:3000') + '/collection-search.json?'
@@ -17,9 +18,21 @@ try {
     expect(response.status).toBe(200)
     return response.json()
   }
+  // Exercise cold startup separately from the ranked fixture that creates a visible stack.
+  const initial = publishCatalogOrder(db, rankCatalog)
+  const keys = (rank: string) => get<[number, string][]>('rank=' + rank + '&mode=keys')
+  expect((await keys(initial)).map(([, url]) => url)).toEqual(
+    rankCatalog.collections[0].rows.map((r) => r.url)
+  )
+  saveRanks(db, 'fixture-a', { 'github.com': 1 })
+  db.run('REPLACE INTO catalog_authority VALUES(1,?,?,?,?)', [
+    rankCatalog.id,
+    'fixture-a',
+    Date.now(),
+    JSON.stringify({ 'github.com': 99 })
+  ])
   const first = publishCatalogOrder(db, rankCatalog)
   expect(await get('mode=ranking')).toEqual({ version: first })
-  const keys = (rank: string) => get<[number, string][]>('rank=' + rank + '&mode=keys')
   const before = await keys(first)
   const urls = before.map(([, url]) => url)
   expect(new Set(urls).size).toBe(rankCatalog.collections[0].rows.length)
@@ -61,10 +74,13 @@ try {
     firstPage.rows.map(resourcePath)
   )
 
-  const next = publishCatalogOrder(db, rankCatalog, {
-    release: 'fixture-b',
-    scores: JSON.stringify({ 'leetcode.com': 94, 'coursera.org': 11 })
-  })
+  db.run('REPLACE INTO catalog_authority VALUES(1,?,?,?,?)', [
+    rankCatalog.id,
+    'fixture-b',
+    Date.now(),
+    JSON.stringify({ 'leetcode.com': 94, 'coursera.org': 11 })
+  ])
+  const next = publishCatalogOrder(db, rankCatalog)
   expect(next).not.toBe(first)
   expect(await get('mode=ranking')).toEqual({ version: next })
   expect(await keys(next)).not.toEqual(before)

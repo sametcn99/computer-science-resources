@@ -1,5 +1,4 @@
 import { detailRevision } from '../../../../shared/page-revisions'
-import tasks from '../../../../data/practice-tasks.json'
 import { SourcePreview } from '../../source-preview'
 import { metadataFor, resourceCopy, schemaPage } from '../../seo'
 import type { Metadata } from 'next'
@@ -38,7 +37,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Detail(props: Props) {
   const resource = await resolve(props)
   const { row, topics, host, summary } = resource
-  const task = (tasks as Record<string, string>)[row.url]
+  const task = row.exercise
   const steps = topics.flatMap((topic) => pages.get(topic.path)?.collection.guide?.steps ?? [])
   const step = steps.findIndex((item) => item.slug === row.slug)
   const followUp = step === -1 ? [] : steps.slice(step + 1, step + 3)

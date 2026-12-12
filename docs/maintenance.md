@@ -37,7 +37,7 @@ The server-rendered [footer](../web/app/footer.tsx) links to every category. For
 
 ### Search release checklist
 
-1. Save the published catalog fingerprint with `bun run seo:changes snapshot` before editing. Keep the same ignored `.performance/search` directory across the comparison. Run `bun run seo:changes` to review additions, changes and removals. Run `bun run seo:changes dates` before building to record actual content changes in [the revision file](../data/page-updates.json). Stable content keeps its previous date. The sitemap omits dates for unknown or mismatched revisions.
+1. Save the published catalog fingerprint with `bun run seo:changes snapshot` before editing. Keep the same ignored `.performance/search` directory across the comparison. Run `bun run seo:changes` to review additions, changes and removals. This comparison is optional. The [worker maintains sitemap dates](#page-revision-history) independently.
 2. Run `bun run validate`, build the site and run `bun run check:site` and `bun run check:seo`. The browser test compares the rendered cards with JSON-LD and checks navigation, old links, filters and Markdown negotiation. The full crawl reports the maximum shortest path to a detail page.
 3. At the edge, forward the original Host and overwrite X-Forwarded-Proto with the public scheme. Route owned legacy hosts to the app or issue a single permanent redirect to the matching HTTPS path. Verify query preservation and check for loops. A Vercel project that no longer serves requests needs its domain reattached before any application redirect can run.
 4. Keep shared HTML caching disabled unless the proxy correctly varies on Accept and the Next.js request headers. Next.js may replace the configured Vary header on HTML. Confirm both HTML and Markdown responses after changing CDN rules. Markdown must stay private to the request with no-store and noindex.
@@ -52,7 +52,7 @@ The server-rendered [footer](../web/app/footer.tsx) links to every category. For
 
 ## Site previews and icons
 
-The editable catalog lives in `data/resources`. Run `bun run worker` to populate the local SQLite database at `.storage/csbuddy.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_STORAGE` to change the shared directory. Only use a trusted local cache. A fresh checkout serves the editorial catalog with bundled brand marks and initials. The worker can publish the first ranking from the checked-in data while external services are unavailable.
+The editable catalog lives in `data/resources`. Run `bun run worker` to populate the local SQLite database at `.storage/csbuddy.sqlite`. It stores optional page previews, Tranco ranks, hostname mappings and deduplicated WebP bytes. Set `CSBUDDY_STORAGE` to change the shared directory. Only use a trusted local cache. A fresh checkout serves the editorial catalog with bundled brand marks and initials. Without stored provider data, the first ranking follows editorial order. Later refreshes use any available signals.
 
 [Site discovery](../worker/metadata/sites.ts) visits new URLs first, retries older entries after 30 days and keeps previous previews on network errors. It tries publisher icons and then a Google favicon lookup using only the public hostname. The app serves 64 × 64 WebP blobs directly from SQLite with content hashes as ETags. [Tranco refresh](../worker/metadata/ranks.ts) checks for a new list daily when the metadata step runs and replaces ranks only after reading a complete list.
 
@@ -69,7 +69,6 @@ The [Next.js configuration](../web/next.config.ts) fingerprints the logo and bra
 | Revisit all catalog URLs without the build deadline | `bun run refresh:sites` |
 | Check preview parsing, destination restrictions and local icons | `bun run check:previews` |
 | Refresh runtime Tranco rankings | `bun run refresh:ranks` |
-| Refresh catalog Tranco ranks | `bun run refresh:ranks --snapshot` |
 | Refresh OpenPageScore | `bun run refresh:openpagescore` |
 | Generate the catalog analytics report | `bun run report:catalog` followed by `bun run format` |
 | Rebuild the production artifacts from local data | `bun run build:catalog` |
@@ -336,11 +335,19 @@ Use `docker compose logs worker` to check discovery, failures, unchanged respons
 
 Use the repository skill `$update-rss-integrations` in `.agents/skills/update-rss-integrations/` for provider compatibility reviews. For example, ask “Use $update-rss-integrations to compare all RSS destinations with their current official documentation, implement supported changes and test locally.” Name a provider to narrow the review or request an audit only to get findings without edits. Keep the [RSS Connections guide](rss-connections.md) aligned with verified behavior.
 
+## Page revision history
+
+The metadata worker reconciles the complete inventory at startup, including `bun worker/main.ts --init`. Schema 7 adds `resource_exercises` and `page_revisions`. Removing an exercise or its resource clears the corresponding exercise row. The worker compares the canonical page fingerprints in one transaction. A new or changed path gets a timestamp, unchanged paths retain their date and deleted paths disappear. An exercise edit affects the resource detail fingerprint. `addedAt`, ranking refreshes, styles and deployment times do not reset these dates. Sitemap dates use Europe/Istanbul.
+
+A new database records an undated baseline. The Docker worker build attempts to recover the last published dates from a pinned GitHub revision, verifies its SHA-256 digest and keeps only exact content matches. Offline builds can proceed with unknown dates. A missing database, an older schema or a fingerprint mismatch causes the web app to omit the affected `lastmod` values.
+
+For the initial migration, run `bun run seo:backfill` from a full Git checkout with `tar` installed and `CSBUDDY_STORAGE` pointing at the intended worker storage. The command uses the final pre-migration catalog at `c570017` and the last catalog revision of each earlier Istanbul day. It compares editorial content with the current fingerprint function. These dates describe catalog edits, not verified deployment times. Only matching hashes with unknown dates are eligible. Rerunning the command preserves existing dates. Regular deployments need no Git history.
+
 ## Resource listing order
 
 The worker combines editorial priority, Tranco and OpenPageScore and publishes the active ordering in `csbuddy.sqlite`. The metadata loop refreshes Tranco daily. The ranking loop refreshes OpenPageScore weekly and whenever the editorial catalog changes, retries a failed refresh after an hour, and checks for changed inputs every five minutes. It uses the last valid data on a failed refresh. When no worker publication is available, the archive serves editorial order. The Popularity view pins the worker version for pagination and scrolling. Ranking updates can take effect without rebuilding the site. [Tranco](https://tranco-list.eu/) · [OpenPageScore](https://openpagescore.com/methodology)
 
-Use `bun run refresh:ranks --snapshot` and `bun run refresh:openpagescore` to refresh the versioned startup data and the coverage used in the analytics report. These commands write `data/tranco.json` and `data/openpagescore.json`. Run `bun run report:catalog` and `bun run format` to update the documentation locally.
+Run `bun run refresh:ranks` and `bun run refresh:openpagescore` with the same `CSBUDDY_STORAGE` to populate `tranco`, `ranks` and `catalog_authority`. Run `bun run report:catalog` and `bun run format` to regenerate the report. The report marks coverage unavailable when either dataset is missing. The analytics workflow uses its own temporary SQLite database and commits only the Markdown report.
 
 With source stacks enabled, resource pagination counts each consecutive host group as one visible result. The last page can be shorter. The total count continues to include every resource in each stack.
 

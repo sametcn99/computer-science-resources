@@ -41,7 +41,12 @@ const loop = object({
 export const schemas = {
   Error: object({ error: text }),
   Entry: object(
-    { ...entry, addedAt: { type: 'string', format: 'date-time' }, canonicalSlug: text },
+    {
+      ...entry,
+      exercise: text,
+      addedAt: { type: 'string', format: 'date-time' },
+      canonicalSlug: text
+    },
     [...Object.keys(entry), 'addedAt']
   ),
   Resource: object({ ...entry, path: text }),
@@ -61,6 +66,7 @@ export const schemas = {
       ...entry,
       path: text,
       summary: text,
+      exercise: text,
       topics: array(object({ id: text, name: text, path: text, category: text }))
     },
     [...Object.keys(entry), 'path', 'summary', 'topics']

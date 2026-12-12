@@ -1,10 +1,14 @@
+import { catalogRevisions } from './page-revisions'
 import type { RankCatalog } from '../shared/runtime/catalog-order'
 import { hackerNews } from './rss/hacker-news'
 import type { Source } from '../shared/rss/posts'
 import type { Entry } from '../shared/resources'
 
 // Compile the editorial inventory only. Discovery and its history belong to the worker.
-export type Site = Pick<Entry, 'url' | 'name' | 'addedAt' | 'slug' | 'description' | 'topic'> & {
+export type Site = Pick<
+  Entry,
+  'url' | 'name' | 'addedAt' | 'slug' | 'exercise' | 'description' | 'topic'
+> & {
   feedUrl?: string
 }
 export type CatalogSource = Source & { feedUrl?: string }
@@ -17,10 +21,10 @@ async function load(): Promise<Site[]> {
     (a, b) => Number(b.id === 'articles-research') - Number(a.id === 'articles-research')
   )
   for (const category of ordered) {
-    for (const { url, name, topic, addedAt, slug, description } of category.rows) {
+    for (const { url, name, topic, addedAt, slug, exercise, description } of category.rows) {
       if (inventory.has(url)) continue
       const feedUrl = feedUrls.get(url) ?? hackerNews.get(url)
-      inventory.set(url, { url, name, addedAt, slug, description, topic, feedUrl })
+      inventory.set(url, { url, name, addedAt, slug, exercise, description, topic, feedUrl })
     }
   }
   return [...inventory.values()]
@@ -46,6 +50,11 @@ export async function rankingCatalog(): Promise<RankCatalog> {
   return (await import('../shared/editorial-catalog')).rankCatalog
 }
 if (import.meta.main) {
+  const hashes = await catalogRevisions()
+  const dates = Bun.argv.includes('--legacy-dates')
+    ? await (await import('./legacy-dates')).buildDates(hashes)
+    : new Map()
+  await Bun.write('revisions.input', JSON.stringify({ hashes: [...hashes], dates: [...dates] }))
   await Bun.write('sites.input', JSON.stringify(await sites()))
   await Bun.write('ranking.input', JSON.stringify(await rankingCatalog()))
 }

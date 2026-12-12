@@ -52,6 +52,7 @@ function details(slug: string, include?: string) {
   return {
     ...resource(row),
     summary: profile.summary,
+    exercise: row.exercise,
     topics: profile.topics,
     format: learningFormat(slug),
     related: include?.includes('related') ? similarResources(profile).map(resource) : undefined,

@@ -76,7 +76,15 @@ const runtimeV6 = `
  CREATE INDEX IF NOT EXISTS rss_published ON rss_events(json_extract(payload,'$.published'));
  CREATE INDEX IF NOT EXISTS rss_publisher ON rss_events(json_extract(payload,'$.source.url'),json_extract(payload,'$.published') DESC);
 `
-const migrations = [runtimeV1, runtimeV2, runtimeV3, runtimeV4, runtimeV5, runtimeV6]
+const runtimeV7 = `
+  CREATE TABLE IF NOT EXISTS resource_exercises(
+    url TEXT PRIMARY KEY REFERENCES resource_dates(url) ON DELETE CASCADE, exercise TEXT NOT NULL
+  ) WITHOUT ROWID;
+  CREATE TABLE IF NOT EXISTS page_revisions(
+    path TEXT PRIMARY KEY, content_hash TEXT NOT NULL, updated_at INTEGER
+  ) WITHOUT ROWID;
+`
+const migrations = [runtimeV1, runtimeV2, runtimeV3, runtimeV4, runtimeV5, runtimeV6, runtimeV7]
 
 function migrate(db: Database) {
   // Take the writer lock before reading the version, including on concurrent first boot.

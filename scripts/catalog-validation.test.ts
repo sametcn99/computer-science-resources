@@ -83,3 +83,18 @@ test('require a real UTC addition time shared by repeated listings', () => {
     )
   ).toThrow('addedAt')
 })
+
+test('an optional exercise must agree across every topic for one URL', () => {
+  const row = {
+    url: 'https://example.org/',
+    addedAt: '2026-05-16T21:47:34Z',
+    summary: 'Summary',
+    description: 'Learn'
+  }
+  const withTask = { ...row, exercise: 'Predict the number of rows before running the query.' }
+  expect(validateSummaries([withTask, withTask]).size).toBe(1)
+  expect(() => validateSummaries([row, withTask])).toThrow('Conflicting exercises')
+  expect(() =>
+    validateSummaries([withTask, { ...withTask, exercise: 'Compare the results.' }])
+  ).toThrow('Conflicting exercises')
+})

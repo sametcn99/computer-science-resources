@@ -64,7 +64,7 @@ web/             Next.js project, route handlers, UI, assets and the catalog com
 worker/          Bun entry point, RSS and metadata loops, database writes and tests
 webhooks/        RSS Connections API, private feeds and delivery queue
 shared/          Shared catalog, resource types, search primitives and SQLite readers
-data/            Editorial JSON, ranking snapshots, schemas and catalog file loading
+data/            Editorial JSON, schemas and catalog file loading
 scripts/         Repository checks, benchmarks, import tools and Compose test fixtures
 docs/            Architecture, maintenance, agent access and generated catalog analytics
 ```
@@ -79,15 +79,17 @@ The [catalog model](../shared/catalog.ts) builds category, topic and price colle
 
 [Optional popularity ranking](../shared/catalog-ranking.ts) combines the catalog sequence with Tranco popularity and OpenPageScore link authority. The catalog supplies up to 70 points on a logarithmic scale that gives the earliest editorial entries more separation. Tranco contributes up to 15 points on a logarithmic scale and OpenPageScore contributes up to 15 points from its published score. Missing external values contribute zero points. Equal totals follow the original catalog sequence. Global and category collections start with their own editorial sequences, and price filters inherit the unfiltered collection order.
 
-Tranco matches the hostname first and falls back to the registered domain. OpenPageScore uses the registered domain. Both use the public suffix list with private suffixes when finding registered domains. Stack boundaries use consecutive matching source hostnames. The worker uses the checked-in provider snapshots at startup and publishes a complete order for each collection in runtime SQLite. It refreshes Tranco through the metadata loop and queries OpenPageScore weekly or when the catalog changes. A single transaction publishes all collection orders and advances their version pointer. The browser pins one version for a set of numbered pages or virtual windows. The static HTML, search index and no-worker fallback use the editorial order. Popular Picks continue to read Tranco from runtime metadata.
+Tranco matches the hostname first and falls back to the registered domain. OpenPageScore uses the registered domain. Both use the public suffix list with private suffixes when finding registered domains. Stack boundaries use consecutive matching source hostnames. The worker reads the last complete provider data from SQLite at startup and publishes a complete order for each collection in runtime SQLite. It refreshes Tranco through the metadata loop and queries OpenPageScore weekly or when the catalog changes. A single transaction publishes all collection orders and advances their version pointer. The browser pins one version for a set of numbered pages or virtual windows. The static HTML, search index and no-worker fallback use the editorial order. Popular Picks continue to read Tranco from runtime metadata.
 
-The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) runs when `data/` changes on `main`. It regenerates [the catalog analytics report](catalog-analytics.md) from the same catalog and ranking inputs. The report counts each exact URL once globally, rolls pages up to their registered domain, and shows category, pricing and ranking coverage. The workflow commits the generated document if its content changes. The site footer links to that document. The [GitHub Sponsors workflow](../.github/workflows/github-sponsors.yml) separately mirrors active, public sponsorships for the footer.
+The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) runs when `data/` changes on `main`. It regenerates [the catalog analytics report](catalog-analytics.md) from the catalog and a separate SQLite database populated by both provider refresh commands. The report counts each exact URL once globally, rolls pages up to their registered domain, and shows category, pricing and ranking coverage. The workflow commits the generated document if its content changes. The site footer links to that document. The [GitHub Sponsors workflow](../.github/workflows/github-sponsors.yml) separately mirrors active, public sponsorships for the footer.
 
 ```mermaid
 flowchart TD
     JSON["Category and topic JSON"] --> Validate["Schema and editorial checks"]
     Validate --> Model["Ordered collections and stable resource identities"]
-    Seeds["Versioned Tranco and OpenPageScore seeds"] --> Bundle
+    Model --> Hashes["Catalog page fingerprints"]
+    Hashes --> Bundle
+    Providers["Tranco and OpenPageScore"] --> Rank
     Model --> Binary["web/.search/catalog.zst"]
     Model --> FTS["web/.search/resources.sqlite"]
     Binary --> Next["Next.js standalone build"]
@@ -99,11 +101,15 @@ flowchart TD
     Next --> Detail["Resource pages generated on first request"]
     Preview["Runtime SQLite previews"] --> Detail
     Next --> Routes["Runtime route handlers"]
+    Bundle --> Dates["SQLite page revisions"]
+    Dates --> Sitemap["Dynamic sitemap"]
+    Next --> Sitemap
 ```
 
 - `web/.search/catalog.zst` stores a Bun-compatible structured serialization compressed with Zstandard. It preserves maps and shared rows. The compiler round-trips the snapshot and compares it with its inputs.
 - `web/.search/resources.sqlite` stores public card payloads, collection relationships, order and the FTS5 index. The catalog snapshot keeps long summaries available for detail and Markdown rendering. Resource cards and search response payloads use short descriptions.
-- `sites.input` is compiled directly from the editorial catalog and contains a compact inventory of URLs, names, slugs, descriptions and UTC `addedAt` timestamps for the worker. At startup the metadata loop mirrors the active catalog dates into the runtime SQLite table `resource_dates`, keyed by URL. RSS candidates also carry a topic and may include a verified `feedUrl`. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
+- `sites.input` is compiled directly from the editorial catalog and contains a compact inventory of URLs, names, slugs, descriptions, optional exercises and UTC `addedAt` timestamps for the worker. At startup the metadata loop mirrors dates and exercises into `resource_dates` and `resource_exercises`, both keyed by URL. RSS candidates also carry a topic and may include a verified `feedUrl`. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
+- `revisions.input` passes the same canonical detail and collection fingerprints to the worker that the web app computes from its compiled catalog. Schema 7 stores each active path, hash and nullable timestamp in `page_revisions`. The sitemap ignores missing or mismatched dates during rolling deployments. See [maintenance](maintenance.md#page-revision-history) for initial history.
 - Production loads the generated catalog and opens its search database read-only. Development imports the editable source and builds the resource index in memory. A catalog change reaches production through the next build. Publisher requests occur later in the worker, so the catalog can build offline after dependencies are installed.
 
 The compiler fingerprints the data, dependency versions and catalog and index code. It reuses both artifacts when their input fingerprint matches. Docker builds them in a separate cached stage and copies the pair into the Next.js build. CI restores the same pair from its catalog cache. The worker publishes live rankings independently and the browser upgrades the editorial fallback after hydration.

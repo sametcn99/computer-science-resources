@@ -44,6 +44,8 @@ jobs:
             git fetch origin main
             git checkout --detach FETCH_HEAD
             bun install --frozen-lockfile
+            bun run refresh:ranks
+            bun run refresh:openpagescore
             bun run report:catalog
             bun run format
             git add -- "$report"

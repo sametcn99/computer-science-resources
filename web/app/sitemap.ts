@@ -1,16 +1,18 @@
 import { documents } from './docs/catalog'
 import type { MetadataRoute } from 'next'
-import updates from '../../data/page-updates.json'
+import { pageDates } from '../../shared/runtime/page-dates'
 import { revisions } from '../../shared/page-revisions'
 import { pages, all, summaries, searchTitles } from './catalog'
 import { origin, resourcePath, sponsorPath } from './shared'
+export const dynamic = 'force-dynamic'
+const hashes = revisions(all, pages, summaries, searchTitles)
 export default function sitemap(): MetadataRoute.Sitemap {
-  const hashes = revisions(all, pages, summaries, searchTitles)
+  const dates = pageDates(hashes)
   function item(path: string): MetadataRoute.Sitemap[number] {
-    const record = (updates as Record<string, { date: string; hash: string }>)[path]
+    const lastModified = dates.get(path)
     return {
       url: origin + path,
-      ...(record && hashes.get(path) === record.hash ? { lastModified: record.date } : {})
+      ...(lastModified ? { lastModified } : {})
     }
   }
   const collections = [...pages]

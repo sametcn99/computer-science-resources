@@ -1,23 +1,17 @@
-import openPageScore from '../data/openpagescore.json'
-import tranco from '../data/tranco.json'
 import { registeredDomain } from './domains'
 import { sourceHost } from './source-runs'
 
-const trancoRanks = new Map(Object.entries(tranco.ranks))
-const authorityScores = new Map<string, number>(Object.entries(openPageScore.scores))
-
-export function rankingSignals(url: string) {
-  const host = sourceHost(url)
-  const domain = registeredDomain(host)
-  return {
-    trancoRank: trancoRanks.get(host) ?? trancoRanks.get(domain),
-    openPageScore: authorityScores.get(domain)
+export function rankingSignals(ranks: Map<string, number>, scores: Map<string, number>) {
+  return (url: string) => {
+    const host = sourceHost(url)
+    const domain = registeredDomain(host)
+    return { trancoRank: ranks.get(host) ?? ranks.get(domain), openPageScore: scores.get(domain) }
   }
 }
 
 export function rankResources<T extends { url: string }>(
   rows: T[],
-  signalsFor = rankingSignals
+  signalsFor: ReturnType<typeof rankingSignals>
 ): T[] {
   const scale = Math.log(Math.max(2, rows.length))
   return rows

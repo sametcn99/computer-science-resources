@@ -11,7 +11,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "Open-source guide for learning system design and architecture.",
       "summary": "The System Design Primer is an open GitHub guide to large-scale system design, combining concepts, interview questions, examples, and Anki flashcards. Learners can review a topic and then practice explaining a design, including the tradeoffs involved. It serves both engineers preparing for architecture interviews and developers building a foundation in scalable systems.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Sketch a URL shortener before opening the worked example. Estimate peak reads, choose a key format and identify a single point of failure."
     },
     {
       "name": "System Design Interview Guide",
@@ -19,7 +20,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "In-depth system design concepts and interview prep materials.",
       "summary": "ByteByteGo uses diagrams and concise explanations to teach system architecture and technical interview topics. Learners can trace how components such as services, caches, and databases fit into a larger design, then apply that vocabulary in interview practice. It is particularly suited to engineers who find visual overviews helpful when learning system design.",
-      "price": "freemium"
+      "price": "freemium",
+      "exercise": "Redraw one architecture diagram from memory. Trace one write through the system and mark where retries could duplicate work."
     },
     {
       "name": "High Scalability",
@@ -28,7 +30,8 @@
       "description": "Read architecture case studies on how engineering teams handle production traffic, data storage and reliability at scale.",
       "summary": "High Scalability publishes articles and case studies about building large, fast, and reliable systems, including analyses of technologies and real production architectures. Learners read engineering examples to understand design choices and operational tradeoffs in large-scale services. It is most useful to working developers and system design candidates who want practical context alongside textbooks or interview-focused course material.",
       "price": "free",
-      "searchTitle": "High Scalability – System Architecture Case Studies"
+      "searchTitle": "High Scalability – System Architecture Case Studies",
+      "exercise": "Choose a scaling case study and list the bottleneck, the evidence and the trade-off. Would the same change help with a tenth of the traffic?"
     },
     {
       "name": "Grokking the System Design",
@@ -36,7 +39,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "System design course with real-world examples.",
       "summary": "Educative’s Grokking System Design course covers distributed systems fundamentals and scalable architecture patterns through lessons, examples, and mock interview practice. Learners study design concepts and apply them to real-world style questions, building a repeatable approach to architecture discussions. It is aimed at engineers preparing for system design interviews or strengthening their architectural reasoning. The course is a paid product with introductory access.",
-      "price": "paid"
+      "price": "paid",
+      "exercise": "Time a design exercise. Spend the first five minutes clarifying requirements, then compare your component boundaries with the walkthrough."
     },
     {
       "name": "System Design Course",
@@ -56,7 +60,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "GitHub repository with comprehensive system design interview resources.",
       "summary": "The System Design Primer is an open GitHub guide to large-scale system design, combining concepts, interview questions, examples, and Anki flashcards. Learners can review a topic and then practice explaining a design, including the tradeoffs involved. It serves both engineers preparing for architecture interviews and developers building a foundation in scalable systems.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Sketch a URL shortener before opening the worked example. Estimate peak reads, choose a key format and identify a single point of failure."
     },
     {
       "name": "Grokking the System Design Interview",
@@ -64,7 +69,8 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "description": "In-depth course on designing large-scale distributed systems.",
       "summary": "Educative’s Grokking System Design course covers distributed systems fundamentals and scalable architecture patterns through lessons, examples, and mock interview practice. Learners study design concepts and apply them to real-world style questions, building a repeatable approach to architecture discussions. It is aimed at engineers preparing for system design interviews or strengthening their architectural reasoning. The course is a paid product with introductory access.",
-      "price": "paid"
+      "price": "paid",
+      "exercise": "Time a design exercise. Spend the first five minutes clarifying requirements, then compare your component boundaries with the walkthrough."
     },
     {
       "name": "The System Design Newsletter",
@@ -80,7 +86,8 @@
       "addedAt": "2026-05-16T21:58:03Z",
       "description": "Book on distributed systems, databases, and data processing architectures.",
       "summary": "Designing Data-Intensive Applications is Martin Kleppmann’s book about building reliable, scalable, and maintainable data systems. It explores distributed systems, databases, data processing, replication, partitioning, and consistency through detailed conceptual explanations. Learners use it as a rigorous text for understanding architecture tradeoffs. It is best suited to software engineers with programming experience who want depth beyond interview summaries.",
-      "price": "paid"
+      "price": "paid",
+      "exercise": "Compare two replication approaches. Draw a write followed by a read from a lagging replica and describe what the user sees."
     },
     {
       "name": "Microservices.io",
@@ -88,7 +95,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Patterns for microservices architecture by Chris Richardson author of Microservices Patterns.",
       "summary": "Microservices.io is a reference site by Chris Richardson covering microservice architecture patterns, articles, presentations, and guidance on adopting or refactoring systems. Learners can study patterns and their contexts, then use the material to reason about service boundaries, communication, testing, and modernization. It is most useful to software architects and developers evaluating or building microservices, rather than beginners seeking a general programming course.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Choose a service boundary and model an order spanning two services. Draw the compensating action if the second operation fails."
     },
     {
       "name": "AWS Architecture Center",
@@ -96,7 +104,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Reference architectures diagrams and best practices for building on AWS.",
       "summary": "AWS Architecture Center collects reference architectures, diagrams, and design guidance for building solutions on Amazon Web Services. Learners and practitioners can explore recommended approaches and examples for cloud workloads, then adapt them to their own system requirements. It is intended for developers, architects, and operations teams working with AWS and is most useful when paired with familiarity with the platform’s services.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Pick a reference architecture and label the stateful components. Walk through the effect of losing one availability zone."
     },
     {
       "name": "Google Cloud Architecture Center",
@@ -104,7 +113,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Architecture guides reference architectures and best practices for Google Cloud.",
       "summary": "Google Cloud Architecture Center provides reference architectures, design guides, and best practices for workloads on Google Cloud. Learners can examine solution patterns and deployment guidance across cloud services, using examples to inform architecture decisions. It is aimed at developers and architects designing or operating Google Cloud systems, and its recommendations are most useful alongside practical knowledge of the platform.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Trace a request through a cloud architecture. Identify the first service that would need more capacity if traffic doubled."
     },
     {
       "name": "Microsoft Azure Architecture Center",
@@ -112,7 +122,8 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "description": "Architecture patterns reference architectures and best practices for Azure.",
       "summary": "Microsoft’s Azure Architecture Center is a catalog of solution ideas, reference architectures, and established patterns for designing Azure workloads. Learners can review guidance and examples to understand how to compose cloud services for common scenarios. It is intended for developers and architects building on Azure, from teams exploring design approaches to practitioners validating decisions against documented patterns.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Apply one reliability pattern to a slow downstream service. Write down when to retry, when to stop and what to show the caller."
     },
     {
       "name": "Martin Fowler",
@@ -146,7 +157,8 @@
       "description": "MIT graduate course on distributed systems with video lectures and programming labs.",
       "summary": "MIT’s distributed systems course, now listed as 6.5840, provides schedule information, labs, questions, and links to materials from current and past offerings. Learners study graduate-level distributed systems and complete programming labs that explore how distributed components behave. It is suited to students with strong programming foundations seeking rigorous systems work. The course materials are demanding and assume substantial technical preparation.",
       "price": "free",
-      "searchTitle": "MIT 6.824 / 6.5840 – Distributed Systems Labs"
+      "searchTitle": "MIT 6.824 / 6.5840 – Distributed Systems Labs",
+      "exercise": "Read a replication paper from the MIT schedule. Write down the invariant a lab must preserve if a leader fails during a write."
     },
     {
       "name": "Google SRE Book",

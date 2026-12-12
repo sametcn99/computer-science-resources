@@ -79,6 +79,7 @@ Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLI
 | `addedAt` | Enter the UTC time of first addition as `YYYY-MM-DDTHH:mm:ssZ`. Run `date -u +%FT%TZ` for a new resource. Keep the original value for edits, moves, restored entries and additional listings. |
 | `description` | Write 10–200 characters in English for cards and search. Include the subject and activity. |
 | `summary` | Write 100–800 characters of original English prose for the detail page. Explain the material, how learners use it and who benefits. Give a concrete example when possible. |
+| `exercise` | Optional. Write one practical task in English (10–800 characters) that a learner can complete with this resource. Use identical text in all topics listing the same URL or omit it everywhere. |
 | `price` | Use `free` for full free access, `freemium` for a free tier with paid features or `paid` when payment is required. |
 
 Keep the summary distinct from the description. Avoid marketing copy, unsupported claims and details you could not confirm. The [topic schema](data/schemas/topic.json) lists the accepted fields. The build handles icons, previews, recommendations, search, SEO and agent discovery. A typical addition changes one topic file. The [catalog analytics report](docs/catalog-analytics.md) is regenerated after catalog changes reach `main`.
@@ -98,7 +99,7 @@ grep -rF 'https://sqlzoo.net/' -- data/resources
 - **Repeated URLs** share one detail page. Keep their summaries identical across topics. Validation rejects conflicting summaries. A listing can belong to several topics, so check the context before removing a duplicate.
 - **Moved resources** need a verified replacement URL. Update the affected listings together. Changing the URL changes the detail path and the key used by saved resources. Record the previous and current URL and both detail slugs in [the move registry](shared/resource-moves.json). This keeps old links, local bookmarks and imported backups usable. Mention both URLs in the pull request.
 - **Uncertain access** can be flagged with `"accessCheck": {"status": "unconfirmed", "date": "YYYY-MM-DD"}` after repeating the check. Record the actual check date. Retest the intended activity and price before changing the status to `reviewed`. A successful HTTP request alone cannot establish that a lab works.
-- **Closed or unrelated destinations** belong in [the paused list](data/paused.json) with their original topic, entry and reason. Check all memberships and [practice tasks](data/practice-tasks.json) before pausing or restoring a URL.
+- **Closed or unrelated destinations** belong in [the paused list](data/paused.json) with their original topic, entry and reason. Check all memberships and preserve any inline `exercise` before pausing or restoring a URL.
 - **Incorrect previews** come from the destination site. Include the archive detail page and describe what looks wrong. See [preview maintenance](docs/maintenance.md#site-previews-and-icons) for refresh options.
 - **Harmful redirects** belong in a [private report](SECURITY.md). Avoid posting the destination in a public issue.
 
