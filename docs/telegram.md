@@ -18,10 +18,19 @@ On Home, choose **Follow on Telegram** below **Open RSS Feed** to open the confi
 | `TELEGRAM_BOT_TOKEN` | Empty | BotFather token, passed only to the publisher |
 | `TELEGRAM_CHANNEL` | `@CSBuddy_feed` on the official site | Public channel handle including `@`. Set this explicitly for other channels. |
 | `NEXT_PUBLIC_SITE_URL` | `https://csbuddy.dev` | Public origin for buttons and referral links. Match the web build. |
+| `TELEGRAM_CATALOG` | `false` | Enable the pinned channel index and category hashtags. Requires Post Messages and Edit Messages in the channel. |
 | `TELEGRAM_SILENT` | `true` | Send without notification sound |
 | `TELEGRAM_PREVIEWS` | `false` | Enable article link previews with `true` |
 
 A missing, malformed or rejected token disables publishing for any channel. Local startup exits successfully and the Compose container stays idle with its health check running. Replace the token and restart the local publisher or recreate the container to resume. The official site links to the channel in the footer and RSS reader even while publishing is disabled. Rebuild the web image after changing the public channel handle so static footers use the new link. Other site origins show the link only with an explicit valid handle. Supplying a token alone targets the official channel.
+
+## Pinned channel index
+
+Run `bun run telegram:catalog-preview` from the repository root to create `.storage/telegram-catalog.html`. An optional output path overrides the default. The local HTML simulates a Telegram client with expandable sections. The preview reads the local catalog and public RSS publisher facets without calling the Bot API. Hashtag clicks demonstrate search locally.
+
+After reviewing the preview, enable `TELEGRAM_CATALOG=true` and recreate the Telegram service. The bot posts one [rich message](https://core.telegram.org/bots/api#sendrichmessage) when a nonempty publisher list is available. It uses the same HTML as the preview. The Telegram image builds a compact inventory from the catalog. Rebuild it when editorial data changes. The publisher list comes from the latest SQLite publication, excluding catalog announcements. New article messages carry matching category, topic and publisher hashtags. Earlier posts keep their original tags.
+
+The service checks once a minute, publishes the first directory immediately and batches later changes for five quiet minutes or up to 30 minutes during continuous updates. Ordinary posts from existing publishers do not trigger a new index. Each replacement is sent, pinned and only then is the preceding catalog unpinned by its recorded ID. Older messages stay in the channel. Other pins are untouched. The Telegram volume stores the revision hash and IDs for restart and retry. A lost response after a successful send may cause a duplicate. If posting succeeds but Edit Messages is missing, the bot keeps the new message ID and retries pinning every five minutes. The old pin stays until pinning succeeds. If the index exceeds Telegram's size limits, the existing pin remains and article delivery continues.
 
 ## Verify and start
 

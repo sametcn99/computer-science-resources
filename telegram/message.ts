@@ -22,13 +22,16 @@ function clip(value: string, max: number) {
     : chars.join('')
 }
 
-function hashtag(value: string) {
+export function hashtag(value: string) {
   const clean = value.normalize('NFC').replace(/[^\p{L}\p{N}_]/gu, '')
   if (!/[\p{L}\p{N}]/u.test(clean)) return ''
   const name = /^\p{N}+$/u.test(clean) ? 'Source' + clean : clean
   return '#' + Array.from(name).slice(0, 64).join('')
 }
 
+export function publisherTag(name: string, url: string) {
+  return hashtag(name) || hashtag(new URL(url).hostname)
+}
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -36,7 +39,11 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC'
 })
 
-export function message(post: Post, settings: Pick<Settings, 'silent' | 'previews'>) {
+export function message(
+  post: Post,
+  settings: Pick<Settings, 'silent' | 'previews'>,
+  category?: string
+) {
   const url = new URL(post.url)
   if (!['https:', 'http:'].includes(url.protocol) || !post.title.trim())
     throw Error('Invalid article')
@@ -62,11 +69,12 @@ export function message(post: Post, settings: Pick<Settings, 'silent' | 'preview
 
   const topic = post.source.topic.trim()
   const tag = hashtag(topic)
-  const publisher =
-    hashtag(post.source.name) || hashtag(URL.parse(post.source.url)?.hostname || url.hostname)
+  const publisher = publisherTag(post.source.name, URL.parse(post.source.url)?.href ?? url.href)
   // Leave hashtags outside formatting entities for Telegram's native tag detection.
   let footer = '\n\n' + publisher
   if (tag && tag.toLowerCase() !== publisher.toLowerCase()) footer += ' · ' + tag
+  if (category && ![tag, publisher].some((t) => t.toLowerCase() === category.toLowerCase()))
+    footer += ' · ' + category
   if (post.kind === 'resource') footer += ' · #NewResource'
   const published = Date.parse(post.published ?? '')
   if (Number.isFinite(published)) footer += '\n📅 ' + dateFormat.format(published)

@@ -1,3 +1,4 @@
+import type { Directory } from './directory'
 import { Api, GrammyError } from 'grammy'
 import type { Settings } from './config'
 import type { message } from './message'
@@ -41,6 +42,43 @@ export function publisher(settings: Settings, request: typeof fetch = fetch) {
       if (member.status !== 'administrator' || !member.can_post_messages)
         throw new TelegramError(403)
       return chat.id
+    },
+    async postDirectory(chatId: number, entry: Directory) {
+      const bot = await call(() => api.getMe())
+      const member = await call(() => api.getChatMember(chatId, bot.id))
+      // Pinning has its own persisted retry step if Edit Messages is granted later.
+      if (member.status !== 'administrator' || !member.can_post_messages)
+        throw new TelegramError(403)
+      const result = await call(() =>
+        api.sendRichMessage(
+          chatId,
+          { html: entry.html },
+          { disable_notification: settings.silent, reply_markup: entry.keyboard }
+        )
+      )
+      if (!Number.isSafeInteger(result?.message_id) || result.message_id <= 0)
+        throw new TelegramError(0)
+      return result.message_id
+    },
+    pin(chatId: number, id: number) {
+      return call(() => api.pinChatMessage(chatId, id, { disable_notification: true }))
+    },
+    unpin(chatId: number, id: number) {
+      return call(async () => {
+        try {
+          return await api.unpinChatMessage(chatId, id)
+        } catch (error) {
+          if (
+            error instanceof GrammyError &&
+            error.error_code === 400 &&
+            /message (?:to unpin )?not found|message is not pinned|message_id_invalid/i.test(
+              error.description
+            )
+          )
+            return true
+          throw error
+        }
+      })
     },
     async send(chatId: number, { text, ...options }: ReturnType<typeof message>) {
       const result = await call(() => api.sendMessage(chatId, text, options))

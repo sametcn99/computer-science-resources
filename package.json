@@ -19,6 +19,7 @@
     "webhooks": "bun webhooks/main.ts",
     "telegram:start": "bun telegram/main.ts",
     "telegram:check": "bun telegram/check.ts",
+    "telegram:catalog-preview": "bun telegram/preview.ts",
     "telegram:preview": "bun telegram/check.ts preview",
     "telegram:test-message": "bun telegram/check.ts test-message",
     "check:telegram": "bun test telegram/tests",

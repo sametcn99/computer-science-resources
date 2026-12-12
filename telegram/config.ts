@@ -20,6 +20,7 @@ export function config(env: Record<string, string | undefined> = process.env) {
   return {
     token,
     channel,
+    directory: flag(env.TELEGRAM_CATALOG, false),
     silent: flag(env.TELEGRAM_SILENT, true),
     previews: flag(env.TELEGRAM_PREVIEWS, false)
   }

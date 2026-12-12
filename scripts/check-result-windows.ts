@@ -205,6 +205,7 @@ async function archiveWindows() {
   expect(run).toBeDefined()
   const startPage = Math.floor(run[0] / pageSize) + 1
   await p.goto(scope + '?sort=1&page=' + startPage)
+  await p.locator('.sponsor-card + .spotlight').waitFor()
   const layoutRequest = '**/collection-search.json?**mode=runs'
   await p.route(layoutRequest, (route) => route.fulfill({ status: 503 }))
   await p.getByRole('switch', { name: 'Infinite scroll' }).click()
@@ -454,6 +455,20 @@ try {
   await carousel.getByLabel('Previous resource').click()
   expect(await active.getAttribute('aria-label')).toBe(initial)
   await carousel.getByLabel('Play slideshow').waitFor()
+  for (const path of [
+    '/resources/interactive?price=free&sort=1',
+    '/resources/interactive/coding-exercises/free?q=missing-xyz-123',
+    '/resources/interactive/coding-exercises?saved=1',
+    '/resources/page/2'
+  ]) {
+    await carousel.goto(path)
+    await carousel.locator('.sponsor-card + .spotlight').waitFor()
+    await carousel
+      .getByRole('combobox', { name: /Sort by/ })
+      .first()
+      .waitFor()
+    expect(await carousel.locator('.sponsor-card + .spotlight').isVisible(), path).toBeTrue()
+  }
   await carousel.close()
   const grouped = await page()
   const collection = '/resources/games'

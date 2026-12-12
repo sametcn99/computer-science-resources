@@ -1,3 +1,5 @@
+import { activeSources, directory, categoryTags, type Inventory } from './directory'
+import { directorySync } from './directory-sync'
 import { Database } from 'bun:sqlite'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { runtime } from '../shared/runtime/database'
@@ -9,7 +11,9 @@ import { store } from './store'
 export function delivery(
   settings: Settings,
   queue: ReturnType<typeof store>,
-  api = publisher(settings)
+  api: Pick<ReturnType<typeof publisher>, 'check' | 'send'> = publisher(settings),
+  tags?: Map<string, string>,
+  onVerified?: () => void
 ) {
   let chat: number | undefined
   let verifyAt = 0
@@ -21,13 +25,15 @@ export function delivery(
       if (!chat || Date.now() >= verifyAt) {
         chat = await api.check()
         if (!queue.bind(chat)) throw new TelegramError(403)
+        onVerified?.()
         verifyAt = Date.now() + 3600000
         console.log('Telegram channel verified', settings.channel)
       }
       if (!item) return
       let body: ReturnType<typeof message>
       try {
-        body = message(JSON.parse(item.payload), settings)
+        const post = JSON.parse(item.payload)
+        body = message(post, settings, tags?.get(post.source.topic))
       } catch {
         console.warn('Invalid Telegram article', item.id)
         queue.finish(item.id, null)
@@ -97,7 +103,18 @@ async function start() {
   const lock = new Database(stateDir + '/publisher.lock')
   lock.run('BEGIN EXCLUSIVE')
   const queue = store(stateDir + '/telegram.sqlite', settings.channel.toLowerCase())
-  const deliver = delivery(settings, queue)
+  const api = publisher(settings)
+  const index: Inventory | undefined = settings.directory
+    ? process.env.TELEGRAM_INVENTORY
+      ? await Bun.file(process.env.TELEGRAM_INVENTORY).json()
+      : (await import('./inventory')).inventory
+    : undefined
+  const sync = index ? directorySync(queue.db, settings.channel.toLowerCase()) : undefined
+  let nextCheck = 0
+  let verified = false
+  const deliver = delivery(settings, queue, api, index ? categoryTags(index) : undefined, () => {
+    verified = true
+  })
   let poll = 0
   let stopping = false
   process.on('SIGTERM', () => {
@@ -107,6 +124,31 @@ async function start() {
     stopping = true
   })
   while (!stopping) {
+    if (
+      sync &&
+      index &&
+      verified &&
+      Date.now() >= nextCheck &&
+      queue.progress().resume <= Date.now()
+    ) {
+      nextCheck = Date.now() + 60000
+      try {
+        const chat = queue.progress().chat
+        const db = runtime()
+        if (chat && db && (await sync(chat, api, directory(index, activeSources(db))))) {
+          nextCheck = Date.now() + 1500
+          queue.delay(nextCheck)
+        }
+      } catch (error) {
+        const wait = error instanceof TelegramError ? error.retryAfter : 0
+        if (wait) queue.delay(Date.now() + 1000 * wait)
+        nextCheck = Date.now() + Math.max(300, wait) * 1000
+        console.warn(
+          'Telegram directory sync deferred',
+          error instanceof TelegramError ? error.code : 'Check inventory and message limits'
+        )
+      }
+    }
     if ((await deliver()) === 'disabled') {
       queue.db.close()
       lock.close()

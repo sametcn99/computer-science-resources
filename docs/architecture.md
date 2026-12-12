@@ -21,7 +21,8 @@ flowchart LR
     Web -->|personal feeds| Delivery
     LocalApp["Private client"] -->|signed ciphertext via app| Relay["Vault sync"]
     LocalApp --> Targets
-    Runtime -->|read-only RSS events| Telegram["Telegram publisher"]
+    Runtime -->|read-only RSS events and active publishers| Telegram["Telegram publisher"]
+    Git -->|compact category index at build time| Telegram
     Telegram --> Outbox["Private SQLite queue and history"]
     Telegram --> Channel["Official Telegram channel"]
     Runtime -->|read-only mount| Delivery
@@ -132,6 +133,8 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 The [collection route](../web/app/[[...path]]/page.tsx) sends one page of cards and lightweight navigation data to the browser. With JavaScript enabled, [Archive](../web/app/archive.tsx) provides search, sorting, price filtering, grid and list display and an optional virtualized list. Numbered links stay in the HTML after hydration. The **Go to page** field uses the same navigation as the numbered links so filtered results keep their query and sort order. [Navigation](../web/app/navigation.tsx) handles internal transitions and delayed loading placeholders. It records the visible resource before leaving a virtualized archive so back navigation can restore a content anchor.
 
 Resources within an active virtual window trigger page requests as needed. The browser retains a small cache of fetched pages and mounts only the nearby rows plus any row needed for focus. For stacked results, the catalog returns consecutive source runs as start positions and lengths in the selected sort order. Row positions are independent of page-cache eviction. A pending page displays placeholders only for its missing slots. Pressing `End` jumps to the final rows and requests their pages. Editable controls keep native key handling. [Virtualized list](../web/app/virtual-results.tsx)
+
+Resource archives retain the sponsor and spotlight across searches, saved views, sort changes and pagination. Filtered results supply eligible slides, falling back to the price or collection picks while loading and for empty results.
 
 Related resources are ranked using topic overlap, category, text signals and price. The list avoids repeating the current publisher and returns results in groups of six. Popular picks use an editorial fallback in the compiled catalog. First-page price filters keep the sponsored preview visible and display picks from the selected price tier when available. When a collection render has access to runtime ranks, it can incorporate Tranco and source diversity. Because collection routes are prerendered, a database write does not invalidate published HTML. [Recommendations](../web/app/recommendations.ts) · [Popular picks](../shared/popular.ts)
 

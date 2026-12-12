@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSBuddy · Telegram catalog preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141d;color:#f1f6fb;font:16px/1.35 system-ui,sans-serif;--link:#65bbfa;--panel:#1f2e3d;--sub:#93a8ba;--bubble:#1c2d3e;--wall:#112130;--line:#354b5e;--key:#29445ce8}body.light{background:#d8e3ec;color:#152734;--link:#1479ba;--panel:white;--sub:#597687;--bubble:white;--wall:#bcd9ca;--line:#d9e5ee;--key:#385c5aca}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none;background:none;border:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--link)}
+.shell{max-width:568px;margin:auto;background:var(--wall);min-height:100vh;position:relative;box-shadow:0 0 72px #0002}
+header{position:sticky;top:0;background:var(--panel);z-index:3;box-shadow:0 2px 7px #0002}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px}
+.avatar{background:#121d2a;border:1px solid #47596b;border-radius:50%;height:43px;width:43px;padding:7px}
+small{display:block;color:var(--sub);font-size:13px}b{font-weight:650}header button{margin-left:auto;color:var(--link);font-size:13px;font-weight:600;padding:10px}
+.pin{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid var(--line);font-size:14px;padding:7px 19px}
+.pin div{border-left:3px solid var(--link);padding-left:9px}.pin b{color:var(--link);display:block;font-size:13px}
+.wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--sub);opacity:.13}
+main{position:relative;padding:12px 14px 24px}
+.date{width:max-content;margin:0 auto 12px;padding:4px 11px;border-radius:18px;background:#08162273;color:white;font-weight:600;font-size:12px}
+article,nav{width:94%;max-width:490px}
+article{border-radius:16px 16px 6px 6px;background:var(--bubble);padding:11px 16px 8px;box-shadow:0 1px 2px #0002;overflow-wrap:anywhere}
+.author{color:var(--link);font-weight:650;font-size:15px}
+h2{font-size:22px;letter-spacing:-.5px;margin:9px 0 4px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:7px 0;font-size:15px}
+h2+p{color:var(--sub);font-size:14px;margin-top:4px}
+hr{margin:16px 0;border:0;border-top:1px solid var(--line)}
+details{padding:2px 0}summary{list-style:none;cursor:pointer;font-weight:550;padding:4px 0;display:flex;align-items:center;gap:9px;font-size:15px}
+summary::-webkit-details-marker{display:none}summary:before{display:block;content:"";border-right:2px solid var(--link);border-bottom:2px solid var(--link);width:6px;height:6px;transform:rotate(-45deg);margin:0 3px}
+details[open]>summary:before{transform:rotate(45deg) translateY(-2px)}
+details p{padding:3px 0 3px 21px;margin:0 0 4px;line-height:1.6;white-space:pre-wrap}
+.tag{color:var(--link);cursor:pointer;display:inline;padding:0;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.tag:hover{text-decoration:underline}footer{font-size:14px;color:var(--sub)}
+.meta{display:flex;align-items:center;justify-content:flex-end;font-size:12px;color:var(--sub);gap:5px}
+nav{display:flex;gap:4px;margin-top:4px}nav a{position:relative;flex:1;text-align:center;background:var(--key);color:white;border-radius:6px;padding:11px 0;font-size:14px;font-weight:600}nav span{position:absolute;right:6px;top:2px}
+output{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);border-radius:12px;background:#0b1422f5;color:white;width:min(420px,92vw);padding:12px;font-size:14px;text-align:center;z-index:5}
+output:empty{display:none}
+@media(max-width:480px){main{padding:10px 9px 22px}article,nav{width:97%}article{padding:11px 13px}details p{padding-left:8px}.row{gap:8px;padding:8px 12px}}
+</style>
+<div class="shell">
+<svg aria-hidden="true" class="wall" xmlns="http://www.w3.org/2000/svg"><title>Chat wallpaper</title><defs><pattern id="pattern" width="142" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="m13 29 26-12-8 26-9-10 17-16-21 15z M83 70l-7 6 7 6m12-12 7 6-7 6m-3-16-6 20 M108 111l3 9 9 3-9 3-3 9-3-9-9-3 9-3z M12 81h10m-5-5v10 M60 117l10 6v12l-10 6-10-6v-12zm-10 6 10 6 10-6m-10 6v12"/>
+<circle cx="98" cy="24" r="9"/><ellipse cx="98" cy="24" rx="17" ry="4" transform="rotate(-32 98 24)"/><circle cx="39" cy="105" r="2"/><circle cx="127" cy="52" r="3"/><circle cx="45" cy="67" r="2"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pattern)"/></svg>
+<header><div class="row"><div class="avatar">{{logo}}</div><div><b>CSBuddy</b><small>{{channel}}</small></div><button id="theme" type="button">Light mode</button></div>
+<a class="pin" href="#top"><div><b>Pinned Message</b>CSBuddy · Channel index</div><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><title>Pinned</title><path d="m12 4 8 8m-7-7-5 5H4l10 10v-4l5-5M9 15l-6 6"/></svg></a></header>
+<main><div class="date">Telegram · Preview</div><article><div class="author">CSBuddy</div>{{message}}
+<div class="meta"><svg aria-hidden="true" width="16" height="13" viewBox="0 0 16 12" stroke="currentColor" fill="none"><title>Views</title><path d="M1 6Q8-4 15 6Q8 16 1 6Z"/><circle cx="8" cy="6" r="2"/></svg>— &nbsp; <time></time></div></article><nav>{{buttons}}</nav></main>
+</div><output aria-live="polite"></output>
+<script>
+document.querySelector('time').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+document.querySelector('#theme').onclick=function(){this.textContent=document.body.classList.toggle('light')?'Dark mode':'Light mode'}
+let timer
+for(const el of document.querySelectorAll('details p,footer')){
+ const parts=el.textContent.split(/(#[\p{L}\p{N}_]+)/gu)
+ el.replaceChildren(...parts.map(part=>{
+ if(!part.startsWith('#'))return part
+ const button=document.createElement('button')
+ button.className='tag';button.textContent=part
+ button.onclick=()=>{const note=document.querySelector('output');note.textContent='Telegram channel search · '+part;clearTimeout(timer);timer=setTimeout(()=>note.textContent='',2300)}
+ return button
+ }))
+}
+</script></html>

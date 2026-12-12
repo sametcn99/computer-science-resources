@@ -26,16 +26,15 @@ ENV CSBUDDY_STORAGE=/storage WORKER_CATALOG=/app/sites.input WORKER_RANK_CATALOG
 USER bun
 CMD ["bun", "worker.js", "--watch"]
 
-FROM dependencies AS telegram-build
-COPY shared ./shared
+FROM catalog-inputs AS telegram-build
 COPY telegram ./telegram
-RUN bun build telegram/main.ts telegram/check.ts --target=bun --outdir=dist --minify
+RUN bun telegram/inventory.ts && bun build telegram/main.ts telegram/check.ts --target=bun --outdir=dist --minify
 
 FROM oven/bun:1.4.5-slim AS telegram
 WORKDIR /app
 COPY --from=telegram-build /app/dist ./dist
 RUN mkdir /data && chown bun:bun /data
-ENV CSBUDDY_STORAGE=/storage TELEGRAM_STORAGE=/data
+ENV CSBUDDY_STORAGE=/storage TELEGRAM_STORAGE=/data TELEGRAM_INVENTORY=/app/dist/directory.json
 USER bun
 CMD ["bun", "dist/main.js", "--container"]
 
