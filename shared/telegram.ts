@@ -33,6 +33,7 @@ export function telegramPost(name: string, posts: Post[], settings: TelegramSett
       text += '\n'
       append(post.source.name, 'italic')
     }
+    if (post.opens) text += ' · ' + post.opens + (post.opens === 1 ? ' open' : ' opens')
     const summary = post.summary.trim()
     if (settings.layout === 'Summaries' && summary) {
       const chars = Array.from(summary)

@@ -21,6 +21,8 @@ app=.cache/private/csbuddy-connections
 3. Create a personal feed or webhook. Enter provider credentials only here. Verify the receiving destination. Only transfer reviewed, public recipe settings from the website.
 4. Local feed URLs use port 4326. Use a reader on this machine. Keep ports 4325 and 4326 off public networks. To use Docker, build with `docker build -f connections/Dockerfile -t csbuddy-private .`, mount a writable persistent directory at `/data` and the recovery file read-only at `/run/secrets/recovery` for the bun user. Publish both ports to 127.0.0.1 only and isolate the container network.
 
+Choose **Filters → Article selection** to use [Most Read](rss-connections.md#most-read), or import a shared Most Read recipe. The app downloads public ranking pages for the requested period and refreshes active periods every minute. The origin sees the period and page offset. Topic, source and keyword filters stay on the device. When rankings are unavailable, deliveries wait and expired feed snapshots return HTTP 503.
+
 The default state directory is `~/.csbuddy-private`. Set `PRIVATE_STORAGE` to use another directory. Run one process per directory. Use filesystem permissions and full-disk encryption. Malware or a privileged user on this machine can read unlocked data. The local app downloads the public RSS stream and contacts the configured providers. Those providers receive their own messages and credentials. Keep secrets out of names, templates and public filters.
 
 ## Recovery and optional sync

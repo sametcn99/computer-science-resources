@@ -19,7 +19,8 @@ export const articleFields = [
   'sourceUrl',
   'topic',
   'publishedAt',
-  'discoveredAt'
+  'discoveredAt',
+  'opens'
 ] as const
 export const defaults = {
   poll: '',
@@ -116,7 +117,8 @@ export function payloadProblem(c: Config) {
   if (!(layouts[c.provider] as string[]).includes(p.style))
     return 'Choose a supported payload style.'
   if (c.format !== formatFor(c.provider, p.style)) return 'Check the request format.'
-  if (!p.fields.length && p.style !== 'Text') return 'Select at least one article field.'
+  if (!p.fields.some((k) => k !== 'opens' || c.mostRead) && p.style !== 'Text')
+    return 'Select at least one article field.'
   if (
     p.style === 'Article list' &&
     (!/^[a-zA-Z][\w-]{0,49}$/.test(p.root) ||
@@ -157,7 +159,12 @@ function link(url: string) {
   return url.replace(/[()<>\s\\]/g, (ch) => '%' + ch.charCodeAt(0).toString(16))
 }
 export function articleLines(a: Article, p: Payload) {
-  return [p.source && a.source.name, p.topic && a.source.topic, p.date && a.published?.slice(0, 10)]
+  return [
+    a.opens && a.opens + (a.opens === 1 ? ' open' : ' opens'),
+    p.source && a.source.name,
+    p.topic && a.source.topic,
+    p.date && a.published?.slice(0, 10)
+  ]
     .filter(Boolean)
     .join(' · ')
 }
@@ -170,10 +177,13 @@ function row(a: Article, p: Payload) {
     sourceUrl: a.source.url,
     topic: a.source.topic,
     publishedAt: a.published,
-    discoveredAt: a.discoveredAt
+    discoveredAt: a.discoveredAt,
+    opens: a.opens
   }
   return Object.fromEntries(
-    articleFields.filter((k) => p.fields.includes(k)).map((k) => [k, values[k]])
+    articleFields
+      .filter((k) => p.fields.includes(k) && (k !== 'opens' || a.opens))
+      .map((k) => [k, values[k]])
   )
 }
 export function compose(

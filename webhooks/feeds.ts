@@ -1,3 +1,4 @@
+import { mostRead } from './most-read'
 import { randomBytes } from 'node:crypto'
 import type { Article, Config } from '../shared/connections'
 import { runtime } from '../shared/runtime/database'
@@ -151,7 +152,9 @@ export function readFeed(filename: string, etag: string | null) {
   const cacheKey = digest(row.config + (version?.version ?? 'empty'))
   let entry = cache.get(cacheKey)
   if (!entry || entry.expires <= Date.now()) {
-    entry = { posts: recent(config, 50), expires: Date.now() + 60000 }
+    const posts = config.mostRead ? mostRead(config, config.limit) : recent(config, 50)
+    if (!posts) return new Response(null, { status: 503, headers: { 'Retry-After': '60' } })
+    entry = { posts, expires: Date.now() + (config.mostRead ? 30000 : 60000) }
     if (cache.size >= 128) cache.delete(cache.keys().next().value!)
     cache.set(cacheKey, entry)
   }
@@ -161,7 +164,7 @@ export function readFeed(filename: string, etag: string | null) {
   const body = serialize(
     format,
     config.name,
-    entry.posts,
+    config.mostRead ? entry.posts.filter((p) => (p.expiresAt ?? 0) > Date.now()) : entry.posts,
     new URL('/feeds/' + filename, siteOrigin).href,
     updated
   )

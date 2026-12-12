@@ -1,7 +1,30 @@
+import { resourcePosts, type PostLink } from '../../rss/resource-posts'
 import { resources, similarResources } from '../../recommendations'
 import { pages } from '../../catalog'
 import { links, frontMatter, markdown, plain } from '../../agent-content'
 import { origin, pagePath, pageSize } from '../../shared'
+function headlines(heading: string, posts: PostLink[]) {
+  if (!posts.length) return []
+  return [
+    '## ' + heading,
+    posts
+      .map(
+        (p) =>
+          '- [' +
+          plain(p.title) +
+          '](' +
+          origin +
+          '/rss/post/' +
+          p.articleId +
+          ') · ' +
+          plain(p.source.name) +
+          ' · ' +
+          p.published.slice(0, 10)
+      )
+      .join('\n')
+  ]
+}
+
 export async function GET(_request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
   const path = '/' + ((await params).path ?? []).join('/')
   const headers = { Vary: 'Accept', 'Cache-Control': 'no-store' }
@@ -11,6 +34,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
     if (!resource) return new Response('Not found', { status: 404 })
     const { row, topics } = resource
     const recommendations = similarResources(resource)
+    const { own, similar } = resourcePosts(row.url, recommendations)
     return markdown(
       [
         frontMatter(),
@@ -22,6 +46,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
         ...(row.exercise ? ['## Try this exercise', plain(row.exercise)] : []),
         '[' + plain(row.name) + '](<' + new URL(row.url).href + '>) · ' + row.price,
         topics.map((t) => '[' + plain(t.name) + '](' + origin + t.path + ')').join(' · '),
+        ...headlines('Latest from ' + plain(row.name), own),
+        ...headlines('Posts from similar resources', similar),
         ...(recommendations.length ? ['## Similar resources', links(recommendations)] : [])
       ].join('\n\n'),
       headers

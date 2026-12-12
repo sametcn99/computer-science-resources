@@ -1,3 +1,4 @@
+import { mostRead } from './most-read'
 import { initMetrics, recordAttempt } from './metrics'
 import { notificationHeaders, perArticle, tooLarge } from '../shared/payloads'
 import { Database } from 'bun:sqlite'
@@ -6,7 +7,7 @@ import { Box, equal, readKey, sha } from '../security/box'
 import { privateKey } from './local-key'
 import { randomBytes } from 'node:crypto'
 import { runtime } from '../shared/runtime/database'
-import { matches, render, sample, type Article, type Config } from '../shared/connections'
+import { matches, render, sampleFor, type Article, type Config } from '../shared/connections'
 import { remote, send } from './remote'
 
 const directory = Bun.env.WEBHOOK_STORAGE ?? '.storage/webhooks'
@@ -102,7 +103,7 @@ db.transaction(() => {
   )
 }).immediate()
 function expiry(p: Article) {
-  return p === sample ? Date.now() + 86400000 : (Date.parse(p.published ?? '') || 0) + 2592000000
+  return (Date.parse(p.published ?? '') || 0) + 2592000000
 }
 initMetrics(db)
 db.run('CREATE TABLE IF NOT EXISTS retired(owner TEXT,ref TEXT PRIMARY KEY)')
@@ -154,9 +155,19 @@ db.transaction(() => {
 }).immediate()
 
 // Index the more selective dimension first. matches() still enforces the full filter.
-export function indexConnection(id: string, c: Config) {
+export function indexConnection(id: string, c: Config, restoring = false) {
   db.run('DELETE FROM routes WHERE connection=?', [id])
   if (c.feedOnly) return
+  if (c.mostRead) {
+    // A ranked digest needs a timer even when no new URL has been discovered.
+    if (!restoring) db.run('DELETE FROM wakeups WHERE connection=?', [id])
+    db.run('INSERT OR IGNORE INTO wakeups(connection,due,ranked_since) VALUES(?,0,?)', [
+      id,
+      Date.now()
+    ])
+    return
+  }
+  db.run('DELETE FROM wakeups WHERE connection=? AND ranked_since IS NOT NULL', [id])
   const routes = c.sources.length
     ? c.sources.map((source) => 'source:' + source)
     : c.topics.length
@@ -185,13 +196,15 @@ db.transaction(() => {
     .get()!.cursor
   db.run("INSERT INTO progress VALUES(1,?,'')", [start ?? latest()])
 }).immediate()
+if (!db.query("SELECT 1 FROM pragma_table_info('wakeups') WHERE name='ranked_since'").get())
+  db.run('ALTER TABLE wakeups ADD COLUMN ranked_since INTEGER')
 db.run(`CREATE TEMP TABLE routes(selector TEXT,connection TEXT,PRIMARY KEY(selector,connection)) WITHOUT ROWID;
 CREATE INDEX temp.routes_connection ON routes(connection);
 CREATE TEMP TRIGGER forget_routes AFTER DELETE ON main.connections BEGIN DELETE FROM routes WHERE connection=OLD.id; END;`)
 db.transaction(() => {
   for (const row of db.query<Row, []>('SELECT id,config FROM connections').iterate()) {
     const c = decrypt(row.id, row.config)
-    if (!c.feedOnly) indexConnection(row.id, c)
+    if (!c.feedOnly) indexConnection(row.id, c, true)
   }
   db.run("UPDATE deliveries SET status='pending' WHERE status='sending'")
 }).immediate()
@@ -263,6 +276,7 @@ function article(row: Event): Article {
   return { ...JSON.parse(row.payload), discoveredAt: new Date(row.discovered).toISOString() }
 }
 export function recent(c: Config, count: number) {
+  if (c.mostRead) return mostRead(c, count) ?? []
   const posts: Article[] = []
   const rows = runtime()
     ?.query<{ payload: string }, []>(
@@ -283,7 +297,7 @@ function add(id: string, p: Article) {
   const insert = db
     .query('INSERT OR IGNORE INTO items(connection,url,article,created,expires) VALUES(?,?,?,?,?)')
     .run(id, ref, box.encrypt(id, 'article', ref, p), Date.now(), expiry(p))
-  if (insert.changes) db.query('INSERT OR IGNORE INTO wakeups VALUES(?,0)').run(id)
+  if (insert.changes) db.query('INSERT OR IGNORE INTO wakeups(connection,due) VALUES(?,0)').run(id)
 }
 export function activate(id: string, c: Config) {
   indexConnection(id, c)
@@ -291,14 +305,14 @@ export function activate(id: string, c: Config) {
     "UPDATE connections SET status='active',challenge=NULL,first_failure=NULL,delete_at=NULL,pause_reason=NULL,cursor=?,failures=0 WHERE id=?",
     [latest(), id]
   )
-  if (c.backfill) for (const post of recent(c, c.backfill)) add(id, post)
+  if (!c.mostRead && c.backfill) for (const post of recent(c, c.backfill)) add(id, post)
 }
 export function queue(id: string, c: Config, posts: Article[], test = false) {
   if (perArticle(c) && posts.length > 1) {
     for (const post of posts) queue(id, c, [post], test)
     return
   }
-  const expires = Math.min(...posts.map(expiry))
+  const expires = posts[0] === sampleFor(c) ? Date.now() + day : Math.min(...posts.map(expiry))
   if (expires <= Date.now()) return
   const delivery = crypto.randomUUID()
   const now = Date.now()
@@ -351,7 +365,7 @@ export function queue(id: string, c: Config, posts: Article[], test = false) {
   )
 }
 export function testDelivery(id: string, c: Config) {
-  queue(id, c, [recent(c, 1)[0] ?? sample], true)
+  queue(id, c, [recent(c, 1)[0] ?? sampleFor(c)], true)
 }
 
 export function due(c: Config, created: number, now: number) {
@@ -444,8 +458,34 @@ export const ingest = db.transaction(() => {
   return { inspected, backlog: !remaining || batch.length === 50 }
 })
 
-function consume(row: Row) {
+type Ready = Pick<Row, 'id' | 'config'> & { ranked_since: number | null }
+
+function consumeRanking(row: Ready, c: Config) {
+  const now = Date.now()
+  db.run('UPDATE wakeups SET due=? WHERE connection=?', [
+    (Math.floor(now / 60000) + 1) * 60000,
+    row.id
+  ])
+  if (!due(c, row.ranked_since ?? now, now)) return
+  const posts = mostRead(c, c.limit)
+  if (!posts) return
+  if (c.schedule === 'Instant') {
+    // Remember only the URLs that actually entered this connection's top N.
+    for (const post of posts) {
+      const inserted = db
+        .query('INSERT OR IGNORE INTO items(connection,url,created,expires) VALUES(?,?,?,?)')
+        .run(row.id, box.mac('item', row.id, post.url), now, expiry(post))
+      if (inserted.changes) queue(row.id, c, [post])
+    }
+  } else if (posts.length) queue(row.id, c, posts)
+  // Anchor interval schedules to the minute to avoid drifting a minute per run.
+  const since = now - (now % 60000) + (c.schedule === 'Daily' || c.schedule === 'Weekly' ? 1 : 0)
+  db.run('UPDATE wakeups SET ranked_since=? WHERE connection=?', [since, row.id])
+}
+
+function consume(row: Ready) {
   const c: Config = decrypt(row.id, row.config)
+  if (c.mostRead) return consumeRanking(row, c)
   const pending = db
     .query<{ url: string; article: string; created: number }, [string, number]>(
       "SELECT url,article,created FROM items WHERE connection=? AND article IS NOT NULL AND expires>unixepoch('subsec')*1000 ORDER BY created LIMIT ?"
@@ -579,9 +619,9 @@ export async function tick() {
   const { backlog } = ingest()
   const ready = db
     .query<
-      Row,
+      Ready,
       [number]
-    >(`SELECT c.id,c.config FROM wakeups w JOIN connections c ON c.id=w.connection
+    >(`SELECT c.id,c.config,w.ranked_since FROM wakeups w JOIN connections c ON c.id=w.connection
  WHERE w.due<=? AND c.status='active' ORDER BY w.due LIMIT 100`)
     .all(Date.now())
   db.transaction(() => {

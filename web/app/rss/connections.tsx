@@ -520,6 +520,8 @@ export function Connections(props: Props) {
                                   : '') +
                                 ' · ' +
                                 host}
+                            {config.mostRead &&
+                              ' · Most Read ' + config.mostRead + ' · Top ' + config.limit}
                             {!!config.sources.length && ' · ' + config.sources.length + ' sources'}
                           </small>
                           {stats?.lastDelivered && (

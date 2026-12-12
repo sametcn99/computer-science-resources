@@ -34,7 +34,28 @@ export const defaults: Filters = {
   oldest: false
 }
 
+export function connectionSelection(f: Filters) {
+  const mostRead: '' | '24h' | '7d' = f.tab === 'Most Read' ? (f.window ?? '24h') : ''
+  return {
+    sources: f.sources,
+    topics: f.topics,
+    query: f.query,
+    hours: Number(f.days) * 24,
+    mostRead
+  }
+}
+
 export const presets: SavedView[] = [
+  {
+    id: 'most-read-day',
+    name: 'Most Read · Last 24 hours',
+    filters: { ...defaults, tab: 'Most Read', window: '24h' }
+  },
+  {
+    id: 'most-read-week',
+    name: 'Most Read · Last 7 days',
+    filters: { ...defaults, tab: 'Most Read', window: '7d' }
+  },
   { id: 'morning', name: 'Morning briefing', filters: { ...defaults, tab: 'Unread', days: '1' } },
   {
     id: 'engineering',

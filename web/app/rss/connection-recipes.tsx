@@ -15,10 +15,11 @@ import {
   Newspaper,
   Rocket,
   Send,
+  TrendingUp,
   ShieldCheck
 } from 'lucide-react'
-import { templateFor, initial, render, sample, type Config } from '../../../shared/connections'
-import { presets } from './filters'
+import { templateFor, initial, render, sampleFor, type Config } from '../../../shared/connections'
+import { connectionSelection, presets } from './filters'
 
 export const recipes = [
   {
@@ -28,6 +29,39 @@ export const recipes = [
     description: 'Technical articles in your Telegram chat or channel every morning.',
     schedule: 'Daily',
     provider: 'Telegram' as const
+  },
+  {
+    preset: 'most-read-day',
+    title: 'Most Read Daily',
+    icon: TrendingUp,
+    description: 'The top 5 articles by CSBuddy opens in the last 24 hours.',
+    schedule: 'Daily',
+    limit: 5
+  },
+  {
+    preset: 'most-read-week',
+    title: 'Most Read Weekly',
+    icon: TrendingUp,
+    description: 'The top 10 articles by CSBuddy opens over the last 7 days.',
+    schedule: 'Weekly'
+  },
+  {
+    preset: 'most-read-day',
+    title: 'Telegram Most Read',
+    icon: Send,
+    description: 'Send the top 5 articles from the last 24 hours to Telegram every morning.',
+    schedule: 'Daily',
+    provider: 'Telegram' as const,
+    limit: 5
+  },
+  {
+    preset: 'most-read-week',
+    title: 'Slack Most Read in Engineering',
+    icon: Hash,
+    description: 'Share the top 10 engineering articles by opens over the last 7 days on Mondays.',
+    schedule: 'Weekly',
+    topics: ['Engineering Publications'],
+    provider: 'Slack' as const
   },
   {
     preset: 'hacker-news-today',
@@ -127,6 +161,8 @@ export function recipeConfig({
   title,
   schedule,
   include,
+  limit,
+  topics,
   provider
 }: (typeof recipes)[number]): Config {
   const { filters } = presets.find((view) => view.id === preset)!
@@ -138,10 +174,9 @@ export function recipeConfig({
     telegram: provider === 'Telegram' ? telegramDefaults : undefined,
     template: provider === 'ntfy' ? '{{message}}' : templateFor(provider ?? initial.provider),
     format: provider === 'ntfy' ? 'Text' : 'JSON',
-    topics: filters.topics,
-    sources: filters.sources,
-    query: filters.query,
-    hours: Number(filters.days) * 24,
+    ...connectionSelection(filters),
+    topics: topics ?? filters.topics,
+    limit: limit ?? initial.limit,
     include: include ?? '',
     schedule,
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -198,6 +233,7 @@ export function Recipes({ choose }: { choose: (config: Config) => void }) {
       {visible.map((recipe) => {
         const { title, icon: Icon, description, provider } = recipe
         const config = recipeConfig(recipe)
+        const sample = sampleFor(config)
         const output = render(config, [sample], 'example', 'rss.test', sample.discoveredAt)
         return (
           <div

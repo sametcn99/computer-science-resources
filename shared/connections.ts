@@ -43,6 +43,7 @@ export const initial = {
   all: false,
   fields: ['title', 'summary', 'source', 'topic'],
   hours: 0,
+  mostRead: '' as '' | '24h' | '7d',
   schedule: 'Instant',
   interval: 60,
   time: '09:00',
@@ -62,6 +63,7 @@ export type Config = typeof initial & {
 }
 export type Article = Post & { discoveredAt: string }
 export function matches(c: Config, p: Post, now = Date.now()) {
+  if (c.mostRead && (!(p.opens && p.opens > 0) || (p.expiresAt ?? 0) <= now)) return false
   if (c.hours && Date.parse(p.published ?? '') < now - c.hours * 3600000) return false
   if (c.topics.length && !c.topics.includes(p.source.topic)) return false
   if (c.sources.length && !c.sources.includes(p.source.url)) return false
@@ -105,6 +107,7 @@ export function render(
     connectionName: c.name,
     articles,
     count: articles.length,
+    opens: first.opens ?? 0,
     title: first.title,
     url: first.url,
     summary: first.summary,
@@ -169,6 +172,10 @@ export const sample: Article = {
   published: '2026-01-01T12:00:00Z',
   discoveredAt: '2026-01-01T12:01:00Z',
   source: { name: 'Example', url: 'https://example.com', topic: 'Engineering Publications' }
+}
+const rankedSample = { ...sample, opens: 42 }
+export function sampleFor(c: Config): Article {
+  return c.mostRead ? rankedSample : sample
 }
 export type Connection = {
   id: string

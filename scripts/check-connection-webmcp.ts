@@ -132,6 +132,20 @@ try {
   expect(hits.matched).toBe(hits.checked)
   expect(hits.articles.length).toBeLessThanOrEqual(5)
   const discovery = await invoke('list_rss_connection_recipes')
+  const ranked = await invoke('list_rss_connection_recipes', { query: 'most read' })
+  expect(ranked.recipes).toHaveLength(4)
+  expect(await invoke('preview_rss_connection', { recipe: 'Most Read Daily' })).toMatchObject({
+    mostRead: '24h',
+    limit: 5,
+    hours: 0,
+    schedule: 'Daily'
+  })
+  expect(
+    await invoke('preview_rss_connection', { recipe: 'Slack Most Read in Engineering' })
+  ).toMatchObject({ mostRead: '7d', topics: ['Engineering Publications'], schedule: 'Weekly' })
+  expect(
+    (await invoke('sample_rss_connection_matches', { mostRead: '24h' })).checked
+  ).toBeLessThanOrEqual(24)
   for (const recipe of discovery.recipes)
     expect((await invoke('preview_rss_connection', { recipe: recipe.title })).sample).toBeTruthy()
   for (const [provider, options] of Object.entries(discovery.layouts) as [string, string[]][]) {

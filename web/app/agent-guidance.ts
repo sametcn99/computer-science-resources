@@ -70,7 +70,7 @@ export const connectionGuide = {
     { recipe: 'Telegram Tech Digest', layout: 'Summaries' }
   ],
   sample_rss_connection_matches: [
-    'Test proposed filters against the latest 24 public articles.',
+    'Test filters against up to 24 recent or Most Read articles.',
     { include: 'SQLite, database' }
   ],
   draft_rss_connection: [

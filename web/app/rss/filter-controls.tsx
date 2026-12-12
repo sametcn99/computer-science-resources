@@ -301,13 +301,17 @@ function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'source
                   <strong>{view.name}</strong>
                   <small>
                     {[
-                      view.filters.tab === 'All' ? '' : view.filters.tab,
+                      view.filters.tab === 'Most Read'
+                        ? 'Ranked by opens'
+                        : view.filters.tab === 'All'
+                          ? ''
+                          : view.filters.tab,
                       ...view.filters.topics,
                       ...view.filters.sources.map(
                         (url) => sourceNames.get(url) ?? displayHost(url)
                       ),
                       view.filters.query && '“' + view.filters.query + '”',
-                      dateLabel(view.filters.days)
+                      view.filters.tab !== 'Most Read' && dateLabel(view.filters.days)
                     ]
                       .filter(Boolean)
                       .join(' · ')}

@@ -1,3 +1,4 @@
+import { rankedArticles } from '../../../shared/rss/ranking'
 import type { Database } from 'bun:sqlite'
 import { ranking } from './metrics'
 import { normalize } from '../../../shared/search'
@@ -20,13 +21,7 @@ export function ranked(
 ) {
   const words = normalize(term).split(' ')
   const rows: Post[] = []
-  for (const row of db
-    .query<{ payload: string; metrics: string }, [string, number]>(`
- SELECT e.payload,k.value metrics FROM json_each(?) k CROSS JOIN rss_events e
- ON json_extract(e.payload,'$.articleId')=json_extract(k.value,'$.article')
- WHERE json_extract(e.payload,'$.expiresAt')>? ORDER BY json_extract(k.value,'$.opens') DESC,json_extract(e.payload,'$.published') DESC,e.sequence DESC`)
-    .iterate(JSON.stringify(ranking(window)), Date.now())) {
-    const post: Post = JSON.parse(row.payload)
+  for (const { post } of rankedArticles(db, ranking(window))) {
     if (
       (sources.length && !sources.includes(post.source.url)) ||
       (topics.length && !topics.includes(post.source.topic)) ||
@@ -39,8 +34,7 @@ export function ranked(
       )
       if (!words.every((word) => text.includes(word))) continue
     }
-    const { opens, detailViews, shares, saves } = JSON.parse(row.metrics)
-    rows.push({ ...post, opens, detailViews, outboundOpens: opens - detailViews, shares, saves })
+    rows.push(post)
   }
   if (mode === 'keys') return json(rows.map((p, i) => [i + 1, p.url, p.source.url]))
   const take = stacked ? groupedLength(rows.slice(after), limit, (p) => p.source.url) : limit

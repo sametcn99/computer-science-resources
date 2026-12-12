@@ -191,10 +191,23 @@ export const dataPaths = {
       'Catalog',
       'pageRelatedResources',
       'Page through related resources',
-      object({ rows: array(ref('Entry')), more: { type: 'boolean' } }),
+      object({
+        rows: array(ref('Entry')),
+        more: { type: 'boolean' },
+        posts: array(
+          object({
+            articleId: text,
+            expiresAt: integer,
+            title: text,
+            published: text,
+            source: object({ name: text, url, topic: text })
+          })
+        )
+      }),
       [slug, page],
       {
-        description: 'Six alternatives per page. Continue while more is true.',
+        description:
+          'Six alternatives per page with up to six recent RSS posts from those resources. Continue while more is true.',
         errors: { ...bad, ...missing }
       }
     )

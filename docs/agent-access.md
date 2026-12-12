@@ -134,7 +134,7 @@ Open [RSS Feed](https://csbuddy.dev/rss) on a deployment with Connections enable
 | --- | --- |
 | `list_rss_connection_recipes` | Filter by optional `query`. Returns recipe titles, descriptions, providers, layouts, schedules and feed formats. |
 | `preview_rss_connection` | Render a synthetic article using the proposed recipe, provider and layout. Sends no message. |
-| `sample_rss_connection_matches` | Apply the same matching rules as delivery to the latest 24 public posts. Returns the publication version, checked and matched counts and up to five links. Zero matches describe this sample only. |
+| `sample_rss_connection_matches` | Apply the same matching rules as delivery to up to 24 recent public posts or the top 24 for the requested Most Read period. Returns the publication version, checked and matched counts and up to five links. Zero matches describe this sample only. |
 | `draft_rss_connection` | Open an unsaved configuration. Use `feedOnly: true` for a personal feed. Review the destination and save in the drawer. |
 | `list_rss_connections` | With permission, inspect up to ten records stored in this browser. Pass the returned `next` as `offset` until null. Unavailable entries count separately. |
 | `get_rss_connection` | Pass a local `id` for health, status, delivery totals, failure guidance, schedule and filter counts. Times are Unix milliseconds. |
@@ -145,7 +145,7 @@ Open [RSS Feed](https://csbuddy.dev/rss) on a deployment with Connections enable
 
 ### Example workflow
 
-Use the same arguments for preview, sampling and drafting. A recipe supplies defaults. Explicit fields override them.
+Use the same arguments for preview, sampling and drafting. A recipe supplies defaults. Explicit fields override them. For a ranked personal feed, try `{"recipe":"Most Read Weekly","feedOnly":true,"limit":5}`. Set `mostRead` to `"24h"` or `"7d"` to rank any draft by opens. Use `""` to return to new articles. The `hours` filter applies separately to publication age.
 
 ```json
 {

@@ -25,7 +25,7 @@ import {
   Radio,
   Braces
 } from 'lucide-react'
-import { type Ref, useImperativeHandle, useRef, useState } from 'react'
+import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import {
   telegramToken,
   telegramChat,
@@ -34,18 +34,19 @@ import {
   initial,
   matches,
   render,
-  sample,
+  sampleFor,
   type Config,
   type Provider
 } from '../../../shared/connections'
 import type { Post } from '../../../shared/rss/posts'
-import { presets, type Filters } from './filters'
+import { connectionSelection, presets, type Filters } from './filters'
 import { useReader } from './state'
 export type Props = {
   filters: Filters
   topics: string[]
   sources: [string, string][]
   posts: Post[]
+  loadRanking?: (period: '24h' | '7d', signal: AbortSignal) => Promise<Post[]>
   demo: boolean
   onSources: () => void
 }
@@ -61,8 +62,13 @@ export const providers = {
   ntfy: Radio
 }
 const demoUrl = 'http://127.0.0.1:4319/inbox'
-function selection(f: Filters) {
-  return { sources: f.sources, topics: f.topics, query: f.query, hours: Number(f.days) * 24 }
+async function publicRanking(period: '24h' | '7d', signal: AbortSignal): Promise<Post[]> {
+  const response = await fetch('/rss/most-read.json?window=' + period, {
+    signal,
+    credentials: 'omit'
+  })
+  if (!response.ok) throw Error('Ranking unavailable')
+  return (await response.json()).rows
 }
 function snapshot(config: Config) {
   return JSON.stringify({ thread: '', forum: '', tags: '', ...config })
@@ -73,6 +79,7 @@ export function Editor({
   topics,
   sources,
   posts,
+  loadRanking = publicRanking,
   demo,
   existing,
   duplicate,
@@ -97,12 +104,17 @@ export function Editor({
       existing ??
       duplicate ?? {
         ...initial,
-        ...selection(filters),
+        ...connectionSelection(filters),
+        schedule: filters.tab === 'Most Read' ? 'Daily' : initial.schedule,
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
       }
   )
   const views = [...presets, ...useReader((s) => s.savedViews)]
   const patch = (values: Partial<Config>) => set((prev) => ({ ...prev, ...values }))
+  function selectArticles(values: Pick<Config, 'mostRead'> & Partial<Config>) {
+    const suggestDaily = values.mostRead && !c.mostRead && c.schedule === 'Instant' && !existing
+    patch(suggestDaily ? { ...values, schedule: 'Daily' } : values)
+  }
   const [step, setStep] = useState(0)
   const templateInput = useRef<HTMLTextAreaElement>(null)
   const navigation = useRef<HTMLDivElement>(null)
@@ -153,6 +165,8 @@ export function Editor({
         {label}
         <input
           type={type}
+          min={key === 'limit' ? 1 : undefined}
+          max={key === 'limit' ? 50 : undefined}
           placeholder={placeholder}
           autoComplete="off"
           value={String(c[key] ?? '')}
@@ -210,8 +224,24 @@ export function Editor({
       </div>
     )
   }
-  const filtered = posts.filter((post) => matches(c, post))
-  const preview = (filtered.length ? filtered : [sample])
+  const [ranking, setRanking] = useState<{ period: string; rows: Post[]; failed?: boolean }>()
+  const period = c.mostRead
+  useEffect(() => {
+    if (!period) return
+    const controller = new AbortController()
+    loadRanking(period, controller.signal)
+      .then((rows) => {
+        if (!controller.signal.aborted) setRanking({ period, rows })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setRanking({ period, rows: [], failed: true })
+      })
+    return () => controller.abort()
+  }, [period, loadRanking])
+  const ranked = ranking?.period === period ? ranking : undefined
+  const candidates = period ? (ranked?.rows ?? []) : posts
+  const filtered = candidates.filter((post) => matches(c, post))
+  const preview = (filtered.length ? filtered : [sampleFor(c)])
     .slice(0, c.schedule === 'Instant' || perArticle(c) ? 1 : c.limit)
     .map((p) => ({ ...p, discoveredAt: new Date().toISOString() }))
   let output = ''
@@ -495,7 +525,7 @@ export function Editor({
         {step === 1 && (
           <>
             <div className="grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => patch(selection(filters))}>
+              <button type="button" onClick={() => selectArticles(connectionSelection(filters))}>
                 Use current filters
               </button>
               <select
@@ -503,7 +533,7 @@ export function Editor({
                 value=""
                 onChange={(e) => {
                   const v = views.find((v) => v.id === e.target.value)
-                  if (v) patch(selection(v.filters))
+                  if (v) selectArticles(connectionSelection(v.filters))
                 }}
               >
                 <option value="">From a view…</option>
@@ -514,10 +544,34 @@ export function Editor({
                 ))}
               </select>
             </div>
-            <small>
-              Read status and bookmarks stay in this browser. Empty filters include all new
-              articles.
-            </small>
+            <label>
+              Article selection
+              <select
+                value={c.mostRead || ''}
+                onChange={(e) => {
+                  const mostRead = e.target.value as Config['mostRead']
+                  selectArticles({ mostRead })
+                }}
+              >
+                <option value="">New articles</option>
+                <option value="24h">Most Read · Last 24 hours</option>
+                <option value="7d">Most Read · Last 7 days</option>
+              </select>
+            </label>
+            {period ? (
+              <>
+                {field('limit', 'Top articles (1–50)', 'number')}
+                <small>
+                  Ranked by CSBuddy opens during this period. Filters apply before the limit.
+                  Maximum age limits publication dates separately.
+                </small>
+              </>
+            ) : (
+              <small>
+                Read status and bookmarks stay in this browser. Empty filters include all new
+                articles.
+              </small>
+            )}
             {multi(
               'topics',
               'Topics',
@@ -555,8 +609,15 @@ export function Editor({
               ))}
             </div>
             {field('hours', 'Maximum age in hours (0–720, 0 for any age)', 'number')}
-            <small>
-              {filtered.length} of {posts.length} loaded articles match
+            <small role="status">
+              {period && !ranked
+                ? 'Loading Most Read…'
+                : period && ranked?.failed
+                  ? 'Most Read preview unavailable.'
+                  : filtered.length +
+                    ' of ' +
+                    candidates.length +
+                    (period ? ' sampled Most Read articles match' : ' loaded articles match')}
             </small>
           </>
         )}
@@ -594,23 +655,37 @@ export function Editor({
               </label>
             )}
             {['Daily', 'Weekly'].includes(c.schedule) && field('time', 'Delivery time', 'time')}
-            {c.schedule !== 'Instant' && field('limit', 'Articles per request (1–50)', 'number')}
+            {!period &&
+              c.schedule !== 'Instant' &&
+              field('limit', 'Articles per request (1–50)', 'number')}
             {field('timezone', 'Time zone')}
             <div className="grid grid-cols-2 gap-3">
               {field('quietStart', 'Quiet hours from', 'time')}
               {field('quietEnd', 'Until', 'time')}
             </div>
-            <label>
-              On verification
-              <select value={c.backfill} onChange={(e) => patch({ backfill: +e.target.value })}>
-                <option value="0">Only new articles</option>
-                <option value="5">Include latest 5 matches</option>
-                <option value="10">Include latest 10 matches</option>
-              </select>
-            </label>
-            <small>
-              Instant deliveries run when <Wordmark /> discovers a post. Quiet hours defer sending.
-            </small>
+            {period ? (
+              <small>
+                {c.schedule === 'Instant'
+                  ? 'Checks every minute and sends each article once when it enters your top results, including current matches.'
+                  : 'Each digest uses the current ranking. Articles can appear in more than one digest. Empty digests are skipped.'}{' '}
+                Quiet hours defer sending.
+              </small>
+            ) : (
+              <>
+                <label>
+                  On verification
+                  <select value={c.backfill} onChange={(e) => patch({ backfill: +e.target.value })}>
+                    <option value="0">Only new articles</option>
+                    <option value="5">Include latest 5 matches</option>
+                    <option value="10">Include latest 10 matches</option>
+                  </select>
+                </label>
+                <small>
+                  Instant deliveries run when <Wordmark /> discovers a post. Quiet hours defer
+                  sending.
+                </small>
+              </>
+            )}
           </>
         )}
         {step === 3 && (
@@ -655,6 +730,7 @@ export function Editor({
                   <div className="mt-3 flex flex-wrap gap-1">
                     {[
                       'title',
+                      ...(period ? ['opens'] : []),
                       'url',
                       'summary',
                       'source',
@@ -707,6 +783,7 @@ export function Editor({
             )}
             <small>
               {c.name} · {c.provider} · {c.schedule}
+              {period && ' · Most Read ' + period + ' · Top ' + c.limit}
             </small>
           </>
         )}
@@ -787,7 +864,10 @@ export function Editor({
             test.pending ||
             (step === 0 && missingDestination) ||
             (step === lastStep &&
-              (missingDestination || !c.fields.length || (!c.feedOnly && !valid)))
+              (missingDestination ||
+                (!!period && (!Number.isInteger(c.limit) || c.limit < 1 || c.limit > 50)) ||
+                !c.fields.length ||
+                (!c.feedOnly && !valid)))
           }
         >
           {step < lastStep ? (

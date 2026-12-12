@@ -11,6 +11,7 @@ process.env.CSBUDDY_STORAGE = root
 process.env.CSBUDDY_OUTBOUND_DB = root + '/outbound.sqlite'
 const { openStore, publish } = await import('../worker/rss/store')
 const { relatedPosts, publisherPosts, learningResources } = await import('../web/app/rss/article')
+const { resourcePosts } = await import('../web/app/rss/resource-posts')
 const { buildFeed } = await import('../worker/rss/search-index')
 const { identify } = await import('../worker/rss/permalinks')
 const { current } = await import('../shared/rss/publication')
@@ -164,6 +165,23 @@ try {
     JSON.stringify(candidates[4]),
     now
   ])
+  // Only the current generation is visible, including an exact shared feed alias.
+  const alias = url + 'shared'
+  db.run('INSERT INTO sources(url,feed,discovery) SELECT ?,feed,0 FROM sources WHERE url=?', [
+    alias,
+    url
+  ])
+  const selected = resourcePosts(
+    alias,
+    [item.source, candidates[1].source, candidates[6].source, candidates[7].source],
+    db,
+    now
+  )
+  expect(selected.own.map((p) => p.title)).toEqual(['Fast indexes'])
+  expect(selected.similar.map((p) => p.title)).toEqual(['Indexes in SQLite', 'Indexes in Rust'])
+  expect(resourcePosts(url + 'other', [], db, now)).toEqual({ own: [], similar: [] })
+  expect(resourcePosts(url + 'other', [item.source], db, now).similar[0].title).toBe('Fast indexes')
+  expect(resourcePosts(url, [], db, item.expiresAt).own).toEqual([])
   expect(publisherPosts(item).map((p) => p.title)).toEqual(['Fast indexes'])
   expect(relatedPosts(item, db, now).map((p) => p.title)).toEqual([
     'Indexes in SQLite',

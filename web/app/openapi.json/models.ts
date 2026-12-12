@@ -18,14 +18,18 @@ const entry = { name: text, url, slug: text, description: text, price, category:
 const node = { id: text, name: text, count: integer, path: text }
 const source = object({ name: text, url })
 const numbered = { page: integer, nextPage: nullableInt, total: integer }
-const filters = object({
-  tab: choice('All', 'Unread', 'Saved'),
-  query: text,
-  topics: array(text),
-  sources: array(url),
-  days: text,
-  oldest: bool
-})
+const filters = object(
+  {
+    tab: choice('All', 'Unread', 'Saved', 'Most Read'),
+    window: choice('24h', '7d'),
+    query: text,
+    topics: array(text),
+    sources: array(url),
+    days: text,
+    oldest: bool
+  },
+  ['tab', 'query', 'topics', 'sources', 'days', 'oldest']
+)
 const metrics = { type: ['object', 'null'], additionalProperties: true }
 const loop = object({
   healthy: bool,

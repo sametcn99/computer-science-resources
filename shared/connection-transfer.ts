@@ -25,6 +25,7 @@ const recipe = z.object({
     .array(z.enum(['title', 'summary', 'source', 'topic']))
     .min(1)
     .max(4),
+  mostRead: z.enum(['', '24h', '7d']).default(''),
   hours: z.int().min(0).max(720),
   schedule: z.enum(['Instant', '15 minutes', 'Hourly', '6 hours', 'Daily', 'Weekly', 'Custom']),
   interval: z.int().min(1).max(10080),

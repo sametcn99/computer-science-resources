@@ -1,3 +1,4 @@
+import { countsFor } from '../../../shared/rss/ranking'
 import type { BrowserEvent } from './events'
 import type { Database } from 'bun:sqlite'
 import { database } from '../search-db/common'
@@ -62,18 +63,7 @@ export function count(request: Request, post: Post, via: 'telegram' | 'detail' |
 }
 export function ranking(window: string, now = Date.now()) {
   try {
-    return counters()
-      .query<
-        { article: string; opens: number; detailViews: number; shares: number; saves: number },
-        [number, number]
-      >(`
-        SELECT article,
-          sum(CASE WHEN event IN ('open','view') THEN n ELSE 0 END) AS opens,
-          sum(CASE WHEN event='view' THEN n ELSE 0 END) AS detailViews,
-          sum(CASE WHEN event='share' THEN n ELSE 0 END) AS shares,
-          sum(CASE WHEN event='save' THEN n ELSE 0 END) AS saves
-        FROM counts WHERE expires>? AND bucket>? GROUP BY article HAVING opens>0`)
-      .all(now, Math.floor(now / hour) - (window === '7d' ? 168 : 24))
+    return countsFor(counters(), window, now)
   } catch {
     return []
   }

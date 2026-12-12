@@ -23,7 +23,7 @@ For an existing active webhook, select **More actions → Enable personal feed**
 | Atom          | `/feeds/{token}.atom` | `application/atom+xml`  |
 | JSON Feed 1.1 | `/feeds/{token}.json` | `application/feed+json` |
 
-Each URL grants read access to the latest 50 matches, including matching articles published before creation. Anyone with a URL can derive the other two formats. The URL contains a separate read token. Keep the management link private. **Rotate links** invalidates all three subscription URLs immediately. Update readers after rotation. Rotating a management key keeps read URLs valid.
+Each URL grants read access to the latest 50 matches or the selected number of [Most Read](#most-read) matches. Both can include articles published before creation. Anyone with a URL can derive the other two formats. The URL contains a separate read token. Keep the management link private. **Rotate links** invalidates all three subscription URLs immediately. Update readers after rotation. Rotating a management key keeps read URLs valid.
 
 Paused subscriptions return HTTP 503 with a one-hour retry interval. Pending, stopped, deleted or revoked links return 404. Clients can send `If-None-Match` with the last ETag for a 304 response when content is unchanged. The three URLs share a 60-read limit per minute. Age-based filtering can take up to one minute to refresh.
 
@@ -34,6 +34,10 @@ Open **Recipes**. Search by app, schedule or keyword and filter by Messaging, Au
 | Recipe | Selection | Suggested delivery |
 | --- | --- | --- |
 | [Telegram Tech Digest](#telegram-setup) | Technical articles from the last seven days | Daily at 09:00 |
+| Most Read Daily | Top 5 by opens in the last 24 hours | Daily at 09:00 or **Use as RSS** |
+| Most Read Weekly | Top 10 by opens in the last 7 days | Mondays at 09:00 or **Use as RSS** |
+| Telegram Most Read | Top 5 by opens in the last 24 hours | Daily at 09:00 |
+| Slack Most Read in Engineering | Top 10 from Engineering Publications by opens in the last 7 days | Mondays at 09:00 |
 | Hacker News Daily | Hacker News, last 24 hours | Daily at 09:00 |
 | AI Research Radar | Academic journals and research archives with AI, machine learning, artificial intelligence, LLM or deep learning, last 30 days | Instant |
 | Engineering Weekly | Engineering publications, last seven days | Mondays at 09:00 |
@@ -205,7 +209,23 @@ Preserve leading zeroes. Return a 2xx response and make the code available to th
 
 For example, select **Engineering Publications**, enter `rust, go` under **Include** and `hiring, sponsored` under **Exclude**. Leave **Require all included phrases** off. An article titled _Building a database in Rust_ qualifies. _Hiring Go developers_ is excluded.
 
+### Most Read
+
+In **Filters → Article selection**, choose **Most Read · Last 24 hours** or **Most Read · Last 7 days**. Set **Top articles** to a number from 1 to 50. Starting from the reader’s Most Read tab or applying a saved Most Read view also carries over the period.
+
+CSBuddy ranks articles by opens in the selected period. Both article detail views and tracked publisher opens count. Shares and saves do not affect the order. A post needs at least one open. Topic, source, keyword and age filters apply before the limit. For example, a week-old article opened today can appear in the 24-hour ranking if you leave **Maximum age** at 0.
+
+- **Personal feed** lists the current top matches. A reader that sorts by publication date may display them in another order.
+- **Scheduled webhook** sends the top matches at each scheduled time. The same article can appear in consecutive digests. Empty rankings produce no message. Interval schedules start when the connection is activated, edited or resumed.
+- **Instant** checks the top matches each minute outside quiet hours. It sends the initial matches individually, then sends each newly qualifying URL once while its record is retained. The new-article backfill setting does not apply.
+
+The editor checks a sample of up to 24 ranked articles. The service filters the full ranking. For a quick start, search **Recipes** for `Most Read` and select **Most Read Daily → Use as RSS** or **Telegram Most Read**.
+
+For the management API, set `mostRead` to `"24h"` or `"7d"` and `limit` to the desired result count. Omit `mostRead` or use an empty string for the standard new-article mode. The independent `hours` field limits publication age.
+
 ## Schedule deliveries
+
+The following timing rules cover new articles. [Most Read](#most-read) uses the same schedule choices with a fresh ranking at delivery time.
 
 | Schedule | When CSBuddy queues a request |
 | --- | --- |
@@ -253,6 +273,7 @@ For **Text**, write plain text such as `{{title}} — {{url}}`. For **Form**, en
 | `{{articles}}`, `{{count}}` | All articles in this request and their count |
 | `{{message}}` | All titles and URLs separated by blank lines |
 | `{{title}}`, `{{url}}`, `{{summary}}` | First article’s headline, original URL and summary |
+| `{{opens}}` | First article’s opens during the chosen Most Read period, or 0 without a count |
 | `{{articleId}}` | First article’s URL |
 | `{{source}}`, `{{sourceUrl}}`, `{{topic}}` | First publisher’s name, URL and topic |
 | `{{publishedAt}}`, `{{discoveredAt}}` | First article’s publication and discovery timestamps |
@@ -261,7 +282,7 @@ Inside `{{articles}}`, each object has `title`, `url`, `summary`, `published`, `
 
 ### Processing deliveries
 
-Use the `X-CSBuddy-Delivery` header to recognize retries. A receiver can accept a request and lose the response, so store processed delivery IDs before repeating any downstream action. CSBuddy also tracks article URLs per connection to suppress repeated feed entries.
+Use the `X-CSBuddy-Delivery` header to recognize retries. A receiver can accept a request and lose the response, so store processed delivery IDs before repeating any downstream action. For new articles and Instant Most Read, CSBuddy tracks article URLs per connection to suppress repeats. Scheduled Most Read digests can include a previously delivered article.
 
 If you set an HMAC signing secret, CSBuddy adds `X-CSBuddy-Signature`. Compute HMAC-SHA256 over the exact received body using the shared secret, encode the digest as lowercase hexadecimal and prefix it with `sha256=`. Compare against the header before parsing or reformatting the body. The signature covers the final body including any appended unsubscribe text.
 
@@ -429,7 +450,11 @@ flowchart TD
   Match --> Wait[Wait for schedule]
   Wait --> Queue[Delivery queue]
   Queue --> App[Destination app]
-  Snapshot --> Select[Select latest matches]
+  Snapshot --> Select[Select matching articles]
+  Counts[Anonymous opens] --> Rank[Rank matching articles]
+  Events --> Rank
+  Rank -->|Current top matches| Select
+  Rank -->|When due| Queue
   Reader[Feed reader] -->|GET| Select
   Select -->|RSS, Atom or JSON| Reader
 ```
@@ -443,9 +468,11 @@ flowchart TD
 | `connections-delivery` | Opens browser credential packets and sends requests. | Encrypted destination records. |
 | `vault-sync` | Checks signed Private requests and leases. | Opaque snapshots and public metadata. |
 
+The [Most Read scheduler](../webhooks/most-read.ts) uses the same [ranking query](../shared/rss/ranking.ts) as the reader. Hosted reads the app’s counter database through the read-only `outbound-data` mount. Direct runs should point `CSBUDDY_OUTBOUND_DB` at the same file in both processes. If the file is unavailable, scheduled work retries and ranked feeds return HTTP 503 once cached results expire.
+
 The distinction between **publication** and **discovery** matters. A publisher might date a post Monday, but CSBuddy might first discover it Tuesday. The webhook sees a new event on Tuesday. A maximum-age filter still compares the article’s publication time with the time of evaluation. Editing the title of an already known URL does not by itself create another discovery.
 
-### From verification to the first match
+### From verification to the first new article
 
 1. The [management API](#management-api) accepts the editor configuration. For a new webhook, the service validates the destination and sends a challenge. A successful HTTP response means the destination accepted the challenge. The connection remains pending until the user supplies the code. A verified draft can satisfy this step on save.
 2. Activation records the latest event sequence as the connection’s starting point. With **Only new articles**, events at or before that point are skipped. With backfill enabled, the service also takes up to 5 or 10 matches from the current publication and places them in the waiting list. These articles follow the configured delivery schedule.
@@ -490,7 +517,7 @@ The times illustrate eligibility. Source refresh, scheduler wakeups, rate limits
 
 ### Batching and concurrency
 
-The scheduler checks up to 100 due connections per pass. It considers the oldest waiting item first. If the schedule or quiet hours prevent a batch, the service checks again at the next minute boundary. Instant uses one item. Other schedules take up to the configured digest limit. **Per article** and **Form** payload styles split a batch into individual requests. Oversized batches split recursively until they fit or a single item fails the size check.
+The scheduler checks up to 100 due connections per pass. For new articles it considers the oldest waiting item first. Most Read uses a persistent timer to select a new ranking even when no articles have been discovered. If the schedule or quiet hours prevent a batch, the service checks again at the next minute boundary. Instant uses one item. Other schedules take up to the configured digest limit. **Per article** and **Form** payload styles split a batch into individual requests. Oversized batches split recursively until they fit or a single item fails the size check.
 
 Rendering and removing the waiting article bodies happen in one transaction. The URL rows remain for duplicate suppression. Cleanup removes consumed rows once they are more than 30 days old, measured from insertion. This window is separate from the seven-day delivery history.
 

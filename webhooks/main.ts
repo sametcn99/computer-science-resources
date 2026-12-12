@@ -2,7 +2,7 @@ import { authorized } from '../security/service'
 import { metrics } from './metrics'
 import { deliveryError } from '../shared/delivery-status'
 import { notificationHeaders, tooLarge } from '../shared/payloads'
-import { render, sample } from '../shared/connections'
+import { render, sampleFor } from '../shared/connections'
 import { payloadProblem } from '../shared/payloads'
 import { telegramDefaults, validThread } from '../shared/telegram'
 import { feedToken, rotateFeed, readFeed } from './feeds'
@@ -197,12 +197,13 @@ export async function handle(request: Request) {
         "UPDATE connections SET status='paused',pause_reason='manual',delete_at=? WHERE id=?",
         [Date.now() + 90 * day, id]
       )
-    else if (action === 'resume' && row.status === 'paused')
+    else if (action === 'resume' && row.status === 'paused') {
+      if (current.mostRead) indexConnection(id, current)
       db.run(
         "UPDATE connections SET status='active',cursor=?,failures=0,first_failure=NULL,delete_at=NULL,pause_reason=NULL WHERE id=?",
         [latest(), id]
       )
-    else if (action === 'rotate-feed' && row.status === 'active') rotateFeed(id)
+    } else if (action === 'rotate-feed' && row.status === 'active') rotateFeed(id)
     else if (action === 'disable-feed' && !current.feedOnly)
       db.run('DELETE FROM personal_feeds WHERE connection=?', [id])
     else if (action === 'test' && !current.feedOnly && row.status === 'active') {
@@ -335,7 +336,7 @@ export async function handle(request: Request) {
       const bucket = id || endpointIndex(config.url)
       if (!allowed('test:' + bucket, 10) || reserveDelivery(config, bucket))
         return fail('Test rate limit reached. Wait before retrying.', 429)
-      const post = recent(config, 1)[0] ?? sample
+      const post = recent(config, 1)[0] ?? sampleFor(config)
       const delivery = crypto.randomUUID()
       const content = render(config, [post], delivery, 'rss.test', new Date().toISOString())
       if (
@@ -432,6 +433,10 @@ export async function handle(request: Request) {
           row.status
         )
       if (!update.changes) return false
+      if ((current?.mostRead || '') !== config.mostRead) {
+        db.run('DELETE FROM items WHERE connection=? AND article IS NOT NULL', [id])
+        db.run('UPDATE connections SET cursor=? WHERE id=?', [latest(), id])
+      }
       indexConnection(id, config)
       db.run('UPDATE personal_feeds SET updated=? WHERE connection=?', [Date.now(), id])
       if (remote && current && current.secret !== config.secret)

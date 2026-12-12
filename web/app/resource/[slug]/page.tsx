@@ -8,6 +8,7 @@ import { all, sections, searchTitles, pages } from '../../catalog'
 import { resources, similarResources } from '../../recommendations'
 import { resourcePath, canonicalResourcePath, origin } from '../../shared'
 import { Mark } from '../../mark'
+import { resourcePosts } from '../../rss/resource-posts'
 import { Related } from '../../related'
 import { Shell, DetailActions, PriceBadge } from '../../library'
 import { SiteLink } from '../../navigation'
@@ -171,29 +172,28 @@ export default async function Detail(props: Props) {
           ))}
         </nav>
       </article>
-      {related.length > 0 && (
-        <section aria-labelledby="similar">
-          <div
-            className="similar-heading flex items-center justify-between gap-[20px] mb-[17px] [&_svg]:size-[15px] [&_h2]:text-[21px]
+      <Related
+        key={row.slug}
+        name={row.name}
+        topic={row.topic}
+        category={row.category}
+        slug={row.slug}
+        initial={related}
+        articles={resourcePosts(row.url, related)}
+        sections={sections}
+        hasMore={matches.length > 6}
+      >
+        <div
+          className="similar-heading flex items-center justify-between gap-[20px] mb-[17px] [&_svg]:size-[15px] [&_h2]:text-[21px]
               [&_h2]:tracking-[-0.5px] [&_h2]:font-[620] [&_a]:text-[13px] [&_a]:text-(--soft) [&_a]:gap-[7px] [&_a]:min-h-[30px]
               [&_a:hover]:text-(--accent) max-800:[&_h2]:text-[18px] max-800:gap-[8px] max-800:flex-wrap"
-          >
-            <h2 id="similar">Similar resources</h2>
-            <SiteLink href={topics[0].path}>
-              View topic <ArrowRight />
-            </SiteLink>
-          </div>
-          <Related
-            key={row.slug}
-            topic={row.topic}
-            category={row.category}
-            slug={row.slug}
-            initial={related}
-            sections={sections}
-            hasMore={matches.length > 6}
-          />
-        </section>
-      )}
+        >
+          <h2 id="similar">Similar resources</h2>
+          <SiteLink href={topics[0].path}>
+            View topic <ArrowRight />
+          </SiteLink>
+        </div>
+      </Related>
     </Shell>
   )
 }

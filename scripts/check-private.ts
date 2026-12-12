@@ -12,6 +12,26 @@ const source = Bun.serve({
   fetch(r) {
     const path = new URL(r.url).pathname
     if (path.startsWith('/api/v2/')) return vault.handle(r)
+    if (path === '/rss/most-read.json') {
+      const params = new URL(r.url).searchParams
+      assert.equal(params.get('window'), '7d')
+      const first = params.get('after') === '0'
+      return Response.json({
+        rows: [
+          {
+            ...sample,
+            title: first ? 'First' : 'Ranked SQLite',
+            url: sample.url + (first ? '1' : '2'),
+            articleId: first ? '1' : '2',
+            published: new Date().toISOString(),
+            expiresAt: Date.now() + 86400000,
+            opens: first ? 10 : 5
+          }
+        ],
+        total: 2,
+        next: first ? 1 : null
+      })
+    }
     if (path === '/rss/posts.json')
       return Response.json([{ ...sample, published: new Date().toISOString() }])
     return Response.json({ latest: 1, events: [] })
@@ -71,6 +91,15 @@ try {
     const feed = await fetch('http://127.0.0.1:4326/feeds/' + data.items[0].feedToken + '.json')
     assert.equal(feed.status, 200)
     assert.equal((await feed.json()).items[0].title, sample.title)
+    await click('Edit')
+    await click('Filters')
+    await page.getByLabel('Article selection').selectOption('7d')
+    await page.getByLabel('Search words').fill('SQLite')
+    await page.getByText('1 of 2 sampled Most Read articles match').waitFor()
+    await click('Save changes')
+    await page.getByText(/Most Read 7d/).waitFor()
+    const ranked = await fetch('http://127.0.0.1:4326/feeds/' + data.items[0].feedToken + '.json')
+    assert.equal((await ranked.json()).items[0].title, 'Ranked SQLite')
     await delay(() => !!vault.db.query('SELECT 1 FROM vaults WHERE revision>=2').get())
     assert(!JSON.stringify(vault.db.query('SELECT * FROM vaults').all()).includes(name))
     assert.deepEqual(errors, [])

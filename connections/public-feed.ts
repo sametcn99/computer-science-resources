@@ -1,3 +1,5 @@
+import { cacheRanking, type Period } from '../webhooks/most-read'
+import type { Article } from '../shared/connections'
 import { Database } from 'bun:sqlite'
 import { z } from 'zod'
 const post = z.object({
@@ -6,6 +8,15 @@ const post = z.object({
   summary: z.string(),
   published: z.string().nullable(),
   source: z.object({ name: z.string(), topic: z.string(), url: z.string() })
+})
+const rankedPost = post.extend({
+  opens: z.int().positive(),
+  expiresAt: z.int().positive(),
+  articleId: z.string(),
+  shares: z.int().optional(),
+  saves: z.int().optional(),
+  detailViews: z.int().optional(),
+  outboundOpens: z.int().optional()
 })
 export function publicFeed(root: string, origin: string) {
   const db = new Database(root + '/csbuddy.sqlite')
@@ -21,6 +32,34 @@ export function publicFeed(root: string, origin: string) {
     })
     if (!response.ok) throw Error('RSS unavailable')
     return response.json()
+  }
+  const loading = new Map<Period, Promise<Article[]>>()
+  async function load(period: Period) {
+    const posts = new Map<string, Article>()
+    let after = 0
+    const discoveredAt = new Date().toISOString()
+    // Only request public, unfiltered pages. All selection happens on this device.
+    while (true) {
+      const page = await read('/rss/most-read.json?window=' + period + '&after=' + after)
+      for (const row of z.array(rankedPost).parse(page.rows)) {
+        if (row.expiresAt > Date.now() && !posts.has(row.url))
+          posts.set(row.url, { ...row, discoveredAt })
+      }
+      if (page.next === null) break
+      if (!Number.isSafeInteger(page.next) || page.next <= after || page.next > page.total)
+        throw Error('Invalid ranking cursor')
+      after = page.next
+    }
+    const rows = Array.from(posts.values())
+    cacheRanking(period, rows, 90000)
+    return rows.slice(0, 24)
+  }
+  function ranking(period: Period) {
+    const current = loading.get(period)
+    if (current) return current
+    const request = load(period).finally(() => loading.delete(period))
+    loading.set(period, request)
+    return request
   }
   async function refresh() {
     db.run(
@@ -55,6 +94,7 @@ export function publicFeed(root: string, origin: string) {
   }
   return {
     refresh,
+    ranking,
     posts: () =>
       db
         .query<{ payload: string }, []>(

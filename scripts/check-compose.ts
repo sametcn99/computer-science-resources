@@ -120,6 +120,22 @@ try {
   const { feedToken } = await (await fetch(management + '/' + id, { headers: access })).json()
   const root = '/feeds/' + feedToken
   expect((await (await get(root + '.json')).json()).items[0].title).toBe('Deployment canary')
+  const ranked = await fetch(management + '/' + id, {
+    method: 'PATCH',
+    headers: access,
+    body: JSON.stringify({
+      ...connectionDefaults,
+      name: 'Top canary',
+      feedOnly: true,
+      mostRead: '7d',
+      limit: 1
+    })
+  })
+  expect(ranked.status).toBe(200)
+  const feed = await (await get(root + '.json')).json()
+  expect(feed.title).toBe('Top canary')
+  expect(feed.items).toHaveLength(1)
+  expect(feed.items[0].title).toBe('Deployment canary')
   await $`${compose} restart webhooks`
   await $`${compose} up -d --no-build --wait --wait-timeout 60 webhooks`
   for (const suffix of ['.xml', '.atom'])

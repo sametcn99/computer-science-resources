@@ -222,6 +222,7 @@ services:
     networks: [feeds, engine-auth, dispatch]
     environment:
       CONFIG_KEY_FILE: /keys/config
+      CSBUDDY_OUTBOUND_DB: /outbound/outbound.sqlite
       DELIVERY_SERVICE: http://connections-delivery:4320
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://csbuddy.dev}
     read_only: true
@@ -239,6 +240,7 @@ services:
       start_period: 30s
     volumes:
       - storage:/storage:ro
+      - outbound-data:/outbound:ro
       - connections-config:/connections
       - keys-engine:/keys:ro
 

@@ -14,7 +14,6 @@ import { equal } from '../security/box'
 import { fingerprint, type Snapshot } from '../shared/vault-protocol'
 import { Device, derive } from './vault'
 import { getKey } from './keys'
-import { publicFeed } from './public-feed'
 import { schema } from '../shared/connection-schema'
 import type { Config } from '../shared/connections'
 import { assets } from './assets'
@@ -55,6 +54,7 @@ delete Bun.env.DELIVERY_SERVICE
 Bun.env.WEBHOOK_STORAGE = data
 Bun.env.CSBUDDY_STORAGE = root
 Bun.env.NEXT_PUBLIC_SITE_URL = 'http://127.0.0.1:4326'
+const { publicFeed } = await import('./public-feed')
 const feed = publicFeed(root, origin.origin)
 const { db, box, encrypt, decrypt, indexConnection, latest, tick, cleanup, management } =
   await import('../webhooks/store')
@@ -219,6 +219,8 @@ async function manage(request: Request) {
     return new Response(null, { status: 403 })
   if (url.pathname !== '/local') return new Response(null, { status: 404 })
   const { id = '', action = '', body = {} } = await request.json()
+  if (action === 'ranking' && (body.period === '24h' || body.period === '7d'))
+    return Response.json(await feed.ranking(body.period))
   if (action === 'list')
     return Response.json({
       syncMessage,
@@ -256,6 +258,8 @@ async function manage(request: Request) {
       management(owner, 'Bearer ' + sessionId(owner)),
       owner
     ])
+  if (body.mostRead === '24h' || body.mostRead === '7d')
+    void feed.ranking(body.mostRead).catch(() => console.error('Most Read unavailable'))
   if (sync) {
     lease = 0
     void synchronize()
@@ -287,8 +291,18 @@ Bun.serve({
   }
 })
 console.log('Private Connections · http://127.0.0.1:4325 · local session file: ' + root + '/access')
-void feed.refresh().catch(() => console.error('RSS unavailable'))
-setInterval(() => void feed.refresh().catch(() => console.error('RSS unavailable')), 60000)
+function refresh() {
+  void feed.refresh().catch(() => console.error('RSS unavailable'))
+  const periods = new Set(
+    list()
+      .filter((r) => r.status === 'active')
+      .map((r) => r.config.mostRead)
+  )
+  for (const period of periods)
+    if (period) void feed.ranking(period).catch(() => console.error('Most Read unavailable'))
+}
+refresh()
+setInterval(refresh, 60000)
 setInterval(() => cleanup(), 60000)
 void synchronize()
 setInterval(() => void synchronize(), 30000)

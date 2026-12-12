@@ -86,6 +86,12 @@ export const schema = z.object({
   include: z.string().max(512),
   exclude: z.string().max(512),
   all: z.boolean(),
+  mostRead: z
+    .enum(['', '24h', '7d'])
+    .default('')
+    .describe(
+      'Rank by CSBuddy opens over 24h or 7d. Leave empty for new articles. Independent of publication age.'
+    ),
   hours: z.int().min(0).max(720),
   schedule: z.enum(['Instant', '15 minutes', 'Hourly', '6 hours', 'Daily', 'Weekly', 'Custom']),
   interval: z.int().min(1).max(10080).default(60),

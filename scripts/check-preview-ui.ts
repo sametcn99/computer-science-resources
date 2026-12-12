@@ -1,3 +1,4 @@
+import { all } from '../web/app/catalog'
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
 import { samplePreview } from '../worker/tests/rss-fixture'
@@ -87,6 +88,21 @@ try {
   }
   expect(requests).toEqual([])
   const plain = await browser.newPage({ baseURL, javaScriptEnabled: false })
+  const { rows } = await (await get('/rss/search.json')).json()
+  const publisher = all.find((r) => r.url === rows[0].source.url)!
+  const profile = '/resource/' + publisher.slug
+  await plain.goto(profile)
+  const articles = plain.locator('[aria-labelledby="resource-posts"]')
+  expect(await articles.locator('a[href^="/rss/post/"]').count()).toBe(6)
+  expect(await articles.locator('a[href^="/rss/post/"]').first().getAttribute('href')).toBe(
+    '/rss/post/' + rows[0].articleId
+  )
+  expect(await articles.locator('a[href^="/rss?"]').getAttribute('href')).toBe(
+    '/rss?' + new URLSearchParams({ source: publisher.url })
+  )
+  expect(await (await get(profile, 200, { Accept: 'text/markdown' })).text()).toContain(
+    '/rss/post/' + rows[0].articleId
+  )
   await plain.goto(path)
   await plain.locator('details.source-preview summary').press('Enter')
   expect(await plain.locator('details.source-preview strong').isVisible()).toBeTrue()

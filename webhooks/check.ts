@@ -5,6 +5,8 @@ import { defaults, layouts, formatFor, notificationHeaders, preset } from '../sh
 import { telegramDefaults, validThread } from '../shared/telegram'
 import { destination, emptySetup } from '../shared/destinations'
 import { expect } from 'bun:test'
+import { Database } from 'bun:sqlite'
+import type { Article } from '../shared/connections'
 import Ajv2020 from 'ajv/dist/2020'
 import { connectionSchemas } from '../web/app/openapi.json/connections'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -23,6 +25,7 @@ import {
 
 const root = mkdtempSync(tmpdir() + '/csbuddy-connections-')
 Bun.env.CSBUDDY_STORAGE = root
+Bun.env.CSBUDDY_OUTBOUND_DB = root + '/outbound.sqlite'
 delete Bun.env.CONFIG_KEY_FILE
 Bun.env.CSBUDDY_EPHEMERAL = '1'
 Bun.env.WEBHOOK_STORAGE = root + '/connections'
@@ -595,6 +598,82 @@ try {
     )
     expect(decodeRecipe(unsafe).url).toBe('')
   }
+  // A ranking can change long after the last discovery. Only opens and views count.
+  const { count } = await import('../web/app/rss/metrics')
+  const { current } = await import('../shared/rss/publication')
+  const [first, second, third, fourth] = current(rss).initial
+  const request = new Request('https://example.org/')
+  for (const [index, post] of [first, second, third].entries())
+    for (let n = 0; n <= index; n++) count(request, post, n ? 'reader' : 'view')
+  count(request, fourth, 'share')
+  const counters = new Database(Bun.env.CSBUDDY_OUTBOUND_DB!)
+  counters.run('UPDATE counts SET bucket=bucket-26 WHERE article=?', [third.articleId!])
+  counters.close()
+  const daily = {
+    ...initial,
+    url: demo,
+    name: 'Top two',
+    schedule: 'Daily',
+    mostRead: '24h' as const,
+    limit: 2
+  }
+  const weekly = { ...daily, mostRead: '7d' as const, schedule: 'Weekly' }
+  expect(schema.parse({ ...daily, mostRead: undefined }).mostRead).toBe('')
+  expect(schema.safeParse({ ...daily, mostRead: '30d' }).success).toBeFalse()
+  expect(decodeRecipe(encodeRecipe(weekly))).toMatchObject({ mostRead: '7d', limit: 2 })
+  expect(matches(daily, first)).toBeFalse()
+  expect(matches(daily, { ...first, opens: 3, expiresAt: now - 1 })).toBeFalse()
+  async function rankedFeed(config: typeof daily | typeof weekly) {
+    const created = await (await postRequest('', { ...config, feedOnly: true, url: '' })).json()
+    const key = feedToken(created.id)!
+    const feed = readFeed(key + '.json', null)
+    expect(feed.status).toBe(200)
+    return (await feed.json()).items.map((p: Article) => p.url)
+  }
+  expect(await rankedFeed(daily)).toEqual([second.url, first.url])
+  expect(await rankedFeed(weekly)).toEqual([third.url, second.url])
+  expect(await rankedFeed({ ...weekly, exclude: third.title, limit: 1 })).toEqual([second.url])
+  expect(await rankedFeed({ ...weekly, query: 'no such match' })).toEqual([])
+  const sends: { event: string; articles: Article[] }[] = []
+  globalThis.fetch = Object.assign(
+    async (_input: Parameters<typeof fetch>[0], options?: RequestInit) => {
+      sends.push(JSON.parse(String(options?.body)))
+      return new Response(null, { status: 204 })
+    },
+    { preconnect: original.preconnect }
+  )
+  function startRanked(config: typeof daily | typeof weekly) {
+    db.run("INSERT INTO connections(id,config,status) VALUES('rank',?,'pending')", [
+      encrypt('rank', config)
+    ])
+    activate('rank', config)
+    expect(db.query("SELECT 1 FROM routes WHERE connection='rank'").get()).toBeNull()
+  }
+  startRanked(weekly)
+  await tick()
+  expect(sends).toHaveLength(0)
+  db.run("UPDATE wakeups SET ranked_since=0,due=0 WHERE connection='rank'")
+  await tick()
+  expect(sends).toHaveLength(1)
+  expect(sends[0].event).toBe('rss.digest')
+  expect(sends[0].articles.map((p) => [p.url, p.opens])).toEqual([
+    [third.url, 3],
+    [second.url, 2]
+  ])
+  db.run("UPDATE wakeups SET due=0 WHERE connection='rank'")
+  await tick()
+  expect(sends).toHaveLength(1)
+  db.run("DELETE FROM connections WHERE id='rank'")
+  startRanked({ ...daily, schedule: 'Instant', limit: 1 })
+  await tick()
+  db.run("UPDATE wakeups SET due=0 WHERE connection='rank'")
+  await tick()
+  expect(sends).toHaveLength(2)
+  expect(sends[1].articles[0].url).toBe(second.url)
+  db.run("DELETE FROM connections WHERE id='rank'")
+  console.log(
+    'Verified Most Read periods, filters, ranked feeds, scheduled snapshots and instant deduplication.'
+  )
   for (const provider of Object.keys(templates) as Provider[]) {
     const config = {
       ...c,

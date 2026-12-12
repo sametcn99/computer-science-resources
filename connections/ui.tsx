@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Notifications, copyText } from '../web/app/notice'
 import { Editor } from '../web/app/rss/connection-editor'
@@ -16,18 +16,26 @@ function App() {
   const [recipe, copy] = useState<Config>()
   const [busy, wait] = useState(false)
   const changes = useRef<() => boolean>(null)
-  async function call(action: string, id?: string, body?: unknown) {
-    const r = await fetch('/local', {
-      method: 'POST',
-      headers: { authorization: 'Bearer ' + access, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action, id, body })
-    })
-    if (!r.ok)
-      throw Error(
-        (await r.json().catch(() => ({}))).error || 'Check the access file and try again.'
-      )
-    return r.json()
-  }
+  const call = useCallback(
+    async (action: string, id?: string, body?: unknown, signal?: AbortSignal) => {
+      const r = await fetch('/local', {
+        method: 'POST',
+        signal,
+        headers: { authorization: 'Bearer ' + access, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, id, body })
+      })
+      if (!r.ok)
+        throw Error(
+          (await r.json().catch(() => ({}))).error || 'Check the access file and try again.'
+        )
+      return r.json()
+    },
+    [access]
+  )
+  const loadRanking = useCallback(
+    (period: '24h' | '7d', signal: AbortSignal) => call('ranking', undefined, { period }, signal),
+    [call]
+  )
   async function run(action = 'list', id?: string, body?: unknown) {
     wait(true)
     warn('')
@@ -106,6 +114,7 @@ function App() {
               ref={changes}
               filters={defaults}
               posts={data.posts}
+              loadRanking={loadRanking}
               sources={sources}
               topics={[...new Set(data.posts.map((p) => p.source.topic))]}
               onSources={() => {}}
@@ -154,6 +163,8 @@ function App() {
                     <strong>{config.name}</strong>
                     <small>
                       {config.feedOnly ? 'Personal feed' : config.provider} · {status}
+                      {config.mostRead &&
+                        ' · Most Read ' + config.mostRead + ' · Top ' + config.limit}
                     </small>
                     <div className="flex gap-2 flex-wrap">
                       <button

@@ -142,22 +142,24 @@ export function AppPayload({ c, patch, output, articles, sample }: Props) {
           {p.style === 'Article list' && field('root', 'Article list key', 'items', 50)}
           <strong>Article fields</strong>
           <div className="grid grid-cols-2 gap-2">
-            {articleFields.map((k) => (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={p.fields.includes(k)}
-                onClick={() =>
-                  change({
-                    fields: p.fields.includes(k)
-                      ? p.fields.filter((v) => v !== k)
-                      : [...p.fields, k]
-                  })
-                }
-              >
-                {fieldLabels[k] ?? k.charAt(0).toUpperCase() + k.slice(1)}
-              </button>
-            ))}
+            {articleFields
+              .filter((k) => k !== 'opens' || c.mostRead)
+              .map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={p.fields.includes(k)}
+                  onClick={() =>
+                    change({
+                      fields: p.fields.includes(k)
+                        ? p.fields.filter((v) => v !== k)
+                        : [...p.fields, k]
+                    })
+                  }
+                >
+                  {fieldLabels[k] ?? k.charAt(0).toUpperCase() + k.slice(1)}
+                </button>
+              ))}
           </div>
           <small>
             Choose metadata in Destination. Keep event type enabled to distinguish articles from
