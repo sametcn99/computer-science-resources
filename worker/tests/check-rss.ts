@@ -72,8 +72,12 @@ expect(
   )
 ).toEqual([{ ...post, source: publisher }])
 const wiki = { ...publisher, url: 'https://en.wikibooks.org/wiki/Bash_Shell_Scripting' }
-expect((await sites()).some((site) => site.url === wiki.url)).toBeTrue()
-expect((await catalogSources()).some((source) => source.url === wiki.url)).toBeFalse()
+const inventory = await sites()
+const rssSources = await catalogSources()
+for (const url of [wiki.url, 'https://crackmes.one/']) {
+  expect(inventory.some((site) => site.url === url)).toBeTrue()
+  expect(rssSources.some((source) => source.url === url)).toBeFalse()
+}
 const account = { ...post, title: 'User:94Adri', summary: 'User account 94Adri was created' }
 const edit = { ...account, url: wiki.url + '/edit', summary: 'Updated profile' }
 expect(

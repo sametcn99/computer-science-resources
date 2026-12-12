@@ -29,11 +29,14 @@ export function sites() {
   catalog ??= load()
   return catalog
 }
+// Keep these resources searchable without discovering or polling their feeds.
+const catalogOnly = new Set([
+  'https://en.wikibooks.org/wiki/Bash_Shell_Scripting',
+  'https://crackmes.one/'
+])
 export async function catalogSources() {
-  // This book advertises site-wide Wikibooks changes rather than chapter updates.
   return (await sites()).filter(
-    (row): row is CatalogSource =>
-      !!row.topic && row.url !== 'https://en.wikibooks.org/wiki/Bash_Shell_Scripting'
+    (row): row is CatalogSource => !!row.topic && !catalogOnly.has(row.url)
   )
 }
 export async function rankingCatalog(): Promise<RankCatalog> {
