@@ -1,4 +1,5 @@
 import { brandText } from '../../wordmark'
+import { Contents } from '../contents'
 import { Diagram } from '../diagram'
 import { ArrowLeft, ArrowRight, FileCode, Rss } from 'lucide-react'
 import { notFound } from 'next/navigation'
@@ -31,15 +32,6 @@ export default async function Guide(props: Props) {
   const { path, title, description } = doc
   const { blocks, sections } = renderGuide(doc, guides)
   const index = guides.indexOf(doc)
-  const links = (
-    <nav aria-label="On this page" className="grid gap-3 text-sm leading-snug text-(--slate-11)">
-      {sections.map(({ id, label }) => (
-        <a key={id} className="hover:text-(--mint-11)" href={'#' + id}>
-          <span>{brandText(label)}</span>
-        </a>
-      ))}
-    </nav>
-  )
   return (
     <EditorialPage path={path} title={title} description={description}>
       <div className="mx-auto max-w-[1140px] pt-4">
@@ -58,16 +50,9 @@ export default async function Guide(props: Props) {
         </div>
         <div className="grid items-start lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-14">
           {sections.length > 0 && (
-            <>
-              <details className="mt-5 lg:hidden rounded-xl bg-(--slate-3) p-4">
-                <summary className="cursor-pointer text-sm open:mb-4">On this page</summary>
-                <div className="pt-4">{links}</div>
-              </details>
-              <aside className="hidden lg:block col-start-2 row-start-1 sticky top-[140px] max-h-[calc(100vh-170px)] overflow-y-auto mt-8 border-0 border-l border-solid border-(--slate-6) pl-5">
-                <div className={overline + ' mb-4'}>On this page</div>
-                {links}
-              </aside>
-            </>
+            <Contents key={path} sections={sections}>
+              <div className={overline + ' mb-4'}>On this page</div>
+            </Contents>
           )}
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <article

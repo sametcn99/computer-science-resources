@@ -355,6 +355,29 @@ try {
   await noOverflow()
   expect(failures).toEqual([])
   console.log('Verified query recovery, pinning, publisher shortcut and scoped RSS undo.')
+  await page.setViewportSize({ width: 1440, height: 670 })
+  await page.goto('/docs/rss-connections#management-api')
+  const outline = page.locator('aside nav[aria-label="On this page"]')
+  const activeLink = (id: string) => outline.locator(`a[aria-current="location"][href="#${id}"]`)
+  await activeLink('management-api').waitFor()
+  const colors = await outline.evaluate((nav) =>
+    ['a[aria-current]', 'a:not([aria-current])'].map(
+      (selector) => getComputedStyle(nav.querySelector(selector)!).color
+    )
+  )
+  expect(colors[0]).not.toBe(colors[1])
+  await outline.locator('a[href="#create-a-connection"]').click()
+  await activeLink('create-a-connection').waitFor()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await activeLink('personal-feeds').waitFor()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByText('On this page', { exact: true }).filter({ visible: true }).click()
+  const mobileOutline = page.locator('details nav[aria-label="On this page"]')
+  await mobileOutline.locator('a[href="#schedule-deliveries"]').click()
+  await mobileOutline.locator('a[aria-current="location"][href="#schedule-deliveries"]').waitFor()
+  await noOverflow()
+  expect(failures).toEqual([])
+  console.log('Verified active documentation links on desktop and mobile.')
 } finally {
   await browser.close()
 }

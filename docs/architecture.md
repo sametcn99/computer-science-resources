@@ -133,6 +133,8 @@ Missing pages return HTTP 404 and use the [shared error page](../web/app/not-fou
 
 The build scans Markdown files under `docs/` and generates the documentation homepage and one static page per file, preserving subdirectories. The title comes from the first level-one heading. Bun renders Markdown with raw HTML disabled. The renderer maps links between guides to local routes, links repository files to GitHub and generates SVG diagrams from Mermaid blocks. Each diagram has independent zoom, pan and fit controls. Drag a zoomed diagram, pinch on touchscreens or hold Ctrl or Command while scrolling. With the diagram focused, use + and - to zoom, arrow keys to pan and 0 to fit. Fullscreen is available on supported browsers. The static SVG and source remain readable without JavaScript.
 
+The “On this page” links use level-two headings. As the reader scrolls, the current section is highlighted and marked with `aria-current="location"` in both the desktop sidebar and mobile contents. The links work without JavaScript.
+
 The sitemap includes all guides. Add an optional summary and icon in `web/app/docs/` to customize a new guide’s listing.
 
 ## Search contracts
