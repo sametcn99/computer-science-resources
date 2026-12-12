@@ -1,3 +1,4 @@
+import { browserEvents } from '../../../rss/events'
 import { article } from '../../../rss/article'
 import { count } from '../../../rss/metrics'
 import { origin } from '../../../shared'
@@ -15,9 +16,8 @@ export function POST(request: Request) {
     return new Response(null, { status: 403 })
   const params = new URL(request.url).searchParams
   const post = article(params.get('id') ?? '')
-  const via = params.get('via')
-  if (!post || !(via === 'view' || via === 'reader' || via === 'most_read' || via === 'homepage'))
-    return new Response(null, { status: 400 })
+  const via = browserEvents.find((event) => event === params.get('via'))
+  if (!post || !via) return new Response(null, { status: 400 })
   count(request, post, via)
   return new Response(null, { status: 204 })
 }

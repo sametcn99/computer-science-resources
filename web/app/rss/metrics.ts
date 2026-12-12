@@ -1,3 +1,4 @@
+import type { BrowserEvent } from './events'
 import type { Database } from 'bun:sqlite'
 import { database } from '../search-db/common'
 import { storage } from '../../../shared/runtime/database'
@@ -28,11 +29,7 @@ export function purge(now = Date.now()) {
     console.warn('RSS counter cleanup unavailable')
   }
 }
-export function count(
-  request: Request,
-  post: Post,
-  via: 'telegram' | 'detail' | 'homepage' | 'reader' | 'most_read' | 'view'
-) {
+export function count(request: Request, post: Post, via: 'telegram' | 'detail' | BrowserEvent) {
   const headers = request.headers
   if (
     !post.articleId ||
@@ -54,7 +51,7 @@ export function count(
       [
         post.articleId,
         Math.floor(Date.now() / hour),
-        via === 'view' ? 'view' : 'open',
+        via === 'view' || via === 'share' || via === 'save' ? via : 'open',
         via,
         post.expiresAt
       ]
@@ -66,11 +63,31 @@ export function count(
 export function ranking(window: string, now = Date.now()) {
   try {
     return counters()
-      .query<{ article: string; n: number }, [number, number]>(
-        "SELECT article,sum(n) n FROM counts WHERE event='open' AND expires>? AND bucket>? GROUP BY article"
-      )
+      .query<
+        { article: string; opens: number; detailViews: number; shares: number; saves: number },
+        [number, number]
+      >(`
+        SELECT article,
+          sum(CASE WHEN event IN ('open','view') THEN n ELSE 0 END) AS opens,
+          sum(CASE WHEN event='view' THEN n ELSE 0 END) AS detailViews,
+          sum(CASE WHEN event='share' THEN n ELSE 0 END) AS shares,
+          sum(CASE WHEN event='save' THEN n ELSE 0 END) AS saves
+        FROM counts WHERE expires>? AND bucket>? GROUP BY article HAVING opens>0`)
       .all(now, Math.floor(now / hour) - (window === '7d' ? 168 : 24))
   } catch {
     return []
+  }
+}
+
+export function articleActivity(id: string, now = Date.now()) {
+  try {
+    return counters()
+      .query<{ saves: number; shares: number }, [string, number]>(`
+      SELECT coalesce(sum(n) FILTER (WHERE event='save'),0) AS saves,
+             coalesce(sum(n) FILTER (WHERE event='share'),0) AS shares
+      FROM counts WHERE article=? AND expires>?`)
+      .get(id, now)
+  } catch {
+    return null
   }
 }

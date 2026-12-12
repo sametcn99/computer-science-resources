@@ -5,17 +5,8 @@ import type { Post } from '../../../shared/rss/posts'
 import { origin } from '../shared'
 import { useReader } from './state'
 import { copyText } from '../notice'
+import { report } from './events'
 
-export function report(post: Post, via: 'reader' | 'most_read' | 'homepage' | 'view') {
-  if (!post.articleId) return
-  const url = '/api/rss/events?' + new URLSearchParams({ id: post.articleId, via })
-  try {
-    if (!navigator.sendBeacon?.(url))
-      void fetch(url, { method: 'POST', keepalive: true }).catch(() => {})
-  } catch {
-    /* Optional analytics. */
-  }
-}
 export function ArticleDetails({ post }: { post: Post }) {
   return (
     <a
@@ -36,18 +27,31 @@ export function ArticleDetails({ post }: { post: Post }) {
   )
 }
 
-export function Share({ post, compact = false }: { post: Post; compact?: boolean }) {
+export function Share({
+  post,
+  compact = false,
+  onShared
+}: {
+  post: Post
+  compact?: boolean
+  onShared?: () => void
+}) {
+  function shared() {
+    report(post, 'share')
+    onShared?.()
+  }
   async function share() {
     const url = origin + '/rss/post/' + post.articleId
     if (navigator.share) {
       try {
         await navigator.share({ title: post.title, url })
+        shared()
         return
       } catch (error) {
         if (error instanceof Error && error.name === 'AbortError') return
       }
     }
-    await copyText(url, 'Article link copied')
+    if (await copyText(url, 'Article link copied')) shared()
   }
   return (
     <button
@@ -62,7 +66,17 @@ export function Share({ post, compact = false }: { post: Post; compact?: boolean
     </button>
   )
 }
-export function Actions({ post }: { post: Post }) {
+export function Actions({
+  post,
+  initialActivity
+}: {
+  post: Post
+  initialActivity: { saves: number; shares: number } | null
+}) {
+  const [activity, setActivity] = useState(initialActivity)
+  function increment(key: 'saves' | 'shares') {
+    setActivity((current) => current && { ...current, [key]: current[key] + 1 })
+  }
   const { saved, save, mark } = useReader()
   const [ready, setReady] = useState(false)
   const viewed = useRef('')
@@ -76,34 +90,63 @@ export function Actions({ post }: { post: Post }) {
   }, [post])
   const marked = ready && saved.some((p) => p.url === post.url)
   return (
-    <div className="grid grid-cols-[1fr_1fr_auto] [&>a]:col-span-full [&>a]:justify-center @min-[620px]:flex @min-[620px]:flex-wrap items-center gap-2 text-[13px] font-medium [&_button]:min-h-[44px] [&_button]:px-2 @min-[620px]:[&_button]:px-3 [&_button]:rounded-lg [&_button]:[border:1px_solid_var(--line)] [&_button:hover]:bg-(--slate-3)">
-      <a
-        href={'/go/' + post.articleId + '?via=detail'}
-        onClick={() => mark([post.url], true)}
-        target="_blank"
-        rel="noopener"
-        className="inline-flex items-center gap-2 rounded-lg bg-(--accent) px-4 py-3 min-h-[44px] font-semibold text-(--slate-1)! hover:brightness-110"
-      >
-        Read original article <ArrowUpRight size={16} />
-      </a>
-      <button
-        type="button"
-        className="inline-flex gap-2 items-center min-h-9"
-        disabled={!ready}
-        aria-pressed={marked}
-        onClick={() => save(post)}
-      >
-        <Bookmark size={16} fill={marked ? 'currentColor' : 'none'} />
-        {marked ? 'Saved' : 'Save'}
-      </button>
-      <Share post={post} />
-      <button
-        type="button"
-        className="gap-2 text-(--soft) hover:text-(--accent)"
-        onClick={() => copyText(post.publisherUrl ?? post.url, 'Original link copied')}
-      >
-        <Link2 size={16} /> Copy <span className="max-440:hidden">original</span> link
-      </button>
-    </div>
+    <>
+      {activity && (
+        <div
+          role="status"
+          aria-label="Article activity since publication"
+          aria-atomic="true"
+          className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-(--soft) tabular-nums"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Bookmark aria-hidden="true" className="size-[15px]!" />
+            <strong className="text-(--slate-12) font-semibold">
+              {activity.saves.toLocaleString('en-US')}
+            </strong>
+            {activity.saves === 1 ? 'save' : 'saves'}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Share2 aria-hidden="true" className="size-[15px]!" />
+            <strong className="text-(--slate-12) font-semibold">
+              {activity.shares.toLocaleString('en-US')}
+            </strong>
+            {activity.shares === 1 ? 'share' : 'shares'}
+          </span>
+          <span className="text-[12px]">Since publication</span>
+        </div>
+      )}
+      <div className="grid grid-cols-[1fr_1fr_auto] [&>a]:col-span-full [&>a]:justify-center @min-[620px]:flex @min-[620px]:flex-wrap items-center gap-2 text-[13px] font-medium [&_button]:min-h-[44px] [&_button]:px-2 @min-[620px]:[&_button]:px-3 [&_button]:rounded-lg [&_button]:[border:1px_solid_var(--line)] [&_button:hover]:bg-(--slate-3)">
+        <a
+          href={'/go/' + post.articleId + '?via=detail'}
+          onClick={() => mark([post.url], true)}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex items-center gap-2 rounded-lg bg-(--accent) px-4 py-3 min-h-[44px] font-semibold text-(--slate-1)! hover:brightness-110"
+        >
+          Read original article <ArrowUpRight size={16} />
+        </a>
+        <button
+          type="button"
+          className="inline-flex gap-2 items-center min-h-9"
+          disabled={!ready}
+          aria-pressed={marked}
+          onClick={() => {
+            save(post)
+            if (!marked) increment('saves')
+          }}
+        >
+          <Bookmark size={16} fill={marked ? 'currentColor' : 'none'} />
+          {marked ? 'Saved' : 'Save'}
+        </button>
+        <Share post={post} onShared={() => increment('shares')} />
+        <button
+          type="button"
+          className="gap-2 text-(--soft) hover:text-(--accent)"
+          onClick={() => copyText(post.publisherUrl ?? post.url, 'Original link copied')}
+        >
+          <Link2 size={16} /> Copy <span className="max-440:hidden">original</span> link
+        </button>
+      </div>
+    </>
   )
 }

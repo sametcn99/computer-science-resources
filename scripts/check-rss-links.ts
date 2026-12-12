@@ -10,14 +10,14 @@ const root = mkdtempSync(tmpdir() + '/csbuddy-links-')
 process.env.CSBUDDY_STORAGE = root
 process.env.CSBUDDY_OUTBOUND_DB = root + '/outbound.sqlite'
 const { openStore, publish } = await import('../worker/rss/store')
-const { relatedPosts, publisherPosts } = await import('../web/app/rss/article')
+const { relatedPosts, publisherPosts, learningResources } = await import('../web/app/rss/article')
 const { buildFeed } = await import('../worker/rss/search-index')
 const { identify } = await import('../worker/rss/permalinks')
 const { current } = await import('../shared/rss/publication')
 const { GET } = await import('../web/app/go/[id]/route')
 const { POST } = await import('../web/app/api/rss/events/route')
 const { searchFeed } = await import('../web/app/rss/query')
-const { purge, ranking } = await import('../web/app/rss/metrics')
+const { purge, ranking, articleActivity } = await import('../web/app/rss/metrics')
 const now = Date.now()
 let clock = now
 const queue = store(':memory:', 'test', () => clock)
@@ -36,6 +36,31 @@ try {
   publish(db, now)
   const item = current(db).initial[0]
   const id = item.articleId!
+  const catalog = new Database(':memory:')
+  catalog.run(
+    'CREATE TABLE items(id INTEGER PRIMARY KEY,url TEXT,payload TEXT); CREATE VIRTUAL TABLE terms USING fts5(title,subject)'
+  )
+  const urls = [
+    'https://www.example.co.uk/start',
+    ...Array.from({ length: 35 }, (_, i) => 'https://docs.example.co.uk/' + i),
+    'https://example.co.uk/course',
+    'https://example.org/other',
+    'https://a.github.io/',
+    'https://b.github.io/',
+    'https://example.net/',
+    'https://example.com/',
+    'https://extra.dev/'
+  ]
+  for (const [i, url] of urls.entries()) {
+    catalog.run('INSERT INTO items VALUES(?,?,?)', [i + 1, url, JSON.stringify({ url })])
+    catalog.run("INSERT INTO terms(rowid,title) VALUES(?,'indexes')", [i + 1])
+  }
+  expect(learningResources(catalog, 'indexes', item).map((row) => row.url)).toEqual([
+    urls[0],
+    ...urls.slice(-6, -1)
+  ])
+  catalog.close()
+  expect(articleActivity(id)).toEqual({ shares: 0, saves: 0 })
   expect(deadline(id)).toBe(now - 10000 + lifetime)
   queue.ingest(db)
   const pending = queue.next()!
@@ -65,6 +90,24 @@ try {
       params: Promise.resolve({ id: key })
     })
   expect((await go('missing')).status).toBe(404)
+  const event = (via: string, origin = webOrigin) =>
+    POST(
+      new Request(webOrigin + '/api/rss/events?id=' + id + '&via=' + via, {
+        method: 'POST',
+        headers: { origin }
+      })
+    )
+  expect(event('reader', 'https://other.test').status).toBe(403)
+  expect(event('unknown').status).toBe(400)
+  expect(event('save', 'https://other.test').status).toBe(403)
+  expect(event('share').status).toBe(204)
+  expect(event('share').status).toBe(204)
+  expect(event('save').status).toBe(204)
+  expect(articleActivity(id)).toEqual({ shares: 2, saves: 1 })
+  expect(articleActivity(id, item.expiresAt)).toEqual({ shares: 0, saves: 0 })
+  expect(ranking('24h')).toHaveLength(0)
+  expect(event('view').status).toBe(204)
+  expect(ranking('24h')).toMatchObject([{ opens: 1, detailViews: 1, shares: 2, saves: 1 }])
   const result = await go(id)
   expect(result.status).toBe(302)
   expect(result.headers.get('location')).toContain('foo=a%20b&utm_medium=email&utm_source=')
@@ -74,18 +117,15 @@ try {
   await go(id, { method: 'HEAD' })
   await go(id, { headers: { 'User-Agent': 'TelegramBot' } })
   await go(id, { headers: { 'Sec-Purpose': 'prefetch' } })
-  const event = (via: string, origin = webOrigin) =>
-    POST(
-      new Request(webOrigin + '/api/rss/events?id=' + id + '&via=' + via, {
-        method: 'POST',
-        headers: { origin }
-      })
-    )
-  expect(event('reader', 'https://other.test').status).toBe(403)
   expect(event('reader').status).toBe(204)
-  expect(event('view').status).toBe(204)
   const page = await searchFeed(new URLSearchParams('window=7d&q=indexes&topic=Databases')).json()
-  expect(page.rows[0].opens).toBe(2)
+  expect(page.rows[0]).toMatchObject({
+    opens: 3,
+    outboundOpens: 2,
+    detailViews: 1,
+    shares: 2,
+    saves: 1
+  })
   expect(searchFeed(new URLSearchParams('window=30d')).status).toBe(400)
   expect(ranking('24h', now + 25 * 3600000)).toHaveLength(0)
   expect(ranking('7d', now + 25 * 3600000)).toHaveLength(1)

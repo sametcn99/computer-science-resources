@@ -41,12 +41,14 @@ export function createNotifications() {
     try {
       await navigator.clipboard.writeText(value)
       notify(success, 'success')
+      return true
     } catch {
       manual?.()
       notify(
         manual ? 'Select and copy the text manually.' : 'Could not copy to clipboard.',
         'error'
       )
+      return false
     }
   }
   return { notify, copyText, dismiss, store, clear: () => store.setState({ items: [] }) }

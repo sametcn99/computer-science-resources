@@ -4,10 +4,26 @@ export type Post = {
   articleId?: string
   expiresAt?: number
   opens?: number
+  detailViews?: number
+  outboundOpens?: number
+  shares?: number
+  saves?: number
   kind?: 'resource'
   title: string
   url: string
   published: string | null
   summary: string
   source: Source
+}
+
+// Keep separate action counts legible in both the reader and Telegram reports.
+export function activity(post: Pick<Post, 'opens' | 'shares' | 'saves'>) {
+  return (['open', 'share', 'save'] as const)
+    .flatMap((action) => {
+      const n = post[`${action}s` as const]
+      return n && Number.isSafeInteger(n) && n > 0
+        ? [n.toLocaleString('en-US') + ' ' + action + (n === 1 ? '' : 's')]
+        : []
+    })
+    .join(' · ')
 }

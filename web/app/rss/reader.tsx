@@ -22,11 +22,12 @@ import { Shell } from '../library'
 import { AgentCard } from '../agent-card'
 import { BrowsingSwitches } from '../browsing-switches'
 import { FeedResults } from './feed-results'
-import { ArticleDetails, report, Share } from './article-actions'
+import { report } from './events'
+import { ArticleDetails, Share } from './article-actions'
 import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
 import { ResultsSkeleton, Skeleton } from '../skeleton'
-import type { Post } from '../../../shared/rss/posts'
+import { activity, type Post } from '../../../shared/rss/posts'
 import { focusAfterRemoval } from '../archive-position'
 import { useFeed } from './use-feed'
 import { maxQuery, normalize } from '../../../shared/search'
@@ -593,16 +594,14 @@ export default function Reader({
                       {published && (
                         <>
                           <time
-                            className="rss-post-date relative z-1 w-fit cursor-help"
+                            className="rss-post-date max-w-full whitespace-normal! wrap-anywhere relative z-1 w-fit cursor-help"
                             dateTime={published}
                             title={publishedAt}
                             // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus also reveals the publication date.
                             tabIndex={0}
                           >
                             {posted}
-                            {tab === 'Most Read' && post.opens
-                              ? ' · ' + post.opens + (post.opens === 1 ? ' open' : ' opens')
-                              : ''}
+                            {tab === 'Most Read' && post.opens ? ' · ' + activity(post) : ''}
                             <span className={`sr ${srClasses}`}> · {publishedAt}</span>
                           </time>
                           <span

@@ -347,6 +347,21 @@ try {
   const details = first.getByRole('link', { name: /^Details for/ })
   const path = await details.getAttribute('href')
   if (!path?.startsWith('/rss/post/')) throw Error('Missing Details URL')
+  await page.addInitScript(() => {
+    const events: string[] = []
+    Object.defineProperty(navigator, 'sendBeacon', {
+      value: (url: string) => {
+        const params = new URL(url, location.origin).searchParams
+        events.push(params.get('via')!)
+        if (params.get('via') === 'view') {
+          const views = JSON.parse(sessionStorage.getItem('test-article-views') ?? '[]')
+          sessionStorage.setItem('test-article-views', JSON.stringify([...views, params.get('id')]))
+        }
+        document.documentElement.dataset.rssEvents = events.join(',')
+        return true
+      }
+    })
+  })
   await details.click()
   await page.waitForURL('**' + path)
   expect(await page.locator('meta[name=robots]').getAttribute('content')).toBe('noindex, follow')
@@ -355,8 +370,70 @@ try {
     .getByRole('link', { name: 'Read original article' })
     .getAttribute('href')
   expect(original).toBe('/go/' + path.split('/').at(-1) + '?via=detail')
+  const activity = page.getByRole('status', { name: 'Article activity since publication' })
+  const totals = () =>
+    activity
+      .locator('strong')
+      .allTextContents()
+      .then((values) => values.map((v) => Number(v.replaceAll(',', ''))))
+  const [saves, shares] = await totals()
   await page.getByRole('button', { name: 'Save', exact: true }).click()
-  await page.getByRole('button', { name: 'Saved', exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Saved', exact: true }).click()
+  await page.getByRole('button', { name: 'Undo', exact: true }).click()
+  expect(await totals()).toEqual([saves + 1, shares])
+  const share = page.getByRole('button', { name: /^Share / })
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async () => {
+        throw new DOMException('Cancelled', 'AbortError')
+      }
+    })
+  )
+  await share.click()
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw Error('Blocked')
+        }
+      }
+    })
+  })
+  await share.click()
+  await page.locator('[data-notice=error]').waitFor()
+  expect(await page.locator('html').getAttribute('data-rss-events')).toBe('view,save')
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => {} })
+  )
+  await share.click()
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async () => {} }
+    })
+  })
+  await share.click()
+  await page.locator('[data-notice=success]').filter({ hasText: 'Article link copied' }).waitFor()
+  expect(await page.locator('html').getAttribute('data-rss-events')).toBe('view,save,share,share')
+  expect(await totals()).toEqual([saves + 1, shares + 2])
+  // Each recommendation credits its destination once, including across full page navigations.
+  const viewed = [path.split('/').at(-1)!]
+  for (const area of ['aside', 'section']) {
+    const card = page.locator('main ' + area + ' a[href^="/rss/post/"]').first()
+    const target = await card.getAttribute('href')
+    if (!target?.startsWith('/rss/post/')) throw Error('Missing recommended article')
+    viewed.push(target.split('/').at(-1)!)
+    await card.click()
+    await page.waitForURL('**' + target)
+    await page.locator('html[data-rss-events="view"]').waitFor()
+    expect(
+      await page.evaluate(() => JSON.parse(sessionStorage.getItem('test-article-views')!))
+    ).toEqual(viewed)
+  }
   await page.goto('/rss?view=saved')
   await first.waitFor()
   expect(await first.locator('h2 a').getAttribute('href')).toBe(href)

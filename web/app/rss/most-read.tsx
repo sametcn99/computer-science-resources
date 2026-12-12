@@ -1,8 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, ChartNoAxesColumn, TrendingUp } from 'lucide-react'
-import type { Post } from '../../../shared/rss/posts'
-import { ArticleDetails, report } from './article-actions'
+import { activity, type Post } from '../../../shared/rss/posts'
+import { report } from './events'
+import { ArticleDetails } from './article-actions'
 import { referralUrl } from '../shared'
 import { Mark } from '../mark'
 
@@ -35,9 +36,9 @@ function Headline({ post }: { post: Post }) {
 
 function Opens({ post }: { post: Post }) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap tabular-nums">
+    <span className="inline-flex items-center gap-1.5 tabular-nums wrap-anywhere">
       <ChartNoAxesColumn aria-hidden="true" className="size-[15px]! stroke-[2.5]!" />
-      {post.opens?.toLocaleString('en-US')} {post.opens === 1 ? 'open' : 'opens'}
+      {activity(post)}
     </span>
   )
 }

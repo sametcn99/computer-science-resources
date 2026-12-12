@@ -1,3 +1,4 @@
+import { report } from './events'
 import { notify } from '../notice'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
@@ -39,6 +40,7 @@ export const useReader = create<ReaderState>()(
         const at = saved.findIndex((p) => p.url === post.url)
         if (at < 0) {
           set({ saved: [post, ...saved] })
+          report(post, 'save')
           notify('Article saved', 'success', 'article:' + post.url)
           return
         }

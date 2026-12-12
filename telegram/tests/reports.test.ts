@@ -45,7 +45,14 @@ test('uses homepage ordering, counts only listed posts, and links titles and det
       expect(url).toBe(webOrigin + '/rss/most-read.json?window=' + period)
       return Response.json({ rows })
     }) as unknown as typeof fetch)
-    const body = reportMessage(result, period, true, sunday)!
+    const body = reportMessage(
+      [{ ...result[0], shares: 2, saves: 1 }, ...result.slice(1)],
+      period,
+      true,
+      sunday
+    )!
+    expect(body.text).toContain('12 opens · 2 shares · 1 save · Details')
+    expect(body.text).not.toContain('0 shares')
     const daily = period === '24h'
     expect(body.text).toContain(
       daily ? '50 opens across 5 articles' : '75 opens across 10 articles'

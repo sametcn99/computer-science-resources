@@ -1,3 +1,6 @@
+import type { Database } from 'bun:sqlite'
+import type { Entry } from '../shared'
+import { registeredDomain } from '../../../shared/domains'
 import { normalize, aliases } from '../../../shared/search'
 import { runtime } from '../../../shared/runtime/database'
 import { deadline } from '../../../shared/rss/links'
@@ -94,3 +97,21 @@ const stop = new Set(
     ' '
   )
 )
+
+// Keep the highest-ranked match for each site, even when one domain dominates the first results.
+export function learningResources(db: Database, match: string, post: Post) {
+  const rows = db
+    .query<{ url: string; payload: string }, [string, string, string]>(`
+ SELECT items.url, items.payload FROM terms JOIN items ON items.id=terms.rowid
+ WHERE terms MATCH ? AND items.url NOT IN (?,?)
+ ORDER BY bm25(terms,5,2),items.id`)
+    .iterate(match, post.url, post.source.url)
+  const resources = new Map<string, Entry>()
+  for (const { url, payload } of rows) {
+    const domain = registeredDomain(new URL(url).hostname)
+    if (resources.has(domain)) continue
+    resources.set(domain, JSON.parse(payload))
+    if (resources.size === 6) break
+  }
+  return [...resources.values()]
+}

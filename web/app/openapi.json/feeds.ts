@@ -302,8 +302,8 @@ export const dataPaths = {
         parameter('id', text, 'Active article ID.', undefined, true),
         parameter(
           'via',
-          choice('reader', 'most_read', 'homepage', 'view'),
-          'Direct click placement or detail view.',
+          choice('reader', 'most_read', 'homepage', 'view', 'share', 'save'),
+          'Click placement, detail view, successful share or new save.',
           undefined,
           true
         )
@@ -319,7 +319,7 @@ export const dataPaths = {
     get: operation(
       'RSS reader',
       'getMostRead',
-      'Rank articles by anonymous outbound opens',
+      'Rank articles by detail views and outbound opens',
       ref('PostPage'),
       [
         parameter('window', choice('24h', '7d'), 'Time window in hourly buckets. Defaults to 24h.'),
@@ -359,7 +359,11 @@ export const dataPaths = {
         ),
         parameter('topic', { ...array(text), maxItems: maxTopics }, 'Repeat for each topic.'),
         parameter('since', { type: 'string', format: 'date-time' }, 'UTC with milliseconds.'),
-        parameter('window', choice('24h', '7d'), 'Rank by outbound opens within this period.'),
+        parameter(
+          'window',
+          choice('24h', '7d'),
+          'Rank by detail views plus outbound opens within this period.'
+        ),
         parameter('sort', choice('new', 'old'), 'Newest or oldest first.'),
         parameter('after', { ...integer, minimum: 0 }, 'Position from the previous response.'),
         parameter('version', text, 'Pin a publication version.'),

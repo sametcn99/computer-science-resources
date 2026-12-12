@@ -82,7 +82,14 @@ export const schemas = {
       articleId: text,
       expiresAt: integer,
       publisherUrl: url,
-      opens: integer,
+      opens: {
+        ...integer,
+        description: 'Detail views plus outbound opens in the selected period.'
+      },
+      detailViews: integer,
+      outboundOpens: integer,
+      shares: integer,
+      saves: integer,
       title: text,
       url,
       summary: text,

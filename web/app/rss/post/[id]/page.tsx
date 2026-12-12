@@ -1,13 +1,14 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Rss, Send, Library, Newspaper } from 'lucide-react'
 import { notFound } from 'next/navigation'
-import { article, publisherPosts, relatedPosts } from '../../article'
+import { article, publisherPosts, relatedPosts, learningResources } from '../../article'
+import { articleActivity } from '../../metrics'
 import { Actions } from '../../article-actions'
 import { metadataFor } from '../../../seo'
 import { Shell } from '../../../library'
 import { Mark } from '../../../mark'
 import { all, sections } from '../../../catalog'
 import { catalogDatabase } from '../../../search-db/catalog'
-import { origin, type Entry } from '../../../shared'
+import { origin } from '../../../shared'
 import { current } from '../../../../../shared/rss/publication'
 import { publicChannel } from '../../../../../shared/telegram-channel'
 import { normalize } from '../../../../../shared/search'
@@ -44,18 +45,7 @@ async function related(post: Post) {
   if (!terms.length) return []
   const db = await catalogDatabase()
   const match = '{title subject}:(' + terms.map((w) => '"' + w + '"').join(' OR ') + ')'
-  const rows = db
-    .query<{ payload: string }, [string, string, string]>(`
- SELECT items.payload FROM terms JOIN items ON items.id=terms.rowid WHERE terms MATCH ? AND items.url NOT IN (?,?)
- ORDER BY bm25(terms,5,2),items.id LIMIT 30`)
-    .all(match, post.url, post.source.url)
-  const resources = new Map<string, Entry>()
-  for (const { payload } of rows) {
-    const item: Entry = JSON.parse(payload)
-    if (!resources.has(item.url)) resources.set(item.url, item)
-    if (resources.size === 6) break
-  }
-  return [...resources.values()]
+  return learningResources(db, match, post)
 }
 export default async function Page({ params }: Props) {
   const post = article((await params).id)
@@ -120,7 +110,11 @@ export default async function Page({ params }: Props) {
               </p>
             )}
             <div className="mt-7 pt-5 [border-top:1px_solid_var(--line)]">
-              <Actions post={post} />
+              <Actions
+                key={post.articleId}
+                post={post}
+                initialActivity={articleActivity(post.articleId!)}
+              />
             </div>
           </article>
           {more.length > 0 && (

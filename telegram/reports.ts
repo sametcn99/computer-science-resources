@@ -2,7 +2,7 @@ import type { Database } from 'bun:sqlite'
 import { FormattedString } from '@grammyjs/parse-mode'
 import { InlineKeyboard } from 'grammy'
 import { deadline, referralUrl, webOrigin } from '../shared/rss/links'
-import type { Post } from '../shared/rss/posts'
+import { activity, type Post } from '../shared/rss/posts'
 import { clip, type message } from './message'
 import { TelegramError, type publisher } from './publisher'
 
@@ -107,7 +107,7 @@ export function reportMessage(
           ' · Ranked by CSBuddy opens'
       )
     )
-  for (const [i, { post, id, opens: n, href }] of entries.entries()) {
+  for (const [i, { post, id, href }] of entries.entries()) {
     const details =
       webOrigin +
       '/rss/post/' +
@@ -117,8 +117,10 @@ export function reportMessage(
     body = body
       .plain('\n\n')
       .b(i + 1 + '. ')
-      .b(FormattedString.link(clip(post.title.replace(/\s+/g, ' '), 120), href))
-      .plain('\n' + clip(post.source.name.replace(/\s+/g, ' '), 44) + ' · ' + opens(n) + ' · ')
+      .b(FormattedString.link(clip(post.title.replace(/\s+/g, ' '), 96), href))
+      .plain(
+        '\n' + clip(post.source.name.replace(/\s+/g, ' '), 44) + ' · ' + activity(post) + ' · '
+      )
       .link('Details', details)
   }
   const { text, entities } = body.plain('\n\n#CSBuddy · #MostRead · #' + label + 'Digest')
