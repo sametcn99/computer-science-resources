@@ -1,3 +1,4 @@
+import { signed } from '../shared/rss/links'
 import { expect } from 'bun:test'
 import { validateSummaries } from './catalog-validation'
 import { readCatalog } from '../data/catalog'
@@ -54,15 +55,30 @@ const sitemapUrls = new Set(urls.map((url) => url.href))
 function host(url: string) {
   return new URL(url).hostname.replace(/^www\./, '')
 }
-function checkReferral(href: string | undefined, original: string, siteHost: string) {
+function checkReferral(
+  href: string | undefined,
+  original: string,
+  siteHost: string,
+  context: 'reader' | 'resource' | 'announcement' = 'resource'
+) {
   if (!href) throw new Error(original)
   const outbound = new URL(
     href.replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"')
   )
   const source = new URL(original)
+  if (context === 'announcement' || signed(source)) {
+    expect(outbound.href, original).toBe(source.href)
+    return
+  }
   for (const [name, value] of [
     ['utm_source', siteHost],
-    ['utm_medium', 'referral']
+    ['utm_medium', 'referral'],
+    ...(context === 'reader'
+      ? [
+          ['utm_campaign', 'rss'],
+          ['utm_content', 'reader']
+        ]
+      : [])
   ]) {
     if (source.searchParams.has(name)) continue
     expect(outbound.searchParams.get(name), original).toBe(value)
@@ -209,7 +225,12 @@ async function checkPage(url: URL) {
     )
     expect(outbound.length).toBe(schema.mainEntity.itemListElement.length)
     outbound.forEach((href, i) => {
-      checkReferral(href, posts[i].url, url.hostname)
+      checkReferral(
+        href,
+        posts[i].publisherUrl ?? posts[i].url,
+        url.hostname,
+        posts[i].kind === 'resource' ? 'announcement' : 'reader'
+      )
     })
     return
   }
