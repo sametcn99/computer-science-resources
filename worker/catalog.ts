@@ -30,7 +30,11 @@ export function sites() {
   return catalog
 }
 export async function catalogSources() {
-  return (await sites()).filter((row): row is CatalogSource => !!row.topic)
+  // This book advertises site-wide Wikibooks changes rather than chapter updates.
+  return (await sites()).filter(
+    (row): row is CatalogSource =>
+      !!row.topic && row.url !== 'https://en.wikibooks.org/wiki/Bash_Shell_Scripting'
+  )
 }
 export async function rankingCatalog(): Promise<RankCatalog> {
   if (Bun.env.WORKER_RANK_CATALOG) return Bun.file(Bun.env.WORKER_RANK_CATALOG).json()

@@ -1,4 +1,5 @@
 import { expect, spyOn } from 'bun:test'
+import { catalogSources, sites } from '../catalog'
 import { collectPosts } from '../rss/posts'
 import { discover, discoverFeed, parseFeed, safeUrl } from '../rss/feeds'
 
@@ -71,6 +72,8 @@ expect(
   )
 ).toEqual([{ ...post, source: publisher }])
 const wiki = { ...publisher, url: 'https://en.wikibooks.org/wiki/Bash_Shell_Scripting' }
+expect((await sites()).some((site) => site.url === wiki.url)).toBeTrue()
+expect((await catalogSources()).some((source) => source.url === wiki.url)).toBeFalse()
 const account = { ...post, title: 'User:94Adri', summary: 'User account 94Adri was created' }
 const edit = { ...account, url: wiki.url + '/edit', summary: 'Updated profile' }
 expect(
