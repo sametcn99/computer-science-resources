@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Discover CSBuddy Resources'
+  short_description: 'Research learning resources and add approved picks'
+  default_prompt: 'Use $discover-resources to find new CSBuddy resources online, explain the shortlist, and wait for my approval before adding any entries.'

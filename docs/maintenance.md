@@ -78,6 +78,10 @@ Next.js renders each 1200 × 630 PNG on its first request and caches the result.
 
 Run `bun run check:social` against the local production server to verify every page’s image tags, PNG dimensions and uniqueness. This requests every image, so the first run takes longer than a cached run.
 
+## Discover new resources
+
+Use the repository skill `$discover-resources` under `.agents/skills/discover-resources/` to search the web and review candidates before importing them. For example, ask “Find free SQL labs that teach transaction isolation without requiring an account.” The skill checks access, pricing and duplicates, then explains each numbered suggestion and its proposed topic. Reply with the numbers to add, select all or decline. Only approved entries go into the catalog.
+
 ## Import several resources
 
 Use [merge_resources.ts](../scripts/merge_resources.ts) for batches targeting existing topics. Prepare a temporary JSON object outside the catalog tree. Each key is a category ID and topic ID separated by a slash. Each value is an array of complete [resource objects](../CONTRIBUTING.md#required-fields).
