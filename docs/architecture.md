@@ -132,7 +132,7 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/api/v1/…` | JSON catalog, detail, recommendation, RSS, sponsor and statistics endpoints. Resource and RSS reads share the validated browser-tool queries. |
 | `/api-reference` | Standalone Scalar page with its own navigation and a self-hosted renderer. The route adds metadata in the document head. Loads the published OpenAPI document and sends requests to the current deployment. |
 | `/about` | Project background, subject index and a filterable price table with its [JSON export](../web/app/about/coverage.json/route.ts). |
-| `/sponsor` | Sponsorship options, example placements, GitHub Sponsors and contact details. Static HTML. |
+| `/sponsor` | Static page with the same Resources spotlight and RSS cards used in the archive and reader, GitHub Sponsors and placement inquiries. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |
 | `/og/[id]` | On-demand Open Graph and Twitter PNG rendering for known content hashes. |
 | `/robots.txt` and `/sitemap.xml` | Crawler policy and canonical discovery. |

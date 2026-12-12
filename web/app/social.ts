@@ -109,7 +109,7 @@ register(sponsorPath, {
   title: 'Sponsor CSBuddy',
   label: 'Sponsorship',
   description:
-    'Support the open-source archive or feature your project in Resources and the RSS Feed.',
+    'Support the open-source archive and share a course, event or tool with CSBuddy readers.',
   footer: siteName,
   badge: 'GitHub Sponsors'
 })

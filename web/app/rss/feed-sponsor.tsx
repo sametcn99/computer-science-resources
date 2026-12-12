@@ -1,3 +1,6 @@
+'use client'
+
+import { useId } from 'react'
 import { brandText } from '../wordmark'
 import { usePreviewRotation } from '../source-stacks'
 import { ArrowUpRight, Megaphone, Sparkles } from 'lucide-react'
@@ -6,11 +9,11 @@ import { rssSponsorPath } from '../shared'
 import { SpotlightWave } from '../spotlight-wave'
 
 const slogans = [
-  'Feature your project in the CSBuddy feed.',
+  'Invite developers to your next workshop.',
   'Help developers discover your tool.',
   'Find readers for your engineering blog.',
-  'Introduce your open source project.',
-  'Share your course with CSBuddy readers.'
+  'Open applications for a CS scholarship.',
+  'Find contributors for an open source project.'
 ]
 
 function SponsorSlogan() {
@@ -29,7 +32,15 @@ function SponsorSlogan() {
   )
 }
 
-export function FeedSponsor({ view }: { view: 'grid' | 'list' | 'compact' }) {
+export function FeedSponsor({
+  view,
+  example
+}: {
+  view: 'grid' | 'list' | 'compact'
+  example?: { title: string; description?: string }
+}) {
+  const titleId = useId()
+  const Title = example ? 'strong' : 'h2'
   return (
     <li
       className="feed-sponsor [--sponsor-accent:#ba9cf9] [--sponsor-ink:#f7f0ff] [--sponsor-tile:48px] [--sponsor-art-inset:12%]
@@ -48,15 +59,16 @@ export function FeedSponsor({ view }: { view: 'grid' | 'list' | 'compact' }) {
           [.feed-sponsor[data-density=list]_&]:min-h-[112px] [.feed-sponsor[data-density=list]_&]:py-[12px]
           [.feed-sponsor[data-density=compact]_&]:min-h-[52px] [.feed-sponsor[data-density=compact]_&]:p-[6px_14px]
           [.feed-sponsor[data-density=compact]_&]:rounded-[9px] motion-safe:[transition:border-color_200ms_ease]"
-        href={rssSponsorPath}
-        aria-labelledby="feed-sponsor-title"
+        href={example ? '#request' : rssSponsorPath}
+        aria-labelledby={titleId}
+        aria-describedby={example ? 'preview-note' : undefined}
       >
         <div
-          className="feed-sponsor-copy z-1 max-w-[calc(100%-var(--sponsor-clearance))] [&_h2]:m-[8px_0_0] [&_h2]:text-(--sponsor-ink)
-            [&_h2]:text-[21px] [&_h2]:font-[680] [&_h2]:tracking-[-0.035em] [&_h2]:leading-[1.15] [&_p]:max-w-[48ch]
+          className="feed-sponsor-copy z-1 max-w-[calc(100%-var(--sponsor-clearance))] [&_.feed-sponsor-title]:m-[8px_0_0] [&_.feed-sponsor-title]:text-(--sponsor-ink)
+            [&_.feed-sponsor-title]:text-[21px] [&_.feed-sponsor-title]:font-[680] [&_.feed-sponsor-title]:tracking-[-0.035em] [&_.feed-sponsor-title]:leading-[1.15] [&_p]:max-w-[48ch]
             [&_p]:m-[6px_0_0] [&_p]:text-[#d0c1e9] [&_p]:text-[13px] [&_p]:leading-[1.45]
-            [.feed-sponsor[data-density=list]_&_h2]:text-[19px] [.feed-sponsor[data-density=compact]_&_h2]:mt-[3px]
-            [.feed-sponsor[data-density=compact]_&_h2]:text-[14px]"
+            [.feed-sponsor[data-density=list]_&_.feed-sponsor-title]:text-[19px] [.feed-sponsor[data-density=compact]_&_.feed-sponsor-title]:mt-[3px]
+            [.feed-sponsor[data-density=compact]_&_.feed-sponsor-title]:text-[14px]"
         >
           <span
             className="feed-sponsor-label inline-flex items-center gap-[5px] p-[3px_7px] [border:1px_solid_#7856a97a] rounded-[5px]
@@ -66,8 +78,10 @@ export function FeedSponsor({ view }: { view: 'grid' | 'list' | 'compact' }) {
           >
             <Sparkles aria-hidden="true" /> Sponsored
           </span>
-          <h2 id="feed-sponsor-title">Sponsor this spot</h2>
-          {view !== 'compact' && <SponsorSlogan />}
+          <Title className="feed-sponsor-title block" id={titleId}>
+            {example?.title ?? 'Sponsor this spot'}
+          </Title>
+          {view !== 'compact' && (example ? <p>{example.description}</p> : <SponsorSlogan />)}
         </div>
         <span
           className="feed-sponsor-art absolute z-[-1] inset-[0_0_0_39%] pointer-events-none

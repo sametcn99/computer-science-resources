@@ -109,7 +109,7 @@ For search, navigation or display issues, [report a site bug](https://github.com
 
 ## Sponsorship
 
-Support development through [GitHub Sponsors](https://github.com/sponsors/sametcn99) or see [CSBuddy sponsorship placements](https://csbuddy.dev/sponsor) for the Resources and RSS spots.
+Sponsorship helps cover hosting, archive maintenance and the RSS reader. Support development through [GitHub Sponsors](https://github.com/sponsors/sametcn99) or [preview the Resources and RSS placements](https://csbuddy.dev/sponsor#placements). Workshops, scholarships, tools and other opportunities are welcome if they relate to computer science. Sponsorship never affects catalog selection or ranking.
 
 ## License and attribution
 

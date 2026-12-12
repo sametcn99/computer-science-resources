@@ -303,7 +303,7 @@ For missing updates, source mismatches, filtering problems or duplicate articles
 
 On the first run with schema version 5, the RSS worker records the full active inventory in `resource_history` without announcing it. This includes `--init`. Deploy this baseline before adding resources you want announced. Preserve the storage volume. Replacing it starts a fresh baseline. Rebuild and restart the worker and web app together with the same `NEXT_PUBLIC_SITE_URL`.
 
-On subsequent starts, new URLs with an `addedAt` after the initial import and within the 30-day retention window generate one **New resource** post each. Keep the original date when restoring an old entry. Editing an existing date updates `resource_dates` and the seven-day **NEW** badge without creating another announcement. Inspect `SELECT count(*), count(announced_at) FROM resource_history` for all seen and announced URLs.
+On subsequent starts, new URLs with an `addedAt` after the initial import and within the 30-day retention window generate one **New resource** post each. The [publisher mark](../web/app/mark.tsx) uses the site logo for the configured site origin, including collapsed groups of announcements. Keep the original date when restoring an old entry. Editing an existing date updates `resource_dates` and the seven-day **NEW** badge without creating another announcement. Inspect `SELECT count(*), count(announced_at) FROM resource_history` for all seen and announced URLs.
 
 Use the repository skill `$audit-live-rss` to review the live public reader for spam, advertising, off-topic posts and source mismatches. Run `bun .agents/skills/audit-live-rss/scripts/collect.ts` to capture the public export in a new directory under `.cache/`. The skill reviews candidates and unflagged posts, traces publishers to the catalog and reports evidence without changing feeds.
 
@@ -371,6 +371,8 @@ The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) reg
 
 ## Sponsorship
 
-The [sponsor page](https://csbuddy.dev/sponsor) explains the Resources spotlight and the in-feed RSS card. The RSS card shares the decorative waves from Popular Picks and has layouts for grid, list and compact. Hover and keyboard focus animate the artwork when motion is enabled. Both spots link to their respective section on that page. Placement inquiries use `sametcn99@gmail.com` and community contributions go to [GitHub Sponsors](https://github.com/sponsors/sametcn99).
+The [sponsor page](https://csbuddy.dev/sponsor#placements) previews the [Resources spotlight](../web/app/sponsor/resource-sponsor.tsx) and the [RSS Feed card](../web/app/rss/feed-sponsor.tsx) in grid, list and compact views. Edit those shared components to keep the examples aligned with the archive and reader. Live cards link to their section on the sponsor page. Examples lead to the placement request and its email link. Check both directions after changing the page.
+
+Keep placements relevant to computer science and clearly labeled. Workshops, tools, study groups and scholarships are all possible uses. Support helps cover hosting and maintenance. Catalog inclusion and ranking stay independent. Public GitHub Sponsors receive a separate footer credit.
 
 The [GitHub Sponsors workflow](../.github/workflows/github-sponsors.yml) queries active public sponsorships daily and accepts manual runs. It updates [the footer snapshot](../web/app/sponsor/github-sponsors.json) only when the public roster changes. Individuals and organizations are displayed separately. The workflow uses its GitHub token by default. Set the `CSBUDDY_SPONSORS_TOKEN` repository secret if the installation token cannot read the sponsor listing.

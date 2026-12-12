@@ -139,7 +139,7 @@ export default function About() {
             ],
             [
               'Support CSBuddy',
-              'Help maintain the archive or introduce your project to its readers.',
+              'Help maintain the archive or share a learning opportunity with readers.',
               '/sponsor'
             ]
           ].map(([label, body, href]) => (

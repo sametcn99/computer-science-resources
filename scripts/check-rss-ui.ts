@@ -131,7 +131,10 @@ try {
   const posts: { source: { name: string } }[] = await feed.json()
   const rssCount = posts.length
   expect(await page.locator('aside a[href="/rss"] span').innerText()).toBe(String(rssCount))
-  expect(await cards.count()).toBe(24)
+  // The All grid includes the sponsor in the visible total, while cursors count posts.
+  const gridItems = cards.or(results.locator('.feed-sponsor'))
+  expect(await results.locator('.feed-sponsor').count()).toBe(1)
+  expect(await gridItems.count()).toBe(24)
   expect(await view('Grid view').getAttribute('aria-checked')).toBe('true')
   const details = first.getByRole('link', { name: /^Details for/ })
   async function checkActions(compact = false) {
@@ -191,7 +194,7 @@ try {
   await settleScroll()
   expect(continuation).toEqual([])
   await button('Load more').scrollIntoViewIfNeeded()
-  await cards.nth(47).waitFor()
+  await gridItems.nth(47).waitFor()
   await settleScroll()
   expect(continuation).toEqual(['24'])
   await page.evaluate(() => scrollTo(0, 0))
@@ -202,14 +205,14 @@ try {
   await button('Load more').scrollIntoViewIfNeeded()
   await settleScroll()
   expect(continuation).toEqual(['24'])
-  expect(await cards.count()).toBe(24)
+  expect(await gridItems.count()).toBe(24)
   await page.evaluate(() => scrollTo(0, 0))
   await page.route('**/rss/search.json?*after=*', (route) => route.fulfill({ status: 409 }), {
     times: 1
   })
   await button('Load more').click()
-  await cards.nth(47).waitFor()
-  expect(await cards.count()).toBe(48)
+  await gridItems.nth(47).waitFor()
+  expect(await gridItems.count()).toBe(48)
   const href = await first.locator('h2 a').getAttribute('href')
   if (!href) throw new Error('Missing article link')
   const title = await first.locator('h2').innerText()

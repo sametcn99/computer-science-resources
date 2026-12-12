@@ -2,7 +2,7 @@ import { expect } from 'bun:test'
 import { chromium, type Page } from 'playwright'
 import { pageSize } from '../shared/resources'
 import { sourceRuns } from '../shared/source-runs'
-import { resourcePath, type Entry } from '../web/app/shared'
+import { origin, resourcePath, type Entry } from '../web/app/shared'
 
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 const browser = await chromium.launch()
@@ -338,20 +338,27 @@ async function liveCursors() {
 async function feedWindows() {
   const p = await page()
   const total = pageSize * 10
-  await p.addInitScript((total) => {
-    const saved = Array.from({ length: total }, (_, i) => ({
-      title: 'Article ' + i,
-      url: 'https://example.org/post/' + i,
-      summary: 'Summary ' + i,
-      published: new Date(1700000000000 - i * 60000).toISOString(),
-      source: {
-        name: 'Publisher ' + Math.floor(i / 2),
-        url: 'https://example.org/source/' + Math.floor(i / 2),
-        topic: 'Programming'
-      }
-    }))
-    localStorage.setItem('cs-resources-rss', JSON.stringify({ version: 0, state: { saved } }))
-  }, total)
+  await p.addInitScript(
+    ({ total, origin }) => {
+      const saved = Array.from({ length: total }, (_, i) => ({
+        title: 'Article ' + i,
+        url: 'https://example.org/post/' + i,
+        summary: 'Summary ' + i,
+        published: new Date(1700000000000 - i * 60000).toISOString(),
+        kind: i < 2 ? 'resource' : undefined,
+        source:
+          i < 2
+            ? { name: 'CSBuddy', url: origin + '/resources', topic: 'Programming' }
+            : {
+                name: 'Publisher ' + Math.floor(i / 2),
+                url: 'https://example.org/source/' + Math.floor(i / 2),
+                topic: 'Programming'
+              }
+      }))
+      localStorage.setItem('cs-resources-rss', JSON.stringify({ version: 0, state: { saved } }))
+    },
+    { total, origin }
+  )
   await p.goto('/rss')
   await p.getByRole('button', { name: 'Saved', exact: true }).click()
   const more = p.getByRole('button', { name: 'Load more' })
@@ -362,6 +369,11 @@ async function feedWindows() {
   await p.evaluate(() => scrollTo(0, 0))
   const stack = feed.locator('.source-stack[data-position="1"]')
   await stack.scrollIntoViewIfNeeded()
+  const logo = await p.locator('header img').first().getAttribute('src')
+  expect(await stack.locator('summary img.brand').getAttribute('src')).toBe(logo)
+  expect(
+    await feed.locator('.source-stack[data-position="3"] summary img[src="' + logo + '"]').count()
+  ).toBe(0)
   expect(await stack.locator('.stack-meta').textContent()).not.toMatch(/\d+ of \d+/)
   expect(await stack.locator('.stack-dots > span').count()).toBe(2)
   expect(await p.locator('[aria-label="Animate previews"]').count()).toBe(0)
@@ -376,6 +388,10 @@ async function feedWindows() {
     () =>
       document.activeElement?.closest('.card')?.getAttribute('data-post-url') ===
       'https://example.org/post/0'
+  )
+  expect(await first.locator('img.brand').getAttribute('src')).toBe(logo)
+  await p.waitForFunction(
+    () => document.querySelector<HTMLImageElement>('.feed-results .card img.brand')?.naturalWidth
   )
   // Give ResizeObserver a stable layout before both keyboard and wheel input.
   async function waitForFeedLayout() {
@@ -605,6 +621,15 @@ try {
   await sponsor.click()
   await grouped.waitForURL('**/sponsor#rss-spot')
   await grouped.locator('#rss-spot').getByRole('heading', { name: 'RSS Feed card' }).waitFor()
+  expect(await grouped.locator('#resources-spot .sponsor-card').getAttribute('href')).toBe(
+    '#request'
+  )
+  for (const view of ['grid', 'list', 'compact']) {
+    const preview = grouped.locator('#rss-spot [data-density="' + view + '"] a')
+    expect(await preview.getAttribute('href')).toBe('#request')
+  }
+  await grouped.locator('#rss-spot [data-density="compact"] a').click()
+  await grouped.waitForURL('**/sponsor#request')
   expect(
     await grouped
       .getByRole('link', { name: 'sametcn99@gmail.com', exact: true })

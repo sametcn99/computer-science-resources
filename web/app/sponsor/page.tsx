@@ -1,19 +1,27 @@
 import { Wordmark } from '../wordmark'
-import { ArrowDown, ArrowUpRight, Database, Heart, Mail, Rss } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Heart, Mail, LayoutGrid, List, AlignJustify } from 'lucide-react'
 import Image from 'next/image'
+import { ResourceSponsor } from './resource-sponsor'
+import { FeedSponsor } from '../rss/feed-sponsor'
 import { EditorialPage, action, heading, overline } from '../editorial/frame'
 import { metadataFor } from '../seo'
 import { contactEmail, githubSponsorsUrl, sponsorPath, sponsorshipUrl } from '../shared'
 
 const title = 'Sponsor CSBuddy'
 const description =
-  'Support CSBuddy through GitHub Sponsors or feature your project in the Resources archive and RSS Feed. See where each sponsorship appears and how to get in touch.'
+  'Help keep CSBuddy open. Preview sponsorships in Resources and the RSS Feed, or support the computer science archive through GitHub Sponsors.'
 export const metadata = metadataFor({
   title: title + ' | CSBuddy',
   description,
   path: sponsorPath,
   canonical: sponsorPath
 })
+
+const spotHeading = 'text-[clamp(24px,2.5vw,34px)] font-semibold leading-tight tracking-[-.04em]'
+const previewLabel = 'flex items-center gap-2 text-[13px] font-medium text-(--soft) [&_svg]:size-4'
+const liveLink = 'w-fit shrink-0 gap-1.5 font-medium text-(--mint-11)! hover:underline'
+const spotHeader = 'mb-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3'
+const caption = 'mt-2! max-w-[65ch] text-base leading-relaxed text-(--soft)'
 
 export default function Sponsor() {
   return (
@@ -25,14 +33,14 @@ export default function Sponsor() {
             <Wordmark /> sponsorship
           </p>
           <div>
-            <h1 className="text-[clamp(56px,7.3vw,110px)]! leading-[.9]! tracking-[-.082em]!">
-              Share the
+            <h1 className="text-[clamp(40px,5.65vw,82px)]! leading-[.9]! tracking-[-.082em]!">
+              Keep learning
               <br />
-              <em className="font-serif font-normal tracking-[-.065em]">spotlight.</em>
+              <em className="font-serif font-normal tracking-[-.065em]">open.</em>
             </h1>
             <p className="mt-6! max-w-[41ch] text-[clamp(16px,1.5vw,20px)] leading-relaxed">
-              Introduce your course, tool or next release to people looking for something to learn
-              or build.
+              <Wordmark /> is an open-source guide to computer science. Your support helps pay for
+              hosting, keep the archive up to date and run the RSS reader.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -57,107 +65,137 @@ export default function Sponsor() {
         </div>
       </header>
 
-      <section id="placements" className="mt-[clamp(44px,6vw,88px)]">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <h2 className={heading}>Sponsored placements</h2>
-          <p className="max-w-[38ch] text-(--soft)">
-            Choose where readers discover your project. Both placements carry a sponsorship label.
+      <section className="grid gap-4 border-0 border-b border-solid border-(--line) py-[clamp(32px,4vw,60px)] md:grid-cols-[1fr_2fr] md:gap-10">
+        <h2 className={spotHeading}>Why sponsorship?</h2>
+        <p className="max-w-[68ch] text-[clamp(16px,1.4vw,20px)] leading-relaxed text-(--soft)">
+          We work directly with supporters, without an ad network. Every placement is labeled.
+          Sponsorship helps keep <Wordmark /> running and has no influence on which resources we
+          list or how we rank them.
+        </p>
+      </section>
+      <section id="placements" className="pt-[clamp(36px,5vw,72px)]">
+        <h2 className={heading}>Sponsored placements</h2>
+        <p className="mt-4! max-w-[65ch] text-[clamp(16px,1.5vw,20px)] leading-relaxed text-(--soft)">
+          The one requirement is relevance to computer science. Share something useful with people
+          learning, teaching or working in the field.
+        </p>
+        <article id="resources-spot" className="mt-10">
+          <div className={spotHeader}>
+            <div>
+              <h3 className={spotHeading}>Resources spotlight</h3>
+              <p className={caption}>
+                A wide card above the archive results. Help readers find a hands-on lab, a study
+                group or a tool for their next build.
+              </p>
+            </div>
+            <a href="/resources" className={liveLink}>
+              View in Resources <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <ResourceSponsor preview />
+        </article>
+
+        <article
+          id="rss-spot"
+          className="mt-10 border-0 border-t border-solid border-(--line) pt-9"
+        >
+          <div className={spotHeader}>
+            <div>
+              <h3 className={spotHeading}>RSS Feed card</h3>
+              <p className={caption}>
+                One card near the top of the All tab. Reach readers while they catch up on news,
+                whether you’re announcing an event, a release or a call for speakers.
+              </p>
+            </div>
+            <a href="/rss" className={liveLink}>
+              View in RSS Feed <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)]">
+            <figure className="m-0 flex min-w-0 flex-col gap-2.5">
+              <figcaption className={previewLabel}>
+                <LayoutGrid aria-hidden="true" />
+                Grid
+              </figcaption>
+              <ul className="m-0 grid flex-1 list-none p-0">
+                <FeedSponsor
+                  view="grid"
+                  example={{
+                    title: 'Join a systems reading group',
+                    description:
+                      'Discuss one paper a month with other engineers. First up, database recovery.'
+                  }}
+                />
+              </ul>
+            </figure>
+            <div className="grid min-w-0 content-center gap-5">
+              <figure className="m-0 grid min-w-0 gap-2.5">
+                <figcaption className={previewLabel}>
+                  <List aria-hidden="true" />
+                  List
+                </figcaption>
+                <ul className="m-0 grid list-none p-0">
+                  <FeedSponsor
+                    view="list"
+                    example={{
+                      title: 'Teach a workshop at Rust Weekend',
+                      description: 'Propose a hands-on session for first-time Rust developers.'
+                    }}
+                  />
+                </ul>
+              </figure>
+              <figure className="m-0 grid min-w-0 gap-2.5">
+                <figcaption className={previewLabel}>
+                  <AlignJustify aria-hidden="true" />
+                  Compact
+                </figcaption>
+                <ul className="m-0 grid list-none p-0">
+                  <FeedSponsor
+                    view="compact"
+                    example={{ title: 'Apply for a computer science scholarship' }}
+                  />
+                </ul>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <p id="preview-note" className="mt-4! text-[13px] leading-relaxed text-(--soft)">
+          These examples use the same layouts as the live site. Select a card to request a
+          placement.
+        </p>
+      </section>
+      <section
+        id="request"
+        className="mt-[clamp(36px,5vw,72px)] flex flex-wrap items-center justify-between gap-6 rounded-[20px] bg-[#c8f0cf] p-[clamp(24px,3.5vw,48px)] text-[#102b22]"
+      >
+        <div className="max-w-[62ch]">
+          <h2 className={spotHeading}>Request a placement</h2>
+          <p className="mt-3! text-base leading-relaxed">
+            Email a link and a sentence about who it would help. Include a preferred spot or dates
+            if you have them. We’ll confirm availability, pricing and wording together.
           </p>
         </div>
-        <div className="grid gap-5 md:grid-cols-2">
-          <article
-            id="resources-spot"
-            className="group overflow-hidden rounded-2xl border border-solid border-(--line) bg-(--slate-2)"
-          >
-            <div className="grid min-h-[212px] place-items-center bg-[repeating-linear-gradient(135deg,#1b362e_0_1px,#172b25_1px_14px)] p-6">
-              <div className="flex w-full max-w-[350px] items-center gap-4 rounded-lg border border-solid border-[#548572] bg-[#173229] p-4 shadow-2xl motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">
-                <div className="grid size-14 shrink-0 place-items-center rounded-lg bg-[#ace6bb] text-[#113927]">
-                  <Database className="size-7!" />
-                </div>
-                <div>
-                  <span className={overline + ' text-[#a6d6b5]'}>Example · Sponsored</span>
-                  <strong className="mt-1 block text-base leading-snug text-[#f3faf5]">
-                    Practice SQL with production-style datasets
-                  </strong>
-                </div>
-              </div>
-            </div>
-            <div className="p-[clamp(20px,3vw,38px)]">
-              <h3 className="text-[clamp(24px,3vw,36px)] tracking-[-.04em]">Resources spotlight</h3>
-              <p className="my-3! text-base leading-relaxed text-(--soft)">
-                A wide card above Popular Picks on the first page of eligible resource collections.
-                Include your name, logo, headline, description and project link.
-              </p>
-              <p className="leading-relaxed">
-                A database course could send readers straight to its first free practice lab.
-              </p>
-              <a href="/resources" className="mt-5 w-fit gap-2 text-(--mint-11)! hover:underline">
-                View the resource archive <ArrowUpRight />
-              </a>
-            </div>
-          </article>
-          <article
-            id="rss-spot"
-            className="group overflow-hidden rounded-2xl border border-solid border-(--line) bg-(--slate-2)"
-          >
-            <div className="grid min-h-[212px] place-items-center bg-[radial-gradient(#514761_1px,transparent_1px)] bg-[#272233] bg-size-[11px_11px] p-6">
-              <div className="w-full max-w-[350px] rounded-xl border border-solid border-[#61526f] bg-[#25212c] p-4 shadow-2xl motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">
-                <div className="mb-3 flex items-center gap-2 border-0 border-b border-solid border-[#4a4057] pb-2 font-mono text-xs text-[#ceb6ea]">
-                  <Rss /> RSS Feed
-                </div>
-                <span className={overline + ' text-[#d5b8ed]'}>Example · Sponsored</span>
-                <strong className="mt-1 block text-base text-[#f4edf9]">
-                  Try the new trace debugger
-                </strong>
-              </div>
-            </div>
-            <div className="p-[clamp(20px,3vw,38px)]">
-              <h3 className="text-[clamp(24px,3vw,36px)] tracking-[-.04em]">RSS Feed card</h3>
-              <p className="my-3! text-base leading-relaxed text-(--soft)">
-                A sponsored card near the top of the reader’s All tab. It spans a full row in grid,
-                list and compact views and opens your announcement.
-              </p>
-              <p className="leading-relaxed">
-                A tool team could link to release notes and a getting-started example for its new
-                debugger.
-              </p>
-              <a href="/rss" className="mt-5 w-fit gap-2 text-(--violet-11)! hover:underline">
-                View the RSS Feed <ArrowUpRight />
-              </a>
-            </div>
-          </article>
-        </div>
+        <a className={action + ' bg-[#103b2c] text-[#e3f9e9]! max-480:px-3'} href={sponsorshipUrl}>
+          <Mail aria-hidden="true" /> {contactEmail}
+        </a>
       </section>
-      <section className="mt-[clamp(40px,5vw,72px)] grid gap-7 border-0 border-y border-solid border-(--line) py-[clamp(32px,5vw,64px)] md:grid-cols-2">
-        <div>
-          <h2 className={heading}>Request a placement</h2>
-          <p className="mt-4! max-w-[50ch] text-base leading-relaxed text-(--soft)">
-            Send your project name and URL, preferred spot and dates, a short description and a logo
-            if you have one. We’ll confirm availability, pricing and final copy by email.
-          </p>
-          <a className={action + ' mt-6 bg-[#c8f0cf] text-[#102b22]!'} href={sponsorshipUrl}>
-            <Mail /> {contactEmail}
-          </a>
-        </div>
-        <blockquote className="m-0 self-center border-0 border-l-2 border-solid border-[#89b69a] pl-6 font-serif text-[clamp(22px,2.4vw,34px)] leading-snug text-[#c8dccd]">
-          “Hi Samet, we’re launching a Git course and would like the Resources spotlight for one
-          week in February. Here’s the course link, square logo and description.”
-        </blockquote>
-      </section>
-      <section className="mt-9 flex flex-wrap items-center gap-5">
-        <Heart aria-hidden="true" className="size-8! text-[#b8e3c1]" />
+      <section id="github-support" className="mt-10 flex flex-wrap items-center gap-5">
+        <Heart aria-hidden="true" className="size-8! text-[#ffb3d2]" />
         <div className="max-w-[64ch]">
-          <h2 className="text-2xl tracking-tight">Support the project on GitHub</h2>
-          <p className="mt-2! text-(--soft)">
-            Help @sametcn99 maintain the archive. The footer credits public sponsors, with groups
-            for individuals and organizations.
+          <h2 className="text-2xl tracking-tight">Support CSBuddy on GitHub</h2>
+          <p className="mt-2! leading-relaxed text-(--soft)">
+            You can support the work without requesting a placement. The{' '}
+            <a href="#footer-sponsors" className="inline! underline underline-offset-4">
+              footer
+            </a>{' '}
+            credits public sponsors, both individuals and organizations.
           </p>
         </div>
         <a
           href={githubSponsorsUrl}
           className={action + ' border border-solid border-(--line) md:ml-auto'}
         >
-          Go to GitHub Sponsors <ArrowUpRight />
+          Go to GitHub Sponsors <ArrowUpRight aria-hidden="true" />
         </a>
       </section>
     </EditorialPage>

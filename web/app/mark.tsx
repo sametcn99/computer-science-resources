@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from 'react'
 import { brands } from '../../shared/brands'
-import { brandSpritePath, type Entry } from './shared'
+import { brandSpritePath, origin, siteLogoPath, type Entry } from './shared'
 
 const brandClasses = 'flex-none size-[32px] max-700:[.list_&]:size-[23px]'
 
@@ -10,15 +10,15 @@ const shades = ['#77d7ca', '#ffbb78', '#a1baff', '#cea4ff', '#f99db3']
 
 export function Mark({ row }: { row: Pick<Entry, 'name' | 'url'> }) {
   const [failed, setFailed] = useState<string>()
-  const host = new URL(row.url).hostname
+  const { hostname: host, origin: publisher } = new URL(row.url)
   const brand = host.replace(/^www\./, '').split('.')[0]
-  if (brands.has(brand))
+  if (publisher !== origin && brands.has(brand))
     return (
       <svg aria-hidden="true" className={`brand ${brandClasses}`}>
         <use href={brandSpritePath + '#' + brand} />
       </svg>
     )
-  const src = '/site-icon/' + host
+  const src = publisher === origin ? siteLogoPath : '/site-icon/' + host
   if (src !== failed)
     return (
       <img
