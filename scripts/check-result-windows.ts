@@ -245,11 +245,13 @@ async function liveCursors() {
     const layout = await p.locator('.feed-results').evaluate((feed) => {
       const cells = [...feed.querySelectorAll(':scope > ul > li:not(.feed-sponsor)')]
       const sponsors = feed.querySelectorAll('.feed-sponsor')
+      const lastTop = cells.at(-1)!.getBoundingClientRect().top
       const spot = sponsors[0].getBoundingClientRect()
       const peers = cells
         .map((cell) => cell.getBoundingClientRect())
         .filter((box) => box.top === spot.top)
       return {
+        lastRow: cells.filter((cell) => cell.getBoundingClientRect().top === lastTop).length,
         peers: peers.length,
         sponsors: sponsors.length,
         sameSize: peers.every(
@@ -257,7 +259,7 @@ async function liveCursors() {
         )
       }
     })
-    expect(layout).toEqual({ peers: columns - 1, sponsors: 1, sameSize: true })
+    expect(layout).toEqual({ lastRow: columns, peers: columns - 1, sponsors: 1, sameSize: true })
   }
   const cursors: number[] = []
   p.on('request', (request) => {
@@ -269,12 +271,12 @@ async function liveCursors() {
   })
   await p.goto('/rss')
   await p.waitForFunction(
-    () => document.querySelectorAll('.feed-results > ul > li:not(.feed-sponsor)').length === 24
+    () => document.querySelectorAll('.feed-results > ul > li:not(.feed-sponsor)').length === 23
   )
   await checkGrid(3)
   await p.getByRole('button', { name: 'Load more' }).click()
   await p.waitForFunction(
-    () => document.querySelectorAll('.feed-results > ul > li:not(.feed-sponsor)').length === 48
+    () => document.querySelectorAll('.feed-results > ul > li:not(.feed-sponsor)').length === 47
   )
   await checkGrid(3)
   await p.setViewportSize({ width: 820, height: 800 })
@@ -285,8 +287,17 @@ async function liveCursors() {
   cursors.length = 0
   await p.getByRole('switch', { name: 'Stack by source' }).click()
   const more = p.getByRole('button', { name: 'Load more' })
+  const posts = p.locator('.feed-results .card[data-post-url]')
+  await posts.nth(22).waitFor()
+  expect(await posts.count()).toBe(23)
+  const expected = (await (await p.request.get('/rss/posts.json')).json())
+    .slice(0, 47)
+    .map((post: { url: string }) => post.url)
   await more.click()
-  await p.locator('.feed-results .card[data-post-url]').nth(47).waitFor()
+  await posts.nth(46).waitFor()
+  expect(
+    await posts.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-post-url')))
+  ).toEqual(expected)
   await checkGrid(3)
   // Hold the third page while switching from normal rows to a measured window.
   let release!: () => void

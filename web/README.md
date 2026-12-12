@@ -16,7 +16,7 @@ Rebuild the catalog after editing resource data. To test RSS without polling pub
 
 ## Where to make changes
 
-- [app/archive.tsx](app/archive.tsx) renders the archive. Numbered pages and grouped search share [source boundaries](../shared/source-runs.ts) so collapsed stacks count once. [app/rss/](app/rss/) contains the reader and its browser state. Its built-in views and Connections recipes come from [RSS settings](../data/rss/README.md). [Resource moves](../data/resource-moves.json) supply redirects and saved URL migrations.
+- [app/archive.tsx](app/archive.tsx) renders the archive. Numbered pages and grouped search share [source boundaries](../shared/source-runs.ts) so collapsed stacks count once. [app/rss/](app/rss/) contains the reader and its browser state. [RSS grid sizing](app/rss/grid-posts.ts) reserves the sponsor position without changing publication cursors. Its built-in views and Connections recipes come from [RSS settings](../data/rss/README.md). [Resource moves](../data/resource-moves.json) supply redirects and saved URL migrations.
 - [app/api/](app/api/) contains API handlers. See the [agent access guide](../docs/agent-access.md) for MCP, A2A and WebMCP.
 - [scripts/build-catalog.ts](scripts/build-catalog.ts) builds the catalog and search index. [run-next.sh](run-next.sh) resolves storage paths and compiles [tailwind.css](tailwind.css).
 

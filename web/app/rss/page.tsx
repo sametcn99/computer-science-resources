@@ -4,7 +4,8 @@ import type { Post } from '../../../shared/rss/posts'
 import { all, categories, sections } from '../catalog'
 import { metadataFor, schemaPage } from '../seo'
 import { publicChannel } from '../../../shared/telegram-channel'
-import { siteName, origin } from '../shared'
+import { gridPosts } from './grid-posts'
+import { siteName, origin, pageSize } from '../shared'
 import { connection } from 'next/server'
 import { current } from '../../../shared/rss/publication'
 import Reader from './reader'
@@ -29,6 +30,7 @@ export default async function Page() {
     first && first.rows.length <= 96 && initial.every((post, i) => post.url === first.rows[i]?.url)
       ? { extra: first.rows.slice(initial.length), next: first.next }
       : undefined
+  const visible = count > pageSize ? gridPosts(initial, pageSize, false) : initial
   const schema = {
     ...schemaPage('/rss', '/rss', title, description, [
       { name: 'Home', path: '/' },
@@ -37,7 +39,7 @@ export default async function Page() {
     '@type': 'CollectionPage',
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: initial.map((post, i) => ({
+      itemListElement: visible.map((post, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: post.title,

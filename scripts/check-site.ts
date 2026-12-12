@@ -217,7 +217,7 @@ async function checkPage(url: URL) {
     }
     expect(new Set(posts.map((post) => post.url)).size === posts.length).toBeTruthy()
     expect(schema.mainEntity.itemListElement.map((item) => item.url)).toStrictEqual(
-      posts.slice(0, 24).map((post) => post.url)
+      posts.slice(0, posts.length > 24 ? 23 : 24).map((post) => post.url)
     )
     const outbound: string[] = []
     new HTMLRewriter()

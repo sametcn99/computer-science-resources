@@ -184,7 +184,7 @@ async function run(page: Page) {
     () => page.getByRole('button', { name: 'Saved', exact: true }).click()
   )
   await nav('saved.rss', '/rss', { path: '/rss', selector: feed })
-  await step('rss.more', { selector: feed, count: 48 }, () => page.locator('.rss-more').click())
+  await step('rss.more', { selector: feed, count: 47 }, () => page.locator('.rss-more').click())
   await step('rss.mark', { selector: '.rss-toggle[aria-label^="Mark as unread"]' }, () =>
     page.locator('.rss-toggle:visible').first().click()
   )

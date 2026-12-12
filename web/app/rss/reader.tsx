@@ -34,6 +34,7 @@ import { focusAfterRemoval } from '../archive-position'
 import { useFeed } from './use-feed'
 import { maxQuery, normalize } from '../../../shared/search'
 import { usePreferences } from '../store'
+import { gridPosts } from './grid-posts'
 import { groupedLength } from '../../../shared/source-runs'
 import { useReader } from './state'
 import { ActiveFilters, FeedControls } from './filter-controls'
@@ -199,11 +200,16 @@ export default function Reader({
     )
   }, [saved, isSaved, selectedTopics, selectedSources, since, query, oldest])
   const filtered = isSaved ? local : (feed.page?.rows ?? [])
+  const sponsoredLimit =
+    tab === 'All' && view === 'grid' && feed.page?.next != null ? feed.page.limit : undefined
   const visiblePosts = useMemo(() => {
-    if (!isSaved) return filtered.filter((p) => !p.expiresAt || p.expiresAt > now)
+    if (!isSaved) {
+      const posts = filtered.filter((p) => !p.expiresAt || p.expiresAt > now)
+      return sponsoredLimit ? gridPosts(posts, sponsoredLimit, stacked) : posts
+    }
     const end = stacked ? groupedLength(filtered, limit, (post) => post.source.url) : limit
     return filtered.slice(0, end)
-  }, [filtered, limit, isSaved, stacked, now])
+  }, [filtered, limit, isSaved, stacked, now, sponsoredLimit])
   const matches = isSaved ? local.length : (feed.page?.total ?? 0)
   const status = isSaved ? 'ready' : feed.error ? 'error' : feed.loading ? 'loading' : 'ready'
   const waitingForFilter = status === 'loading' && !feed.page

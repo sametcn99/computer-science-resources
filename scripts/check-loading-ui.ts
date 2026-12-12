@@ -74,20 +74,23 @@ try {
   await page.getByRole('combobox').press('Escape')
 
   await page.setViewportSize({ width: 390, height: 844 })
-  const releaseRss = await hold(page, '/rss')
+  // RSS navigation crosses a document boundary. Delay the feed request inside the new page.
+  const rssDocument = page.waitForRequest(
+    (r) => r.isNavigationRequest() && new URL(r.url()).pathname === '/rss'
+  )
   const releaseFeed = await hold(page, '/rss/search.json')
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await page
     .getByRole('dialog')
     .getByRole('link', { name: /RSS Feed/ })
     .click()
-  await checkScreen('rss')
-  releaseRss()
+  expect((await rssDocument).resourceType()).toBe('document')
   await page.getByRole('heading', { name: 'RSS Feed' }).waitFor()
   await page.getByRole('switch', { name: 'Stack by source' }).click()
-  expect(await page.locator('.rss .card[data-post-url]').count()).toBe(24)
+  expect(await page.locator('.rss .card[data-post-url]').count()).toBe(23)
   await page.getByRole('radio', { name: 'Compact view' }).click()
   await page.getByRole('searchbox').fill('python')
+  await page.waitForURL('**/rss?q=python')
   await results.waitFor()
   expect(await results.getAttribute('data-skeleton-feed')).toBe('compact')
   await savePreview('rss-filter')
@@ -99,6 +102,7 @@ try {
   await page.getByRole('radio', { name: 'List view' }).click()
   const releaseSearch = await hold(page, '/collection-search.json')
   await page.getByRole('searchbox').fill('python')
+  await page.waitForURL('**/resources?q=python')
   await results.waitFor()
   expect(await results.evaluate((list) => list.classList.contains('list'))).toBe(true)
   releaseSearch()
@@ -117,6 +121,7 @@ try {
     localStorage.setItem('cs-resources', JSON.stringify(state))
   })
   await page.reload()
+  await page.waitForURL('**/resources?saved=1')
   await results.waitFor()
   expect(await page.getByText('No saved resources yet').count()).toBe(0)
   releaseSaved()
@@ -142,7 +147,7 @@ try {
   )
   expect(await staticPage.locator('.skeleton-results').isVisible()).toBe(false)
   await staticPage.goto('/rss')
-  expect(await staticPage.locator('.rss .card[data-post-url]').count()).toBe(24)
+  expect(await staticPage.locator('.rss .card[data-post-url]').count()).toBe(23)
   expect(await staticPage.locator('.rss-more-skeleton').isVisible()).toBe(false)
   await staticPage.close()
 
