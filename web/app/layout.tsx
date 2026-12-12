@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   icons: { icon: siteLogoPath, apple: '/apple-touch-icon.png?v=3' }
 }
+import { Analytics } from './analytics'
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#111113' }
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } = Bun.env
@@ -69,9 +70,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {children}
           <Footer />
         </NavigationProvider>
-        {umami.url && umami.siteId && (
-          <script defer src={umami.url} data-website-id={umami.siteId} data-exclude-search="true" />
-        )}
+        {umami.url && umami.siteId && <Analytics url={umami.url} siteId={umami.siteId} />}
       </body>
     </html>
   )

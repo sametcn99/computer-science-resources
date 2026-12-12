@@ -158,6 +158,13 @@ const draft =
 const example = { ...initial, name: 'My reading list', feedOnly: true }
 const actions = [
   [
+    'webhook-recovery',
+    'configureWebhookRecovery',
+    'Configure webhook recovery',
+    'Off by default. Available only on verified webhooks without Telegram or a passkey.',
+    object({ enabled: { type: 'boolean' } })
+  ],
+  [
     'verify',
     'verifyConnection',
     'Verify a pending destination',
@@ -239,7 +246,7 @@ export const connectionPaths = {
         [header],
         {
           description:
-            'Send the complete URL first. Eligible active or paused webhooks receive a private code. Send the URL and code within ten minutes to replace the management key. The initial response does not reveal matches. Telegram and feed-only connections cannot use this flow.',
+            'Send the complete URL first. Only opted-in active or paused webhooks receive a private code. Send the URL and code within ten minutes to replace the management key. The initial response does not reveal matches. Telegram and feed-only connections cannot use this flow.',
           errors: { ...errors, ...limited, ...oversized }
         }
       ),

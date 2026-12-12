@@ -21,9 +21,13 @@ services:
         UMAMI_WEBSITE_ID:
         CSBUDDY_BUILD_WORKERS: ${CSBUDDY_BUILD_WORKERS:-2}
     environment:
+      SOURCE_COMMIT: ${SOURCE_COMMIT:-}
       CSBUDDY_STORAGE: /storage
       CSBUDDY_CLIENT_IP_HEADER: ${CSBUDDY_CLIENT_IP_HEADER:-}
       WEBHOOK_SERVICE: http://webhooks:4318
+      CONNECTIONS_AUTH_SERVICE: http://connections-auth:4321
+      VAULT_SERVICE: http://vault-sync:4322
+    networks: [default, public-api, feeds, sync]
     volumes:
       - storage:/storage:ro
     expose:
@@ -72,11 +76,106 @@ services:
       timeout: 5s
       retries: 3
       start_period: 2m
+  connections-init:
+    build:
+      context: .
+      target: webhooks
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 192m
+    command: [bun, dist/security/bootstrap.js]
+    networks: [initialization]
+    restart: 'no'
+    volumes:
+      - connections:/srv/legacy
+      - keys-rollback:/srv/keys-rollback
+      - connections-config:/srv/config
+      - connections-auth:/srv/auth
+      - connections-credentials:/srv/credentials
+      - keys-engine:/srv/keys-engine
+      - keys-auth:/srv/keys-auth
+      - keys-delivery:/srv/keys-delivery
+  connections-auth:
+    build:
+      context: .
+      target: webhooks
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 192m
+    command: [bun, dist/webhooks/auth.js]
+    restart: unless-stopped
+    depends_on:
+      connections-init:
+        condition: service_completed_successfully
+    environment:
+      ENGINE_SERVICE: http://webhooks:4318
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://csbuddy.dev}
+    networks: [public-api, engine-auth]
+    volumes:
+      - connections-auth:/auth
+      - keys-auth:/keys:ro
+    healthcheck:
+      test: [CMD, bun, -e, 'if (!(await fetch("http://127.0.0.1:4321/health")).ok) process.exit(1)']
+      interval: 10s
+      timeout: 5s
+      retries: 4
+  connections-delivery:
+    build:
+      context: .
+      target: webhooks
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 192m
+    command: [bun, dist/webhooks/delivery.js]
+    restart: unless-stopped
+    depends_on:
+      connections-init:
+        condition: service_completed_successfully
+    networks: [dispatch, outgoing]
+    volumes:
+      - connections-credentials:/credentials
+      - keys-delivery:/keys:ro
+    healthcheck:
+      test: [CMD, bun, -e, 'if (!(await fetch("http://127.0.0.1:4320/health")).ok) process.exit(1)']
+      interval: 10s
+      timeout: 5s
+      retries: 4
+  vault-sync:
+    build:
+      context: .
+      target: webhooks
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 192m
+    command: [bun, dist/vault-sync/server.js]
+    restart: unless-stopped
+    networks: [sync]
+    volumes:
+      - vaults:/vaults
+    healthcheck:
+      test: [CMD, bun, -e, 'if (!(await fetch("http://127.0.0.1:4322/health")).ok) process.exit(1)']
+      interval: 10s
+      timeout: 5s
+      retries: 4
   webhooks:
     build:
       context: .
       target: webhooks
+    depends_on:
+      connections-init:
+        condition: service_completed_successfully
+    networks: [feeds, engine-auth, dispatch]
     environment:
+      CONFIG_KEY_FILE: /keys/config
+      DELIVERY_SERVICE: http://connections-delivery:4320
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://csbuddy.dev}
     read_only: true
     cap_drop: [ALL]
@@ -93,11 +192,33 @@ services:
       start_period: 30s
     volumes:
       - storage:/storage:ro
-      - connections:/connections
+      - connections-config:/connections
+      - keys-engine:/keys:ro
 
 networks:
+  initialization:
+    internal: true
   discovery:
+  engine-auth:
+    internal: true
+  dispatch:
+    internal: true
+  feeds:
+    internal: true
+  public-api:
+    internal: true
+  sync:
+    internal: true
+  outgoing:
 
 volumes:
   storage:
   connections:
+  connections-config:
+  connections-auth:
+  connections-credentials:
+  keys-engine:
+  keys-auth:
+  keys-delivery:
+  keys-rollback:
+  vaults:

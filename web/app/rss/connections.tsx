@@ -37,7 +37,8 @@ import type { Config, Connection } from '../../../shared/connections'
 import { Recipes } from './connection-recipes'
 import { Editor, providers, type Props } from './connection-editor'
 
-import { storageKey, keys, remember, api } from './connection-client'
+import { ModePicker, SecurityTools } from './security-tools'
+import { storageKey, keys, remember, api, initialize, backupKeys } from './connection-client'
 import { useConnectionTools } from './connection-webmcp'
 
 export function Connections(props: Props) {
@@ -45,6 +46,26 @@ export function Connections(props: Props) {
   const hasChanges = useRef<() => boolean>(null)
   function canLeaveEditor() {
     return !hasChanges.current?.() || window.confirm('Discard unsaved changes to this connection?')
+  }
+  const [hosted, setHosted] = useState(false)
+  useEffect(() => {
+    void initialize().catch(() => {})
+  }, [])
+  function backup(id?: string) {
+    try {
+      const saved = backupKeys(id)
+      downloadBackup(saved)
+      const legacy = JSON.parse(localStorage.getItem(storageKey) || '{}')
+      if (
+        Object.keys(saved).some((k) => legacy[k]) &&
+        confirm('Check that you saved the backup. Remove these old keys from browser storage?')
+      ) {
+        for (const k of Object.keys(saved)) if (legacy[k]) delete legacy[k]
+        localStorage.setItem(storageKey, JSON.stringify(legacy))
+      }
+    } catch (e) {
+      setMessage((e as Error).message)
+    }
   }
   const [open, show] = useState(false)
   const [tab, setTab] = useState('My connections')
@@ -65,6 +86,7 @@ export function Connections(props: Props) {
   const generation = useRef(0)
   const refresh = useCallback(async () => {
     const request = ++generation.current
+    await initialize().catch(() => {})
     const results = await Promise.allSettled(Object.keys(keys()).map((id) => api(id)))
     if (request !== generation.current) return
     setItems(results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])))
@@ -75,6 +97,7 @@ export function Connections(props: Props) {
     blocked: open || busy,
     open(view) {
       setTab(view.tab)
+      setHosted(false)
       setEdit(view.edit)
       setCopy(view.draft)
       setSuccess('')
@@ -101,10 +124,10 @@ export function Connections(props: Props) {
   }
   function copyLink(id: string) {
     void run(async () => {
-      const token = keys()[id]
+      const { code: token } = await api(id, 'pair', {})
       if (!token) throw Error('Import your recovery link first.')
-      await navigator.clipboard.writeText(location.origin + '/rss#connection=' + id + '.' + token)
-      setMessage('Recovery link copied. Anyone with it can manage this connection.')
+      await navigator.clipboard.writeText(location.origin + '/rss#pair=' + id + '.' + token)
+      setMessage('One-time pairing link copied. Valid for five minutes.')
     })
   }
   function restore(file: File) {
@@ -138,7 +161,7 @@ export function Connections(props: Props) {
       }
       const n = Object.keys(accepted).length
       if (n) {
-        localStorage.setItem(storageKey, JSON.stringify({ ...keys(), ...accepted }))
+        for (const [id, token] of Object.entries(accepted)) remember(id, token)
         setTab('My connections')
       }
       setMessage(
@@ -154,6 +177,11 @@ export function Connections(props: Props) {
       setStopLink(location.hash.slice('#unsubscribe='.length))
       history.replaceState(null, '', location.pathname + location.search)
       show(true)
+    } else if (location.hash.startsWith('#pair=')) {
+      setTab('Import')
+      setRecovery(location.hash)
+      history.replaceState(null, '', location.pathname + location.search)
+      show(true)
     } else if (location.hash.startsWith('#connection=')) {
       setTab('Import')
       setRecovery(location.hash.slice(12))
@@ -162,6 +190,7 @@ export function Connections(props: Props) {
     } else if (location.hash.startsWith('#recipe=')) {
       try {
         setCopy(decodeRecipe(location.hash.slice(8)))
+        setHosted(false)
         setEdit(null)
         setMessage('Shared recipe. Review the filters and supply your own destination.')
       } catch {
@@ -210,7 +239,7 @@ export function Connections(props: Props) {
         name === 'test'
           ? 'Test queued. Check delivery history below.'
           : name === 'rotate'
-            ? 'Key rotated. Save a new recovery link.'
+            ? 'Key rotated. Download a new recovery backup.'
             : 'Updated.'
       )
     })
@@ -325,7 +354,7 @@ export function Connections(props: Props) {
               <Success
                 item={completed}
                 copy={() => copyLink(completed.id)}
-                backup={() => downloadBackup(keys())}
+                backup={() => backup()}
                 done={() => {
                   setSuccess('')
                   setMessage('')
@@ -336,6 +365,12 @@ export function Connections(props: Props) {
                   expand(completed.id)
                   action(completed.id, 'test')
                 }}
+              />
+            ) : edit === null && !hosted ? (
+              <ModePicker
+                recipe={copy}
+                hosted={() => setHosted(true)}
+                cancel={() => setEdit(undefined)}
               />
             ) : edit !== undefined ? (
               <Editor
@@ -395,6 +430,7 @@ export function Connections(props: Props) {
                       onClick={() => {
                         setMessage('')
                         setCopy(undefined)
+                        setHosted(false)
                         setEdit(null)
                       }}
                     >
@@ -413,6 +449,7 @@ export function Connections(props: Props) {
                       choose={(recipe) => {
                         setCopy(recipe)
                         setMessage('')
+                        setHosted(false)
                         setEdit(null)
                       }}
                     />
@@ -743,6 +780,7 @@ export function Connections(props: Props) {
                                 type="button"
                                 onClick={() => {
                                   setCopy({ ...config, name: config.name + ' copy' })
+                                  setHosted(false)
                                   setEdit(null)
                                 }}
                               >
@@ -750,10 +788,7 @@ export function Connections(props: Props) {
                                 Duplicate
                               </button>
 
-                              <button
-                                type="button"
-                                onClick={() => downloadBackup({ [id]: keys()[id] })}
-                              >
+                              <button type="button" onClick={() => backup(id)}>
                                 Export connection
                               </button>
                               <button
@@ -761,10 +796,11 @@ export function Connections(props: Props) {
                                 onClick={() => {
                                   if (
                                     confirm(
-                                      'Remove this key from this browser? Deliveries continue. Save a recovery link first.'
+                                      'Remove this key from this browser? Deliveries continue. Save your backup first.'
                                     )
                                   )
                                     void run(async () => {
+                                      await api(id, 'forget', {})
                                       remember(id)
                                       setRecovery('')
                                       setProof('')
@@ -796,9 +832,14 @@ export function Connections(props: Props) {
                               <ChevronDown className="ml-auto motion-safe:transition" size={14} />
                             </summary>
                             <div className="mt-3 flex gap-2 flex-wrap">
+                              <SecurityTools
+                                id={id}
+                                recoverable={!config.feedOnly && config.provider !== 'Telegram'}
+                                run={run}
+                              />
                               <button type="button" onClick={() => copyLink(id)}>
                                 <Link2 size={14} />
-                                Copy recovery link
+                                Copy pairing link
                               </button>
                               <button
                                 type="button"
@@ -831,12 +872,12 @@ export function Connections(props: Props) {
                     })}
                     {items.length > 0 && (
                       <small>
-                        Keys stay in this browser. Save each recovery link before clearing browser
-                        data.
+                        Hosted · Save your recovery file before closing this tab. Pairing links
+                        expire after five minutes.
                       </small>
                     )}
                     {items.length > 0 && (
-                      <button type="button" onClick={() => downloadBackup(keys())}>
+                      <button type="button" onClick={() => backup()}>
                         <Download size={15} />
                         Download private recovery backup
                       </button>
@@ -854,6 +895,7 @@ export function Connections(props: Props) {
                       </summary>
                       <div className="grid gap-3 mt-3">
                         <label>
+                          Only previously enabled, private webhook receivers can recover access.
                           Original webhook URL
                           <input
                             type="password"
@@ -907,7 +949,7 @@ export function Connections(props: Props) {
                                   setEndpoint('')
                                   setRequested(false)
                                   setTab('My connections')
-                                  setMessage('Access restored. Save a new recovery link.')
+                                  setMessage('Access restored. Download a new recovery backup.')
                                 })
                               }
                             >
@@ -939,14 +981,34 @@ export function Connections(props: Props) {
                       <div className="grid gap-2 mt-3">
                         <input
                           type="password"
-                          placeholder="Recovery link or ID.key"
+                          placeholder="Pairing link or ID.key"
                           value={recovery}
                           onChange={(e) => setRecovery(e.target.value)}
+                        />
+                        <input
+                          type="password"
+                          placeholder="Lost passkey? Optional backup code"
+                          value={proof}
+                          onChange={(e) => setProof(e.target.value)}
                         />
                         <button
                           type="button"
                           onClick={() =>
                             run(async () => {
+                              if (recovery.includes('#pair=')) {
+                                const [id, code] = recovery
+                                  .trim()
+                                  .split('#pair=')
+                                  .at(-1)!
+                                  .split('.')
+                                if (!/^[a-f0-9-]{36}$/.test(id) || !/^[a-f0-9]{64}$/.test(code))
+                                  throw Error('Invalid pairing link')
+                                await api(id, 'pair-login', { code })
+                                remember(id, 'session')
+                                setRecovery('')
+                                setTab('My connections')
+                                return
+                              }
                               const [id, token] = recovery
                                 .trim()
                                 .split('#connection=')
@@ -954,8 +1016,18 @@ export function Connections(props: Props) {
                                 .split('.')
                               if (!/^[a-f0-9-]{36}$/.test(id) || !/^[a-f0-9]{64}$/.test(token))
                                 throw Error('Invalid recovery link')
-                              await api(id, '', undefined, 'GET', token)
-                              remember(id, token)
+                              const backup = proof.trim()
+                              if (backup && /^[a-f0-9]{64}$/.test(backup)) {
+                                const result = await api(id, 'backup-login', {
+                                  key: token,
+                                  code: backup
+                                })
+                                remember(id, result.token)
+                                setProof('')
+                              } else {
+                                await api(id, '', undefined, 'GET', token)
+                                remember(id, token)
+                              }
                               setRecovery('')
                               setTab('My connections')
                               setMessage('Connection imported.')

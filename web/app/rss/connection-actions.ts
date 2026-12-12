@@ -481,7 +481,7 @@ export function connectionTools(current: () => Drawer, lifetime: AbortSignal) {
             id,
             message:
               action === 'rotate'
-                ? 'Key rotated. Save a new recovery link.'
+                ? 'Key rotated. Download a new recovery backup.'
                 : 'Agent action completed: ' + action
           })
         return { action, accepted: true, queued: action === 'test' || action === 'retry' }

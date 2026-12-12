@@ -59,7 +59,9 @@ bun run dev
 
 Open [localhost:3000](http://localhost:3000). Stop the development server before running `bun run build` and `bun run start` for a production preview.
 
-Start all three production services with [compose.yaml](compose.yaml). RSS Connections is enabled by default.
+Use [Private Connections](docs/private-connections.md) to run delivery on your own device with optional end-to-end encrypted sync. Hosted runs continuously on CSBuddy and the delivery service can decrypt credentials.
+
+Start the production services with [compose.yaml](compose.yaml). RSS Connections is enabled by default.
 
 ```sh
 docker compose up -d --build
@@ -70,11 +72,11 @@ Route your reverse proxy to `app:3000`. Compose keeps all ports internal. For a 
 
 ```sh
 export NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3000
-docker compose up -d --build worker webhooks
+docker compose up -d --build worker webhooks connections-auth connections-delivery vault-sync
 docker compose run --build --rm -p 127.0.0.1:3000:3000 app
 ```
 
-Open [the local reader](http://127.0.0.1:3000/rss). After stopping the preview, run `docker compose down` to stop the background services and preserve both volumes. Unset `NEXT_PUBLIC_SITE_URL` before building for a different origin.
+Open [the local reader](http://127.0.0.1:3000/rss). After stopping the preview, run `docker compose down` to stop the background services and preserve all volumes. Unset `NEXT_PUBLIC_SITE_URL` before building for a different origin.
 
 See the [Coolify deployment steps](docs/maintenance.md#deployment) to publish on `csbuddy.dev`.
 

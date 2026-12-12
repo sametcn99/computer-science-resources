@@ -118,18 +118,18 @@ export function Success({
       <div className="rounded-xl bg-(--slate-1) p-4 grid gap-3 text-left">
         <strong className="flex gap-2 items-center">
           <ShieldCheck size={18} className="text-(--mint-11)" />
-          Save your recovery link
+          Save your recovery file
         </strong>
         <small>
-          Anyone with this private link can manage or delete this connection. Save it before
-          clearing your browser data.{' '}
+          Keep the backup private. Download it now. A one-time pairing link expires after five
+          minutes.{' '}
           {item.config.feedOnly || item.config.provider === 'Telegram'
             ? 'Webhook recovery is unavailable for this destination.'
             : ''}
         </small>
         <button type="button" className="primary" onClick={copy}>
           <Copy size={15} />
-          Copy recovery link
+          Copy pairing link
         </button>
         <button type="button" onClick={backup}>
           <Download size={15} />

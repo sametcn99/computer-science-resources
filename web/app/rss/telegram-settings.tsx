@@ -157,7 +157,9 @@ export function TelegramGuide() {
           </a>
         </div>
       </details>
-      <small>Save your private recovery link. Telegram chats never receive recovery codes.</small>
+      <small>
+        Store your recovery backup offline. Telegram chats never receive recovery codes.
+      </small>
     </div>
   )
 }

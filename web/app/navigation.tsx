@@ -47,6 +47,11 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
         return
       }
       rememberPosition()
+      // Crossing this boundary requires a new document and its own CSP.
+      if ((location.pathname === '/rss') !== (url.pathname === '/rss')) {
+        location.assign(href)
+        return
+      }
       if (url.pathname === '/') {
         setTarget(undefined)
         startTransition(() => router.push(href))

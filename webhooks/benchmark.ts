@@ -5,6 +5,8 @@ import { initial, sample } from '../shared/connections'
 
 const root = mkdtempSync(tmpdir() + '/csbuddy-load-')
 Bun.env.CSBUDDY_STORAGE = root
+delete Bun.env.CONFIG_KEY_FILE
+Bun.env.CSBUDDY_EPHEMERAL = '1'
 Bun.env.WEBHOOK_STORAGE = root + '/subscriptions'
 const { fixture } = await import('../worker/tests/rss-fixture')
 const rss = await fixture(root, Date.now())
@@ -17,7 +19,7 @@ try {
       for (let n = 0; n < size; n++) {
         const id = String(n)
         const config = { ...initial, topics: ['Topic ' + (n % 100)], include: 'SQLite' }
-        insert.run(id, encrypt(config))
+        insert.run(id, encrypt(id, config))
         activate(id, config)
       }
     })()
@@ -52,7 +54,10 @@ try {
     db.transaction(() => {
       const config = { ...initial, include: 'SQLite' }
       for (let n = 0; n < size; n++) {
-        db.run('UPDATE connections SET config=? WHERE id=?', [encrypt(config), String(n)])
+        db.run('UPDATE connections SET config=? WHERE id=?', [
+          encrypt(String(n), config),
+          String(n)
+        ])
         activate(String(n), config)
       }
     })()

@@ -29,12 +29,14 @@ try {
   )
   // Intercept the entire management API. No test can contact a real destination.
   await page.route('**/api/v1/rss/connections**', async (route) => {
+    if (route.request().url().endsWith('/session'))
+      return route.fulfill({ json: { csrf: 'test', ids: [] } })
     requests++
     const request = route.request()
     const path = new URL(request.url()).pathname
     const auth = request.headers().authorization
     if (
-      auth !== 'Bearer ' + (writes.includes('rotate') ? replacement : token) ||
+      auth !== (requests === 1 ? 'Bearer ' + token : undefined) ||
       !path.startsWith('/api/v1/rss/connections/' + id)
     )
       errors.push('unexpected management request')
@@ -151,6 +153,7 @@ try {
   expect(
     (await invoke('draft_rss_connection', { name: 'My draft', feedOnly: true })).saved
   ).toBeFalse()
+  await page.getByRole('button', { name: 'Continue with Hosted' }).click()
   const name = page.getByPlaceholder('Engineering news')
   expect(await name.inputValue()).toBe('My draft')
   expect(requests).toBe(0)

@@ -52,7 +52,7 @@ jobs:
         run: bun run check:rss
 
       - name: Verify webhook deliveries, lifecycle and personal feeds
-        run: bun run check:connections
+        run: bun run check:connections && bun run check:security
 
       - name: Verify site previews and favicon files
         run: bun run check:previews
@@ -76,6 +76,18 @@ jobs:
       - name: Install Chromium for result-window regression tests
         run: bun --bun x playwright install --with-deps chromium --only-shell
 
+      - name: Compile and exercise the standalone Private client
+        run: bun run build:connections && bun run check:private
+
+      - name: Verify Hosted enrollment, pairing controls and browser tools
+        run: |
+          CONNECTIONS_FIXTURE=1 bun webhooks/dev.ts >"$RUNNER_TEMP/connections.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3010/rss
+          bun run check:connections:ui
+          bun run check:connections:webmcp
+
       - name: Verify routes, pagination, result windows and agent access
         run: |
           export CSBUDDY_STORAGE="$RUNNER_TEMP/csbuddy-rss"
@@ -92,6 +104,34 @@ jobs:
           bun run check:api
           bun run check:ranking-runtime
           bun run check:seo
+
+  private-client:
+    name: Attested Private client
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [validate, compose]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile && bun run build:connections
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: .cache/private/csbuddy-connections
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: csbuddy-connections-linux-x64
+          path: .cache/private/csbuddy-connections
+          if-no-files-found: error
+          retention-days: 14
 
   compose:
     name: Production smoke

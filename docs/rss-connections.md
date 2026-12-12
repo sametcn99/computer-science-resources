@@ -1,19 +1,19 @@
 # RSS Connections
 
-Choose a personal feed to read matching articles in a feed reader, a webhook to send them to an app, or enable both on a verified webhook connection. CSBuddy checks feeds on the server, so deliveries continue after you close the browser. You can create several connections with different destinations, filters and schedules. Each has its own management key. You can use them without an account or OAuth.
+Choose **Hosted** to run personal feeds and webhook deliveries continuously on CSBuddy. The delivery service can decrypt your bot tokens. Choose **Private** to keep credentials on your own device and optionally sync encrypted settings. Follow the [Private setup guide](https://github.com/sametcn99/computer-science-resources/blob/main/docs/private-connections.md). The rest of this guide covers Hosted.
 
 [Personal feeds](#personal-feeds) · [Recipes](#automation-recipes) · [Webhook setup](#create-a-connection) · [Filters](#choose-articles) · [Schedules](#schedule-deliveries) · [Templates](#customize-the-payload) · [Manage connections](#manage-existing-connections) · [History](#check-delivery-history) · [Lifecycle](#connection-lifecycle) · [Recovery](#recover-access) · [Unsubscribe](#stop-deliveries) · [How it works](#how-connections-works) · [Delivery queue](#inside-the-delivery-queue) · [Operations](#operating-the-service) · [API](#management-api) · [Local setup](#run-locally)
 
-Open **RSS → Connections**. A browser with saved management keys starts on **My connections**. A new browser starts on **Recipes**. Choose **Import** for backup files, management links and webhook recovery.
+Open **RSS → Connections**. Choose **New connection → Continue with Hosted** or **Continue with Private**. Choose **Import** for Hosted recovery files, pairing links and webhook recovery.
 
 When you have unsaved edits, clicking outside the Connections drawer, pressing Escape, closing it with × or choosing **Cancel** in the first step asks for confirmation. Dismiss the prompt to keep editing. Moving between steps keeps your changes.
 
 ## Personal feeds
 
-1. Open **RSS → Connections → New connection** and select **Personal feed**. Enter a name that you are comfortable sharing with readers.
+1. Open **RSS → Connections → New connection → Continue with Hosted** and select **Personal feed**. Enter a name that you are comfortable sharing with readers.
 2. Choose **Next**, set your filters and select **Create feed**. No destination URL or verification code is required.
-3. Save the private recovery link and choose **Done**. Choose **Copy URL** next to **RSS 2.0**, **Atom** or **JSON Feed**. Paste the URL into your reader’s subscription dialog. The reader controls polling. Server-side webhook schedules apply only to outgoing webhooks.
-4. Save **Access & recovery → Copy recovery link** separately. A feed-only connection has no webhook for lost-key recovery.
+3. Download the private recovery backup and choose **Done**. Choose **Copy URL** next to **RSS 2.0**, **Atom** or **JSON Feed**. Paste the URL into your reader’s subscription dialog. The reader controls polling. Server-side webhook schedules apply only to outgoing webhooks.
+4. Store the downloaded backup offline. A feed-only connection has no webhook for lost-key recovery.
 
 For an existing active webhook, select **More actions → Enable personal feed**. The links share the connection name and filters. Editing filters updates all three formats. **Disable links** removes the read URLs while keeping webhook deliveries active.
 
@@ -111,7 +111,7 @@ Use the n8n production URL and inspect the Webhook node output. In Make run the 
 3. For a channel, add the bot as an administrator with permission to post and enter the channel’s `@username` or numeric chat ID. For a group, add the bot and enter the group ID. For a private chat, start the bot first and use your numeric chat ID. Your bot’s incoming updates contain the ID in `message.chat.id` or `channel_post.chat.id`.
 4. For a forum topic, enter the positive numeric `message_thread_id` in **Forum topic ID**. Leave it blank for the main chat. Adjust filters and timing, then choose a message style under **Payload**.
 5. Create the connection and enter the six-digit code sent to the selected chat or topic. Changing the bot, chat ID or topic requires fresh verification.
-6. Save **Access & recovery → Copy recovery link** privately. Telegram messages can be public, so they contain no unsubscribe link and webhook recovery is disabled. Use the management link to pause or delete the connection.
+6. Download the recovery backup and keep it private. Telegram messages can be public, so they contain no unsubscribe link and webhook recovery is disabled. Use the management link to pause or delete the connection.
 
 #### Telegram messages
 
@@ -134,7 +134,7 @@ You need a webhook URL and access to the messages or request logs at that destin
 5. Under **Payload**, review the template and preview. Choose **Create connection**. CSBuddy sends a verification request to your destination.
 6. Find the six-digit code in the destination message or request body. Paste it into **Verification code** and choose **Verify** within 10 minutes. If the code expires, edit and save the pending connection to request another one.
 7. Choose **Test webhook** and check **History**. A successful request shows a 2xx status. The test uses a recent match when available and a sample article otherwise.
-8. Open **Access & recovery → Copy recovery link**. Keep this link private. It grants full control of the connection.
+8. Choose **Download backup** before leaving this tab. Keep this file private.
 
 ### Test before saving
 
@@ -144,7 +144,7 @@ CSBuddy sends one recent matching article or an example using the unsaved settin
 
 Choose **Create connection** or **Save changes** to keep the configuration. A verified draft for the same destination can be saved without a second challenge during its ten-minute window. After five incorrect attempts, expiration, a service restart or a destination change, use **Restart verification**. The standard save-first flow remains available.
 
-On activation, save your recovery link or download a private backup. **Done** returns to your cards. For a webhook, **Test webhook** queues another message using the saved configuration.
+On activation, download a private backup. **Done** returns to your cards. For a webhook, **Test webhook** queues another message using the saved configuration.
 
 ### Destination settings
 
@@ -279,25 +279,25 @@ Return to [RSS](/rss) in the same browser profile on the same CSBuddy site and o
 | Pause / Resume | Temporarily suspend delivery or resume a paused connection. See [deadlines](#connection-lifecycle) before a long pause. |
 | Test webhook | Send a test using the saved settings of an active webhook. |
 | History / Retry | Inspect recent attempts and resend a retained failed request on an active connection. [Delivery history](#check-delivery-history) explains which payload is sent. |
-| Access & recovery → Copy recovery link | Save full management access or transfer it to another trusted browser. |
-| Access & recovery → Rotate key | Replace the management key. Save the new link and update other devices. |
+| Access & recovery → Copy pairing link | Authorize another browser with a single-use link valid for five minutes. |
+| Access & recovery → Rotate key | Replace the management key. Download a fresh backup and authorize other devices again. |
 | Access & recovery → Delete | Confirm permanent removal for all devices, including queued work and history. |
 
 ### How the browser remembers connections
 
-CSBuddy uses capability-based access. Possession of a connection’s private key grants management access to that connection. Creation returns an ID and a random 256-bit key, represented here by placeholders.
+Hosted creation returns an ID and random 256-bit management key. Download the backup before closing this tab. A passkey adds a second factor.
 
 ```json
 { "id": "CONNECTION_ID", "token": "MANAGEMENT_KEY" }
 ```
 
-The browser stores a JSON map under `csbuddy.connections.v1` in localStorage. The service stores a SHA-256 hash of the bearer authorization value for comparison. The drawer refreshes every five seconds while open.
+The browser uses an HttpOnly, SameSite=Strict session cookie with a 30-minute idle limit and 12-hour lifetime. HTTPS deployments also use Secure and the __Host- prefix. A request token protects changes. New management keys stay in tab memory for export. Older localStorage keys can still be imported. Download and verify your backup before confirming removal of legacy keys.
 
 ```mermaid
 flowchart TD
-  A["Open Connections"] --> B["Read local IDs and management keys"]
-  B --> C["Request each connection with its bearer key"]
-  C --> D{"Does the stored hash match?"}
+  A["Open Connections"] --> B["Read session grants"]
+  B --> C["Request each connection through the auth gateway"]
+  C --> D{"Is access valid?"}
   D -->|Yes| E["Show settings and management actions"]
   D -->|No| F["Deny access to this connection"]
   F --> G["Import a current key or recover access"]
@@ -311,7 +311,7 @@ These examples assume an active, healthy webhook unless a state change is listed
 
 | What changed | Management access | Webhook delivery |
 | --- | --- | --- |
-| Closed the browser, restarted the computer or returned weeks later | Available if the browser kept the key | Continues on the server |
+| Closed the browser or returned weeks later | Import a backup if the session expired | Continues on the server |
 | Opened another browser or phone | [Import the key](#recover-access) on that device | Continues |
 | Cleared site data or ended a private browsing session | Restore access from a saved key or eligible webhook | Continues |
 | Paused the connection | Available until removal | Paused. Personal feed requests return HTTP 503. |
@@ -362,19 +362,19 @@ The drawer shows the reason and scheduled removal time in your browser’s local
 
 ## Recover access
 
-The browser keeps a management key for each connection. Anyone with the key can change the destination or delete the connection.
+Protect your backup as a password. Under **Access & recovery → Security & devices**, add a passkey, inspect recent activity, issue a 30-day read-only token or revoke other sessions and API tokens. Keep the one-time backup code separate. Losing the passkey requires both the management key and that code. Recovery rotates the key and removes the passkey. Save another backup and enroll again. Without a passkey, sensitive changes can require the original management key after five minutes.
 
 ### Transfer a connection to another device
 
-1. On the original device, choose **Access & recovery → Copy recovery link**. The link has the form `https://csbuddy.dev/rss#connection=CONNECTION_ID.MANAGEMENT_KEY`.
+1. Choose **Access & recovery → Copy pairing link** on the original device. It expires after five minutes and works once.
 2. Open the private link in the other browser. The drawer opens with **Import connection** filled in. Alternatively, open **Import → Import connection** and paste the full link or `ID.key` into that field.
-3. Choose **Import**. CSBuddy verifies the key before storing it in this browser. Both devices can now manage the same connection.
+3. Choose **Import**. Pairing grants a session. The original management key remains in your offline backup.
 
 Keep the link out of public channels. A personal feed URL grants reading access only and cannot replace this link.
 
 ### Restore a browser backup
 
-Choose **Download private recovery backup** to save `csbuddy-recovery.json`. This file contains private keys remembered by this browser. It cannot recreate deleted connections. Store it as securely as a password.
+Choose **Download private recovery backup** to save the keys available in this tab as plaintext JSON. A session alone cannot export a key. Use a previously saved backup or rotate the key while authorized. A backup cannot recreate deleted connections.
 
 ```json
 {
@@ -392,11 +392,13 @@ To restore only one entry, paste the actual `FIRST_ID.FIRST_KEY` into **Import c
 
 ### Recover with a webhook
 
+This option starts disabled, including after migration or a destination change. Enable it under **Security & devices** only for a private receiver. Anyone who knows the original URL and can read its messages could take control. Adding a passkey disables this option.
+
 1. Choose **Import → Recover with webhook**, enter the complete original webhook URL and choose **Send recovery code**.
 2. Each matching active or paused webhook receives a separate single-use code. Look for `webhook.recovery` in JSON workflows.
 3. Enter the code for the desired connection within 10 minutes and choose **Recover connection**.
 
-Telegram and standalone personal feeds require a saved management key, link or backup. CSBuddy never sends a recovery code to a potentially public Telegram chat. A bot token and chat ID cannot restore management access.
+Telegram and standalone personal feeds require a saved management key, link or backup. CSBuddy never sends a recovery code to a Telegram chat. A bot token and chat ID cannot restore management access.
 
 To revoke a shared key, choose **Access & recovery → Rotate key**. Both rotation and successful webhook recovery invalidate earlier links and backup entries for that connection. Save a fresh backup and import the new link on your other devices.
 
@@ -416,7 +418,7 @@ Choose **Ask AI** on the RSS page in a WebMCP browser. The [Connections tool gui
 
 A connection is a saved set of rules. Creating one adds a record to a shared service. It does not start another RSS crawler, allocate a process or keep a socket open to the destination. The browser can close as soon as setup is complete. The service makes a separate HTTP request for each verification, test or scheduled delivery.
 
-The default [Compose deployment](../compose.yaml) runs three services. The browser and feed reader both contact the public app. The destination only needs to accept incoming requests from the delivery service.
+The default [Compose deployment](../compose.yaml) separates authentication, matching, credential handling and Private sync. Only the app is public.
 
 ```mermaid
 flowchart TD
@@ -434,9 +436,12 @@ flowchart TD
 
 | Service | Responsibility | Persistent data |
 | --- | --- | --- |
-| `app` | Serves the drawer and proxies management requests and private feed reads to `WEBHOOK_SERVICE`. | Reads the shared catalog. The browser retains the management keys it has saved. |
+| `app` | Serves the drawer and proxies management, sync and feed requests. | Reads the shared catalog. |
 | `worker` | Fetches publisher feeds, builds the reader’s current article list and records discoveries. | Writes `/storage/csbuddy.sqlite`. |
-| `webhooks` | Verifies destinations, matches events, schedules work, delivers requests and serves personal feeds. | Reads the worker database and owns `/connections/connections.sqlite` and `/connections/key`. |
+| `webhooks` | Matches events, schedules work and serves personal feeds. | Encrypted configuration and queue. |
+| `connections-auth` | Sessions, passkeys, pairing, CSRF and scopes. | Encrypted grants and keyed token indexes. |
+| `connections-delivery` | Opens browser credential packets and sends requests. | Encrypted destination records. |
+| `vault-sync` | Checks signed Private requests and leases. | Opaque snapshots and public metadata. |
 
 The distinction between **publication** and **discovery** matters. A publisher might date a post Monday, but CSBuddy might first discover it Tuesday. The webhook sees a new event on Tuesday. A maximum-age filter still compares the article’s publication time with the time of evaluation. Editing the title of an already known URL does not by itself create another discovery.
 
@@ -531,13 +536,13 @@ The service uses SQLite in WAL mode. In Compose the writable directory is `/conn
 
 | Record | What the service keeps |
 | --- | --- |
-| Connection | SHA-256 digest of the bearer authorization value, encrypted configuration, state, activation cursor and lifecycle timestamps. |
+| Connection | Keyed index over the authorization digest, encrypted configuration, state, activation cursor and lifecycle timestamps. |
 | Personal feed | Separate read-token digest for lookup and an encrypted copy for authenticated retrieval. Rotating a feed token leaves management access intact. |
-| Waiting item | Connection ID, URL, insertion time and article JSON until the item is consumed. |
+| Waiting item | Connection ID, keyed URL index, insertion time and encrypted article until consumed. |
 | Delivery | Encrypted request data when available, delivery ID, status, attempt count, due time and most recent result. |
 | Draft verification | Temporary in-memory proof bound to the destination. After a restart, start verification again for an unsaved draft. |
 
-The [storage layer](../webhooks/store.ts) uses AES-256-GCM for encrypted fields. Article URLs, waiting article JSON and operational metadata remain readable in SQLite. Protect the whole volume. A database backup without its matching 32-byte key cannot restore encrypted settings or queued bodies. Follow the [backup and deployment instructions](maintenance.md#deployment) and redact private feed paths from access logs.
+The [storage layer](../security/box.ts) wraps separate record keys with each service's 32-byte key. AES-256-GCM authenticates the owner, record purpose and ID. Operational metadata remains visible. Keep key backups separate from SQLite backups. See [deployment and recovery](maintenance.md#deployment).
 
 ### Check the queue without sending a test
 
@@ -583,7 +588,8 @@ Use the base path `/api/v1/rss/connections` on your CSBuddy instance. Every requ
 | `POST /{id}/rotate-feed` | Enable or replace all three read URLs on an active connection. Retrieve `feedToken` from the authenticated GET. |
 | `POST /{id}/disable-feed` | Revoke feed URLs on a webhook connection. Delete a standalone feed to revoke it permanently. |
 | `POST /{id}/retry` | Send `{"delivery":"DELIVERY_ID"}` for a failed request. |
-| `POST /recover` | Send `{"url":"WEBHOOK_URL"}` and then the same object with a `code` field. This uses destination verification. |
+| `POST /{id}/webhook-recovery` | Send `{"enabled":true}` to opt in on eligible receivers. |
+| `POST /recover` | For opted-in receivers, send `{"url":"WEBHOOK_URL"}` and then the same object with a code. |
 | `POST /{id}/unsubscribe` | Send the stop token as `{"token":"STOP_TOKEN"}`. |
 | `DELETE /{id}` | Delete the connection and its records. |
 
@@ -598,10 +604,10 @@ bun run build:catalog
 bun run dev:connections
 ```
 
-Open [the local RSS reader](http://127.0.0.1:3010/rss), choose **Connections → New connection → Use local receiver** and finish the setup. Refresh [the local inbox](http://127.0.0.1:4319/inbox) after creation to see the verification code and again after **Test webhook** to see the delivered body. The inbox holds the last ten messages in memory. Only demo mode accepts this specific loopback destination.
+Open [the local RSS reader](http://127.0.0.1:3010/rss), choose **Connections → New connection → Continue with Hosted → Use local receiver** and finish the setup. Refresh [the local inbox](http://127.0.0.1:4319/inbox) after creation to see the verification code and again after **Test webhook** to see the delivered body. The inbox holds the last ten messages in memory. Only demo mode accepts this specific loopback destination.
 
 ### Docker Compose
 
-Run `docker compose up -d --build` from the repository root. The default [compose.yaml](../compose.yaml) starts `app`, `worker` and `webhooks` with Connections enabled. Set `NEXT_PUBLIC_SITE_URL` to your public reader origin before building so unsubscribe links open on your instance. Route the proxy to `app:3000` and keep `webhooks:4318` private. Use the [local Docker preview](../README.md#run-locally) if you have no proxy.
+Run `docker compose up -d --build` from the repository root. The default [compose.yaml](../compose.yaml) starts the public app, worker and internal services with Connections enabled. Set `NEXT_PUBLIC_SITE_URL` to your public reader origin before building so unsubscribe links open on your instance. Route the proxy to `app:3000` and keep `webhooks:4318` private. Use the [local Docker preview](../README.md#run-locally) if you have no proxy.
 
-The delivery service reads RSS data from `storage` and writes its database and encryption key to `connections`. Preserve both volumes on upgrades. See [deployment and recovery](maintenance.md#deployment) for migration and backup instructions. The local test inbox is exclusive to the Bun demo. Use `bun run check:connections` for offline delivery and lifecycle checks.
+Preserve all service volumes and protect key backups separately. See [deployment and recovery](maintenance.md#deployment) for migration details.

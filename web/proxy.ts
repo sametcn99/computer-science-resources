@@ -19,6 +19,30 @@ function prefersMarkdown(accept: string) {
 }
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
+  if (url.pathname === '/rss') {
+    const nonce = btoa(crypto.randomUUID())
+    const dev = process.env.NODE_ENV === 'development'
+    const policy = [
+      "default-src 'self'",
+      "base-uri 'none'",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
+      "frame-src 'none'",
+      "form-action 'self'",
+      "img-src 'self' data: blob: https://avatars.githubusercontent.com",
+      "style-src 'self' 'unsafe-inline'",
+      "script-src 'nonce-" + nonce + "' 'strict-dynamic'" + (dev ? " 'unsafe-eval'" : ''),
+      "script-src-attr 'none'",
+      "connect-src 'self'" + (dev ? ' ws: wss:' : '')
+    ].join('; ')
+    const headers = new Headers(request.headers)
+    headers.set('Content-Security-Policy', policy)
+    const response = NextResponse.next({ request: { headers } })
+    response.headers.set('Content-Security-Policy', policy)
+    response.headers.set('Referrer-Policy', 'no-referrer')
+    response.headers.set('Cache-Control', 'private, no-store')
+    return response
+  }
   const legacyArchive =
     url.pathname === '/' &&
     ['q', 'price', 'saved', 'sort', 'page'].some((key) => url.searchParams.has(key))
@@ -51,4 +75,4 @@ export function proxy(request: NextRequest) {
   }
   return NextResponse.redirect(url, 308)
 }
-export const config = { matcher: ['/', '/resources/:path*', '/resource/:slug'] }
+export const config = { matcher: ['/', '/rss', '/resources/:path*', '/resource/:slug'] }
