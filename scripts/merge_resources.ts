@@ -32,8 +32,8 @@ for (const [key, rows] of Object.entries(additions)) {
   if (matches.length !== 1 || !Array.isArray(rows))
     throw new Error('Expected a unique category/topic key and array for ' + key)
   if (!rows.length) continue
-  validateFile('topic', { name: key, resources: rows }, input + ' (' + key + ')')
   const topic = topics.get(matches[0])!
+  validateFile('topic', { name: key, resources: rows }, topic.path)
   const urls = new Set(topic.data.resources.map((r) => r.url.replace(/\/$/, '')))
   for (const row of rows as CatalogTopic['resources']) {
     const url = row.url.replace(/\/$/, '')

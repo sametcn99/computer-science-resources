@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 20,
+  "name": "Video Projects",
+  "searchTitle": "Project-Based Programming Video Courses",
+  "description": "Code along with video series that build browser apps, web services and creative coding projects from the first step.",
+  "resources": [
+    {
+      "name": "JavaScript 30",
+      "url": "https://javascript30.com/",
+      "description": "Build 30 vanilla JavaScript projects in 30 video tutorials.",
+      "summary": "JavaScript30 is a free 30-day challenge built around creating 30 small projects with vanilla JavaScript. Learners follow tutorials and build interactive browser features without relying on frameworks or build tools. It is aimed at people who know basic HTML and CSS and want practical experience writing everyday JavaScript.",
+      "price": "free"
+    },
+    {
+      "name": "The Coding Train",
+      "url": "https://thecodingtrain.com/",
+      "description": "Daniel Shiffman's coding challenges and project tutorials using p5.js and Processing.",
+      "summary": "The Coding Train offers beginner-friendly creative coding tutorials, challenges, and community projects, often using p5.js and Processing. Learners explore animation, visualization, simulations, and interactive sketches by following demonstrations and experimenting with code. It is suited to curious beginners and programmers who want a visual, playful introduction to coding.",
+      "price": "free"
+    },
+    {
+      "name": "CS50W Web Programming",
+      "url": "https://cs50.harvard.edu/web/",
+      "description": "Harvard's web programming course building real projects with Django and JavaScript.",
+      "summary": "CS50’s Web Programming course extends introductory computer science into web application design and implementation with Python, JavaScript, and SQL. Learners study concepts through lectures and build projects involving frameworks, APIs, databases, and user interfaces. It is designed for students with prior programming experience who want a rigorous university-style course.",
+      "price": "free"
+    },
+    {
+      "name": "Fireship",
+      "url": "https://fireship.io/",
+      "description": "High-intensity project tutorials and courses covering modern web and mobile frameworks.",
+      "summary": "Fireship publishes concise courses and tutorials covering modern JavaScript, web, and mobile development. Learners use fast-paced explanations and project examples to get oriented to frameworks and tools, then apply the ideas in their own code. It suits developers who want focused introductions, with depth varying by course.",
+      "price": "freemium"
+    },
+    {
+      "name": "Traversy Media",
+      "url": "https://www.traversymedia.com/",
+      "description": "Build web applications with Brad Traversy’s project-based video courses.",
+      "summary": "Traversy Media provides project-based web development courses and tutorials in technologies such as HTML, CSS, JavaScript, React, Node.js, and Python. Learners build complete examples while following instruction, gaining familiarity with practical application structure and tooling. It serves beginners and intermediate developers who prefer learning by making projects.",
+      "price": "paid"
+    }
+  ]
+}

@@ -16,6 +16,7 @@
 Keep this section if one or more prompts applies. Describe the checks and evidence in your own words.
 
 - Catalog addition or correction. Include the resource URL and affected topics. Explain how you verified the destination, summary, and pricing. For a move, include both URLs.
+- Language and video review. Confirm full English content. For a video topic, check English narration and multiple distinct lessons. Accept whole channels only for exclusively educational English uploads. Link just the educational playlist for mixed, news or entertainment channels. Reject individual videos.
 - Catalog removal. Include the resource, removal reason, and affected topics. Check other listings for the same URL and say which ones should remain.
 - Bug fix or user interface. Include the reproduction steps and expected behavior after the fix. Add screenshots for visible changes and note relevant keyboard and narrow-viewport checks.
 - Search or performance. Report before and after results using the same query or workload. Include the environment, data size, and metric.

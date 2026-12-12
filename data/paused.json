@@ -196,5 +196,225 @@
       "summary": "The former UC Berkeley Webcasts link now points to the university’s Course Capture service. It explains lecture recording and classroom media support for instructors and campus users. Students looking for public computer science lectures will need the relevant course’s own materials.",
       "price": "free"
     }
+  },
+  {
+    "topic": "practice-projects/build-projects",
+    "reason": "single video",
+    "entry": {
+      "name": "A Compiler From Scratch (Ruby)",
+      "url": "https://www.destroyallsoftware.com/screencasts/catalog/a-compiler-from-scratch",
+      "description": "Follow a practical tutorial for A Compiler From Scratch (Ruby).",
+      "summary": "Follow A Compiler From Scratch (Ruby) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Chinese",
+    "entry": {
+      "name": "Coursera – 用Python玩转数据 Data Processing Using Python",
+      "url": "https://www.coursera.org/learn/hipython",
+      "description": "Study 用Python玩转数据 Data Processing Using Python through the course materials published on Coursera.",
+      "summary": "Study 用Python玩转数据 Data Processing Using Python through the course materials published on Coursera. The syllabus lists 欢迎学习《用Python玩转数据》Welcome, What's included, Python基础Basics of Python. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in French",
+    "entry": {
+      "name": "Coursera – Programmation pour tous (mise en route de Python)",
+      "url": "https://www.coursera.org/learn/python-fr",
+      "description": "Study Programmation pour tous (mise en route de Python) through the course materials published on Coursera.",
+      "summary": "Study Programmation pour tous (mise en route de Python) through the course materials published on Coursera. The syllabus lists Chapitre 1 - Pourquoi programmer ?, What's included, Installer et utiliser Python. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Portuguese",
+    "entry": {
+      "name": "Coursera – Programação para todos (Conceitos básicos de Python)",
+      "url": "https://www.coursera.org/learn/python-pt",
+      "description": "Study Programação para todos (Conceitos básicos de Python) through the course materials published on Coursera.",
+      "summary": "Study Programação para todos (Conceitos básicos de Python) through the course materials published on Coursera. The syllabus lists Capítulo Um – Por que programamos?, What's included, Como instalar e usar o Python. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Russian",
+    "entry": {
+      "name": "Coursera – Программирование для всех (начало работы с Python)",
+      "url": "https://www.coursera.org/learn/python-ru",
+      "description": "Study Программирование для всех (начало работы с Python) through the course materials published on Coursera.",
+      "summary": "Study Программирование для всех (начало работы с Python) through the course materials published on Coursera. The syllabus lists What's included, Установка и использование Python, Jennifer J.. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Spanish",
+    "entry": {
+      "name": "Coursera – Estructuras de datos de Python",
+      "url": "https://www.coursera.org/learn/python-data-es",
+      "description": "Study Estructuras de datos de Python through the course materials published on Coursera.",
+      "summary": "Study Estructuras de datos de Python through the course materials published on Coursera. The syllabus lists Capítulo seis: Cadenas, What's included, Unidad: Instalación y uso de Python. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Portuguese",
+    "entry": {
+      "name": "Coursera – Estruturas de dados Python",
+      "url": "https://www.coursera.org/learn/python-data-pt",
+      "description": "Study Estruturas de dados Python through the course materials published on Coursera.",
+      "summary": "Study Estruturas de dados Python through the course materials published on Coursera. The syllabus lists Capítulo Seis: Strings, What's included, Unidade: Como instalar e usar o Python. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Spanish",
+    "entry": {
+      "name": "Coursera – Python: de cero a usuario",
+      "url": "https://www.coursera.org/learn/python-usuario",
+      "description": "Study Python: de cero a usuario through the course materials published on Coursera.",
+      "summary": "Study Python: de cero a usuario through the course materials published on Coursera. The syllabus lists Entorno de trabajo, What's included, Sintaxis básica y tipos de datos. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Spanish",
+    "entry": {
+      "name": "Coursera – Python: de explorador de datos a analista",
+      "url": "https://www.coursera.org/learn/python-analista",
+      "description": "Study Python: de explorador de datos a analista through the course materials published on Coursera.",
+      "summary": "Study Python: de explorador de datos a analista through the course materials published on Coursera. The syllabus lists Instalación y prácticas avanzadas, What's included, Exploratory Data Analysis avanzado. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Chinese",
+    "entry": {
+      "name": "Coursera – 機器學習技法 (Machine Learning Techniques)",
+      "url": "https://www.coursera.org/learn/machine-learning-techniques",
+      "description": "Study 機器學習技法 (Machine Learning Techniques) through the course materials published on Coursera.",
+      "summary": "Study 機器學習技法 (Machine Learning Techniques) through the course materials published on Coursera. The syllabus lists 第一講：Linear Support Vector Machine, What's included, 第二講：Dual Support Vector Machine. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Chinese",
+    "entry": {
+      "name": "Coursera – 算法设计与分析 Design and Analysis of Algorithms",
+      "url": "https://www.coursera.org/learn/algorithms",
+      "description": "Study 算法设计与分析 Design and Analysis of Algorithms through the course materials published on Coursera.",
+      "summary": "Study 算法设计与分析 Design and Analysis of Algorithms through the course materials published on Coursera. The syllabus lists What's included, Jennifer J., Chaitanya A.. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Russian",
+    "entry": {
+      "name": "Coursera – Алгоритмы, часть I",
+      "url": "https://www.coursera.org/learn/algorithms-part1-ru",
+      "description": "Study Алгоритмы, часть I through the course materials published on Coursera.",
+      "summary": "Study Алгоритмы, часть I through the course materials published on Coursera. The syllabus lists What's included, Jennifer J., Chaitanya A.. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Korean",
+    "entry": {
+      "name": "Coursera – AI 알고리즘 모델과 한계점",
+      "url": "https://www.coursera.org/learn/ai-algorithm-limitations-ko",
+      "description": "Study AI 알고리즘 모델과 한계점 through the course materials published on Coursera.",
+      "summary": "Study AI 알고리즘 모델과 한계점 through the course materials published on Coursera. The syllabus lists What's included, AI 및 모델 결과, AI 규칙: 학습 및 제약 조건. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Chinese",
+    "entry": {
+      "name": "Coursera – Data Structures and Algorithms (I)",
+      "url": "https://www.coursera.org/learn/data-structures-algorithms-1",
+      "description": "Study Data Structures and Algorithms (I) through the course materials published on Coursera.",
+      "summary": "Study Data Structures and Algorithms (I) through the course materials published on Coursera. The syllabus lists What's included, Data Structures and Algorithms (II), Data Structures and Algorithms (IV). Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Chinese",
+    "entry": {
+      "name": "Coursera – Data Structures and Algorithms (II)",
+      "url": "https://www.coursera.org/learn/data-structures-algorithms-2",
+      "description": "Study Data Structures and Algorithms (II) through the course materials published on Coursera.",
+      "summary": "Study Data Structures and Algorithms (II) through the course materials published on Coursera. The syllabus lists What's included, Data Structures and Algorithms, Advanced Data Structures and Algorithms. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Chinese",
+    "entry": {
+      "name": "Coursera – Data Structures and Algorithms (III)",
+      "url": "https://www.coursera.org/learn/data-structures-algorithms-3",
+      "description": "Study Data Structures and Algorithms (III) through the course materials published on Coursera.",
+      "summary": "Study Data Structures and Algorithms (III) through the course materials published on Coursera. The syllabus lists What's included, Data Structures and Algorithms (II), Data Structures and Algorithms (I). Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "Primary instruction in Chinese",
+    "entry": {
+      "name": "Coursera – Data Structures and Algorithms (IV)",
+      "url": "https://www.coursera.org/learn/data-structures-algorithms-4",
+      "description": "Study Data Structures and Algorithms (IV) through the course materials published on Coursera.",
+      "summary": "Study Data Structures and Algorithms (IV) through the course materials published on Coursera. The syllabus lists What's included, Data Structures and Algorithms, Advanced Data Structures and Algorithms. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "price": "freemium"
+    }
+  },
+  {
+    "topic": "interactive/algorithms",
+    "reason": "Primary instruction in Russian",
+    "entry": {
+      "name": "E-Maxx Algorithms",
+      "url": "http://e-maxx.ru/algo/",
+      "description": "Widely-referenced Russian tutorial site covering a huge range of competitive programming algorithms.",
+      "summary": "E-Maxx Algorithms is a Russian-language reference containing a wide range of algorithm and data structure articles, including mathematical methods and implementation-oriented topics. Learners can consult its catalog when studying competitive programming techniques, though the presentation uses Russian text and some mathematical notation. It is most accessible to Russian-reading programmers who want a substantial reference, and it has also informed translated resources such as CP-Algorithms.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "interactive/algorithms",
+    "reason": "Primary instruction in Chinese",
+    "entry": {
+      "name": "OI Wiki",
+      "url": "https://oi-wiki.org/",
+      "description": "Community-driven Chinese wiki covering competitive programming algorithms and data structures.",
+      "summary": "OI Wiki is a community-driven Chinese-language knowledge base for informatics olympiad and competitive programming topics. Its navigation spans programming languages, contest formats, algorithms, dynamic programming, strings, mathematics, data structures, graphs, geometry, and tools. Learners use the articles as a broad reference while studying or preparing for contests. It is particularly suitable for Chinese readers who want detailed coverage across the competitive programming curriculum.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "interactive/coding-exercises",
+    "reason": "Mixed language problem archive without a verified English-only collection",
+    "entry": {
+      "name": "OmegaUp",
+      "url": "https://omegaup.com/",
+      "description": "Community-based competitive programming training platform that hosts the Mexican Olympiad in Informatics.",
+      "summary": "omegaUp supports competitive programming learning through a Spanish language community, training problems, and contest activity. Students can solve judged exercises and use the platform’s materials to prepare for informatics competitions. Its community and language context make it especially relevant to Spanish speaking learners and educators organizing programming practice.",
+      "price": "free"
+    }
   }
 ]

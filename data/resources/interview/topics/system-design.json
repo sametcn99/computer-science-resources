@@ -46,13 +46,6 @@
       }
     },
     {
-      "name": "Learn System Design",
-      "url": "https://learnsystemdesign.com/",
-      "description": "Free system design learning resources.",
-      "summary": "Learn System Design presents an interactive learning platform with video lessons, quizzes, and AI-assisted guidance for system design topics. Learners can study complex concepts through visual explanations and check understanding with interactive activities. It is suited to developers who want a guided introduction to architecture and system design, particularly those preparing for interviews or seeking a more approachable alternative to reference texts.",
-      "price": "free"
-    },
-    {
       "name": "System Design Primer",
       "url": "https://github.com/donnemartin/system-design-primer",
       "description": "GitHub repository with comprehensive system design interview resources.",
@@ -143,13 +136,6 @@
       "url": "https://sre.google/sre-book/table-of-contents/",
       "description": "Google's free comprehensive book on site reliability engineering and distributed systems.",
       "summary": "The Google SRE Book is a free online guide to site reliability engineering, with chapters on service level objectives, monitoring, automation, release engineering, alerting, and on-call practice. Learners study principles and operational methods used to run reliable services. It is intended for software and operations engineers, SREs, and technical leaders seeking a comprehensive grounding in production reliability and service management.",
-      "price": "free"
-    },
-    {
-      "name": "Gaurav Sen System Design",
-      "url": "https://www.youtube.com/playlist?list=PLMCXHnjXnTnvo6alSjVkgxV-VH6EPyvoX",
-      "description": "YouTube series on system design concepts explained for technical interviews.",
-      "summary": "This YouTube playlist collects system design videos by Gaurav Sen, explaining architecture concepts and interview-style design problems. Learners can follow visual walkthroughs to understand how large services are decomposed and how design choices are discussed. It suits software engineers preparing for system design interviews and viewers who prefer video lessons, while a playlist is best used alongside hands-on design practice and deeper references.",
       "price": "free"
     },
     {

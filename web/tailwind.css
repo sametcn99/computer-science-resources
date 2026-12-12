@@ -25,6 +25,7 @@
 }
 
 @theme {
+  --spacing-mobile-dialog: min(70dvh, 40rem);
   --animate-tour-in: tour-in 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-tour-packet: tour-packet 700ms ease-in-out both;
   @keyframes tour-in {

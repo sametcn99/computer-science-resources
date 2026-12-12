@@ -247,7 +247,7 @@ export function Connections(props: Props) {
         <Dialog.Content
           className="fixed inset-y-0 right-0 z-21 w-full max-w-[540px] flex flex-col bg-(--slate-2) text-(--slate-12) text-[13px] shadow-2xl [border-left:1px_solid_var(--slate-6)]
           [--panel-offset-x:100%] motion-safe:data-[state=open]:animate-panel-enter motion-safe:data-[state=closed]:animate-panel-exit
-          max-620:top-auto max-620:h-[92dvh] max-620:max-w-none max-620:rounded-t-2xl max-620:[--panel-offset-x:0] max-620:[--panel-offset-y:100%]
+          max-620:top-auto max-620:h-mobile-dialog max-620:max-w-none max-620:rounded-t-2xl max-620:[--panel-offset-x:0] max-620:[--panel-offset-y:100%]
           [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center [&_button]:gap-1.5 [&_button]:min-h-9 [&_button]:rounded-lg [&_button]:px-3 [&_button]:py-2 [&_button]:bg-(--slate-3) [&_button]:font-medium [&_button]:[border:1px_solid_var(--slate-6)]
           [&_button:hover]:bg-(--slate-5) [&_button:disabled]:opacity-45 [&_button:disabled]:cursor-not-allowed [&_button:enabled:active]:scale-[.97] motion-safe:[&_button]:transition [&_button_svg]:shrink-0
           [&_button[aria-pressed=true]]:bg-(--mint-3) [&_button[aria-pressed=true]]:border-(--mint-8) [&_button[aria-pressed=true]]:text-(--mint-12)

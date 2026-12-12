@@ -24,7 +24,7 @@ const agentCardClasses = `[&_h2_svg]:text-(--violet-11) [--panel-offset-y:-8px] 
     [&_textarea]:w-full [&_textarea]:mt-[8px] [&_textarea]:p-[6px] [&_textarea]:[border:1px_solid_var(--slate-7)]
     [&_textarea]:rounded-[6px] [&_textarea]:[background:var(--slate-1)] [&_textarea]:text-inherit [&_textarea]:[font:inherit]
     [&_textarea]:resize-y max-950:[--panel-offset-y:100%] max-950:[--panel-start-opacity:1] max-950:fixed
-    max-950:inset-[auto_0_0] max-950:w-auto max-950:max-h-[calc(100dvh-48px)]
+    max-950:inset-[auto_0_0] max-950:w-auto max-950:max-h-mobile-dialog
     max-950:pb-[calc(16px+env(safe-area-inset-bottom,0px))] max-950:rounded-[17px_17px_0_0]
     motion-safe:[&[data-state=open]]:animate-panel-enter motion-safe:[&[data-state=closed]]:animate-panel-exit
     [.agent-card-rss&]:z-25 min-[951px]:[.agent-card-rss&]:fixed min-[951px]:[.agent-card-rss&]:inset-[50%_auto_auto_50%]

@@ -9,6 +9,12 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 3. Next.js prerenders collections at build time and generates cached resource pages on first request. The short description feeds cards and search. Detail metadata uses complete sentences from the summary when they fit, with the short description as a fallback. The longer summary appears in the detail body, its `LearningResource` structured data and [Markdown](agent-access.md). Search results omit the longer summaries.
 4. Collection pages send the visible page and its total count. SQLite FTS5 handles resource search, price filters and sorting. Infinite scrolling requests visible pages and retains the initial and visible pages, evicting other pages when the cache exceeds 12. Detail pages show five search suggestions at most and load similar resources six at a time. Radix UI supplies controls and the dark palette. Zustand persists saved URLs and the chosen view in local storage.
 
+### Reviewing video resources
+
+Use the [contribution rules](../CONTRIBUTING.md#video-courses-playlists-and-channels) for every submission, including bulk imports. The complete learning material must be in English. Review the lesson list, spoken language and actual channel uploads. A course needs multiple videos. A channel must publish English educational content exclusively. For a mixed channel, evaluate its educational playlist independently.
+
+Place video material in a topic whose filename begins with `video-` under the relevant category. For instance, `courses/video-courses` and `university/video-lectures` are separate import targets. Validation checks recognizable video URLs and topic placement offline. Only editorial review can confirm the number of lessons, teaching language and channel scope.
+
 ### Routes and SEO
 
 | Example | Source |

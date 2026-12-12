@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 40,
+  "name": "DevOps Videos",
+  "searchTitle": "DevOps and Cloud Video Training",
+  "description": "Follow video courses on cloud infrastructure, Linux and Kubernetes alongside certification exercises and hands-on labs.",
+  "resources": [
+    {
+      "name": "Whizlabs",
+      "url": "https://www.whizlabs.com/",
+      "description": "Cloud certification prep with practice tests and hands-on labs.",
+      "summary": "Whizlabs combines certification practice tests, video courses, hands-on labs, and cloud sandboxes for AWS, Azure, Google Cloud, DevOps, and security. A candidate can review an exam objective, test recall, then practice a related configuration. It suits learners who want varied preparation formats for technical certifications.",
+      "price": "paid"
+    },
+    {
+      "name": "KodeKloud",
+      "url": "https://kodekloud.com/",
+      "description": "Hands-on Kubernetes and DevOps courses with lab environments.",
+      "summary": "KodeKloud pairs guided video courses with interactive labs across DevOps, Kubernetes, cloud, and related technologies. Learners watch a concept, then apply it in a temporary environment instead of relying on passive study alone. The course catalog serves students and working engineers preparing for technical roles or certifications.",
+      "price": "freemium"
+    }
+  ]
+}

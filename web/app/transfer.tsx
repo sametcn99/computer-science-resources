@@ -89,7 +89,7 @@ export function Transfer() {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-30 bg-black/65 motion-safe:animate-overlay-enter" />
         <Dialog.Content
-          className="fixed z-31 inset-0 m-auto h-fit max-h-[calc(100dvh-32px)] w-[min(460px,calc(100vw-24px))]
+          className="fixed z-31 inset-0 m-auto h-fit max-h-[calc(100dvh-32px)] max-700:max-h-mobile-dialog w-[min(460px,calc(100vw-24px))]
           overflow-y-auto overscroll-contain rounded-2xl border border-solid border-(--slate-6) bg-(--slate-2)
           text-(--slate-12) shadow-2xl motion-safe:animate-panel-enter [--panel-offset-y:8px] [--panel-start-opacity:0]"
         >

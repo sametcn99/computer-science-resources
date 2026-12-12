@@ -62,7 +62,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
           grid-rows-[auto_minmax(0,1fr)_auto] [border-left:1px_solid_var(--slate-6)] [background:var(--slate-2)]
           [&_legend]:m-[0_0_8px] [&_legend]:text-[14px] [&_legend]:font-[650] [&_h3]:m-[0_0_8px] [&_h3]:text-[14px]
           [&_h3]:font-[650] max-700:[--panel-offset-x:0] max-700:[--panel-offset-y:100%] max-700:inset-[auto_0_0]
-          max-700:w-full max-700:max-h-[88dvh] max-700:[border:1px_solid_var(--slate-6)]
+          max-700:w-full max-700:max-h-mobile-dialog max-700:[border:1px_solid_var(--slate-6)]
           max-700:rounded-[14px_14px_0_0]"
         aria-describedby={undefined}
       >

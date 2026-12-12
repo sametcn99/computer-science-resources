@@ -1,0 +1,345 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 20,
+  "name": "Video Lectures",
+  "searchTitle": "University Computer Science Video Lectures",
+  "description": "Watch recorded university lecture series in computer science, mathematics and AI. Follow along with the accompanying notes and assignments.",
+  "resources": [
+    {
+      "name": "Harvard CS50",
+      "url": "https://cs50.harvard.edu/x/",
+      "description": "Free Introduction to Computer Science from Harvard.",
+      "summary": "CS50x is Harvard’s free introduction to computer science, combining lectures with problem sets and projects that ask students to write code and solve problems. Learners encounter foundational computing ideas through practical assignments rather than lecture alone. The course is designed to welcome beginners, while its workload gives motivated students a rigorous first experience in programming.",
+      "price": "free"
+    },
+    {
+      "name": "NPTEL",
+      "url": "https://nptel.ac.in/",
+      "description": "Free engineering and science courses from Indian institutes.",
+      "summary": "NPTEL brings online engineering and science courses from India’s IITs and IISc to learners worldwide. Students can watch lectures, use course materials, and optionally sit a proctored exam for certification. Computer science learners can find structured university-level instruction across technical subjects, while studying without the constraints of campus enrollment.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard CS50 on edX",
+      "url": "https://cs50.ly/",
+      "description": "Explore Harvard’s CS50 series of lecture-based courses and programming projects on edX.",
+      "summary": "The CS50 link leads to edX’s Harvard course catalog, where learners can find CS50 classes that combine video lectures, coding problem sets, and projects. Students can explore introductory computer science and related topics through online study, with optional certificates on some courses. It offers a path for beginners and continuing learners who want university-developed instruction.",
+      "price": "free"
+    },
+    {
+      "name": "MIT Missing Semester",
+      "url": "https://missing.csail.mit.edu/",
+      "description": "MIT course covering shell tools, version control, and dev productivity skills often skipped.",
+      "summary": "MIT’s Missing Semester fills gaps in practical computing skills with lessons on the command line, text editors, version control, and automation. Learners watch lectures and complete exercises that make everyday development tools less mysterious. It is valuable for computer science students and working programmers who want to spend less time fighting their tooling and more time building.",
+      "price": "free"
+    },
+    {
+      "name": "CMU 15-445 Database Systems",
+      "url": "https://15445.courses.cs.cmu.edu/",
+      "description": "Carnegie Mellon's database internals course with BusTub project labs and video lectures.",
+      "summary": "CMU’s 15-445/645 database course teaches how database systems are designed and implemented, with lectures and BusTub programming projects. Students explore data models and internal components, then build and debug a database engine to see the concepts in action. It suits programmers ready for a rigorous, project-intensive course on database internals.",
+      "price": "free"
+    },
+    {
+      "name": "Harvard Stat 110 Probability",
+      "url": "https://stat110.hsites.harvard.edu/",
+      "description": "Free Harvard probability course with video lectures by Joe Blitzstein.",
+      "summary": "Harvard Stat 110 develops probability through lectures and problems on counting, conditioning, random variables and distributions. Joe Blitzstein uses examples to connect formal rules to intuition, including how new evidence changes a probability. The material provides mathematical foundations for statistics, machine learning and randomized algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "Skiena Algorithms Lectures",
+      "url": "https://www3.cs.stonybrook.edu/~skiena/373/videos/",
+      "description": "Free video lectures for Steven Skiena's algorithm design course at Stony Brook.",
+      "summary": "Steven Skiena’s Algorithms course materials include video lectures and resources on mathematical analysis of algorithms, searching, sorting, matrix multiplication, Fourier transforms, graph algorithms, complexity, and NP-completeness. Learners can follow the lecture sequence and connect analysis with implementation and comparison. It is aimed at students with programming and mathematics foundations who want a university-level algorithms course.",
+      "price": "free"
+    },
+    {
+      "name": "Yale Open Courses",
+      "url": "https://oyc.yale.edu/",
+      "description": "Free recorded lectures and materials from select Yale College courses across disciplines.",
+      "summary": "Open Yale Courses offers recorded lectures and course materials from selected Yale College classes across disciplines. Learners can watch lecture series and use accompanying readings or materials for independent study. It is useful for people seeking university-level teaching without enrollment, though computer science coverage is only part of a broader catalog and each course’s included resources vary.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OCW Mathematics for CS",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+      "description": "Free MIT discrete math course with full video lectures and problem sets.",
+      "summary": "MIT OpenCourseWare’s Mathematics for Computer Science course introduces discrete mathematics with emphasis on definitions, proofs, and methods used in computing. Materials include readings, video lectures, recitations, assignments, and exams. Learners study topics such as logic, proofs, counting, and probability to strengthen foundations for algorithms and theoretical computer science. It suits undergraduate students comfortable with mathematical reasoning.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OCW Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/",
+      "description": "Free MIT linear algebra course taught by Gilbert Strang with complete video lectures.",
+      "summary": "MIT OpenCourseWare’s Linear Algebra course, taught by Gilbert Strang, covers matrix theory and linear algebra through lectures, readings, problem sets, and recitations. Learners study elimination, vector spaces, subspaces, eigenvalues, and applications while building geometric and computational intuition. It is valuable for students in computer science, data science, engineering, and related fields who need a strong foundation in linear algebra.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.041SC Probabilistic Systems Analysis",
+      "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+      "description": "Probability models, random variables, stochastic processes, quizzes, and exams.",
+      "summary": "Use probability models to describe uncertain events and update predictions as new information arrives. MIT’s course pairs lectures with worked problems and practice sets on random variables, inference and stochastic processes. A working knowledge of calculus is helpful.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.172 Performance Engineering",
+      "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/",
+      "description": "Software optimization, performance measurement, algorithms, and engineering projects.",
+      "summary": "Time a program, identify what limits its speed and compare the results after changing its implementation. The course connects memory locality, parallelism and low-level optimization to measured performance. Its programming assignments assume familiarity with systems code.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.034 Artificial Intelligence",
+      "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/",
+      "description": "AI fundamentals through lectures, demonstrations, assignments, and exams.",
+      "summary": "Explore how a program can search for a solution, propagate constraints or learn from examples. MIT’s lectures, demonstrations and programming assignments connect each approach to a problem it can solve. Practice exams include solutions for independent review.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.046J Design and Analysis of Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+      "description": "Algorithm design with lectures, recitations, problem sets, and exams.",
+      "summary": "Work through design problems that call for dynamic programming, greedy choices, graph algorithms or more advanced techniques. The problem sets ask you to justify why your approach works and bound the time it takes. Prior experience with introductory algorithms and proofs is useful.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS224N Natural Language Processing with Deep Learning",
+      "url": "https://web.stanford.edu/class/cs224n/",
+      "description": "Deep learning methods for language with assignments, projects, and lecture videos.",
+      "summary": "CS224N introduces natural language processing through modern neural methods, including word representations, sequence models, attention, and language models. The coursework combines programming assignments and a final project, suited to students comfortable with Python, linear algebra, and machine learning foundations.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS193P Developing Applications for iOS",
+      "url": "https://cs193p.stanford.edu/",
+      "description": "SwiftUI app development through lectures, demos, and supporting assignments.",
+      "summary": "Follow SwiftUI demonstrations to build an interactive iOS app and connect its views to changing state. The recorded lectures and accompanying exercises introduce Swift along the way, so programmers coming from another language can follow the design decisions.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford CS224U Natural Language Understanding",
+      "url": "https://web.stanford.edu/class/cs224u/",
+      "description": "Natural language understanding with Python notebooks, slides, and projects.",
+      "summary": "CS224U studies how systems represent and interpret language, using methods such as classification, semantic representations, and neural models. Slides, videos, and Python notebooks support practical projects, making the course useful for students who know basic machine learning and want hands-on NLP experience.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Programming Methodology",
+      "url": "https://see.stanford.edu/Course/CS106A",
+      "description": "Stanford course materials for Programming Methodology.",
+      "summary": "Stanford – Programming Methodology provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Programming Abstractions",
+      "url": "https://see.stanford.edu/Course/CS106B",
+      "description": "Stanford course materials for Programming Abstractions.",
+      "summary": "Stanford – Programming Abstractions provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Programming Paradigms",
+      "url": "https://see.stanford.edu/Course/CS107",
+      "description": "Stanford course materials for Programming Paradigms.",
+      "summary": "Stanford – Programming Paradigms provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – The Society of Mind",
+      "url": "https://ocw.mit.edu/courses/6-868j-the-society-of-mind-fall-2011/",
+      "description": "MIT course materials for The Society of Mind.",
+      "summary": "MIT – The Society of Mind provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "price": "free"
+    },
+    {
+      "name": "Stanford – Introduction to Robotics",
+      "url": "https://see.stanford.edu/Course/CS223A",
+      "description": "Stanford course materials for Introduction to Robotics.",
+      "summary": "Stanford – Introduction to Robotics covers control and robotic decision-making. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Computer Science and Programming in Python",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Computer Science and Programming in Python.",
+      "summary": "MIT OpenCourseWare – Introduction to Computer Science and Programming in Python provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Computational Thinking and Data Science",
+      "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Computational Thinking and Data Science.",
+      "summary": "MIT OpenCourseWare – Introduction to Computational Thinking and Data Science provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Computer Systems Security",
+      "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/",
+      "description": "MIT OpenCourseWare course materials for Computer Systems Security.",
+      "summary": "MIT OpenCourseWare – Computer Systems Security covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Matrix Methods in Data Analysis, Signal Processing, and Machine Learning",
+      "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/",
+      "description": "Open course materials from MIT OpenCourseWare on Matrix Methods in Data Analysis, Signal Processing, and Machine Learning.",
+      "summary": "MIT OpenCourseWare – Matrix Methods in Data Analysis, Signal Processing, and Machine Learning provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "price": "free"
+    },
+    {
+      "name": "MIT's Introduction to Algorithms (SMA 5503) (Fall 2005)",
+      "url": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/",
+      "description": "Structured lessons and practice for MIT's Introduction to Algorithms (SMA 5503) (Fall 2005).",
+      "summary": "MIT's Introduction to Algorithms (SMA 5503) (Fall 2005) provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "price": "free"
+    },
+    {
+      "name": "Exploring Fairness in Machine Learning for International Development",
+      "url": "https://ocw.mit.edu/courses/res-ec-001-exploring-fairness-in-machine-learning-for-international-development-spring-2020/",
+      "description": "Structured lessons and practice for Exploring Fairness in Machine Learning for International Development.",
+      "summary": "Exploring Fairness in Machine Learning for International Development is a self-paced resource for Deep Learning study. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "price": "free"
+    },
+    {
+      "name": "Statistics for Applications",
+      "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/",
+      "description": "Structured lessons and practice for Statistics for Applications.",
+      "summary": "Statistics for Applications provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 18.S997 Introduction to MATLAB Programming",
+      "url": "https://ocw.mit.edu/courses/18-s997-introduction-to-matlab-programming-fall-2011/",
+      "description": "Structured lessons and practice for MIT 18.S997 Introduction to MATLAB Programming.",
+      "summary": "MIT 18.S997 Introduction to MATLAB Programming provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "price": "free"
+    },
+    {
+      "name": "Theory of Computation",
+      "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+      "description": "Structured lessons and practice for Theory of Computation.",
+      "summary": "Theory of Computation provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "price": "free"
+    },
+    {
+      "name": "MIT 6.004 Computation Structures",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "description": "Digital logic, instruction sets, processors, and computer architecture worksheets.",
+      "summary": "Start with logic gates and finite-state machines, then put these pieces together to build a processor. The exercises connect circuit behavior to the instructions a program executes. The labs give students a way to check their designs as they move between levels of abstraction.",
+      "price": "free"
+    },
+    {
+      "name": "MIT – Structure and Interpretation of Computer Programs",
+      "url": "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/",
+      "description": "MIT course materials for Structure and Interpretation of Computer Programs.",
+      "summary": "MIT – Structure and Interpretation of Computer Programs provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Signals and Systems",
+      "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/",
+      "description": "MIT OpenCourseWare course materials for Signals and Systems.",
+      "summary": "MIT OpenCourseWare – Signals and Systems covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to Electrical Engineering and Computer Science I",
+      "url": "https://ocw.mit.edu/courses/6-01sc-introduction-to-electrical-engineering-and-computer-science-i-spring-2011/",
+      "description": "MIT OpenCourseWare course materials for Introduction to Electrical Engineering and Computer Science I.",
+      "summary": "MIT OpenCourseWare – Introduction to Electrical Engineering and Computer Science I provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to EECS II: Digital Communication Systems",
+      "url": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/",
+      "description": "MIT OpenCourseWare course materials for Introduction to EECS II: Digital Communication Systems.",
+      "summary": "MIT OpenCourseWare – Introduction to EECS II: Digital Communication Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Robotic Manipulation",
+      "url": "https://ocw.mit.edu/courses/6-4210-robotic-manipulation-fall-2022/",
+      "description": "MIT OpenCourseWare course materials for Robotic Manipulation.",
+      "summary": "MIT OpenCourseWare – Robotic Manipulation covers control and robotic decision-making. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Principles of Digital Communication II",
+      "url": "https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/",
+      "description": "MIT OpenCourseWare course materials for Principles of Digital Communication II.",
+      "summary": "MIT OpenCourseWare – Principles of Digital Communication II provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Advances in Computer Vision",
+      "url": "https://ocw.mit.edu/courses/6-8300-advances-in-computer-vision-spring-2025/",
+      "description": "MIT OpenCourseWare course materials for Advances in Computer Vision.",
+      "summary": "MIT OpenCourseWare – Advances in Computer Vision covers image representations. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Geometric Folding Algorithms: Linkages, Origami, Polyhedra",
+      "url": "https://ocw.mit.edu/courses/6-849-geometric-folding-algorithms-linkages-origami-polyhedra-fall-2012/",
+      "description": "MIT OpenCourseWare course materials for Geometric Folding Algorithms: Linkages, Origami, Polyhedra.",
+      "summary": "MIT OpenCourseWare – Geometric Folding Algorithms: Linkages, Origami, Polyhedra covers algorithm design. Use the published assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Advanced Data Structures",
+      "url": "https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/",
+      "description": "MIT OpenCourseWare course materials for Advanced Data Structures.",
+      "summary": "MIT OpenCourseWare – Advanced Data Structures provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Algorithmic Lower Bounds: Fun with Hardness Proofs",
+      "url": "https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/",
+      "description": "MIT OpenCourseWare course materials for Algorithmic Lower Bounds: Fun with Hardness Proofs.",
+      "summary": "MIT OpenCourseWare – Algorithmic Lower Bounds: Fun with Hardness Proofs covers algorithm design and time complexity. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "price": "free"
+    },
+    {
+      "name": "MIT — Signals and Systems",
+      "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/",
+      "description": "Study Signals and Systems with the published assignment and lecture materials.",
+      "summary": "Study Signals and Systems with the published assignment and lecture materials. Use the public syllabus to plan your study, then work through the posted assignment and lecture and lecture note materials in the order shown.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Cognitive Robotics",
+      "url": "https://ocw.mit.edu/courses/16-412j-cognitive-robotics-spring-2016/",
+      "description": "Open course materials from MIT OpenCourseWare on Cognitive Robotics.",
+      "summary": "MIT OpenCourseWare – Cognitive Robotics provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Introduction to CS and Programming using Python",
+      "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/",
+      "description": "Open course materials from MIT OpenCourseWare on Introduction to CS and Programming using Python.",
+      "summary": "MIT OpenCourseWare – Introduction to CS and Programming using Python provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Mathematics for Computer Science",
+      "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/",
+      "description": "Open course materials from MIT OpenCourseWare on Mathematics for Computer Science.",
+      "summary": "MIT OpenCourseWare – Mathematics for Computer Science provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Deep Learning",
+      "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/",
+      "description": "Open course materials from MIT OpenCourseWare on Deep Learning.",
+      "summary": "MIT OpenCourseWare – Deep Learning provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "price": "free"
+    },
+    {
+      "name": "MIT OpenCourseWare – Hands-On Deep Learning",
+      "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/",
+      "description": "Open course materials from MIT OpenCourseWare on Hands-On Deep Learning.",
+      "summary": "MIT OpenCourseWare – Hands-On Deep Learning provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "price": "free"
+    }
+  ]
+}

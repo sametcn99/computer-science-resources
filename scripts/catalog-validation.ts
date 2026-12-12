@@ -1,3 +1,4 @@
+import { basename } from 'node:path'
 import Ajv from 'ajv'
 import categorySchema from '../data/schemas/category.json'
 import topicSchema from '../data/schemas/topic.json'
@@ -14,10 +15,49 @@ const ajv = new Ajv({
   }
 })
 const validators = { category: ajv.compile(categorySchema), topic: ajv.compile(topicSchema) }
+// Offline checks can identify player links and topic placement. Reviewers
+// verify English instruction, lesson count and the channel's full content.
+function checkVideoLink(value: string, topic: string) {
+  const url = new URL(value)
+  const host = url.hostname.toLowerCase().replace(/\.$/, '')
+  const on = (domain: string) => host === domain || host.endsWith('.' + domain)
+  const path = url.pathname.replace(/\/+$/, '')
+  const youtube = on('youtube.com')
+  if (youtube) {
+    const lists = url.searchParams.getAll('list')
+    const playlist = path === '/playlist' && lists.length === 1 && /^[\w-]+$/.test(lists[0])
+    const channel = /^\/(?:@[^/]+|(?:channel|user|c)\/[^/]+)$/.test(path)
+    if ((!playlist && !channel) || url.searchParams.has('v'))
+      throw Error('Use a direct YouTube playlist or education-only channel URL: ' + value)
+  }
+  const vimeo = on('vimeo.com')
+  const daily = on('dailymotion.com')
+  const twitch = on('twitch.tv')
+  if (
+    on('youtu.be') ||
+    on('youtube-nocookie.com') ||
+    on('dai.ly') ||
+    (vimeo &&
+      (/^\/\d+(?:\/[\w-]+)?$/.test(path) ||
+        /\/(?:video|videos|channels\/[^/]+)\/\d+(?:\/[\w-]+)?$/.test(path))) ||
+    (daily && /^\/(?:embed\/)?video\//.test(path)) ||
+    (twitch && (on('clips.twitch.tv') || /^\/videos\//.test(path) || path.includes('/clip/'))) ||
+    /\.(mp4|webm|mov|m4v)$/i.test(path)
+  )
+    throw Error('Individual videos are outside the catalog: ' + value)
+  if ((youtube || vimeo || daily || twitch) && !topic.startsWith('video-'))
+    throw Error('Place video collections in a video-* topic: ' + value)
+}
+
 export function validateFile(kind: keyof typeof validators, data: unknown, path: string) {
   const validate = validators[kind]
   if (!validate(data))
     throw new Error(path + '\n' + ajv.errorsText(validate.errors, { separator: '\n' }))
+  if (kind === 'topic') {
+    const topic = basename(path, '.json')
+    for (const row of (data as { resources: { url: string }[] }).resources)
+      checkVideoLink(row.url, topic)
+  }
 }
 
 export function validateSummaries(

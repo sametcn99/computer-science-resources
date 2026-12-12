@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 30,
+  "name": "Networking Videos",
+  "searchTitle": "Networking Video Courses and CCNA Lessons",
+  "description": "Watch networking courses on IPv4 subnetting, routing and network design, then try the worked examples and configuration labs.",
+  "resources": [
+    {
+      "name": "Computer Networking: A Top-Down Approach 8th edition",
+      "url": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+      "description": "Watch the chapter-by-chapter lectures for Computer Networking: A Top-Down Approach.",
+      "summary": "Follow the recorded explanations that accompany the networking textbook by Kurose and Ross. Start with applications and work down the protocol stack, using the lectures to revisit specific topics while reading.",
+      "price": "free"
+    },
+    {
+      "name": "NetworkChuck Academy",
+      "url": "https://academy.networkchuck.com/courses",
+      "description": "Follow networking video courses on switching, routing and network design.",
+      "summary": "The NetworkChuck Academy course catalog groups lessons by networking topic. Learners can study communication models and follow configuration examples for switching and routing, then practice the same concepts in a lab.",
+      "price": "freemium"
+    },
+    {
+      "name": "FlackBox CCNA",
+      "url": "https://www.flackbox.com/cisco-ccna-course",
+      "description": "Top-rated CCNA course with 35+ hours of video labs quizzes and flashcards.",
+      "summary": "FlackBox’s CCNA course combines video lessons with configuration labs, quizzes, and flashcards aligned to the Cisco exam. Candidates can study a concept, practice it on a network topology, and then review it with targeted recall activities. It is designed for learners seeking a single structured preparation path with practical repetition.",
+      "price": "paid"
+    },
+    {
+      "name": "CBT Nuggets Networking",
+      "url": "https://www.cbtnuggets.com/it-training/networking",
+      "description": "Expert-led networking courses for CCNA Network+ CCNP and Wireshark.",
+      "summary": "CBT Nuggets provides instructor led networking courses and learning paths for certifications and technologies such as CCNA, Network+, Juniper, and network automation. Learners can follow a track of video instruction, while organizations monitor progress across teams. It suits IT professionals who want broad technical training with a guided course structure.",
+      "price": "paid"
+    },
+    {
+      "name": "Subnetting Mastery",
+      "url": "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/",
+      "description": "Follow a video course on calculating IPv4 subnet boundaries, masks and usable host ranges.",
+      "summary": "The series introduces the values that define a subnet and shows how to construct a reference table by hand. Worked problems demonstrate how to use it to find the network, broadcast address and host range. Beginners can pause before each solution and check their own arithmetic.",
+      "price": "free"
+    }
+  ]
+}

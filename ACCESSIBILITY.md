@@ -2,6 +2,8 @@
 
 We aim for [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) across the archive. You can browse by category, save resources and follow links using a keyboard, touch, a screen reader or a magnified view.
 
+On phones, the AI agent, RSS filters, saved views, connections and backup dialogs use at most 70% of the visible screen height. Scroll inside a dialog to reach additional controls.
+
 ## Using the archive
 
 | Task | Controls |

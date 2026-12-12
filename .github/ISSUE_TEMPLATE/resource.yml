@@ -5,6 +5,15 @@ body:
   - type: markdown
     attributes:
       value: Please search the [archive](https://csbuddy.dev/), open issues and pull requests first. Link to the material or exercises. For Articles & Research, link to a collection of written articles or papers. Please skip standalone tools and product homepages. See the [contribution guide](https://github.com/sametcn99/computer-science-resources/blob/main/CONTRIBUTING.md).
+  - type: checkboxes
+    id: eligibility
+    attributes:
+      label: Resource eligibility
+      options:
+        - label: I checked that the complete learning material is available in English, including English audio for video lessons.
+          required: true
+        - label: This is not a single video or a one-video playlist. Any channel submitted as a whole publishes only English educational content.
+          required: true
   - type: input
     id: name
     attributes:
@@ -15,7 +24,7 @@ body:
     id: url
     attributes:
       label: Direct URL to the learning material
-      description: Prefer HTTPS and remove tracking parameters and session tokens.
+      description: Use the English edition. For a video series, link to the complete course or playlist. Remove tracking parameters and session tokens.
       placeholder: https://example.org/course
     validations:
       required: true
@@ -23,7 +32,7 @@ body:
     id: description
     attributes:
       label: What can someone learn or practice here?
-      description: Write a short description in English (10–200 characters).
+      description: Describe the learning activity in English. For videos, mention the lessons you checked. A news, entertainment or mixed channel can contribute an English educational playlist only.
     validations:
       required: true
   - type: textarea
@@ -46,5 +55,5 @@ body:
     id: topic
     attributes:
       label: Suggested category or topic (optional)
-      description: Use the sidebar to find the closest topic.
+      description: Use the closest video topic for courses taught through video, playlists and eligible channels.
       placeholder: SQL & Database Practice

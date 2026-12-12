@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 50,
+  "name": "Algorithm Videos",
+  "searchTitle": "Algorithms and Data Structures Video Lessons",
+  "description": "Study algorithms through recorded lectures and worked examples. Practice the techniques with the accompanying problems.",
+  "resources": [
+    {
+      "name": "MIT 6.006 Introduction to Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+      "description": "MIT OCW video lectures and materials for the classic undergraduate algorithms course.",
+      "summary": "MIT OpenCourseWare’s Fall 2011 6.006 course provides undergraduate instruction in algorithms, including mathematical modeling, common algorithmic paradigms, and data structures. The course site organizes lecture videos, notes, readings, recitations, assignments, and exams, allowing learners to follow a substantial course independently. It suits students with programming and discrete mathematics foundations who want rigorous university-level study and problem sets.",
+      "price": "free"
+    },
+    {
+      "name": "Algorithms Illuminated",
+      "url": "https://www.algorithmsilluminated.org/",
+      "description": "Tim Roughgarden's companion site with lecture videos and slides for his algorithms book series.",
+      "summary": "Tim Roughgarden’s Algorithms Illuminated series develops algorithm design and analysis across several volumes. The companion site helps readers navigate the books and supporting material, from divide-and-conquer and graph algorithms to greedy methods and dynamic programming. It works well as a guide for a book-based study plan.",
+      "price": "free"
+    }
+  ]
+}

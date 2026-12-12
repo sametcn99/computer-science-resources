@@ -143,6 +143,10 @@ try {
     ]) {
       await clickInPlace(agent)
       await dialog.waitFor()
+      if (width === 390) {
+        const height = await dialog.evaluate((element) => element.getBoundingClientRect().height)
+        expect(height).toBeLessThanOrEqual(800 * 0.7 + 1)
+      }
       await agentPage.waitForFunction(() => document.activeElement?.closest('.agent-card'))
       await agentPage.evaluate(async () => {
         await new Promise(requestAnimationFrame)

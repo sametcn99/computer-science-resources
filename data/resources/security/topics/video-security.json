@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schemas/topic.json",
+  "order": 30,
+  "name": "Security Videos",
+  "searchTitle": "Cybersecurity Video Courses",
+  "description": "Study cybersecurity concepts in guided video lessons and apply them in practice exercises and training labs.",
+  "resources": [
+    {
+      "name": "Hacker101",
+      "url": "https://www.hacker101.com/",
+      "description": "Free web security training platform from HackerOne with videos and CTF-style exercises.",
+      "summary": "Hacker101 is HackerOne’s free web security class, combining instructional videos with capture-the-flag levels inspired by real applications. Learners study web concepts and apply them to contained challenges, with supporting resources and community discussion. It serves programmers curious about bug bounty work as well as experienced security professionals.",
+      "price": "free"
+    },
+    {
+      "name": "Google Foundations of Cybersecurity",
+      "url": "https://www.coursera.org/learn/foundations-of-cybersecurity",
+      "description": "Learn how defensive security teams organize their work.",
+      "summary": "Use Google Foundations of Cybersecurity to learn how defensive security teams organize their work. Study common frameworks and controls, then use the course activities to practice identifying risks and reasoning about defensive responsibilities.",
+      "price": "freemium"
+    }
+  ]
+}

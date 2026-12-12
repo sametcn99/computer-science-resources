@@ -2,7 +2,7 @@
 
 [Home](https://csbuddy.dev/) · [Browse the archive](https://csbuddy.dev/resources) · [About CSBuddy](https://csbuddy.dev/about) · [API reference](https://csbuddy.dev/api-reference) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) · [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml)
 
-CSBuddy is a community-maintained archive of computer science courses, coding exercises, labs, interview practice, projects and [written articles and research](https://csbuddy.dev/resources/articles-research). Each resource has a page with a summary, pricing, topics and related resources.
+CSBuddy is a community-maintained archive of English-language computer science courses, coding exercises, labs, interview practice, projects and [written articles and research](https://csbuddy.dev/resources/articles-research). Each resource has a page with a summary, pricing, topics and related resources.
 
 On the RSS page, [Connections WebMCP tools](docs/agent-access.md#browser-tools-for-rss-connections) can preview recipes, prepare drafts and diagnose delivery failures with your permission.
 
@@ -11,6 +11,7 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 ## Find a resource
 
 - **Browse by topic.** Expand a sidebar category to see its topics. The first page highlights popular resources when picks are available.
+- **Learn by watching.** Browse [Video Courses](https://csbuddy.dev/resources/courses/video-courses), [Video Lectures](https://csbuddy.dev/resources/university/video-lectures) or [Video Projects](https://csbuddy.dev/resources/practice-projects/video-projects). Other subjects have their own video topics.
 - **Pick a starting point.** Try the [free SQL guide](https://csbuddy.dev/resources/interactive/sql-practice/free), compare [system design examples](https://csbuddy.dev/resources/interview/system-design) or choose a [container lab](https://csbuddy.dev/resources/devops/container-kubernetes). [Compare pricing by topic](https://csbuddy.dev/about#coverage).
 - **Search within a collection.** Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a site URL. Choose **Search all resources** to carry a query beyond the current category, topic or saved list.
 - **Choose how to browse.** Numbered pages keep up to 24 resources in editorial order. Choose **Popularity** for the latest available ranking. Filtered and ranked lists can group consecutive results into 24 slots per page. Turn on **Infinite scroll** beside the sorting controls for a continuous list. Resources and RSS group consecutive cards from the same source by default. Stacks show the total number of items. In groups of two to five, dots show which card is visible. The active dot fills until the next card appears and pauses with the preview. Select a stack to see its cards, or turn off **Stack by source** in either toolbar. The browser remembers your choices.
@@ -25,6 +26,8 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 See [keyboard controls and accessibility](ACCESSIBILITY.md) for search shortcuts, navigation and slideshow controls.
 
 ## Contribute
+
+All learning material must be available in English. We accept multi-video courses, educational playlists and channels devoted exclusively to English instruction. Single videos and news, entertainment or mixed channels are excluded. An English educational playlist from such a channel can qualify on its own. See the [video submission rules](CONTRIBUTING.md#video-courses-playlists-and-channels).
 
 You can [suggest a link](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) without writing JSON. To submit a pull request, choose a category in [data/resources](data/resources) and edit the relevant file in its `topics/` folder.
 

@@ -28,13 +28,6 @@
       "price": "free"
     },
     {
-      "name": "JavaScript 30",
-      "url": "https://javascript30.com/",
-      "description": "30-day JavaScript coding challenge.",
-      "summary": "JavaScript30 is a free 30-day challenge built around creating 30 small projects with vanilla JavaScript. Learners follow tutorials and build interactive browser features without relying on frameworks or build tools. It is aimed at people who know basic HTML and CSS and want practical experience writing everyday JavaScript.",
-      "price": "free"
-    },
-    {
       "name": "App Ideas",
       "url": "https://github.com/florinpop17/app-ideas",
       "description": "Collection of application ideas for practice.",
@@ -106,13 +99,6 @@
       "searchTitle": "Frontend Mentor – Frontend Projects & Design Challenges"
     },
     {
-      "name": "JavaScript 30",
-      "url": "https://javascript30.com/",
-      "description": "30-day vanilla JavaScript coding challenge building real projects.",
-      "summary": "JavaScript30 is a free 30-day challenge built around creating 30 small projects with vanilla JavaScript. Learners follow tutorials and build interactive browser features without relying on frameworks or build tools. It is aimed at people who know basic HTML and CSS and want practical experience writing everyday JavaScript.",
-      "price": "free"
-    },
-    {
       "name": "Project-Based Learning",
       "url": "https://github.com/practical-tutorials/project-based-learning",
       "description": "Curated list of programming tutorials to build applications from scratch in many languages.",
@@ -138,20 +124,6 @@
       "url": "https://github.com/Xtremilicious/ProjectLearn",
       "description": "Curated list of project-based tutorials for web mobile ML and game development.",
       "summary": "ProjectLearn is a curated GitHub directory of project tutorials covering areas such as web and mobile development, machine learning, and games. Learners select a tutorial and build along to apply concepts in a concrete project. It suits self-directed programmers looking for guided practice across different stacks and interests.",
-      "price": "free"
-    },
-    {
-      "name": "The Coding Train",
-      "url": "https://thecodingtrain.com/",
-      "description": "Daniel Shiffman's coding challenges and project tutorials using p5.js and Processing.",
-      "summary": "The Coding Train offers beginner-friendly creative coding tutorials, challenges, and community projects, often using p5.js and Processing. Learners explore animation, visualization, simulations, and interactive sketches by following demonstrations and experimenting with code. It is suited to curious beginners and programmers who want a visual, playful introduction to coding.",
-      "price": "free"
-    },
-    {
-      "name": "CS50W Web Programming",
-      "url": "https://cs50.harvard.edu/web/",
-      "description": "Harvard's web programming course building real projects with Django and JavaScript.",
-      "summary": "CS50’s Web Programming course extends introductory computer science into web application design and implementation with Python, JavaScript, and SQL. Learners study concepts through lectures and build projects involving frameworks, APIs, databases, and user interfaces. It is designed for students with prior programming experience who want a rigorous university-style course.",
       "price": "free"
     },
     {
@@ -183,25 +155,11 @@
       "price": "free"
     },
     {
-      "name": "Fireship",
-      "url": "https://fireship.io/",
-      "description": "High-intensity project tutorials and courses covering modern web and mobile frameworks.",
-      "summary": "Fireship publishes concise courses and tutorials covering modern JavaScript, web, and mobile development. Learners use fast-paced explanations and project examples to get oriented to frameworks and tools, then apply the ideas in their own code. It suits developers who want focused introductions, with depth varying by course.",
-      "price": "freemium"
-    },
-    {
       "name": "devChallenges",
       "url": "https://devchallenges.io/",
       "description": "Real-life coding projects with designs to build your portfolio and get peer feedback.",
       "summary": "devChallenges supplies realistic web briefs and design specifications for projects such as responsive pages and full-stack applications. Learners translate a visual or written prompt into a working product, then use the result as portfolio evidence. It is aimed at aspiring frontend and full-stack developers who need practice applying skills across a complete project.",
       "price": "freemium"
-    },
-    {
-      "name": "Traversy Media",
-      "url": "https://www.traversymedia.com/",
-      "description": "Brad Traversy's YouTube crash courses and build-from-scratch project tutorials.",
-      "summary": "Traversy Media provides project-based web development courses and tutorials in technologies such as HTML, CSS, JavaScript, React, Node.js, and Python. Learners build complete examples while following instruction, gaining familiarity with practical application structure and tooling. It serves beginners and intermediate developers who prefer learning by making projects.",
-      "price": "free"
     },
     {
       "name": "Smashing Magazine",
@@ -1633,13 +1591,6 @@
       "url": "https://beautifulracket.com/",
       "description": "Guided project to beautiful Racket: How to make your own programming languages with Racket (Racket).",
       "summary": "Follow Beautiful Racket: How to make your own programming languages with Racket (Racket) as a hands-on project. Run the sample as the tutorial progresses so you can check each added behavior in isolation.",
-      "price": "free"
-    },
-    {
-      "name": "A Compiler From Scratch (Ruby)",
-      "url": "https://www.destroyallsoftware.com/screencasts/catalog/a-compiler-from-scratch",
-      "description": "Follow a practical tutorial for A Compiler From Scratch (Ruby).",
-      "summary": "Follow A Compiler From Scratch (Ruby) as a hands-on project. Try compiling a small input program at each stage so you can check that parsing and code generation agree about the input.",
       "price": "free"
     },
     {

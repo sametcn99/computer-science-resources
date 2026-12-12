@@ -129,7 +129,7 @@ export default function About() {
           {[
             [
               'Suggest a resource',
-              'Share a course, tool or exercise and tell us who it helped.',
+              'Share an English course, educational playlist or exercise and tell us who it helped.',
               repo + '/issues/new?template=resource.yml'
             ],
             [

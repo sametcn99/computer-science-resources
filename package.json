@@ -31,7 +31,7 @@
     "benchmark:payloads": "bun scripts/performance/payloads.ts",
     "benchmark:ranked-copy": "bun scripts/performance/ranked-copy.ts",
     "benchmark:ranking": "bun scripts/performance/ranking.ts",
-    "validate": "bun scripts/validate.ts",
+    "validate": "bun scripts/validate.ts && bun test scripts/catalog-validation.test.ts",
     "merge:resources": "bun scripts/merge_resources.ts",
     "refresh:sites": "bun worker/metadata/sites.ts --all",
     "refresh:rss": "bun worker/rss/loop.ts",

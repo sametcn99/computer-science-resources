@@ -24,9 +24,31 @@ For a suggestion, share the direct URL, what someone can learn and the price. A 
 
 Look for English-language courses, exercises, hands-on labs, interview practice, educational games, university materials and guided projects. Open the link and check what a learner can actually do, which parts require an account and what is free.
 
-Link to the learning material directly. For example, an interactive SQL course with sample tables and exercises fits the archive. Standalone database clients, query optimizers, editors and diagramming tools fall outside its scope. Please skip product homepages, general documentation, API references, newsletters, podcasts and video channels.
+Link to the learning material directly. For example, an interactive SQL course with sample tables and exercises fits the archive. Standalone database clients, query optimizers, editors and diagramming tools fall outside its scope. Please skip product homepages, general documentation, API references, newsletters and podcasts.
 
 For [Articles & Research](https://csbuddy.dev/resources/articles-research), link to a journal, proceedings archive, research repository or curated technical publication with multiple written articles. An engineering blog fits if its archive contains substantive technical writing. Link to the collection or its topical index so readers can browse several pieces. Use `free` for an open collection and `freemium` if some full text requires a subscription.
+
+### English content is required
+
+Every listing must lead to learning material available in full in English. Check the actual lessons, instructions, exercises and assessments. A translated landing page, English title or English subtitles alone are insufficient. For video, require English narration throughout the selected series, including an English audio track when a course offers multiple languages. Write the catalog description and summary in English.
+
+For multilingual publishers, link directly to the English edition or a complete English collection. If a site offers only a few English lessons, submit the eligible series separately. If you cannot confirm the language, leave the resource out until you can check it.
+
+### Video courses, playlists and channels
+
+Apply the same rules to YouTube, Vimeo and other video platforms. Review the material at the submitted URL.
+
+| Submission | Decision |
+| --- | --- |
+| Single video, short, talk, livestream recording or one-video playlist | Decline, even if it is a full course or has many chapters. |
+| English course or playlist with at least two distinct instructional videos on a coherent subject | Accept when the whole series teaches a relevant skill or concept. |
+| Channel with multiple videos, entirely devoted to English instruction | Accept after checking the channel’s uploads, including older videos and shorts. |
+| News, commentary, entertainment or mixed channel | Decline the channel, even when it covers software engineering or computer science. |
+| English educational playlist from a news, entertainment, mixed or multilingual channel | Accept the playlist when every item meets the teaching and language rules. Submit only the playlist URL. |
+
+Use the subject’s video topic. For general programming courses, choose [Video Courses](data/resources/courses/topics/video-courses.json). For a system design series, choose [Interview Prep Videos](data/resources/interview/topics/video-interview-prep.json). Keep a coding lab or written guide with its subject when a video is only supplementary. Check each course on a mixed-format site individually.
+
+Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLIST_ID`. A `watch?v=…&list=…` link still opens a single video. For an eligible channel, use its channel or handle URL. In the issue or pull request, identify the subject, the language of instruction and a few lessons you checked. A maintainer reviews those details before merging.
 
 ## Add a resource on GitHub
 
@@ -92,7 +114,7 @@ data/resources/
         └── sql-practice.json
 ```
 
-- **New topic** — Create `topics/<topic-id>.json` inside a category. Follow the [SQL example](data/resources/interactive/topics/sql-practice.json). Include a `name` and a `resources` array with at least one complete entry.
+- **New topic** — Create `topics/<topic-id>.json` inside a category. Follow the [SQL example](data/resources/interactive/topics/sql-practice.json). Include a `name` and a `resources` array with at least one complete entry. Use a `video-` filename prefix for video topics, such as `video-courses.json`.
 - **New category** — Create a folder with a [category.json](data/resources/interactive/category.json) and at least one topic file. The [category schema](data/schemas/category.json) requires `name`, `description` and `icon`. Use `label` for a shorter sidebar name if needed.
 - **IDs and order** — Start each ID with a lowercase English letter and use only lowercase letters, digits and hyphens. The ID `page` is reserved. Optional `order` values are nonnegative integers. Lower values come first, missing values come last and ties use the ID.
 
