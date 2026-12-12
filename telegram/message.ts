@@ -39,6 +39,22 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC'
 })
 
+export function resourceSummary(count: number, latest: number, silent: boolean) {
+  const { text, entities } = FormattedString.b(
+    count.toLocaleString('en-US') + ' new resources added to CSBuddy.'
+  ).plain('\n\n#CSBuddy · #NewResource\n📅 ' + dateFormat.format(latest))
+  return {
+    text,
+    entities,
+    disable_notification: silent,
+    protect_content: false,
+    link_preview_options: { is_disabled: true },
+    reply_markup: new InlineKeyboard()
+      .url('All resources', webOrigin + '/resources')
+      .url('RSS Feed', webOrigin + '/rss')
+  }
+}
+
 export function article(post: Post, category?: string) {
   const url = new URL(post.url)
   if (!['https:', 'http:'].includes(url.protocol) || !post.title.trim())

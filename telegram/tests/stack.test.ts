@@ -6,6 +6,7 @@ import type { Post } from '../../shared/rss/posts'
 import { config } from '../config'
 import { delivery } from '../main'
 import { sample } from '../message'
+import { webOrigin } from '../../shared/rss/links'
 import { publisher } from '../publisher'
 import { store } from '../store'
 
@@ -92,14 +93,29 @@ test('a bulk import produces one count across intake pages and preserves unrelat
   const f = fixture()
   try {
     for (let i = 0; i < 2000; i++) {
-      f.add('a', { kind: 'resource' })
+      f.add('a', {
+        kind: 'resource',
+        published: i === 700 ? '2026-12-13T02:00:00Z' : sample.published
+      })
       if (i === 500) f.add('b')
     }
     await f.step()
     expect(f.calls).toHaveLength(1)
     expect(f.calls[0]).toMatchObject({
       method: 'sendMessage',
-      body: { text: '2,000 new resources added to CSBuddy.' }
+      body: {
+        text: '2,000 new resources added to CSBuddy.\n\n#CSBuddy · #NewResource\n📅 13 Dec 2026',
+        disable_notification: settings.silent,
+        link_preview_options: { is_disabled: true },
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: 'All resources', url: webOrigin + '/resources' },
+              { text: 'RSS Feed', url: webOrigin + '/rss' }
+            ]
+          ]
+        }
+      }
     })
     expect(f.queue.pending(5)).toHaveLength(1)
     await f.step()

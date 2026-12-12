@@ -3,7 +3,7 @@ import type { InputRichBlock, InputRichBlockDetails } from 'grammy/types'
 import { webOrigin } from '../shared/rss/links'
 import type { Post } from '../shared/rss/posts'
 import type { Settings } from './config'
-import { article, clip, message } from './message'
+import { article, clip, message, resourceSummary } from './message'
 import type { Pending } from './store'
 
 type Article = ReturnType<typeof article>
@@ -83,18 +83,17 @@ export function plan(
 ) {
   const first = rows[0]
   const post: Post = JSON.parse(first.payload)
-  if (
-    post.kind === 'resource' &&
-    rows.length > 1 &&
-    rows.every((row) => JSON.parse(row.payload).kind === 'resource')
-  ) {
+  if (post.kind === 'resource' && rows.length > 1) {
+    let latest = 0
+    for (const row of rows) {
+      const resource: Post = JSON.parse(row.payload)
+      if (resource.kind !== 'resource') throw Error('Mixed resource batch')
+      const added = Date.parse(resource.published ?? '')
+      if (Number.isFinite(added)) latest = Math.max(latest, added)
+    }
     return {
       count: rows.length,
-      single: {
-        text: rows.length.toLocaleString('en-US') + ' new resources added to CSBuddy.',
-        entities: [],
-        disable_notification: settings.silent
-      }
+      single: resourceSummary(rows.length, latest || Date.now(), settings.silent)
     }
   }
   const category = tags?.get(post.source.topic)
