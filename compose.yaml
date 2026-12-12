@@ -17,10 +17,12 @@ services:
       context: .
       args:
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://csbuddy.dev}
+        TELEGRAM_CHANNEL: ${TELEGRAM_CHANNEL:-}
         UMAMI_SCRIPT_URL:
         UMAMI_WEBSITE_ID:
         CSBUDDY_BUILD_WORKERS: ${CSBUDDY_BUILD_WORKERS:-2}
     environment:
+      TELEGRAM_CHANNEL: ${TELEGRAM_CHANNEL:-}
       SOURCE_COMMIT: ${SOURCE_COMMIT:-}
       CSBUDDY_STORAGE: /storage
       CSBUDDY_CLIENT_IP_HEADER: ${CSBUDDY_CLIENT_IP_HEADER:-}
@@ -45,6 +47,45 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+  telegram:
+    build:
+      context: .
+      target: telegram
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHANNEL: ${TELEGRAM_CHANNEL:-}
+      TELEGRAM_SILENT: ${TELEGRAM_SILENT:-true}
+      TELEGRAM_PREVIEWS: ${TELEGRAM_PREVIEWS:-false}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.25
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    volumes:
+      - storage:/storage:ro
+      - telegram-data:/data
+    networks: [telegram-egress]
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          CMD,
+          bun,
+          -e,
+          'if (Date.now()-Number(await Bun.file("/tmp/csbuddy-telegram-heartbeat").text())>90000) process.exit(1)',
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
   worker:
     read_only: true
     cap_drop: [ALL]
@@ -65,6 +106,7 @@ services:
       context: .
       target: worker
     environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://csbuddy.dev}
       METADATA_CONCURRENCY: ${METADATA_CONCURRENCY:-6}
       RSS_REFRESH_CONCURRENCY: ${RSS_REFRESH_CONCURRENCY:-8}
     volumes:
@@ -196,6 +238,7 @@ services:
       - keys-engine:/keys:ro
 
 networks:
+  telegram-egress:
   initialization:
     internal: true
   discovery:
@@ -212,6 +255,7 @@ networks:
   outgoing:
 
 volumes:
+  telegram-data:
   storage:
   connections:
   connections-config:

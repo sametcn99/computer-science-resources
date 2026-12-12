@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Audit CSBuddy Live RSS'
+  short_description: 'Trace spam and off-topic posts to live RSS sources'
+  default_prompt: 'Use $audit-live-rss to analyze the live CSBuddy reader for spam and off-topic posts, trace their sources and report evidence and recommendations.'

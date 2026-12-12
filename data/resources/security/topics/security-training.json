@@ -8,6 +8,7 @@
     {
       "name": "PortSwigger Web Security Academy",
       "url": "https://portswigger.net/web-security",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free web security training from Burp Suite creators.",
       "summary": "PortSwigger Web Security Academy is a free training center for web application security, with lessons and interactive labs on vulnerabilities such as SQL injection, cross-site scripting, and access control. Learners study concepts and complete guided challenges in a practice setting. It serves developers and security learners from introductory through advanced levels.",
       "price": "free"
@@ -15,6 +16,7 @@
     {
       "name": "OWASP WebGoat",
       "url": "https://owasp.org/www-project-webgoat/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Deliberately insecure web app for learning security.",
       "summary": "OWASP WebGoat is a deliberately insecure web application created to teach web security through lessons and hands-on exercises. Learners study vulnerability examples in a controlled training app and consider how to prevent similar flaws in real software. It is intended for developers, testers, and security students working in authorized lab environments.",
       "price": "free"
@@ -22,6 +24,7 @@
     {
       "name": "Cybrary",
       "url": "https://www.cybrary.it/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Cybersecurity and IT training platform with courses.",
       "summary": "Cybrary offers cybersecurity and IT courses, career paths, labs, and certification preparation. Learners follow structured tracks and practical activities in areas such as security operations, cloud, and networking, with options for individual and team training. It serves newcomers entering the field as well as professionals building or validating job skills.",
       "price": "freemium",
@@ -30,6 +33,7 @@
     {
       "name": "SANS Cyber Ranges",
       "url": "https://www.sans.org/cyber-ranges/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Professional cybersecurity training and hands-on labs.",
       "summary": "SANS Cyber Ranges provide guided practical exercises that let learners apply cybersecurity knowledge in curated environments. Teams and individuals can work through scenarios and assess skills in contexts related to security operations and incident response. The offering is aimed at organizations and practitioners seeking structured, instructor-quality applied training.",
       "price": "paid"
@@ -37,6 +41,7 @@
     {
       "name": "DVWA",
       "url": "http://www.dvwa.co.uk/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Deliberately vulnerable web app for security practice.",
       "summary": "Damn Vulnerable Web Application (DVWA) is a deliberately insecure PHP and database application for studying web security in an isolated lab. Its exercises illustrate how implementation choices affect security. The material is intended for developers, students and instructors working in a controlled training environment.",
       "price": "free"
@@ -44,6 +49,7 @@
     {
       "name": "OWASP Top 10",
       "url": "https://owasp.org/www-project-top-ten/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Web application security awareness document.",
       "summary": "The OWASP Top 10 is an awareness document describing major categories of web application security risk and guidance for improving software security. Developers and teams use it to learn about recurring classes of flaws and shape secure development practices. It is a foundational reference, not a step-by-step exploit lab.",
       "price": "free"
@@ -51,6 +57,7 @@
     {
       "name": "Security Shepherd",
       "url": "https://owasp.org/www-project-security-shepherd/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Open-source security training platform.",
       "summary": "OWASP Security Shepherd is an open-source platform for learning web and mobile application security through lessons and challenges based on common risk areas. Instructors can use it for classroom activities or capture-the-flag exercises, while learners practice in a contained environment. It is designed for varied skill levels and security awareness training.",
       "price": "free"
@@ -58,6 +65,7 @@
     {
       "name": "Metasploitable",
       "url": "https://sourceforge.net/projects/metasploitable/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Vulnerable Linux system for penetration testing.",
       "summary": "Metasploitable is an intentionally vulnerable Linux virtual machine designed as a target for security testing education. Learners use it in an isolated lab to understand how weaknesses are identified and how systems can be secured. It is intended for authorized practice by students and security professionals, not deployment on public networks.",
       "price": "free"
@@ -65,6 +73,7 @@
     {
       "name": "HackThisSite",
       "url": "https://www.hackthissite.org/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free hacking challenges and exercises.",
       "summary": "HackThisSite is a free training community with legal security challenges, capture-the-flag exercises, forums, and learning resources. Learners progress through puzzles designed to develop ethical security reasoning in a practice setting. It is aimed at people exploring cybersecurity who agree to keep testing within the platform and other authorized environments.",
       "price": "free"
@@ -72,6 +81,7 @@
     {
       "name": "WeChall",
       "url": "https://www.wechall.net/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Various hacking challenges platform.",
       "summary": "WeChall helps learners discover and track challenges across a network of security and problem-solving sites. Its directory links to participating platforms, forums, and rankings, letting users find exercises in different areas and compare progress. It is best used as a challenge index for learners already exploring ethical security training.",
       "price": "free"
@@ -79,6 +89,7 @@
     {
       "name": "OWASP WebGoat",
       "url": "https://owasp.org/www-project-webgoat/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Deliberately insecure web application for learning web security flaws.",
       "summary": "OWASP WebGoat is a deliberately insecure web application created to teach web security through lessons and hands-on exercises. Learners study vulnerability examples in a controlled training app and consider how to prevent similar flaws in real software. It is intended for developers, testers, and security students working in authorized lab environments.",
       "price": "free"
@@ -86,6 +97,7 @@
     {
       "name": "PortSwigger Web Security Academy",
       "url": "https://portswigger.net/web-security",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free web security training with hands-on labs for common vulnerabilities.",
       "summary": "PortSwigger Web Security Academy is a free training center for web application security, with lessons and interactive labs on vulnerabilities such as SQL injection, cross-site scripting, and access control. Learners study concepts and complete guided challenges in a practice setting. It serves developers and security learners from introductory through advanced levels.",
       "price": "free"
@@ -93,6 +105,7 @@
     {
       "name": "CyberDefenders",
       "url": "https://cyberdefenders.org/",
+      "addedAt": "2026-05-16T21:58:03Z",
       "description": "Blue team training platform with real-world incident response challenges.",
       "summary": "CyberDefenders focuses on blue-team training through cyber range labs, incident response scenarios, and certification programs for SOC analysts. Learners investigate simulated evidence and practice defensive analysis, building skills in detection and digital forensics. It serves aspiring and working security operations professionals who want realistic, structured practice.",
       "price": "freemium"
@@ -100,6 +113,7 @@
     {
       "name": "TryHackMe",
       "url": "https://tryhackme.com/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Guided cybersecurity learning paths from beginner to advanced.",
       "summary": "TryHackMe teaches cybersecurity through browser-based rooms, guided scenarios, and hands-on labs covering beginner through advanced material. Learners follow walkthroughs, complete exercises, and practice security concepts in controlled environments without needing to build a lab first. It suits newcomers as well as practitioners who want structured learning paths, challenges, and topic-specific training.",
       "price": "freemium"
@@ -107,6 +121,7 @@
     {
       "name": "RangeForce",
       "url": "https://www.rangeforce.com/",
+      "addedAt": "2026-05-16T21:58:03Z",
       "description": "Interactive cybersecurity training with gamified modules and simulations.",
       "summary": "RangeForce provides cloud-based cybersecurity training with solo labs, skills practice, and team exercises for security operations and threat hunting. Learners work through technical scenarios and collaborative simulations to strengthen incident handling and related skills. Its audience includes SOC teams and individual practitioners seeking hands-on professional development.",
       "price": "paid"
@@ -114,6 +129,7 @@
     {
       "name": "Guyinatuxedo",
       "url": "https://guyinatuxedo.github.io/",
+      "addedAt": "2026-05-16T23:19:06Z",
       "description": "Introduction to binary exploitation and reverse engineering with hands-on challenges.",
       "summary": "Nightmare is a free course introducing binary exploitation and reverse engineering through CTF-style examples. Its chapters cover foundational topics such as assembly, debugging, program analysis, and tool use, with learners following technical walkthroughs in a lab context. It is aimed at technically experienced students with programming and systems knowledge.",
       "price": "free"
@@ -121,6 +137,7 @@
     {
       "name": "Google Gruyere",
       "url": "https://google-gruyere.appspot.com/",
+      "addedAt": "2026-05-16T23:19:06Z",
       "description": "Hands-on web security lab for learning common vulnerabilities and exploits.",
       "summary": "Google Gruyere is a web application security codelab built around a deliberately vulnerable application. Learners examine common web weaknesses through guided challenges and study defensive techniques, including topics such as cross-site scripting and file upload handling. It is intended for developers and security learners using the exercise only in its training environment.",
       "price": "free"
@@ -128,6 +145,7 @@
     {
       "name": "OWASP Juice Shop",
       "url": "https://owasp.org/www-project-juice-shop/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Modern sophisticated insecure web application for comprehensive security training.",
       "summary": "OWASP Juice Shop is a modern intentionally insecure web application for security training, awareness demonstrations, and capture-the-flag activities. Learners explore vulnerability categories in a realistic application and can use it to evaluate defensive tools in a lab. It is suitable for developers, testers, and security classes in authorized settings.",
       "price": "free"
@@ -135,6 +153,7 @@
     {
       "name": "OWASP crAPI",
       "url": "https://github.com/OWASP/crAPI",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Completely ridiculous API for learning the ten most critical API security risks.",
       "summary": "OWASP crAPI is a deliberately vulnerable API application created to teach API security risks through hands-on scenarios. Learners examine how insecure API designs behave and practice recognizing weaknesses in a controlled local environment. It is aimed at developers and security practitioners studying API protections and should be used only in an isolated lab.",
       "price": "free"
@@ -142,6 +161,7 @@
     {
       "name": "Vulhub",
       "url": "https://github.com/vulhub/vulhub",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Open-source collection of pre-built vulnerable Docker environments for security practice.",
       "summary": "Vulhub is an open-source collection of pre-built vulnerable environments that use Docker Compose for security education. Learners can study known software weaknesses in reproducible, isolated labs and observe how vulnerable configurations behave. It is intended for researchers and practitioners with container experience who need authorized environments for analysis and defensive learning.",
       "price": "free"
@@ -149,6 +169,7 @@
     {
       "name": "Metasploitable3",
       "url": "https://github.com/rapid7/metasploitable3",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "VM with a large amount of security vulnerabilities for penetration testing practice.",
       "summary": "Metasploitable3 is a deliberately vulnerable virtual machine project from Rapid7 for penetration testing education. Learners build the lab and use it to study system weaknesses and defensive assessment in a controlled setting. It is designed for security students and professionals with virtualization experience, and should remain isolated from production networks.",
       "price": "free"
@@ -156,6 +177,7 @@
     {
       "name": "Kubernetes Goat",
       "url": "https://github.com/madhuakula/kubernetes-goat",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Vulnerable by design Kubernetes cluster for learning container security.",
       "summary": "Kubernetes Goat is a vulnerable-by-design Kubernetes cluster environment for learning container and cluster security. Learners work through interactive scenarios that demonstrate common misconfigurations and security concepts, then consider ways to strengthen deployments. It is aimed at Kubernetes practitioners who can run a dedicated, isolated lab safely.",
       "price": "free"
@@ -163,6 +185,7 @@
     {
       "name": "CloudGoat",
       "url": "https://github.com/RhinoSecurityLabs/cloudgoat",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Rhino Security Labs' vulnerable by design AWS deployment tool for cloud security.",
       "summary": "CloudGoat is a vulnerable-by-design AWS deployment tool that creates cloud security scenarios for training. Learners investigate the resulting environments to understand cloud misconfigurations and practice assessment within accounts they control. It is intended for security professionals and cloud engineers, with careful isolation and cleanup of lab resources essential.",
       "price": "free"
@@ -170,6 +193,7 @@
     {
       "name": "bWAPP",
       "url": "https://github.com/raesene/bWAPP",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Buggy web application providing a safe environment for security enthusiasts to practice.",
       "summary": "bWAPP is a deliberately buggy web application project intended to provide a controlled environment for learning about web vulnerabilities. Learners can explore security testing concepts against the local training app and study how application flaws arise. It is suited to students and practitioners using isolated, authorized labs for education.",
       "price": "free"
@@ -177,6 +201,7 @@
     {
       "name": "Roppers Security Fundamentals",
       "url": "https://www.roppers.org/courses/security",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free course teaching how security works in the real world with theory and defense.",
       "summary": "Roppers Security Fundamentals is a free introductory course combining cybersecurity theory with practical examples and defensive context. Learners build understanding of how security works in real settings, without focusing on becoming a penetration tester. It is designed for beginners, with basic computing knowledge recommended before starting.",
       "price": "free"
@@ -184,6 +209,7 @@
     {
       "name": "Rawsec Inventory",
       "url": "https://inventory.raw.pm/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Open-source inventory of tools resources CTF platforms and security operating systems.",
       "summary": "Rawsec’s CyberSecurity Inventory is a community-maintained directory of security tools, learning resources, CTF platforms, operating systems, and certifications. Learners and practitioners browse categorized entries to discover tools or training options. It is a discovery reference rather than a course, useful for navigating the broader cybersecurity ecosystem.",
       "price": "free"
@@ -191,6 +217,7 @@
     {
       "name": "The Cyberclopaedia",
       "url": "https://cr0mll.github.io/cyberclopaedia/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Open-source encyclopedia of cybersecurity covering offensive and defensive topics.",
       "summary": "The Cyberclopaedia is an open-source encyclopedia organizing cybersecurity knowledge across offensive and defensive topics. Learners can browse concise reference material and follow links to develop understanding of security concepts and terminology. It is useful as a supplementary reference for students and practitioners, rather than a sequenced hands-on curriculum.",
       "price": "free"
@@ -198,6 +225,7 @@
     {
       "name": "Bugcrowd",
       "url": "https://www.bugcrowd.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Crowdsourced security platform connecting organizations with ethical hackers.",
       "summary": "Bugcrowd connects organizations with security researchers through bug bounty, penetration testing, and vulnerability disclosure programs. Researchers can learn about authorized engagements and submit findings under each program’s rules, while organizations use the platform to coordinate testing. It serves professional researchers and companies seeking crowdsourced security assessment.",
       "price": "free"
@@ -205,6 +233,7 @@
     {
       "name": "HackerOne",
       "url": "https://www.hackerone.com/hackers",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Bug bounty platform where hackers can practice skills and earn rewards.",
       "summary": "HackerOne explains how researchers can join disclosure programs. Read the scope and eligibility rules for a program before deciding whether to participate.",
       "price": "free"
@@ -212,6 +241,7 @@
     {
       "name": "Exploit Database",
       "url": "https://www.exploit-db.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Ultimate archive of exploits shellcode and security papers by Offensive Security.",
       "summary": "Exploit Database is a searchable archive of public vulnerability research, exploit records, security papers, and related references maintained by Offensive Security. Learners and researchers use it to study vulnerability history and understand defensive implications. It is an advanced reference that requires responsible, authorized use, not a guided beginner course.",
       "price": "free"
@@ -219,6 +249,7 @@
     {
       "name": "Phrack Magazine",
       "url": "http://www.phrack.org/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Ezine written by and for hackers covering advanced security research and exploitation.",
       "summary": "Phrack is a long-running technical journal and cultural publication covering computer security and hacker research. Readers explore articles on systems, networking, reverse engineering, and security ideas, with content reflecting the period in which each piece was written. It is best suited to technically experienced readers using material for research and education.",
       "price": "free"
@@ -226,6 +257,7 @@
     {
       "name": "Corelan Exploit Tutorials",
       "url": "https://www.corelan.be/index.php/2009/07/19/exploit-writing-tutorial-part-1-stack-based-overflows/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Classic exploit writing tutorial series covering stack overflows and advanced exploitation.",
       "summary": "Corelan’s classic tutorial series explains the concepts behind stack-based buffer overflows and exploit development in a historical Windows context. Readers study program behavior, debugging, and vulnerability mechanics through a technical walkthrough. The material is dated and advanced, so it is most useful for security researchers studying legacy systems in authorized labs.",
       "price": "free"
@@ -233,6 +265,7 @@
     {
       "name": "Malware Unicorn RE101",
       "url": "https://malwareunicorn.org/workshops/re101.html",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Reverse engineering workshop from basics to advanced malware analysis techniques.",
       "summary": "Malware Unicorn’s Reverse Engineering 101 workshop introduces Windows malware analysis through hands-on exercises and common reverse engineering tools. Learners study terminology, inspect a simple assembly program, and practice analysis workflows in a controlled training context. It is intended for security learners with basic computing familiarity who want a structured introduction.",
       "price": "free"
@@ -240,6 +273,7 @@
     {
       "name": "Offensive Security",
       "url": "https://www.offensive-security.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Industry-leading penetration testing training and certifications like OSCP.",
       "summary": "OffSec provides professional cybersecurity courses, hands-on labs, and certifications across penetration testing and related security areas. Learners combine study with practical assessments in controlled environments to develop job-relevant skills. Its programs are aimed at aspiring and working security professionals, with prerequisites and access dependent on the selected course.",
       "price": "paid"
@@ -247,6 +281,7 @@
     {
       "name": "INE Security",
       "url": "https://ine.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Hands-on technical training platform offering cybersecurity courses and certifications.",
       "summary": "INE delivers training and hands-on labs in networking, cybersecurity, cloud, and data science, with paths aligned to professional certifications. Learners can study course material and practice technical procedures in lab environments. It is aimed at IT practitioners and certification candidates building specialized skills in infrastructure and security.",
       "price": "freemium"
@@ -254,6 +289,7 @@
     {
       "name": "Intigriti",
       "url": "https://www.intigriti.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Europe's ethical hacking and bug bounty platform for security researchers.",
       "summary": "Intigriti is a crowdsourced security platform connecting organizations with ethical hackers through bug bounty, penetration testing, and vulnerability disclosure programs. Researchers participate in authorized programs and report issues under defined scopes, while companies coordinate security testing. It is intended for experienced researchers and organizations, rather than a general beginner course.",
       "price": "free"
@@ -261,6 +297,7 @@
     {
       "name": "Google Cloud Security Learning Path",
       "url": "https://www.skills.google/paths/15",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study how to secure and monitor cloud environments.",
       "summary": "Use Google Cloud Security Learning Path to study how to secure and monitor cloud environments. Follow cloud security courses and labs focused on access management, secure network controls and interpreting operational signals.",
       "price": "freemium"
@@ -268,6 +305,7 @@
     {
       "name": "OpenSSF Developing Secure Software",
       "url": "https://training.linuxfoundation.org/training/developing-secure-software-lfd121/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Learn to build software with safer development practices.",
       "summary": "Use OpenSSF Developing Secure Software to learn to build software with safer development practices. Work through the course on software risk, design and verification to understand how secure defaults and reviews reduce avoidable weaknesses.",
       "price": "free"
@@ -275,6 +313,7 @@
     {
       "name": "NCSC Exercise in a Box",
       "url": "https://www.ncsc.gov.uk/section/exercise-in-a-box/overview",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Rehearse defensive incident scenarios with a team.",
       "summary": "Use NCSC Exercise in a Box to rehearse defensive incident scenarios with a team. Use facilitated tabletop exercises to decide what to communicate, what to investigate and how to coordinate the response under time pressure.",
       "price": "free"
@@ -282,6 +321,7 @@
     {
       "name": "CISA Cybersecurity Training Catalog",
       "url": "https://www.cisa.gov/resources-tools/training",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Find guided defensive security and incident-management training.",
       "summary": "Use CISA Cybersecurity Training Catalog to find guided defensive security and incident-management training. Choose a published course or exercise to practice monitoring, response planning or related duties in a structured learning environment.",
       "price": "free"
@@ -289,6 +329,7 @@
     {
       "name": "Kubernetes Security Checklist",
       "url": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Practice auditing security settings for a Kubernetes cluster.",
       "summary": "Use Kubernetes Security Checklist to practice auditing security settings for a Kubernetes cluster. Use the checklist on a test cluster to review access, workload isolation and configuration, then track what needs strengthening.",
       "price": "free"
@@ -296,6 +337,7 @@
     {
       "name": "NCSC Netherlands Cyber Incident Exercises",
       "url": "https://www.ncsc.nl/en/practise/how-do-you-practise-for-a-cyber-incident",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Practice coordinating an incident response with your team.",
       "summary": "Use NCSC Netherlands Cyber Incident Exercises to practice coordinating an incident response with your team. Use the published exercise process to prepare a defensive scenario and evaluate how decisions and communications would work during a real event.",
       "price": "free"
@@ -303,6 +345,7 @@
     {
       "name": "NCSC New Zealand Rolls and Responders",
       "url": "https://www.ncsc.govt.nz/protect-your-organisation/rolls-and-responders/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Practice cybersecurity decision-making in a tabletop exercise.",
       "summary": "Use NCSC New Zealand Rolls and Responders to practice cybersecurity decision-making in a tabletop exercise. Work through a fictional scenario with assigned responsibilities and discuss what to prioritize or communicate as new events are introduced.",
       "price": "free"
@@ -310,6 +353,7 @@
     {
       "name": "NIST Incident Response Preparation Resources",
       "url": "https://csrc.nist.gov/Projects/incident-response/preparation-resources",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Find practice and preparation resources for incident response teams.",
       "summary": "Use NIST Incident Response Preparation Resources to find practice and preparation resources for incident response teams. Read the preparation material and use the examples to connect triage, investigation and coordination with actual defensive responsibilities.",
       "price": "free"
@@ -317,6 +361,7 @@
     {
       "name": "Linux Foundation – Cybersecurity Essentials (LFC108)",
       "url": "https://training.linuxfoundation.org/training/cybersecurity-essentials-lfc108/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Linux Foundation training in Cybersecurity Essentials.",
       "summary": "Linux Foundation – Cybersecurity Essentials (LFC108) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
       "price": "free"
@@ -324,6 +369,7 @@
     {
       "name": "Linux Foundation – Introduction to DevSecOps for Managers (LFS180)",
       "url": "https://training.linuxfoundation.org/training/introduction-to-devsecops-for-managers-lfs180/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Linux Foundation training in Introduction to DevSecOps for Managers.",
       "summary": "Linux Foundation – Introduction to DevSecOps for Managers (LFS180) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
       "price": "free"
@@ -331,6 +377,7 @@
     {
       "name": "Linux Foundation – Introduction to JavaScript Security (LFS184)",
       "url": "https://training.linuxfoundation.org/training/introduction-to-javascript-security-lfs184/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Linux Foundation training in Introduction to JavaScript Security.",
       "summary": "Linux Foundation – Introduction to JavaScript Security (LFS184) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
       "price": "free"
@@ -338,6 +385,7 @@
     {
       "name": "Linux Foundation – Security for Software Development Managers (LFD125)",
       "url": "https://training.linuxfoundation.org/training/security-for-software-development-managers-lfd125/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Linux Foundation training in Security for Software Development Managers.",
       "summary": "Linux Foundation – Security for Software Development Managers (LFD125) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
       "price": "free"
@@ -345,6 +393,7 @@
     {
       "name": "Linux Foundation – Securing Your Software Supply Chain with Sigstore (LFS182)",
       "url": "https://training.linuxfoundation.org/training/securing-your-software-supply-chain-with-sigstore-lfs182/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Linux Foundation training in Securing Your Software Supply Chain with Sigstore.",
       "summary": "Linux Foundation – Securing Your Software Supply Chain with Sigstore (LFS182) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
       "price": "free"
@@ -352,6 +401,7 @@
     {
       "name": "Linux Foundation – Implementing DevSecOps (LFS262)",
       "url": "https://training.linuxfoundation.org/training/implementing-devsecops-lfs262/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Linux Foundation training in Implementing DevSecOps.",
       "summary": "Linux Foundation – Implementing DevSecOps (LFS262) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
       "price": "free"
@@ -359,6 +409,7 @@
     {
       "name": "Microsoft Learn – Query, visualize, and monitor data in Microsoft Sentinel",
       "url": "https://learn.microsoft.com/en-us/training/modules/query-data-sentinel/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Query, visualize, and monitor data in Microsoft Sentinel.",
       "summary": "Microsoft Learn – Query, visualize, and monitor data in Microsoft Sentinel is a 48-minute intermediate module. Apply the lesson to query and visualize data with Microsoft Sentinel Workbooks in the guided exercise.",
       "price": "freemium"
@@ -366,6 +417,7 @@
     {
       "name": "Microsoft Learn – Configure and manage threat protection by using Microsoft Defender for Cloud",
       "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-defender-cloud-threat-protection/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Configure and manage threat protection by using Microsoft Defender for Cloud.",
       "summary": "Microsoft Learn – Configure and manage threat protection by using Microsoft Defender for Cloud is a 200-minute intermediate module. Study its steps, then use the exercise to log Analytics workspace and attempt the knowledge check.",
       "price": "freemium"
@@ -373,6 +425,7 @@
     {
       "name": "Microsoft Learn – Configure SIEM security operations using Microsoft Sentinel",
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-siem-security-operations-using-microsoft-sentinel/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Configure SIEM security operations using Microsoft Sentinel.",
       "summary": "Microsoft Learn – Configure SIEM security operations using Microsoft Sentinel is a 90-minute intermediate module. Apply the lesson to configure SIEM operations using Microsoft Sentinel in the guided exercise.",
       "price": "freemium"
@@ -380,6 +433,7 @@
     {
       "name": "Microsoft Learn – Set up Microsoft Defender for Cloud",
       "url": "https://learn.microsoft.com/en-us/training/modules/set-up-microsoft-defender-cloud/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Set up Microsoft Defender for Cloud.",
       "summary": "Microsoft Learn – Set up Microsoft Defender for Cloud is a 248-minute intermediate module. Study its steps, then use the exercise to enable Defender for Cloud on your Azure subscription and attempt the knowledge check.",
       "price": "freemium"
@@ -387,6 +441,7 @@
     {
       "name": "Microsoft Learn – Threat detection with Microsoft Sentinel analytics",
       "url": "https://learn.microsoft.com/en-us/training/modules/analyze-data-in-sentinel/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Threat detection with Microsoft Sentinel analytics.",
       "summary": "Microsoft Learn – Threat detection with Microsoft Sentinel analytics is a 70-minute intermediate module. Apply the lesson to detect threats with Microsoft Sentinel analytics in the guided exercise.",
       "price": "freemium"
@@ -394,6 +449,7 @@
     {
       "name": "Introductory Defensive Log Analysis Labs",
       "url": "https://github.com/0xrajneesh/Log-Analysis-Projects-for-Beginners",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Follow a defensive training scenario with writing queries against sample logs in guided exercises.",
       "summary": "Introductory Defensive Log Analysis Labs provides learning material on writing queries against sample logs in guided exercises. Use the scenario prompts to reason about evidence, prioritize work and document what a defender should do next.",
       "price": "free"
@@ -401,6 +457,7 @@
     {
       "name": "PowerShell Fundamentals Labs for Defenders",
       "url": "https://github.com/Mustangrim/PowerShell-Fundamentals-Labs",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Follow a defensive training scenario with practicing defensive administration and investigation with PowerShell.",
       "summary": "PowerShell Fundamentals Labs for Defenders provides learning material on practicing defensive administration and investigation with PowerShell. Use the scenario prompts to reason about evidence, prioritize work and document what a defender should do next.",
       "price": "free"
@@ -408,6 +465,7 @@
     {
       "name": "Incident Commander Exercise",
       "url": "https://github.com/ankan00V/Incident-Commander",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Follow a defensive training scenario with practicing communication and coordination in an incident simulation.",
       "summary": "Incident Commander Exercise provides learning material on practicing communication and coordination in an incident simulation. Use the scenario prompts to reason about evidence, prioritize work and document what a defender should do next.",
       "price": "free"
@@ -415,6 +473,7 @@
     {
       "name": "Incident Response Training Cases",
       "url": "https://github.com/stumpsyn/incident-response",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Follow a defensive training scenario with defensive exercises for handling incidents.",
       "summary": "Incident Response Training Cases provides learning material on defensive exercises for handling incidents. Use the scenario prompts to reason about evidence, prioritize work and document what a defender should do next.",
       "price": "free"
@@ -422,6 +481,7 @@
     {
       "name": "AWS Workshop – Amazon Cognito Workshop",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/137bc34c-33d9-43a8-bf8f-2d4f6c22c333",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon Cognito.",
       "summary": "AWS Workshop – Amazon Cognito Workshop is a guided lab using Amazon Cognito. Work through “Create the Cognito User Pool” and then use “Managed Login Authentication” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -429,6 +489,7 @@
     {
       "name": "AWS Workshop – ANT402 - Build an end-to-end fraud detection solution with Amazon SageMaker",
       "url": "https://catalog.workshops.aws/workshops/4568d5d9-8381-4746-9858-0d0a606223ed",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon Elastic Map Reduce (Amazon EMR) and Amazon SageMaker.",
       "summary": "AWS Workshop – ANT402 - Build an end-to-end fraud detection solution with Amazon SageMaker is a guided lab using Amazon Elastic Map Reduce (Amazon EMR) and Amazon SageMaker. Work through “Check your workshop deployment” and then use “Logging in as users and switching users” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -436,6 +497,7 @@
     {
       "name": "AWS Payments Security",
       "url": "https://catalog.workshops.aws/workshops/b85843d4-a5e4-40fc-9a96-de0a99312a4b",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using AWS PrivateLink and AWS Payment Cryptography.",
       "summary": "AWS Payments Security is a guided lab using AWS PrivateLink and AWS Payment Cryptography. Work through “Create a Infrastructure” and then use “Create VPC Endpoint” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -443,6 +505,7 @@
     {
       "name": "AWS Workshop – IAM Core Workshop (Formerly: IAM Immersion Day)",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/18b3622c-5d4c-45c9-9834-6a7091109072",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using AWS Identity & Access Management (IAM).",
       "summary": "AWS Workshop – IAM Core Workshop (Formerly: IAM Immersion Day) is a guided lab using AWS Identity & Access Management (IAM). Work through “Introduction to Identity and Access Management (IAM)” and then use “Policies and Permissions in IAM” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -450,6 +513,7 @@
     {
       "name": "AWS Workshop – IAM Identity Center: Empowering Secure Access to Generative AI Applications",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/d6323be2-38f4-457e-aaf5-08af211f3681",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon Q and AWS IAM Identity Center.",
       "summary": "AWS Workshop – IAM Identity Center: Empowering Secure Access to Generative AI Applications is a guided lab using Amazon Q and AWS IAM Identity Center. Work through “Configure access to Amazon Q Developer” and then use “Create an Amazon Q Business application” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -457,6 +521,7 @@
     {
       "name": "AWS Workshop – Integrating IAM Access Analyzer into a CI/CD Pipeline",
       "url": "https://catalog.workshops.aws/workshops/fff8e490-f397-43d2-ae26-737a6dc4ac68",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using AWS CodePipeline and AWS Identity & Access Management (IAM).",
       "summary": "AWS Workshop – Integrating IAM Access Analyzer into a CI/CD Pipeline is a guided lab using AWS CodePipeline and AWS Identity & Access Management (IAM). Work through “AWS IAM Access Analyzer” and then use “Validate Policy” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -464,6 +529,7 @@
     {
       "name": "AWS Workshop – Serverless Security Workshop",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/026f84fd-f589-4a59-a4d1-81dc543fcd30",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using AWS Lambda and Amazon API Gateway.",
       "summary": "AWS Workshop – Serverless Security Workshop is a guided lab using AWS Lambda and Amazon API Gateway. Work through “A: Scoped down permission using IAM Access Analyzer” and then use “C: Permission Boundary” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -471,6 +537,7 @@
     {
       "name": "Google Codelabs – Cloud Armor and TCP/SSL Proxy Load Balancers - Rate limiting and IP Deny list Codelab",
       "url": "https://codelabs.developers.google.com/codelabs/tcp-proxylb-ssl-proxylb",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Cloud Armor and TCP/SSL Proxy Load Balancers - Rate limiting and IP Deny list Codelab.",
       "summary": "Google Codelabs – Cloud Armor and TCP/SSL Proxy Load Balancers - Rate limiting and IP Deny list Codelab is a practical lab with steps such as “Create backend services” and “Configuring the load balancer”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -478,6 +545,7 @@
     {
       "name": "Google Codelabs – Cloud Armor for NLB/VM with User Defined Rules",
       "url": "https://codelabs.developers.google.com/codelabs/ca4nlb-phase2",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Cloud Armor for NLB/VM with User Defined Rules.",
       "summary": "Google Codelabs – Cloud Armor for NLB/VM with User Defined Rules is a practical lab with steps such as “Create Target VPC Network” and “Create Target VM Instances”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -485,6 +553,7 @@
     {
       "name": "Google Codelabs – Cloud Armor NamedIP List",
       "url": "https://codelabs.developers.google.com/codelabs/cloud-cloudarmor",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Cloud Armor NamedIP List.",
       "summary": "Google Codelabs – Cloud Armor NamedIP List is a practical lab with steps such as “Simplifying configuration and management by using pre configured rules” and “Create VPC network”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -492,6 +561,7 @@
     {
       "name": "Google Codelabs – Defending Edge Cache with Cloud Armor",
       "url": "https://codelabs.developers.google.com/codelabs/edgesecuritypolicy-ca",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Defending Edge Cache with Cloud Armor.",
       "summary": "Google Codelabs – Defending Edge Cache with Cloud Armor is a practical lab with steps such as “Create a Cloud Storage Bucket” and “Create a Load Balancer”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -499,6 +569,7 @@
     {
       "name": "Google Codelabs – Rate Limiting with Cloud Armor",
       "url": "https://codelabs.developers.google.com/codelabs/cloud-armor-rate-limiting",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Rate Limiting with Cloud Armor.",
       "summary": "Google Codelabs – Rate Limiting with Cloud Armor is a practical lab with steps such as “Configure firewall rules to allow HTTP traffic to backends” and “Configure instance templates and create managed instance groups”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -506,6 +577,7 @@
     {
       "name": "Google Codelabs – Retrieving Credentials/Secrets from Secret Manager with Spring Boot",
       "url": "https://codelabs.developers.google.com/codelabs/cloud-spring-cloud-gcp-secret-manager",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Retrieving Credentials/Secrets from Secret Manager with Spring Boot.",
       "summary": "Google Codelabs – Retrieving Credentials/Secrets from Secret Manager with Spring Boot is a practical lab with steps such as “Configure a Secret” and “Create a new Spring Boot REST Service”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -513,6 +585,7 @@
     {
       "name": "Google Codelabs – Using Secret Manager with Python",
       "url": "https://codelabs.developers.google.com/codelabs/secret-manager-python",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Using Secret Manager with Python.",
       "summary": "Google Codelabs – Using Secret Manager with Python is a practical lab with steps such as “Create a secret” and “Using Secret Manager with Cloud Functions”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -520,6 +593,7 @@
     {
       "name": "Federal Cyber Defense Skilling Academy",
       "url": "https://www.cisa.gov/topics/cybersecurity-best-practices/federal-cyber-defense-skilling-academy",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Federal Cyber Defense Skilling Academy with defensive security instruction and exercises.",
       "summary": "Work through Federal Cyber Defense Skilling Academy with defensive security instruction and exercises. Sections include Federal Cyber Defense Skilling Academy, About the Federal Cyber Defense Skilling Academy, Applications Now Open!.",
       "price": "free"
@@ -527,6 +601,7 @@
     {
       "name": "Incident Response Training",
       "url": "https://www.cisa.gov/resources-tools/programs/Incident-Response-Training",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Incident Response Training with defensive security instruction and exercises.",
       "summary": "Work through Incident Response Training with defensive security instruction and exercises. Sections include Resources & Tools, Awareness Webinars (100-level courses), Upcoming Awareness Webinar.",
       "price": "free"
@@ -534,6 +609,7 @@
     {
       "name": "IR117 Incident Response Triage: Cyber Threat Intelligence Development",
       "url": "https://www.cisa.gov/resources-tools/training/ir117-incident-response-triage-cyber-threat-intelligence-development",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through IR117 Incident Response Triage: Cyber Threat Intelligence Development with defensive security instruction and exercises.",
       "summary": "Work through IR117 Incident Response Triage: Cyber Threat Intelligence Development with defensive security instruction and exercises. Sections include Additional Details.",
       "price": "free"
@@ -541,6 +617,7 @@
     {
       "name": "IR111: Using the CISA Incident Response Playbook at Your Organization",
       "url": "https://www.cisa.gov/resources-tools/training/ir111-using-cisa-incident-response-playbook-your-organization",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through IR111: Using the CISA Incident Response Playbook at Your Organization with defensive security instruction and exercises.",
       "summary": "Work through IR111: Using the CISA Incident Response Playbook at Your Organization with defensive security instruction and exercises. Sections include Additional Details.",
       "price": "free"
@@ -548,6 +625,7 @@
     {
       "name": "IR118 Incident Response Triage: Mitigation",
       "url": "https://www.cisa.gov/resources-tools/training/ir118-incident-response-triage-mitigation",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through IR118 Incident Response Triage: Mitigation with defensive security instruction and exercises.",
       "summary": "Work through IR118 Incident Response Triage: Mitigation with defensive security instruction and exercises. Sections include Additional Details.",
       "price": "free"
@@ -555,6 +633,7 @@
     {
       "name": "IR119 Incident Response Triage: Integrating Cyber Threat Intelligence",
       "url": "https://www.cisa.gov/resources-tools/training/ir119-incident-response-triage-integrating-cyber-threat-intelligence",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through IR119 Incident Response Triage: Integrating Cyber Threat Intelligence with defensive security instruction and exercises.",
       "summary": "Work through IR119 Incident Response Triage: Integrating Cyber Threat Intelligence with defensive security instruction and exercises. Sections include Additional Details.",
       "price": "free"
@@ -562,6 +641,7 @@
     {
       "name": "IR211: Using the CISA Incident Response Playbook at your Organization",
       "url": "https://www.cisa.gov/resources-tools/training/ir211-using-cisa-incident-response-playbook-your-organization",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through IR211: Using the CISA Incident Response Playbook at your Organization with defensive security instruction and exercises.",
       "summary": "Work through IR211: Using the CISA Incident Response Playbook at your Organization with defensive security instruction and exercises. Sections include Additional Details.",
       "price": "free"
@@ -569,6 +649,7 @@
     {
       "name": "Automation and orchestration",
       "url": "https://www.splunk.com/en_us/solutions/automate-and-orchestrate-the-soc.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Automation and orchestration with defensive security instruction and exercises.",
       "summary": "Work through Automation and orchestration with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
       "price": "free"
@@ -576,6 +657,7 @@
     {
       "name": "Security monitoring",
       "url": "https://www.splunk.com/en_us/solutions/security-monitoring.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Security monitoring with defensive security instruction and exercises.",
       "summary": "Work through Security monitoring with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
       "price": "free"
@@ -583,6 +665,7 @@
     {
       "name": "Optimize cloud monitoring",
       "url": "https://www.splunk.com/en_us/solutions/extend-visibility-to-the-cloud.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Optimize cloud monitoring with defensive security instruction and exercises.",
       "summary": "Work through Optimize cloud monitoring with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
       "price": "free"
@@ -590,6 +673,7 @@
     {
       "name": "Infrastructure Monitoring Guided Product Tour",
       "url": "https://www.splunk.com/en_us/form/infrastructure-monitoring-tour.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Infrastructure Monitoring Guided Product Tour with defensive security instruction and exercises.",
       "summary": "Work through Infrastructure Monitoring Guided Product Tour with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
       "price": "free"
@@ -597,6 +681,7 @@
     {
       "name": "Aerospace and Defense Solutions",
       "url": "https://www.splunk.com/en_us/solutions/industries/aerospace-defense.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Aerospace and Defense Solutions with defensive security instruction and exercises.",
       "summary": "Work through Aerospace and Defense Solutions with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
       "price": "free"
@@ -604,6 +689,7 @@
     {
       "name": "What’s IT Monitoring? IT Systems Monitoring Explained",
       "url": "https://www.splunk.com/en_us/blog/learn/it-monitoring.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises.",
       "summary": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises. Sections include What is IT systems monitoring?, What to monitor in IT systems, Four golden signals.",
       "price": "paid"
@@ -611,6 +697,7 @@
     {
       "name": "CIS Critical Security Controls®",
       "url": "https://www.cisecurity.org/controls",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through CIS Critical Security Controls® with defensive security instruction and exercises.",
       "summary": "Work through CIS Critical Security Controls® with defensive security instruction and exercises. Sections include CIS Controls® at a Glance, With the CIS Controls, You Can..., Simplify Your Approach to Threat Protection.",
       "price": "free"
@@ -618,6 +705,7 @@
     {
       "name": "Special Event Risk Analysis & Advisory Services",
       "url": "https://www.cisecurity.org/event-risk-analysis-services",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Special Event Risk Analysis & Advisory Services with defensive security instruction and exercises.",
       "summary": "Work through Special Event Risk Analysis & Advisory Services with defensive security instruction and exercises. Sections include Protect Your Event: Capabilities and Approach, We ensure your awareness with reporting of:, Plan for Your Event.",
       "price": "free"
@@ -625,6 +713,7 @@
     {
       "name": "Albert Network Detection and Response",
       "url": "https://www.cisecurity.org/services/albert-network-detection-and-response",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through Albert Network Detection and Response with defensive security instruction and exercises.",
       "summary": "Work through Albert Network Detection and Response with defensive security instruction and exercises. Sections include Albert is Evolving., How Albert Helps You..., Monitors for malicious traffic.",
       "price": "free"
@@ -632,6 +721,7 @@
     {
       "name": "CIS Critical Security Controls v8.1 — Brazilian Portuguese",
       "url": "https://www.cisecurity.org/insights/white-papers/cis-critical-security-controls-v8-1-brazilian-portuguese",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through CIS Critical Security Controls v8.1 — Brazilian Portuguese with defensive security instruction and exercises.",
       "summary": "Work through CIS Critical Security Controls v8.1 — Brazilian Portuguese with defensive security instruction and exercises. Follow the examples in order and use the included material to check your understanding of the topic.",
       "price": "free"
@@ -639,6 +729,7 @@
     {
       "name": "Microsoft Learn Path – Deploy Defender for IoT for OT monitoring",
       "url": "https://learn.microsoft.com/en-us/training/paths/defender-iot-deploy-ot-monitoring/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Deploy Defender for IoT for OT monitoring with 5 connected modules on Microsoft Learn.",
       "summary": "Study Deploy Defender for IoT for OT monitoring with 5 connected modules on Microsoft Learn. The learning path includes sections to prepare to deploy Microsoft Defender for IoT, onboard your first OT sensor to Microsoft Defender for IoT, fine-tune your Microsoft Defender for IoT OT sensor. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "freemium"
@@ -646,6 +737,7 @@
     {
       "name": "Microsoft Learn Path – Manage security posture by using Microsoft Defender for Cloud",
       "url": "https://learn.microsoft.com/en-us/training/paths/manage-security-posture-defender-cloud/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Manage security posture by using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn.",
       "summary": "Study Manage security posture by using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn. The learning path includes sections to identify security risks by using Cloud Security Posture Management, evaluate regulatory compliance in Defender for Cloud. Review the knowledge checks to see which subjects you need to study again.",
       "price": "free"
@@ -653,6 +745,7 @@
     {
       "name": "Microsoft Learn Path – Manage identity and access in Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/paths/manage-identity-and-access/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Manage identity and access in Microsoft Entra ID with 3 connected modules on Microsoft Learn.",
       "summary": "Study Manage identity and access in Microsoft Entra ID with 3 connected modules on Microsoft Learn. The learning path includes sections to manage users and groups in Microsoft Entra ID, secure Microsoft Entra users with multifactor authentication. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -660,6 +753,7 @@
     {
       "name": "Microsoft Learn Path – Configure and govern entitlement with Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/paths/configure-manage-entitlement-microsoft-entra-id/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Configure and govern entitlement with Microsoft Entra ID with 4 connected modules on Microsoft Learn.",
       "summary": "Study Configure and govern entitlement with Microsoft Entra ID with 4 connected modules on Microsoft Learn. The learning path includes sections to plan and implement entitlement management, plan, implement, and manage access review, monitor and maintain Microsoft Entra ID. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -667,6 +761,7 @@
     {
       "name": "Microsoft Learn Path – Mitigate threats using Microsoft Defender for Cloud",
       "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-azure-defender/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Mitigate threats using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn.",
       "summary": "Study Mitigate threats using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn. The learning path includes sections to plan for cloud workload protections using Microsoft Defender for Cloud, connect Azure assets to Microsoft Defender for Cloud, connect non-Azure resources to Microsoft Defender for Cloud. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -674,6 +769,7 @@
     {
       "name": "Microsoft Learn Path – Plan and implement an identity governance strategy",
       "url": "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Plan and implement an identity governance strategy with 4 connected modules on Microsoft Learn.",
       "summary": "Study Plan and implement an identity governance strategy with 4 connected modules on Microsoft Learn. The learning path includes sections to plan and implement entitlement management, plan, implement, and manage access review, plan and implement privileged access. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -681,6 +777,7 @@
     {
       "name": "Microsoft Learn Path – Enhance security operations by using Microsoft Security Copilot",
       "url": "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Enhance security operations by using Microsoft Security Copilot with 6 connected modules on Microsoft Learn.",
       "summary": "Study Enhance security operations by using Microsoft Security Copilot with 6 connected modules on Microsoft Learn. The learning path includes sections to introduction to generative AI and agents, describe Microsoft Security Copilot, describe the core features of Microsoft Security Copilot. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -688,6 +785,7 @@
     {
       "name": "Microsoft Learn Path – Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel",
       "url": "https://learn.microsoft.com/en-us/training/paths/secure-azure-using-microsoft-defender-cloud-sentinel/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel with 4 connected modules on Microsoft Learn.",
       "summary": "Study Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel with 4 connected modules on Microsoft Learn. The learning path includes sections to implement and manage enforcement of cloud governance policies, manage security posture by using Microsoft Defender for Cloud, configure and manage security monitoring and automation solutions. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -695,6 +793,7 @@
     {
       "name": "Microsoft Learn Path – Implement an identity management solution using Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Implement an identity management solution using Microsoft Entra ID with 4 connected modules on Microsoft Learn.",
       "summary": "Study Implement an identity management solution using Microsoft Entra ID with 4 connected modules on Microsoft Learn. The learning path includes sections to implement initial configuration of Microsoft Entra ID, create, configure, and manage identities, implement and manage external identities. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -702,6 +801,7 @@
     {
       "name": "Microsoft Learn Path – Secure storage for Azure Files and Azure Blob Storage",
       "url": "https://learn.microsoft.com/en-us/training/paths/implement-storage-azure-files-azure-blob-storage/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Secure storage for Azure Files and Azure Blob Storage with 4 connected modules on Microsoft Learn.",
       "summary": "Study Secure storage for Azure Files and Azure Blob Storage with 4 connected modules on Microsoft Learn. The learning path includes sections to configure Azure Blob Storage, configure Azure Files, configure Azure Storage security. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "freemium"
@@ -709,6 +809,7 @@
     {
       "name": "Microsoft Learn Path – Configure SIEM security operations using Microsoft Sentinel",
       "url": "https://learn.microsoft.com/en-us/training/paths/configure-security-information-event-management-operations-using-microsoft-sentinel/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Configure SIEM security operations using Microsoft Sentinel with 6 connected modules on Microsoft Learn.",
       "summary": "Study Configure SIEM security operations using Microsoft Sentinel with 6 connected modules on Microsoft Learn. The learning path includes sections to create and manage Microsoft Sentinel workspaces, connect Microsoft services to Microsoft Sentinel, connect Windows hosts to Microsoft Sentinel. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "freemium"
@@ -716,6 +817,7 @@
     {
       "name": "Microsoft Learn Path – Design security operations, identity, and compliance capabilities",
       "url": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-operations-identity-compliance-capabilities/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Design security operations, identity, and compliance capabilities with 6 connected modules on Microsoft Learn.",
       "summary": "Study Design security operations, identity, and compliance capabilities with 6 connected modules on Microsoft Learn. The learning path includes sections to design solutions for regulatory compliance, design solutions for identity and access management, design solutions for securing privileged access. Review the knowledge checks to see which subjects you need to study again.",
       "price": "free"
@@ -723,6 +825,7 @@
     {
       "name": "Microsoft Learn Path – Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls",
       "url": "https://learn.microsoft.com/en-us/training/paths/secure-azure-services-workloads-defender-cloud/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls with 7 connected modules on Microsoft Learn.",
       "summary": "Study Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls with 7 connected modules on Microsoft Learn. The learning path includes sections to examine Defender for Cloud regulatory compliance standards, enable Defender for Cloud on your Azure subscription, explore just-in-time virtual machine access. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "freemium"
@@ -730,6 +833,7 @@
     {
       "name": "Microsoft Learn Path – Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/paths/prepare-infrastructure-devices-intune-microsoft-entra-id/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID with 5 connected modules on Microsoft Learn.",
       "summary": "Study Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID with 5 connected modules on Microsoft Learn. The learning path includes sections to understand endpoint management strategies and Microsoft Intune, configure Microsoft Entra ID for device and policy management, administer device identity and authentication using Microsoft Entra ID. Review the knowledge checks to see which subjects you need to study again.",
       "price": "free"
@@ -737,6 +841,7 @@
     {
       "name": "Google Skills – Getting Started with Security Command Center Enterprise",
       "url": "https://www.skills.google/course_templates/960",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Getting Started with Security Command Center Enterprise.",
       "summary": "Google Skills – Getting Started with Security Command Center Enterprise provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -744,6 +849,7 @@
     {
       "name": "Google Skills – Mitigate Threats and Vulnerabilities with Security Command Center",
       "url": "https://www.skills.google/course_templates/759",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Mitigate Threats and Vulnerabilities with Security Command Center.",
       "summary": "Google Skills – Mitigate Threats and Vulnerabilities with Security Command Center provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -751,6 +857,7 @@
     {
       "name": "Google Skills – Security Command Center Fundamentals",
       "url": "https://www.skills.google/course_templates/953",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Security Command Center Fundamentals.",
       "summary": "Google Skills – Security Command Center Fundamentals provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -758,6 +865,7 @@
     {
       "name": "Google Skills – Foundations of Identity and Access Management",
       "url": "https://www.skills.google/course_templates/1515",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Foundations of Identity and Access Management.",
       "summary": "Google Skills – Foundations of Identity and Access Management provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -765,6 +873,7 @@
     {
       "name": "Google Skills – Privileged Access with IAM",
       "url": "https://www.skills.google/course_templates/1337",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Privileged Access with IAM.",
       "summary": "Google Skills – Privileged Access with IAM provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -772,6 +881,7 @@
     {
       "name": "Google Skills – Protect Cloud Traffic with Chrome Enterprise Premium Security",
       "url": "https://www.skills.google/course_templates/784",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Protect Cloud Traffic with Chrome Enterprise Premium Security.",
       "summary": "Google Skills – Protect Cloud Traffic with Chrome Enterprise Premium Security provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -779,6 +889,7 @@
     {
       "name": "Google Skills – Create a Secure Data Lake on Cloud Storage",
       "url": "https://www.skills.google/course_templates/704",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Create a Secure Data Lake on Cloud Storage.",
       "summary": "Google Skills – Create a Secure Data Lake on Cloud Storage provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -786,6 +897,7 @@
     {
       "name": "Google Skills – Trust and Security with Google Cloud",
       "url": "https://www.skills.google/course_templates/945",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Trust and Security with Google Cloud.",
       "summary": "Google Skills – Trust and Security with Google Cloud provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -793,6 +905,7 @@
     {
       "name": "Google Skills – Security Best Practices in Google Cloud: Compute",
       "url": "https://www.skills.google/course_templates/1896",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Security Best Practices in Google Cloud: Compute.",
       "summary": "Google Skills – Security Best Practices in Google Cloud: Compute provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -800,6 +913,7 @@
     {
       "name": "Google Skills – Implement Cloud Security Fundamentals on Google Cloud",
       "url": "https://www.skills.google/course_templates/645",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Implement Cloud Security Fundamentals on Google Cloud.",
       "summary": "Google Skills – Implement Cloud Security Fundamentals on Google Cloud provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -807,6 +921,7 @@
     {
       "name": "Google Skills – Modern Security Operations",
       "url": "https://www.skills.google/course_templates/1153",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Modern Security Operations.",
       "summary": "Google Skills – Modern Security Operations provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -814,6 +929,7 @@
     {
       "name": "Google Skills – Google Security Operations - Deep Dive",
       "url": "https://www.skills.google/course_templates/972",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Google Security Operations - Deep Dive.",
       "summary": "Google Skills – Google Security Operations - Deep Dive provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -821,6 +937,7 @@
     {
       "name": "Google Skills – Quiz: GDC Air-Gapped Security Operator Fundamentals",
       "url": "https://www.skills.google/course_templates/1196",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Quiz: GDC Air-Gapped Security Operator Fundamentals.",
       "summary": "Google Skills – Quiz: GDC Air-Gapped Security Operator Fundamentals provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -828,6 +945,7 @@
     {
       "name": "Google Skills – Introduction Google Security Operations (SOAR)",
       "url": "https://www.skills.google/course_templates/1462",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Introduction Google Security Operations (SOAR).",
       "summary": "Google Skills – Introduction Google Security Operations (SOAR) provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -835,6 +953,7 @@
     {
       "name": "Google Skills – Google Security Operations - SOAR Analyst",
       "url": "https://www.skills.google/course_templates/567",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for defensive configuration and security operations. Google Security Operations - SOAR Analyst.",
       "summary": "Google Skills – Google Security Operations - SOAR Analyst provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
       "price": "freemium"
@@ -842,6 +961,7 @@
     {
       "name": "CISA Tabletop Exercise Packages",
       "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Facilitate a cybersecurity incident-response tabletop using CISA’s scenario and planning packages.",
       "summary": "Facilitate a cybersecurity incident-response tabletop using CISA’s scenario and planning packages. The collection groups cybersecurity scenarios and provides exercise documents for setting objectives, moderating discussions, recording outcomes, and reviewing response decisions with participants.",
       "price": "free"
@@ -849,6 +969,7 @@
     {
       "name": "Google Codelabs – Encrypt and decrypt data with Cloud KMS",
       "url": "https://codelabs.developers.google.com/codelabs/encrypt-and-decrypt-data-with-cloud-kms",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Encrypt and decrypt data with Cloud KMS.",
       "summary": "Use a step-by-step Google codelab to practice Encrypt and decrypt data with Cloud KMS. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -856,6 +977,7 @@
     {
       "name": "Google Codelabs – Encrypt and decrypt data with Cloud KMS (Asymmetric)",
       "url": "https://codelabs.developers.google.com/codelabs/encrypt-and-decrypt-data-with-cloud-kms-asymmetric",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Encrypt and decrypt data with Cloud KMS (Asymmetric).",
       "summary": "Use a step-by-step Google codelab to practice Encrypt and decrypt data with Cloud KMS (Asymmetric). Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -863,6 +985,7 @@
     {
       "name": "Google Codelabs – Sign and verify data with Cloud KMS (Asymmetric)",
       "url": "https://codelabs.developers.google.com/codelabs/sign-and-verify-data-with-cloud-kms-asymmetric",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Sign and verify data with Cloud KMS (Asymmetric).",
       "summary": "Use a step-by-step Google codelab to practice Sign and verify data with Cloud KMS (Asymmetric). Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -870,6 +993,7 @@
     {
       "name": "Google Codelabs – Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU)",
       "url": "https://codelabs.developers.google.com/codelabs/inference-gke-clusternetworkpolicy",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU).",
       "summary": "Use a step-by-step Google codelab to practice Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU). The walkthrough has sections on Deploy Workload vLLM and Gemma. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -877,6 +1001,7 @@
     {
       "name": "Microsoft Learn – Integrate Microsoft Defender XDR with Microsoft Sentinel",
       "url": "https://learn.microsoft.com/en-us/training/modules/integrate-microsoft-defender-xdr-with-microsoft-sentinel/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Integrate Microsoft Defender XDR with Microsoft Sentinel.",
       "summary": "Microsoft Learn – Integrate Microsoft Defender XDR with Microsoft Sentinel includes a guided practical exercise. Use the unit on connect Microsoft Sentinel to Microsoft Defender XDR. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -884,6 +1009,7 @@
     {
       "name": "Microsoft Learn – Plan, implement, and administer Conditional Access",
       "url": "https://learn.microsoft.com/en-us/training/modules/plan-implement-administer-conditional-access/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Plan, implement, and administer Conditional Access.",
       "summary": "Microsoft Learn – Plan, implement, and administer Conditional Access includes a guided practical exercise. Use the unit on work with security defaults. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -891,6 +1017,7 @@
     {
       "name": "Microsoft Learn – Monitor and report on security events in Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/modules/monitor-report-aad-security-events/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Monitor and report on security events in Microsoft Entra ID.",
       "summary": "Microsoft Learn – Monitor and report on security events in Microsoft Entra ID includes a guided practical exercise. Use the unit on set up and view sign-in logs and audit logs. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -898,6 +1025,7 @@
     {
       "name": "Microsoft Learn – Manage and implement authentication methods in Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/modules/manage-implement-authentication-methods/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Manage and implement authentication methods in Microsoft Entra ID.",
       "summary": "Microsoft Learn – Manage and implement authentication methods in Microsoft Entra ID includes a guided practical exercise. Use the unit on configure authentication methods in Microsoft Entra ID. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -905,6 +1033,7 @@
     {
       "name": "Microsoft Learn – Plan for cloud workload protections using Microsoft Defender for Cloud",
       "url": "https://learn.microsoft.com/en-us/training/modules/what-is-azure-defender/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Plan for cloud workload protections using Microsoft Defender for Cloud.",
       "summary": "Microsoft Learn – Plan for cloud workload protections using Microsoft Defender for Cloud includes a guided practical exercise. Use the unit on microsoft Defender for Cloud interactive guide. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -912,6 +1041,7 @@
     {
       "name": "Microsoft Learn – Enable Defender for Cloud on your Azure subscription",
       "url": "https://learn.microsoft.com/en-us/training/modules/enable-defender-cloud-azure-subscription/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Enable Defender for Cloud on your Azure subscription.",
       "summary": "Microsoft Learn – Enable Defender for Cloud on your Azure subscription includes a guided practical exercise. Use the unit on configuring Microsoft Defender for Cloud for enhanced protection. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "freemium"
@@ -919,6 +1049,7 @@
     {
       "name": "Microsoft Learn – Guided Project: Set up new employee access (Entra ID and RBAC)",
       "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-new-employee-access/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Guided Project: Set up new employee access (Entra ID and RBAC).",
       "summary": "Microsoft Learn – Guided Project: Set up new employee access (Entra ID and RBAC) includes a guided practical exercise. Use the unit on create user and group. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -926,6 +1057,7 @@
     {
       "name": "Microsoft Learn – Monitor and maintain Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/modules/monitor-maintain-azure-active-directory/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Monitor and maintain Microsoft Entra ID.",
       "summary": "Microsoft Learn – Monitor and maintain Microsoft Entra ID includes a guided practical exercise. Use the unit on connect data from Microsoft Entra ID to Microsoft Sentinel. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -933,6 +1065,7 @@
     {
       "name": "Microsoft Learn – Threat hunting with Microsoft Sentinel",
       "url": "https://learn.microsoft.com/en-us/training/modules/hunt-threats-sentinel/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Threat hunting with Microsoft Sentinel.",
       "summary": "Microsoft Learn – Threat hunting with Microsoft Sentinel includes a guided practical exercise. Use the unit on explore creation and management of threat-hunting queries. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "freemium"
@@ -940,6 +1073,7 @@
     {
       "name": "Microsoft Learn – Implement initial configuration of Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/modules/implement-initial-configuration-of-azure-active-directory/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Implement initial configuration of Microsoft Entra ID.",
       "summary": "Microsoft Learn – Implement initial configuration of Microsoft Entra ID includes a guided practical exercise. Use the unit on manage users roles. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -947,6 +1081,7 @@
     {
       "name": "Microsoft Learn – Threat response with Microsoft Sentinel playbooks",
       "url": "https://learn.microsoft.com/en-us/training/modules/threat-response-sentinel-playbooks/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Threat response with Microsoft Sentinel playbooks.",
       "summary": "Microsoft Learn – Threat response with Microsoft Sentinel playbooks includes a guided practical exercise. Use the unit on create a Microsoft Sentinel playbook. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -954,6 +1089,7 @@
     {
       "name": "Microsoft Learn – Security incident management in Microsoft Sentinel",
       "url": "https://learn.microsoft.com/en-us/training/modules/incident-management-sentinel/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Security incident management in Microsoft Sentinel.",
       "summary": "Microsoft Learn – Security incident management in Microsoft Sentinel includes a guided practical exercise. Use the unit on set up the Azure environment. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"
@@ -961,6 +1097,7 @@
     {
       "name": "Microsoft Learn – Protect data and control access with Microsoft Intune and Conditional Access",
       "url": "https://learn.microsoft.com/en-us/training/modules/protect-data-control-access-intune-conditional-access/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Protect data and control access with Microsoft Intune and Conditional Access.",
       "summary": "Microsoft Learn – Protect data and control access with Microsoft Intune and Conditional Access includes a guided practical exercise. Use the unit on protect data and control access with policies. Apply the operations lesson in a training environment and review the expected configuration or signals.",
       "price": "free"

@@ -8,6 +8,7 @@
     {
       "name": "Cisco Packet Tracer",
       "url": "https://www.netacad.com/learning-collections/cisco-packet-tracer",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Free network simulation tool from Cisco for practicing routing, switching, and network configuration.",
       "summary": "Cisco Packet Tracer lets learners build simulated networks, connect routers and switches, and test configurations without physical equipment. A student can practice routing, switching, IoT, and cybersecurity scenarios, then observe how the virtual network behaves. It is a core lab tool for Cisco Networking Academy students and certification candidates.",
       "price": "free"
@@ -15,6 +16,7 @@
     {
       "name": "Kurose/Ross Wireshark Labs",
       "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Free hands-on Wireshark labs covering HTTP, DNS, TCP, UDP, IP, NAT, DHCP, and more protocols.",
       "summary": "The Kurose and Ross Wireshark Labs pair networking topics with packet capture exercises in protocols such as HTTP, DNS, TCP, UDP, and DHCP. Learners inspect real traffic and answer questions that tie packet fields to concepts from the textbook. They suit students who want a hands on bridge between theory and protocol behavior.",
       "price": "free"
@@ -22,6 +24,7 @@
     {
       "name": "Malware Traffic Analysis",
       "url": "https://www.malware-traffic-analysis.net/training-exercises.html",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Free PCAP-based traffic analysis exercises for learning network forensics and packet inspection.",
       "summary": "Malware Traffic Analysis provides PCAP exercises and notes for investigating suspicious network activity. Open a capture in Wireshark, identify communicating hosts and protocols, and reconstruct events from packet evidence. It is aimed at cybersecurity and forensics learners with basic networking knowledge who want realistic analysis practice using malware related traffic.",
       "price": "free"
@@ -29,6 +32,7 @@
     {
       "name": "CTF Academy - Network Forensics",
       "url": "https://ctfacademy.github.io/network/index.htm",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Free network forensics challenges teaching protocol analysis and Wireshark packet inspection skills.",
       "summary": "CTF Academy’s network forensics lessons explain protocols and packet analysis, then offer Wireshark challenges based on network artifacts. Learners inspect traffic and use evidence to answer investigative questions. It suits students exploring digital forensics who want a guided path from networking foundations to practical capture analysis.",
       "price": "free"
@@ -36,6 +40,7 @@
     {
       "name": "NetworkDirection Labs",
       "url": "https://networkdirection.net/labsandquizzes/labs/",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Free pre-built network labs for Cisco CML and VIRL covering routing, switching, and security topics.",
       "summary": "Network Direction’s prebuilt labs cover Cisco routing, switching, security, and other networking topics, with configurations that can be used in compatible simulators. Load a topology, complete the task, and test whether the network behaves as expected. It suits CCNA and CCNP learners who want practical scenarios alongside reading and quizzes.",
       "price": "free"
@@ -43,6 +48,7 @@
     {
       "name": "Cybrary",
       "url": "https://www.cybrary.it/practice-lab/network-segmentation",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Free virtual network labs covering segmentation, routing, and infrastructure skills with guided exercises.",
       "summary": "Cybrary’s catalog groups courses, labs, career paths, and certification preparation across cybersecurity and IT. Learners can browse a role or credential path and combine instruction with hands on activities. The current link opens the broad catalog, so users should search there for network segmentation and related infrastructure practice.",
       "price": "freemium",
@@ -51,6 +57,7 @@
     {
       "name": "Wireshark Sample Captures",
       "url": "https://www.wireshark.org/resources",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free library of PCAP files across hundreds of protocols for packet analysis practice.",
       "summary": "Wireshark’s official resources include sample captures, documentation, and tools for learning packet analysis. Download a PCAP, open it in Wireshark, and practice applying display filters or identifying protocol behavior. It is a practical source of traffic samples for students and analysts who want to sharpen capture reading skills.",
       "price": "free"
@@ -58,6 +65,7 @@
     {
       "name": "Cisco DevNet",
       "url": "https://developer.cisco.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free Cisco labs sandboxes and learning tracks for network automation and programmability.",
       "summary": "Cisco DevNet combines APIs, SDK documentation, sandboxes, and automation labs for developers and network engineers. Learners can explore an API, run a lab against Cisco tools, and build scripts that automate network tasks. It suits practitioners moving toward network programmability and software developers integrating with Cisco platforms.",
       "price": "free"
@@ -65,6 +73,7 @@
     {
       "name": "Boson NetSim",
       "url": "https://www.boson.com/netsim-cisco-network-simulator/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Paid Cisco network simulator with guided labs for CCNA and CCNP exam preparation.",
       "summary": "Boson NetSim provides guided virtual network labs for Cisco configuration and CCNA or CCNP preparation. Learners configure devices in realistic scenarios, observe results, and use the exercises to build confidence before working on hardware. It is aimed at certification candidates who want structured practice without setting up their own lab.",
       "price": "paid"
@@ -72,6 +81,7 @@
     {
       "name": "Boson Practice Labs",
       "url": "https://www.boson.com/online-practice-labs/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Paid virtual IT labs providing browser access to real routers switches and servers.",
       "summary": "Boson Practice Labs offers browser-based virtual environments with routers, switches, servers, and other IT systems. Learners complete guided tasks in a hosted lab instead of buying or configuring physical equipment. It suits students and professionals building practical infrastructure experience for technical roles and certifications.",
       "price": "paid"
@@ -79,6 +89,7 @@
     {
       "name": "NDG Online Networking",
       "url": "https://www.netdevgroup.com/online/courses/networking",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Paid browser-based networking labs aligned with Cisco and cybersecurity certifications.",
       "summary": "NDG Online provides hosted networking courses and labs for topics such as firewalls, traffic analysis, and network security. Learners work in browser accessible environments without needing local equipment, applying concepts in guided exercises. It serves networking and cybersecurity students who want structured hands-on practice aligned with technical skills.",
       "price": "paid"
@@ -86,6 +97,7 @@
     {
       "name": "Wireshark Labs",
       "url": "https://wiresharklabs.org/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Paid hands-on Wireshark labs with exercises and exam questions for certification prep.",
       "summary": "Wireshark Labs offers self paced packet analysis exercises built from real investigation captures. Learners inspect traffic, locate evidence, and review the reasoning behind answers while preparing for Wireshark focused certification. It suits analysts and network engineers who want structured practice interpreting packets and troubleshooting from realistic examples.",
       "price": "paid"
@@ -93,6 +105,7 @@
     {
       "name": "Packet Pioneer Training",
       "url": "https://packetpioneer.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Paid Wireshark and packet analysis training courses and certification preparation.",
       "summary": "Packet Pioneer’s courses teach Wireshark and packet analysis through real capture workflows, including troubleshooting and certification preparation. Learners practice moving from a symptom to evidence in the traffic, building a repeatable analysis method. It is aimed at network professionals and aspiring analysts who want focused, practical instruction.",
       "price": "paid"
@@ -100,6 +113,7 @@
     {
       "name": "Protohackers",
       "url": "https://protohackers.com/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Implement network protocols in your preferred language and test a running server against a remote judge.",
       "summary": "Each challenge describes a protocol that your server must speak. Start with a TCP echo service, deploy it and submit its address for automated testing. Later challenges give programmers practice handling structured messages and debugging differences between a specification and a running implementation.",
       "price": "free"
@@ -107,6 +121,7 @@
     {
       "name": "BGP Labs",
       "url": "https://bgplabs.net/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Practice routing with guided BGP configuration and troubleshooting labs in virtual networks.",
       "summary": "Start with a small router topology, establish a session between autonomous systems and decide which IPv4 prefixes to advertise. Later labs introduce route reflectors, IPv6 and routing policies. Setup instructions cover both a local lab and GitHub Codespaces.",
       "price": "free"
@@ -114,6 +129,7 @@
     {
       "name": "Kurose and Ross – Interactive Networking Problems",
       "url": "https://gaia.cs.umass.edu/kurose_ross/interactive/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Generate networking exercises on transmission delay, throughput, switching and protocol behavior.",
       "summary": "Choose a chapter problem, calculate your answer and reveal the worked solution. Generate a fresh set of values to see how changing a link speed or packet size affects the result. These exercises accompany Computer Networking: A Top-Down Approach and work well for independent exam practice.",
       "price": "free"
@@ -121,6 +137,7 @@
     {
       "name": "Mininet Walkthrough",
       "url": "https://mininet.org/walkthrough/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Simulate network topologies and inspect traffic with Mininet and Wireshark.",
       "summary": "Start with a small virtual network and run commands on its hosts to test connectivity and measure throughput. The walkthrough shows how custom topologies and packet inspection help explain what happens in a software-defined network.",
       "price": "free"
@@ -128,6 +145,7 @@
     {
       "name": "P4 Language Tutorials",
       "url": "https://github.com/p4lang/tutorials",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Write and test programmable packet-forwarding behavior in a simulated P4 network.",
       "summary": "Complete exercises that start with IPv4 forwarding and build toward measurement and programmable network abstractions. Each exercise supplies files and a reproducible environment so learners can compare their switch behavior against the expected result.",
       "price": "free"
@@ -135,6 +153,7 @@
     {
       "name": "NetworkAcademy CCNA Learning Path",
       "url": "https://www.networkacademy.io/ccna",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "A hands-on learning path covering networking, routing, switching, IPv6, wireless, and security fundamentals.",
       "summary": "The CCNA path combines networking lessons with practice across addressing, switching, routing, wireless, and security topics. Learners progress through a structured sequence and use hands-on activities to apply configuration concepts. Introductory material is available free, with additional paid options.",
       "price": "freemium"
@@ -142,6 +161,7 @@
     {
       "name": "zNetLaB Network Simulator Labs",
       "url": "https://znetlab.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Practice networking in a browser simulator.",
       "summary": "Use zNetLaB Network Simulator Labs to practice networking in a browser simulator. Use guided labs to connect devices, configure their addressing or routing, and inspect whether simulated traffic reaches its destination.",
       "price": "free"
@@ -149,6 +169,7 @@
     {
       "name": "Mininet-IPLab",
       "url": "https://mininet-iplab.github.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Emulate IP networks in practical exercises.",
       "summary": "Use Mininet-IPLab to emulate IP networks in practical exercises. Run Linux-based network topologies, inspect packets and examine how routing and transport behavior change across the experiments.",
       "price": "free"
@@ -156,6 +177,7 @@
     {
       "name": "Mininet Teaching and Learning",
       "url": "https://github.com/mininet/mininet/wiki/Teaching-and-Learning-with-Mininet",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Find reproducible networking experiments for Mininet.",
       "summary": "Use Mininet Teaching and Learning to find reproducible networking experiments for Mininet. Use the linked teaching exercises to create network topologies and observe traffic behavior without requiring physical networking equipment.",
       "price": "free"
@@ -163,6 +185,7 @@
     {
       "name": "OMNeT++ INET Tutorials",
       "url": "https://inet.omnetpp.org/docs/tutorials/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Simulate network protocols with guided experiments.",
       "summary": "Use OMNeT++ INET Tutorials to simulate network protocols with guided experiments. Run tutorial scenarios that model wired or wireless traffic and modify parameters to see how the resulting behavior changes.",
       "price": "free"
@@ -170,6 +193,7 @@
     {
       "name": "University of South Carolina Cybertraining Material",
       "url": "https://research.cec.sc.edu/cyberinfra/cybertraining",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Complete written networking simulation labs.",
       "summary": "Use University of South Carolina Cybertraining Material to complete written networking simulation labs. Browse hands-on lab sets covering Mininet, routing and cyberinfrastructure, then follow a workbook to build and inspect an experimental network.",
       "price": "free"
@@ -177,6 +201,7 @@
     {
       "name": "Netverdict Labs",
       "url": "https://netverdict.io/labs",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Practice routing and switching through virtual labs.",
       "summary": "Use Netverdict Labs to practice routing and switching through virtual labs. Select a lab spanning networking topics such as OSPF, BGP or VLANs and use its scenario to configure and verify a topology.",
       "price": "free"
@@ -184,6 +209,7 @@
     {
       "name": "PacketMentor Labs",
       "url": "https://packetmentor.com/labs/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Configure network topologies with downloadable simulation labs.",
       "summary": "Use PacketMentor Labs to configure network topologies with downloadable simulation labs. Use the supplied Packet Tracer or CML scenarios to practice switching, routing and verification against explicit goals.",
       "price": "free"
@@ -191,6 +217,7 @@
     {
       "name": "IPMininet Examples",
       "url": "https://ipmininet.readthedocs.io/en/latest/examples.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Run repeatable emulated IP networking experiments.",
       "summary": "Use IPMininet Examples to run repeatable emulated IP networking experiments. Try the supplied small topologies and change addressing or routes to see how packets move through the emulated network.",
       "price": "free"
@@ -198,6 +225,7 @@
     {
       "name": "inet Routing Tutorial",
       "url": "https://inet.omnetpp.org/docs/tutorials/ospf/doc/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Experiment with OSPF routing in an INET simulation.",
       "summary": "Use inet Routing Tutorial to experiment with OSPF routing in an INET simulation. Run the tutorial simulations and inspect neighbor relationships, route selection and how the network reacts to topology changes.",
       "price": "free"
@@ -205,6 +233,7 @@
     {
       "name": "Netlab BGP Routing Policy Labs",
       "url": "https://bgplabs.net/policy/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Practice path selection and BGP policy in a virtual network.",
       "summary": "Use Netlab BGP Routing Policy Labs to practice path selection and BGP policy in a virtual network. Use the policy scenarios to compare how routing decisions change when route attributes or filters are modified.",
       "price": "free"
@@ -212,6 +241,7 @@
     {
       "name": "Wireless Network Simulation in INET",
       "url": "https://inet.omnetpp.org/docs/tutorials/wireless/doc/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Run a staged wireless-network simulation.",
       "summary": "Use Wireless Network Simulation in INET to run a staged wireless-network simulation. Start with a small topology and follow the experiments to observe changing connectivity, traffic and communication behavior.",
       "price": "free"
@@ -219,6 +249,7 @@
     {
       "name": "ns-3 TCP Simulation Examples",
       "url": "https://www.nsnam.org/docs/models/html/tcp.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Run alternate TCP congestion-control scenarios in ns-3.",
       "summary": "Use ns-3 TCP Simulation Examples to run alternate TCP congestion-control scenarios in ns-3. Use the examples to compare simulated flow behavior under different congestion control and network conditions.",
       "price": "free"
@@ -226,6 +257,7 @@
     {
       "name": "Kathará Lab Repository",
       "url": "https://github.com/KatharaFramework/Kathara-Labs",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Reproduce IP networking experiments in containers.",
       "summary": "Use Kathará Lab Repository to reproduce IP networking experiments in containers. Launch the example topologies and compare how routing and application behavior change when you modify the configurations.",
       "price": "free"
@@ -233,6 +265,7 @@
     {
       "name": "Cisco DevNet CML Sandbox",
       "url": "https://developer.cisco.com/modeling-labs/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Use Cisco virtual lab guides to practice network simulation.",
       "summary": "Use Cisco DevNet CML Sandbox to use Cisco virtual lab guides to practice network simulation. Find the lab material and work through creating and running topologies to test device configuration in an isolated environment.",
       "price": "free"
@@ -240,6 +273,7 @@
     {
       "name": "Microsoft Learn – Configure Azure Virtual Network peering",
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-vnet-peering/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Configure Azure Virtual Network peering.",
       "summary": "Microsoft Learn – Configure Azure Virtual Network peering is a 38-minute intermediate module. Study its steps, then use the exercise to implement Intersite Connectivity and attempt the knowledge check.",
       "price": "free"
@@ -247,6 +281,7 @@
     {
       "name": "Microsoft Learn – Troubleshoot routing, traffic control and load balancing in Microsoft Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-routing-traffic-control-load-balancing/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Troubleshoot routing, traffic control and load balancing in Microsoft Azure.",
       "summary": "Microsoft Learn – Troubleshoot routing, traffic control and load balancing in Microsoft Azure is a 38-minute intermediate module. Study its steps, then use the exercise to troubleshoot routing, traffic control and load balancing issues and attempt the knowledge check.",
       "price": "freemium"
@@ -254,6 +289,7 @@
     {
       "name": "Microsoft Learn – Filter network traffic with a network security group using the Azure portal",
       "url": "https://learn.microsoft.com/en-us/training/modules/filter-network-traffic-network-security-group-using-azure-portal/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Filter network traffic with a network security group using the Azure portal.",
       "summary": "Microsoft Learn – Filter network traffic with a network security group using the Azure portal is a 97-minute intermediate module. Study its steps, then use the exercise to create a virtual network infrastructure and attempt the knowledge check.",
       "price": "freemium"
@@ -261,6 +297,7 @@
     {
       "name": "Microsoft Learn – Host your domain on Azure DNS",
       "url": "https://learn.microsoft.com/en-us/training/modules/host-domain-azure-dns/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Host your domain on Azure DNS.",
       "summary": "Microsoft Learn – Host your domain on Azure DNS is a 43-minute beginner module. Apply the lesson to create a DNS zone and an A record by using Azure DNS in the guided exercise.",
       "price": "freemium"
@@ -268,6 +305,7 @@
     {
       "name": "Microsoft Learn – Design and implement network monitoring",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-network-monitoring/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Design and implement network monitoring.",
       "summary": "Microsoft Learn – Design and implement network monitoring is a 28-minute intermediate module. Apply the lesson to monitor a load balancer resource using Azure monitor in the guided exercise.",
       "price": "free"
@@ -275,6 +313,7 @@
     {
       "name": "Microsoft Learn – Troubleshoot VPN gateways in Microsoft Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-vpn-gateways/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Troubleshoot VPN gateways in Microsoft Azure.",
       "summary": "Microsoft Learn – Troubleshoot VPN gateways in Microsoft Azure is a 47-minute intermediate module. Study its steps, then use the exercise to troubleshoot site-to-site VPN gateway connectivity and attempt the knowledge check.",
       "price": "freemium"
@@ -282,6 +321,7 @@
     {
       "name": "Microsoft Learn – Troubleshoot network security issues with Microsoft Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-network-security-issues/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Troubleshoot network security issues with Microsoft Azure.",
       "summary": "Microsoft Learn – Troubleshoot network security issues with Microsoft Azure is a 59-minute intermediate module. Study its steps, then use the exercise to troubleshoot issue connecting virtual machine scale set and attempt the knowledge check.",
       "price": "freemium"
@@ -289,6 +329,7 @@
     {
       "name": "Microsoft Learn – Design and implement network security",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-network-security-monitoring/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on Microsoft Learn module. Design and implement network security.",
       "summary": "Microsoft Learn – Design and implement network security is a 59-minute intermediate module. Apply the lesson to configure DDoS Protection on a virtual network using the Azure portal in the guided exercise.",
       "price": "free"
@@ -296,6 +337,7 @@
     {
       "name": "EVE-NG Labs",
       "url": "https://github.com/hegdepavankumar/eve-ng-labs",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with networking scenarios that run in a virtual lab environment.",
       "summary": "EVE-NG Labs provides learning material on networking scenarios that run in a virtual lab environment. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -303,6 +345,7 @@
     {
       "name": "TCP Lab",
       "url": "https://github.com/huangruiteng/TCP-Lab",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with network experiments that let learners inspect TCP behavior.",
       "summary": "TCP Lab provides learning material on network experiments that let learners inspect TCP behavior. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -310,6 +353,7 @@
     {
       "name": "Network Fundamentals Lab Collection",
       "url": "https://github.com/gnu-gnu/network-fundamentals-lab",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with fundamental configuration and connectivity exercises.",
       "summary": "Network Fundamentals Lab Collection provides learning material on fundamental configuration and connectivity exercises. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -317,6 +361,7 @@
     {
       "name": "Free5G Labs",
       "url": "https://github.com/free5gc/free5GLabs",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with practical network experiments involving mobile core infrastructure.",
       "summary": "Free5G Labs provides learning material on practical network experiments involving mobile core infrastructure. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -324,6 +369,7 @@
     {
       "name": "Kubernetes Network Labs",
       "url": "https://github.com/korvus81/k8s-net-labs",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with container network connectivity and routing practice.",
       "summary": "Kubernetes Network Labs provides learning material on container network connectivity and routing practice. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -331,6 +377,7 @@
     {
       "name": "Container Network Lab Examples",
       "url": "https://github.com/srl-labs/netbox-nrx-clab",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with working topology examples for network exercises.",
       "summary": "Container Network Lab Examples provides learning material on working topology examples for network exercises. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -338,6 +385,7 @@
     {
       "name": "Network Engineering Labs for CCNA 2026",
       "url": "https://github.com/TushanDorsey/Network-Engineering-Labs-CCNA-2026",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with hands-on networking scenarios organized around Cisco topics.",
       "summary": "Network Engineering Labs for CCNA 2026 provides learning material on hands-on networking scenarios organized around Cisco topics. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -345,6 +393,7 @@
     {
       "name": "CCNA Course Lab Set",
       "url": "https://github.com/ntk148v/ccna-course-lab",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with hands-on Cisco networking curriculum exercises.",
       "summary": "CCNA Course Lab Set provides learning material on hands-on Cisco networking curriculum exercises. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -352,6 +401,7 @@
     {
       "name": "NetLab Archive",
       "url": "https://github.com/Mr-MRF-Dev/NetLab-Archive",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through a network lab with written network assignments and sample topologies.",
       "summary": "NetLab Archive provides learning material on written network assignments and sample topologies. Apply the scenario in the described environment, then inspect forwarding or connectivity to check whether the network meets its requirements.",
       "price": "free"
@@ -359,6 +409,7 @@
     {
       "name": "AWS Workshop – [WEB201] Improve Your Architecture with Amazon CloudFront",
       "url": "https://catalog.workshops.aws/workshops/4557215e-2a5c-4522-a69b-8d058aba088c",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon CloudFront.",
       "summary": "AWS Workshop – [WEB201] Improve Your Architecture with Amazon CloudFront is a guided lab using Amazon CloudFront. Work through “CloudFront Basic Configuration” and then use “Create a CloudFront Distribution” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -366,6 +417,7 @@
     {
       "name": "AWS Workshop – Approaches to layered security on Amazon VPC",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/04e6e6c8-c19b-40f9-8cc7-945669ca86b4",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon Route 53 and Amazon Virtual Private Cloud (Amazon VPC).",
       "summary": "AWS Workshop – Approaches to layered security on Amazon VPC is a guided lab using Amazon Route 53 and Amazon Virtual Private Cloud (Amazon VPC). Work through “Intro Task: Managing VPC access controls at scale” and then use “Lab A2: Implementing a DNS firewall” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -373,6 +425,7 @@
     {
       "name": "AWS Direct Connect & Hybrid DNS Workshop",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/5a1ba4bb-e16a-4e40-9fdb-6c1925e73a73",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon Route 53 and AWS Direct Connect.",
       "summary": "AWS Direct Connect & Hybrid DNS Workshop is a guided lab using Amazon Route 53 and AWS Direct Connect. Work through “Provision Direct Connect Connectivity” and then use “Create Direct Connect Gateway” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -380,6 +433,7 @@
     {
       "name": "AWS Direct Connect Resiliency Workshop",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/6bce0ae3-2ab1-4541-b014-2647b429b710",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using AWS Direct Connect.",
       "summary": "AWS Direct Connect Resiliency Workshop is a guided lab using AWS Direct Connect. Work through “Create and associate Direct Connect Gateway” and then use “Order Connections” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -387,6 +441,7 @@
     {
       "name": "AWS Gateway Load Balancer Workshop",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/ae291640-10fe-4c0b-982f-9b9a61dbad26",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon Virtual Private Cloud (Amazon VPC) and AWS Transit Gateway.",
       "summary": "AWS Gateway Load Balancer Workshop is a guided lab using Amazon Virtual Private Cloud (Amazon VPC) and AWS Transit Gateway. Work through “Deploying Infrastructure” and then use “CloudFormation Deployment” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -394,6 +449,7 @@
     {
       "name": "AWS Networking Workshop",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/e4953d7d-f92f-4521-89a5-0002765de750",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon Virtual Private Cloud (Amazon VPC) and AWS Site-to-Site VPN.",
       "summary": "AWS Networking Workshop is a guided lab using Amazon Virtual Private Cloud (Amazon VPC) and AWS Site-to-Site VPN. Work through “Internet Connectivity” and then use “Test Connectivity” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -401,6 +457,7 @@
     {
       "name": "AWS Workshop – Securing AWS Network Traffic: Network Firewall & DNS Firewall Workshop",
       "url": "https://catalog.us-east-1.prod.workshops.aws/workshops/cbfa9f18-1175-4916-b7e7-e33dbbca9f9d",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using AWS Network Firewall and Amazon Route 53.",
       "summary": "AWS Workshop – Securing AWS Network Traffic: Network Firewall & DNS Firewall Workshop is a guided lab using AWS Network Firewall and Amazon Route 53. Work through “Amazon Route 53 Resolver DNS Firewall” and then use “How Route 53 Resolver DNS Firewall Evaluates Traffic” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -408,6 +465,7 @@
     {
       "name": "AWS Workshop – Securing your network perimeter through observability",
       "url": "https://catalog.workshops.aws/workshops/ed8e8b88-c88c-4bdb-adbf-7c61bae45eb4",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Hands-on AWS workshop using Amazon CloudWatch and Amazon CloudWatch Logs.",
       "summary": "AWS Workshop – Securing your network perimeter through observability is a guided lab using Amazon CloudWatch and Amazon CloudWatch Logs. Work through “Problem Analysis” and then use “Implementation” to see another part of the deployment or operations workflow.",
       "price": "freemium"
@@ -415,6 +473,7 @@
     {
       "name": "Google Codelabs – Building Intra-VPC IPv6-to-IPv4 Connectivity with Private NAT64 and DNS64",
       "url": "https://codelabs.developers.google.com/codelabs/private-nat64",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Building Intra-VPC IPv6-to-IPv4 Connectivity with Private NAT64 and DNS64.",
       "summary": "Google Codelabs – Building Intra-VPC IPv6-to-IPv4 Connectivity with Private NAT64 and DNS64 is a practical lab with steps such as “Create VPC Network and Subnets” and “Create the Custom VPC Network”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -422,6 +481,7 @@
     {
       "name": "Google Codelabs – Private Service Connect for Google APIs",
       "url": "https://codelabs.developers.google.com/codelabs/cloudnet-psc",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. Private Service Connect for Google APIs.",
       "summary": "Google Codelabs – Private Service Connect for Google APIs is a practical lab with steps such as “Private service connect use cases” and “Create VPC network”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -429,6 +489,7 @@
     {
       "name": "Google Codelabs – VPC Service Controls Basic Tutorial I",
       "url": "https://codelabs.developers.google.com/codelabs/vpc-sc-beginnerlab-1",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Guided Google Cloud lab. VPC Service Controls Basic Tutorial I.",
       "summary": "Google Codelabs – VPC Service Controls Basic Tutorial I is a practical lab with steps such as “Create a Perimeter” and “Test results”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
       "price": "freemium"
@@ -436,6 +497,7 @@
     {
       "name": "Microsoft Learn Path – AZ-700 Design and Implement Microsoft Azure Network Solutions",
       "url": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study AZ-700 Design and Implement Microsoft Azure Network Solutions with 8 connected modules on Microsoft Learn.",
       "summary": "Study AZ-700 Design and Implement Microsoft Azure Network Solutions with 8 connected modules on Microsoft Learn. The learning path includes sections to introduction to Azure Virtual Networks, design and implement hybrid networking, design and implement Azure ExpressRoute. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -443,6 +505,7 @@
     {
       "name": "Microsoft Learn Path – AZ-104: Configure and manage virtual networks for Azure administrators",
       "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study AZ-104: Configure and manage virtual networks for Azure administrators with 8 connected modules on Microsoft Learn.",
       "summary": "Study AZ-104: Configure and manage virtual networks for Azure administrators with 8 connected modules on Microsoft Learn. The learning path includes sections to configure virtual networks, configure network security groups, host your domain on Azure DNS. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -450,6 +513,7 @@
     {
       "name": "Microsoft Learn Path – Configure secure access to your workloads using Azure virtual networking",
       "url": "https://learn.microsoft.com/en-us/training/paths/configure-secure-workloads-using-azure-virtual-networking/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Configure secure access to your workloads using Azure virtual networking with 7 connected modules on Microsoft Learn.",
       "summary": "Study Configure secure access to your workloads using Azure virtual networking with 7 connected modules on Microsoft Learn. The learning path includes sections to configure virtual networks, configure Azure Virtual Network peering, manage and control traffic flow in your Azure deployment with routes. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "freemium"
@@ -457,6 +521,7 @@
     {
       "name": "Microsoft Learn Path – Introduction to Azure network foundation services",
       "url": "https://learn.microsoft.com/en-us/training/paths/intro-to-azure-network-foundation-services/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Introduction to Azure network foundation services with 3 connected modules on Microsoft Learn.",
       "summary": "Study Introduction to Azure network foundation services with 3 connected modules on Microsoft Learn. The learning path includes sections to introduction to Azure Virtual Networks, introduction to Azure DNS, introduction to Azure Network Watcher. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -464,6 +529,7 @@
     {
       "name": "PacketMentor – Device baseline: hostname, secret, console + VTY, encryption",
       "url": "https://packetmentor.com/exam/labs/hostname-and-secret/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Device baseline: hostname, secret, console + VTY, encryption networking exercise.",
       "summary": "Work through PacketMentor’s Device baseline: hostname, secret, console + VTY, encryption networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -471,6 +537,7 @@
     {
       "name": "PacketMentor – Configure and save: running-config vs. startup-config",
       "url": "https://packetmentor.com/exam/labs/save-config/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practice how to configure and save: running-config vs. startup-config in a PacketMentor network lab.",
       "summary": "Practice how to configure and save: running-config vs. startup-config in a PacketMentor network lab. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -478,6 +545,7 @@
     {
       "name": "PacketMentor – Assign an IP to a router interface",
       "url": "https://packetmentor.com/exam/labs/interface-ip-address/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practice how to assign an IP to a router interface in a PacketMentor network lab.",
       "summary": "Practice how to assign an IP to a router interface in a PacketMentor network lab. Check interface and addressing state in the exercise environment before validating connectivity.",
       "price": "free"
@@ -485,6 +553,7 @@
     {
       "name": "PacketMentor – IPv6 basics: address an interface",
       "url": "https://packetmentor.com/exam/labs/ipv6-interface/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s IPv6 basics: address an interface networking exercise.",
       "summary": "Work through PacketMentor’s IPv6 basics: address an interface networking exercise. Check interface and addressing state in the exercise environment before validating connectivity.",
       "price": "free"
@@ -492,6 +561,7 @@
     {
       "name": "PacketMentor – Harden a switchport with port-security",
       "url": "https://packetmentor.com/exam/labs/port-security-basics/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Harden a switchport with port-security networking exercise.",
       "summary": "Work through PacketMentor’s Harden a switchport with port-security networking exercise. Use the supplied topology to compare switch state and traffic behavior after the configuration change.",
       "price": "free"
@@ -499,6 +569,7 @@
     {
       "name": "PacketMentor – Create VLAN 99 (MANAGEMENT) and put Fa0/24 in it",
       "url": "https://packetmentor.com/exam/labs/vlan-99-management/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practice how to create VLAN 99 (MANAGEMENT) and put Fa0/24 in it in a PacketMentor network lab.",
       "summary": "Practice how to create VLAN 99 (MANAGEMENT) and put Fa0/24 in it in a PacketMentor network lab. Use the supplied topology to compare switch state and traffic behavior after the configuration change.",
       "price": "free"
@@ -506,6 +577,7 @@
     {
       "name": "PacketMentor – Create a VLAN, assign an access port",
       "url": "https://packetmentor.com/exam/labs/vlan-basics/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practice how to create a VLAN, assign an access port in a PacketMentor network lab.",
       "summary": "Practice how to create a VLAN, assign an access port in a PacketMentor network lab. Use the supplied topology to compare switch state and traffic behavior after the configuration change.",
       "price": "free"
@@ -513,6 +585,7 @@
     {
       "name": "PacketMentor – Force SW1 to be the STP root",
       "url": "https://packetmentor.com/exam/labs/stp-root-election/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Force SW1 to be the STP root networking exercise.",
       "summary": "Work through PacketMentor’s Force SW1 to be the STP root networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -520,6 +593,7 @@
     {
       "name": "PacketMentor – Bundle two links with LACP",
       "url": "https://packetmentor.com/exam/labs/etherchannel-lacp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Bundle two links with LACP networking exercise.",
       "summary": "Work through PacketMentor’s Bundle two links with LACP networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -527,6 +601,7 @@
     {
       "name": "PacketMentor – The EtherChannel won't come up",
       "url": "https://packetmentor.com/exam/labs/etherchannel/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s The EtherChannel won't come up networking exercise.",
       "summary": "Work through PacketMentor’s The EtherChannel won't come up networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -534,6 +609,7 @@
     {
       "name": "PacketMentor – VLAN 20 has no connectivity off its subnet",
       "url": "https://packetmentor.com/exam/labs/inter-vlan/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s VLAN 20 has no connectivity off its subnet networking exercise.",
       "summary": "Work through PacketMentor’s VLAN 20 has no connectivity off its subnet networking exercise. Use the supplied topology to compare switch state and traffic behavior after the configuration change.",
       "price": "free"
@@ -541,6 +617,7 @@
     {
       "name": "PacketMentor – A lobby port went dead: BPDU Guard fired",
       "url": "https://packetmentor.com/exam/labs/stp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s A lobby port went dead: BPDU Guard fired networking exercise.",
       "summary": "Work through PacketMentor’s A lobby port went dead: BPDU Guard fired networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -548,6 +625,7 @@
     {
       "name": "PacketMentor – A VLAN won't cross the trunk",
       "url": "https://packetmentor.com/exam/labs/vlan-trunk/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s A VLAN won't cross the trunk networking exercise.",
       "summary": "Work through PacketMentor’s A VLAN won't cross the trunk networking exercise. Use the supplied topology to compare switch state and traffic behavior after the configuration change.",
       "price": "free"
@@ -555,6 +633,7 @@
     {
       "name": "PacketMentor – Two switches, one VLAN, one trunk",
       "url": "https://packetmentor.com/exam/labs/vlan-trunk-two-switches/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Two switches, one VLAN, one trunk networking exercise.",
       "summary": "Work through PacketMentor’s Two switches, one VLAN, one trunk networking exercise. Use the supplied topology to compare switch state and traffic behavior after the configuration change.",
       "price": "free"
@@ -562,6 +641,7 @@
     {
       "name": "PacketMentor – Inter-VLAN routing broken on a Layer 3 switch",
       "url": "https://packetmentor.com/exam/labs/inter-vlan-l3-switch-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Inter-VLAN routing broken on a Layer 3 switch networking exercise.",
       "summary": "Work through PacketMentor’s Inter-VLAN routing broken on a Layer 3 switch networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -569,6 +649,7 @@
     {
       "name": "PacketMentor – Storm control: cap broadcasts on access ports and recover err-disabled",
       "url": "https://packetmentor.com/exam/labs/storm-control-broadcast-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Storm control: cap broadcasts on access ports and recover err-disabled networking exercise.",
       "summary": "Work through PacketMentor’s Storm control: cap broadcasts on access ports and recover err-disabled networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -576,6 +657,7 @@
     {
       "name": "PacketMentor – Add a default route",
       "url": "https://packetmentor.com/exam/labs/default-route/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Add a default route networking exercise.",
       "summary": "Work through PacketMentor’s Add a default route networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -583,6 +665,7 @@
     {
       "name": "PacketMentor – Add a static route",
       "url": "https://packetmentor.com/exam/labs/static-route/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Add a static route networking exercise.",
       "summary": "Work through PacketMentor’s Add a static route networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -590,6 +673,7 @@
     {
       "name": "PacketMentor – R1 should be HSRP active: Fix the preempt",
       "url": "https://packetmentor.com/exam/labs/hsrp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s R1 should be HSRP active: Fix the preempt networking exercise.",
       "summary": "Work through PacketMentor’s R1 should be HSRP active: Fix the preempt networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -597,6 +681,7 @@
     {
       "name": "PacketMentor – OSPF neighbor never comes up",
       "url": "https://packetmentor.com/exam/labs/ospf-adjacency/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s OSPF neighbor never comes up networking exercise.",
       "summary": "Work through PacketMentor’s OSPF neighbor never comes up networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -604,6 +689,7 @@
     {
       "name": "PacketMentor – Area 1 never talks to the backbone",
       "url": "https://packetmentor.com/exam/labs/ospf-multiarea/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Area 1 never talks to the backbone networking exercise.",
       "summary": "Work through PacketMentor’s Area 1 never talks to the backbone networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -611,6 +697,7 @@
     {
       "name": "PacketMentor – Branch-2's LAN is unreachable: static route missing",
       "url": "https://packetmentor.com/exam/labs/static-routing/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Branch-2's LAN is unreachable: static route missing networking exercise.",
       "summary": "Work through PacketMentor’s Branch-2's LAN is unreachable: static route missing networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -618,6 +705,7 @@
     {
       "name": "PacketMentor – Inter-VLAN routing with SVIs",
       "url": "https://packetmentor.com/exam/labs/inter-vlan-svi/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Inter-VLAN routing with SVIs networking exercise.",
       "summary": "Work through PacketMentor’s Inter-VLAN routing with SVIs networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -625,6 +713,7 @@
     {
       "name": "PacketMentor – Two routers, static routes, ping across",
       "url": "https://packetmentor.com/exam/labs/two-router-static-routing/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Two routers, static routes, ping across networking exercise.",
       "summary": "Work through PacketMentor’s Two routers, static routes, ping across networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -632,6 +721,7 @@
     {
       "name": "PacketMentor – Bring up OSPF on a 3-router triangle",
       "url": "https://packetmentor.com/exam/labs/ospf-triangle-adjacency/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Bring up OSPF on a 3-router triangle networking exercise.",
       "summary": "Work through PacketMentor’s Bring up OSPF on a 3-router triangle networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -639,6 +729,7 @@
     {
       "name": "PacketMentor – HSRP pair: wrong active router and no failover",
       "url": "https://packetmentor.com/exam/labs/hsrp-pair-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s HSRP pair: wrong active router and no failover networking exercise.",
       "summary": "Work through PacketMentor’s HSRP pair: wrong active router and no failover networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -646,6 +737,7 @@
     {
       "name": "PacketMentor – OSPF triangle: two neighbors missing and a loopback not advertised",
       "url": "https://packetmentor.com/exam/labs/ospf-triangle-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s OSPF triangle: two neighbors missing and a loopback not advertised networking exercise.",
       "summary": "Work through PacketMentor’s OSPF triangle: two neighbors missing and a loopback not advertised networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -653,6 +745,7 @@
     {
       "name": "PacketMentor – OSPFv3 triangle: an IPv6 network with no neighbors",
       "url": "https://packetmentor.com/exam/labs/ospfv3-triangle-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s OSPFv3 triangle: an IPv6 network with no neighbors networking exercise.",
       "summary": "Work through PacketMentor’s OSPFv3 triangle: an IPv6 network with no neighbors networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -660,6 +753,7 @@
     {
       "name": "PacketMentor – Branch LAN unreachable across three routers: fix the static routes",
       "url": "https://packetmentor.com/exam/labs/static-routing-branch-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Branch LAN unreachable across three routers: fix the static routes networking exercise.",
       "summary": "Work through PacketMentor’s Branch LAN unreachable across three routers: fix the static routes networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -667,6 +761,7 @@
     {
       "name": "PacketMentor – Configure a DHCP server pool",
       "url": "https://packetmentor.com/exam/labs/dhcp-server/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practice how to configure a DHCP server pool in a PacketMentor network lab.",
       "summary": "Practice how to configure a DHCP server pool in a PacketMentor network lab. Check interface and addressing state in the exercise environment before validating connectivity.",
       "price": "free"
@@ -674,6 +769,7 @@
     {
       "name": "PacketMentor – One VLAN isn't getting DHCP addresses",
       "url": "https://packetmentor.com/exam/labs/dhcp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s One VLAN isn't getting DHCP addresses networking exercise.",
       "summary": "Work through PacketMentor’s One VLAN isn't getting DHCP addresses networking exercise. Use the supplied topology to compare switch state and traffic behavior after the configuration change.",
       "price": "free"
@@ -681,6 +777,7 @@
     {
       "name": "PacketMentor – The LAN can't reach the internet: Fix NAT",
       "url": "https://packetmentor.com/exam/labs/nat-translations/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s The LAN can't reach the internet: Fix NAT networking exercise.",
       "summary": "Work through PacketMentor’s The LAN can't reach the internet: Fix NAT networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -688,6 +785,7 @@
     {
       "name": "PacketMentor – NTP sync never reaches stratum",
       "url": "https://packetmentor.com/exam/labs/ntp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s NTP sync never reaches stratum networking exercise.",
       "summary": "Work through PacketMentor’s NTP sync never reaches stratum networking exercise. Check that the network service behaves as specified after you finish the configuration.",
       "price": "free"
@@ -695,6 +793,7 @@
     {
       "name": "PacketMentor – Configure PAT (NAT overload)",
       "url": "https://packetmentor.com/exam/labs/pat-overload/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practice how to configure PAT (NAT overload) in a PacketMentor network lab.",
       "summary": "Practice how to configure PAT (NAT overload) in a PacketMentor network lab. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -702,6 +801,7 @@
     {
       "name": "PacketMentor – Make R1 the HSRP active router",
       "url": "https://packetmentor.com/exam/labs/hsrp-active/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Make R1 the HSRP active router networking exercise.",
       "summary": "Work through PacketMentor’s Make R1 the HSRP active router networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -709,6 +809,7 @@
     {
       "name": "PacketMentor – Branch clients get no DHCP address: fix the relay and the pool",
       "url": "https://packetmentor.com/exam/labs/dhcp-relay-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Branch clients get no DHCP address: fix the relay and the pool networking exercise.",
       "summary": "Work through PacketMentor’s Branch clients get no DHCP address: fix the relay and the pool networking exercise. Check interface and addressing state in the exercise environment before validating connectivity.",
       "price": "free"
@@ -716,6 +817,7 @@
     {
       "name": "PacketMentor – NTP authentication: fix the key, the trusted key, and the server reference",
       "url": "https://packetmentor.com/exam/labs/ntp-authentication-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s NTP authentication: fix the key, the trusted key, and the server reference networking exercise.",
       "summary": "Work through PacketMentor’s NTP authentication: fix the key, the trusted key, and the server reference networking exercise. Check that the network service behaves as specified after you finish the configuration.",
       "price": "free"
@@ -723,6 +825,7 @@
     {
       "name": "PacketMentor – SCP config backup fails: fix routing, SSH and SCP",
       "url": "https://packetmentor.com/exam/labs/scp-config-backup/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s SCP config backup fails: fix routing, SSH and SCP networking exercise.",
       "summary": "Work through PacketMentor’s SCP config backup fails: fix routing, SSH and SCP networking exercise. Inspect the routing state before and after configuration to see whether the expected routes are present.",
       "price": "free"
@@ -730,6 +833,7 @@
     {
       "name": "PacketMentor – Apply an ACL inbound on an interface",
       "url": "https://packetmentor.com/exam/labs/apply-acl-inbound/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Apply an ACL inbound on an interface networking exercise.",
       "summary": "Work through PacketMentor’s Apply an ACL inbound on an interface networking exercise. Verify the expected traffic policy against the worked network exercise.",
       "price": "free"
@@ -737,6 +841,7 @@
     {
       "name": "PacketMentor – Write a standard numbered ACL",
       "url": "https://packetmentor.com/exam/labs/standard-acl/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Write a standard numbered ACL networking exercise.",
       "summary": "Work through PacketMentor’s Write a standard numbered ACL networking exercise. Verify the expected traffic policy against the worked network exercise.",
       "price": "free"
@@ -744,6 +849,7 @@
     {
       "name": "PacketMentor – Dynamic ARP Inspection (DAI): trust ports + validation",
       "url": "https://packetmentor.com/exam/labs/dynamic-arp-inspection/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Dynamic ARP Inspection (DAI): trust ports + validation networking exercise.",
       "summary": "Work through PacketMentor’s Dynamic ARP Inspection (DAI): trust ports + validation networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -751,6 +857,7 @@
     {
       "name": "PacketMentor – DHCP snooping + Dynamic ARP Inspection",
       "url": "https://packetmentor.com/exam/labs/dhcp-snooping/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s DHCP snooping + Dynamic ARP Inspection networking exercise.",
       "summary": "Work through PacketMentor’s DHCP snooping + Dynamic ARP Inspection networking exercise. Check interface and addressing state in the exercise environment before validating connectivity.",
       "price": "free"
@@ -758,6 +865,7 @@
     {
       "name": "PacketMentor – Secure VTY lines for SSH only",
       "url": "https://packetmentor.com/exam/labs/ssh-vty-access/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Secure VTY lines for SSH only networking exercise.",
       "summary": "Work through PacketMentor’s Secure VTY lines for SSH only networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -765,6 +873,7 @@
     {
       "name": "PacketMentor – Harden an access port (Port Security + IP Source Guard)",
       "url": "https://packetmentor.com/exam/labs/ip-source-guard/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Harden an access port (Port Security + IP Source Guard) networking exercise.",
       "summary": "Work through PacketMentor’s Harden an access port (Port Security + IP Source Guard) networking exercise. Check interface and addressing state in the exercise environment before validating connectivity.",
       "price": "free"
@@ -772,6 +881,7 @@
     {
       "name": "PacketMentor – A blocked host still reaches the server",
       "url": "https://packetmentor.com/exam/labs/acl-direction/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s A blocked host still reaches the server networking exercise.",
       "summary": "Work through PacketMentor’s A blocked host still reaches the server networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -779,6 +889,7 @@
     {
       "name": "PacketMentor – Port-security err-disabled Fa0/1: Recover it",
       "url": "https://packetmentor.com/exam/labs/port-security/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Port-security err-disabled Fa0/1: Recover it networking exercise.",
       "summary": "Work through PacketMentor’s Port-security err-disabled Fa0/1: Recover it networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -786,6 +897,7 @@
     {
       "name": "PacketMentor – Write an extended ACL",
       "url": "https://packetmentor.com/exam/labs/extended-acl/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s Write an extended ACL networking exercise.",
       "summary": "Work through PacketMentor’s Write an extended ACL networking exercise. Verify the expected traffic policy against the worked network exercise.",
       "price": "free"
@@ -793,6 +905,7 @@
     {
       "name": "PacketMentor – Enable 802.1X on the access port",
       "url": "https://packetmentor.com/exam/labs/dot1x/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practice how to enable 802.1X on the access port in a PacketMentor network lab.",
       "summary": "Practice how to enable 802.1X on the access port in a PacketMentor network lab. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -800,6 +913,7 @@
     {
       "name": "PacketMentor – DHCP snooping: fix the globally disabled feature and the wrong trusted port",
       "url": "https://packetmentor.com/exam/labs/dhcp-snooping-trust-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s DHCP snooping: fix the globally disabled feature and the wrong trusted port networking exercise.",
       "summary": "Work through PacketMentor’s DHCP snooping: fix the globally disabled feature and the wrong trusted port networking exercise. Check interface and addressing state in the exercise environment before validating connectivity.",
       "price": "free"
@@ -807,6 +921,7 @@
     {
       "name": "PacketMentor – IPv6 RA Guard: block a rogue router advertisement on access ports",
       "url": "https://packetmentor.com/exam/labs/ipv6-ra-guard-rogue-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s IPv6 RA Guard: block a rogue router advertisement on access ports networking exercise.",
       "summary": "Work through PacketMentor’s IPv6 RA Guard: block a rogue router advertisement on access ports networking exercise. Check interface and addressing state in the exercise environment before validating connectivity.",
       "price": "free"
@@ -814,6 +929,7 @@
     {
       "name": "PacketMentor – 802.1X wired: fix the RADIUS reach, policy and interface mode",
       "url": "https://packetmentor.com/exam/labs/dot1x-wired-radius-fix/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Work through PacketMentor’s 802.1X wired: fix the RADIUS reach, policy and interface mode networking exercise.",
       "summary": "Work through PacketMentor’s 802.1X wired: fix the RADIUS reach, policy and interface mode networking exercise. Use the lab topology and requirements to make the configuration change, then compare the device state with the expected output.",
       "price": "free"
@@ -821,6 +937,7 @@
     {
       "name": "The Lineman – Trace an Ethernet Link and MAC Learning",
       "url": "https://thelineman.ca/lab-docs/switchlab-ethernet-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Trace an Ethernet Link and MAC Learning.",
       "summary": "The Lineman – Trace an Ethernet Link and MAC Learning provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -828,6 +945,7 @@
     {
       "name": "The Lineman – Restore a Shutdown Access Interface",
       "url": "https://thelineman.ca/lab-docs/switchlab-ethernet-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Restore a Shutdown Access Interface.",
       "summary": "The Lineman – Restore a Shutdown Access Interface provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -835,6 +953,7 @@
     {
       "name": "The Lineman – Commission a Workstation Access Link",
       "url": "https://thelineman.ca/lab-docs/switchlab-ethernet-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Commission a Workstation Access Link.",
       "summary": "The Lineman – Commission a Workstation Access Link provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -842,6 +961,7 @@
     {
       "name": "The Lineman – VLAN Guided Lab",
       "url": "https://thelineman.ca/lab-docs/switchlab-vlan-guided",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. VLAN Guided Lab.",
       "summary": "The Lineman – VLAN Guided Lab provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -849,6 +969,7 @@
     {
       "name": "The Lineman – Repair a Workstation in the Wrong VLAN",
       "url": "https://thelineman.ca/lab-docs/switchlab-vlan-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair a Workstation in the Wrong VLAN.",
       "summary": "The Lineman – Repair a Workstation in the Wrong VLAN provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -856,6 +977,7 @@
     {
       "name": "The Lineman – Provision Departmental Access Ports",
       "url": "https://thelineman.ca/lab-docs/switchlab-vlan-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Provision Departmental Access Ports.",
       "summary": "The Lineman – Provision Departmental Access Ports provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -863,6 +985,7 @@
     {
       "name": "The Lineman – Add a Third Department without Breaking Existing VLANs",
       "url": "https://thelineman.ca/lab-docs/switchlab-vlan-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Add a Third Department without Breaking Existing VLANs.",
       "summary": "The Lineman – Add a Third Department without Breaking Existing VLANs provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -870,6 +993,7 @@
     {
       "name": "The Lineman – Build and Inspect an 802.1Q Trunk",
       "url": "https://thelineman.ca/lab-docs/switchlab-trunk-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Build and Inspect an 802.1Q Trunk.",
       "summary": "The Lineman – Build and Inspect an 802.1Q Trunk provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -877,6 +1001,7 @@
     {
       "name": "The Lineman – Restore a VLAN Missing from a Trunk",
       "url": "https://thelineman.ca/lab-docs/switchlab-trunk-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Restore a VLAN Missing from a Trunk.",
       "summary": "The Lineman – Restore a VLAN Missing from a Trunk provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -884,6 +1009,7 @@
     {
       "name": "The Lineman – Diagnose a Native VLAN Mismatch",
       "url": "https://thelineman.ca/lab-docs/switchlab-trunk-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Diagnose a Native VLAN Mismatch.",
       "summary": "The Lineman – Diagnose a Native VLAN Mismatch provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -891,6 +1017,7 @@
     {
       "name": "The Lineman – Carry Selected VLANs through Three Switches",
       "url": "https://thelineman.ca/lab-docs/switchlab-trunk-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Carry Selected VLANs through Three Switches.",
       "summary": "The Lineman – Carry Selected VLANs through Three Switches provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -898,6 +1025,7 @@
     {
       "name": "The Lineman – Read Root, Designated and Alternate STP Ports",
       "url": "https://thelineman.ca/lab-docs/switchlab-stp-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Read Root, Designated and Alternate STP Ports.",
       "summary": "The Lineman – Read Root, Designated and Alternate STP Ports provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -905,6 +1033,7 @@
     {
       "name": "The Lineman – Choose Primary and Secondary STP Roots",
       "url": "https://thelineman.ca/lab-docs/switchlab-stp-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Choose Primary and Secondary STP Roots.",
       "summary": "The Lineman – Choose Primary and Secondary STP Roots provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -912,6 +1041,7 @@
     {
       "name": "The Lineman – Repair an Unintended STP Root Election",
       "url": "https://thelineman.ca/lab-docs/switchlab-stp-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair an Unintended STP Root Election.",
       "summary": "The Lineman – Repair an Unintended STP Root Election provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -919,6 +1049,7 @@
     {
       "name": "The Lineman – Design a Redundant Rapid-PVST Campus",
       "url": "https://thelineman.ca/lab-docs/switchlab-stp-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Design a Redundant Rapid-PVST Campus.",
       "summary": "The Lineman – Design a Redundant Rapid-PVST Campus provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -926,6 +1057,7 @@
     {
       "name": "The Lineman – Bundle Two Uplinks with LACP",
       "url": "https://thelineman.ca/lab-docs/switchlab-lacp-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Bundle Two Uplinks with LACP.",
       "summary": "The Lineman – Bundle Two Uplinks with LACP provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -933,6 +1065,7 @@
     {
       "name": "The Lineman – Repair a Passive-Passive LACP Bundle",
       "url": "https://thelineman.ca/lab-docs/switchlab-lacp-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair a Passive-Passive LACP Bundle.",
       "summary": "The Lineman – Repair a Passive-Passive LACP Bundle provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -940,6 +1073,7 @@
     {
       "name": "The Lineman – Extend a Trunk Port-Channel for Staff",
       "url": "https://thelineman.ca/lab-docs/switchlab-lacp-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Extend a Trunk Port-Channel for Staff.",
       "summary": "The Lineman – Extend a Trunk Port-Channel for Staff provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -947,6 +1081,7 @@
     {
       "name": "The Lineman – Address Hosts inside a /26 Subnet",
       "url": "https://thelineman.ca/lab-docs/switchlab-ipv4-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Address Hosts inside a /26 Subnet.",
       "summary": "The Lineman – Address Hosts inside a /26 Subnet provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -954,6 +1089,7 @@
     {
       "name": "The Lineman – Repair a Host Address and Subnet Mask",
       "url": "https://thelineman.ca/lab-docs/switchlab-ipv4-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair a Host Address and Subnet Mask.",
       "summary": "The Lineman – Repair a Host Address and Subnet Mask provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -961,6 +1097,7 @@
     {
       "name": "The Lineman – Apply a VLSM Plan to Two Routed LANs",
       "url": "https://thelineman.ca/lab-docs/switchlab-ipv4-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Apply a VLSM Plan to Two Routed LANs.",
       "summary": "The Lineman – Apply a VLSM Plan to Two Routed LANs provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -968,6 +1105,7 @@
     {
       "name": "The Lineman – Repair an Incorrect Default Gateway",
       "url": "https://thelineman.ca/lab-docs/switchlab-ipv4-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair an Incorrect Default Gateway.",
       "summary": "The Lineman – Repair an Incorrect Default Gateway provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -975,6 +1113,7 @@
     {
       "name": "The Lineman – Configure Your First IPv4 Static Routes",
       "url": "https://thelineman.ca/lab-docs/switchlab-static-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Configure Your First IPv4 Static Routes.",
       "summary": "The Lineman – Configure Your First IPv4 Static Routes provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -982,6 +1121,7 @@
     {
       "name": "The Lineman – Static Routing Requirements Lab",
       "url": "https://thelineman.ca/lab-docs/switchlab-static-routing",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Static Routing Requirements Lab.",
       "summary": "The Lineman – Static Routing Requirements Lab provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -989,6 +1129,7 @@
     {
       "name": "The Lineman – Troubleshoot a Static Route Next Hop",
       "url": "https://thelineman.ca/lab-docs/switchlab-static-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Troubleshoot a Static Route Next Hop.",
       "summary": "The Lineman – Troubleshoot a Static Route Next Hop provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -996,6 +1137,7 @@
     {
       "name": "The Lineman – Troubleshoot a Missing Return Route",
       "url": "https://thelineman.ca/lab-docs/switchlab-static-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Troubleshoot a Missing Return Route.",
       "summary": "The Lineman – Troubleshoot a Missing Return Route provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1003,6 +1145,7 @@
     {
       "name": "The Lineman – Use a Default Route at a Stub Branch",
       "url": "https://thelineman.ca/lab-docs/switchlab-default-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Use a Default Route at a Stub Branch.",
       "summary": "The Lineman – Use a Default Route at a Stub Branch provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1010,6 +1153,7 @@
     {
       "name": "The Lineman – Configure and Test Floating Static Backup",
       "url": "https://thelineman.ca/lab-docs/switchlab-floating-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Configure and Test Floating Static Backup.",
       "summary": "The Lineman – Configure and Test Floating Static Backup provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1017,6 +1161,7 @@
     {
       "name": "The Lineman – Repair a Floating Static Route Preference",
       "url": "https://thelineman.ca/lab-docs/switchlab-floating-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair a Floating Static Route Preference.",
       "summary": "The Lineman – Repair a Floating Static Route Preference provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1024,6 +1169,7 @@
     {
       "name": "The Lineman – Build Your First OSPF Neighbor Relationship",
       "url": "https://thelineman.ca/lab-docs/switchlab-ospf-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Build Your First OSPF Neighbor Relationship.",
       "summary": "The Lineman – Build Your First OSPF Neighbor Relationship provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1031,6 +1177,7 @@
     {
       "name": "The Lineman – Advertise LANs over an Existing OSPF Link",
       "url": "https://thelineman.ca/lab-docs/switchlab-ospf-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Advertise LANs over an Existing OSPF Link.",
       "summary": "The Lineman – Advertise LANs over an Existing OSPF Link provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1038,6 +1185,7 @@
     {
       "name": "The Lineman – OSPF Troubleshooting Lab",
       "url": "https://thelineman.ca/lab-docs/switchlab-ospf-troubleshooting",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. OSPF Troubleshooting Lab.",
       "summary": "The Lineman – OSPF Troubleshooting Lab provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1045,6 +1193,7 @@
     {
       "name": "The Lineman – Route through a Three-Router OSPF Core",
       "url": "https://thelineman.ca/lab-docs/switchlab-ospf-05",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Route through a Three-Router OSPF Core.",
       "summary": "The Lineman – Route through a Three-Router OSPF Core provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1052,6 +1201,7 @@
     {
       "name": "The Lineman – Repair an OSPF Area Mismatch",
       "url": "https://thelineman.ca/lab-docs/switchlab-ospf-06",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair an OSPF Area Mismatch.",
       "summary": "The Lineman – Repair an OSPF Area Mismatch provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1059,6 +1209,7 @@
     {
       "name": "The Lineman – Find a Missing OSPF LAN Advertisement",
       "url": "https://thelineman.ca/lab-docs/switchlab-ospf-07",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Find a Missing OSPF LAN Advertisement.",
       "summary": "The Lineman – Find a Missing OSPF LAN Advertisement provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1066,6 +1217,7 @@
     {
       "name": "The Lineman – Design and Test a Resilient OSPF Triangle",
       "url": "https://thelineman.ca/lab-docs/switchlab-ospf-08",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Design and Test a Resilient OSPF Triangle.",
       "summary": "The Lineman – Design and Test a Resilient OSPF Triangle provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1073,6 +1225,7 @@
     {
       "name": "The Lineman – Configure and Verify IPv6 Router Interfaces",
       "url": "https://thelineman.ca/lab-docs/switchlab-ipv6-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Configure and Verify IPv6 Router Interfaces.",
       "summary": "The Lineman – Configure and Verify IPv6 Router Interfaces provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1080,6 +1233,7 @@
     {
       "name": "The Lineman – Build IPv6 Static Routing between Two Sites",
       "url": "https://thelineman.ca/lab-docs/switchlab-ipv6-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Build IPv6 Static Routing between Two Sites.",
       "summary": "The Lineman – Build IPv6 Static Routing between Two Sites provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1087,6 +1241,7 @@
     {
       "name": "The Lineman – Repair an IPv6 LAN Prefix Mismatch",
       "url": "https://thelineman.ca/lab-docs/switchlab-ipv6-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair an IPv6 LAN Prefix Mismatch.",
       "summary": "The Lineman – Repair an IPv6 LAN Prefix Mismatch provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1094,6 +1249,7 @@
     {
       "name": "The Lineman – Deliver Dual-Stack Connectivity between Sites",
       "url": "https://thelineman.ca/lab-docs/switchlab-ipv6-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Deliver Dual-Stack Connectivity between Sites.",
       "summary": "The Lineman – Deliver Dual-Stack Connectivity between Sites provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1101,6 +1257,7 @@
     {
       "name": "The Lineman – Allocate Client Addresses from a Router DHCP Pool",
       "url": "https://thelineman.ca/lab-docs/switchlab-dhcp-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Allocate Client Addresses from a Router DHCP Pool.",
       "summary": "The Lineman – Allocate Client Addresses from a Router DHCP Pool provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1108,6 +1265,7 @@
     {
       "name": "The Lineman – Repair an Incorrect DHCP Gateway Option",
       "url": "https://thelineman.ca/lab-docs/switchlab-dhcp-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair an Incorrect DHCP Gateway Option.",
       "summary": "The Lineman – Repair an Incorrect DHCP Gateway Option provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1115,6 +1273,7 @@
     {
       "name": "The Lineman – Serve a Remote LAN through DHCP Relay",
       "url": "https://thelineman.ca/lab-docs/switchlab-dhcp-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Serve a Remote LAN through DHCP Relay.",
       "summary": "The Lineman – Serve a Remote LAN through DHCP Relay provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1122,6 +1281,7 @@
     {
       "name": "The Lineman – Restore a Missing DHCP Relay",
       "url": "https://thelineman.ca/lab-docs/switchlab-dhcp-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Restore a Missing DHCP Relay.",
       "summary": "The Lineman – Restore a Missing DHCP Relay provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1129,6 +1289,7 @@
     {
       "name": "The Lineman – Apply and Verify a Standard IPv4 ACL",
       "url": "https://thelineman.ca/lab-docs/switchlab-acl-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Apply and Verify a Standard IPv4 ACL.",
       "summary": "The Lineman – Apply and Verify a Standard IPv4 ACL provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1136,6 +1297,7 @@
     {
       "name": "The Lineman – Implement a Source-and-Destination Access Policy",
       "url": "https://thelineman.ca/lab-docs/switchlab-acl-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Implement a Source-and-Destination Access Policy.",
       "summary": "The Lineman – Implement a Source-and-Destination Access Policy provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1143,6 +1305,7 @@
     {
       "name": "The Lineman – Repair ACL Rule Ordering",
       "url": "https://thelineman.ca/lab-docs/switchlab-acl-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair ACL Rule Ordering.",
       "summary": "The Lineman – Repair ACL Rule Ordering provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1150,6 +1313,7 @@
     {
       "name": "The Lineman – Repair ACL Placement and Direction",
       "url": "https://thelineman.ca/lab-docs/switchlab-acl-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair ACL Placement and Direction.",
       "summary": "The Lineman – Repair ACL Placement and Direction provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1157,6 +1321,7 @@
     {
       "name": "The Lineman – Translate an Inside Host with Static NAT",
       "url": "https://thelineman.ca/lab-docs/switchlab-nat-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Translate an Inside Host with Static NAT.",
       "summary": "The Lineman – Translate an Inside Host with Static NAT provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1164,6 +1329,7 @@
     {
       "name": "The Lineman – Share an Outside Address with PAT",
       "url": "https://thelineman.ca/lab-docs/switchlab-nat-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Share an Outside Address with PAT.",
       "summary": "The Lineman – Share an Outside Address with PAT provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1171,6 +1337,7 @@
     {
       "name": "The Lineman – Repair Reversed NAT Interface Roles",
       "url": "https://thelineman.ca/lab-docs/switchlab-nat-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Repair Reversed NAT Interface Roles.",
       "summary": "The Lineman – Repair Reversed NAT Interface Roles provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1178,6 +1345,7 @@
     {
       "name": "The Lineman – Configure a Switch Management Address and Local Account",
       "url": "https://thelineman.ca/lab-docs/switchlab-management-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Configure a Switch Management Address and Local Account.",
       "summary": "The Lineman – Configure a Switch Management Address and Local Account provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1185,6 +1353,7 @@
     {
       "name": "The Lineman – Configure and Verify Authenticated SSH Access",
       "url": "https://thelineman.ca/lab-docs/switchlab-management-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Configure and Verify Authenticated SSH Access.",
       "summary": "The Lineman – Configure and Verify Authenticated SSH Access provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1192,6 +1361,7 @@
     {
       "name": "The Lineman – Protect a Host Access Port with a Secure MAC",
       "url": "https://thelineman.ca/lab-docs/switchlab-security-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Protect a Host Access Port with a Secure MAC.",
       "summary": "The Lineman – Protect a Host Access Port with a Secure MAC provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1199,6 +1369,7 @@
     {
       "name": "The Lineman – Recover from a Port-Security Violation",
       "url": "https://thelineman.ca/lab-docs/switchlab-security-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Recover from a Port-Security Violation.",
       "summary": "The Lineman – Recover from a Port-Security Violation provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1206,6 +1377,7 @@
     {
       "name": "The Lineman – Separate Host, Switching and Routing Faults",
       "url": "https://thelineman.ca/lab-docs/switchlab-troubleshooting-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Separate Host, Switching and Routing Faults.",
       "summary": "The Lineman – Separate Host, Switching and Routing Faults provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1213,6 +1385,7 @@
     {
       "name": "The Lineman – Restore a Branch after a Failed Change",
       "url": "https://thelineman.ca/lab-docs/switchlab-troubleshooting-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Restore a Branch after a Failed Change.",
       "summary": "The Lineman – Restore a Branch after a Failed Change provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1220,6 +1393,7 @@
     {
       "name": "The Lineman – Connect Departmental VLANs through Routed Gateways",
       "url": "https://thelineman.ca/lab-docs/switchlab-comprehensive-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Connect Departmental VLANs through Routed Gateways.",
       "summary": "The Lineman – Connect Departmental VLANs through Routed Gateways provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1227,6 +1401,7 @@
     {
       "name": "The Lineman – Migrate a Routed Site from Static Routes to OSPF",
       "url": "https://thelineman.ca/lab-docs/switchlab-comprehensive-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Migrate a Routed Site from Static Routes to OSPF.",
       "summary": "The Lineman – Migrate a Routed Site from Static Routes to OSPF provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1234,6 +1409,7 @@
     {
       "name": "The Lineman – Small Office Deployment",
       "url": "https://thelineman.ca/lab-docs/switchlab-capstone-01",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Small Office Deployment.",
       "summary": "The Lineman – Small Office Deployment provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1241,6 +1417,7 @@
     {
       "name": "The Lineman – Branch Office Deployment",
       "url": "https://thelineman.ca/lab-docs/switchlab-capstone-02",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Branch Office Deployment.",
       "summary": "The Lineman – Branch Office Deployment provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1248,6 +1425,7 @@
     {
       "name": "The Lineman – Multi-Switch Campus Scenario",
       "url": "https://thelineman.ca/lab-docs/switchlab-capstone-03",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Multi-Switch Campus Scenario.",
       "summary": "The Lineman – Multi-Switch Campus Scenario provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1255,6 +1433,7 @@
     {
       "name": "The Lineman – Broken Network Troubleshooting Capstone",
       "url": "https://thelineman.ca/lab-docs/switchlab-capstone-04",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Broken Network Troubleshooting Capstone.",
       "summary": "The Lineman – Broken Network Troubleshooting Capstone provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1262,6 +1441,7 @@
     {
       "name": "The Lineman – TheLineman CCNA Capstone",
       "url": "https://thelineman.ca/lab-docs/switchlab-capstone-05",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. TheLineman CCNA Capstone.",
       "summary": "The Lineman – TheLineman CCNA Capstone provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1269,6 +1449,7 @@
     {
       "name": "The Lineman – Vlans explained",
       "url": "https://thelineman.ca/lab-docs/lab-doc-1-vlans",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. VLANS EXPLAINED — FREE PACKET TRACER LAB INCLUDED.",
       "summary": "The Lineman – Vlans explained focuses on network simulation or configuration. Use the section on ★ SWITCH CONFIGURATION as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1276,6 +1457,7 @@
     {
       "name": "The Lineman – Inter-vlan routing lab router on a stick",
       "url": "https://thelineman.ca/lab-docs/lab-doc-2-inter-vlan",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. INTER-VLAN ROUTING LAB ROUTER ON A STICK.",
       "summary": "The Lineman – Inter-vlan routing lab router on a stick provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1283,6 +1465,7 @@
     {
       "name": "The Lineman – STP Root Bridge Election — Interactive Lab",
       "url": "https://thelineman.ca/lab-docs/stp_lab",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. STP Root Bridge Election — Interactive Lab.",
       "summary": "The Lineman – STP Root Bridge Election — Interactive Lab provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1290,6 +1473,7 @@
     {
       "name": "The Lineman – SPANNING TREE LAB ROOT BRIDGE ELECTION",
       "url": "https://thelineman.ca/lab-docs/lab-doc-3-stp",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. SPANNING TREE LAB ROOT BRIDGE ELECTION.",
       "summary": "The Lineman – SPANNING TREE LAB ROOT BRIDGE ELECTION provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1297,6 +1481,7 @@
     {
       "name": "The Lineman – RAPID SPANNING TREE LAB SUB-SECOND CONVERGENCE",
       "url": "https://thelineman.ca/lab-docs/lab-doc-4-rstp",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. RAPID SPANNING TREE LAB SUB-SECOND CONVERGENCE.",
       "summary": "The Lineman – RAPID SPANNING TREE LAB SUB-SECOND CONVERGENCE provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1304,6 +1489,7 @@
     {
       "name": "The Lineman – OSPF SINGLE-AREA LAB EVERYTHING IN AREA 0",
       "url": "https://thelineman.ca/lab-docs/lab-doc-5-ospf-single-area",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. OSPF SINGLE-AREA LAB EVERYTHING IN AREA 0.",
       "summary": "The Lineman – OSPF SINGLE-AREA LAB EVERYTHING IN AREA 0 focuses on network simulation or configuration. Use the section on ★ KEY OSPF CONCEPTS — ALL TESTED as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1311,6 +1497,7 @@
     {
       "name": "The Lineman – STATIC & FLOATING STATIC SIX ROUTERS, ONE WIN BY AD",
       "url": "https://thelineman.ca/lab-docs/lab-doc-6-static-floating",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. STATIC & FLOATING STATIC SIX ROUTERS, ONE WIN BY AD.",
       "summary": "The Lineman – STATIC & FLOATING STATIC SIX ROUTERS, ONE WIN BY AD focuses on network simulation or configuration. Use the section on ★ INSPECT R40'S ROUTING TABLE as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1318,6 +1505,7 @@
     {
       "name": "The Lineman – ETHERCHANNEL — THREE MODES ONE TOPOLOGY, ONE END-TO-END PING",
       "url": "https://thelineman.ca/lab-docs/lab-doc-7-etherchannel",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. ETHERCHANNEL — THREE MODES ONE TOPOLOGY, ONE END-TO-END PING.",
       "summary": "The Lineman – ETHERCHANNEL — THREE MODES ONE TOPOLOGY, ONE END-TO-END PING provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1325,6 +1513,7 @@
     {
       "name": "The Lineman – OSPF MULTI-AREA — FOUR AREAS TWO BACKBONE ROUTERS, THREE ABRs",
       "url": "https://thelineman.ca/lab-docs/lab-doc-8-ospf-multi-area",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. OSPF MULTI-AREA — FOUR AREAS TWO BACKBONE ROUTERS, THREE ABRs.",
       "summary": "The Lineman – OSPF MULTI-AREA — FOUR AREAS TWO BACKBONE ROUTERS, THREE ABRs provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1332,6 +1521,7 @@
     {
       "name": "The Lineman – CDP & LLDP NEIGHBOR DISCOVERY FOUR DEVICES, TWO PROTOCOLS, ONE TABLE",
       "url": "https://thelineman.ca/lab-docs/lab-doc-9-cdp-lldp",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. CDP & LLDP NEIGHBOR DISCOVERY FOUR DEVICES, TWO PROTOCOLS, ONE TABLE.",
       "summary": "The Lineman – CDP & LLDP NEIGHBOR DISCOVERY FOUR DEVICES, TWO PROTOCOLS, ONE TABLE provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1339,6 +1529,7 @@
     {
       "name": "The Lineman – ACL EVALUATION TOP-DOWN, FIRST-MATCH, IMPLICIT DENY",
       "url": "https://thelineman.ca/lab-docs/lab-doc-10-acl",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. ACL EVALUATION TOP-DOWN, FIRST-MATCH, IMPLICIT DENY.",
       "summary": "The Lineman – ACL EVALUATION TOP-DOWN, FIRST-MATCH, IMPLICIT DENY focuses on network simulation or configuration. Use the section on ★ TASK 2 — BUILD A STANDARD ACL as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1346,6 +1537,7 @@
     {
       "name": "The Lineman – PACKET FLOW & ENCAPSULATION TRACE A PACKET END TO END",
       "url": "https://thelineman.ca/lab-docs/lab-doc-11-packet-flow",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. PACKET FLOW & ENCAPSULATION TRACE A PACKET END TO END.",
       "summary": "The Lineman – PACKET FLOW & ENCAPSULATION TRACE A PACKET END TO END focuses on network simulation or configuration. Use the section on ★ OPTIONAL — REBUILD IT IN PACKET TRACER as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1353,6 +1545,7 @@
     {
       "name": "Simneta – IP Addressing & Subnetting Lab",
       "url": "https://simneta.com/labs/cisco-ip-configuration-labs",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. IP Addressing & Subnetting Lab.",
       "summary": "Simneta – IP Addressing & Subnetting Lab focuses on network simulation or configuration. Use the section on troubleshoot Overlapping Subnet Masks as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1360,6 +1553,7 @@
     {
       "name": "Simneta – VLANs & Trunking Lab",
       "url": "https://simneta.com/labs/vlan-and-trunking-labs",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. VLANs & Trunking Lab.",
       "summary": "Simneta – VLANs & Trunking Lab focuses on network simulation or configuration. Use the section on multi-Switch VLAN Database & Access Port Binding as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1367,6 +1561,7 @@
     {
       "name": "Simneta – OSPF Routing Lab",
       "url": "https://simneta.com/labs/cisco-ospf-routing-labs",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. OSPF Routing Lab.",
       "summary": "Simneta – OSPF Routing Lab focuses on network simulation or configuration. Use the section on troubleshoot Broken OSPF Neighbor States as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1374,6 +1569,7 @@
     {
       "name": "Simneta – EtherChannel & LACP Lab",
       "url": "https://simneta.com/labs/cisco-etherchannel-labs",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. EtherChannel & LACP Lab.",
       "summary": "Simneta – EtherChannel & LACP Lab focuses on network simulation or configuration. Use the section on data Center Mesh: EtherChannel Misconfiguration & STP Loop Recovery as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1381,6 +1577,7 @@
     {
       "name": "Simneta – Access Control Lists (ACL) Lab",
       "url": "https://simneta.com/labs/cisco-acl-security-labs",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Access Control Lists (ACL) Lab.",
       "summary": "Simneta – Access Control Lists (ACL) Lab focuses on network simulation or configuration. Use the section on configuring Standard ACL for VTY Management Protection as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1388,6 +1585,7 @@
     {
       "name": "NetEra – TCP Handshake Build each segment: flags, seq, ack",
       "url": "https://linktonetera.com/labs/tcp-handshake/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. TCP Handshake Build each segment: flags, seq, ack.",
       "summary": "NetEra – TCP Handshake Build each segment: flags, seq, ack provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1395,6 +1593,7 @@
     {
       "name": "NetEra – RJ-45 Wiring Order the strands, T568A or B",
       "url": "https://linktonetera.com/labs/rj45-wiring/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. RJ-45 Wiring Order the strands, T568A or B.",
       "summary": "NetEra – RJ-45 Wiring Order the strands, T568A or B provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1402,6 +1601,7 @@
     {
       "name": "NetEra – Subnet Designer Size a block per department",
       "url": "https://linktonetera.com/labs/subnet-designer/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Subnet Designer Size a block per department.",
       "summary": "NetEra – Subnet Designer Size a block per department provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1409,6 +1609,7 @@
     {
       "name": "NetEra – Firewall Simulator First match wins: reorder it",
       "url": "https://linktonetera.com/labs/firewall-simulator/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Firewall Simulator First match wins: reorder it.",
       "summary": "NetEra – Firewall Simulator First match wins: reorder it provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1416,6 +1617,7 @@
     {
       "name": "NetEra – Topology Builder Wire it up, get it checked",
       "url": "https://linktonetera.com/labs/topology-builder/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Topology Builder Wire it up, get it checked.",
       "summary": "NetEra – Topology Builder Wire it up, get it checked provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1423,6 +1625,7 @@
     {
       "name": "NetEra – VLAN Playground Who can talk to whom, and why",
       "url": "https://linktonetera.com/labs/vlan-playground/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. VLAN Playground Who can talk to whom, and why.",
       "summary": "NetEra – VLAN Playground Who can talk to whom, and why provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1430,6 +1633,7 @@
     {
       "name": "NetStuts Interactive Networking Labs",
       "url": "https://netstuts.com/interactive-labs",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. NetStuts Interactive Networking Labs.",
       "summary": "NetStuts Interactive Networking Labs provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1437,6 +1641,7 @@
     {
       "name": "PacketMentor CCNA Troubleshooting Practice",
       "url": "https://packetmentor.com/exam/labs/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. PacketMentor CCNA Troubleshooting Practice.",
       "summary": "PacketMentor CCNA Troubleshooting Practice focuses on network simulation or configuration. Use the section on cCNA CLI labs: configure and troubleshoot as a concrete place to begin. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "free"
@@ -1444,6 +1649,7 @@
     {
       "name": "Google Skills – Configure VPC Routes and Addresses",
       "url": "https://www.skills.google/course_templates/1828",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Configure VPC Routes and Addresses.",
       "summary": "Google Skills – Configure VPC Routes and Addresses provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1451,6 +1657,7 @@
     {
       "name": "Google Skills – Networking in Google Cloud: Routing and Addressing",
       "url": "https://www.skills.google/course_templates/36",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Networking in Google Cloud: Routing and Addressing.",
       "summary": "Google Skills – Networking in Google Cloud: Routing and Addressing provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1458,6 +1665,7 @@
     {
       "name": "Google Skills – Simplify Your Architecture with Network Connectivity Center",
       "url": "https://www.skills.google/course_templates/1831",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Simplify Your Architecture with Network Connectivity Center.",
       "summary": "Google Skills – Simplify Your Architecture with Network Connectivity Center provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1465,6 +1673,7 @@
     {
       "name": "Google Skills – Connecting Cloud Networks with NCC",
       "url": "https://www.skills.google/course_templates/1364",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Connecting Cloud Networks with NCC.",
       "summary": "Google Skills – Connecting Cloud Networks with NCC provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1472,6 +1681,7 @@
     {
       "name": "Google Skills – Network Topologies",
       "url": "https://www.skills.google/course_templates/1969",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Network Topologies.",
       "summary": "Google Skills – Network Topologies provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1479,6 +1689,7 @@
     {
       "name": "Google Skills – Networking in Google Cloud: Hybrid and Multicloud",
       "url": "https://www.skills.google/course_templates/1145",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Networking in Google Cloud: Hybrid and Multicloud.",
       "summary": "Google Skills – Networking in Google Cloud: Hybrid and Multicloud provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1486,6 +1697,7 @@
     {
       "name": "Google Skills – Implementing Cloud Load Balancing for Compute Engine",
       "url": "https://www.skills.google/course_templates/648",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Implementing Cloud Load Balancing for Compute Engine.",
       "summary": "Google Skills – Implementing Cloud Load Balancing for Compute Engine provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1493,6 +1705,7 @@
     {
       "name": "Google Skills – Design and Implement Network Security in Google Cloud",
       "url": "https://www.skills.google/course_templates/1736",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Design and Implement Network Security in Google Cloud.",
       "summary": "Google Skills – Design and Implement Network Security in Google Cloud provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1500,6 +1713,7 @@
     {
       "name": "Google Skills – Architect Private Connection Options",
       "url": "https://www.skills.google/course_templates/1903",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Architect Private Connection Options.",
       "summary": "Google Skills – Architect Private Connection Options provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1507,6 +1721,7 @@
     {
       "name": "Google Skills – [DEPRECATED] Designing Network Security in Google Cloud",
       "url": "https://www.skills.google/course_templates/1412",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. [DEPRECATED] Designing Network Security in Google Cloud.",
       "summary": "Google Skills – [DEPRECATED] Designing Network Security in Google Cloud provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1514,6 +1729,7 @@
     {
       "name": "Google Skills – Secure Networks for Databases",
       "url": "https://www.skills.google/course_templates/1869",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Secure Networks for Databases.",
       "summary": "Google Skills – Secure Networks for Databases provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1521,6 +1737,7 @@
     {
       "name": "Google Skills – Networking in Google Cloud: Fundamentals",
       "url": "https://www.skills.google/course_templates/35",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Networking in Google Cloud: Fundamentals.",
       "summary": "Google Skills – Networking in Google Cloud: Fundamentals provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1528,6 +1745,7 @@
     {
       "name": "Google Skills – Networking in Google Cloud: Network Security",
       "url": "https://www.skills.google/course_templates/1142",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for network simulation or configuration. Networking in Google Cloud: Network Security.",
       "summary": "Google Skills – Networking in Google Cloud: Network Security provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
       "price": "freemium"
@@ -1535,6 +1753,7 @@
     {
       "name": "INET Simulation – Testing a Linux Routing Daemon in a Simulated Environment",
       "url": "https://inet.omnetpp.org/docs/showcases/emulation/babel/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on testing a linux routing daemon in a simulated environment.",
       "summary": "INET Simulation – Testing a Linux Routing Daemon in a Simulated Environment is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on watching routing tables and capturing packets to connect the trace or measurement to the model.",
       "price": "free"
@@ -1542,6 +1761,7 @@
     {
       "name": "INET Simulation – Using Simulated Applications in a Real Network",
       "url": "https://inet.omnetpp.org/docs/showcases/emulation/voip/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on using simulated applications in a real network.",
       "summary": "INET Simulation – Using Simulated Applications in a Real Network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1549,6 +1769,7 @@
     {
       "name": "INET Simulation – Using Mininet to Set Up the Virtual Network",
       "url": "https://inet.omnetpp.org/docs/showcases/emulation/mininet/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on using mininet to set up the virtual network.",
       "summary": "INET Simulation – Using Mininet to Set Up the Virtual Network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1556,6 +1777,7 @@
     {
       "name": "INET Simulation – Using Real Applications in a Simulated Network",
       "url": "https://inet.omnetpp.org/docs/showcases/emulation/videostreaming/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on using real applications in a simulated network.",
       "summary": "INET Simulation – Using Real Applications in a Simulated Network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1563,6 +1785,7 @@
     {
       "name": "INET Simulation – Asynchronous Traffic Shaping",
       "url": "https://inet.omnetpp.org/docs/showcases/tsn/trafficshaping/asynchronousshaper/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on asynchronous traffic shaping.",
       "summary": "INET Simulation – Asynchronous Traffic Shaping is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1570,6 +1793,7 @@
     {
       "name": "INET Simulation – Using Different Traffic Shapers for Different Traffic Classes",
       "url": "https://inet.omnetpp.org/docs/showcases/tsn/trafficshaping/cbsandats/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on using different traffic shapers for different traffic classes.",
       "summary": "INET Simulation – Using Different Traffic Shapers for Different Traffic Classes is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1577,6 +1801,7 @@
     {
       "name": "INET Simulation – Using Traffic Shapers Independently",
       "url": "https://inet.omnetpp.org/docs/showcases/tsn/trafficshaping/underthehood/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on using traffic shapers independently.",
       "summary": "INET Simulation – Using Traffic Shapers Independently is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on asynchronous traffic shaping in inet to connect the trace or measurement to the model.",
       "price": "free"
@@ -1584,6 +1809,7 @@
     {
       "name": "INET Simulation – TSNsched-based Gate Scheduling",
       "url": "https://inet.omnetpp.org/docs/showcases/tsn/gatescheduling/tsnsched/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on tsnsched-based gate scheduling.",
       "summary": "INET Simulation – TSNsched-based Gate Scheduling is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1591,6 +1817,7 @@
     {
       "name": "INET Simulation – Frame Preemption",
       "url": "https://inet.omnetpp.org/docs/showcases/tsn/framepreemption/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on frame preemption.",
       "summary": "INET Simulation – Frame Preemption is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on analyzing end-to-end delay to connect the trace or measurement to the model.",
       "price": "free"
@@ -1598,6 +1825,7 @@
     {
       "name": "INET Simulation – Cut-Through Switching",
       "url": "https://inet.omnetpp.org/docs/showcases/tsn/cutthroughswitching/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on cut-through switching.",
       "summary": "INET Simulation – Cut-Through Switching is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1605,6 +1833,7 @@
     {
       "name": "INET Simulation – Effects of Time Synchronization on Time-Aware Shaping",
       "url": "https://inet.omnetpp.org/docs/showcases/tsn/combiningfeatures/gptpandtas/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on effects of time synchronization on time-aware shaping.",
       "summary": "INET Simulation – Effects of Time Synchronization on Time-Aware Shaping is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1612,6 +1841,7 @@
     {
       "name": "INET Simulation – Frame Replication with Time-Aware Shaping",
       "url": "https://inet.omnetpp.org/docs/showcases/tsn/combiningfeatures/frerandtas/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on frame replication with time-aware shaping.",
       "summary": "INET Simulation – Frame Replication with Time-Aware Shaping is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1619,6 +1849,7 @@
     {
       "name": "INET Simulation – Measuring Channel Throughput",
       "url": "https://inet.omnetpp.org/docs/showcases/measurement/throughput/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on measuring channel throughput.",
       "summary": "INET Simulation – Measuring Channel Throughput is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1626,6 +1857,7 @@
     {
       "name": "INET Simulation – Measuring Channel Utilization",
       "url": "https://inet.omnetpp.org/docs/showcases/measurement/utilization/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on measuring channel utilization.",
       "summary": "INET Simulation – Measuring Channel Utilization is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1633,6 +1865,7 @@
     {
       "name": "INET Simulation – Measuring Packet Delay Variation",
       "url": "https://inet.omnetpp.org/docs/showcases/measurement/jitter/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on measuring packet delay variation.",
       "summary": "INET Simulation – Measuring Packet Delay Variation is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1640,6 +1873,7 @@
     {
       "name": "INET Simulation – Measuring Time Along Packet Flows",
       "url": "https://inet.omnetpp.org/docs/showcases/measurement/flow/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on measuring time along packet flows.",
       "summary": "INET Simulation – Measuring Time Along Packet Flows is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1647,6 +1881,7 @@
     {
       "name": "INET Simulation – Mobility Models",
       "url": "https://inet.omnetpp.org/docs/showcases/mobility/basic/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on mobility models.",
       "summary": "INET Simulation – Mobility Models is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1654,6 +1889,7 @@
     {
       "name": "INET Simulation – Combining Mobility Models",
       "url": "https://inet.omnetpp.org/docs/showcases/mobility/combining/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on combining mobility models.",
       "summary": "INET Simulation – Combining Mobility Models is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1661,6 +1897,7 @@
     {
       "name": "INET Simulation – 3D Mobility",
       "url": "https://inet.omnetpp.org/docs/showcases/mobility/spatial/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on 3d mobility.",
       "summary": "INET Simulation – 3D Mobility is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1668,6 +1905,7 @@
     {
       "name": "INET Simulation – Exploring MANET Routing Protocols",
       "url": "https://inet.omnetpp.org/docs/showcases/routing/manet/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on exploring manet routing protocols.",
       "summary": "INET Simulation – Exploring MANET Routing Protocols is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on configuration and results to connect the trace or measurement to the model.",
       "price": "free"
@@ -1675,6 +1913,7 @@
     {
       "name": "INET Simulation – AODV External Gateway Routing",
       "url": "https://inet.omnetpp.org/docs/showcases/routing/aodvexternal/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on aodv external gateway routing.",
       "summary": "INET Simulation – AODV External Gateway Routing is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on aodv external gateway configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1682,6 +1921,7 @@
     {
       "name": "INET Simulation – Visualizing Radio Medium Activity",
       "url": "https://inet.omnetpp.org/docs/showcases/visualizer/canvas/radiomediumactivity/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on visualizing radio medium activity.",
       "summary": "INET Simulation – Visualizing Radio Medium Activity is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1689,6 +1929,7 @@
     {
       "name": "INET Simulation – Visualizing Network Nodes",
       "url": "https://inet.omnetpp.org/docs/showcases/visualizer/osg/networknode/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on visualizing network nodes.",
       "summary": "INET Simulation – Visualizing Network Nodes is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1696,6 +1937,7 @@
     {
       "name": "INET Simulation – MAC Protocols for Wireless Sensor Networks",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/sensornetwork/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on mac protocols for wireless sensor networks.",
       "summary": "INET Simulation – MAC Protocols for Wireless Sensor Networks is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1703,6 +1945,7 @@
     {
       "name": "INET Simulation – IEEE 802.15.4 Smart Home",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/ieee802154/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.15.4 smart home.",
       "summary": "INET Simulation – IEEE 802.15.4 Smart Home is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1710,6 +1953,7 @@
     {
       "name": "INET Simulation – Coexistence of IEEE 802.11 and 802.15.4",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/coexistence/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on coexistence of ieee 802.11 and 802.15.4.",
       "summary": "INET Simulation – Coexistence of IEEE 802.11 and 802.15.4 is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1717,6 +1961,7 @@
     {
       "name": "INET Simulation – Wireless Signal Analog Domain Representations",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/analogmodel/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on wireless signal analog domain representations.",
       "summary": "INET Simulation – Wireless Signal Analog Domain Representations is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on example: testing routing protocols to connect the trace or measurement to the model.",
       "price": "free"
@@ -1724,6 +1969,7 @@
     {
       "name": "INET Simulation – IEEE 802.11 Throughput",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/throughput/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 throughput.",
       "summary": "INET Simulation – IEEE 802.11 Throughput is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on application-level throughput to connect the trace or measurement to the model.",
       "price": "free"
@@ -1731,6 +1977,7 @@
     {
       "name": "INET Simulation – IEEE 802.11 Handover",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/handover/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 handover.",
       "summary": "INET Simulation – IEEE 802.11 Handover is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1738,6 +1985,7 @@
     {
       "name": "INET Simulation – IEEE 802.11 Rate Control",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/ratecontrol/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 rate control.",
       "summary": "INET Simulation – IEEE 802.11 Rate Control is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on about rate control to connect the trace or measurement to the model.",
       "price": "free"
@@ -1745,6 +1993,7 @@
     {
       "name": "INET Simulation – IEEE 802.11 Fragmentation",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/fragmentation/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 fragmentation.",
       "summary": "INET Simulation – IEEE 802.11 Fragmentation is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1752,6 +2001,7 @@
     {
       "name": "INET Simulation – IEEE 802.11 Quality of Service",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/qos/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 quality of service.",
       "summary": "INET Simulation – IEEE 802.11 Quality of Service is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1759,6 +2009,7 @@
     {
       "name": "INET Simulation – IEEE 802.11 Block Acknowledgment",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/blockack/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 block acknowledgment.",
       "summary": "INET Simulation – IEEE 802.11 Block Acknowledgment is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1766,6 +2017,7 @@
     {
       "name": "INET Simulation – IEEE 802.11 Frame Aggregation",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/aggregation/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 frame aggregation.",
       "summary": "INET Simulation – IEEE 802.11 Frame Aggregation is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on number of received packets and throughput to connect the trace or measurement to the model.",
       "price": "free"
@@ -1773,6 +2025,7 @@
     {
       "name": "INET Simulation – IEEE 802.11 Transmit Opportunity",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/txop/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 transmit opportunity.",
       "summary": "INET Simulation – IEEE 802.11 Transmit Opportunity is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1780,6 +2033,7 @@
     {
       "name": "INET Simulation – Packet Loss vs. Distance Using Various WiFi Bitrates",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/errorrate/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on packet loss vs. distance using various wifi bitrates.",
       "summary": "INET Simulation – Packet Loss vs. Distance Using Various WiFi Bitrates is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1787,6 +2041,7 @@
     {
       "name": "INET Simulation – Multiple Wireless Interfaces",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/multiradio/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on multiple wireless interfaces.",
       "summary": "INET Simulation – Multiple Wireless Interfaces is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1794,6 +2049,7 @@
     {
       "name": "INET Simulation – Crosstalk Between Adjacent IEEE 802.11 Channels",
       "url": "https://inet.omnetpp.org/docs/showcases/wireless/crosstalk/doc/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on crosstalk between adjacent ieee 802.11 channels.",
       "summary": "INET Simulation – Crosstalk Between Adjacent IEEE 802.11 Channels is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1801,6 +2057,7 @@
     {
       "name": "INET Simulation – Step 1. Two hosts communicating wirelessly",
       "url": "https://inet.omnetpp.org/docs/tutorials/wireless/doc/step1.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 1. two hosts communicating wirelessly.",
       "summary": "INET Simulation – Step 1. Two hosts communicating wirelessly is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1808,6 +2065,7 @@
     {
       "name": "INET Simulation – Step 4. Setting up static routing",
       "url": "https://inet.omnetpp.org/docs/tutorials/wireless/doc/step4.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 4. setting up static routing.",
       "summary": "INET Simulation – Step 4. Setting up static routing is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on setting up routing to connect the trace or measurement to the model.",
       "price": "free"
@@ -1815,6 +2073,7 @@
     {
       "name": "INET Simulation – Step 8. Configuring a mixed wired/wireless network",
       "url": "https://inet.omnetpp.org/docs/tutorials/configurator/doc/step8.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 8. configuring a mixed wired/wireless network.",
       "summary": "INET Simulation – Step 8. Configuring a mixed wired/wireless network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1822,6 +2081,7 @@
     {
       "name": "INET Simulation – Step 10. Configuring a completely wireless network",
       "url": "https://inet.omnetpp.org/docs/tutorials/configurator/doc/step10.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 10. configuring a completely wireless network.",
       "summary": "INET Simulation – Step 10. Configuring a completely wireless network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on part a: static routing based on error rate metric to connect the trace or measurement to the model.",
       "price": "free"
@@ -1829,6 +2089,7 @@
     {
       "name": "INET Simulation – Step 1. Static Routing",
       "url": "https://inet.omnetpp.org/docs/tutorials/rip/doc/step1.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 1. static routing.",
       "summary": "INET Simulation – Step 1. Static Routing is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on static routing configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1836,6 +2097,7 @@
     {
       "name": "INET Simulation – Step 3. Link Breakage and Routing Table Updates",
       "url": "https://inet.omnetpp.org/docs/tutorials/rip/doc/step3.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 3. link breakage and routing table updates.",
       "summary": "INET Simulation – Step 3. Link Breakage and Routing Table Updates is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on network configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1843,6 +2105,7 @@
     {
       "name": "INET Simulation – Step 7. Count to Infinity in Complex Networks",
       "url": "https://inet.omnetpp.org/docs/tutorials/rip/doc/step7.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 7. count to infinity in complex networks.",
       "summary": "INET Simulation – Step 7. Count to Infinity in Complex Networks is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on basic configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1850,6 +2113,7 @@
     {
       "name": "INET Simulation – Step 8. Hold-Down Timer: Preventing Routing Loops",
       "url": "https://inet.omnetpp.org/docs/tutorials/rip/doc/step8.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 8. hold-down timer: preventing routing loops.",
       "summary": "INET Simulation – Step 8. Hold-Down Timer: Preventing Routing Loops is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on network configuration to connect the trace or measurement to the model.",
       "price": "free"
@@ -1857,6 +2121,7 @@
     {
       "name": "INET Simulation – Step 9. Using Network attribute to advertise specific networks",
       "url": "https://inet.omnetpp.org/docs/tutorials/bgp/doc/step9.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 9. using network attribute to advertise specific networks.",
       "summary": "INET Simulation – Step 9. Using Network attribute to advertise specific networks is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1864,6 +2129,7 @@
     {
       "name": "INET Simulation – Step 10. Network Topology Changes",
       "url": "https://inet.omnetpp.org/docs/tutorials/ospf/doc/step10.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 10. network topology changes.",
       "summary": "INET Simulation – Step 10. Network Topology Changes is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1871,6 +2137,7 @@
     {
       "name": "INET Simulation – Step 1. The Problem: Broadcast Loops Without STP",
       "url": "https://inet.omnetpp.org/docs/tutorials/stp/doc/step1.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 1. the problem: broadcast loops without stp.",
       "summary": "INET Simulation – Step 1. The Problem: Broadcast Loops Without STP is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1878,6 +2145,7 @@
     {
       "name": "INET Simulation – Step 5. Topology Change with STP: Switch Failure and Recovery",
       "url": "https://inet.omnetpp.org/docs/tutorials/stp/doc/step5.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reproduce an OMNeT++ network experiment on step 5. topology change with stp: switch failure and recovery.",
       "summary": "INET Simulation – Step 5. Topology Change with STP: Switch Failure and Recovery is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
       "price": "free"
@@ -1885,6 +2153,7 @@
     {
       "name": "Google Codelabs – Using Cloud NAT Dynamic Port Allocation",
       "url": "https://codelabs.developers.google.com/codelabs/cloudnet-natdynamicportalloc",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Using Cloud NAT Dynamic Port Allocation.",
       "summary": "Use a step-by-step Google codelab to practice Using Cloud NAT Dynamic Port Allocation. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -1892,6 +2161,7 @@
     {
       "name": "Google Codelabs – Using Cloud NAT NAT rules",
       "url": "https://codelabs.developers.google.com/codelabs/cloudnet-natrules",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Using Cloud NAT NAT rules.",
       "summary": "Use a step-by-step Google codelab to practice Using Cloud NAT NAT rules. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -1899,6 +2169,7 @@
     {
       "name": "Google Codelabs – Regional Private Service Connect and Packet Analysis with Antigravity CLI",
       "url": "https://codelabs.developers.google.com/codelabs/antigravity-cli-vm-psc",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Regional Private Service Connect and Packet Analysis with Antigravity CLI.",
       "summary": "Use a step-by-step Google codelab to practice Regional Private Service Connect and Packet Analysis with Antigravity CLI. The walkthrough has sections on Create lab workspace. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1906,6 +2177,7 @@
     {
       "name": "Google Codelabs – Private Service Connect Interfaces with Stable IP",
       "url": "https://codelabs.developers.google.com/codelabs/psc-interface-stable-ip",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Private Service Connect Interfaces with Stable IP.",
       "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interfaces with Stable IP. The walkthrough has sections on Configure environment variables, Create the consumer VPC and subnets, Create self-contained startup scripts for consumer HTTP servers. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1913,6 +2185,7 @@
     {
       "name": "Google Codelabs – Hybrid and Multi-VPC DNS Resolution with Cloud DNS Outbound Endpoints",
       "url": "https://codelabs.developers.google.com/codelabs/cloud-dns-outbound-endpoints",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Hybrid and Multi-VPC DNS Resolution with Cloud DNS Outbound Endpoints.",
       "summary": "Use a step-by-step Google codelab to practice Hybrid and Multi-VPC DNS Resolution with Cloud DNS Outbound Endpoints. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -1920,6 +2193,7 @@
     {
       "name": "Google Codelabs – Antigravity CLI on GCE with a Private Service Connect endpoint",
       "url": "https://codelabs.developers.google.com/codelabs/terraform-gemini-cli-gce-psc",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Antigravity CLI on GCE with a Private Service Connect endpoint.",
       "summary": "Use a step-by-step Google codelab to practice Antigravity CLI on GCE with a Private Service Connect endpoint. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -1927,6 +2201,7 @@
     {
       "name": "Google Codelabs – Anthropic Claude Opus 4.6 and Gemini 3.1 on Vertex AI with python sdk via Private Service Connect endpoint",
       "url": "https://codelabs.developers.google.com/codelabs/anthropic-on-vertexai-psc",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Anthropic Claude Opus 4.6 and Gemini 3.1 on Vertex AI with python sdk via Private Service Connect endpoint.",
       "summary": "Use a step-by-step Google codelab to practice Anthropic Claude Opus 4.6 and Gemini 3.1 on Vertex AI with python sdk via Private Service Connect endpoint. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -1934,6 +2209,7 @@
     {
       "name": "Google Codelabs – IP addressing options IPv4 and IPv6",
       "url": "https://codelabs.developers.google.com/codelabs/ipv4-ipv6-addressing",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice IP addressing options IPv4 and IPv6.",
       "summary": "Use a step-by-step Google codelab to practice IP addressing options IPv4 and IPv6. The walkthrough has sections on Create an instance group in private VPC, Create a stand alone IPv4 only instance in the private VPC, Create two static external IPs. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1941,6 +2217,7 @@
     {
       "name": "Google Codelabs – Enable Private Service Connect on existing Cloud SQL instance running PSA (Terraform)",
       "url": "https://codelabs.developers.google.com/codelabs/psc-psa-cloudsql-terraform",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Enable Private Service Connect on existing Cloud SQL instance running PSA (Terraform).",
       "summary": "Use a step-by-step Google codelab to practice Enable Private Service Connect on existing Cloud SQL instance running PSA (Terraform). Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -1948,6 +2225,7 @@
     {
       "name": "Google Codelabs – Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway",
       "url": "https://codelabs.developers.google.com/codelabs/ipv6-staticrouting-nexthopinstancegateway",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway.",
       "summary": "Use a step-by-step Google codelab to practice Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway. The walkthrough has sections on Create the Client VPC, Create the Client subnet, Add firewall rule to for client VPC traffic. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1955,6 +2233,7 @@
     {
       "name": "Google Codelabs – Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy",
       "url": "https://codelabs.developers.google.com/codelabs/psc-tcpproxy-onprem",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy in a guided Google codelab.",
       "summary": "Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy in a guided Google codelab. The walkthrough has sections on Create the Producer VPC, Create the Producer subnets, Create the TCP Proxy subnets. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1962,6 +2241,7 @@
     {
       "name": "Google Codelabs – How to create a Private Service Connect for AlloyDB",
       "url": "https://codelabs.developers.google.com/codelabs/psc-alloydb",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for AlloyDB.",
       "summary": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for AlloyDB. The walkthrough has sections on Create the Private Service Connect, Configure a DNS managed zone, Add a DNS record for the Private Service Connect. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1969,6 +2249,7 @@
     {
       "name": "Google Codelabs – Access Gemini 3 Pro chat using python sdk via Private Service Connect endpoint",
       "url": "https://codelabs.developers.google.com/codelabs/terraform-python-vertexai-psc",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Access Gemini 3 Pro chat using python sdk via Private Service Connect endpoint in a guided Google codelab.",
       "summary": "Access Gemini 3 Pro chat using python sdk via Private Service Connect endpoint in a guided Google codelab. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
       "price": "freemium"
@@ -1976,6 +2257,7 @@
     {
       "name": "Google Codelabs – Accessing multi-regional MongoDB Atlas with Private Service Connect",
       "url": "https://codelabs.developers.google.com/codelabs/psc-mongo-globalaccess",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Accessing multi-regional MongoDB Atlas with Private Service Connect.",
       "summary": "Use a step-by-step Google codelab to practice Accessing multi-regional MongoDB Atlas with Private Service Connect. The walkthrough has sections on Create the consumer VPC, Create the consumer subnets, Create a new user to allow read/write access to any database. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1983,6 +2265,7 @@
     {
       "name": "Google Codelabs – Private Service Connect Interface Managed Services",
       "url": "https://codelabs.developers.google.com/codelabs/psc-interface-mgd-service",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Private Service Connect Interface Managed Services.",
       "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interface Managed Services. The walkthrough has sections on Create the Consumer VPC, Create the Private Service Connect Network Attachment subnet, Create the backend VPC. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1990,6 +2273,7 @@
     {
       "name": "Google Codelabs – Private Service Connect Interface",
       "url": "https://codelabs.developers.google.com/codelabs/psc-interface",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice Private Service Connect Interface.",
       "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interface. The walkthrough has sections on Create the Consumer VPC, Create the consumer subnets, Create the Private Service Connect Network Attachment subnet. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -1997,6 +2281,7 @@
     {
       "name": "Google Codelabs – How to create a Private Service Connect for Cloud SQL",
       "url": "https://codelabs.developers.google.com/codelabs/psc-cloud-sql",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for Cloud SQL.",
       "summary": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for Cloud SQL. The walkthrough has sections on Create the Private Service Connect, Configure a DNS managed zone, Add a DNS record for the Private Service Connect. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -2004,6 +2289,7 @@
     {
       "name": "Google Codelabs – Access Google APIs from on-premises hosts using IPv6 addresses",
       "url": "https://codelabs.developers.google.com/codelabs/ipv6-googleapis-on-prem",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Access Google APIs from on-premises hosts using IPv6 addresses in a guided Google codelab.",
       "summary": "Access Google APIs from on-premises hosts using IPv6 addresses in a guided Google codelab. The walkthrough has sections on Create the transit VPC network, Create the on-premises VPC network, Create the subnet. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
       "price": "freemium"
@@ -2011,6 +2297,7 @@
     {
       "name": "Microsoft Learn – Design and implement Azure ExpressRoute",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-azure-expressroute/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Design and implement Azure ExpressRoute.",
       "summary": "Microsoft Learn – Design and implement Azure ExpressRoute includes a guided practical exercise. Use the unit on configure an ExpressRoute gateway. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "freemium"
@@ -2018,6 +2305,7 @@
     {
       "name": "Microsoft Learn – Secure outbound internet connectivity for Azure VMware Solution",
       "url": "https://learn.microsoft.com/en-us/training/modules/azure-vmware-solution/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Secure outbound internet connectivity for Azure VMware Solution.",
       "summary": "Microsoft Learn – Secure outbound internet connectivity for Azure VMware Solution includes a guided practical exercise. Use the unit on configure Azure VMware Solution. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "freemium"
@@ -2025,6 +2313,7 @@
     {
       "name": "Microsoft Learn – Configure virtual networks",
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-virtual-networks/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Configure virtual networks.",
       "summary": "Microsoft Learn – Configure virtual networks includes a guided practical exercise. Use the unit on create and configure virtual networks. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "free"
@@ -2032,6 +2321,7 @@
     {
       "name": "Microsoft Learn – Load balance HTTP(S) traffic in Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Load balance HTTP(S) traffic in Azure.",
       "summary": "Microsoft Learn – Load balance HTTP(S) traffic in Azure includes a guided practical exercise. Use the unit on deploy Azure Application Gateway. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "freemium"
@@ -2039,6 +2329,7 @@
     {
       "name": "Microsoft Learn – Design and implement hybrid networking",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-hybrid-networking/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Design and implement hybrid networking.",
       "summary": "Microsoft Learn – Design and implement hybrid networking includes a guided practical exercise. Use the unit on create and configure a virtual network gateway. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "free"
@@ -2046,6 +2337,7 @@
     {
       "name": "Microsoft Learn – Troubleshoot cloud and hybrid connectivity in Microsoft Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/cloud-hybrid-connectivity/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Troubleshoot cloud and hybrid connectivity in Microsoft Azure.",
       "summary": "Microsoft Learn – Troubleshoot cloud and hybrid connectivity in Microsoft Azure includes a guided practical exercise. Use the unit on troubleshoot cloud and hybrid connectivity. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "freemium"
@@ -2053,6 +2345,7 @@
     {
       "name": "Microsoft Learn – Guided Project - Configure secure access to workloads with Azure virtual networking services",
       "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-configure-secure-access-workloads/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Guided Project - Configure secure access to workloads with Azure virtual networking services.",
       "summary": "Microsoft Learn – Guided Project - Configure secure access to workloads with Azure virtual networking services includes a guided practical exercise. Use the unit on create and configure virtual networks. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "freemium"
@@ -2060,6 +2353,7 @@
     {
       "name": "Microsoft Learn – Configure Azure Key Vault networking settings",
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-azure-key-vault-networking-settings/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Configure Azure Key Vault networking settings.",
       "summary": "Microsoft Learn – Configure Azure Key Vault networking settings includes a guided practical exercise. Use the unit on configure Key Vault networking settings. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "freemium"
@@ -2067,6 +2361,7 @@
     {
       "name": "Microsoft Learn – Load balance non-HTTP(S) traffic in Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/load-balancing-non-https-traffic-azure/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical Microsoft Learn module. Load balance non-HTTP(S) traffic in Azure.",
       "summary": "Microsoft Learn – Load balance non-HTTP(S) traffic in Azure includes a guided practical exercise. Use the unit on create and configure an Azure load balancer. Apply the configuration and verify that the lab environment routes traffic as intended.",
       "price": "freemium"
@@ -2074,6 +2369,7 @@
     {
       "name": "AWS Prescriptive Guidance – Configure VPC Flow Logs for centralization across AWS accounts",
       "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/configure-vpc-flow-logs-for-centralization-across-aws-accounts.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Reference deployment exercise. Configure VPC Flow Logs for centralization across AWS accounts.",
       "summary": "AWS Prescriptive Guidance – Configure VPC Flow Logs for centralization across AWS accounts presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
       "price": "freemium"

@@ -1,0 +1,55 @@
+# Official Telegram channel
+
+[CSBuddy on Telegram](https://t.me/CSBuddy_feed) follows the public RSS reader. The optional publisher sends one silent message per new article with a bold linked title and an optional quoted summary of up to 300 characters. The footer includes searchable publisher and topic hashtags (for example, `#ExampleDevBlog · #PersonalBlogs`) and the original publication date in UTC when available. Identical tags appear once. **Read article** opens the original post. **More blogs** or **More articles** opens the same topic in the CSBuddy reader. It uses the worker's event stream independently of [personal Connections](rss-connections.md).
+
+After the initial catalog import, each eligible new resource gets one channel post with `#NewResource`, **View resource** and **All resources**. The worker skips the initial inventory and keeps its announcement history across restarts. The publisher must have completed its first poll before new events arrive.
+
+On Home, choose **Follow on Telegram** below **Open RSS Feed** to open the configured public channel in a new tab. The link appears when a public channel is available.
+
+## Set up the bot
+
+1. Use the existing public channel `@CSBuddy_feed`. For a separate installation, create a public channel and choose its username.
+2. In [BotFather](https://t.me/BotFather), send `/newbot`, choose a name such as **CSBuddy Publisher** and an available username ending in `bot`.
+3. Add the bot as a channel administrator with **Post Messages** permission. No webhook or inbound port is required.
+4. Set the following runtime variables in Coolify or your Compose environment. Keep the token in a secret field. Avoid sharing resolved Compose configuration, which includes secrets.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `TELEGRAM_BOT_TOKEN` | Empty | BotFather token, passed only to the publisher |
+| `TELEGRAM_CHANNEL` | `@CSBuddy_feed` on the official site | Public channel handle including `@`. Set this explicitly for other channels. |
+| `TELEGRAM_SILENT` | `true` | Send without notification sound |
+| `TELEGRAM_PREVIEWS` | `false` | Enable article link previews with `true` |
+
+A missing, malformed or rejected token disables publishing for any channel. Local startup exits successfully and the Compose container stays idle with its health check running. Replace the token and restart the local publisher or recreate the container to resume. The official site links to the channel in the footer and RSS reader even while publishing is disabled. Rebuild the web image after changing the public channel handle so static footers use the new link. Other site origins show the link only with an explicit valid handle. Supplying a token alone targets the official channel.
+
+## Verify and start
+
+For local use, copy [the environment template](../.env.example) to `.env` beside `compose.yaml` if the file does not already exist. Set `TELEGRAM_BOT_TOKEN` there and keep `TELEGRAM_CHANNEL=@CSBuddy_feed` for the official channel.
+
+From the repository root, use `bun run telegram:preview` for a local sample. With the runtime variables set, `bun run telegram:check` checks identity and posting permission without sending. Only `bun run telegram:test-message` sends a public sample. Use `bun run telegram:start` for continuous local delivery with a running worker. Local state defaults to `.storage/telegram` and can be moved with `TELEGRAM_STORAGE`.
+
+For Compose, verify the target before starting delivery.
+
+```sh
+docker compose build telegram
+docker compose run --rm telegram bun dist/check.js
+docker compose up -d --build app worker telegram
+docker compose logs -f telegram
+```
+
+In Coolify, keep one replica on the worker host, leave the service private and preserve the `telegram-data` volume. Redeploy after changing runtime settings. Verify the channel in the logs, the link on `/rss` and the next new article. Run `bun dist/check.js` in the publisher container for a permission check. To intentionally post a public test from that container, run `bun dist/check.js test-message`.
+
+## Delivery and recovery
+
+The publisher uses the [grammY API client](https://grammy.dev/guide/api) for permission checks and delivery, and [FormattedString](https://grammy.dev/plugins/parse-mode) for message entities. No update listener runs. The SQLite queue owns rate limiting and retries so a single dispatch only makes one send attempt.
+
+The first successful poll records the current event sequence without replaying the archive. On an empty database, the first subsequent batch counts as new. Start after the initial worker import to skip that batch. Polling runs every 15 seconds, reading up to 500 events at a time. Messages are spaced at least 1.5 seconds apart.
+
+The private SQLite file in `/data` stores a cursor per channel, pending payloads, URL history and Telegram message IDs. Back it up with the service stopped. Losing it skips queued work and resets deduplication. The publisher pins the numeric channel ID and pauses if the same handle resolves to another channel. A renamed handle starts a new history.
+
+- For a pause, verify the channel, token and posting permission. The publisher retries channel permission failures after five minutes. Token rejections (401 or 404) disable delivery until restart. Revoke exposed tokens through BotFather and replace the secret.
+- Rate limits respect Telegram's retry delay. Temporary failures back off. A timeout or crash after Telegram accepts a message can produce a duplicate on retry.
+- Invalid or repeatedly rejected articles are logged by queue ID and marked failed. Check the publisher logs for sequence gaps after prolonged downtime. If the worker sequence moves backwards, the publisher resets its cursor to the current end.
+- The health check tracks loop liveness. Check delivery logs separately for permission errors and RSS availability. Stop the publisher to pause delivery while preserving its queue.
+
+Run `bun run check:telegram` for offline tests and `bun run check:compose` for the isolated fake Telegram delivery test.

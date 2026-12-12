@@ -161,6 +161,7 @@ try {
   const queueRows = ['a.org/1', 'a.org/2', 'b.org/1', 'c.org/1'].map((path) => ({
     url: 'https://' + path,
     name: path,
+    addedAt: '2026-05-16T21:47:34Z',
     topic: 'Practice'
   }))
   const queue = openStore(queueRoot, queueRows, now)
@@ -206,7 +207,7 @@ try {
   const shared = openStore(root + '/shared', [course, publisher], now)
   shared.run('UPDATE sources SET discovery=? WHERE feed IS NULL', [now + 86400000])
   await poll(shared, 1, now, async () => ({ posts: latest, validators }))
-  const jobs = seedJobs(shared, [course], now)
+  const jobs = seedJobs(shared, [{ ...course, addedAt: '2026-05-16T21:47:34Z' }], now)
   shared.run("UPDATE jobs SET due=? WHERE kind='favicon'", [now + 86400000])
   const preview = await refreshSites(shared, jobs, undefined, 1, async (url) => ({
     url,

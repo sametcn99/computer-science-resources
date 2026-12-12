@@ -7,6 +7,7 @@ function row(name: string, description: string, price = 'free'): Entry {
   const slug = name.toLowerCase().replaceAll(' ', '')
   return {
     name,
+    addedAt: '2026-05-16T21:47:34Z',
     description,
     price,
     slug,

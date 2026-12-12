@@ -8,6 +8,7 @@
     {
       "name": "MIT OpenCourseWare",
       "url": "https://ocw.mit.edu/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free MIT computer science courses with materials.",
       "summary": "MIT OpenCourseWare publishes course materials such as lecture notes, assignments, exams, and videos from MIT classes. Learners can follow a computer science syllabus, attempt problem sets, and review lectures without enrolling in the university. It suits independent students looking for rigorous academic foundations and comfortable setting their own pace.",
       "price": "free"
@@ -15,6 +16,7 @@
     {
       "name": "Stanford Online",
       "url": "https://online.stanford.edu/free-courses",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free Stanford CS and programming courses.",
       "summary": "Stanford Online’s free course collection brings together university courses available for independent study. Browse subjects such as computer science and engineering, then open a course listing to check the expected background, teaching format and enrollment options. The selection changes with course availability.",
       "price": "free",
@@ -23,6 +25,7 @@
     {
       "name": "CMU Open Learning",
       "url": "https://www.cmu.edu/oli/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free courses from Carnegie Mellon University.",
       "summary": "Carnegie Mellon’s Open Learning Initiative offers online courses and research-based learning tools developed to support students and instructors. Learners can browse available subjects and study course materials at their own pace, while educators can explore teaching resources. It is useful for independent learners and teachers looking for structured university-created material. Course access and format depend on the individual offering.",
       "price": "free"
@@ -30,6 +33,7 @@
     {
       "name": "Teach Yourself CS",
       "url": "https://teachyourselfcs.com/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Recommended resources for self-taught computer science.",
       "summary": "Teach Yourself Computer Science recommends books and courses across core areas including programming, algorithms, architecture, operating systems and networking. Each subject guide explains why the topic matters and suggests where to start. Self-taught developers can use the reading lists to fill gaps in their background.",
       "price": "free"
@@ -37,6 +41,7 @@
     {
       "name": "Khan Academy - CS",
       "url": "https://www.khanacademy.org/computing",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free computer science courses and tutorials.",
       "summary": "Khan Academy’s computing section offers free lessons and interactive activities in computer science and programming. Learners can explore introductory topics through explanations and practice in a guided online format, making it approachable for students beginning to code. It suits school-age learners and curious beginners who want accessible, self-paced instruction, though course depth varies across the available subjects.",
       "price": "free"
@@ -44,6 +49,7 @@
     {
       "name": "Open Learning Initiative",
       "url": "https://oli.cmu.edu/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free online courses from Carnegie Mellon.",
       "summary": "Carnegie Mellon’s Open Learning Initiative develops research-based courses and tools to help students learn and support effective teaching. Learners can browse courses and engage with structured materials, while instructors can access learning design and course development resources. It is useful for independent study and classroom support, with specific subjects and enrollment options depending on each course.",
       "price": "free"
@@ -51,6 +57,7 @@
     {
       "name": "Berkeley CS",
       "url": "https://inst.eecs.berkeley.edu/~cs188/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free course materials from UC Berkeley.",
       "summary": "Berkeley CS 188 introduces artificial intelligence through university course materials and links to the current term and archived offerings. Learners can study AI topics through lectures and assignments when provided by the course site. The course is intended for students with programming and mathematical preparation who want a formal introduction rather than a lightweight overview.",
       "price": "free"
@@ -58,6 +65,7 @@
     {
       "name": "Free CS Books",
       "url": "https://github.com/EbookFoundation/free-programming-books",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free programming and CS textbooks.",
       "summary": "The Free Programming Books repository curates links to freely available books on programming and computer science, organized by topic and language. Readers can find texts for subjects ranging from specific programming languages to broader technical foundations, then study at their own pace. It is a useful starting point for self-directed learners seeking no-cost reading material.",
       "price": "free"
@@ -65,6 +73,7 @@
     {
       "name": "Stanford Online",
       "url": "https://online.stanford.edu/",
+      "addedAt": "2026-05-16T21:58:03Z",
       "description": "Free and paid Stanford courses in computer science and engineering.",
       "summary": "Stanford Online brings together individual courses, professional education and graduate programs taught by Stanford faculty. Compare a subject’s available formats, entry requirements and time commitments to decide between a standalone course and a longer credential. Some offerings have a fixed schedule or require enrollment.",
       "price": "freemium",
@@ -73,6 +82,7 @@
     {
       "name": "Carnegie Mellon OLI",
       "url": "https://oli.cmu.edu/",
+      "addedAt": "2026-05-16T21:47:34Z",
       "description": "Free Open Learning Initiative courses from Carnegie Mellon University.",
       "summary": "Carnegie Mellon’s Open Learning Initiative develops research-based courses and tools to help students learn and support effective teaching. Learners can browse courses and engage with structured materials, while instructors can access learning design and course development resources. It is useful for independent study and classroom support, with specific subjects and enrollment options depending on each course.",
       "price": "free"
@@ -80,6 +90,7 @@
     {
       "name": "OpenLearn - OU",
       "url": "https://www.open.edu/openlearn/",
+      "addedAt": "2026-05-16T21:58:03Z",
       "description": "Free computing and IT courses from The Open University.",
       "summary": "OpenLearn is The Open University’s free learning site, with courses and articles across computing, IT, and many other subjects. Learners can study online at their own pace and use activities and course materials to build knowledge without enrolling in a degree. It suits independent learners who want accessible introductions and flexible short courses from a university provider.",
       "price": "free"
@@ -87,6 +98,7 @@
     {
       "name": "OSSU Computer Science",
       "url": "https://github.com/ossu/computer-science",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Complete free self-taught CS curriculum using top university online courses from around the world.",
       "summary": "OSSU’s open-source curriculum assembles online university courses into a path for a self-taught computer science education. Learners progress through foundational topics using linked course materials, assignments, and projects, with community guidance in the repository. It is designed for motivated students who want broad degree-like coverage while taking responsibility for their own pace and progress.",
       "price": "free"
@@ -94,6 +106,7 @@
     {
       "name": "Open Source CS Degree",
       "url": "https://github.com/ForrestKnight/open-source-cs",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Curated list of free courses from MIT, Stanford, and Princeton forming a complete CS degree.",
       "summary": "Open Source CS curates free university course material from MIT, Stanford, Princeton, and others into a computer science study plan. Learners can follow the recommendations across core subjects and build a curriculum from openly available lectures and assignments. The GitHub repository is useful for independent students who want structure without paying tuition.",
       "price": "free"
@@ -101,6 +114,7 @@
     {
       "name": "MIT Open Learning Library",
       "url": "https://openlearninglibrary.mit.edu/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free MITx course content including calculus, algorithms, and mathematics for CS.",
       "summary": "MIT Open Learning Library brings together MITx and OpenCourseWare resources, including mathematics that supports computer science. Learners can browse structured materials and study them online at their own pace, using course content developed for open education. It is a practical source for students seeking MIT instruction outside formal enrollment.",
       "price": "free"
@@ -108,6 +122,7 @@
     {
       "name": "MIT 6.824 Distributed Systems",
       "url": "https://pdos.csail.mit.edu/6.824/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "MIT graduate course on distributed systems with Go labs and classic academic readings.",
       "summary": "MIT’s distributed systems course, now listed as 6.5840, provides schedule information, labs, questions, and links to materials from current and past offerings. Learners study graduate-level distributed systems and complete programming labs that explore how distributed components behave. It is suited to students with strong programming foundations seeking rigorous systems work. The course materials are demanding and assume substantial technical preparation.",
       "price": "free",
@@ -116,6 +131,7 @@
     {
       "name": "Berkeley CS61A",
       "url": "https://cs61a.org/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "UC Berkeley's intro CS course in the SICP tradition taught with Python.",
       "summary": "Berkeley CS 61A uses Python and ideas from SICP to teach abstraction, recursion, data structures, and computational thinking. Students learn through lectures and programming assignments that ask them to build and reason about programs. It is a challenging introductory course for learners new to computer science, including those with little or no prior coding experience.",
       "price": "free"
@@ -123,6 +139,7 @@
     {
       "name": "Stanford CS143 Compilers",
       "url": "https://web.stanford.edu/class/cs143/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Stanford's compiler construction course with a full Cool language compiler project.",
       "summary": "Stanford CS143 teaches compiler construction through lectures, handouts, and a project implementing a compiler for the Cool language. Students work through the stages of turning a source program into executable output, gaining experience with language processing and system building. It is intended for computer science students who already have programming and systems foundations.",
       "price": "free"
@@ -130,6 +147,7 @@
     {
       "name": "Nand2Tetris",
       "url": "https://www.nand2tetris.org/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Build a modern computer from first principles from logic gates to a full game.",
       "summary": "Nand2Tetris has learners build a computer from logic gates upward, then continue through machine language, an operating system, and a high-level language. Lectures, project materials, and tools support each step of the construction. This hands-on sequence is ideal for students who want to see how hardware and software layers connect in a complete computing system.",
       "price": "free"
@@ -137,6 +155,7 @@
     {
       "name": "Operating Systems Three Easy Pieces",
       "url": "http://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free online OS textbook covering virtualization, concurrency, and persistence.",
       "summary": "Operating Systems: Three Easy Pieces is a free textbook organized around virtualization, concurrency, and persistence, with chapters, projects, and exercises. Students connect operating system abstractions to mechanisms through reading and programming work. It is a thorough resource for computer science learners with coding experience who want to understand how operating systems manage processes, memory, and storage.",
       "price": "free"
@@ -144,6 +163,7 @@
     {
       "name": "Princeton Algorithms",
       "url": "https://algs4.cs.princeton.edu/home/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free companion site for Sedgewick's algorithms book with code, demos, and exercises.",
       "summary": "Princeton’s Algorithms, 4th Edition companion site organizes material into fundamentals, sorting, searching, and graph algorithms. The textbook resources include code, demonstrations, and exercises that help learners connect algorithm analysis to implementation. It is useful for students following an algorithms course and programmers who want a structured reference to core techniques.",
       "price": "free"
@@ -151,6 +171,7 @@
     {
       "name": "Crafting Interpreters",
       "url": "https://craftinginterpreters.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free online book by Bob Nystrom on building a complete programming language from scratch.",
       "summary": "Crafting Interpreters is Bob Nystrom’s free online book on implementing a full-featured scripting language. Learners build interpreters step by step, studying parsing, semantics, bytecode, virtual machines, and memory management through explanations and code. It is especially useful for programmers who want to understand language implementation by making one, with both high-level design and detailed systems work.",
       "price": "free"
@@ -158,6 +179,7 @@
     {
       "name": "Composing Programs",
       "url": "https://composingprograms.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free online CS intro text in the SICP tradition using Python and Scheme.",
       "summary": "Composing Programs is an introductory computer science text that teaches programming and abstraction through Python, drawing inspiration from Structure and Interpretation of Computer Programs. Learners work through explanations and exercises involving functions, data abstraction, interpreters, and computation. The site now points readers to its third edition, making it a useful self-study text for students learning programming concepts through a connected curriculum.",
       "price": "free"
@@ -165,6 +187,7 @@
     {
       "name": "How to Design Programs",
       "url": "http://www.htdp.org/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free online introductory programming textbook using a design-recipe approach.",
       "summary": "How to Design Programs is an online textbook that teaches programming through a systematic design-recipe approach. Learners practice analyzing a problem, defining data, writing functions, and testing programs in a deliberate sequence. It is well suited to beginners and introductory courses because it emphasizes problem-solving and program structure before complexity, while the site also preserves material from the first edition.",
       "price": "free"
@@ -172,6 +195,7 @@
     {
       "name": "SICP",
       "url": "https://sarabander.github.io/sicp/html/index.xhtml",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free HTML edition of the classic MIT CS text Structure and Interpretation of Computer Programs.",
       "summary": "Structure and Interpretation of Computer Programs is a classic computer science text presented here in an unofficial HTML edition. It explores abstraction, programming language design, interpreters, and computational models through Scheme examples and challenging exercises. Learners with programming experience can use it for a deep conceptual study of how programs are built and understood. Its treatment is rigorous and rewards careful, active reading.",
       "price": "free"
@@ -179,6 +203,7 @@
     {
       "name": "OpenStax",
       "url": "https://openstax.org/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Rice University's library of free peer-reviewed open textbooks including CS and math.",
       "summary": "OpenStax provides free, peer-reviewed textbooks for college courses across subjects, including mathematics and some computer science-related areas. Learners can browse books, read them online, and download or adapt openly licensed materials. It is useful to students and instructors seeking accessible course texts, though the catalog is broad rather than a dedicated computer science curriculum.",
       "price": "free"
@@ -186,6 +211,7 @@
     {
       "name": "Open Textbook Library",
       "url": "https://open.umn.edu/opentextbooks",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "University of Minnesota's catalog of free openly licensed college textbooks.",
       "summary": "The Open Textbook Library catalogs openly licensed college textbooks that readers can access, download, adapt, and redistribute at no cost. Learners can search by subject to find materials for computing, mathematics, and many other courses, while instructors can adopt or customize texts. It is a discovery resource for students and educators seeking affordable, reusable course books rather than a single course or curriculum.",
       "price": "free"
@@ -193,6 +219,7 @@
     {
       "name": "MIT 6.031 Software Construction",
       "url": "https://web.mit.edu/6.031/www/sp22/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Java software design, testing, concurrency, and collaborative development assignments.",
       "summary": "Work through Java specifications, test cases and code reviews before applying them in a team project. MIT’s readings show how a change in a method’s contract affects both its implementation and the code that calls it. Prior programming experience is helpful.",
       "price": "free"
@@ -200,6 +227,7 @@
     {
       "name": "MIT 6.033 Computer System Engineering",
       "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Systems engineering assignments on operating systems, DNS, UNIX, and distributed design.",
       "summary": "Read case studies of real systems and use them to reason about naming, communication, storage and fault tolerance. Design assignments ask you to explain what can go wrong when components fail and defend your engineering choices in writing.",
       "price": "free"
@@ -207,6 +235,7 @@
     {
       "name": "MIT 6.830 Database Systems",
       "url": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Graduate database systems course with assignments, exams, and a final project.",
       "summary": "This graduate course covers relational models, schema design, query processing, indexing, buffer management, transactions, recovery, and distributed databases. Public assignments and a final project give learners practice implementing and reasoning about database components, so prior systems and programming knowledge is recommended.",
       "price": "free"
@@ -214,6 +243,7 @@
     {
       "name": "MIT 6.837 Computer Graphics",
       "url": "https://ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Computer graphics lectures, programming assignments, and prior year exams.",
       "summary": "Build up a graphics pipeline by working with geometry, transformations, lighting and rendering. Programming assignments let you compare the output of different techniques on visual scenes. Students should be comfortable reading code and working with vectors and matrices.",
       "price": "free"
@@ -221,6 +251,7 @@
     {
       "name": "Stanford CS106B Programming Abstractions",
       "url": "https://web.stanford.edu/class/cs106b/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "C++ programming, recursion, data structures, and problem-solving assignments.",
       "summary": "CS106B teaches programming abstractions in C++, moving through vectors, maps, stacks, queues, recursion, and backtracking. Public lectures and course resources support implementation practice and testing, making it a fit for learners who know basic programming and want a rigorous introduction to software design and data structures.",
       "price": "free"
@@ -228,6 +259,7 @@
     {
       "name": "Stanford CS103 Mathematical Foundations of Computing",
       "url": "https://web.stanford.edu/class/cs103/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Proofs, logic, automata, computability, and complexity with guides and assignments.",
       "summary": "CS103 develops mathematical tools for computer science through proof writing, logic, graphs, induction, automata, formal languages, and complexity. Public guides and lecture materials give learners practice with proofs and models of computation, making it suitable for students preparing for theory and algorithms courses.",
       "price": "free"
@@ -235,6 +267,7 @@
     {
       "name": "Stanford CS107 Computer Organization and Systems",
       "url": "https://web.stanford.edu/class/cs107/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "C programming, memory, x86-64, debugging, and systems assignments.",
       "summary": "Trace what a C program does with its data, from integer representation and pointer arithmetic to memory allocation and assembly. The labs and assignments ask you to inspect running programs and explain errors at the machine-level. The course builds on introductory programming.",
       "price": "free"
@@ -242,6 +275,7 @@
     {
       "name": "Stanford CS110 Principles of Computer Systems",
       "url": "https://web.stanford.edu/class/cs110/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Systems programming with processes, concurrency, files, and laboratory assignments.",
       "summary": "Explore how programs use the operating system to read files, start processes and coordinate concurrent work. Stanford’s examples and programming assignments let you reason about what happens when several tasks share the same resources. Familiarity with C and computer organization helps.",
       "price": "free"
@@ -249,6 +283,7 @@
     {
       "name": "Stanford CS144 Introduction to Computer Networking",
       "url": "https://cs144.github.io/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Networking lectures and labs implementing transport and internet protocols.",
       "summary": "Build a working TCP implementation in C++ over a sequence of labs. Start with a byte stream, reassemble segments that arrive out of order and connect the sender and receiver. Later work on the network interface and router shows how packets move between hosts.",
       "price": "free"
@@ -256,6 +291,7 @@
     {
       "name": "Stanford CS147 Introduction to Human-Computer Interaction",
       "url": "https://hci.stanford.edu/courses/cs147/2026/au/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "User-centered design, prototyping, evaluation, and a team design project.",
       "summary": "Follow a design project from interviews with potential users through sketches, interactive prototypes and usability tests. The course schedule links design briefs and project milestones. Compare how different teams turn observations into interface decisions and then revise them after testing.",
       "price": "free"
@@ -263,6 +299,7 @@
     {
       "name": "UC Berkeley CS61B Data Structures",
       "url": "https://sp26.datastructur.es/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Implement deques and build a generated world while practicing data structures in Java.",
       "summary": "Berkeley CS61B develops data structures and algorithms in Java through homeworks, labs, and substantial projects. Public tasks include implementing linked and array based deques, maps, and a generated world, giving students repeated practice with abstraction, testing, and performance after an introductory programming course.",
       "price": "free"
@@ -270,6 +307,7 @@
     {
       "name": "UC Berkeley CS61C Great Ideas in Computer Architecture",
       "url": "https://cs61c.org/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Machine structures, C, assembly, digital logic, labs, and projects.",
       "summary": "Trace a program from C through RISC-V assembly to the hardware that executes it. Labs and projects explore instruction encoding, processor design and memory hierarchies. The exercises connect changes in code and data layout to the behavior of the machine.",
       "price": "free"
@@ -277,6 +315,7 @@
     {
       "name": "UC Berkeley CS170 Efficient Algorithms and Intractable Problems",
       "url": "https://cs170.org/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Algorithms, complexity, problem sets, and exam materials.",
       "summary": "CS170 studies divide and conquer, greedy algorithms, dynamic programming, graph problems, and computational intractability. Its public schedule, discussions, and homework materials let students practice designing efficient solutions and proving their properties, building on discrete math and introductory algorithms.",
       "price": "free"
@@ -284,6 +323,7 @@
     {
       "name": "UC Berkeley CS186 Introduction to Database Systems",
       "url": "https://cs186berkeley.net/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Database concepts with programming projects, notes, and course assignments.",
       "summary": "Follow a SQL query through a database engine, from page storage and indexes to joins and query planning. Berkeley’s projects explore how a database chooses an access path and coordinates concurrent operations. The course builds on programming and data structures.",
       "price": "free"
@@ -291,6 +331,7 @@
     {
       "name": "Carnegie Mellon 15-410 Operating Systems",
       "url": "https://www.cs.cmu.edu/~410/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Operating system design and implementation with project-based materials.",
       "summary": "Trace an operating system from its interfaces down to the code that manages memory, processes and synchronization. Carnegie Mellon pairs readings with a sequence of implementation projects. The public schedule and project descriptions are useful for students with prior systems experience.",
       "price": "free"
@@ -298,6 +339,7 @@
     {
       "name": "University of Washington CSE 332 Data Structures and Parallelism",
       "url": "https://courses.cs.washington.edu/courses/cse332/24su/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Balanced trees, hashing, graphs, sorting, parallel algorithms, and complexity.",
       "summary": "Choose a data structure for a workload and justify its running time using the course exercises on dictionaries, heaps, graphs and sorting. The second part introduces parallel algorithms and multithreading. The summer course archive includes the task list and a schedule for independent study.",
       "price": "free"
@@ -305,6 +347,7 @@
     {
       "name": "University of Washington CSE 333 Systems Programming",
       "url": "https://courses.cs.washington.edu/courses/cse333/24sp/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "C and C++ systems programming, memory management, OS services, and concurrency.",
       "summary": "Work through C and C++ exercises involving pointers, memory management and system interfaces. The course schedule links lecture material and small assignments that build toward larger programming tasks. A background in computer organization helps when debugging memory errors.",
       "price": "free"
@@ -312,6 +355,7 @@
     {
       "name": "University of Washington CSE 351 The Hardware/Software Interface",
       "url": "https://courses.cs.washington.edu/courses/cse351/24au/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Number representation, assembly, C, memory hierarchy, and machine architecture.",
       "summary": "Use C and assembly examples to follow the same value through memory, registers and machine instructions. Exercises explore how number representation, caches and memory layout influence a program’s results and performance. The course bridges introductory programming and computer architecture.",
       "price": "free"
@@ -319,6 +363,7 @@
     {
       "name": "University of Helsinki Data Structures and Algorithms",
       "url": "https://tira.mooc.fi/spring-2026/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Automatically checked exercises on hashing, trees, graphs, shortest paths, and flow.",
       "summary": "Helsinki’s two-part course combines programming exercises with written material on hashing, sorting, trees, dynamic programming and graph search. Work through a topic and test your implementation on the accompanying problems before moving on to more demanding tasks such as maximum flow.",
       "price": "free"
@@ -326,6 +371,7 @@
     {
       "name": "University of Helsinki Python Programming MOOC",
       "url": "https://programming-26.mooc.fi/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Introductory and advanced Python exercises with course materials and exams.",
       "summary": "Begin with input, conditions and loops in the introductory Python course. Each section includes programs to write and check before moving on to functions, data structures and classes. The advanced half continues the same exercise-based format for students ready to organize larger programs.",
       "price": "free"
@@ -333,6 +379,7 @@
     {
       "name": "University of Michigan EECS 280 Programming and Intro Data Structures",
       "url": "https://eecs280.org/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "C++ projects in image processing, games, machine learning, text editing, and data structures.",
       "summary": "EECS 280 teaches C++ programming and introductory data structures through projects such as image processing, a card game, a machine learning algorithm, and a text editor. The course site provides schedule, tutorials, and project information, helping learners practice modular design and data abstraction after basic programming.",
       "price": "free",
@@ -341,6 +388,7 @@
     {
       "name": "Georgia Tech CS 2110 Computer Organization and Programming",
       "url": "https://cs2110.gatech.edu/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Computer organization with topic guides, quizzes, toolchain guides, and circuit simulator.",
       "summary": "Study how programming instructions relate to the organization of a computer using the topic guides from Georgia Tech recitations. Work through a past quiz and compare your answers with the published key. Toolchain guides help you set up the software used in the course.",
       "price": "free"
@@ -348,6 +396,7 @@
     {
       "name": "University of California Irvine ICS 46 Data Structure Implementation and Analysis",
       "url": "https://www.ics.uci.edu/~thornton/ics46/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Data structure projects, reinforcement exercises, notes, and schedule.",
       "summary": "Implement data structures in course projects, then use the reinforcement exercises to check how well you understand their behavior. The archived notes pair explanations with code examples, and published solutions let independent learners review their reasoning after an attempt.",
       "price": "free",
@@ -356,6 +405,7 @@
     {
       "name": "University of Pennsylvania CIS 1210 Data Structures and Algorithms",
       "url": "https://www.cis.upenn.edu/~cis1210/current/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Algorithm lectures, written homework, programming assignments, and testing guidance.",
       "summary": "Penn’s homework combines written proofs with programming assignments. Design an algorithm, justify its running time and use the course testing guidance to check your implementation. The material assumes experience with programming and discrete mathematics.",
       "price": "free",
@@ -364,6 +414,7 @@
     {
       "name": "UCLA Computer Science 131 Programming Languages",
       "url": "https://web.cs.ucla.edu/classes/winter25/cs131/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Programming language concepts, comparisons, implementation resources, and homework.",
       "summary": "Compare how programming languages represent data, evaluate expressions and organize control flow. The UCLA course schedule pairs readings with homework and project work. Students with programming experience can use the assignments to examine how a language design choice affects a running program.",
       "price": "free"
@@ -371,6 +422,7 @@
     {
       "name": "University of Helsinki – Haskell MOOC",
       "url": "https://haskell.mooc.fi/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Learn functional programming through two open Haskell courses with exercise sets for each lecture.",
       "summary": "Read a lecture, implement the requested functions and check your work with the accompanying exercises. The course is split into two parts so you can progress from basic Haskell expressions to larger functional programs. Experience in another language is helpful, but prior Haskell knowledge is optional.",
       "price": "free"
@@ -378,6 +430,7 @@
     {
       "name": "Stanford CS109 Probability for Computer Scientists",
       "url": "https://web.stanford.edu/class/cs109/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Probability for computing with problem sets, lectures, and a course project.",
       "summary": "Work through problems on conditional probability, random variables and expectation, then apply the ideas in a computing project. The lecture material connects mathematical models to questions a programmer can investigate with data and code.",
       "price": "free"
@@ -385,6 +438,7 @@
     {
       "name": "Stanford CS231N Deep Learning for Computer Vision",
       "url": "https://cs231n.stanford.edu/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Computer vision and neural networks with assignments and a course project.",
       "summary": "CS231N teaches image classification and visual recognition through convolutional networks, optimization, and deep learning architectures. Public assignments and a final project give learners experience implementing and evaluating models on image data, making the course suitable for students with Python and machine learning preparation.",
       "price": "free"
@@ -392,6 +446,7 @@
     {
       "name": "Stanford CS246 Mining Massive Data Sets",
       "url": "https://web.stanford.edu/class/cs246/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Large-scale data mining, graph analysis, and machine learning lecture materials.",
       "summary": "Study how MapReduce and Spark distribute work across machines, then apply these ideas to recommendation, clustering and graph mining. The slides and readings explain how locality-sensitive hashing helps find similar items in very large collections.",
       "price": "free"
@@ -399,6 +454,7 @@
     {
       "name": "Stanford CS224W Machine Learning with Graphs",
       "url": "https://web.stanford.edu/class/cs224w/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Graph machine learning lectures, assignments, and project materials.",
       "summary": "Start with nodes and edges, then learn how embeddings and graph neural networks represent relationships. Follow the lecture materials and assignments to explore how information from neighboring nodes can help predict properties of a network.",
       "price": "free"
@@ -406,6 +462,7 @@
     {
       "name": "Stanford CS234 Reinforcement Learning",
       "url": "https://web.stanford.edu/class/cs234/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Reinforcement learning lectures, assignments, and a course project.",
       "summary": "CS234 introduces reinforcement learning concepts including Markov decision processes, value estimation, policy optimization, and exploration. Lecture materials, written and programming assignments, and a course project help students apply the methods to sequential decision problems, assuming probability, optimization, and programming preparation.",
       "price": "free"
@@ -413,6 +470,7 @@
     {
       "name": "Stanford CS205L Continuous Mathematical Methods for Machine Learning",
       "url": "https://web.stanford.edu/class/cs205l/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Continuous mathematics for machine learning with problem sets and weekly quizzes.",
       "summary": "Explore the continuous mathematics behind machine learning, including differential equations and optimization. The lecture sequence and problem sets give you practice deriving results and working through the calculus that underlies numerical methods.",
       "price": "free",
@@ -421,6 +479,7 @@
     {
       "name": "Cornell CS 3410 Computer System Organization and Programming",
       "url": "https://www.cs.cornell.edu/courses/cs3410/2024fa/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "RISC-V, C, processors, memory, and systems programming lecture notes.",
       "summary": "Follow a C program from source code to RISC-V instructions and see how the processor executes them. The course notes connect the hardware model to memory hierarchies, caching, processes and concurrent execution.",
       "price": "free"
@@ -428,6 +487,7 @@
     {
       "name": "CMU 15-150 Principles of Functional Programming",
       "url": "https://www.cs.cmu.edu/~15150/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Functional programming through Standard ML assignments, labs, and lectures.",
       "summary": "CMU 15-150 teaches functional programming and mathematical reasoning through Standard ML, emphasizing recursion, higher-order functions, and abstraction. The course site publishes lectures, labs, and assignments, giving learners a rigorous path into functional style after an introductory programming course.",
       "price": "free"
@@ -435,6 +495,7 @@
     {
       "name": "CMU 15-418 Parallel Computer Architecture and Programming",
       "url": "https://www.cs.cmu.edu/~418/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Parallel computing, architecture tradeoffs, assignments, exams, and projects.",
       "summary": "Explore how multicore CPUs, GPUs and larger parallel machines divide work across processors. Programming assignments and project material give you a way to investigate how data movement, synchronization and workload distribution affect performance.",
       "price": "free"
@@ -442,6 +503,7 @@
     {
       "name": "CMU 15-281 Artificial Intelligence: Representation and Problem Solving",
       "url": "https://www.cs.cmu.edu/~15281/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "AI search, reasoning, and learning with recitations, assignments, and exams.",
       "summary": "CMU 15-281 introduces artificial intelligence through search, constraint satisfaction, probabilistic reasoning, and learning. The course provides notes, recitations, programming and written assignments, and exams, offering a structured route for students with programming and discrete mathematics preparation.",
       "price": "free",
@@ -450,6 +512,7 @@
     {
       "name": "UT Austin CS314 Data Structures",
       "url": "https://www.cs.utexas.edu/~scottm/cs314/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Java data structures with assignments, coding samples, labs, and review materials.",
       "summary": "Use Java code samples and lab exercises to study how data structures implement common operations. The assignments and topic reviews help you compare the cost of different implementations and decide which structure fits a problem.",
       "price": "free"
@@ -457,6 +520,7 @@
     {
       "name": "Duke CPS 310 Introduction to Operating Systems",
       "url": "https://courses.cs.duke.edu/spring25/compsci310/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Operating system concepts with schedule and assignments on concurrency and storage.",
       "summary": "Explore how operating systems share hardware among applications and provide abstractions for files, processes and storage. The schedule and assignments connect scheduling and virtualization to the practical challenges of synchronizing concurrent work.",
       "price": "free"
@@ -464,6 +528,7 @@
     {
       "name": "UC San Diego CSE 120 Operating Systems Principles",
       "url": "https://cseweb.ucsd.edu/classes/wi25/cse120-a/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Operating systems lectures, assignments, and course project materials.",
       "summary": "Study how processes communicate, how threads share resources and how an operating system manages memory. The lecture schedule pairs the concepts with assignments so you can work through the effects of scheduling and synchronization on running programs.",
       "price": "free"
@@ -471,6 +536,7 @@
     {
       "name": "UMass Amherst CMPSCI 311 Introduction to Algorithms",
       "url": "https://people.cs.umass.edu/~sheldon/teaching/cs311/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Algorithm design and analysis with current course schedule and coursework.",
       "summary": "Work through graph traversal, greedy algorithms, divide and conquer, dynamic programming and network flow. The lecture schedule and discussion exercises emphasize how to justify each algorithm, prove correctness and analyze running time.",
       "price": "free"
@@ -478,6 +544,7 @@
     {
       "name": "USC CSCI 104 Data Structures and Object-Oriented Design",
       "url": "https://bytes.usc.edu/cs104/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Data structures and object-oriented programming with homework, labs, and guides.",
       "summary": "CSCI 104 combines object-oriented design with data structures through homework, labs, and programming resources. Learners practice implementing abstractions and solving problems in C++, using the course schedule and guides to structure their work after introductory programming.",
       "price": "free"
@@ -485,6 +552,7 @@
     {
       "name": "UC Berkeley CS162 Operating Systems and Systems Programming",
       "url": "https://cs162.org/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Operating systems through Pintos labs, projects, lectures, and course policies.",
       "summary": "Study scheduling, synchronization, virtual memory and file systems by following the Berkeley operating systems course. The Pintos documentation and project materials show where each mechanism fits in a small teaching kernel.",
       "price": "free"
@@ -492,6 +560,7 @@
     {
       "name": "UC Berkeley CS189 Introduction to Machine Learning",
       "url": "https://eecs189.org/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Machine learning theory, algorithms, applications, and course assignments.",
       "summary": "Use probability, linear algebra and optimization to understand how learning algorithms fit models to data. The course pairs theoretical analysis with assignments on predictive models and clustering, linking the mathematics to model behavior.",
       "price": "free"
@@ -499,6 +568,7 @@
     {
       "name": "UIUC CS421 Programming Languages and Compilers",
       "url": "https://cs421-sp26-web.pages.dev/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Programming language concepts, semantics, interpreters, and compiler projects.",
       "summary": "Explore how a programming language defines the meaning of an expression, checks types and evaluates recursive functions. Lecture notes on operational semantics and parsing lead into implementation work on interpreters and compilers.",
       "price": "free"
@@ -506,6 +576,7 @@
     {
       "name": "UIUC CS446 Machine Learning",
       "url": "https://courses.grainger.illinois.edu/cs446/fa2025/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Supervised, unsupervised, and reinforcement learning with lecture notes and homework.",
       "summary": "CS446 surveys supervised learning, unsupervised methods, and reinforcement learning, including regression, support vector machines, neural networks, clustering, and Q-learning. The course provides lectures and homework for practicing model selection and analysis, suited to students with probability, linear algebra, and programming preparation.",
       "price": "free"
@@ -513,6 +584,7 @@
     {
       "name": "Northeastern CS3650 Computer Systems",
       "url": "https://course.ccs.neu.edu/cs3650/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Computer systems material on processes, memory, files, and systems programming.",
       "summary": "Connect C programs and RISC-V assembly to memory management and operating system services. The exercises and review material cover cache behavior, threads and synchronization with semaphores, with examples for tracing how concurrent code runs.",
       "price": "free"
@@ -520,6 +592,7 @@
     {
       "name": "University of Edinburgh Informatics 2D Reasoning and Agents",
       "url": "https://opencourse.inf.ed.ac.uk/inf2d",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Second-year AI course with weekly materials, labs, tutorials, and coursework.",
       "summary": "Informatics 2D introduces artificial intelligence through reasoning, search, and intelligent agents. The Open Course Materials site provides weekly learning content, tutorials, and lab work, giving second-year students a structured way to practice AI techniques alongside lectures.",
       "price": "free"
@@ -527,6 +600,7 @@
     {
       "name": "UC Berkeley CS169A Introduction to Software Engineering",
       "url": "https://cs169.org/fa26/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Agile software engineering with modules, schedule, textbook, and project work.",
       "summary": "Follow the Berkeley software engineering schedule from Ruby exercises into collaborative work on larger applications. Readings and project milestones illustrate how agile teams plan, implement and test changes to an existing codebase.",
       "price": "free"
@@ -534,6 +608,7 @@
     {
       "name": "Penn CIS2400 Introduction to Computer Systems",
       "url": "https://www.cis.upenn.edu/~cis2400/current/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Systems programming homework on C, UTF-8, logic gates, RISC-V, and deques.",
       "summary": "Work through a sequence of systems assignments covering C, UTF-8 strings, logic gates and RISC-V. The setup guides and homework build toward implementing data structures and a small compiler, connecting low-level representations to higher-level programs.",
       "price": "free"
@@ -541,6 +616,7 @@
     {
       "name": "Princeton COS 316 Principles of Computer System Design",
       "url": "https://www.cs.princeton.edu/courses/archive/spring26/cos316/lectures.html",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Princeton course lectures on operating systems, networks, and system design.",
       "summary": "This Princeton course publishes lecture slides and readings covering operating systems, networking, storage, and distributed systems. Its schedule links to downloadable PDFs and presentation files, giving independent learners a structured path through practical system design topics.",
       "price": "free"
@@ -548,6 +624,7 @@
     {
       "name": "Princeton COS 518 Advanced Computer Systems",
       "url": "https://www.cs.princeton.edu/courses/archive/spring19/cos518/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Advanced systems course focused on research papers, design, and implementation.",
       "summary": "The course introduces computer systems research through classic and current papers, lectures, and system building exercises. Public materials include course notes and assignments on systems architecture, distributed services, and performance evaluation.",
       "price": "free"
@@ -555,6 +632,7 @@
     {
       "name": "Princeton COS 516 Automated Reasoning about Software",
       "url": "https://www.cs.princeton.edu/courses/archive/fall24/cos516/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Course materials on automated reasoning and formal methods for software.",
       "summary": "This course studies techniques for proving properties of software with automated reasoning tools. Its public page provides lecture resources and assignments that connect logic, program analysis, and verification practice.",
       "price": "free"
@@ -562,6 +640,7 @@
     {
       "name": "Princeton COS 240 Reasoning About Computation",
       "url": "https://www.cs.princeton.edu/courses/archive/fall24/cos240/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Princeton course on the mathematical and logical foundations of computation.",
       "summary": "COS 240 develops formal reasoning skills for computer science, including logic, proofs, and models of computation. The archived course site provides structured class resources for learners interested in the foundations behind algorithms and software correctness.",
       "price": "free"
@@ -569,6 +648,7 @@
     {
       "name": "Brown CSCI 0300 Fundamentals of Computer Systems",
       "url": "https://cs.brown.edu/courses/csci0300/s25/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Hands-on systems course covering machine organization, operating systems, and concurrency.",
       "summary": "Brown's CSCI 0300 combines lectures, labs, and programming projects to teach how computers work from machine organization through operating system abstractions. Public course materials cover C/C++, performance, isolation, virtualization, concurrency, and introductory distributed systems.",
       "price": "free"
@@ -576,6 +656,7 @@
     {
       "name": "Brown CSCI 1380 Distributed Computer Systems",
       "url": "https://cs.brown.edu/courses/csci1380/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Course on distributed systems concepts, architectures, and implementation.",
       "summary": "CSCI 1380 explores how networked computers coordinate and provide reliable services. Its course resources cover distributed algorithms, consistency, fault tolerance, and the design of real systems, supported by a laboratory component.",
       "price": "free"
@@ -583,6 +664,7 @@
     {
       "name": "Brown CSCI 1570 Design and Analysis of Algorithms",
       "url": "https://csci1570.github.io/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Algorithms course with public lecture notes and problem-solving materials.",
       "summary": "This course develops methods for designing and analyzing algorithms, with emphasis on proof and efficiency. The site offers course materials for topics such as graph algorithms, divide and conquer, dynamic programming, and complexity analysis.",
       "price": "free"
@@ -590,6 +672,7 @@
     {
       "name": "Brown CSCI 1730 Design and Implementation of Programming Languages",
       "url": "https://cs.brown.edu/courses/csci1730/2026/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Programming languages course on language design, semantics, and interpreters.",
       "summary": "This course examines how programming languages are designed and implemented. Its public materials include lectures and assignments on language semantics, interpreters, type systems, and implementation trade-offs.",
       "price": "free"
@@ -597,6 +680,7 @@
     {
       "name": "UT Austin CS 439 Principles of Computer Systems",
       "url": "https://www.cs.utexas.edu/~dahlin/Classes/439/index.html",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Systems course linking low-level software abstractions to computer hardware.",
       "summary": "CS 439 teaches the structure of computer systems through operating system concepts and their relationship to hardware. The public site provides a lecture schedule, notes, readings, and exercises on processes, threads, synchronization, memory, storage, and distributed systems.",
       "price": "free"
@@ -604,6 +688,7 @@
     {
       "name": "UT Austin CS 380L Advanced Operating Systems",
       "url": "https://www.cs.utexas.edu/~witchel/S25-380L/index.html",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Advanced operating systems course with research readings and system projects.",
       "summary": "This graduate course surveys classic and current operating systems research. Public materials address OS design, virtual memory, virtualization, concurrency, file systems, cloud systems, and security, alongside assignments and a system evaluation project.",
       "price": "free"
@@ -611,6 +696,7 @@
     {
       "name": "University of Washington CSE 331 Software Design and Implementation",
       "url": "https://courses.cs.washington.edu/courses/cse331/25sp/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Software engineering course on design, testing, and reliable implementation.",
       "summary": "CSE 331 teaches practical software design through lectures and programming assignments. Public materials cover specifications, abstraction, testing, object-oriented design, and techniques for building maintainable software.",
       "price": "free"
@@ -618,6 +704,7 @@
     {
       "name": "Wisconsin CS 537 Operating Systems Lecture Notes",
       "url": "https://pages.cs.wisc.edu/~bart/537/lecturenotes/index.html",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "University of Wisconsin lecture notes for an operating systems course.",
       "summary": "These lecture notes organize core operating systems material into concise topic sections. They cover processes, threads, concurrency, memory management, file systems, storage, and crash recovery, with diagrams and explanations suitable for self-study.",
       "price": "free"
@@ -625,6 +712,7 @@
     {
       "name": "Cornell CS 4410 Operating Systems",
       "url": "https://www.cs.cornell.edu/courses/cs4410/2026su/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Operating systems course with public notes, assignments, and systems projects.",
       "summary": "Cornell CS 4410 covers systems programming and introductory operating system design and implementation. Its public course site provides lectures and assignments on processes, concurrency, memory, file systems, and kernel mechanisms.",
       "price": "free"
@@ -632,6 +720,7 @@
     {
       "name": "Cornell CS 6110 Advanced Programming Languages",
       "url": "https://www.cs.cornell.edu/courses/cs6110/2025sp/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Advanced programming languages course with formal models and research materials.",
       "summary": "CS 6110 explores advanced programming language concepts through formal models and selected research topics. The public course page provides lecture resources and assignments for studying semantics, types, and language design.",
       "price": "free"
@@ -639,6 +728,7 @@
     {
       "name": "UIUC CS 425 Distributed Systems",
       "url": "https://courses.grainger.illinois.edu/cs425/fa2025/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Distributed systems course covering design principles and real-world systems.",
       "summary": "CS 425 introduces distributed computing through lectures, readings, and programming assignments. Public resources cover communication, time and ordering, replication, consistency, fault tolerance, and the design of scalable services.",
       "price": "free"
@@ -646,6 +736,7 @@
     {
       "name": "UIUC CS 433 Computer System Organization",
       "url": "https://courses.grainger.illinois.edu/cs433/sp2025/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Computer architecture course on processor organization and system design.",
       "summary": "This course introduces the organization of computer systems, from instruction sets through processor implementation. Public course resources provide lecture materials and exercises on datapaths, pipelining, memory hierarchy, and performance.",
       "price": "free"
@@ -653,6 +744,7 @@
     {
       "name": "Stanford CS 242 Programming Languages",
       "url": "https://web.stanford.edu/class/cs242/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Course resources on programming language concepts and implementation.",
       "summary": "CS 242 surveys programming language paradigms and the principles behind their design. The public course site includes lecture materials and assignments that examine language semantics, types, functional programming, and implementation choices.",
       "price": "free"
@@ -660,6 +752,7 @@
     {
       "name": "University of Waterloo CS 348 Introduction to Database Systems",
       "url": "https://cs.uwaterloo.ca/~smaiyya/cs348/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Database systems course with public slides and exercises.",
       "summary": "This course introduces database management systems and their use in applications. The current public site provides lecture material and exercises on relational models, SQL, query processing, transactions, and database design.",
       "price": "free"
@@ -667,6 +760,7 @@
     {
       "name": "University of Waterloo CS 442 Principles of Programming Languages",
       "url": "https://student.cs.uwaterloo.ca/~cs442/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Programming languages course with public lecture and assignment materials.",
       "summary": "CS 442 explores programming language design and implementation, including language paradigms and formal properties. The public site offers course notes and assignments for topics such as semantics, types, functional programming, and interpreters.",
       "price": "free"
@@ -674,6 +768,7 @@
     {
       "name": "University of Waterloo CS 343 Concurrent and Parallel Programming",
       "url": "https://www.student.cs.uwaterloo.ca/~cs343/W26/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Course on concurrency, parallel programming, and synchronization.",
       "summary": "CS 343 teaches concurrent and parallel programming through lectures and programming exercises. The materials address threads, synchronization, monitors, mutual exclusion, and techniques for structuring parallel programs.",
       "price": "free"
@@ -681,6 +776,7 @@
     {
       "name": "University of Toronto CSC110 Foundations of Computer Science",
       "url": "https://www.teach.cs.toronto.edu/~csc110y/fall/notes/index.html",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Open course notes covering programming foundations, logic, and proof.",
       "summary": "These course notes introduce programming with Python and the mathematical foundations used in computer science. Chapters cover functions, data representation, propositional and predicate logic, specifications, testing, and proofs of correctness.",
       "price": "free"
@@ -688,6 +784,7 @@
     {
       "name": "University of Toronto CSC369 Operating Systems",
       "url": "https://mcs.utm.utoronto.ca/~369/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Operating systems course materials with public notes and programming work.",
       "summary": "CSC369 covers operating system abstractions and implementation, including processes, threads, synchronization, memory, and file systems. The public course site provides a structured syllabus and learning materials for systems programming and performance evaluation.",
       "price": "free"
@@ -695,6 +792,7 @@
     {
       "name": "University of Maryland CMSC 412 Operating Systems",
       "url": "https://www.cs.umd.edu/class/fall2023/cmsc412/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Project-oriented operating systems course with kernel implementation materials.",
       "summary": "CMSC 412 teaches operating system concepts through a substantial kernel programming project. Public materials cover processes, pipes, signals, semaphores, scheduling, memory paging, and file systems, with course organization and assignment guidance.",
       "price": "free"
@@ -702,6 +800,7 @@
     {
       "name": "University of Maryland CMSC 430 Introduction to Compilers",
       "url": "https://www.cs.umd.edu/class/fall2025/cmsc430/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Compiler construction course with public lecture notes and programming assignments.",
       "summary": "CMSC 430 teaches compiler construction by guiding students through a sequence of language implementation stages. Public materials include notes and assignments on parsing, type checking, intermediate languages, and code generation.",
       "price": "free"
@@ -709,6 +808,7 @@
     {
       "name": "CMU 15-210 Parallel and Sequential Data Structures and Algorithms",
       "url": "https://www.cs.cmu.edu/~15210/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Course on parallel algorithms, data structures, and work-span analysis.",
       "summary": "CMU 15-210 teaches algorithmic thinking for both parallel and sequential computation. Public materials include lecture notes and assignments on sequence and tree structures, parallel primitives, work-span analysis, and algorithm design.",
       "price": "free"
@@ -716,6 +816,7 @@
     {
       "name": "CMU 15-414 Bug Catching: Automated Program Verification and Testing",
       "url": "https://www.cs.cmu.edu/~15414/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Formal verification course on program specifications, testing, and proof tools.",
       "summary": "This course introduces formal methods for finding and preventing software errors. Public lectures and assignments cover specifications, program verification, automated reasoning, and testing techniques applied to small programs and systems.",
       "price": "free"
@@ -723,6 +824,7 @@
     {
       "name": "CMU 15-251 Great Ideas in Theoretical Computer Science",
       "url": "https://www.cs.cmu.edu/~15251/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Theory course on logic, algorithms, automata, and computational complexity.",
       "summary": "15-251 introduces core ideas in theoretical computer science through proof-focused lectures and problem sets. Public resources explore logic, computability, automata, algorithms, and complexity, building mathematical tools for reasoning about computation.",
       "price": "free"
@@ -730,6 +832,7 @@
     {
       "name": "CMU 15-440 Distributed Systems",
       "url": "https://www.andrew.cmu.edu/course/15-440/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Distributed systems course on communication, coordination, and reliability.",
       "summary": "CMU 15-440 studies how distributed services coordinate across unreliable networks and machines. The public course site provides lecture resources and programming projects on communication, synchronization, replication, and fault tolerance.",
       "price": "free"
@@ -737,6 +840,7 @@
     {
       "name": "Harvard CS 152 Programming Languages",
       "url": "https://groups.seas.harvard.edu/courses/cs152/2023sp/schedule.html",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Programming languages course with public notes, exercises, and assignments.",
       "summary": "Harvard CS 152 introduces the theory, design, and implementation of programming languages. The public schedule links lecture notes, practice problems, and assignments on operational semantics, lambda calculus, type systems, logic programming, and language implementation.",
       "price": "free"
@@ -744,6 +848,7 @@
     {
       "name": "Cambridge Databases",
       "url": "https://www.cl.cam.ac.uk/teaching/2627/Databases/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Cambridge course materials on data modeling, SQL, and database trade-offs.",
       "summary": "This course introduces database systems from an application designer's perspective. The public page provides a syllabus and lecture materials on relational, document, and graph data models, SQL, transactions, normalization, and choosing systems for different workloads.",
       "price": "free"
@@ -751,6 +856,7 @@
     {
       "name": "Cambridge Operating Systems",
       "url": "https://www.cl.cam.ac.uk/teaching/2627/OpSystems/materials/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Operating systems slides and examples from the University of Cambridge.",
       "summary": "The course materials introduce operating system structure and core resource management tasks. Public lecture slides and example sheets cover protection, processes, scheduling, memory, paging, I/O, storage, and Unix systems.",
       "price": "free"
@@ -758,6 +864,7 @@
     {
       "name": "Cambridge Concurrent and Distributed Systems",
       "url": "https://www.cl.cam.ac.uk/teaching/2627/ConcDisSys/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Course on shared-memory concurrency and distributed computing models.",
       "summary": "This course studies concurrency in shared-memory programs and distributed systems built around message passing. Its public syllabus and course materials cover coordination, synchronization, and the additional difficulty of partial failures in distributed environments.",
       "price": "free"
@@ -765,6 +872,7 @@
     {
       "name": "Northeastern CS 5600 Computer Systems",
       "url": "https://course.ccs.neu.edu/cs5600f21/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Computer systems course covering operating systems and distributed systems.",
       "summary": "CS 5600 surveys computer systems with emphasis on operating system structure and implementation. Public materials cover hardware, memory, device management, file systems, concurrency, interprocess communication, resource allocation, and distributed systems through programming exercises.",
       "price": "free"
@@ -772,6 +880,7 @@
     {
       "name": "Cornell CS 4780 – Machine Learning for Intelligent Systems",
       "url": "https://www.cs.cornell.edu/courses/cs4780/2018fa/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Use Cornell lectures and programming assignments to study statistical models, trees and kernel methods.",
       "summary": "Follow course topics ranging from nearest-neighbor classification to more advanced learning methods. Lecture materials and practical work connect the mathematics to decisions about how to represent data and evaluate predictions.",
       "price": "free"
@@ -779,6 +888,7 @@
     {
       "name": "CMU 10-708 – Probabilistic Graphical Models",
       "url": "https://www.cs.cmu.edu/~epxing/Class/10708-20/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Study inference, learning and graphical representations of probability with lectures and homework.",
       "summary": "Read lecture materials on models that express conditional dependencies and methods for making predictions with them. Homework and project guidance support learners with a background in probability and machine learning.",
       "price": "free"
@@ -786,6 +896,7 @@
     {
       "name": "Cornell CS 3110 – OCaml Programming",
       "url": "https://cs3110.github.io/textbook/cover.html",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Study functional programming, data structures and semantics using Cornell's open OCaml textbook.",
       "summary": "Work through examples and exercises on pattern matching, modules, trees, evaluation and program correctness. The material combines formal reasoning with software engineering practices so readers can apply both while implementing data structures.",
       "price": "free"
@@ -793,6 +904,7 @@
     {
       "name": "Distributed Systems Class Materials",
       "url": "https://github.com/aphyr/distsys-class",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Class materials for a distributed systems lecture series.",
       "summary": "These course materials introduce distributed systems through lectures and practical assignments about concurrency, consistency, and failure. Learners can follow the sequence and implement or analyze systems concepts, building a stronger foundation for architecture discussions and reliability work.",
       "price": "free"
@@ -800,6 +912,7 @@
     {
       "name": "University of Maryland CMSC 417 Computer Networks",
       "url": "https://www.cs.umd.edu/class/fall2024/cmsc417/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Computer networks course with lecture resources on protocols and network design.",
       "summary": "CMSC 417 examines the architecture and protocols that make computer networks work. Its public course page provides lectures and assignments covering routing, transport, congestion control, and network applications.",
       "price": "free"
@@ -807,6 +920,7 @@
     {
       "name": "Stanford CS111 Operating Systems Principles",
       "url": "https://web.stanford.edu/class/cs111/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study operating systems through Stanford course materials.",
       "summary": "Use Stanford CS111 Operating Systems Principles to study operating systems through Stanford course materials. Work through reading, assignment and class material on processes, storage, execution and concurrency.",
       "price": "free"
@@ -814,6 +928,7 @@
     {
       "name": "Carnegie Mellon Computer Systems Course",
       "url": "https://www.cs.cmu.edu/~213/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study the computer systems interfaces used by programmers.",
       "summary": "Use Carnegie Mellon Computer Systems Course to study the computer systems interfaces used by programmers. Use course material on machine code, memory and operating systems to investigate what happens below a running program.",
       "price": "free"
@@ -821,6 +936,7 @@
     {
       "name": "Berkeley CS 168 Introduction to the Internet",
       "url": "https://textbook.cs168.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study Internet architecture with an open network textbook.",
       "summary": "Use Berkeley CS 168 Introduction to the Internet to study Internet architecture with an open network textbook. Use the course text and worked examples to understand routing, congestion, transport and sharing a network across applications.",
       "price": "free"
@@ -828,6 +944,7 @@
     {
       "name": "University of Washington Distributed Systems Labs",
       "url": "https://ellismichael.com/dslabs/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Use classroom labs to implement distributed system components.",
       "summary": "Use University of Washington Distributed Systems Labs to use classroom labs to implement distributed system components. Work through structured tasks involving servers, replication and consistency with a test framework for reasoning about executions.",
       "price": "free"
@@ -835,6 +952,7 @@
     {
       "name": "Harvard CS61 Systems Programming",
       "url": "https://cs61.seas.harvard.edu/site/2026/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study systems programming and machine behavior.",
       "summary": "Use Harvard CS61 Systems Programming to study systems programming and machine behavior. Use written lecture material, problem sets and practice to connect C and C++ programs with memory and operating-system services.",
       "price": "free"
@@ -842,6 +960,7 @@
     {
       "name": "Stanford CS 329S Machine Learning Systems Design",
       "url": "https://stanford-cs329s.github.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Learn how machine learning systems are designed for operation.",
       "summary": "Use Stanford CS 329S Machine Learning Systems Design to learn how machine learning systems are designed for operation. Read the course schedule and written materials on data, evaluation, deployment and monitoring to compare entire system designs.",
       "price": "free"
@@ -849,6 +968,7 @@
     {
       "name": "UC Berkeley CS 285 Deep Reinforcement Learning",
       "url": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study reinforcement learning methods and their implementation.",
       "summary": "Use UC Berkeley CS 285 Deep Reinforcement Learning to study reinforcement learning methods and their implementation. Use the syllabus and hands-on homework to compare methods for choosing actions and learning from feedback across environments.",
       "price": "free"
@@ -856,6 +976,7 @@
     {
       "name": "Princeton COS 226 Algorithms",
       "url": "https://www.cs.princeton.edu/courses/archive/spring24/cos226/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study algorithms and data structures with Princeton materials.",
       "summary": "Use Princeton COS 226 Algorithms to study algorithms and data structures with Princeton materials. Use the written exercises and programming assignments to practice observing performance and checking algorithm correctness.",
       "price": "free"
@@ -863,6 +984,7 @@
     {
       "name": "UW CSE 452 Distributed Systems",
       "url": "https://courses.cs.washington.edu/courses/cse452/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study distributed systems design and implementation.",
       "summary": "Use UW CSE 452 Distributed Systems to study distributed systems design and implementation. Follow course material and labs covering messages, replication and how to reason about failure and consistency.",
       "price": "free"
@@ -870,6 +992,7 @@
     {
       "name": "Stanford – Operating Systems",
       "url": "https://web.stanford.edu/~ouster/cgi-bin/cs140-spring14/lectures.php",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stanford course materials for Operating Systems.",
       "summary": "Stanford – Operating Systems covers processes and memory management. Use the published lecture notes or slides to follow the curriculum independently.",
       "price": "free"
@@ -877,6 +1000,7 @@
     {
       "name": "MIT – Computation Structures",
       "url": "https://6191.mit.edu/fall26",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT course materials for Computation Structures.",
       "summary": "MIT – Computation Structures provides lecture notes or slides and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -884,6 +1008,7 @@
     {
       "name": "UIUC – Systems Programming (Spring 2016)",
       "url": "https://courses.grainger.illinois.edu/cs241/sp2016/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UIUC course materials for Systems Programming (Spring 2016).",
       "summary": "UIUC – Systems Programming (Spring 2016) covers system organization and component behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -891,6 +1016,7 @@
     {
       "name": "UIUC – Distributed Systems",
       "url": "https://courses.grainger.illinois.edu/cs425/fa2016/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UIUC course materials for Distributed Systems.",
       "summary": "UIUC – Distributed Systems covers system organization. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -898,6 +1024,7 @@
     {
       "name": "Cornell – Unix Tools & Scripting",
       "url": "https://www.cs.cornell.edu/courses/cs2043/2014sp/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Unix Tools & Scripting.",
       "summary": "Cornell – Unix Tools & Scripting provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -905,6 +1032,7 @@
     {
       "name": "Cornell – Computer System Organization and Programming",
       "url": "https://www.cs.cornell.edu/courses/cs3410/2016fa/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Computer System Organization and Programming.",
       "summary": "Cornell – Computer System Organization and Programming covers system organization. Use the published exams to follow the curriculum independently.",
       "price": "free"
@@ -912,6 +1040,7 @@
     {
       "name": "Cornell – Operating Systems",
       "url": "https://www.cs.cornell.edu/courses/cs4410/2014fa/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Operating Systems.",
       "summary": "Cornell – Operating Systems provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -919,6 +1048,7 @@
     {
       "name": "Cornell – Cloud Computing",
       "url": "https://www.cs.cornell.edu/courses/cs5412/2014sp/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Cloud Computing.",
       "summary": "Cornell – Cloud Computing provides exams and project or lab work for independent study. Use the study material before attempting the exam questions under time constraints.",
       "price": "free"
@@ -926,6 +1056,7 @@
     {
       "name": "NYU – Operating Systems",
       "url": "https://cs.nyu.edu/~mwalfish/classes/15sp/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "NYU course materials for Operating Systems.",
       "summary": "NYU – Operating Systems covers memory management. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -933,6 +1064,7 @@
     {
       "name": "SUNY University at Buffalo, NY – Introduction to Operating Systems",
       "url": "https://ops-class.org/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "SUNY University at Buffalo, NY course materials for Introduction to Operating Systems.",
       "summary": "SUNY University at Buffalo, NY – Introduction to Operating Systems provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -940,6 +1072,7 @@
     {
       "name": "ETH-Zurich – Principles of Distributed Computing",
       "url": "https://disco.ethz.ch/courses/podc_allstars/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "ETH-Zurich course materials for Principles of Distributed Computing.",
       "summary": "ETH-Zurich – Principles of Distributed Computing provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -947,6 +1080,7 @@
     {
       "name": "Univ of Washington – Parallelism and Concurrency",
       "url": "https://homes.cs.washington.edu/~djg/teachingMaterials/spac/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Univ of Washington course materials for Parallelism and Concurrency.",
       "summary": "Univ of Washington – Parallelism and Concurrency provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -954,6 +1088,7 @@
     {
       "name": "MIT – Operating Systems",
       "url": "https://pdos.csail.mit.edu/6.828/2014/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT course materials for Operating Systems.",
       "summary": "MIT – Operating Systems provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -961,6 +1096,7 @@
     {
       "name": "Carnegie-Mellon University – Distributed Systems",
       "url": "https://www.cs.cmu.edu/~dga/15-440/F12/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Carnegie-Mellon University course materials for Distributed Systems.",
       "summary": "Carnegie-Mellon University – Distributed Systems covers system organization and component behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -968,6 +1104,7 @@
     {
       "name": "Carnegie-Mellon University – Database Systems",
       "url": "https://15445.courses.cs.cmu.edu/fall2017/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Carnegie-Mellon University course materials for Database Systems.",
       "summary": "Carnegie-Mellon University – Database Systems covers system organization and engineering trade-offs. Use the published assignments to follow the curriculum independently.",
       "price": "free"
@@ -975,6 +1112,7 @@
     {
       "name": "CMU – Introduction to Computer Architecture",
       "url": "https://users.ece.cmu.edu/~jhoe/doku/doku.php?id=18-447_introduction_to_computer_architecture",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "CMU course materials for Introduction to Computer Architecture.",
       "summary": "CMU – Introduction to Computer Architecture covers memory and hardware organization. Use the published lecture notes or slides and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -982,6 +1120,7 @@
     {
       "name": "UPenn – Rust Programming",
       "url": "https://cis198-2016s.github.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UPenn course materials for Rust Programming.",
       "summary": "UPenn – Rust Programming provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -989,6 +1128,7 @@
     {
       "name": "Princeton – Functional Programming",
       "url": "https://www.cs.princeton.edu/~dpw/courses/cos326-12/info.php",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Princeton course materials for Functional Programming.",
       "summary": "Princeton – Functional Programming provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -996,6 +1136,7 @@
     {
       "name": "Brown University – Programming Languages",
       "url": "https://cs.brown.edu/courses/cs173/2014/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Brown University course materials for Programming Languages.",
       "summary": "Brown University – Programming Languages covers language constructs and program behavior. Use the published assignments to follow the curriculum independently.",
       "price": "free"
@@ -1003,6 +1144,7 @@
     {
       "name": "Stanford – Functional Systems in Haskell",
       "url": "https://www.scs.stanford.edu/14sp-cs240h/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stanford course materials for Functional Systems in Haskell.",
       "summary": "Stanford – Functional Systems in Haskell covers system organization. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1010,6 +1152,7 @@
     {
       "name": "UIUC – Programming Languages and Compilers",
       "url": "https://courses.grainger.illinois.edu/cs421/fa2014/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UIUC course materials for Programming Languages and Compilers.",
       "summary": "UIUC – Programming Languages and Compilers covers language constructs and program behavior. Use the published assignments and exams to follow the curriculum independently.",
       "price": "free"
@@ -1017,6 +1160,7 @@
     {
       "name": "Cornell – Data Structures and Functional Programming",
       "url": "https://www.cs.cornell.edu/courses/cs3110/2014fa/course_info.php",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Data Structures and Functional Programming.",
       "summary": "Cornell – Data Structures and Functional Programming covers design choices. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1024,6 +1168,7 @@
     {
       "name": "Cornell – Introduction to Compilers",
       "url": "https://www.cs.cornell.edu/courses/cs4120/2013fa/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Introduction to Compilers.",
       "summary": "Cornell – Introduction to Compilers provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1031,6 +1176,7 @@
     {
       "name": "Cornell – Scripting Languages",
       "url": "https://www.cs.cornell.edu/courses/cs5142/2013fa/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Scripting Languages.",
       "summary": "Cornell – Scripting Languages covers language constructs and program behavior. Use the published assignments and exams to follow the curriculum independently.",
       "price": "free"
@@ -1038,6 +1184,7 @@
     {
       "name": "University of Utah – Compilers",
       "url": "https://matt.might.net/teaching/compilers/spring-2015/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "University of Utah course materials for Compilers.",
       "summary": "University of Utah – Compilers provides lecture notes or slides and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1045,6 +1192,7 @@
     {
       "name": "Cornell – Types and Semantics",
       "url": "https://www.cs.cornell.edu/courses/cs6118/2012fa/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Types and Semantics.",
       "summary": "Cornell – Types and Semantics provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1052,6 +1200,7 @@
     {
       "name": "Wheaton College – Discrete Mathematics and Functional Programming",
       "url": "https://cs.wheaton.edu/~tvandrun/dmfp/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Wheaton College course materials for Discrete Mathematics and Functional Programming.",
       "summary": "Wheaton College – Discrete Mathematics and Functional Programming provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1059,6 +1208,7 @@
     {
       "name": "MIT – Adventures in Advanced Symbolic Programming",
       "url": "https://groups.csail.mit.edu/mac/users/gjs/6.945/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT course materials for Adventures in Advanced Symbolic Programming.",
       "summary": "MIT – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1066,6 +1216,7 @@
     {
       "name": "University of Cambridge – Advanced Functional Programming",
       "url": "https://www.cl.cam.ac.uk/teaching/1516/L28/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "University of Cambridge course materials for Advanced Functional Programming.",
       "summary": "University of Cambridge – Advanced Functional Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1073,6 +1224,7 @@
     {
       "name": "Stanford – A Second Course in Algorithms",
       "url": "https://theory.stanford.edu/~tim/w16/w16.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stanford course materials for A Second Course in Algorithms.",
       "summary": "Stanford – A Second Course in Algorithms covers algorithm design. Use the published assignments and exams to follow the curriculum independently.",
       "price": "free"
@@ -1080,6 +1232,7 @@
     {
       "name": "University of Virginia – Program & Data Representation",
       "url": "https://github.com/aaronbloomfield/pdr",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "University of Virginia course materials for Program & Data Representation.",
       "summary": "University of Virginia – Program & Data Representation provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1087,6 +1240,7 @@
     {
       "name": "Cornell – Introduction to Analysis of Algorithms",
       "url": "https://www.cs.cornell.edu/courses/cs4820/2015sp/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Introduction to Analysis of Algorithms.",
       "summary": "Cornell – Introduction to Analysis of Algorithms covers algorithm design and time complexity. Use the published assignments to follow the curriculum independently.",
       "price": "free"
@@ -1094,6 +1248,7 @@
     {
       "name": "Stony Brook University – Analysis of Algorithms",
       "url": "https://www3.cs.stonybrook.edu/~skiena/373/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stony Brook University course materials for Analysis of Algorithms.",
       "summary": "Stony Brook University – Analysis of Algorithms covers algorithm design. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1101,6 +1256,7 @@
     {
       "name": "UC Davis – Algorithm Design and Analysis",
       "url": "https://web.cs.ucdavis.edu/~gusfield/cs122f10/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UC Davis course materials for Algorithm Design and Analysis.",
       "summary": "UC Davis – Algorithm Design and Analysis covers algorithm design, time complexity, and correctness arguments. Use the published assignments and exams to follow the curriculum independently.",
       "price": "free"
@@ -1108,6 +1264,7 @@
     {
       "name": "UC Davis – Graduate Level Algorithm Design and Analysis",
       "url": "https://web.cs.ucdavis.edu/~gusfield/cs222w11/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UC Davis course materials for Graduate Level Algorithm Design and Analysis.",
       "summary": "UC Davis – Graduate Level Algorithm Design and Analysis covers algorithm design, time complexity, and correctness arguments. Use the published assignments and exams to follow the curriculum independently.",
       "price": "free"
@@ -1115,6 +1272,7 @@
     {
       "name": "MIT – Advanced Data Structures",
       "url": "https://courses.csail.mit.edu/6.851/spring21/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT course materials for Advanced Data Structures.",
       "summary": "MIT – Advanced Data Structures covers operation costs. Use the published assignments to follow the curriculum independently.",
       "price": "free"
@@ -1122,6 +1280,7 @@
     {
       "name": "MIT – Advanced Algorithms",
       "url": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT course materials for Advanced Algorithms.",
       "summary": "MIT – Advanced Algorithms covers algorithm design. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1129,6 +1288,7 @@
     {
       "name": "Carnegie Mellon – Algorithms",
       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15451-f10/www/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Carnegie Mellon course materials for Algorithms.",
       "summary": "Carnegie Mellon – Algorithms covers algorithm design and time complexity. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1136,6 +1296,7 @@
     {
       "name": "Univ of Illinois Urbana-Champaign – Discrete Structures",
       "url": "https://courses.grainger.illinois.edu/cs173/fa2014/A-lecture/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Univ of Illinois Urbana-Champaign course materials for Discrete Structures.",
       "summary": "Univ of Illinois Urbana-Champaign – Discrete Structures provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1143,6 +1304,7 @@
     {
       "name": "Cornell – Introduction to Scientific Computing",
       "url": "https://www.cs.cornell.edu/~bindel/class/cs3220-s12/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Introduction to Scientific Computing.",
       "summary": "Cornell – Introduction to Scientific Computing provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1150,6 +1312,7 @@
     {
       "name": "Cornell – Introduction to Theory of Computing",
       "url": "https://www.dsteurer.org/toc13/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Introduction to Theory of Computing.",
       "summary": "Cornell – Introduction to Theory of Computing provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1157,6 +1320,7 @@
     {
       "name": "Cornell – Theory of Computing",
       "url": "https://complexity16.dsteurer.org/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Theory of Computing.",
       "summary": "Cornell – Theory of Computing provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1164,6 +1328,7 @@
     {
       "name": "UC Berkeley – Structure & Interpretation of Computer Programs [Racket]",
       "url": "https://berkeley-cs61as.github.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UC Berkeley course materials for Structure & Interpretation of Computer Programs [Racket].",
       "summary": "UC Berkeley – Structure & Interpretation of Computer Programs [Racket] provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1171,6 +1336,7 @@
     {
       "name": "MIT – Software Construction, Fall 2016",
       "url": "https://web.mit.edu/6.005/www/fa16/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT course materials for Software Construction, Fall 2016.",
       "summary": "MIT – Software Construction, Fall 2016 provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1178,6 +1344,7 @@
     {
       "name": "Stanford – Tensorflow for Deep Learning Research",
       "url": "https://web.stanford.edu/class/cs20si/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stanford course materials for Tensorflow for Deep Learning Research.",
       "summary": "Stanford – Tensorflow for Deep Learning Research provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1185,6 +1352,7 @@
     {
       "name": "Columbia University – Machine Learning",
       "url": "https://www.cs.columbia.edu/~jebara/4771/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Columbia University course materials for Machine Learning.",
       "summary": "Columbia University – Machine Learning covers learning algorithms. Use the published assignments and exams to follow the curriculum independently.",
       "price": "free"
@@ -1192,6 +1360,7 @@
     {
       "name": "Caltech – Learning from Data",
       "url": "https://work.caltech.edu/telecourse.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Caltech course materials for Learning from Data.",
       "summary": "Caltech – Learning from Data provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1199,6 +1368,7 @@
     {
       "name": "Stanford – Deep Learning for Natural Language Processing",
       "url": "https://cs224d.stanford.edu/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stanford course materials for Deep Learning for Natural Language Processing.",
       "summary": "Stanford – Deep Learning for Natural Language Processing covers language constructs and program behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1206,6 +1376,7 @@
     {
       "name": "UC Berkeley – Advanced Robotics",
       "url": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UC Berkeley course materials for Advanced Robotics.",
       "summary": "UC Berkeley – Advanced Robotics covers control and robotic decision-making. Use the published assignments to follow the curriculum independently.",
       "price": "free"
@@ -1213,6 +1384,7 @@
     {
       "name": "Columbia University – Deep Learning for Computer Vision and Natural Language Processing",
       "url": "https://llcao.net/cu-deeplearning15/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Columbia University course materials for Deep Learning for Computer Vision and Natural Language Processing.",
       "summary": "Columbia University – Deep Learning for Computer Vision and Natural Language Processing covers image representations, visual measurements, and recognition. Use the published assignments and readings to follow the curriculum independently.",
       "price": "free"
@@ -1220,6 +1392,7 @@
     {
       "name": "Carnegie Mellon – Machine Learning",
       "url": "https://www.cs.cmu.edu/~ninamf/courses/601sp15/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Carnegie Mellon course materials for Machine Learning.",
       "summary": "Carnegie Mellon – Machine Learning covers statistical modeling and learning algorithms. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1227,6 +1400,7 @@
     {
       "name": "Carnegie Mellon – Probabilistic Graphical Models",
       "url": "https://www.cs.cmu.edu/~epxing/Class/10708-14/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Carnegie Mellon course materials for Probabilistic Graphical Models.",
       "summary": "Carnegie Mellon – Probabilistic Graphical Models provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1234,6 +1408,7 @@
     {
       "name": "Stanford – Information Retrieval and Web Search",
       "url": "https://web.stanford.edu/class/cs276/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stanford course materials for Information Retrieval and Web Search.",
       "summary": "Stanford – Information Retrieval and Web Search provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1241,6 +1416,7 @@
     {
       "name": "Yandex SDA – Reinforcement Learning in the Wild",
       "url": "https://github.com/yandexdataschool/Practical_RL",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Yandex SDA course materials for Reinforcement Learning in the Wild.",
       "summary": "Yandex SDA – Reinforcement Learning in the Wild provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1248,6 +1424,7 @@
     {
       "name": "UC Berkeley – Internet/Network Security",
       "url": "https://www.icir.org/vern/cs261n-Sp14/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UC Berkeley course materials for Internet/Network Security.",
       "summary": "UC Berkeley – Internet/Network Security covers communication protocols, traffic behavior, and network design. Use the published assignments and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1255,6 +1432,7 @@
     {
       "name": "University of Michigan – Computer & Network Security",
       "url": "https://www.eecs.umich.edu/courses/eecs588/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "University of Michigan course materials for Computer & Network Security.",
       "summary": "University of Michigan – Computer & Network Security covers communication protocols and network design. Use the published exams and readings to follow the curriculum independently.",
       "price": "free"
@@ -1262,6 +1440,7 @@
     {
       "name": "MIT – Computer Systems Security",
       "url": "https://css.csail.mit.edu/6.858/2014/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT course materials for Computer Systems Security.",
       "summary": "MIT – Computer Systems Security covers system organization. Use the published project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1269,6 +1448,7 @@
     {
       "name": "University of Central Florida – Computer Vision",
       "url": "https://www.crcv.ucf.edu/courses/cap5415-fall-2012/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "University of Central Florida course materials for Computer Vision.",
       "summary": "University of Central Florida – Computer Vision covers image representations and recognition. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1276,6 +1456,7 @@
     {
       "name": "UTexas – 3D Reconstruction with Computer Vision",
       "url": "https://github.com/ut-cs378-vision-2014fall/course-info",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UTexas course materials for 3D Reconstruction with Computer Vision.",
       "summary": "UTexas – 3D Reconstruction with Computer Vision covers image representations and recognition. Use the published assignments and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1283,6 +1464,7 @@
     {
       "name": "New York University – Graduate Computer Graphics",
       "url": "https://mrl.cs.nyu.edu/~perlin/courses/fall2015/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "New York University course materials for Graduate Computer Graphics.",
       "summary": "New York University – Graduate Computer Graphics covers rendering. Use the published assignments and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1290,6 +1472,7 @@
     {
       "name": "Harvard – Monte Carlo Methods and Stochastic Optimization",
       "url": "https://am207.github.io/2016/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Harvard course materials for Monte Carlo Methods and Stochastic Optimization.",
       "summary": "Harvard – Monte Carlo Methods and Stochastic Optimization provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1297,6 +1480,7 @@
     {
       "name": "UC Riverside – Open Source Software Construction",
       "url": "https://github.com/mikeizbicki/ucr-cs100",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UC Riverside course materials for Open Source Software Construction.",
       "summary": "UC Riverside – Open Source Software Construction provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1304,6 +1488,7 @@
     {
       "name": "Stanford – Object Oriented System Design",
       "url": "https://web.stanford.edu/class/archive/cs/cs108/cs108.1092/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stanford course materials for Object Oriented System Design.",
       "summary": "Stanford – Object Oriented System Design provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1311,6 +1496,7 @@
     {
       "name": "Stanford – Android App Development, Spring 2016",
       "url": "https://web.stanford.edu/class/cs193a/lectures.shtml",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Stanford course materials for Android App Development, Spring 2016.",
       "summary": "Stanford – Android App Development, Spring 2016 provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1318,6 +1504,7 @@
     {
       "name": "UC Berkeley – Advanced Topics in Computer Systems",
       "url": "https://people.eecs.berkeley.edu/~brewer/cs262/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "UC Berkeley course materials for Advanced Topics in Computer Systems.",
       "summary": "UC Berkeley – Advanced Topics in Computer Systems covers system organization. Use the published lecture notes or slides and exams to follow the curriculum independently.",
       "price": "free"
@@ -1325,6 +1512,7 @@
     {
       "name": "Cornell – Quantum Information Processing",
       "url": "https://courses.cit.cornell.edu/physics4481-7681_2018fa/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Cornell course materials for Quantum Information Processing.",
       "summary": "Cornell – Quantum Information Processing provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1332,6 +1520,7 @@
     {
       "name": "University of Hawaii – Software Engineering",
       "url": "https://philipmjohnson.org/ics314f13/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "University of Hawaii course materials for Software Engineering.",
       "summary": "University of Hawaii – Software Engineering provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1339,6 +1528,7 @@
     {
       "name": "Smith College – Applied Regression Methods",
       "url": "https://andrewpbray.github.io/reg/index.html",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Smith College course materials for Applied Regression Methods.",
       "summary": "Smith College – Applied Regression Methods provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1346,6 +1536,7 @@
     {
       "name": "MIT OpenCourseWare – Software Construction",
       "url": "https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Software Construction.",
       "summary": "MIT OpenCourseWare – Software Construction provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1353,6 +1544,7 @@
     {
       "name": "MIT OpenCourseWare – Signals, Systems and Inference",
       "url": "https://ocw.mit.edu/courses/6-011-signals-systems-and-inference-spring-2018/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Signals, Systems and Inference.",
       "summary": "MIT OpenCourseWare – Signals, Systems and Inference covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1360,6 +1552,7 @@
     {
       "name": "MIT OpenCourseWare – Computer Language Engineering",
       "url": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Computer Language Engineering.",
       "summary": "MIT OpenCourseWare – Computer Language Engineering covers language constructs, program behavior, and implementation. Use the published lecture notes or slides and exams to follow the curriculum independently.",
       "price": "free"
@@ -1367,6 +1560,7 @@
     {
       "name": "MIT OpenCourseWare – Automata, Computability, and Complexity",
       "url": "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Automata, Computability, and Complexity.",
       "summary": "MIT OpenCourseWare – Automata, Computability, and Complexity provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1374,6 +1568,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Electric Power Systems",
       "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Introduction to Electric Power Systems.",
       "summary": "MIT OpenCourseWare – Introduction to Electric Power Systems covers system organization and engineering trade-offs. Use the published assignments and exams to follow the curriculum independently.",
       "price": "free"
@@ -1381,6 +1576,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Electronics, Signals, and Measurement",
       "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Introduction to Electronics, Signals, and Measurement.",
       "summary": "MIT OpenCourseWare – Introduction to Electronics, Signals, and Measurement covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1388,6 +1584,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Convex Optimization",
       "url": "https://ocw.mit.edu/courses/6-079-introduction-to-convex-optimization-fall-2009/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Introduction to Convex Optimization.",
       "summary": "MIT OpenCourseWare – Introduction to Convex Optimization provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1395,6 +1592,7 @@
     {
       "name": "MIT OpenCourseWare – Great Ideas in Theoretical Computer Science",
       "url": "https://ocw.mit.edu/courses/6-080-great-ideas-in-theoretical-computer-science-spring-2008/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Great Ideas in Theoretical Computer Science.",
       "summary": "MIT OpenCourseWare – Great Ideas in Theoretical Computer Science provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1402,6 +1600,7 @@
     {
       "name": "MIT OpenCourseWare – Practical Programming in C",
       "url": "https://ocw.mit.edu/courses/6-087-practical-programming-in-c-january-iap-2010/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Practical Programming in C.",
       "summary": "MIT OpenCourseWare – Practical Programming in C provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1409,6 +1608,7 @@
     {
       "name": "MIT OpenCourseWare – Building Programming Experience: A Lead-In to 6.001",
       "url": "https://ocw.mit.edu/courses/6-090-building-programming-experience-a-lead-in-to-6-001-january-iap-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Building Programming Experience: A Lead-In to 6.001.",
       "summary": "MIT OpenCourseWare – Building Programming Experience: A Lead-In to 6.001 provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1416,6 +1616,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Programming in Java",
       "url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Introduction to Programming in Java.",
       "summary": "MIT OpenCourseWare – Introduction to Programming in Java provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1423,6 +1624,7 @@
     {
       "name": "MIT OpenCourseWare – Introductory Digital Systems Laboratory",
       "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Introductory Digital Systems Laboratory.",
       "summary": "MIT OpenCourseWare – Introductory Digital Systems Laboratory covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1430,6 +1632,7 @@
     {
       "name": "MIT OpenCourseWare – Software Studio",
       "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Software Studio.",
       "summary": "MIT OpenCourseWare – Software Studio provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1437,6 +1640,7 @@
     {
       "name": "MIT OpenCourseWare – Software Engineering for Web Applications",
       "url": "https://ocw.mit.edu/courses/6-171-software-engineering-for-web-applications-fall-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Software Engineering for Web Applications.",
       "summary": "MIT OpenCourseWare – Software Engineering for Web Applications provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1444,6 +1648,7 @@
     {
       "name": "MIT OpenCourseWare – Mobile Autonomous Systems Laboratory",
       "url": "https://ocw.mit.edu/courses/6-186-mobile-autonomous-systems-laboratory-january-iap-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Mobile Autonomous Systems Laboratory.",
       "summary": "MIT OpenCourseWare – Mobile Autonomous Systems Laboratory covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1451,6 +1656,7 @@
     {
       "name": "MIT OpenCourseWare – A Gentle Introduction to Programming Using Python",
       "url": "https://ocw.mit.edu/courses/6-189-a-gentle-introduction-to-programming-using-python-january-iap-2011/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for A Gentle Introduction to Programming Using Python.",
       "summary": "MIT OpenCourseWare – A Gentle Introduction to Programming Using Python provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1458,6 +1664,7 @@
     {
       "name": "MIT OpenCourseWare – Dynamic Programming and Stochastic Control",
       "url": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Dynamic Programming and Stochastic Control.",
       "summary": "MIT OpenCourseWare – Dynamic Programming and Stochastic Control provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1465,6 +1672,7 @@
     {
       "name": "MIT OpenCourseWare – Dynamic Systems and Control",
       "url": "https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Dynamic Systems and Control.",
       "summary": "MIT OpenCourseWare – Dynamic Systems and Control covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1472,6 +1680,7 @@
     {
       "name": "MIT OpenCourseWare – Dynamics of Nonlinear Systems",
       "url": "https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Dynamics of Nonlinear Systems.",
       "summary": "MIT OpenCourseWare – Dynamics of Nonlinear Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1479,6 +1688,7 @@
     {
       "name": "MIT OpenCourseWare – Multivariable Control Systems",
       "url": "https://ocw.mit.edu/courses/6-245-multivariable-control-systems-spring-2004/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Multivariable Control Systems.",
       "summary": "MIT OpenCourseWare – Multivariable Control Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1486,6 +1696,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Mathematical Programming",
       "url": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Introduction to Mathematical Programming.",
       "summary": "MIT OpenCourseWare – Introduction to Mathematical Programming provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1493,6 +1704,7 @@
     {
       "name": "MIT OpenCourseWare – Nonlinear Programming",
       "url": "https://ocw.mit.edu/courses/6-252j-nonlinear-programming-spring-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Nonlinear Programming.",
       "summary": "MIT OpenCourseWare – Nonlinear Programming provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1500,6 +1712,7 @@
     {
       "name": "MIT OpenCourseWare – Convex Analysis and Optimization",
       "url": "https://ocw.mit.edu/courses/6-253-convex-analysis-and-optimization-spring-2012/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Convex Analysis and Optimization.",
       "summary": "MIT OpenCourseWare – Convex Analysis and Optimization provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1507,6 +1720,7 @@
     {
       "name": "MIT OpenCourseWare – Data Communication Networks",
       "url": "https://ocw.mit.edu/courses/6-263j-data-communication-networks-fall-2002/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Data Communication Networks.",
       "summary": "MIT OpenCourseWare – Data Communication Networks covers communication protocols and network design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1514,6 +1728,7 @@
     {
       "name": "MIT OpenCourseWare – Autonomous Robot Design Competition",
       "url": "https://ocw.mit.edu/courses/6-270-autonomous-robot-design-competition-january-iap-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Autonomous Robot Design Competition.",
       "summary": "MIT OpenCourseWare – Autonomous Robot Design Competition covers control and robotic decision-making. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1521,6 +1736,7 @@
     {
       "name": "MIT OpenCourseWare – Feedback Systems",
       "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Feedback Systems.",
       "summary": "MIT OpenCourseWare – Feedback Systems covers system organization and engineering trade-offs. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1528,6 +1744,7 @@
     {
       "name": "MIT OpenCourseWare – Discrete-Time Signal Processing",
       "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Discrete-Time Signal Processing.",
       "summary": "MIT OpenCourseWare – Discrete-Time Signal Processing covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1535,6 +1752,7 @@
     {
       "name": "MIT OpenCourseWare – Analysis and Design of Digital Integrated Circuits",
       "url": "https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Analysis and Design of Digital Integrated Circuits.",
       "summary": "MIT OpenCourseWare – Analysis and Design of Digital Integrated Circuits provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1542,6 +1760,7 @@
     {
       "name": "MIT OpenCourseWare – Stochastic Processes, Detection, and Estimation",
       "url": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Stochastic Processes, Detection, and Estimation.",
       "summary": "MIT OpenCourseWare – Stochastic Processes, Detection, and Estimation provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1549,6 +1768,7 @@
     {
       "name": "MIT OpenCourseWare – System Identification",
       "url": "https://ocw.mit.edu/courses/6-435-system-identification-spring-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for System Identification.",
       "summary": "MIT OpenCourseWare – System Identification covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1556,6 +1776,7 @@
     {
       "name": "MIT OpenCourseWare – Algorithms for Inference",
       "url": "https://ocw.mit.edu/courses/6-438-algorithms-for-inference-fall-2014/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Algorithms for Inference.",
       "summary": "MIT OpenCourseWare – Algorithms for Inference covers algorithm design. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1563,6 +1784,7 @@
     {
       "name": "MIT OpenCourseWare – Principles of Digital Communication I",
       "url": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communication-i-fall-2009/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Principles of Digital Communication I.",
       "summary": "MIT OpenCourseWare – Principles of Digital Communication I provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1570,6 +1792,7 @@
     {
       "name": "MIT OpenCourseWare – Optical Signals, Devices, and Systems",
       "url": "https://ocw.mit.edu/courses/6-637-optical-signals-devices-and-systems-spring-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Optical Signals, Devices, and Systems.",
       "summary": "MIT OpenCourseWare – Optical Signals, Devices, and Systems covers signal representations, signal analysis, and system behavior. Use the published assignments to follow the curriculum independently.",
       "price": "free"
@@ -1577,6 +1800,7 @@
     {
       "name": "MIT OpenCourseWare – Receivers, Antennas, and Signals",
       "url": "https://ocw.mit.edu/courses/6-661-receivers-antennas-and-signals-spring-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Receivers, Antennas, and Signals.",
       "summary": "MIT OpenCourseWare – Receivers, Antennas, and Signals covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1584,6 +1808,7 @@
     {
       "name": "MIT OpenCourseWare – Seminar in Electric Power Systems",
       "url": "https://ocw.mit.edu/courses/6-691-seminar-in-electric-power-systems-spring-2006/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Seminar in Electric Power Systems.",
       "summary": "MIT OpenCourseWare – Seminar in Electric Power Systems covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1591,6 +1816,7 @@
     {
       "name": "MIT OpenCourseWare – Machine Vision",
       "url": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Machine Vision.",
       "summary": "MIT OpenCourseWare – Machine Vision provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1598,6 +1824,7 @@
     {
       "name": "MIT OpenCourseWare – The Human Intelligence Enterprise",
       "url": "https://ocw.mit.edu/courses/6-803-the-human-intelligence-enterprise-spring-2019/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for The Human Intelligence Enterprise.",
       "summary": "MIT OpenCourseWare – The Human Intelligence Enterprise provides assignments and readings for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1605,6 +1832,7 @@
     {
       "name": "MIT OpenCourseWare – Programming Languages",
       "url": "https://ocw.mit.edu/courses/6-821-programming-languages-fall-2002/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Programming Languages.",
       "summary": "MIT OpenCourseWare – Programming Languages covers language constructs and program behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1612,6 +1840,7 @@
     {
       "name": "MIT OpenCourseWare – Computer System Architecture",
       "url": "https://ocw.mit.edu/courses/6-823-computer-system-architecture-fall-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Computer System Architecture.",
       "summary": "MIT OpenCourseWare – Computer System Architecture covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1619,6 +1848,7 @@
     {
       "name": "MIT OpenCourseWare – Distributed Computer Systems Engineering",
       "url": "https://ocw.mit.edu/courses/6-824-distributed-computer-systems-engineering-spring-2006/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Distributed Computer Systems Engineering.",
       "summary": "MIT OpenCourseWare – Distributed Computer Systems Engineering covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1626,6 +1856,7 @@
     {
       "name": "MIT OpenCourseWare – Techniques in Artificial Intelligence (SMA 5504)",
       "url": "https://ocw.mit.edu/courses/6-825-techniques-in-artificial-intelligence-sma-5504-fall-2002/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Techniques in Artificial Intelligence (SMA 5504).",
       "summary": "MIT OpenCourseWare – Techniques in Artificial Intelligence (SMA 5504) provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1633,6 +1864,7 @@
     {
       "name": "MIT OpenCourseWare – Principles of Computer Systems",
       "url": "https://ocw.mit.edu/courses/6-826-principles-of-computer-systems-spring-2002/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Principles of Computer Systems.",
       "summary": "MIT OpenCourseWare – Principles of Computer Systems covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1640,6 +1872,7 @@
     {
       "name": "MIT OpenCourseWare – Multithreaded Parallelism: Languages and Compilers",
       "url": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Multithreaded Parallelism: Languages and Compilers.",
       "summary": "MIT OpenCourseWare – Multithreaded Parallelism: Languages and Compilers covers language constructs and program behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1647,6 +1880,7 @@
     {
       "name": "MIT OpenCourseWare – Operating System Engineering",
       "url": "https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Operating System Engineering.",
       "summary": "MIT OpenCourseWare – Operating System Engineering covers memory management. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1654,6 +1888,7 @@
     {
       "name": "MIT OpenCourseWare – Computer Networks",
       "url": "https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Computer Networks.",
       "summary": "MIT OpenCourseWare – Computer Networks covers network design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1661,6 +1896,7 @@
     {
       "name": "MIT OpenCourseWare – Computability Theory of and with Scheme",
       "url": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Computability Theory of and with Scheme.",
       "summary": "MIT OpenCourseWare – Computability Theory of and with Scheme provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1668,6 +1904,7 @@
     {
       "name": "MIT OpenCourseWare – Distributed Algorithms",
       "url": "https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Distributed Algorithms.",
       "summary": "MIT OpenCourseWare – Distributed Algorithms covers algorithm design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1675,6 +1912,7 @@
     {
       "name": "MIT OpenCourseWare – Randomized Algorithms",
       "url": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Randomized Algorithms.",
       "summary": "MIT OpenCourseWare – Randomized Algorithms covers algorithm design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1682,6 +1920,7 @@
     {
       "name": "MIT OpenCourseWare – Network and Computer Security",
       "url": "https://ocw.mit.edu/courses/6-857-network-and-computer-security-spring-2014/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Network and Computer Security.",
       "summary": "MIT OpenCourseWare – Network and Computer Security covers network design. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1689,6 +1928,7 @@
     {
       "name": "MIT OpenCourseWare – Natural Language and the Computer Representation of Knowledge",
       "url": "https://ocw.mit.edu/courses/6-863j-natural-language-and-the-computer-representation-of-knowledge-spring-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Natural Language and the Computer Representation of Knowledge.",
       "summary": "MIT OpenCourseWare – Natural Language and the Computer Representation of Knowledge covers language constructs. Use the published lecture notes or slides and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1696,6 +1936,7 @@
     {
       "name": "MIT OpenCourseWare – Advanced Natural Language Processing",
       "url": "https://ocw.mit.edu/courses/6-864-advanced-natural-language-processing-fall-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Advanced Natural Language Processing.",
       "summary": "MIT OpenCourseWare – Advanced Natural Language Processing covers language constructs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1703,6 +1944,7 @@
     {
       "name": "MIT OpenCourseWare – Machine Learning",
       "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Machine Learning.",
       "summary": "MIT OpenCourseWare – Machine Learning covers statistical modeling and learning algorithms. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
       "price": "free"
@@ -1710,6 +1952,7 @@
     {
       "name": "MIT OpenCourseWare – Knowledge-Based Applications Systems",
       "url": "https://ocw.mit.edu/courses/6-871-knowledge-based-applications-systems-spring-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Knowledge-Based Applications Systems.",
       "summary": "MIT OpenCourseWare – Knowledge-Based Applications Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1717,6 +1960,7 @@
     {
       "name": "MIT OpenCourseWare – Cryptography and Cryptanalysis",
       "url": "https://ocw.mit.edu/courses/6-875-cryptography-and-cryptanalysis-spring-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Cryptography and Cryptanalysis.",
       "summary": "MIT OpenCourseWare – Cryptography and Cryptanalysis covers formal security goals and cryptographic constructions. Use the published assignments to follow the curriculum independently.",
       "price": "free"
@@ -1724,6 +1968,7 @@
     {
       "name": "MIT OpenCourseWare – Advanced Topics in Cryptography",
       "url": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Advanced Topics in Cryptography.",
       "summary": "MIT OpenCourseWare – Advanced Topics in Cryptography covers formal security goals. Use the published lecture notes or slides to follow the curriculum independently.",
       "price": "free"
@@ -1731,6 +1976,7 @@
     {
       "name": "MIT OpenCourseWare – Representation and Modeling for Image Analysis",
       "url": "https://ocw.mit.edu/courses/6-881-representation-and-modeling-for-image-analysis-spring-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Representation and Modeling for Image Analysis.",
       "summary": "MIT OpenCourseWare – Representation and Modeling for Image Analysis provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1738,6 +1984,7 @@
     {
       "name": "MIT OpenCourseWare – Pervasive Human Centric Computing (SMA 5508)",
       "url": "https://ocw.mit.edu/courses/6-883-pervasive-human-centric-computing-sma-5508-spring-2006/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Pervasive Human Centric Computing (SMA 5508).",
       "summary": "MIT OpenCourseWare – Pervasive Human Centric Computing (SMA 5508) provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1745,6 +1992,7 @@
     {
       "name": "MIT OpenCourseWare – Complex Digital Systems",
       "url": "https://ocw.mit.edu/courses/6-884-complex-digital-systems-spring-2005/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Complex Digital Systems.",
       "summary": "MIT OpenCourseWare – Complex Digital Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
       "price": "free"
@@ -1752,6 +2000,7 @@
     {
       "name": "MIT OpenCourseWare – Computational Models of Discourse",
       "url": "https://ocw.mit.edu/courses/6-892-computational-models-of-discourse-spring-2004/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Computational Models of Discourse.",
       "summary": "MIT OpenCourseWare – Computational Models of Discourse provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
       "price": "free"
@@ -1759,6 +2008,7 @@
     {
       "name": "MIT OpenCourseWare – Theory of Parallel Systems (SMA 5509)",
       "url": "https://ocw.mit.edu/courses/6-895-theory-of-parallel-systems-sma-5509-fall-2003/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Theory of Parallel Systems (SMA 5509).",
       "summary": "MIT OpenCourseWare – Theory of Parallel Systems (SMA 5509) covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1766,6 +2016,7 @@
     {
       "name": "MIT OpenCourseWare – Selected Topics in Cryptography",
       "url": "https://ocw.mit.edu/courses/6-897-selected-topics-in-cryptography-spring-2004/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Selected Topics in Cryptography.",
       "summary": "MIT OpenCourseWare – Selected Topics in Cryptography covers formal security goals and cryptographic constructions. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
       "price": "free"
@@ -1773,6 +2024,7 @@
     {
       "name": "MIT OpenCourseWare – Adventures in Advanced Symbolic Programming",
       "url": "https://ocw.mit.edu/courses/6-945-adventures-in-advanced-symbolic-programming-spring-2009/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "MIT OpenCourseWare course materials for Adventures in Advanced Symbolic Programming.",
       "summary": "MIT OpenCourseWare – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
       "price": "free"
@@ -1780,6 +2032,7 @@
     {
       "name": "Stanford University — CS110: Principles of Computer Systems",
       "url": "https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study CS110: Principles of Computer Systems with the published assignment and exam materials.",
       "summary": "Study CS110: Principles of Computer Systems with the published assignment and exam materials. The posted materials include Lab 1 - Filesystems, Solution to Lab 1 - Filesystems, Lab 2 - Multiprocessing and Unix Tools, Solution to Lab 2 - Multiprocessing and Unix Tools.",
       "price": "free"
@@ -1787,6 +2040,7 @@
     {
       "name": "ETH Zurich — Digital Design and Computer Architecture",
       "url": "https://safari.ethz.ch/digitaltechnik/spring2020/doku.php?id=start",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "This class provides a first approach to Computer Architecture. The students learn the design of digital circuits in order to:.",
       "summary": "This class provides a first approach to Computer Architecture. The students learn the design of digital circuits in order to:. The posted materials include Lectures/Schedule, Extra Assignments.",
       "price": "free"
@@ -1794,6 +2048,7 @@
     {
       "name": "ETH Zurich — Computer Architecture",
       "url": "https://safari.ethz.ch/architecture/fall2022/doku.php?id=start",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Computer architecture is the science and art of selecting and interconnecting hardware components to create a computer that meets functional, performance….",
       "summary": "Computer architecture is the science and art of selecting and interconnecting hardware components to create a computer that meets functional, performance…. The posted materials include Lectures/Schedule, Lecture Schedule and Location.",
       "price": "free"
@@ -1801,6 +2056,7 @@
     {
       "name": "Carnegie Mellon University — 15-418/15-618: Parallel Computer Architecture and Programming",
       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 15-418/15-618: Parallel Computer Architecture and Programming with the published assignment and exam materials.",
       "summary": "Study 15-418/15-618: Parallel Computer Architecture and Programming with the published assignment and exam materials. The posted materials include assignments page.",
       "price": "free"
@@ -1808,6 +2064,7 @@
     {
       "name": "MIT — 6.5840 Schedule",
       "url": "https://pdos.csail.mit.edu/6.5840/schedule.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 6.5840 Schedule with the published exam and lab materials.",
       "summary": "Study 6.5840 Schedule with the published exam and lab materials. The posted materials include Lab 1: MapReduce, Lab 2: Key/Value server, Lab 4: KV Raft, Lab 5: Sharded KV.",
       "price": "free"
@@ -1815,6 +2072,7 @@
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Past exam papers: Semantics of Programming Languages",
       "url": "https://www.cl.cam.ac.uk/teaching/exams/pastpapers/t-SemanticsofProgrammingLanguages.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Department of Computer Science and Technology: Past exam papers: Semantics of Programming Languages with the published exam and lab materials.",
       "summary": "Study Department of Computer Science and Technology: Past exam papers: Semantics of Programming Languages with the published exam and lab materials. The posted materials include Past exam papers, Wheeler Lectures, Lab technical reports.",
       "price": "free"
@@ -1822,6 +2080,7 @@
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Women in Computer Science Programme",
       "url": "https://www.cl.cam.ac.uk/outreach/women-in-cs-programme/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Department of Computer Science and Technology: Women in Computer Science Programme with the published exam and lecture materials.",
       "summary": "Study Department of Computer Science and Technology: Women in Computer Science Programme with the published exam and lecture materials. The posted materials include Wheeler lectures, Reading lists, Preparing Tripos exam questions in LaTeX.",
       "price": "free"
@@ -1829,6 +2088,7 @@
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Women in Computer Science seminar series",
       "url": "https://www.cl.cam.ac.uk/outreach/wics-seminar-series/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Department of Computer Science and Technology: Women in Computer Science seminar series with the published exam and lecture materials.",
       "summary": "Study Department of Computer Science and Technology: Women in Computer Science seminar series with the published exam and lecture materials. The posted materials include Wheeler lectures, Reading lists, Preparing Tripos exam questions in LaTeX.",
       "price": "free"
@@ -1836,6 +2096,7 @@
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Examinations Data Retention Policy",
       "url": "https://www.cl.cam.ac.uk/teaching/exams/dataretention.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Department of Computer Science and Technology: Examinations Data Retention Policy with the published exam and lecture materials.",
       "summary": "Study Department of Computer Science and Technology: Examinations Data Retention Policy with the published exam and lecture materials. The posted materials include Wheeler lectures, Reading lists, Preparing Tripos exam questions in LaTeX, Past exam papers.",
       "price": "free"
@@ -1843,6 +2104,7 @@
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Network Access",
       "url": "https://www.cl.cam.ac.uk/local/sys/network-access.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Department of Computer Science and Technology: Network Access with the published exam and lab materials.",
       "summary": "Study Department of Computer Science and Technology: Network Access with the published exam and lab materials. The posted materials include Exam fire alarms, Preparing Tripos exam questions in LaTeX, Computer Science Tripos.",
       "price": "free"
@@ -1850,6 +2112,7 @@
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: SSH access to the Department",
       "url": "https://www.cl.cam.ac.uk/local/sys/ssh/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Department of Computer Science and Technology: SSH access to the Department with the published exam and lab materials.",
       "summary": "Study Department of Computer Science and Technology: SSH access to the Department with the published exam and lab materials. The posted materials include Exam fire alarms, Preparing Tripos exam questions in LaTeX, Computer Science Tripos.",
       "price": "free"
@@ -1857,6 +2120,7 @@
     {
       "name": "University of Oxford — Quantum Processes and Computation: 2026-2027",
       "url": "https://www.cs.ox.ac.uk/teaching/courses/2026-2027/quantum/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Quantum Processes and Computation: 2026-2027 with the published assignment and exam materials.",
       "summary": "Study Quantum Processes and Computation: 2026-2027 with the published assignment and exam materials. The posted materials include Past Exam Papers and Solutions.",
       "price": "free"
@@ -1864,6 +2128,7 @@
     {
       "name": "TU Delft — Theory of Computation",
       "url": "https://ocw.tudelft.nl/courses/theory-of-computation/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Theory of Computation with the published exam and lecture materials.",
       "summary": "Study Theory of Computation with the published exam and lecture materials. The posted materials include Readings Theory of Computation, Exams Theory of Computation.",
       "price": "free"
@@ -1871,6 +2136,7 @@
     {
       "name": "University of Virginia – Operating Systems",
       "url": "https://rust-class.org/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from University of Virginia on Operating Systems.",
       "summary": "University of Virginia – Operating Systems provides assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1878,6 +2144,7 @@
     {
       "name": "Univ of Illinois, Urbana-Champaign – Fundamental Algorithms",
       "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Univ of Illinois, Urbana-Champaign on Fundamental Algorithms.",
       "summary": "Univ of Illinois, Urbana-Champaign – Fundamental Algorithms provides written teaching materials, assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1885,6 +2152,7 @@
     {
       "name": "University of Illinois Urbana-Champaign – Algorithms & Models of Computation (Fall 2014)",
       "url": "https://courses.grainger.illinois.edu/cs498374/fa2014/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from University of Illinois Urbana-Champaign on Algorithms & Models of Computation (Fall 2014).",
       "summary": "University of Illinois Urbana-Champaign – Algorithms & Models of Computation (Fall 2014) provides written teaching materials, assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1892,6 +2160,7 @@
     {
       "name": "Cornell University – Information Retrieval",
       "url": "https://www.cs.cornell.edu/courses/cs4300/2013fa/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Information Retrieval.",
       "summary": "Cornell University – Information Retrieval provides written teaching materials and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1899,6 +2168,7 @@
     {
       "name": "KAIST – Programming Practice Using Scala",
       "url": "https://otfried.org/courses/cs109/index.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from KAIST on Programming Practice Using Scala.",
       "summary": "KAIST – Programming Practice Using Scala provides written teaching materials, assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1906,6 +2176,7 @@
     {
       "name": "Cornell University – Introduction to Computational Science and Engineering Using Matlab Graphical User Interfaces",
       "url": "https://www.cs.cornell.edu/courses/cs1115/2013fa/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Introduction to Computational Science and Engineering Using Matlab Graphical User Interfaces.",
       "summary": "Cornell University – Introduction to Computational Science and Engineering Using Matlab Graphical User Interfaces provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1913,6 +2184,7 @@
     {
       "name": "Cornell University – Object-Oriented Programming and Data Structures",
       "url": "https://www.cs.cornell.edu/courses/cs2110/2014fa/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Object-Oriented Programming and Data Structures.",
       "summary": "Cornell University – Object-Oriented Programming and Data Structures provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1920,6 +2192,7 @@
     {
       "name": "Cornell University – Machine Learning",
       "url": "https://www.cs.cornell.edu/courses/cs4780/2014fa/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Machine Learning.",
       "summary": "Cornell University – Machine Learning provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1927,6 +2200,7 @@
     {
       "name": "Cornell University – Machine Learning for Data Science",
       "url": "https://www.cs.cornell.edu/courses/cs4786/2015sp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Machine Learning for Data Science.",
       "summary": "Cornell University – Machine Learning for Data Science provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1934,6 +2208,7 @@
     {
       "name": "Cornell University – System Security",
       "url": "https://www.cs.cornell.edu/courses/cs5430/2013sp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on System Security.",
       "summary": "Cornell University – System Security provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1941,6 +2216,7 @@
     {
       "name": "Rensselaer Polytechnic Institute – Malware Analysis",
       "url": "https://github.com/RPISEC/Malware",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Rensselaer Polytechnic Institute on Malware Analysis.",
       "summary": "Rensselaer Polytechnic Institute – Malware Analysis provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1948,6 +2224,7 @@
     {
       "name": "Cornell University – Foundations of Artificial Intelligence",
       "url": "https://www.cs.cornell.edu/courses/cs4700/2014fa/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Foundations of Artificial Intelligence.",
       "summary": "Cornell University – Foundations of Artificial Intelligence provides written teaching materials, assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1955,6 +2232,7 @@
     {
       "name": "Cornell University – Advanced Artificial Intelligence",
       "url": "https://www.cs.cornell.edu/courses/cs6700/2013sp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Advanced Artificial Intelligence.",
       "summary": "Cornell University – Advanced Artificial Intelligence provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1962,6 +2240,7 @@
     {
       "name": "Cornell University – Introduction to Computer Graphics",
       "url": "https://www.cs.cornell.edu/courses/cs4620/2014fa/index.shtml",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Introduction to Computer Graphics.",
       "summary": "Cornell University – Introduction to Computer Graphics provides written teaching materials, assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1969,6 +2248,7 @@
     {
       "name": "Cornell University – Introduction to Computer Vision",
       "url": "https://www.cs.cornell.edu/courses/cs4670/2015sp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Introduction to Computer Vision.",
       "summary": "Cornell University – Introduction to Computer Vision provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1976,6 +2256,7 @@
     {
       "name": "Cornell University – Applied Logic",
       "url": "https://www.cs.cornell.edu/courses/cs4860/2012fa/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Applied Logic.",
       "summary": "Cornell University – Applied Logic provides assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1983,6 +2264,7 @@
     {
       "name": "Cornell University – Computational Photography",
       "url": "https://www.cs.cornell.edu/courses/cs6640/2012fa/index.shtml",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Computational Photography.",
       "summary": "Cornell University – Computational Photography provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1990,6 +2272,7 @@
     {
       "name": "Cornell University – Computational Motion",
       "url": "https://www.cs.cornell.edu/courses/cs6650/2013fa/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Computational Motion.",
       "summary": "Cornell University – Computational Motion provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -1997,6 +2280,7 @@
     {
       "name": "Cornell University – Algorithmic Game Theory",
       "url": "https://www.cs.cornell.edu/courses/cs6840/2014sp/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from Cornell University on Algorithmic Game Theory.",
       "summary": "Cornell University – Algorithmic Game Theory provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2004,6 +2288,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Computers and Engineering Problem Solving",
       "url": "https://ocw.mit.edu/courses/1-00-introduction-to-computers-and-engineering-problem-solving-spring-2012/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Computers and Engineering Problem Solving.",
       "summary": "MIT OpenCourseWare – Introduction to Computers and Engineering Problem Solving provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2011,6 +2296,7 @@
     {
       "name": "MIT OpenCourseWare – Information Technology and the Labor Market",
       "url": "https://ocw.mit.edu/courses/11-128-information-technology-and-the-labor-market-spring-2005/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Information Technology and the Labor Market.",
       "summary": "MIT OpenCourseWare – Information Technology and the Labor Market provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2018,6 +2304,7 @@
     {
       "name": "MIT OpenCourseWare – Information and Communication Technologies in Community Development",
       "url": "https://ocw.mit.edu/courses/11-423-information-and-communication-technologies-in-community-development-spring-2004/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Information and Communication Technologies in Community Development.",
       "summary": "MIT OpenCourseWare – Information and Communication Technologies in Community Development provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2025,6 +2312,7 @@
     {
       "name": "MIT OpenCourseWare – Probability and Statistics in Engineering",
       "url": "https://ocw.mit.edu/courses/1-151-probability-and-statistics-in-engineering-spring-2005/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Probability and Statistics in Engineering.",
       "summary": "MIT OpenCourseWare – Probability and Statistics in Engineering provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2032,6 +2320,7 @@
     {
       "name": "MIT OpenCourseWare – A Workshop on Geographic Information Systems",
       "url": "https://ocw.mit.edu/courses/11-520-a-workshop-on-geographic-information-systems-fall-2005/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on A Workshop on Geographic Information Systems.",
       "summary": "MIT OpenCourseWare – A Workshop on Geographic Information Systems provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2039,6 +2328,7 @@
     {
       "name": "MIT OpenCourseWare – Research Seminar on Urban Information Systems",
       "url": "https://ocw.mit.edu/courses/11-522-research-seminar-on-urban-information-systems-fall-2005/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Research Seminar on Urban Information Systems.",
       "summary": "MIT OpenCourseWare – Research Seminar on Urban Information Systems provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2046,6 +2336,7 @@
     {
       "name": "MIT OpenCourseWare – Computational Methods of Scientific Programming",
       "url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2024/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Computational Methods of Scientific Programming.",
       "summary": "MIT OpenCourseWare – Computational Methods of Scientific Programming provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2053,6 +2344,7 @@
     {
       "name": "MIT OpenCourseWare – Computer Algorithms in Systems Engineering",
       "url": "https://ocw.mit.edu/courses/1-204-computer-algorithms-in-systems-engineering-spring-2010/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Computer Algorithms in Systems Engineering.",
       "summary": "MIT OpenCourseWare – Computer Algorithms in Systems Engineering provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2060,6 +2352,7 @@
     {
       "name": "MIT OpenCourseWare – Analytical Techniques for Studying Environmental and Geologic Samples",
       "url": "https://ocw.mit.edu/courses/12-119-analytical-techniques-for-studying-environmental-and-geologic-samples-spring-2011/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Analytical Techniques for Studying Environmental and Geologic Samples.",
       "summary": "MIT OpenCourseWare – Analytical Techniques for Studying Environmental and Geologic Samples provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2067,6 +2360,7 @@
     {
       "name": "MIT OpenCourseWare – Parallel Programming for Multicore Machines Using OpenMP and MPI",
       "url": "https://ocw.mit.edu/courses/12-950-parallel-programming-for-multicore-machines-using-openmp-and-mpi-january-iap-2010/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Parallel Programming for Multicore Machines Using OpenMP and MPI.",
       "summary": "MIT OpenCourseWare – Parallel Programming for Multicore Machines Using OpenMP and MPI provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2074,6 +2368,7 @@
     {
       "name": "MIT OpenCourseWare – Strategy and Information",
       "url": "https://ocw.mit.edu/courses/14-16-strategy-and-information-spring-2016/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Strategy and Information.",
       "summary": "MIT OpenCourseWare – Strategy and Information provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2081,6 +2376,7 @@
     {
       "name": "MIT OpenCourseWare – Integer Programming and Combinatorial Optimization",
       "url": "https://ocw.mit.edu/courses/15-083j-integer-programming-and-combinatorial-optimization-fall-2009/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Integer Programming and Combinatorial Optimization.",
       "summary": "MIT OpenCourseWare – Integer Programming and Combinatorial Optimization provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2088,6 +2384,7 @@
     {
       "name": "MIT OpenCourseWare – Prediction: Machine Learning and Statistics",
       "url": "https://ocw.mit.edu/courses/15-097-prediction-machine-learning-and-statistics-spring-2012/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Prediction: Machine Learning and Statistics.",
       "summary": "MIT OpenCourseWare – Prediction: Machine Learning and Statistics provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2095,6 +2392,7 @@
     {
       "name": "MIT OpenCourseWare – Information Technology Essentials",
       "url": "https://ocw.mit.edu/courses/15-561-information-technology-essentials-spring-2005/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Information Technology Essentials.",
       "summary": "MIT OpenCourseWare – Information Technology Essentials provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2102,6 +2400,7 @@
     {
       "name": "MIT OpenCourseWare – Practical Information Technology Management",
       "url": "https://ocw.mit.edu/courses/15-568a-practical-information-technology-management-spring-2005/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Practical Information Technology Management.",
       "summary": "MIT OpenCourseWare – Practical Information Technology Management provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2109,6 +2408,7 @@
     {
       "name": "MIT OpenCourseWare – Generating Business Value from Information Technology",
       "url": "https://ocw.mit.edu/courses/15-571-generating-business-value-from-information-technology-spring-2009/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Generating Business Value from Information Technology.",
       "summary": "MIT OpenCourseWare – Generating Business Value from Information Technology provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2116,6 +2416,7 @@
     {
       "name": "MIT OpenCourseWare – Software Engineering Concepts",
       "url": "https://ocw.mit.edu/courses/16-355j-software-engineering-concepts-fall-2005/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Software Engineering Concepts.",
       "summary": "MIT OpenCourseWare – Software Engineering Concepts provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2123,6 +2424,7 @@
     {
       "name": "MIT OpenCourseWare – New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies",
       "url": "https://ocw.mit.edu/courses/17-918-new-global-agenda-exploring-21st-century-challenges-through-innovations-in-information-technologies-january-iap-2006/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies.",
       "summary": "MIT OpenCourseWare – New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2130,6 +2432,7 @@
     {
       "name": "MIT OpenCourseWare – Undergraduate Seminar in Discrete Mathematics",
       "url": "https://ocw.mit.edu/courses/18-304-undergraduate-seminar-in-discrete-mathematics-spring-2015/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Undergraduate Seminar in Discrete Mathematics.",
       "summary": "MIT OpenCourseWare – Undergraduate Seminar in Discrete Mathematics provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2137,6 +2440,7 @@
     {
       "name": "MIT OpenCourseWare – Parallel Computing",
       "url": "https://ocw.mit.edu/courses/18-337j-parallel-computing-fall-2011/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Parallel Computing.",
       "summary": "MIT OpenCourseWare – Parallel Computing provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2144,6 +2448,7 @@
     {
       "name": "MIT OpenCourseWare – Algorithmic Aspects of Machine Learning",
       "url": "https://ocw.mit.edu/courses/18-409-algorithmic-aspects-of-machine-learning-spring-2015/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Algorithmic Aspects of Machine Learning.",
       "summary": "MIT OpenCourseWare – Algorithmic Aspects of Machine Learning provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2151,6 +2456,7 @@
     {
       "name": "MIT OpenCourseWare – Statistics for Applications",
       "url": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Statistics for Applications.",
       "summary": "MIT OpenCourseWare – Statistics for Applications provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2158,6 +2464,7 @@
     {
       "name": "MIT OpenCourseWare – Topics in Statistics: Statistical Learning Theory",
       "url": "https://ocw.mit.edu/courses/18-465-topics-in-statistics-statistical-learning-theory-spring-2007/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Topics in Statistics: Statistical Learning Theory.",
       "summary": "MIT OpenCourseWare – Topics in Statistics: Statistical Learning Theory provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2165,6 +2472,7 @@
     {
       "name": "MIT OpenCourseWare – Mathematical Statistics",
       "url": "https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Mathematical Statistics.",
       "summary": "MIT OpenCourseWare – Mathematical Statistics provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2172,6 +2480,7 @@
     {
       "name": "MIT OpenCourseWare – Mathematics of Machine Learning",
       "url": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Mathematics of Machine Learning.",
       "summary": "MIT OpenCourseWare – Mathematics of Machine Learning provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2179,6 +2488,7 @@
     {
       "name": "MIT OpenCourseWare – Environmental Engineering Applications of Geographic Information Systems",
       "url": "https://ocw.mit.edu/courses/1-963-environmental-engineering-applications-of-geographic-information-systems-fall-2004/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Environmental Engineering Applications of Geographic Information Systems.",
       "summary": "MIT OpenCourseWare – Environmental Engineering Applications of Geographic Information Systems provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2186,6 +2496,7 @@
     {
       "name": "MIT OpenCourseWare – Design of Electromechanical Robotic Systems",
       "url": "https://ocw.mit.edu/courses/2-017j-design-of-electromechanical-robotic-systems-fall-2009/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Design of Electromechanical Robotic Systems.",
       "summary": "MIT OpenCourseWare – Design of Electromechanical Robotic Systems provides written teaching materials, assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2193,6 +2504,7 @@
     {
       "name": "MIT OpenCourseWare – Numerical Computation for Mechanical Engineers",
       "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Numerical Computation for Mechanical Engineers.",
       "summary": "MIT OpenCourseWare – Numerical Computation for Mechanical Engineers provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2200,6 +2512,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Robotics",
       "url": "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Robotics.",
       "summary": "MIT OpenCourseWare – Introduction to Robotics provides written teaching materials, assignments and projects or labs for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2207,6 +2520,7 @@
     {
       "name": "MIT OpenCourseWare – Signal Processing: Continuous and Discrete",
       "url": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Signal Processing: Continuous and Discrete.",
       "summary": "MIT OpenCourseWare – Signal Processing: Continuous and Discrete provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2214,6 +2528,7 @@
     {
       "name": "MIT OpenCourseWare – Logic I",
       "url": "https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Logic I.",
       "summary": "MIT OpenCourseWare – Logic I provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2221,6 +2536,7 @@
     {
       "name": "MIT OpenCourseWare – Logic II",
       "url": "https://ocw.mit.edu/courses/24-242-logic-ii-spring-2004/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Logic II.",
       "summary": "MIT OpenCourseWare – Logic II provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2228,6 +2544,7 @@
     {
       "name": "MIT OpenCourseWare – Modal Logic",
       "url": "https://ocw.mit.edu/courses/24-244-modal-logic-spring-2015/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Modal Logic.",
       "summary": "MIT OpenCourseWare – Modal Logic provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2235,6 +2552,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Design Computing",
       "url": "https://ocw.mit.edu/courses/4-500-introduction-to-design-computing-fall-2008/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Design Computing.",
       "summary": "MIT OpenCourseWare – Introduction to Design Computing provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2242,6 +2560,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to C Memory Management and C++ Object-Oriented Programming",
       "url": "https://ocw.mit.edu/courses/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to C Memory Management and C++ Object-Oriented Programming.",
       "summary": "MIT OpenCourseWare – Introduction to C Memory Management and C++ Object-Oriented Programming provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2249,6 +2568,7 @@
     {
       "name": "MIT OpenCourseWare – Information Theory",
       "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Information Theory.",
       "summary": "MIT OpenCourseWare – Information Theory provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2256,6 +2576,7 @@
     {
       "name": "MIT OpenCourseWare – Theory of Parallel Hardware (SMA 5511)",
       "url": "https://ocw.mit.edu/courses/6-896-theory-of-parallel-hardware-sma-5511-spring-2004/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Theory of Parallel Hardware (SMA 5511).",
       "summary": "MIT OpenCourseWare – Theory of Parallel Hardware (SMA 5511) provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2263,6 +2584,7 @@
     {
       "name": "MIT OpenCourseWare – Algorithm Engineering",
       "url": "https://ocw.mit.edu/courses/6-5060-algorithm-engineering-spring-2023/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Algorithm Engineering.",
       "summary": "MIT OpenCourseWare – Algorithm Engineering provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2270,6 +2592,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Probability and Statistics",
       "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Probability and Statistics.",
       "summary": "MIT OpenCourseWare – Introduction to Probability and Statistics provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2277,6 +2600,7 @@
     {
       "name": "MIT OpenCourseWare – Topics in Theoretical Computer Science: Probabilistically Checkable Proofs",
       "url": "https://ocw.mit.edu/courses/18-408-topics-in-theoretical-computer-science-probabilistically-checkable-proofs-fall-2022/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Topics in Theoretical Computer Science: Probabilistically Checkable Proofs.",
       "summary": "MIT OpenCourseWare – Topics in Theoretical Computer Science: Probabilistically Checkable Proofs provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2284,6 +2608,7 @@
     {
       "name": "MIT OpenCourseWare – Introduction to Computer Science and Programming",
       "url": "https://ocw.mit.edu/courses/6-00-introduction-to-computer-science-and-programming-fall-2008/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Computer Science and Programming.",
       "summary": "MIT OpenCourseWare – Introduction to Computer Science and Programming provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"
@@ -2291,6 +2616,7 @@
     {
       "name": "MIT OpenCourseWare – Information and Entropy",
       "url": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Open course materials from MIT OpenCourseWare on Information and Entropy.",
       "summary": "MIT OpenCourseWare – Information and Entropy provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
       "price": "free"

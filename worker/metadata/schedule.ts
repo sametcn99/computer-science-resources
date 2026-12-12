@@ -1,3 +1,4 @@
+import { resourceTimestamp } from '../../shared/resources'
 import type { Database } from 'bun:sqlite'
 import { brands } from '../../shared/brands'
 import { retryDelay } from '../retry'
@@ -9,7 +10,7 @@ export type Job = {
   failures: number
   due: number
 }
-export type Site = { url: string; name: string }
+export type Site = { url: string; name: string; addedAt: string }
 export function seedJobs(db: Database, rows: Site[], now = Date.now()) {
   const hosts = new Map<string, Site>()
   const pages = new Map(rows.map((row) => [row.url, row]))
@@ -27,8 +28,15 @@ export function seedJobs(db: Database, rows: Site[], now = Date.now()) {
   )
   const tranco = db.query<{ checked: number }, []>('SELECT checked FROM tranco').get()
   db.transaction(() => {
+    // Mirror the complete inventory, including resources excluded from RSS discovery.
+    const saveDate = db.query(`INSERT INTO resource_dates(url,added_at) VALUES(?,?)
+      ON CONFLICT(url) DO UPDATE SET added_at=excluded.added_at
+      WHERE added_at<>excluded.added_at`)
+    for (const { url } of db.query<{ url: string }, []>('SELECT url FROM resource_dates').all())
+      if (!pages.has(url)) db.query('DELETE FROM resource_dates WHERE url=?').run(url)
     const insert = db.query('INSERT OR IGNORE INTO jobs(kind,target,due,checked) VALUES(?,?,?,?)')
     for (const row of rows) {
+      saveDate.run(row.url, resourceTimestamp(row))
       const host = new URL(row.url).hostname
       if (!brands.has(host.replace(/^www\./, '').split('.')[0]) && !hosts.has(host))
         hosts.set(host, row)

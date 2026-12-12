@@ -1,3 +1,5 @@
+import { publicChannel } from '../../shared/telegram-channel'
+import { origin } from './shared'
 import { Wordmark } from './wordmark'
 import {
   ArrowDownRight,
@@ -219,7 +221,7 @@ export function HomePage() {
             </a>
           ))}
         </div>
-        <FeatureTour examples={examples} />
+        <FeatureTour examples={examples} telegram={publicChannel(origin)} />
         <section className="flex flex-col items-start gap-5 border-0 border-t border-solid border-(--line) py-[clamp(32px,4cqw,56px)] @min-[700px]:flex-row @min-[700px]:items-center @min-[700px]:gap-8">
           <svg
             aria-hidden="true"

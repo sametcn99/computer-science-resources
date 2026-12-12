@@ -13,6 +13,7 @@ import {
   Pause,
   Play,
   Rss,
+  Send,
   Search,
   X
 } from 'lucide-react'
@@ -67,6 +68,7 @@ function orderPosts(posts: Post[], oldest: boolean) {
 
 export default function Reader({
   connections,
+  telegram,
   initial,
   seed,
   sourceCount,
@@ -78,6 +80,7 @@ export default function Reader({
   rssCount
 }: {
   connections?: string
+  telegram?: string
   initial: Post[]
   seed?: { extra: Post[]; next: number | null }
   sourceCount: number
@@ -329,6 +332,18 @@ export default function Reader({
             </>
           ) : (
             ' · Waiting for the first feed update'
+          )}
+          {telegram && (
+            <a
+              href={'https://t.me/' + telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow CSBuddy on Telegram"
+              className="ml-3 inline-flex items-center gap-1 align-middle text-(--accent) hover:underline"
+            >
+              <Send size={15} aria-hidden="true" /> Telegram{' '}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           )}
         </p>
         <div className="toolbar @container grid grid-cols-1 gap-2.5 mt-[18px] mb-4">
@@ -596,7 +611,7 @@ export default function Reader({
                   </div>
                   <h2>
                     <a
-                      href={referralUrl(url)}
+                      href={post.kind === 'resource' ? url : referralUrl(url)}
                       target="_blank"
                       rel="noopener"
                       onClick={() => mark([url], true)}

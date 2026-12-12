@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Audit and Fix CSBuddy Accessibility'
+  short_description: 'Research, fix and retest WCAG barriers in CSBuddy'
+  default_prompt: 'Use $fix-accessibility to research accessibility barriers in CSBuddy, fix confirmed issues and verify each change in the browser.'

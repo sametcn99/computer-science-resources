@@ -26,3 +26,7 @@ The maintained version is the current default branch and its production deployme
 The maintainer can ask follow-up questions and coordinate a fix in the private report. Please use that thread to agree on disclosure timing.
 
 For a vulnerability on an external learning platform, contact that platform’s security team. If an archived link now points to harmful content, report the archive entry privately so the maintainer can review it. For ordinary broken links, inaccurate summaries, preview errors and pricing changes, use the [resource correction form](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml).
+
+## Official Telegram channel
+
+Keep the [publisher token](docs/telegram.md) in the deployment secret store and grant only channel posting permission. Compose passes the token only to the Telegram service. Its private volume holds public article data, channel IDs and delivery state. Restrict write access to that service. Rotate a leaked token through BotFather and redeploy the publisher.

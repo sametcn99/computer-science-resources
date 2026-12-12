@@ -1,3 +1,4 @@
+import { resourceTimestamp } from '../shared/resources'
 import { basename } from 'node:path'
 import Ajv from 'ajv'
 import categorySchema from '../data/schemas/category.json'
@@ -61,11 +62,24 @@ export function validateFile(kind: keyof typeof validators, data: unknown, path:
 }
 
 export function validateSummaries(
-  entries: Iterable<{ url: string; feedUrl?: string; summary: string; description: string }>
+  entries: Iterable<{
+    url: string
+    addedAt: string
+    feedUrl?: string
+    summary: string
+    description: string
+  }>
 ) {
   const summaries = new Map<string, string>()
+  const dates = new Map<string, string>()
   const feeds = new Map<string, string>()
-  for (const { url, feedUrl, summary, description } of entries) {
+  for (const { url, addedAt, feedUrl, summary, description } of entries) {
+    resourceTimestamp({ url, addedAt })
+    if (dates.has(url) && dates.get(url) !== addedAt)
+      throw new Error(
+        `Conflicting addedAt for ${url}. Keep the first addition date in every topic.`
+      )
+    dates.set(url, addedAt)
     if (feedUrl) {
       const endpoint = new URL(feedUrl)
       if (endpoint.port || endpoint.hash || !endpoint.hostname || endpoint.protocol !== 'https:')

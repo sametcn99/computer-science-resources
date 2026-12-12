@@ -21,6 +21,9 @@ flowchart LR
     Web -->|personal feeds| Delivery
     LocalApp["Private client"] -->|signed ciphertext via app| Relay["Vault sync"]
     LocalApp --> Targets
+    Runtime -->|read-only RSS events| Telegram["Telegram publisher"]
+    Telegram --> Outbox["Private SQLite queue and history"]
+    Telegram --> Channel["Official Telegram channel"]
     Runtime -->|read-only mount| Delivery
     Delivery --> State["Encrypted configuration and queue"]
     Delivery -->|signed jobs| Sender["Delivery and credential storage"]
@@ -44,6 +47,7 @@ flowchart LR
 | Catalog analytics | Count unique pages, domains, categories, pricing and ranking coverage from Git | [Report generator](../scripts/catalog-analytics.ts), [catalog report](catalog-analytics.md) |
 | Build | Construct the page map and search index, compile the catalog and produce the app, worker and webhook images | [Catalog compiler](../web/scripts/build-catalog.ts), [Dockerfile](../Dockerfile) |
 | Web application | HTML and JSON routes, search, RSS reads, recommendations, icons, agent discovery, A2A and MCP | [App Router](../web/app), [Next.js configuration](../web/next.config.ts) |
+| Telegram | Independent, optional channel publisher with a persistent cursor and URL deduplication | [Publisher](../telegram/main.ts), [operations](telegram.md) |
 | Worker | RSS discovery and refresh, preview and favicon enrichment, ranking data refresh, versioned catalog ordering, scheduling and publication | [Worker entry point](../worker/main.ts), [RSS loop](../worker/rss/loop.ts), [metadata loop](../worker/metadata/loop.ts) |
 | Webhooks | Connection management, private feeds, matching, delivery and retries | [API](../webhooks/main.ts), [Queue](../webhooks/store.ts) |
 | Persistent runtime storage | Feed data, two publication versions, runtime FTS5, enrichment and worker health | [Runtime schema](../worker/runtime.ts), [read connection](../shared/runtime/database.ts) |
@@ -97,7 +101,7 @@ flowchart TD
 
 - `web/.search/catalog.zst` stores a Bun-compatible structured serialization compressed with Zstandard. It preserves maps and shared rows. The compiler round-trips the snapshot and compares it with its inputs.
 - `web/.search/resources.sqlite` stores public card payloads, collection relationships, order and the FTS5 index. The catalog snapshot keeps long summaries available for detail and Markdown rendering. Resource cards and search response payloads use short descriptions.
-- `sites.input` is compiled directly from the editorial catalog and contains a compact inventory of URLs and names for the worker. RSS candidates also carry a topic and may include a verified `feedUrl`. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
+- `sites.input` is compiled directly from the editorial catalog and contains a compact inventory of URLs, names, slugs, descriptions and UTC `addedAt` timestamps for the worker. At startup the metadata loop mirrors the active catalog dates into the runtime SQLite table `resource_dates`, keyed by URL. RSS candidates also carry a topic and may include a verified `feedUrl`. The worker image bundles this inventory, its entry point and the native image dependencies it needs.
 - Production loads the generated catalog and opens its search database read-only. Development imports the editable source and builds the resource index in memory. A catalog change reaches production through the next build. Publisher requests occur later in the worker, so the catalog can build offline after dependencies are installed.
 
 The compiler fingerprints the data, dependency versions and catalog and index code. It reuses both artifacts when their input fingerprint matches. Docker builds them in a separate cached stage and copies the pair into the Next.js build. CI restores the same pair from its catalog cache. The worker publishes live rankings independently and the browser upgrades the editorial fallback after hydration.
@@ -124,7 +128,7 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/robots.txt` and `/sitemap.xml` | Crawler policy and canonical discovery. |
 | `/markdown/…`, `/llms.txt`, `/llms-full.txt`, `/.well-known/…`, `/openapi.json`, `/a2a` and `/mcp` | Alternate catalog formats and agent access. |
 
-The [collection route](../web/app/[[...path]]/page.tsx) sends one page of cards and lightweight navigation data to the browser. With JavaScript enabled, [Archive](../web/app/archive.tsx) provides search, sorting, price filtering, grid and list display and an optional virtualized list. Numbered links stay in the HTML after hydration. The first page of long collections also links to every tenth page. The page jump uses the same navigation as the numbered links so filtered results keep their query and sort order. [Navigation](../web/app/navigation.tsx) handles internal transitions and delayed loading placeholders. It records the visible resource before leaving a virtualized archive so back navigation can restore a content anchor.
+The [collection route](../web/app/[[...path]]/page.tsx) sends one page of cards and lightweight navigation data to the browser. With JavaScript enabled, [Archive](../web/app/archive.tsx) provides search, sorting, price filtering, grid and list display and an optional virtualized list. Numbered links stay in the HTML after hydration. The **Go to page** field uses the same navigation as the numbered links so filtered results keep their query and sort order. [Navigation](../web/app/navigation.tsx) handles internal transitions and delayed loading placeholders. It records the visible resource before leaving a virtualized archive so back navigation can restore a content anchor.
 
 Resources within an active virtual window trigger page requests as needed. The browser retains a small cache of fetched pages and mounts only the nearby rows plus any row needed for focus. For stacked results, the catalog returns consecutive source runs as start positions and lengths in the selected sort order. Row positions are independent of page-cache eviction. A pending page displays placeholders only for its missing slots. Pressing `End` jumps to the final rows and requests their pages. Editable controls keep native key handling. [Virtualized list](../web/app/virtual-results.tsx)
 
@@ -191,6 +195,10 @@ flowchart LR
     Heartbeat --> DB
     DB --> Web["Resource pages, RSS, icons, previews and status routes"]
 ```
+
+### Catalog announcements
+
+The [RSS worker](../worker/rss/announcements.ts) records the first inventory without sending announcements. It maintains a persistent URL history in SQLite independently of the active catalog and 30-day feed retention. Subsequent new entries become `kind: "resource"` posts linked to their CSBuddy detail pages. The worker combines these with external posts before indexing, sorting and publishing. History and RSS events commit in one transaction. The Telegram publisher and matching Connections consume the same events. The client calculates **NEW** from the editorial `addedAt` timestamp for 168 hours, including initial inventory entries.
 
 ### RSS discovery and refresh
 

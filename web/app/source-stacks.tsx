@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, Layers } from 'lucide-react'
 import { sourceHost } from '../../shared/source-runs'
+import { NewResource } from './new-resource'
 import { Mark } from './mark'
 import { usePreferences } from './store'
 import { pageSize, type Entry } from './shared'
@@ -146,7 +147,12 @@ function StackPreview<T extends { url: string }>({
             [.rss_.results[data-view=compact]_&>strong]:tracking-[-0.35px] [.rss_.results[data-view=compact]_&>span]:h-[1.4em]
             [.rss_.results[data-view=compact]_&>span]:text-[12px]"
         >
-          <strong>{title(row)}</strong>
+          <strong>
+            {title(row)}
+            {'addedAt' in row && typeof row.addedAt === 'string' && (
+              <NewResource addedAt={row.addedAt} />
+            )}
+          </strong>
           <span>{description(row)}</span>
         </span>
       </span>

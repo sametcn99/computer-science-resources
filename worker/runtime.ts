@@ -56,7 +56,21 @@ const runtimeV3 = `
   UPDATE sources SET discovery=1 WHERE feed IS NULL;
 `
 
-const migrations = [runtimeV1, runtimeV2, runtimeV3]
+const runtimeV4 = `
+  CREATE TABLE IF NOT EXISTS resource_dates(
+    url TEXT PRIMARY KEY, added_at INTEGER NOT NULL
+  ) WITHOUT ROWID;
+  CREATE INDEX IF NOT EXISTS by_added_at ON resource_dates(added_at DESC);
+`
+
+// Keep seen URLs even after removal or RSS expiry. The first snapshot establishes the cutoff.
+const runtimeV5 = `
+  CREATE TABLE IF NOT EXISTS resource_history(
+    url TEXT PRIMARY KEY, first_seen INTEGER NOT NULL, announced_at INTEGER
+  ) WITHOUT ROWID;
+`
+
+const migrations = [runtimeV1, runtimeV2, runtimeV3, runtimeV4, runtimeV5]
 
 function migrate(db: Database) {
   // Take the writer lock before reading the version, including on concurrent first boot.

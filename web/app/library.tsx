@@ -1,4 +1,5 @@
 'use client'
+import { NewResource } from './new-resource'
 import { Wordmark } from './wordmark'
 import { focusAfterRemoval } from './archive-position'
 import { UndoNotice, notify } from './notice'
@@ -289,6 +290,7 @@ export function Card({
             {r.name}
             <ChevronRight />
           </SiteLink>
+          {!related && <NewResource addedAt={r.addedAt} />}
         </Heading>
       </div>
       <button

@@ -5,7 +5,16 @@ import { registeredDomain } from '../shared/domains'
 import type { Entry } from '../shared/resources'
 
 function resource(url: string): Entry {
-  return { url, name: url, description: '', slug: url, price: 'free', category: '', topic: '' }
+  return {
+    url,
+    addedAt: '2026-05-16T21:47:34Z',
+    name: url,
+    description: '',
+    slug: url,
+    price: 'free',
+    category: '',
+    topic: ''
+  }
 }
 
 const urls = Array.from({ length: 40 }, (_, i) => resource('https://resource-' + i + '.invalid/'))

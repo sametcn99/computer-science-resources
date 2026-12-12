@@ -3,6 +3,7 @@ export const prices = ['free', 'freemium', 'paid'] as const
 export type Price = (typeof prices)[number]
 export type AccessCheck = { status: 'unconfirmed' | 'reviewed'; date: string }
 export type Entry = {
+  addedAt: string
   accessCheck?: AccessCheck
   name: string
   url: string
@@ -21,3 +22,17 @@ export function pagePath(base: string, page: number) {
 }
 
 export type Preview = { title: string; description?: string; site?: string } | null
+
+export function resourceTimestamp({ url, addedAt }: { url: string; addedAt: string }) {
+  const time = Date.parse(addedAt)
+  if (
+    !Number.isFinite(time) ||
+    time > Date.now() ||
+    new Date(time).toISOString().replace('.000Z', 'Z') !== addedAt ||
+    addedAt.length !== 20
+  )
+    throw Error(
+      `Invalid addedAt for ${url}. Expected a valid UTC timestamp no later than now, received ${addedAt}`
+    )
+  return time
+}

@@ -4,7 +4,8 @@ import type { Post, Source } from '../../shared/rss/posts'
 export function collectPosts(
   articleRows: CatalogSource[],
   links: Record<string, string | null>,
-  entries: Record<string, Omit<Post, 'source'>[]>
+  entries: Record<string, Omit<Post, 'source'>[]>,
+  announcements: Post[] = []
 ) {
   const sources = new Map<string, Source>()
   for (const { name, url, topic, feedUrl } of articleRows) {
@@ -30,5 +31,6 @@ export function collectPosts(
         unique.set(key, { ...item, source })
     }
   }
+  for (const post of announcements) unique.set(post.url, post)
   return [...unique.values()].sort((a, b) => (b.published ?? '').localeCompare(a.published ?? ''))
 }

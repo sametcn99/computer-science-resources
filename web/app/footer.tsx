@@ -1,10 +1,18 @@
+import { publicChannel } from '../../shared/telegram-channel'
 import { Wordmark } from './wordmark'
-import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake, Send } from 'lucide-react'
 import { all, sections } from './catalog'
 import { SiteLink } from './navigation'
 import { SponsorDirectory } from './sponsor/directory'
 import sponsorSnapshot from './sponsor/github-sponsors.json'
-import { brandSpritePath, githubSponsorsUrl, repo, siteLogoPath, sponsorPath } from './shared'
+import {
+  brandSpritePath,
+  githubSponsorsUrl,
+  origin,
+  repo,
+  siteLogoPath,
+  sponsorPath
+} from './shared'
 
 // Single-topic collections already have a link in the category list.
 const topics = sections
@@ -23,7 +31,18 @@ const community = [
   ['Accessibility', 'blob/main/ACCESSIBILITY.md']
 ]
 
+const project = [
+  ['About CSBuddy', '/about'],
+  ['Sponsor', sponsorPath],
+  ['Documentation', '/docs'],
+  ['API reference', '/api-reference'],
+  ['AI agent guide', '/agents'],
+  ['Markdown index', '/llms.txt'],
+  ['Sitemap', '/sitemap.xml']
+]
+
 export default function Footer() {
+  const telegram = publicChannel(origin)
   return (
     <footer
       className="[footer:where(&)_a:hover]:text-(--accent) [footer:where(&)_a:hover]:[text-decoration:underline]
@@ -66,32 +85,51 @@ export default function Footer() {
           <SponsorDirectory sponsors={sponsorSnapshot} />
         </section>
         <div
-          className="footer-grid grid grid-cols-[1.3fr_1.65fr_1.15fr_1fr] gap-[clamp(20px,3vw,54px)] p-[40px_0_34px]
-            max-1050:grid-cols-[1.6fr_1.2fr_1fr] max-730:grid-cols-[1fr_1fr] max-730:p-[28px_0]
-            max-730:gap-[20px_16px]"
+          className="footer-grid grid grid-cols-[1.35fr_2fr_1.15fr_0.9fr_1fr] gap-[clamp(16px,2vw,36px)] pt-9 pb-5
+            max-1200:grid-cols-[2fr_1.2fr_1fr_1.1fr] max-950:grid-cols-2 max-950:gap-6 max-730:pt-6 max-730:pb-3 max-730:gap-x-4"
         >
-          <div
-            className="footer-about [&_p]:max-w-[34ch] [&_p]:leading-[1.65] [&_p]:m-[12px_0] max-1050:col-span-full max-1050:flex
-              max-1050:items-center max-1050:gap-[22px] max-1050:flex-wrap max-1050:[&_p]:max-w-[45ch]
-              max-1050:[&_p]:flex-1 max-1050:[&_p]:m-0 max-730:block max-730:[&_p]:m-[10px_0_6px]"
-          >
-            <SiteLink href="/" className="footer-brand text-(--slate-12) gap-[8px] text-[21px]">
-              <img src={siteLogoPath} width="29" height="29" alt="" />
-              <Wordmark />
-            </SiteLink>
-            <p>
-              A community-maintained archive of computer science courses, coding exercises, labs and
-              research papers.
-            </p>
-            <SiteLink
-              className="footer-browse text-(--mint-11) font-[570] gap-[8px] max-1050:ml-auto max-730:m-0"
-              href="/resources"
-            >
-              Browse all {all.length} resources <ArrowRight aria-hidden="true" />
-            </SiteLink>
+          <div className="footer-about max-1200:col-span-full max-1200:grid max-1200:grid-cols-[1fr_auto] max-1200:gap-x-6 max-620:block">
+            <div>
+              <SiteLink href="/" className="footer-brand text-(--slate-12) gap-[8px] text-[21px]">
+                <img src={siteLogoPath} width="29" height="29" alt="" />
+                <Wordmark />
+              </SiteLink>
+              <p className="mt-3 mb-2 max-w-[34ch] leading-relaxed max-1200:max-w-[58ch]">
+                A community-maintained archive of computer science courses, coding exercises, labs
+                and research papers.
+              </p>
+              <SiteLink
+                className="footer-browse text-(--mint-11) font-[570] gap-[8px]"
+                href="/resources"
+              >
+                Browse all {all.length} resources <ArrowRight aria-hidden="true" />
+              </SiteLink>
+            </div>
+            <div className="mt-2 max-1200:mt-0 max-620:mt-2">
+              <div className="flex flex-wrap items-center gap-x-4">
+                <a href={repo} className="footer-github [&_svg]:size-[16px]">
+                  <svg aria-hidden="true">
+                    <use href={brandSpritePath + '#github'} />
+                  </svg>
+                  Source code
+                </a>
+                <a href={repo + '/blob/main/LICENSE'}>AGPL 3.0</a>
+              </div>
+              {telegram && (
+                <a
+                  href={'https://t.me/' + telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow CSBuddy on Telegram"
+                  className="text-(--mint-11) font-[570]"
+                >
+                  <Send aria-hidden="true" /> Telegram channel <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
           <nav
-            className="footer-categories [&_ul]:columns-2 [&_ul]:gap-x-[16px] max-730:col-span-full"
+            className="footer-categories [&_ul]:columns-2 [&_ul]:gap-x-[16px] max-950:col-span-full"
             aria-labelledby="footer-categories"
           >
             <h2 id="footer-categories">Categories</h2>
@@ -107,6 +145,9 @@ export default function Footer() {
             <nav aria-labelledby="footer-topics">
               <h2 id="footer-topics">Explore topics</h2>
               <ul>
+                <li>
+                  <SiteLink href="/rss">RSS Feed</SiteLink>
+                </li>
                 {topics.map((topic) => (
                   <li key={topic.path}>
                     <SiteLink href={topic.path}>{topic.name}</SiteLink>
@@ -115,7 +156,20 @@ export default function Footer() {
               </ul>
             </nav>
           )}
-          <nav aria-labelledby="footer-community">
+          <nav aria-labelledby="footer-project">
+            <h2 id="footer-project">Project</h2>
+            <ul>
+              {project.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav
+            aria-labelledby="footer-community"
+            className="max-950:col-span-full max-950:[&_ul]:columns-2 max-950:[&_ul]:gap-x-4"
+          >
             <h2 id="footer-community">Community</h2>
             <ul>
               {community.map(([label, path]) => (
@@ -128,29 +182,7 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-        </div>
-        <div className="footer-bottom flex items-center flex-wrap gap-[6px_24px] p-[16px_0] [border-top:1px_solid_var(--line)] max-730:gap-[2px_16px]">
-          <a href={repo} className="footer-github gap-[8px] [&_svg]:size-[17px]">
-            <svg aria-hidden="true">
-              <use href={brandSpritePath + '#github'} />
-            </svg>
-            Source code
-          </a>
-          <a href={repo + '/blob/main/LICENSE'}>AGPL 3.0</a>
-          <a href="/sitemap.xml">Sitemap</a>
-          <div className="flex items-center gap-x-[inherit]">
-            <a href="/about">
-              <span>
-                About <Wordmark />
-              </span>
-            </a>
-            <a href={sponsorPath}>Sponsor</a>
-          </div>
-          <a href="/docs">Documentation</a>
-          <a href="/agents">AI agent guide</a>
-          <a href="/api-reference">API reference</a>
-          <a href="/llms.txt">Markdown index</a>
-          <a className="footer-top gap-[8px] ml-auto" href="#top">
+          <a className="footer-top col-span-full justify-self-center" href="#top">
             Back to top <ArrowUp aria-hidden="true" />
           </a>
         </div>

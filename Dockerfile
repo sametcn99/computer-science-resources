@@ -26,6 +26,19 @@ ENV CSBUDDY_STORAGE=/storage WORKER_CATALOG=/app/sites.input WORKER_RANK_CATALOG
 USER bun
 CMD ["bun", "worker.js", "--watch"]
 
+FROM dependencies AS telegram-build
+COPY shared ./shared
+COPY telegram ./telegram
+RUN bun build telegram/main.ts telegram/check.ts --target=bun --outdir=dist --minify
+
+FROM oven/bun:1.4.5-slim AS telegram
+WORKDIR /app
+COPY --from=telegram-build /app/dist ./dist
+RUN mkdir /data && chown bun:bun /data
+ENV CSBUDDY_STORAGE=/storage TELEGRAM_STORAGE=/data
+USER bun
+CMD ["bun", "dist/main.js", "--container"]
+
 FROM catalog-inputs AS webhooks-build
 COPY worker/download.ts ./worker/download.ts
 COPY security ./security
@@ -54,6 +67,7 @@ COPY web ./web
 COPY docs ./docs
 COPY --from=compiled-catalog /app/web/.search ./web/.search
 ARG NEXT_PUBLIC_SITE_URL=https://csbuddy.dev
+ARG TELEGRAM_CHANNEL
 ARG UMAMI_SCRIPT_URL
 ARG UMAMI_WEBSITE_ID
 ARG CSBUDDY_BUILD_WORKERS=2

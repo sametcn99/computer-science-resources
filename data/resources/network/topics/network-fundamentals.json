@@ -8,6 +8,7 @@
     {
       "name": "Subnetting Practice",
       "url": "https://subnettingpractice.com/",
+      "addedAt": "2026-05-17T00:13:17Z",
       "description": "Free subnetting questions and practice tests for CCNA exam preparation.",
       "summary": "Subnetting Practice provides generated IPv4 and IPv6 problems, binary conversion drills, and networking reference tools. Solve an address range or subnet mask question, check the result, and repeat until the arithmetic becomes fluent. It is especially useful for CCNA and Network+ students preparing for subnetting questions under exam time limits.",
       "price": "free"
@@ -15,6 +16,7 @@
     {
       "name": "ProProfs Networking Quizs",
       "url": "https://www.proprofs.com/quiz-school/topic/networking",
+      "addedAt": "2026-05-17T00:16:03Z",
       "description": "Free networking quizzes covering various networking topics.",
       "summary": "ProProfs offers networking quizzes that test recall through short question sets. Learners can use a quiz to check understanding of basic networking terms and concepts, then revisit areas that need review. It works as a lightweight self assessment for students, though deeper study should pair quizzes with instruction and lab practice.",
       "price": "free"
@@ -22,6 +24,7 @@
     {
       "name": "Subnetting.net",
       "url": "https://www.subnetting.net/Subnetting.aspx?mode=practice",
+      "addedAt": "2026-05-17T00:13:17Z",
       "description": "Free subnetting practice questions and tutorials with multiple difficulty levels.",
       "summary": "Subnetting.net offers practice questions and answer explanations for subnetting and IP addressing. Work through problems at different levels, calculate network and host ranges, and compare results to strengthen accuracy. It suits networking students preparing for CCNA or similar exams who need repeated drills with CIDR and subnet masks.",
       "price": "free"
@@ -29,6 +32,7 @@
     {
       "name": "PacketTrainer",
       "url": "https://packet-trainer.com/en/index.html",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Free interactive Cisco IOS command exercises with simulated terminal and instant validation.",
       "summary": "PacketTrainer simulates Cisco IOS commands in an interactive terminal and organizes practice into CCNA oriented modules. Learners configure routers and switches, test commands, and track progress without physical hardware. It suits newcomers preparing for Cisco exams who need repeated CLI practice before working in a real network lab.",
       "price": "free"
@@ -36,6 +40,7 @@
     {
       "name": "NetworkAcademy.io",
       "url": "https://www.networkacademy.io/",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "CCNA practice tests and quizzes covering OSI model, IP addressing, routing, and switching fundamentals.",
       "summary": "NetworkAcademy.io uses illustrated tutorials, courses, and learning paths to teach traditional networking and network automation. Follow a visual explanation of a topic such as routing, then reinforce it with quizzes and structured lessons. It is useful for beginners and certification learners who need clear diagrams to understand how network components interact.",
       "price": "freemium"
@@ -43,6 +48,7 @@
     {
       "name": "Connected Dots Online",
       "url": "https://learncomputernetworking.com/",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Interactive browser-based network device simulators for subnetting, VLANs, routing, OSPF, and DHCP with hands-on labs.",
       "summary": "Connected Dots Online offers browser based networking modules, labs, and device simulators for CCNA topics such as VLANs, routing, OSPF, and DHCP. Learners configure virtual devices and observe how network behavior changes as they build and test topologies. It suits aspiring network engineers seeking guided, practical lab experience without setting up physical equipment.",
       "price": "freemium"
@@ -50,6 +56,7 @@
     {
       "name": "Open Networking Lab",
       "url": "https://onl.kmi.open.ac.uk/",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Free browser-based network simulator from the Open University for designing, configuring, and testing virtual networks.",
       "summary": "The Open University’s Open Networking Lab was a browser simulation for building a virtual network, configuring devices and testing connectivity. Its archived page explains the educational project and the role of practical experiments in networking courses. The original interactive lab may no longer run.",
       "price": "free"
@@ -57,6 +64,7 @@
     {
       "name": "OSI Model Simulator",
       "url": "https://osi-model-simulator.roboticela.com/",
+      "addedAt": "2026-05-17T00:29:53Z",
       "description": "Interactive OSI layer simulator showing step-by-step data encapsulation through all seven layers with real protocols.",
       "summary": "OSI Model Simulator animates how a message is encapsulated as it travels through the seven layers, letting learners choose protocols and media. Step through the flow to see where each header and function fits, then use the accompanying activities to reinforce the model. It is a visual introduction for networking students.",
       "price": "free"
@@ -64,6 +72,7 @@
     {
       "name": "Cloudflare Learning OSI Model",
       "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free illustrated guide explaining the 7 OSI model layers and how data flows through them.",
       "summary": "Cloudflare Learning’s OSI guide explains the seven layers and how they organize network communication. Use its overview to connect familiar activities, such as opening a website, to the responsibilities of application, transport, network, and lower layers. It is a concise foundation for students before moving into packet captures or protocol details.",
       "price": "free"
@@ -71,6 +80,7 @@
     {
       "name": "Cloudflare Learning Network Protocols",
       "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-protocol/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free article defining network protocols and mapping them to OSI model layers.",
       "summary": "Cloudflare Learning’s protocol article explains how rules let devices and applications exchange data and relates protocols to network layers. Examples help clarify why HTTP, TCP, and other protocols have different responsibilities. It suits beginners building networking fundamentals before studying architecture, troubleshooting, or security.",
       "price": "free"
@@ -78,6 +88,7 @@
     {
       "name": "SubnetIPv4.com",
       "url": "https://subnetipv4.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free interactive subnetting practice generator with random IP CIDR problems.",
       "summary": "SubnetIPv4 combines randomized subnetting exercises with lessons on networking topics such as NAT, routing, and access control. Solve CIDR problems and use automatic checking, then continue into broader material when ready. It serves certification candidates who need address calculation practice and a path into practical network fundamentals.",
       "price": "free"
@@ -85,6 +96,7 @@
     {
       "name": "Practical Networking",
       "url": "https://www.practicalnetworking.net/",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Cisco-award-winning blog with articles on subnetting OSPF NAT ACLs and TLS.",
       "summary": "Practical Networking explains subnetting, OSPF, NAT, ACLs, and TLS through written lessons, diagrams, and courses. A reader can follow a protocol series or look up a specific networking concept, then connect the explanation to configuration and troubleshooting. It suits students and practitioners who want practical clarity rather than abstract definitions alone.",
       "price": "freemium"
@@ -92,6 +104,7 @@
     {
       "name": "OmniSecu Basic Networking",
       "url": "https://www.omnisecu.com/basic-networking/index.php",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free structured lessons on network topologies devices cabling and Ethernet.",
       "summary": "OmniSecu’s basic networking lessons introduce topologies, devices, cabling, and Ethernet through a sequence of written tutorials. Begin with how network components connect, then move toward related topics such as TCP/IP and security. It is a useful text based starting point for beginners building networking vocabulary before attempting labs.",
       "price": "free"
@@ -99,6 +112,7 @@
     {
       "name": "OmniSecu TCP IP Tutorials",
       "url": "https://www.omnisecu.com/tcpip/index.php",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free 200+ lesson TCP IP course covering IP addressing subnetting and protocols.",
       "summary": "OmniSecu’s TCP/IP tutorials cover addressing, subnetting, protocols, and other Internet networking fundamentals in a broad written collection. Learners can follow the material as a course or consult a topic while studying for a networking exam. It suits readers who prefer detailed text references for foundational protocol concepts.",
       "price": "free"
@@ -106,6 +120,7 @@
     {
       "name": "Computer Networking GitHub",
       "url": "https://github.com/bregman-arie/computer-networking",
+      "addedAt": "2026-06-18T16:22:28Z",
       "description": "Free curated GitHub repo of networking videos articles books and exercises.",
       "summary": "This GitHub repository curates books, videos, articles, and exercises for learning computer networking independently. Use its categorized links to assemble a sequence from fundamentals to specialized subjects, selecting formats that fit your background. It is useful for self taught learners who want a broad starting library rather than one prescribed course.",
       "price": "free"
@@ -113,6 +128,7 @@
     {
       "name": "Subnetting.org",
       "url": "https://subnetting.org/",
+      "addedAt": "2026-12-09T22:52:18Z",
       "description": "Practice IPv4 subnet calculations with randomly generated questions and revealable answers.",
       "summary": "Given an IPv4 address and a prefix length, work out the range of valid host addresses before revealing the answer. Generate a new question to repeat the calculation on a different network. The short format suits learners who know CIDR notation and want more practice with subnet boundaries.",
       "price": "free"
@@ -120,6 +136,7 @@
     {
       "name": "Microsoft Learn – Fundamentals of Computer Networking",
       "url": "https://learn.microsoft.com/en-us/training/modules/network-fundamentals/",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Learn how network topologies, devices, protocols and addressing fit together.",
       "summary": "Trace the roles of network devices and compare the ways computers can be connected. Short units introduce standards, TCP/IP and DNS before a knowledge check. This module provides a starting point for learners moving into cloud administration or application development.",
       "price": "free"
@@ -127,6 +144,7 @@
     {
       "name": "NSRC – BGP for All",
       "url": "https://learn.nsrc.org/bgp",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Study routing policy, BGP attributes and the design of interconnected networks in a structured training series.",
       "summary": "Begin with how autonomous systems exchange routes, then examine how attributes influence which path a router selects. The training units extend those ideas to scaling, routing policy and Internet exchange points. The chapter structure lets network students focus on a particular routing decision.",
       "price": "free"
@@ -134,6 +152,7 @@
     {
       "name": "IPv6 Subnetting Practice",
       "url": "https://subnettingpractice.com/ipv6-subnetting-practice.html",
+      "addedAt": "2026-12-09T23:25:24Z",
       "description": "Check IPv6 address notation and practice identifying valid addresses with immediate explanations.",
       "summary": "Examine a set of candidate IPv6 addresses and identify which follows the rules for hexadecimal groups and compression. Submit an answer or reveal the reasoning behind each option. A new question lets you test the same rule against different addresses.",
       "price": "free"
@@ -141,6 +160,7 @@
     {
       "name": "Beej's Guide to Network Programming",
       "url": "https://beej.us/guide/bgnet/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Study C socket programming with examples of TCP, UDP, address resolution and client-server communication.",
       "summary": "Follow small C programs that open sockets, exchange messages and handle addresses. The guide explains conventions such as network byte order and provides contrasting connection-oriented and datagram examples for learners who already know basic C.",
       "price": "free"
@@ -148,6 +168,7 @@
     {
       "name": "Computer Networks – A Systems Approach",
       "url": "https://book.systemsapproach.org/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Study network design from direct links and routing to congestion control and application protocols.",
       "summary": "Read the open sixth edition by Larry Peterson and Bruce Davie and follow how layers cooperate to deliver a network application. Diagrams, code examples and exercises connect networking mechanisms with the design problems that motivated them.",
       "price": "free"
@@ -155,6 +176,7 @@
     {
       "name": "Loyola University Chicago – An Introduction to Computer Networks",
       "url": "https://intronetworks.cs.luc.edu/",
+      "addedAt": "2026-12-10T00:02:53Z",
       "description": "Learn LANs, IP, transport protocols and congestion through an open textbook with exercises.",
       "summary": "Peter Dordal traces communication from local links to Internet routing and reliable transport. The examples and exercises let learners work through addressing and TCP behavior while keeping the textbook available for independent study.",
       "price": "free"
@@ -162,6 +184,7 @@
     {
       "name": "zNetLaB IPv6 Mastery",
       "url": "https://znetlab.com/learn/courses/ipv6/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Learn IPv6 addressing and protocol behavior.",
       "summary": "Use zNetLaB IPv6 Mastery to learn IPv6 addressing and protocol behavior. Use the lesson sequence, practice questions and integrated labs to study notation, address selection and practical IPv6 configuration.",
       "price": "free"
@@ -169,6 +192,7 @@
     {
       "name": "RIPE NCC Academy",
       "url": "https://academy.ripe.net/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study IPv6, addressing and Internet routing.",
       "summary": "Use RIPE NCC Academy to study IPv6, addressing and Internet routing. Follow structured courses from an Internet registry to understand IPv6, BGP and routing security, with assessments to check your progress.",
       "price": "free"
@@ -176,6 +200,7 @@
     {
       "name": "Practical Networking VLAN Series",
       "url": "https://www.practicalnetworking.net/index/vlans-index/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study VLANs with illustrated lessons.",
       "summary": "Use Practical Networking VLAN Series to study VLANs with illustrated lessons. Follow the sequence from segmentation to access and trunk ports, using diagrams to trace Ethernet frames through a multi-switch network.",
       "price": "free"
@@ -183,6 +208,7 @@
     {
       "name": "Interactive Network Textbook",
       "url": "https://www.computer-networking.info/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study computer networking principles and protocols.",
       "summary": "Use Interactive Network Textbook to study computer networking principles and protocols. Work through a written textbook and its exercises to connect application protocols with transport, network and link-layer behavior.",
       "price": "free"
@@ -190,6 +216,7 @@
     {
       "name": "HPE Networking Learning Portal",
       "url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Self-paced practice in routing, switching and network operations.",
       "summary": "The HPE Networking Learning Portal guides learners through structured networking curricula. Use the introductory material to study device roles and protocol behavior and locate relevant certification practice.",
       "price": "free"
@@ -197,6 +224,7 @@
     {
       "name": "NetSandbox Subnetting Labs",
       "url": "https://netsandbox.io/labs/subnetting",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Practice IP subnetting and variable-length subnet masks.",
       "summary": "Use NetSandbox Subnetting Labs to practice IP subnetting and variable-length subnet masks. Work through addressing and VLSM prompts and use the browser lab to check whether your ranges and prefixes fit the given network.",
       "price": "free"
@@ -204,6 +232,7 @@
     {
       "name": "IPChalk Exercises",
       "url": "https://www.ipchalk.com/exercises/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Work through IPv4 and subnet calculations.",
       "summary": "Use IPChalk Exercises to work through IPv4 and subnet calculations. Try each problem by hand, then compare your network and broadcast addresses with the expected values.",
       "price": "free"
@@ -211,6 +240,7 @@
     {
       "name": "Greywell Networking Quiz",
       "url": "https://www.greywellcyber.com/tools/network-quiz/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Review networking and subnetting concepts for foundational exams.",
       "summary": "Use Greywell Networking Quiz to review networking and subnetting concepts for foundational exams. Answer questions about addressing and protocols, then revisit the specific topics where you made a mistake.",
       "price": "free"
@@ -218,6 +248,7 @@
     {
       "name": "Network Engineering Toolkit Exercises",
       "url": "https://github.com/banulakannangara/NE-Toolkit",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study practical networking fundamentals with subnetting and CIDR practice.",
       "summary": "Network Engineering Toolkit Exercises provides learning material on subnetting and CIDR practice. Work through an example by hand or in the simulation and compare with the supplied addressing or connectivity checks.",
       "price": "free"
@@ -225,6 +256,7 @@
     {
       "name": "NetPractice Networking Fundamentals",
       "url": "https://github.com/DeRuina/NetPractice",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study practical networking fundamentals with routing, addresses and subnetting exercises.",
       "summary": "NetPractice Networking Fundamentals provides learning material on routing, addresses and subnetting exercises. Work through an example by hand or in the simulation and compare with the supplied addressing or connectivity checks.",
       "price": "free"
@@ -232,6 +264,7 @@
     {
       "name": "Virtual Lab Networking Simulators",
       "url": "https://github.com/devkansara/Virtual-Lab-Networking-Simulators",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Study practical networking fundamentals with IPv4 subnetting and error detection simulations.",
       "summary": "Virtual Lab Networking Simulators provides learning material on IPv4 subnetting and error detection simulations. Work through an example by hand or in the simulation and compare with the supplied addressing or connectivity checks.",
       "price": "free"
@@ -239,6 +272,7 @@
     {
       "name": "Saylor University – CS402: Computer Communications and Networks",
       "url": "https://learn.saylor.org/course/view.php?id=790",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Self-paced course on Computer Communications and Networks with open learning materials.",
       "summary": "Saylor University – CS402: Computer Communications and Networks offers units and practice for independent study of Computer Communications and Networks. Work through the unit readings and use the assessments to check your understanding before progressing.",
       "price": "free"
@@ -246,6 +280,7 @@
     {
       "name": "NetworkAcademy CCNA – Network Fundamentals",
       "url": "https://www.networkacademy.io/ccna/network-fundamentals",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Learn CCNA fundamentals through lessons on Network Fundamentals.",
       "summary": "NetworkAcademy CCNA – Network Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
       "price": "free"
@@ -253,6 +288,7 @@
     {
       "name": "NetworkAcademy CCNA – IPv6 Fundamentals",
       "url": "https://www.networkacademy.io/ccna/ipv6",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Learn CCNA fundamentals through lessons on IPv6 Fundamentals.",
       "summary": "NetworkAcademy CCNA – IPv6 Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
       "price": "free"
@@ -260,6 +296,7 @@
     {
       "name": "NetworkAcademy CCNA – Wireless Fundamentals",
       "url": "https://www.networkacademy.io/ccna/wireless",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Learn CCNA fundamentals through lessons on Wireless Fundamentals.",
       "summary": "NetworkAcademy CCNA – Wireless Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
       "price": "free"
@@ -267,6 +304,7 @@
     {
       "name": "NetworkAcademy CCNA – Network Security",
       "url": "https://www.networkacademy.io/ccna/network-security",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Learn CCNA fundamentals through lessons on Network Security.",
       "summary": "NetworkAcademy CCNA – Network Security contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
       "price": "free"
@@ -274,6 +312,7 @@
     {
       "name": "NetworkAcademy CCNA – Network Services",
       "url": "https://www.networkacademy.io/ccna/network-services",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Learn CCNA fundamentals through lessons on Network Services.",
       "summary": "NetworkAcademy CCNA – Network Services contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
       "price": "free"
@@ -281,6 +320,7 @@
     {
       "name": "An Introduction to Computer Networks – Ethernet Frames and Collision Domains Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/ethernet1.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on ethernet frames and collision domains.",
       "summary": "An Introduction to Computer Networks – Ethernet Frames and Collision Domains Exercises collects problem sets from the open networking textbook. Work through the questions to examine how shared Ethernet carries frames and how link-level constraints affect efficiency. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -288,6 +328,7 @@
     {
       "name": "An Introduction to Computer Networks – Advanced Ethernet Switching Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/ethernet2.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on advanced ethernet switching.",
       "summary": "An Introduction to Computer Networks – Advanced Ethernet Switching Exercises collects problem sets from the open networking textbook. Work through the questions to predict forwarding decisions and reason about bridged topologies. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -295,6 +336,7 @@
     {
       "name": "An Introduction to Computer Networks – Wireless Links Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/wireless.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on wireless links.",
       "summary": "An Introduction to Computer Networks – Wireless Links Exercises collects problem sets from the open networking textbook. Work through the questions to compare interference, access to the shared medium and how wireless stations coordinate. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -302,6 +344,7 @@
     {
       "name": "An Introduction to Computer Networks – Packets and Forwarding Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/packets.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on packets and forwarding.",
       "summary": "An Introduction to Computer Networks – Packets and Forwarding Exercises collects problem sets from the open networking textbook. Work through the questions to calculate or trace how packets move through a topology. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -309,6 +352,7 @@
     {
       "name": "An Introduction to Computer Networks – Reliable Transport and Sliding Windows Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/slidingwindows.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on reliable transport and sliding windows.",
       "summary": "An Introduction to Computer Networks – Reliable Transport and Sliding Windows Exercises collects problem sets from the open networking textbook. Work through the questions to trace acknowledgments, timers and window changes across a connection. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -316,6 +360,7 @@
     {
       "name": "An Introduction to Computer Networks – IPv4 Addressing Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/ipv4.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on ipv4 addressing.",
       "summary": "An Introduction to Computer Networks – IPv4 Addressing Exercises collects problem sets from the open networking textbook. Work through the questions to practice addressing and reasoning about IP packets and their routes. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -323,6 +368,7 @@
     {
       "name": "An Introduction to Computer Networks – Routing and Forwarding Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/routing.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on routing and forwarding.",
       "summary": "An Introduction to Computer Networks – Routing and Forwarding Exercises collects problem sets from the open networking textbook. Work through the questions to compare routes and trace how forwarding decisions follow network topology. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -330,6 +376,7 @@
     {
       "name": "An Introduction to Computer Networks – TCP Connection Behavior Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/tcpA.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on tcp connection behavior.",
       "summary": "An Introduction to Computer Networks – TCP Connection Behavior Exercises collects problem sets from the open networking textbook. Work through the questions to trace state changes and interpret what happens around a network connection. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -337,6 +384,7 @@
     {
       "name": "An Introduction to Computer Networks – TCP Reliability and Transfer Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/tcpB.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on tcp reliability and transfer.",
       "summary": "An Introduction to Computer Networks – TCP Reliability and Transfer Exercises collects problem sets from the open networking textbook. Work through the questions to compare sequence and acknowledgment behavior with the chapter’s protocol examples. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -344,6 +392,7 @@
     {
       "name": "An Introduction to Computer Networks – Border Gateway Protocol Exercises",
       "url": "https://intronetworks.cs.luc.edu/current/html/bgp.html#exercises",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written network exercises on border gateway protocol.",
       "summary": "An Introduction to Computer Networks – Border Gateway Protocol Exercises collects problem sets from the open networking textbook. Work through the questions to trace how routers exchange routes and compare the consequences of routing policy. The surrounding chapter gives explanations and diagrams you can consult as you work.",
       "price": "free"
@@ -351,6 +400,7 @@
     {
       "name": "An Introduction to Computer Networks – 2 Ethernet Basics",
       "url": "https://intronetworks.cs.luc.edu/current/html/ethernet1.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 2 Ethernet Basics with written explanations and worked examples.",
       "summary": "Study 2 Ethernet Basics with written explanations and worked examples. Sections include 2.1 10-Mbps Classic Ethernet ¶, 2.1.1 Ethernet Packet Format ¶, 2.1.2 Ethernet Multicast ¶.",
       "price": "free"
@@ -358,6 +408,7 @@
     {
       "name": "An Introduction to Computer Networks – 3 Advanced Ethernet",
       "url": "https://intronetworks.cs.luc.edu/current/html/ethernet2.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 3 Advanced Ethernet with written explanations and worked examples.",
       "summary": "Study 3 Advanced Ethernet with written explanations and worked examples. Sections include 3.1.1 Spanning Tree Example 1: Switches Only ¶, 3.1.2 Spanning Tree Example 2: Switches and Segments ¶, 3.2 Virtual LAN (VLAN) ¶.",
       "price": "free"
@@ -365,6 +416,7 @@
     {
       "name": "An Introduction to Computer Networks – 4 Wireless LANs",
       "url": "https://intronetworks.cs.luc.edu/current/html/wireless.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 4 Wireless LANs with written explanations and worked examples.",
       "summary": "Study 4 Wireless LANs with written explanations and worked examples. Sections include 4.1.3 Hidden Nodes ¶, 4.2.1.4 Hidden-Node Problem ¶, 4.2.4.1 Joining a Network ¶.",
       "price": "free"
@@ -372,6 +424,7 @@
     {
       "name": "An Introduction to Computer Networks – 10 IPv4 Companion Protocols",
       "url": "https://intronetworks.cs.luc.edu/current/html/ipv4companions.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 10 IPv4 Companion Protocols with written explanations and worked examples.",
       "summary": "Study 10 IPv4 Companion Protocols with written explanations and worked examples. Sections include 10.1.1 DNS Resolvers ¶, 10.1.3 Other DNS Records ¶, 10.1.4 DNS Cache Poisoning ¶.",
       "price": "free"
@@ -379,6 +432,7 @@
     {
       "name": "An Introduction to Computer Networks – 12 IPv6 Additional Features",
       "url": "https://intronetworks.cs.luc.edu/current/html/ipv6b.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 12 IPv6 Additional Features with written explanations and worked examples.",
       "summary": "Study 12 IPv6 Additional Features with written explanations and worked examples. Sections include 12.2.1 Node Information Messages ¶, 12.3 IPv6 Subnets ¶, 12.4 Using IPv6 and IPv4 Together ¶.",
       "price": "free"
@@ -386,6 +440,7 @@
     {
       "name": "An Introduction to Computer Networks – 13 Routing-Update Algorithms",
       "url": "https://intronetworks.cs.luc.edu/current/html/routing.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 13 Routing-Update Algorithms with written explanations and worked examples.",
       "summary": "Study 13 Routing-Update Algorithms with written explanations and worked examples. Sections include 13.1 Distance-Vector Routing-Update Algorithm ¶, 13.5 Link-State Routing-Update Algorithm ¶, 13.6 Routing on Other Attributes ¶.",
       "price": "free"
@@ -393,6 +448,7 @@
     {
       "name": "An Introduction to Computer Networks – 14 Large-Scale IP Routing",
       "url": "https://intronetworks.cs.luc.edu/current/html/bigrouting.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 14 Large-Scale IP Routing with written explanations and worked examples.",
       "summary": "Study 14 Large-Scale IP Routing with written explanations and worked examples. Sections include 14.1 Classless Internet Domain Routing: CIDR ¶, 14.2 Hierarchical Routing ¶, 14.3 Legacy Routing ¶.",
       "price": "free"
@@ -400,6 +456,7 @@
     {
       "name": "An Introduction to Computer Networks – 15 Border Gateway Protocol (BGP)",
       "url": "https://intronetworks.cs.luc.edu/current/html/bgp.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 15 Border Gateway Protocol (BGP) with written explanations and worked examples.",
       "summary": "Study 15 Border Gateway Protocol (BGP) with written explanations and worked examples. Sections include 15.3 Transit Traffic ¶, 15.4 BGP Filtering and Routing Policies ¶, 15.5 BGP Table Size ¶.",
       "price": "free"
@@ -407,6 +464,7 @@
     {
       "name": "An Introduction to Computer Networks – 16 UDP Transport",
       "url": "https://intronetworks.cs.luc.edu/current/html/udp.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 16 UDP Transport with written explanations and worked examples.",
       "summary": "Study 16 UDP Transport with written explanations and worked examples. Sections include 16.1 User Datagram Protocol – UDP ¶, 16.1.3 UDP Simplex-Talk ¶, 16.1.3.2 UDP and IP addresses ¶.",
       "price": "free"
@@ -414,6 +472,7 @@
     {
       "name": "An Introduction to Computer Networks – 17 TCP Transport Basics",
       "url": "https://intronetworks.cs.luc.edu/current/html/tcpA.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 17 TCP Transport Basics with written explanations and worked examples.",
       "summary": "Study 17 TCP Transport Basics with written explanations and worked examples. Sections include 17.2 TCP Header ¶, 17.3 TCP Connection Establishment ¶, 17.4 TCP and WireShark ¶.",
       "price": "free"
@@ -421,6 +480,7 @@
     {
       "name": "An Introduction to Computer Networks – 18 TCP Issues and Alternatives",
       "url": "https://intronetworks.cs.luc.edu/current/html/tcpB.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 18 TCP Issues and Alternatives with written explanations and worked examples.",
       "summary": "Study 18 TCP Issues and Alternatives with written explanations and worked examples. Sections include 18.1 TCP Old Duplicates ¶, 18.4 Anomalous TCP scenarios ¶, 18.5 TCP Faster Opening ¶.",
       "price": "free"
@@ -428,6 +488,7 @@
     {
       "name": "An Introduction to Computer Networks – 19 TCP Reno and Congestion Management",
       "url": "https://intronetworks.cs.luc.edu/current/html/reno.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 19 TCP Reno and Congestion Management with written explanations and worked examples.",
       "summary": "Study 19 TCP Reno and Congestion Management with written explanations and worked examples. Sections include 19.1 Basics of TCP Congestion Management ¶, 19.2.1 TCP Reno Per-ACK Responses ¶, 19.2.4 Summary of TCP so far ¶.",
       "price": "free"
@@ -435,6 +496,7 @@
     {
       "name": "An Introduction to Computer Networks – 20 Dynamics of TCP",
       "url": "https://intronetworks.cs.luc.edu/current/html/dynamicsA.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 20 Dynamics of TCP with written explanations and worked examples.",
       "summary": "Study 20 Dynamics of TCP with written explanations and worked examples. Sections include 20.2.4 Example 4: cross traffic and RTT variation ¶, 20.2.6 Packet Pairs ¶, 20.3 TCP Reno Fairness with Synchronized Losses ¶.",
       "price": "free"
@@ -442,6 +504,7 @@
     {
       "name": "An Introduction to Computer Networks – 21 Further Dynamics of TCP",
       "url": "https://intronetworks.cs.luc.edu/current/html/dynamicsB.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 21 Further Dynamics of TCP with written explanations and worked examples.",
       "summary": "Study 21 Further Dynamics of TCP with written explanations and worked examples. Sections include 21.2 TCP Reno loss rate versus cwnd ¶, 21.2.2 Unsynchronized TCP Losses ¶, 21.3 TCP Friendliness ¶.",
       "price": "free"
@@ -449,6 +512,7 @@
     {
       "name": "An Introduction to Computer Networks – 22 Newer TCP Implementations",
       "url": "https://intronetworks.cs.luc.edu/current/html/newtcps.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 22 Newer TCP Implementations with written explanations and worked examples.",
       "summary": "Study 22 Newer TCP Implementations with written explanations and worked examples. Sections include 22.1 Choosing a TCP on Linux ¶, 22.5 Highspeed TCP ¶, 22.6 TCP Vegas ¶.",
       "price": "free"
@@ -456,6 +520,7 @@
     {
       "name": "An Introduction to Computer Networks – 26 Network Management and SNMP",
       "url": "https://intronetworks.cs.luc.edu/current/html/netmgmt1.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 26 Network Management and SNMP with written explanations and worked examples.",
       "summary": "Study 26 Network Management and SNMP with written explanations and worked examples. Sections include 26.1 Network Architecture ¶, 26.10.5 The tcp Group ¶, 26.10.6 The udp Group ¶.",
       "price": "free"
@@ -463,6 +528,7 @@
     {
       "name": "An Introduction to Computer Networks – 31 Network Simulations: ns-2",
       "url": "https://intronetworks.cs.luc.edu/current/html/ns2.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 31 Network Simulations: ns-2 with written explanations and worked examples.",
       "summary": "Study 31 Network Simulations: ns-2 with written explanations and worked examples. Sections include 31.2 A Single TCP Sender ¶, 31.3 Two TCP Senders Competing ¶, 31.3.7 Phase Effects and telnet traffic ¶.",
       "price": "free"
@@ -470,6 +536,7 @@
     {
       "name": "An Introduction to Computer Networks – 32 The ns-3 Network Simulator",
       "url": "https://intronetworks.cs.luc.edu/current/html/ns3.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 32 The ns-3 Network Simulator with written explanations and worked examples.",
       "summary": "Study 32 The ns-3 Network Simulator with written explanations and worked examples. Sections include 32.2 A Single TCP Sender ¶, 32.3 Wireless ¶.",
       "price": "free"
@@ -477,6 +544,7 @@
     {
       "name": "An Introduction to Networking – Introduction to Networking",
       "url": "https://brendanpshea.github.io/intro_network_notes/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Introduction to Networking with written explanations and worked examples.",
       "summary": "Study Introduction to Networking with written explanations and worked examples. Sections include Networking Basics & Topologies, Physical Layer & Cabling, Switches & Network Interfaces.",
       "price": "free"
@@ -484,6 +552,7 @@
     {
       "name": "Computer Networks: A Systems Approach – End-to-End Protocols ",
       "url": "https://book.systemsapproach.org/e2e.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study End-to-End Protocols  with written explanations and worked examples.",
       "summary": "Study End-to-End Protocols  with written explanations and worked examples. Follow the examples in order and use the included material to check your understanding of the topic.",
       "price": "free"
@@ -491,6 +560,7 @@
     {
       "name": "Computer Networks: A Systems Approach – Congestion Control ",
       "url": "https://book.systemsapproach.org/congestion.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Congestion Control  with written explanations and worked examples.",
       "summary": "Study Congestion Control  with written explanations and worked examples. Follow the examples in order and use the included material to check your understanding of the topic.",
       "price": "free"
@@ -498,6 +568,7 @@
     {
       "name": "Computer Networks: A Systems Approach – Network Security ",
       "url": "https://book.systemsapproach.org/security.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Network Security  with written explanations and worked examples.",
       "summary": "Study Network Security  with written explanations and worked examples. Follow the examples in order and use the included material to check your understanding of the topic.",
       "price": "free"
@@ -505,6 +576,7 @@
     {
       "name": "Computer Networks: A Systems Approach – Problem: Connecting to a Network ",
       "url": "https://book.systemsapproach.org/direct/problem.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Problem: Connecting to a Network  with written explanations and worked examples.",
       "summary": "Study Problem: Connecting to a Network  with written explanations and worked examples. Follow the examples in order and use the included material to check your understanding of the topic.",
       "price": "free"
@@ -512,6 +584,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 7 Wireless Networks ",
       "url": "https://book.systemsapproach.org/direct/wireless.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 7 Wireless Networks  with written explanations and worked examples.",
       "summary": "Study 7 Wireless Networks  with written explanations and worked examples. Sections include Security of Wireless Links .",
       "price": "free"
@@ -519,6 +592,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 1 Switching Basics ",
       "url": "https://book.systemsapproach.org/internetworking/switching.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 1 Switching Basics  with written explanations and worked examples.",
       "summary": "Study 1 Switching Basics  with written explanations and worked examples. Sections include 3.1.2 Virtual Circuit Switching , 3.1.3 Source Routing .",
       "price": "free"
@@ -526,6 +600,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 2 Switched Ethernet ",
       "url": "https://book.systemsapproach.org/internetworking/ethernet.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 2 Switched Ethernet  with written explanations and worked examples.",
       "summary": "Study 2 Switched Ethernet  with written explanations and worked examples. Sections include 3.2.4 Broadcast and Multicast .",
       "price": "free"
@@ -533,6 +608,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 4 Routing ",
       "url": "https://book.systemsapproach.org/internetworking/routing.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 4 Routing  with written explanations and worked examples.",
       "summary": "Study 4 Routing  with written explanations and worked examples. Sections include 3.4.1 Network as a Graph , Routing Information Protocol (RIP) , 3.4.3 Link State (OSPF) .",
       "price": "free"
@@ -540,6 +616,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 3 Multicast ",
       "url": "https://book.systemsapproach.org/scaling/multicast.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 3 Multicast  with written explanations and worked examples.",
       "summary": "Study 3 Multicast  with written explanations and worked examples. Sections include 4.3.1 Multicast Addresses , 4.3.2 Multicast Routing (DVMRP, PIM, MSDP) , Interdomain Multicast (MSDP) .",
       "price": "free"
@@ -547,6 +624,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 4 Multiprotocol Label Switching ",
       "url": "https://book.systemsapproach.org/scaling/mpls.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 4 Multiprotocol Label Switching  with written explanations and worked examples.",
       "summary": "Study 4 Multiprotocol Label Switching  with written explanations and worked examples. Sections include 4.4.1 Destination-Based Forwarding , 4.4.2 Explicit Routing .",
       "price": "free"
@@ -554,6 +632,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 5 Routing Among Mobile Devices ",
       "url": "https://book.systemsapproach.org/scaling/mobile-ip.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 5 Routing Among Mobile Devices  with written explanations and worked examples.",
       "summary": "Study 5 Routing Among Mobile Devices  with written explanations and worked examples. Sections include 4.5.1 Challenges for Mobile Networking , 4.5.2 Routing to Mobile Hosts (Mobile IP) , Mobility in IPv6 .",
       "price": "free"
@@ -561,6 +640,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 1 Simple Demultiplexor (UDP) ",
       "url": "https://book.systemsapproach.org/e2e/udp.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 1 Simple Demultiplexor (UDP)  with written explanations and worked examples.",
       "summary": "Study 1 Simple Demultiplexor (UDP)  with written explanations and worked examples. Follow the examples in order and use the included material to check your understanding of the topic.",
       "price": "free"
@@ -568,6 +648,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 2 Reliable Byte Stream (TCP) ",
       "url": "https://book.systemsapproach.org/e2e/tcp.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 2 Reliable Byte Stream (TCP)  with written explanations and worked examples.",
       "summary": "Study 2 Reliable Byte Stream (TCP)  with written explanations and worked examples. Sections include 5.2.8 TCP Extensions .",
       "price": "free"
@@ -575,6 +656,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 4 Transport for Real-Time (RTP) ",
       "url": "https://book.systemsapproach.org/e2e/rtp.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 4 Transport for Real-Time (RTP)  with written explanations and worked examples.",
       "summary": "Study 4 Transport for Real-Time (RTP)  with written explanations and worked examples. Sections include 5.4.3 Control Protocol .",
       "price": "free"
@@ -582,6 +664,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 3 TCP Congestion Control ",
       "url": "https://book.systemsapproach.org/congestion/tcpcc.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 3 TCP Congestion Control  with written explanations and worked examples.",
       "summary": "Study 3 TCP Congestion Control  with written explanations and worked examples. Sections include 6.3.4 TCP CUBIC .",
       "price": "free"
@@ -589,6 +672,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 4 Advanced Congestion Control ",
       "url": "https://book.systemsapproach.org/congestion/avoidance.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 4 Advanced Congestion Control  with written explanations and worked examples.",
       "summary": "Study 4 Advanced Congestion Control  with written explanations and worked examples. Sections include Explicit Congestion Notification .",
       "price": "free"
@@ -596,6 +680,7 @@
     {
       "name": "Computer Networks: A Systems Approach – Perspective: Software-Defined Traffic Engineering ",
       "url": "https://book.systemsapproach.org/congestion/trend.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Perspective: Software-Defined Traffic Engineering  with written explanations and worked examples.",
       "summary": "Study Perspective: Software-Defined Traffic Engineering  with written explanations and worked examples. Follow the examples in order and use the included material to check your understanding of the topic.",
       "price": "free"
@@ -603,6 +688,7 @@
     {
       "name": "Computer Networks: A Systems Approach – 4 Authentication Protocols ",
       "url": "https://book.systemsapproach.org/security/authentication.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study 4 Authentication Protocols  with written explanations and worked examples.",
       "summary": "Study 4 Authentication Protocols  with written explanations and worked examples. Sections include 8.4.2 Public-Key Authentication Protocols , 8.4.3 Secret-Key Authentication Protocols .",
       "price": "free"
@@ -610,6 +696,7 @@
     {
       "name": "Computer Networks: A Systems Approach – Problem: Applications Need Their Own Protocols ",
       "url": "https://book.systemsapproach.org/applications/problem.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Problem: Applications Need Their Own Protocols  with written explanations and worked examples.",
       "summary": "Study Problem: Applications Need Their Own Protocols  with written explanations and worked examples. Follow the examples in order and use the included material to check your understanding of the topic.",
       "price": "free"
@@ -617,6 +704,7 @@
     {
       "name": "Practical Networking – Networking Fundamentals: How data moves through the Internet",
       "url": "https://www.practicalnetworking.net/index/networking-fundamentals-how-data-moves-through-the-internet/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Networking Fundamentals: How data moves through the Internet with written explanations and worked examples.",
       "summary": "Study Networking Fundamentals: How data moves through the Internet with written explanations and worked examples. Sections include Networking Fundamentals – Course Outline.",
       "price": "free"
@@ -624,6 +712,7 @@
     {
       "name": "Practical Networking – networking",
       "url": "https://www.practicalnetworking.net/tag/networking/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study networking with written explanations and worked examples.",
       "summary": "Study networking with written explanations and worked examples. Sections include Networking Fundamentals: How data moves through the Internet.",
       "price": "free"
@@ -631,6 +720,7 @@
     {
       "name": "Practical Networking – Packet Tracer labs",
       "url": "https://www.practicalnetworking.net/stand-alone/packet-tracer-labs/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Study Packet Tracer labs with written explanations and worked examples.",
       "summary": "Study Packet Tracer labs with written explanations and worked examples. Sections include Let’s do Packet Tracer Labs together, Packet Tracer – Challenges.",
       "price": "free"
@@ -638,6 +728,7 @@
     {
       "name": "AP Networking Exam Prep – AP Networking Units and Topics: How All 22 Topics Build One Networking Skill System",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-units.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Four Units.",
       "summary": "AP Networking Exam Prep – AP Networking Units and Topics: How All 22 Topics Build One Networking Skill System focuses on IP addressing and related network fundamentals. Use the section on the 22 topics form a progression in network scale—not 22 isolated chapters as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -645,6 +736,7 @@
     {
       "name": "AP Networking Exam Prep – AP Networking Study Guide: Build the Network in Your Head Before You Troubleshoot It",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-study-guide.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Study Guide.",
       "summary": "AP Networking Exam Prep – AP Networking Study Guide: Build the Network in Your Head Before You Troubleshoot It focuses on IP addressing and related network fundamentals. Use the section on treat a route table as a forwarding decision, not a list of networks as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -652,6 +744,7 @@
     {
       "name": "AP Networking Exam Prep – Practice Tests by Topic",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-practice-tests-by-topic.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Practice Tests by Topic.",
       "summary": "AP Networking Exam Prep – Practice Tests by Topic focuses on IP addressing and related network fundamentals. Use the section on network components and media as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -659,6 +752,7 @@
     {
       "name": "AP Networking Exam Prep – Practice Questions",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-practice-questions.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Practice Questions.",
       "summary": "AP Networking Exam Prep – Practice Questions focuses on IP addressing and related network fundamentals. Use the section on interactive AP Networking scenario questions as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -666,6 +760,7 @@
     {
       "name": "AP Networking Exam Prep – Full Practice Exams",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-full-practice-exams.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Full Practice Exams.",
       "summary": "AP Networking Exam Prep – Full Practice Exams focuses on IP addressing and related network fundamentals. Use the section on shared-network and SOHO failures as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -673,6 +768,7 @@
     {
       "name": "AP Networking Exam Prep – Simulators",
       "url": "https://www.apnetworkingexamprep.com/network-troubleshooting-simulator.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Simulators.",
       "summary": "AP Networking Exam Prep – Simulators focuses on IP addressing and related network fundamentals. Use the section on what makes one troubleshooting choice better than another? as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -680,6 +776,7 @@
     {
       "name": "AP Networking Exam Prep – Troubleshooting",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-troubleshooting-guide.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Troubleshooting.",
       "summary": "AP Networking Exam Prep – Troubleshooting focuses on IP addressing and related network fundamentals. Use the section on troubleshooting is controlled uncertainty reduction as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -687,6 +784,7 @@
     {
       "name": "AP Networking Exam Prep – network CLI tools",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-4-3-network-cli-tools.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. network CLI tools.",
       "summary": "AP Networking Exam Prep – network CLI tools focuses on IP addressing and related network fundamentals. Use the section on match the command family to the dependency you are testing as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -694,6 +792,7 @@
     {
       "name": "AP Networking Exam Prep – firewalls and filtering",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-3-5-firewalls-filtering.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. firewalls and filtering.",
       "summary": "AP Networking Exam Prep – firewalls and filtering focuses on IP addressing and related network fundamentals. Use the section on a five-minute warm-up for AP Networking Topic 3.5: Firewalls and Filtering as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -701,6 +800,7 @@
     {
       "name": "AP Networking Exam Prep – AP Networking cheat sheet",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-cheat-sheet.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. AP Networking cheat sheet.",
       "summary": "AP Networking Exam Prep – AP Networking cheat sheet focuses on IP addressing and related network fundamentals. Use the section on routing is destination-prefix matching plus a usable forwarding next step as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -708,6 +808,7 @@
     {
       "name": "AP Networking Exam Prep – AP Networking bell-ringers",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-bell-ringers.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. AP Networking bell-ringers.",
       "summary": "AP Networking Exam Prep – AP Networking bell-ringers focuses on IP addressing and related network fundamentals. Use the section on a five-minute warm-up for AP Networking Bell Ringers as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -715,6 +816,7 @@
     {
       "name": "AP Networking Exam Prep – AP Networking Artifact Analysis: Turn Network Evidence Into Defensible Conclusions",
       "url": "https://www.apnetworkingexamprep.com/ap-networking-artifact-analysis.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. artifact analysis guide.",
       "summary": "AP Networking Exam Prep – AP Networking Artifact Analysis: Turn Network Evidence Into Defensible Conclusions focuses on IP addressing and related network fundamentals. Use the section on read an artifact as a claim about network state—not as decoration as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -722,6 +824,7 @@
     {
       "name": "AP Networking Exam Prep – Subnetting Practice Questions",
       "url": "https://www.apnetworkingexamprep.com/subnetting-practice-questions.html",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Subnetting Practice Questions.",
       "summary": "AP Networking Exam Prep – Subnetting Practice Questions focuses on IP addressing and related network fundamentals. Use the section on write the boundary before choosing an answer as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -729,6 +832,7 @@
     {
       "name": "Practical Networking – Cryptography",
       "url": "https://www.practicalnetworking.net/series/cryptography/cryptography/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Cryptography.",
       "summary": "Practical Networking – Cryptography provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "freemium"
@@ -736,6 +840,7 @@
     {
       "name": "Practical Networking – Packet Traveling",
       "url": "https://www.practicalnetworking.net/series/packet-traveling/packet-traveling/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Packet Traveling.",
       "summary": "Practical Networking – Packet Traveling provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -743,6 +848,7 @@
     {
       "name": "Practical Networking – Address Resolution Protocol (ARP)",
       "url": "https://www.practicalnetworking.net/series/arp/address-resolution-protocol/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Address Resolution Protocol (ARP).",
       "summary": "Practical Networking – Address Resolution Protocol (ARP) provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "freemium"
@@ -750,6 +856,7 @@
     {
       "name": "Practical Networking – Network Address Translation (NAT)",
       "url": "https://www.practicalnetworking.net/series/nat/nat/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Network Address Translation (NAT).",
       "summary": "Practical Networking – Network Address Translation (NAT) provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "freemium"
@@ -757,6 +864,7 @@
     {
       "name": "Practical Networking – Access Control Lists (ACLs)",
       "url": "https://www.practicalnetworking.net/series/access-lists/acls/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Access Control Lists (ACLs).",
       "summary": "Practical Networking – Access Control Lists (ACLs) provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -764,6 +872,7 @@
     {
       "name": "NetworkAcademy – Ethernet Fundamentals",
       "url": "https://www.networkacademy.io/ccna/ethernet",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Ethernet Fundamentals.",
       "summary": "NetworkAcademy – Ethernet Fundamentals provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -771,6 +880,7 @@
     {
       "name": "NetworkAcademy – Spanning Tree Protocol (STP) Fundamentals",
       "url": "https://www.networkacademy.io/ccna/spanning-tree",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Spanning Tree Protocol (STP) Fundamentals.",
       "summary": "NetworkAcademy – Spanning Tree Protocol (STP) Fundamentals provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -778,6 +888,7 @@
     {
       "name": "NetworkAcademy – IP Subnetting",
       "url": "https://www.networkacademy.io/ccna/ip-subnetting",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. IP Subnetting.",
       "summary": "NetworkAcademy – IP Subnetting provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -785,6 +896,7 @@
     {
       "name": "NetworkAcademy – OSPF Fundamentals",
       "url": "https://www.networkacademy.io/ccna/ospf",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. OSPF Fundamentals.",
       "summary": "NetworkAcademy – OSPF Fundamentals provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"
@@ -792,6 +904,7 @@
     {
       "name": "NetEra Networking Exercises",
       "url": "https://linktonetera.com/exercises/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Practical learning resource for IP addressing and related network fundamentals. NetEra Networking Exercises.",
       "summary": "NetEra Networking Exercises provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
       "price": "free"

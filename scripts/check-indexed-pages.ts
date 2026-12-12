@@ -42,6 +42,7 @@ db.close()
 for (const count of [0, 1, 130]) {
   const rows = Array.from({ length: count }, (_, i) => ({
     name: String(i),
+    addedAt: '2026-05-16T21:47:34Z',
     slug: String(i),
     category: 'courses',
     topic: 'Programming',

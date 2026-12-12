@@ -28,6 +28,8 @@ Link to the learning material directly. For example, an interactive SQL course w
 
 For [Articles & Research](https://csbuddy.dev/resources/articles-research), link to a journal, proceedings archive, research repository or curated technical publication with multiple written articles. An engineering blog fits if its archive contains substantive technical writing. Link to the collection or its topical index so readers can browse several pieces. Use `free` for an open collection and `freemium` if some full text requires a subscription.
 
+Use [Personal Blogs](data/resources/articles-research/topics/personal-blogs.json) for a developer’s or researcher’s own writing archive. Keep team blogs in **Engineering Publications** and multi-author article collections in **Technical Articles**. The RSS reader uses the same topic labels.
+
 ### English content is required
 
 Every listing must lead to learning material available in full in English. Check the actual lessons, instructions, exercises and assessments. A translated landing page, English title or English subtitles alone are insufficient. For video, require English narration throughout the selected series, including an English audio track when a course offers multiple languages. Write the catalog description and summary in English.
@@ -61,6 +63,7 @@ Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLI
 {
   "name": "Example SQL Lab",
   "url": "https://example.org/sql",
+  "addedAt": "2026-05-17T12:00:00Z",
   "description": "Practice SQL joins and aggregations with interactive database exercises.",
   "summary": "Write queries against a sample bookstore database and compare the returned rows with the expected result. The first exercises focus on filtering a single table. Later tasks ask you to join orders with customers and calculate totals for each account.",
   "price": "free"
@@ -73,6 +76,7 @@ Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLI
 | --- | --- |
 | `name` | Use the recognizable name of the course or platform. |
 | `url` | Prefer a stable, public HTTPS link. Remove tracking parameters, credentials and session tokens. |
+| `addedAt` | Enter the UTC time of first addition as `YYYY-MM-DDTHH:mm:ssZ`. Run `date -u +%FT%TZ` for a new resource. Keep the original value for edits, moves, restored entries and additional listings. |
 | `description` | Write 10–200 characters in English for cards and search. Include the subject and activity. |
 | `summary` | Write 100–800 characters of original English prose for the detail page. Explain the material, how learners use it and who benefits. Give a concrete example when possible. |
 | `price` | Use `free` for full free access, `freemium` for a free tier with paid features or `paid` when payment is required. |

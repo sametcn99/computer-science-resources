@@ -40,7 +40,10 @@ const loop = object({
 })
 export const schemas = {
   Error: object({ error: text }),
-  Entry: object({ ...entry, canonicalSlug: text }, Object.keys(entry)),
+  Entry: object(
+    { ...entry, addedAt: { type: 'string', format: 'date-time' }, canonicalSlug: text },
+    [...Object.keys(entry), 'addedAt']
+  ),
   Resource: object({ ...entry, path: text }),
   Batch: object({
     results: array({ oneOf: [ref('ResourceDetail'), object({ slug: text, error: text })] })
@@ -73,13 +76,17 @@ export const schemas = {
   ),
   Related: object({ slug: text, resources: array(ref('Resource')) }),
   SourcePage: object({ ...numbered, version: text, sources: array(source) }),
-  Post: object({
-    title: text,
-    url,
-    summary: text,
-    published: nullableText,
-    source: object({ name: text, url, topic: text })
-  }),
+  Post: object(
+    {
+      kind: choice('resource'),
+      title: text,
+      url,
+      summary: text,
+      published: nullableText,
+      source: object({ name: text, url, topic: text })
+    },
+    ['title', 'url', 'summary', 'published', 'source']
+  ),
   PostPage: object({ version: text, total: integer, rows: array(ref('Post')), next: nullableInt }),
   Publication: object({ count: integer, updated: text, version: text }),
   RssTopics: object({ version: text, topics: array(object({ name: text, count: integer })) }),

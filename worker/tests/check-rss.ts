@@ -80,6 +80,12 @@ expect(
 ).toEqual([])
 const inventory = await sites()
 const rssSources = await catalogSources()
+const blog = rssSources.find((source) => source.url === 'https://jvns.ca/')!
+expect(blog.topic).toBe('Personal Blogs')
+expect(blog.feedUrl).toBe('https://jvns.ca/atom.xml')
+expect(
+  collectPosts([blog], { [blog.url]: blog.feedUrl! }, { [blog.feedUrl!]: [post] })[0].source.topic
+).toBe('Personal Blogs')
 for (const url of [wiki.url, 'https://crackmes.one/']) {
   expect(inventory.some((site) => site.url === url)).toBeTrue()
   expect(rssSources.some((source) => source.url === url)).toBeFalse()

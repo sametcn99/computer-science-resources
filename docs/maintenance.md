@@ -4,7 +4,7 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 
 ## From a topic file to a page
 
-1. [The catalog reader](../data/catalog.ts) discovers each category folder and its topic files. `bun run validate` checks the [schemas](../data/schemas), folder names and summaries across topics.
+1. [The catalog reader](../data/catalog.ts) discovers each category folder and its topic files. `bun run validate` checks the [schemas](../data/schemas), folder names, addition dates and summaries across topics.
 2. [The site catalog](../shared/catalog.ts) builds collections in display order. Within each collection the first listing for a URL wins. One detail page collects all topic memberships for that exact URL.
 3. Next.js prerenders collections at build time and generates cached resource pages on first request. The short description feeds cards and search. Detail metadata uses complete sentences from the summary when they fit, with the short description as a fallback. The longer summary appears in the detail body, its `LearningResource` structured data and [Markdown](agent-access.md). Search results omit the longer summaries.
 4. Collection pages send the visible page and its total count. SQLite FTS5 handles resource search, price filters and sorting. Infinite scrolling requests visible pages and retains the initial and visible pages, evicting other pages when the cache exceeds 12. Detail pages show five search suggestions at most and load similar resources six at a time. Radix UI supplies controls and the dark palette. Zustand persists saved URLs and the chosen view in local storage.
@@ -90,6 +90,10 @@ Use the repository skill `$discover-resources` under `.agents/skills/discover-re
 
 ## Import several resources
 
+Set `addedAt` in each entry. Use the current UTC timestamp from `date -u +%FT%TZ` for new resources. Preserve existing timestamps across topics and URL moves. Invalid dates, future timestamps and conflicting dates for one URL fail validation.
+
+The initial backfill used the first Git commit containing each URL in the original `data/resources.json` or the split topic files, following known URL moves. Ongoing builds read the JSON directly. Runtime schema version 4 mirrors every active URL in `resource_dates(url, added_at)` as Unix milliseconds. The metadata worker synchronizes additions, corrections and removals at startup, including catalog-only URLs. Rebuild and restart the worker after catalog changes. Run `bun worker/main.ts --init` locally to synchronize the catalog without polling feeds.
+
 Use [merge_resources.ts](../scripts/merge_resources.ts) for batches targeting existing topics. Prepare a temporary JSON object outside the catalog tree. Each key is a category ID and topic ID separated by a slash. Each value is an array of complete [resource objects](../CONTRIBUTING.md#required-fields).
 
 ```json
@@ -98,6 +102,7 @@ Use [merge_resources.ts](../scripts/merge_resources.ts) for batches targeting ex
     {
       "name": "Example SQL Lab",
       "url": "https://example.org/sql",
+      "addedAt": "2026-05-17T12:00:00Z",
       "description": "Practice SQL joins with sample orders and customers.",
       "summary": "Work through a series of SQL joins using sample orders and customers. Each exercise shows the expected rows so beginners can check how missing values affect the result.",
       "price": "free"
@@ -122,6 +127,8 @@ Use the repository skill `$sync-codebase-docs` under `.agents/skills/sync-codeba
 Run `bun .agents/skills/sync-codebase-docs/scripts/check-guides.ts` from the repository root to render the guides locally and check headings, diagram rendering and links between guides. Verify changed instructions against the implementation and inspect the affected pages under `/docs`.
 
 ## Run the project checks
+
+Use the repository skill `$fix-accessibility` to research WCAG 2.2 AA barriers, reproduce them in the browser, fix confirmed issues and retest affected journeys. The scanner setup in `.agents/skills/fix-accessibility/SKILL.md` keeps axe-core under `.cache/a11y/`. Ask for a report only to review findings without edits. See the [accessibility guide](../ACCESSIBILITY.md) for expected interactions.
 
 Use `bun run format` to apply the [Biome configuration](../biome.json). `bun run format:check` verifies formatting, and `bun run lint` runs Biome lint, TypeScript and Markdownlint.
 
@@ -219,6 +226,10 @@ The default public origin is `https://csbuddy.dev`. To use a different domain, s
 
 CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and `UMAMI_WEBSITE_ID` at build time to use a different Umami site. Set either value to an empty string to disable Umami. For production builds at `https://csbuddy.dev`, the content security policy allows the exact Cloudflare Web Analytics beacon path and its versioned subpaths. Cloudflare injects the script at the edge and collects measurements through the same origin.
 
+### Official Telegram publisher
+
+Follow the [Telegram setup and recovery guide](telegram.md). Keep one publisher and its private volume on the worker host. Use the offline `bun run check:telegram` suite for development.
+
 ### Connections monitoring
 
 Read the aggregate snapshot from inside the webhook container. Keep port 4318 private. The public Connections proxy cannot read this endpoint.
@@ -286,6 +297,12 @@ Run `SITE_URL=http://127.0.0.1:3010 bun run check:api` against the local Connect
 With `bun run dev:connections` running on port 3010 and Playwright Chromium installed, run `bun run check:connections:webmcp`. This exercises the native browser registry, sample payloads, local filtering, permission prompts and editor handoff. The test intercepts management requests in a fresh browser context. Run `bun run check:connections:ui` separately for the local receiver and real service. Use `SITE_URL=http://127.0.0.1:3010 bun run check:agents --browser` to verify public tool compatibility.
 
 ## RSS reader
+
+On the first run with schema version 5, the RSS worker records the full active inventory in `resource_history` without announcing it. This includes `--init`. Deploy this baseline before adding resources you want announced. Preserve the storage volume. Replacing it starts a fresh baseline. Rebuild and restart the worker and web app together with the same `NEXT_PUBLIC_SITE_URL`.
+
+On subsequent starts, new URLs with an `addedAt` after the initial import and within the 30-day retention window generate one **New resource** post each. Keep the original date when restoring an old entry. Editing an existing date updates `resource_dates` and the seven-day **NEW** badge without creating another announcement. Inspect `SELECT count(*), count(announced_at) FROM resource_history` for all seen and announced URLs.
+
+Use the repository skill `$audit-live-rss` to review the live public reader for spam, advertising, off-topic posts and source mismatches. Run `bun .agents/skills/audit-live-rss/scripts/collect.ts` to capture the public export in a new directory under `.cache/`. The skill reviews candidates and unflagged posts, traces publishers to the catalog and reports evidence without changing feeds.
 
 The worker image includes site URLs, names, topics and any explicit `feedUrl` values from the resource files. All categories participate. Rebuild and restart the worker after editing the catalog. On startup it reconciles the existing `csbuddy.sqlite` volume, schedules new pinned feeds immediately and preserves unchanged refresh schedules. Changing a pin replaces the previous mapping. Removing one queues automatic discovery again. The worker stores discovered mappings in SQLite. To verify a publisher after refresh, filter `/rss/search.json` by its resource URL, for example [OpenAI News](https://csbuddy.dev/rss/search.json?source=https%3A%2F%2Fopenai.com%2Fnews%2F). Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
 

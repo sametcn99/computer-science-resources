@@ -8,6 +8,7 @@
     {
       "name": "Engineering at Meta",
       "url": "https://engineering.fb.com/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse engineering case studies on software infrastructure, developer tooling and large-scale systems.",
       "summary": "Meta engineers document changes to production systems, from storage and scheduling to support for machine learning workloads. The articles are useful for comparing the constraints teams faced, the alternatives they considered and how they measured improvements.",
       "price": "free"
@@ -15,6 +16,7 @@
     {
       "name": "Cloudflare Blog",
       "url": "https://blog.cloudflare.com/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read technical articles on internet infrastructure, networking and performance.",
       "summary": "The archive includes engineering analyses of routing, DNS, caches and edge computing. Long-form posts often combine measurements and diagrams with explanations of how teams addressed an operational problem.",
       "price": "free"
@@ -22,6 +24,7 @@
     {
       "name": "Stripe Developer Blog – Engineering",
       "url": "https://stripe.dev/blog/topic/engineering",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read Stripe's written engineering articles on APIs, infrastructure and developer experience.",
       "summary": "Browse the engineering topic to find explanations of internal design and practical choices for running services. These posts show how API behavior, deployment and reliability decisions affect both engineers and people integrating the service.",
       "price": "free"
@@ -29,6 +32,7 @@
     {
       "name": "GitHub Blog – Engineering",
       "url": "https://blog.github.com/engineering/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse written case studies about GitHub's infrastructure, developer tools and software practices.",
       "summary": "The engineering section contains articles on Git, platform operations and developer workflows. It gives contributors and tool builders context on design choices behind features they use and reliability considerations at repository scale.",
       "price": "free"
@@ -36,6 +40,7 @@
     {
       "name": "Spotify Engineering",
       "url": "https://engineering.atspotify.com/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "feedUrl": "https://engineering.atspotify.com/feed",
       "description": "Read engineering articles on audio platforms, experimentation and infrastructure.",
       "summary": "The archive includes case studies on the services and tooling that support a streaming product, as well as analysis of experiments and data. It is useful for comparing how platform teams make trade-offs between latency, developer efficiency and operating cost.",
@@ -44,6 +49,7 @@
     {
       "name": "Dropbox Tech",
       "url": "https://dropbox.tech/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse engineering articles on storage, synchronization, collaboration and infrastructure.",
       "summary": "Dropbox's team explains design changes behind file sync and other production services. Articles often include operational context and measurements, helping readers understand how decisions play out at scale.",
       "price": "free"
@@ -51,6 +57,7 @@
     {
       "name": "Figma Blog – Engineering",
       "url": "https://www.figma.com/blog/engineering/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read about browser-based graphics, collaboration and performance in Figma's engineering archive.",
       "summary": "Written case studies explain how teams make a design application responsive while supporting large documents and collaborators. The posts provide examples of decisions at the intersection of rendering, distributed state and web performance.",
       "price": "free"
@@ -58,6 +65,7 @@
     {
       "name": "Shopify Engineering",
       "url": "https://shopify.engineering/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse engineering articles on ecommerce systems, infrastructure and software development.",
       "summary": "The archive covers topics such as data pipelines, back-end performance, application architecture and developer tooling. Articles describe changes made on a production platform and the performance or maintenance goals behind them.",
       "price": "free"
@@ -65,6 +73,7 @@
     {
       "name": "Engineering at Slack",
       "url": "https://slack.engineering/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read technical articles on messaging infrastructure, frontend performance and reliable software delivery.",
       "summary": "Slack engineers document changes to clients and services and explain how they measured results. Use the archive to investigate workload scaling, build performance and how engineers roll out changes in a collaboration product.",
       "price": "free"
@@ -72,6 +81,7 @@
     {
       "name": "LinkedIn Engineering Blog",
       "url": "https://www.linkedin.com/blog/engineering",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Explore written engineering case studies on data infrastructure, search and large-scale digital services.",
       "summary": "The archive brings together work on distributed systems, data processing, platform reliability and machine learning. Articles explain what was measured or changed, making it useful for understanding how architecture evolves on an active product.",
       "price": "free"
@@ -79,6 +89,7 @@
     {
       "name": "Grab Tech Blog – Engineering",
       "url": "https://engineering.grab.com/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read case studies on building payment, transport and delivery services across markets.",
       "summary": "The engineering collection covers service architecture, reliability, data processing and mobile development. The articles show how infrastructure decisions vary with product requirements and operating environments.",
       "price": "free"
@@ -86,6 +97,7 @@
     {
       "name": "Zalando Engineering Blog",
       "url": "https://engineering.zalando.com/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse written case studies on platform engineering, ecommerce and distributed data systems.",
       "summary": "Read practitioners' accounts of running services and infrastructure for an online retailer, including event streaming and deployment practices. Posts include implementation detail and the operational considerations that motivated changes.",
       "price": "free"
@@ -93,6 +105,7 @@
     {
       "name": "Datadog Engineering Blog",
       "url": "https://www.datadoghq.com/blog/engineering/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Explore technical articles on observability, production infrastructure and platform development.",
       "summary": "Datadog engineers publish write-ups on measurement, software design and reliability. The articles are useful for readers studying how to gather signals, interpret service behavior and operate systems under changing workloads.",
       "price": "free"
@@ -100,6 +113,7 @@
     {
       "name": "Databricks Engineering Blog",
       "url": "https://www.databricks.com/blog/category/engineering",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse articles on data processing, storage, distributed execution and machine learning infrastructure.",
       "summary": "The engineering archive explains methods used in products and open projects, including improvements to runtimes and data workflows. Many posts include diagrams or examples that show how a design affects throughput or usability.",
       "price": "free"
@@ -107,6 +121,7 @@
     {
       "name": "ClickHouse Blog",
       "url": "https://clickhouse.com/blog",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read articles on analytical databases, query performance and production data workloads.",
       "summary": "The archive contains case studies and technical explanations of storage, indexes, compression and execution in column-oriented databases. Worked queries and benchmark discussions help readers see how design choices affect analytic workloads.",
       "price": "free"
@@ -114,6 +129,7 @@
     {
       "name": "Cockroach Labs Blog",
       "url": "https://www.cockroachlabs.com/blog/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read technical articles on distributed SQL, transactions and database operations.",
       "summary": "The article collection discusses how distributed databases handle replication, schema changes and consistency. Engineering posts and deployment accounts give readers examples of the trade-offs behind database behavior.",
       "price": "free"
@@ -121,6 +137,7 @@
     {
       "name": "PlanetScale Blog",
       "url": "https://planetscale.com/blog",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse written articles on relational databases, indexing and operating a database service.",
       "summary": "The archive spans MySQL, Postgres, query analysis and practical scaling problems. Many technical posts explain the cause of a performance issue and show how to investigate it using a specific query or metric.",
       "price": "free"
@@ -128,6 +145,7 @@
     {
       "name": "Neon Blog",
       "url": "https://neon.com/blog",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read engineering articles about serverless Postgres, storage architecture and database workflows.",
       "summary": "The text archive includes case studies and explanations of features such as branching and separating storage from compute. The articles link database ideas to the operational challenges of supporting applications with different traffic patterns.",
       "price": "free"
@@ -135,6 +153,7 @@
     {
       "name": "Temporal Blog",
       "url": "https://temporal.io/blog",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read technical articles about durable execution, application workflows and distributed coordination.",
       "summary": "The archive includes written walkthroughs and engineering posts on retries, state, scheduling and how services recover from partial failures. Examples show why long-running workflows need a different execution model from short requests.",
       "price": "free"
@@ -142,6 +161,7 @@
     {
       "name": "Grafana Labs Blog",
       "url": "https://grafana.com/blog/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse articles on logs, metrics, traces and operating observable systems.",
       "summary": "The archive includes engineering explanations and examples using Grafana, Prometheus and related projects. Read measurement and operations posts to see how teams build dashboards, reason about service health and configure observability pipelines.",
       "price": "free"
@@ -149,6 +169,7 @@
     {
       "name": "PyTorch Blog",
       "url": "https://pytorch.org/blog/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read written articles on deep learning software, accelerators and runtime performance.",
       "summary": "Explore the project archive for technical details on model training, compilation and deployment. Posts often include example code or measurements illustrating how changes affect memory use, compatibility or speed.",
       "price": "free"
@@ -156,6 +177,7 @@
     {
       "name": "Kubernetes Blog",
       "url": "https://kubernetes.io/blog/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read written technical articles on container orchestration, scheduling and cluster operation.",
       "summary": "Browse by year for feature explanations and community engineering notes. The technical posts explain why behavior changes and how operators and application developers can use newer capabilities.",
       "price": "free"
@@ -163,6 +185,7 @@
     {
       "name": "The Go Blog",
       "url": "https://go.dev/blog/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read articles from the Go project about language design, runtime behavior and coding practice.",
       "summary": "The archive includes explanations of language changes, standard library design and engineering tools such as diagnostics and testing. Examples complement the reference documentation by showing why particular patterns work.",
       "price": "free"
@@ -170,6 +193,7 @@
     {
       "name": "The Rust Programming Language Blog",
       "url": "https://blog.rust-lang.org/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse technical notes and articles from the teams that develop Rust.",
       "summary": "Read posts about compiler and language evolution, tooling and library changes. The collection helps Rust users understand decisions about compatibility, safety and developer experience as the language develops.",
       "price": "free"
@@ -177,6 +201,7 @@
     {
       "name": "Chrome for Developers Blog",
       "url": "https://developer.chrome.com/blog/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read engineering articles and explanations about browser features, performance and web standards.",
       "summary": "Browse written posts on platform APIs and browser behavior alongside release updates. Technical articles often include code snippets and compatibility context that help web developers decide when and how to use a feature.",
       "price": "free"
@@ -184,6 +209,7 @@
     {
       "name": "WebKit Blog",
       "url": "https://webkit.org/blog/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read written technical updates about WebKit and the web platform.",
       "summary": "The archive includes explanations of rendering features, privacy protections, developer tooling and browser standards. Code samples and feature descriptions connect implementation behavior to what a web developer can test.",
       "price": "free"
@@ -191,6 +217,7 @@
     {
       "name": "Mozilla Hacks",
       "url": "https://hacks.mozilla.org/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse Mozilla's written technical archive on web development and browser engineering.",
       "summary": "Read articles on Firefox internals, web APIs, Rust and other open-source engineering topics. Posts frequently describe implementation decisions or provide examples, making the archive useful for understanding the platform behind a web application.",
       "price": "free"
@@ -198,6 +225,7 @@
     {
       "name": "V8 Blog",
       "url": "https://v8.dev/blog",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Explore engineering articles on the V8 JavaScript and WebAssembly engine.",
       "summary": "The text archive covers runtime optimization, garbage collection, compilation and language features. Posts use examples and benchmarks to help readers see how code gets represented and executed by an engine.",
       "price": "free"
@@ -205,20 +233,15 @@
     {
       "name": "Microsoft .NET Blog",
       "url": "https://devblogs.microsoft.com/dotnet/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read engineering articles about .NET, C#, ASP.NET Core and the runtime.",
       "summary": "Browse posts by topic for written coverage of language features, runtime performance and library design. Engineering deep dives and examples give developers context they can apply when upgrading or profiling a project.",
       "price": "free"
     },
     {
-      "name": "The Old New Thing",
-      "url": "https://devblogs.microsoft.com/oldnewthing/",
-      "description": "Read Raymond Chen's archive of Windows internals and software compatibility articles.",
-      "summary": "Short articles explain behaviors that arise from history, API design and maintaining compatibility with older applications. The examples help readers reason about operating-system conventions and debugging beyond what a reference page says.",
-      "price": "free"
-    },
-    {
       "name": "JetBrains Research Blog",
       "url": "https://blog.jetbrains.com/research/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse technical articles from JetBrains researchers about programming tools and software engineering.",
       "summary": "Read accounts of experiments on programming languages, developer behavior and tools that analyze or generate code. The blog explains research questions and results in a format that can complement the underlying papers.",
       "price": "free"
@@ -226,6 +249,7 @@
     {
       "name": "AWS Architecture Blog",
       "url": "https://aws.amazon.com/blogs/architecture/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read AWS architecture articles and written case studies about designing and operating cloud systems.",
       "summary": "Browse posts on trade-offs around reliability, networking, scaling and cost. Diagrams and example architectures help readers understand the design of a workload and identify which choices depend on the operating context.",
       "price": "free"
@@ -233,6 +257,7 @@
     {
       "name": "NVIDIA Technical Blog",
       "url": "https://developer.nvidia.com/blog/",
+      "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse written engineering articles on accelerated computing and GPU software.",
       "summary": "The archive covers performance, libraries, model training and applications that use parallel hardware. Technical posts mix explanations with code, visualizations and measurements for readers comparing implementation approaches.",
       "price": "free"
@@ -240,6 +265,7 @@
     {
       "name": "Ably Blog",
       "url": "https://ably.com/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Written engineering articles on realtime messaging and distributed application design.",
       "summary": "The Ably archive explains delivery guarantees, connection management and architecture for realtime user experiences. Case studies and technical posts relate messaging choices to latency and reliability.",
       "price": "free"
@@ -247,6 +273,7 @@
     {
       "name": "Algolia Engineering",
       "url": "https://www.algolia.com/blog/engineering",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Technical articles about search engines, developer workflows and running distributed services.",
       "summary": "The engineering index features posts about indexing, service performance and building search products. Written examples help readers distinguish search design decisions from the day-to-day mechanics of operating a platform.",
       "price": "free"
@@ -254,6 +281,7 @@
     {
       "name": "Atlassian Development Articles",
       "url": "https://www.atlassian.com/blog/development",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written software development articles from Atlassian's development archive.",
       "summary": "Posts discuss how software teams integrate tools, manage releases and structure their work. The archive includes engineering practices that can be studied independently of any single Atlassian product.",
       "price": "free"
@@ -261,6 +289,7 @@
     {
       "name": "Atomic Spin",
       "url": "https://spin.atomicobject.com/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read practitioner articles on software development, design and testing from Atomic Object.",
       "summary": "Browse written accounts of techniques teams have used on real projects, including refactoring, test design and collaboration. Authors provide examples and describe where a technique helped or needed adaptation.",
       "price": "free"
@@ -268,6 +297,7 @@
     {
       "name": "Auth0 Blog",
       "url": "https://auth0.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Technical writing on application identity, authentication and authorization.",
       "summary": "The archive covers patterns for adding sign-in and permissions to applications, with examples across frameworks. It is useful for understanding identity flows and how teams integrate standard protocols.",
       "price": "free"
@@ -275,6 +305,7 @@
     {
       "name": "Blender Developers Blog",
       "url": "https://code.blender.org/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read technical discussions about the development of Blender and its graphics tools.",
       "summary": "Posts document changes to rendering, geometry and the codebase behind the application. The archive gives readers context for how a long-running open-source graphics project develops and maintains complex features.",
       "price": "free"
@@ -282,6 +313,7 @@
     {
       "name": "Canva Engineering Blog",
       "url": "https://www.canva.dev/blog/engineering/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read case studies about implementing and operating Canva's design platform.",
       "summary": "The archive discusses infrastructure, applied machine learning and user-facing performance. Posts show how engineers evaluate a change, migrate an existing workflow or operate a feature at large scale.",
       "price": "free"
@@ -289,6 +321,7 @@
     {
       "name": "CircleCI Blog",
       "url": "https://circleci.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Written guides and articles on continuous integration and software delivery.",
       "summary": "Browse posts on composing build pipelines, managing dependencies and testing in CI. Technical write-ups show how workflow and infrastructure choices affect the speed and reliability of delivery.",
       "price": "free"
@@ -296,6 +329,7 @@
     {
       "name": "Confluent Blog",
       "url": "https://www.confluent.io/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Written articles on Apache Kafka, event streaming and operational data architecture.",
       "summary": "The archive covers building and running data streams, integrating processing systems and observing distributed behavior. Tutorials and engineering accounts help readers reason about ordering, throughput and reliability.",
       "price": "free"
@@ -303,6 +337,7 @@
     {
       "name": "Deliveroo Engineering Blog",
       "url": "https://deliveroo.engineering/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read case studies from the teams building and operating Deliveroo's software.",
       "summary": "The blog archives work on service architecture, data, tooling and delivery workflows. Articles describe engineering constraints and give concrete examples of how teams support developers and applications in production.",
       "price": "free"
@@ -310,6 +345,7 @@
     {
       "name": "Elasticsearch Labs Blog",
       "url": "https://www.elastic.co/search-labs/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written engineering articles on retrieval, indexing and search applications.",
       "summary": "The archive discusses query design, relevance and combining text or vector retrieval. Worked examples help readers evaluate how different search methods fit a real application.",
       "price": "free"
@@ -317,6 +353,7 @@
     {
       "name": "Martian Chronicles",
       "url": "https://evilmartians.com/chronicles",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse software engineering articles and open-source project write-ups by Evil Martians.",
       "summary": "The publication covers frontend and backend development, performance and tools for maintaining applications. Its written case studies explain implementation details and trade-offs behind project decisions.",
       "price": "free"
@@ -324,6 +361,7 @@
     {
       "name": "Fastly Blog",
       "url": "https://www.fastly.com/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Technical articles on edge computing, caching and network operations.",
       "summary": "Browse technical coverage of how content moves through edge infrastructure, alongside engineering notes about measurement and protocols. The archive helps readers connect latency and availability goals to choices at the network edge.",
       "price": "free"
@@ -331,6 +369,7 @@
     {
       "name": "Fly.io Blog",
       "url": "https://fly.io/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read long-form technical articles on application hosting, networking and systems.",
       "summary": "The blog includes posts about virtual machines, databases and how services run across locations. Many articles trace the internals of a specific mechanism so readers can understand the operational consequences.",
       "price": "free"
@@ -338,6 +377,7 @@
     {
       "name": "GitLab Engineering Articles",
       "url": "https://about.gitlab.com/blog/categories/engineering/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse GitLab's technical archive on software delivery, scale and platform development.",
       "summary": "Read engineering reports about CI, repositories and services used for software collaboration. The posts discuss changes to the product and its infrastructure with performance and maintenance context.",
       "price": "free"
@@ -345,6 +385,7 @@
     {
       "name": "Honeycomb Blog",
       "url": "https://www.honeycomb.io/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Articles on observability, debugging and working with distributed systems in production.",
       "summary": "Browse explanations of traces, instrumentation and incident investigation. Practitioner posts show how asking questions about production signals can narrow down what caused a failure.",
       "price": "free"
@@ -352,6 +393,7 @@
     {
       "name": "Hugging Face Blog",
       "url": "https://huggingface.co/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "feedUrl": "https://huggingface.co/blog/feed.xml",
       "description": "Read technical posts on machine learning models, libraries, datasets and evaluation.",
       "summary": "The archive includes research explanations, implementation notes and examples contributed by Hugging Face and its community. Written posts can link to models or code so readers can compare a result with its implementation.",
@@ -360,6 +402,7 @@
     {
       "name": "The Guardian Engineering Blog",
       "url": "https://theguardian.engineering/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read the Guardian's technical archive on publishing systems and digital products.",
       "summary": "Engineering teams share how they build, monitor and change software that serves a news organization. Articles offer examples of frontend, cloud and data decisions made in a real publishing environment.",
       "price": "free"
@@ -367,6 +410,7 @@
     {
       "name": "Jane Street Tech Blog",
       "url": "https://blog.janestreet.com/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Long-form technical articles on programming languages, performance and functional software design.",
       "summary": "The archive explains how Jane Street develops software, with substantial writing on OCaml, language design and systems. Examples show how engineers represent problems in code and assess performance-sensitive decisions.",
       "price": "free"
@@ -374,6 +418,7 @@
     {
       "name": "LINE Engineering Blog",
       "url": "https://engineering.linecorp.com/en/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse English technical articles on messaging, platform operations and application development.",
       "summary": "LINE engineers publish accounts of projects involving user-facing software and the infrastructure that supports it. Posts explain how teams implement features or manage performance and reliability requirements.",
       "price": "free"
@@ -381,6 +426,7 @@
     {
       "name": "Monzo Technology Blog",
       "url": "https://monzo.com/blog/topic/technology",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read engineering case studies about building and operating a digital bank.",
       "summary": "Articles discuss service architecture, infrastructure and tooling needed for banking software. Written accounts explain changes and practices in the context of reliability and operational requirements.",
       "price": "free"
@@ -388,6 +434,7 @@
     {
       "name": "Netlify Blog",
       "url": "https://www.netlify.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Articles about web deployment, frontend architecture and developer workflows.",
       "summary": "The archive documents how to build and host web projects, including deployment automation and serverless features. Technical posts discuss implementation choices and show how they affect developers maintaining web applications.",
       "price": "free"
@@ -395,6 +442,7 @@
     {
       "name": "Neo4j Blog",
       "url": "https://neo4j.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Articles on graph databases, query practices and modeling connected data.",
       "summary": "Browse written examples of graph computation and applications that depend on relationships between records. Technical posts discuss choosing a graph model, writing queries and interpreting results.",
       "price": "free"
@@ -402,6 +450,7 @@
     {
       "name": "Percona Blog",
       "url": "https://www.percona.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Technical articles about operating MySQL, PostgreSQL, MongoDB and open databases.",
       "summary": "The archive includes explanations of query performance, replication and diagnosing operational issues. Written examples help database engineers understand why a workload behaves differently under a particular configuration.",
       "price": "free"
@@ -409,6 +458,7 @@
     {
       "name": "TiDB Blog",
       "url": "https://www.pingcap.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written articles about distributed SQL, database internals and system operation.",
       "summary": "Engineering posts describe how TiDB and its ecosystem handle workloads, data changes and infrastructure decisions. The archive connects design principles with concrete examples and operational considerations.",
       "price": "free"
@@ -416,6 +466,7 @@
     {
       "name": "Pinecone Learn",
       "url": "https://www.pinecone.io/learn/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written technical articles about retrieval, embeddings and vector search.",
       "summary": "The article archive discusses how to represent searchable content and build a retrieval pipeline. Code and diagrams explain choices such as index configuration, hybrid retrieval and ranking.",
       "price": "free"
@@ -423,6 +474,7 @@
     {
       "name": "Postman Blog",
       "url": "https://blog.postman.com/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read articles about designing, testing and managing web APIs.",
       "summary": "Written posts range from API development practices to debugging and collaboration workflows. Technical articles show how requests, test environments and API conventions fit into an ongoing software project.",
       "price": "free"
@@ -430,6 +482,7 @@
     {
       "name": "Postmark Blog",
       "url": "https://postmarkapp.com/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written technical guidance on email delivery, protocols and operational debugging.",
       "summary": "The archive explains email authentication, delivery errors and logging in the context of applications sending mail. Developers can use the technical articles to understand the interfaces between their software and receiving systems.",
       "price": "free"
@@ -437,6 +490,7 @@
     {
       "name": "Red Hat Developer Blog",
       "url": "https://developers.redhat.com/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written articles on enterprise Linux, runtimes and cloud-native development.",
       "summary": "The text archive explains technologies such as containers, programming languages and application frameworks. Practical articles include examples they can use to prepare, build or operate software in different environments.",
       "price": "free"
@@ -444,6 +498,7 @@
     {
       "name": "ScyllaDB Blog",
       "url": "https://www.scylladb.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse technical articles on distributed databases, performance and NoSQL operations.",
       "summary": "The archive covers storage architecture, workload behavior and deployment issues. Case studies and worked examples allow readers to connect design decisions to latency, throughput and reliability.",
       "price": "free"
@@ -451,6 +506,7 @@
     {
       "name": "Sentry Engineering and Development Blog",
       "url": "https://blog.sentry.io/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written articles about software errors, tracing and engineering practices.",
       "summary": "Browse explanations of collecting error reports and performance measurements from applications. The articles provide examples of investigating issues from client or server behavior and improving how failures are surfaced.",
       "price": "free"
@@ -458,6 +514,7 @@
     {
       "name": "Square Corner Blog",
       "url": "https://developer.squareup.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read Square's written engineering articles about the systems behind commerce software.",
       "summary": "Technical posts cover system integration, infrastructure and tools used to build services and developer APIs. The archive describes work in a production context with examples of the issues teams considered.",
       "price": "free"
@@ -465,6 +522,7 @@
     {
       "name": "Supabase Blog",
       "url": "https://supabase.com/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read technical articles about Postgres, developer infrastructure and building backend features.",
       "summary": "The archive includes writing on database behavior, authentication, storage and running a developer platform. Posts provide examples and explain trade-offs relevant to integrating and operating the stack.",
       "price": "free"
@@ -472,6 +530,7 @@
     {
       "name": "trivago Tech Blog",
       "url": "https://tech.trivago.com/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written engineering case studies about search, web performance and software platforms.",
       "summary": "The archive includes practitioner accounts of measuring and improving systems behind the product. Technical articles outline problems and describe how engineers chose to investigate or change them.",
       "price": "free"
@@ -479,6 +538,7 @@
     {
       "name": "Twilio Developer Articles",
       "url": "https://www.twilio.com/en-us/blog/developers",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written programming tutorials about communication APIs and application integration.",
       "summary": "The developer archive collects articles on building messaging and voice features, web integrations and application workflows. Technical posts include code or working scenarios readers can adapt to their own projects.",
       "price": "free"
@@ -486,6 +546,7 @@
     {
       "name": "Wix Engineering",
       "url": "https://www.wix.engineering/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read case studies on platform tooling, frontend infrastructure and development at Wix.",
       "summary": "The publication covers building and maintaining products that support many sites and applications. Engineers describe software architecture and examples of how tooling helps teams make changes at scale.",
       "price": "free"
@@ -493,6 +554,7 @@
     {
       "name": "Yelp Engineering and Product Blog",
       "url": "https://engineeringblog.yelp.com/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written technical articles about data systems, developer infrastructure and product engineering.",
       "summary": "The archive includes accounts of designing and running services at Yelp, from open-source components to application and platform work. Articles describe the engineering context behind the choices made.",
       "price": "free"
@@ -500,6 +562,7 @@
     {
       "name": "Yugabyte Distributed SQL Blog",
       "url": "https://www.yugabyte.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read articles on distributed SQL, Postgres compatibility and database operations.",
       "summary": "The written archive explains database design and how distributed deployment affects application queries. Technical posts include examples involving retention, replication, performance and schema design.",
       "price": "free"
@@ -507,6 +570,7 @@
     {
       "name": "Zapier Engineering Insights",
       "url": "https://zapier.com/blog/categories/engineering-insights/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written posts about automation software, developer tooling and engineering culture.",
       "summary": "The engineering section discusses how teams design and maintain rule-based workflows and user-facing systems. Practitioner accounts explain software choices in the context of evolving products and teams.",
       "price": "free"
@@ -514,6 +578,7 @@
     {
       "name": "Zerodha Tech Blog",
       "url": "https://zerodha.tech/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read engineering case studies about financial software, data storage and operating infrastructure.",
       "summary": "The archive covers projects behind a brokerage alongside general-purpose tools and database design. Posts discuss the constraints that drove implementation and often relate changes to performance or maintenance.",
       "price": "free"
@@ -521,6 +586,7 @@
     {
       "name": "Salesforce Engineering Blog",
       "url": "https://engineering.salesforce.com/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written engineering articles about software platforms, infrastructure and cloud services.",
       "summary": "The publication collects team write-ups on platform tooling, data services and reliability. Examples show how development teams approach application and infrastructure changes in a large software organization.",
       "price": "free"
@@ -528,6 +594,7 @@
     {
       "name": "Google Cloud Containers & Kubernetes Articles",
       "url": "https://cloud.google.com/blog/products/containers-kubernetes",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read technical articles about deploying and operating container workloads on Google Cloud.",
       "summary": "The archive covers Kubernetes, container runtimes and deployment workflows. Technical posts connect platform features to problems such as scaling, reliability and configuring production services.",
       "price": "free"
@@ -535,6 +602,7 @@
     {
       "name": "AWS Compute Blog",
       "url": "https://aws.amazon.com/blogs/compute/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Written articles about serverless, containers and compute platforms on AWS.",
       "summary": "The collection includes architectural examples and operational explanations for running code and applications. Readers can study how teams select, configure and monitor different execution environments.",
       "price": "free"
@@ -542,6 +610,7 @@
     {
       "name": "Buildkite Blog",
       "url": "https://buildkite.com/resources/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written engineering articles about CI build pipelines and developer infrastructure.",
       "summary": "The archive provides technical accounts of improving test runs, managing pipeline resources and building CI systems. Examples help readers understand how workflow improvements affect delivery speed and reliability.",
       "price": "free"
@@ -549,6 +618,7 @@
     {
       "name": "DoltHub Blog",
       "url": "https://www.dolthub.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Explore written articles about versioned databases, SQL internals and data collaboration.",
       "summary": "The technical archive covers how version control ideas apply to relational data. Engineering posts describe implementation and query behavior, often with examples that contrast database and file-based workflows.",
       "price": "free"
@@ -556,6 +626,7 @@
     {
       "name": "Tiger Data Blog",
       "url": "https://www.tigerdata.com/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written technical articles about Postgres, time-series data and analytical workloads.",
       "summary": "Browse examples of storing, aggregating and querying event or measurement data. The archive helps readers investigate how choices about schema, indexes and retention affect analytic queries.",
       "price": "free"
@@ -563,6 +634,7 @@
     {
       "name": "Erlang Solutions Blog",
       "url": "https://www.erlang-solutions.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse engineering articles on Erlang, Elixir, RabbitMQ and concurrent systems.",
       "summary": "Posts describe building systems with the BEAM ecosystem and how teams handle high reliability and communication between processes. Written examples include operating experience and language guidance.",
       "price": "free"
@@ -570,6 +642,7 @@
     {
       "name": "Doximity Technology Blog",
       "url": "https://technology.doximity.com/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read engineering articles about building and maintaining Doximity's software.",
       "summary": "The archive contains team write-ups on programming, application architecture and developer processes. Articles show how practical maintenance and collaboration concerns influence what engineers build.",
       "price": "free"
@@ -577,6 +650,7 @@
     {
       "name": "Technology in Government",
       "url": "https://technology.blog.gov.uk/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written case studies about digital and technology projects in the UK public sector.",
       "summary": "Practitioners share technical and organizational decisions behind government software and infrastructure. The archive lets readers compare approaches to accessibility, security and maintaining services that have many users.",
       "price": "free"
@@ -584,6 +658,7 @@
     {
       "name": "LLVM Project Blog",
       "url": "https://blog.llvm.org/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written technical articles on LLVM, compilers, optimization and project development.",
       "summary": "Contributor posts describe analysis and transformation techniques, backend behavior and compiler tooling. The archive shows how changes to intermediate representation or optimization passes affect real programs.",
       "price": "free"
@@ -591,6 +666,7 @@
     {
       "name": "Swift.org Blog",
       "url": "https://www.swift.org/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read the Swift project's written articles on language evolution, tooling and development.",
       "summary": "The archive includes articles on concurrency, platform support and important language or compiler changes. Technical posts show which problems the changes solve and how users can try them.",
       "price": "free"
@@ -598,6 +674,7 @@
     {
       "name": "The R Project Blog",
       "url": "https://blog.r-project.org/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read technical articles about R internals, package interfaces and platform changes.",
       "summary": "The project blog explains topics such as language behavior, numerical libraries and compatibility. Written examples give R developers details on why changes are made and how they can affect existing code.",
       "price": "free"
@@ -605,6 +682,7 @@
     {
       "name": "Dask Working Notes",
       "url": "https://blog.dask.org/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read developer notes on parallel computing, distributed scheduling and Python data tools.",
       "summary": "The archive documents changes to the Dask project, including performance experiments and implementation choices. Follow the articles to see how parallel workload behavior informs the design of a runtime.",
       "price": "free"
@@ -612,6 +690,7 @@
     {
       "name": "Apache Arrow Blog",
       "url": "https://arrow.apache.org/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written project updates and technical articles about columnar data and interoperability.",
       "summary": "Arrow contributors describe the memory format, its components and libraries built around it. The archive helps readers follow how efficient data exchange is implemented across several languages and systems.",
       "price": "free"
@@ -619,6 +698,7 @@
     {
       "name": "Deno Blog",
       "url": "https://deno.com/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read technical articles on JavaScript runtimes, TypeScript and application deployment.",
       "summary": "The archive explains Deno features, runtime design and tooling approaches in written posts and examples. Technical articles relate implementation choices to how applications are developed or deployed.",
       "price": "free"
@@ -626,6 +706,7 @@
     {
       "name": "React Blog",
       "url": "https://react.dev/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read the React team's written articles on rendering, framework features and project evolution.",
       "summary": "The archive documents features, migration details and reasoning behind changes to React. Technical articles help readers understand how rendering and component APIs affect an application when upgraded.",
       "price": "free"
@@ -633,6 +714,7 @@
     {
       "name": "Next.js Blog",
       "url": "https://nextjs.org/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written Next.js release articles, performance analysis and framework engineering.",
       "summary": "The archive brings together explanations of rendering, caching and build changes with framework release detail. Developers can use articles to understand why a behavior changed and how to evaluate it on existing sites.",
       "price": "free"
@@ -640,6 +722,7 @@
     {
       "name": "Svelte Blog",
       "url": "https://svelte.dev/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written articles about the evolution of Svelte and its compiler and ecosystem.",
       "summary": "The official archive discusses compiler behavior, framework changes and adoption notes. Technical posts explain how changes affect code that builds or runs web applications.",
       "price": "free"
@@ -647,6 +730,7 @@
     {
       "name": "Astro Blog",
       "url": "https://astro.build/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read technical updates on Astro, content-driven sites and the framework's development.",
       "summary": "The blog covers site architecture, rendering and developer workflows alongside written release notes. Developers can use the archive to explore how changes affect the amount of JavaScript and navigation behavior on a site.",
       "price": "free"
@@ -654,6 +738,7 @@
     {
       "name": "Storybook Blog",
       "url": "https://storybook.js.org/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written articles on building, documenting and testing user interface components.",
       "summary": "The archive covers component development workflows, design system collaboration and frontend testing. Technical posts show how isolated examples make interface behavior easier to inspect and verify.",
       "price": "free"
@@ -661,6 +746,7 @@
     {
       "name": "Microsoft TypeScript Blog",
       "url": "https://devblogs.microsoft.com/typescript/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written TypeScript announcements and explanations about type checking and language tooling.",
       "summary": "The archive includes release details, examples for new language features and notes on compatibility. Readers can use it to understand what the compiler infers and how changes affect existing TypeScript projects.",
       "price": "free"
@@ -668,6 +754,7 @@
     {
       "name": "Vercel Engineering Blog",
       "url": "https://vercel.com/blog/category/engineering",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse engineering articles about hosting web applications, deployment and infrastructure.",
       "summary": "The engineering index covers service design, performance measurement and mechanisms behind web deployment. Technical articles explain infrastructure choices in the context of software that is built and operated continuously.",
       "price": "free"
@@ -675,6 +762,7 @@
     {
       "name": "TigerBeetle Blog",
       "url": "https://tigerbeetle.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read engineering articles on high-throughput transaction processing and database design.",
       "summary": "The archive discusses correctness, performance and operating systems built for transactional workloads. Posts share design principles and concrete engineering observations from building the database.",
       "price": "free"
@@ -682,6 +770,7 @@
     {
       "name": "IBM Research Blog",
       "url": "https://research.ibm.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Written reports and explanations from IBM Research.",
       "summary": "The IBM Research Blog explains selected results in computing, AI and quantum information. Its archive connects readable descriptions of the research questions with projects and papers readers can investigate further.",
       "price": "free"
@@ -689,6 +778,7 @@
     {
       "name": "Materialize Blog",
       "url": "https://materialize.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Streaming SQL and incrementally maintained views.",
       "summary": "Materialize Blog collects written articles on streaming SQL and incrementally maintained views. The archive includes discussions of use cases for keeping analytical results current as source data changes.",
       "price": "free"
@@ -696,6 +786,7 @@
     {
       "name": "Apache Flink Blog",
       "url": "https://flink.apache.org/posts/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Stateful stream processing and Flink internals.",
       "summary": "Browse Apache Flink Blog for articles about stateful stream processing and Flink internals. Its posts cover trade-offs around checkpointing, deployment and fault tolerance.",
       "price": "free"
@@ -703,6 +794,7 @@
     {
       "name": "Apache Kafka Blog",
       "url": "https://kafka.apache.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Distributed event logs and Kafka operations.",
       "summary": "Apache Kafka Blog is an archive of technical writing on distributed event logs and Kafka operations. Use the collection to investigate how broker and client changes affect event-driven applications.",
       "price": "free"
@@ -710,6 +802,7 @@
     {
       "name": "Apache Cassandra Blog",
       "url": "https://cassandra.apache.org/_/blog.html",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Distributed storage and Cassandra maintenance.",
       "summary": "The articles at Apache Cassandra Blog explore distributed storage and Cassandra maintenance. Read the posts to learn about how teams upgrade, operate and reason about wide-column databases.",
       "price": "free"
@@ -717,6 +810,7 @@
     {
       "name": "Apache Iceberg Blog",
       "url": "https://iceberg.apache.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Open table formats and data lake maintenance.",
       "summary": "Apache Iceberg Blog collects written articles on open table formats and data lake maintenance. The archive includes discussions of how new features affect table layout, metadata and compatibility.",
       "price": "free"
@@ -724,6 +818,7 @@
     {
       "name": "Apache DataFusion Blog",
       "url": "https://datafusion.apache.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "SQL query execution and Apache Arrow.",
       "summary": "Browse Apache DataFusion Blog for articles about SQL query execution and Apache Arrow. Its posts cover how optimizers, extension points and vectorized processing fit together.",
       "price": "free"
@@ -731,6 +826,7 @@
     {
       "name": "Apache Airflow Blog",
       "url": "https://airflow.apache.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Workflow scheduling and Airflow architecture.",
       "summary": "The articles at Apache Airflow Blog explore workflow scheduling and Airflow architecture. Read the posts to learn about changes to task execution and the operation of data pipelines.",
       "price": "free"
@@ -738,6 +834,7 @@
     {
       "name": "Apache Beam Blog",
       "url": "https://beam.apache.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Portable data pipelines and streaming primitives.",
       "summary": "Apache Beam Blog collects written articles on portable data pipelines and streaming primitives. The archive includes discussions of how Beam models workloads across programming languages and runners.",
       "price": "free"
@@ -745,6 +842,7 @@
     {
       "name": "Apache Pulsar Blog",
       "url": "https://pulsar.apache.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Distributed messaging and Apache Pulsar.",
       "summary": "Browse Apache Pulsar Blog for articles about distributed messaging and Apache Pulsar. Its posts cover how clients, storage and brokers carry out durable message delivery.",
       "price": "free"
@@ -752,6 +850,7 @@
     {
       "name": "Apache Pinot Blog",
       "url": "https://pinot.apache.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Real-time OLAP and Apache Pinot.",
       "summary": "The articles at Apache Pinot Blog explore real-time OLAP and Apache Pinot. Read the posts to learn about how indexing and segment design affect query performance.",
       "price": "free"
@@ -759,6 +858,7 @@
     {
       "name": "Apache Solr Blog",
       "url": "https://solr.apache.org/blog.html",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Search indexing and Apache Solr.",
       "summary": "Apache Solr Blog collects written articles on search indexing and Apache Solr. The archive includes discussions of tips and project updates on query processing and running Solr clusters.",
       "price": "free"
@@ -766,6 +866,7 @@
     {
       "name": "Apache CouchDB Blog",
       "url": "https://blog.couchdb.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Document databases and CouchDB replication.",
       "summary": "Browse Apache CouchDB Blog for articles about document databases and CouchDB replication. Its posts cover release notes and maintenance decisions for a database with offline synchronization.",
       "price": "free"
@@ -773,6 +874,7 @@
     {
       "name": "dbt Labs Blog",
       "url": "https://www.getdbt.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Analytics engineering and SQL transformations.",
       "summary": "dbt Labs Blog is an archive of technical writing on analytics engineering and SQL transformations. Use the collection to investigate testing, documenting and organizing data models together.",
       "price": "free"
@@ -780,6 +882,7 @@
     {
       "name": "Dagster Blog",
       "url": "https://dagster.io/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Data orchestration and Dagster assets.",
       "summary": "The articles at Dagster Blog explore data orchestration and Dagster assets. Read the posts to learn about how dependency modeling helps teams trace materialization and failures.",
       "price": "free"
@@ -787,6 +890,7 @@
     {
       "name": "Prefect Blog",
       "url": "https://www.prefect.io/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Python workflows and Prefect orchestration.",
       "summary": "Prefect Blog collects written articles on Python workflows and Prefect orchestration. The archive includes discussions of examples of scheduling jobs and handling failures in data pipelines.",
       "price": "free"
@@ -794,6 +898,7 @@
     {
       "name": "Airbyte Blog",
       "url": "https://airbyte.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Data connectors and data integration.",
       "summary": "Browse Airbyte Blog for articles about data connectors and data integration. Its posts cover how changes move between data sources and analytical destinations.",
       "price": "free"
@@ -801,6 +906,7 @@
     {
       "name": "Fivetran Blog",
       "url": "https://www.fivetran.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Data integration and change data capture.",
       "summary": "Fivetran Blog is an archive of technical writing on data integration and change data capture. Use the collection to investigate architecture decisions behind loading and maintaining analytical data.",
       "price": "free"
@@ -808,6 +914,7 @@
     {
       "name": "MotherDuck – Technical Blog",
       "url": "https://motherduck.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "DuckDB and analytical data workflows.",
       "summary": "The articles at MotherDuck – Technical Blog explore DuckDB and analytical data workflows. Read the posts to learn about examples of profiling queries and running analytical workloads across local and hosted environments.",
       "price": "free"
@@ -815,6 +922,7 @@
     {
       "name": "Turso Blog",
       "url": "https://turso.tech/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "SQLite and distributed database replication.",
       "summary": "Turso Blog collects written articles on SQLite and distributed database replication. The archive includes discussions of the trade-offs involved in bringing databases closer to their applications.",
       "price": "free"
@@ -822,6 +930,7 @@
     {
       "name": "CrateDB Blog",
       "url": "https://cratedb.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Distributed SQL and time-series analytics.",
       "summary": "Browse CrateDB Blog for articles about distributed SQL and time-series analytics. Its posts cover patterns for ingesting and querying high-volume operational data.",
       "price": "free"
@@ -829,6 +938,7 @@
     {
       "name": "QuestDB – Blog",
       "url": "https://questdb.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "SQL time-series analysis and QuestDB.",
       "summary": "QuestDB – Blog is an archive of technical writing on SQL time-series analysis and QuestDB. Use the collection to investigate examples of storing measurements and querying across time windows.",
       "price": "free"
@@ -836,6 +946,7 @@
     {
       "name": "InfluxData Blog",
       "url": "https://www.influxdata.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Time-series data and telemetry.",
       "summary": "The articles at InfluxData Blog explore time-series data and telemetry. Read the posts to learn about how to model, query and analyze metrics and sensor measurements.",
       "price": "free"
@@ -843,6 +954,7 @@
     {
       "name": "Qdrant Blog",
       "url": "https://qdrant.tech/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Vector search and retrieval systems.",
       "summary": "Qdrant Blog collects written articles on vector search and retrieval systems. The archive includes discussions of how indexing and filtering affect the quality and cost of similarity queries.",
       "price": "free"
@@ -850,6 +962,7 @@
     {
       "name": "Weaviate Blog",
       "url": "https://weaviate.io/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Vector databases and embedding workflows.",
       "summary": "Browse Weaviate Blog for articles about vector databases and embedding workflows. Its posts cover examples of combining semantic retrieval with structured filters and other search methods.",
       "price": "free"
@@ -857,6 +970,7 @@
     {
       "name": "Milvus Blog",
       "url": "https://milvus.io/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Vector indexes and similarity search.",
       "summary": "Milvus Blog is an archive of technical writing on vector indexes and similarity search. Use the collection to investigate engineering decisions involved in scaling and querying embedding collections.",
       "price": "free"
@@ -864,6 +978,7 @@
     {
       "name": "Meilisearch Blog",
       "url": "https://www.meilisearch.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Full-text search and relevance tuning.",
       "summary": "The articles at Meilisearch Blog explore full-text search and relevance tuning. Read the posts to learn about examples of how ranking, typo tolerance and filters affect results.",
       "price": "free"
@@ -871,6 +986,7 @@
     {
       "name": "OpenSearch Blog",
       "url": "https://opensearch.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Search and analytics infrastructure.",
       "summary": "Browse OpenSearch Blog for articles about search and analytics infrastructure. Its posts cover technical articles on indexing, ranking, vector search and OpenSearch operations.",
       "price": "free"
@@ -878,6 +994,7 @@
     {
       "name": "Valkey Blog",
       "url": "https://valkey.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "In-memory key-value storage and Valkey.",
       "summary": "The articles at Valkey Blog explore in-memory key-value storage and Valkey. Read the posts to learn about how maintainers improve snapshots, replication and data structures.",
       "price": "free"
@@ -885,6 +1002,7 @@
     {
       "name": "Grafbase Blog",
       "url": "https://grafbase.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "GraphQL federation and API gateways.",
       "summary": "Browse Grafbase Blog for articles about GraphQL federation and API gateways. Its posts cover how routing and schema decisions affect distributed APIs.",
       "price": "free"
@@ -892,6 +1010,7 @@
     {
       "name": "Apollo GraphQL Blog",
       "url": "https://www.apollographql.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "GraphQL API design and federation.",
       "summary": "Apollo GraphQL Blog is an archive of technical writing on GraphQL API design and federation. Use the collection to investigate examples of composing service schemas and operating distributed GraphQL deployments.",
       "price": "free"
@@ -899,6 +1018,7 @@
     {
       "name": "The Guild Blog",
       "url": "https://the-guild.dev/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "GraphQL tooling and API architecture.",
       "summary": "The articles at The Guild Blog explore GraphQL tooling and API architecture. Read the posts to learn about how tooling is used for schema composition, type generation and operation validation.",
       "price": "free"
@@ -906,6 +1026,7 @@
     {
       "name": "GraphQL Foundation Blog",
       "url": "https://graphql.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "GraphQL standards and implementation.",
       "summary": "GraphQL Foundation Blog collects written articles on GraphQL standards and implementation. The archive includes discussions of working-group updates and technical guidance on the open specification and ecosystem.",
       "price": "free"
@@ -913,6 +1034,7 @@
     {
       "name": "AMD GPUOpen – Blogs",
       "url": "https://gpuopen.com/learn/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "GPU programming and real-time graphics.",
       "summary": "AMD GPUOpen – Blogs is an archive of technical writing on GPU programming and real-time graphics. Use the collection to investigate developer write-ups about profiling shaders, optimizing rendering and using graphics APIs.",
       "price": "free"
@@ -920,6 +1042,7 @@
     {
       "name": "Khronos Group Blog",
       "url": "https://www.khronos.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Graphics, parallel computing and interoperability standards.",
       "summary": "The articles at Khronos Group Blog explore graphics, parallel computing and interoperability standards. Read the posts to learn about technical updates on APIs and formats used across graphics and simulation.",
       "price": "free"
@@ -927,6 +1050,7 @@
     {
       "name": "Igalia WebKit Blog",
       "url": "https://blogs.igalia.com/dpino/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "WebKit and web platform development.",
       "summary": "Igalia WebKit Blog collects written articles on WebKit and web platform development. The archive includes discussions of how features land and are maintained in browser engine code.",
       "price": "free"
@@ -934,6 +1058,7 @@
     {
       "name": "Web.dev Blog",
       "url": "https://web.dev/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Web standards and browser performance.",
       "summary": "Web.dev Blog is an archive of technical writing on web standards and browser performance. Use the collection to investigate developer articles about page loading, accessibility and new platform APIs.",
       "price": "free"
@@ -941,6 +1066,7 @@
     {
       "name": "MDN Blog",
       "url": "https://developer.mozilla.org/en-US/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Web standards and developer documentation.",
       "summary": "The articles at MDN Blog explore web standards and developer documentation. Read the posts to learn about updates and explanations tied to APIs and browser compatibility.",
       "price": "free"
@@ -948,6 +1074,7 @@
     {
       "name": "Mozilla Data Blog",
       "url": "https://blog.mozilla.org/data/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Firefox telemetry and data science.",
       "summary": "Browse Mozilla Data Blog for articles about Firefox telemetry and data science. Its posts cover how Mozilla measures browser behavior and interprets large-scale data.",
       "price": "free"
@@ -955,6 +1082,7 @@
     {
       "name": "Servo Blog",
       "url": "https://servo.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Browser-engine architecture and Servo development.",
       "summary": "Servo Blog collects written articles on browser-engine architecture and Servo development. The archive includes discussions of engineering updates about layout, rendering and platform integration.",
       "price": "free"
@@ -962,6 +1090,7 @@
     {
       "name": "Ladybird Updates",
       "url": "https://ladybird.org/news/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Browser engine and web standards implementation.",
       "summary": "Browse Ladybird Updates for articles about browser engine and web standards implementation. Its posts cover project reports describing progress in rendering, JavaScript and compatibility.",
       "price": "free"
@@ -969,6 +1098,7 @@
     {
       "name": "Bytecode Alliance Articles",
       "url": "https://bytecodealliance.org/articles/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "WebAssembly runtimes and components.",
       "summary": "Bytecode Alliance Articles collects written articles on WebAssembly runtimes and components. The archive includes discussions of engineering articles on portable execution, sandboxing and the component model.",
       "price": "free"
@@ -976,6 +1106,7 @@
     {
       "name": "Go Protobuf Blog",
       "url": "https://protobuf.dev/news/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Protocol-buffer support in Go.",
       "summary": "Go Protobuf Blog is an archive of technical writing on protocol-buffer support in Go. Use the collection to investigate how the Go APIs encode messages and evolve alongside the underlying format.",
       "price": "free"
@@ -983,6 +1114,7 @@
     {
       "name": "Gopher Academy Blog",
       "url": "https://blog.gopheracademy.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Go language and ecosystem practice.",
       "summary": "Gopher Academy Blog collects written articles on Go language and ecosystem practice. The archive includes discussions of technical posts and archives from community events such as the Go Advent series.",
       "price": "free"
@@ -990,6 +1122,7 @@
     {
       "name": "Elixir Language Blog",
       "url": "https://elixir-lang.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Elixir language features and ecosystem development.",
       "summary": "Browse Elixir Language Blog for articles about Elixir language features and ecosystem development. Its posts cover how compiler and runtime changes affect Elixir applications.",
       "price": "free"
@@ -997,6 +1130,7 @@
     {
       "name": "Dashbit Blog",
       "url": "https://dashbit.co/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Elixir, Erlang and fault-tolerant applications.",
       "summary": "Dashbit Blog is an archive of technical writing on Elixir, Erlang and fault-tolerant applications. Use the collection to investigate technical explanations of language features and ecosystem design decisions.",
       "price": "free"
@@ -1004,6 +1138,7 @@
     {
       "name": "Erlang/OTP Blog",
       "url": "https://www.erlang.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Erlang/OTP releases and runtime internals.",
       "summary": "The articles at Erlang/OTP Blog explore Erlang/OTP releases and runtime internals. Read the posts to learn about how the concurrency platform evolves across compiler, virtual machine and libraries.",
       "price": "free"
@@ -1011,6 +1146,7 @@
     {
       "name": "OCaml Blog",
       "url": "https://ocaml.org/ocaml-planet",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "The OCaml language and its ecosystem.",
       "summary": "OCaml Blog is an archive of technical writing on the OCaml language and its ecosystem. Use the collection to investigate written updates covering tools, libraries and changes to the language implementation.",
       "price": "free"
@@ -1018,6 +1154,7 @@
     {
       "name": "Tarides Blog",
       "url": "https://tarides.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "OCaml compiler development and functional systems.",
       "summary": "The articles at Tarides Blog explore OCaml compiler development and functional systems. Read the posts to learn about implementation notes on concurrency, tooling and production uses of OCaml.",
       "price": "free"
@@ -1025,6 +1162,7 @@
     {
       "name": "Well-Typed Blog",
       "url": "https://well-typed.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Haskell compiler and library engineering.",
       "summary": "Browse Well-Typed Blog for articles about Haskell compiler and library engineering. Its posts cover articles about type systems, concurrency and maintaining functional applications.",
       "price": "free"
@@ -1032,6 +1170,7 @@
     {
       "name": "Tweag Blog",
       "url": "https://www.tweag.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Functional programming and reproducible software builds.",
       "summary": "Tweag Blog is an archive of technical writing on functional programming and reproducible software builds. Use the collection to investigate technical explorations of Haskell, Nix and the tooling behind dependable builds.",
       "price": "free"
@@ -1039,6 +1178,7 @@
     {
       "name": "Serokell Blog",
       "url": "https://serokell.io/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Functional programming and software architecture.",
       "summary": "The articles at Serokell Blog explore functional programming and software architecture. Read the posts to learn about long-form explanations of type systems and applied programming techniques.",
       "price": "free"
@@ -1046,6 +1186,7 @@
     {
       "name": "Typelevel Blog",
       "url": "https://typelevel.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Functional programming in Scala.",
       "summary": "Browse Typelevel Blog for articles about functional programming in Scala. Its posts cover written explanations of effects, type classes and the Scala library ecosystem.",
       "price": "free"
@@ -1053,6 +1194,7 @@
     {
       "name": "Scala Lang Blog",
       "url": "https://www.scala-lang.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Scala language and compiler development.",
       "summary": "Scala Lang Blog is an archive of technical writing on Scala language and compiler development. Use the collection to investigate release articles and explanations of how Scala evolves.",
       "price": "free"
@@ -1060,6 +1202,7 @@
     {
       "name": "Inside Java",
       "url": "https://inside.java/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Java virtual machine and language development.",
       "summary": "Browse Inside Java for articles about Java virtual machine and language development. Its posts cover engineering updates on OpenJDK projects, Java features and performance.",
       "price": "free"
@@ -1067,6 +1210,7 @@
     {
       "name": "Spring Blog",
       "url": "https://spring.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Spring application development and releases.",
       "summary": "Spring Blog is an archive of technical writing on Spring application development and releases. Use the collection to investigate written examples that show how changes to the framework affect Java services.",
       "price": "free"
@@ -1074,6 +1218,7 @@
     {
       "name": "Micronaut Blog",
       "url": "https://micronaut.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Micronaut and JVM application engineering.",
       "summary": "The articles at Micronaut Blog explore Micronaut and JVM application engineering. Read the posts to learn about worked examples of framework features and Java service development.",
       "price": "free"
@@ -1081,6 +1226,7 @@
     {
       "name": "Quarkus Blog",
       "url": "https://quarkus.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Quarkus and cloud-native Java.",
       "summary": "Quarkus Blog collects written articles on Quarkus and cloud-native Java. The archive includes discussions of how build-time processing, runtime choices and library integrations shape applications.",
       "price": "free"
@@ -1088,6 +1234,7 @@
     {
       "name": "Jenkins Blog",
       "url": "https://www.jenkins.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Jenkins and continuous delivery.",
       "summary": "Browse Jenkins Blog for articles about Jenkins and continuous delivery. Its posts cover technical guidance on pipelines, plugin maintenance and running automation.",
       "price": "free"
@@ -1095,6 +1242,7 @@
     {
       "name": "Gradle Blog",
       "url": "https://blog.gradle.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Gradle and build performance.",
       "summary": "Gradle Blog is an archive of technical writing on Gradle and build performance. Use the collection to investigate engineering posts on dependency management, caching and build tooling.",
       "price": "free"
@@ -1102,6 +1250,7 @@
     {
       "name": "Django Weblog",
       "url": "https://www.djangoproject.com/weblog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Django development and framework releases.",
       "summary": "Django Weblog collects written articles on Django development and framework releases. The archive includes discussions of technical release notes and community write-ups that explain how the framework changes.",
       "price": "free"
@@ -1109,6 +1258,7 @@
     {
       "name": "Pandas Blog",
       "url": "https://pandas.pydata.org/community/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Pandas development and data processing.",
       "summary": "Pandas Blog collects written articles on pandas development and data processing. The archive includes discussions of how changes to data types and library internals affect analysis code.",
       "price": "free"
@@ -1116,6 +1266,7 @@
     {
       "name": "Jupyter Blog",
       "url": "https://blog.jupyter.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Jupyter and interactive computing.",
       "summary": "The articles at Jupyter Blog explore Jupyter and interactive computing. Read the posts to learn about engineering reports on notebook tools, extensions and scientific workflows.",
       "price": "free"
@@ -1123,6 +1274,7 @@
     {
       "name": "Scientific Python Blog",
       "url": "https://blog.scientific-python.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Scientific Python libraries and infrastructure.",
       "summary": "Browse Scientific Python Blog for articles about scientific Python libraries and infrastructure. Its posts cover community writings on maintaining the ecosystem and sharing reproducible computations.",
       "price": "free"
@@ -1130,6 +1282,7 @@
     {
       "name": "Zephyr Project Blog",
       "url": "https://www.zephyrproject.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Real-time operating systems and the Zephyr ecosystem.",
       "summary": "The articles at Zephyr Project Blog explore real-time operating systems and the Zephyr ecosystem. Read the posts to learn about technical articles on drivers, connectivity and developing embedded applications.",
       "price": "free"
@@ -1137,6 +1290,7 @@
     {
       "name": "CHIPS Alliance Blog",
       "url": "https://www.chipsalliance.org/news/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Open hardware tooling and silicon design.",
       "summary": "CHIPS Alliance Blog collects written articles on open hardware tooling and silicon design. The archive includes discussions of explanations and project reports about hardware description and verification tools.",
       "price": "free"
@@ -1144,6 +1298,7 @@
     {
       "name": "RISC-V International Blog",
       "url": "https://riscv.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "RISC-V and open instruction-set development.",
       "summary": "Browse RISC-V International Blog for articles about RISC-V and open instruction-set development. Its posts cover written updates on specifications, implementations and uses for the architecture.",
       "price": "free"
@@ -1151,6 +1306,7 @@
     {
       "name": "Kitware Blog",
       "url": "https://www.kitware.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Visualization, scientific software and build systems.",
       "summary": "Kitware Blog collects written articles on visualization, scientific software and build systems. The archive includes discussions of technical posts on open-source tools used for data analysis and software engineering.",
       "price": "free"
@@ -1158,6 +1314,7 @@
     {
       "name": "GNOME Shell Blog",
       "url": "https://blogs.gnome.org/shell-dev/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "GNOME Shell and the Mutter compositor.",
       "summary": "GNOME Shell Blog collects written articles on GNOME Shell and the Mutter compositor. The archive includes discussions of engineering updates on interaction, rendering and desktop infrastructure.",
       "price": "free"
@@ -1165,6 +1322,7 @@
     {
       "name": "Bits from Debian",
       "url": "https://bits.debian.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Debian packaging and distribution maintenance.",
       "summary": "Bits from Debian collects written articles on Debian packaging and distribution maintenance. The archive includes discussions of firsthand notes about platform changes and project infrastructure.",
       "price": "free"
@@ -1172,6 +1330,7 @@
     {
       "name": "Haiku Blog",
       "url": "https://www.haiku-os.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Haiku operating system development.",
       "summary": "Haiku Blog collects written articles on Haiku operating system development. The archive includes discussions of developer reports about drivers, application support and the platform's BeOS heritage.",
       "price": "free"
@@ -1179,6 +1338,7 @@
     {
       "name": "Redox OS News",
       "url": "https://www.redox-os.org/news/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Redox and Rust operating system development.",
       "summary": "Redox OS News is an archive of technical writing on Redox and Rust operating system development. Use the collection to investigate written progress reports on drivers, userspace and the microkernel.",
       "price": "free"
@@ -1186,6 +1346,7 @@
     {
       "name": "CNCF Blog",
       "url": "https://www.cncf.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Cloud-native systems and Kubernetes tooling.",
       "summary": "CNCF Blog is an archive of technical writing on cloud-native systems and Kubernetes tooling. Use the collection to investigate written case studies and technical updates on managing container-based infrastructure.",
       "price": "free"
@@ -1193,6 +1354,7 @@
     {
       "name": "OpenTelemetry Blog",
       "url": "https://opentelemetry.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Instrumentation and OpenTelemetry.",
       "summary": "The articles at OpenTelemetry Blog explore instrumentation and OpenTelemetry. Read the posts to learn about how traces, metrics and logs are gathered and exchanged across services.",
       "price": "free"
@@ -1200,6 +1362,7 @@
     {
       "name": "Prometheus Blog",
       "url": "https://prometheus.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Prometheus and systems monitoring.",
       "summary": "Prometheus Blog collects written articles on Prometheus and systems monitoring. The archive includes discussions of engineering explanations about time-series storage, querying and alerting.",
       "price": "free"
@@ -1207,6 +1370,7 @@
     {
       "name": "OpenFeature Blog",
       "url": "https://openfeature.dev/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Feature flag standards and OpenFeature.",
       "summary": "OpenFeature Blog is an archive of technical writing on feature flag standards and OpenFeature. Use the collection to investigate how provider integration and evaluation practices shape feature delivery.",
       "price": "free"
@@ -1214,6 +1378,7 @@
     {
       "name": "Flux Blog",
       "url": "https://fluxcd.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Flux and GitOps infrastructure.",
       "summary": "The articles at Flux Blog explore Flux and GitOps infrastructure. Read the posts to learn about articles explaining reconciliation and configuration for multi-service deployments.",
       "price": "free"
@@ -1221,6 +1386,7 @@
     {
       "name": "Tekton Blog",
       "url": "https://tekton.dev/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Tekton and Kubernetes-native pipelines.",
       "summary": "Browse Tekton Blog for articles about Tekton and Kubernetes-native pipelines. Its posts cover notes and technical posts about portable build and delivery workflows.",
       "price": "free"
@@ -1228,6 +1394,7 @@
     {
       "name": "Helm Blog",
       "url": "https://helm.sh/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Helm and packaging Kubernetes applications.",
       "summary": "Helm Blog is an archive of technical writing on Helm and packaging Kubernetes applications. Use the collection to investigate articles on chart design, updates and release management.",
       "price": "free"
@@ -1235,6 +1402,7 @@
     {
       "name": "Kubeflow Blog",
       "url": "https://blog.kubeflow.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Machine learning infrastructure on Kubernetes.",
       "summary": "The articles at Kubeflow Blog explore machine learning infrastructure on Kubernetes. Read the posts to learn about written project updates about Kubeflow pipelines and other tools for model workflows.",
       "price": "free"
@@ -1242,6 +1410,7 @@
     {
       "name": "Istio Blog",
       "url": "https://istio.io/latest/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Istio and service mesh engineering.",
       "summary": "Istio Blog collects written articles on Istio and service mesh engineering. The archive includes discussions of how proxies, traffic rules and telemetry shape communication between services.",
       "price": "free"
@@ -1249,6 +1418,7 @@
     {
       "name": "Linkerd Blog",
       "url": "https://linkerd.io/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Linkerd and service mesh operations.",
       "summary": "Linkerd Blog is an archive of technical writing on Linkerd and service mesh operations. Use the collection to investigate examples of latency, routing, retries and other concerns in service-to-service communication.",
       "price": "free"
@@ -1256,6 +1426,7 @@
     {
       "name": "Isovalent Blog",
       "url": "https://isovalent.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "EBPF networking and observability.",
       "summary": "Isovalent Blog collects written articles on eBPF networking and observability. The archive includes discussions of engineering articles about how kernel instrumentation supports networks and policies.",
       "price": "free"
@@ -1263,6 +1434,7 @@
     {
       "name": "gVisor Blog",
       "url": "https://gvisor.dev/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "GVisor and container isolation.",
       "summary": "Browse gVisor Blog for articles about gVisor and container isolation. Its posts cover how a userspace kernel implements and tests the infrastructure that runs container workloads.",
       "price": "free"
@@ -1270,6 +1442,7 @@
     {
       "name": "Podman Blog",
       "url": "https://podman.io/blogs",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Containers and the Podman ecosystem.",
       "summary": "Podman Blog collects written articles on containers and the Podman ecosystem. The archive includes discussions of technical posts that explain container workflows, releases and the handling of images.",
       "price": "free"
@@ -1277,6 +1450,7 @@
     {
       "name": "Mirantis Blog",
       "url": "https://www.mirantis.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Kubernetes, Docker and cloud operations.",
       "summary": "The articles at Mirantis Blog explore Kubernetes, Docker and cloud operations. Read the posts to learn about technical explanations of how to deploy and operate container infrastructure.",
       "price": "free"
@@ -1284,6 +1458,7 @@
     {
       "name": "OpenStack Blog",
       "url": "https://www.openstack.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "OpenStack and infrastructure as a service.",
       "summary": "OpenStack Blog is an archive of technical writing on OpenStack and infrastructure as a service. Use the collection to investigate community articles on releases, components and running cloud infrastructure.",
       "price": "free"
@@ -1291,6 +1466,7 @@
     {
       "name": "IETF Blog",
       "url": "https://www.ietf.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Internet standards and the IETF process.",
       "summary": "Browse IETF Blog for articles about internet standards and the IETF process. Its posts cover written explanations of protocol work, interoperability and how standards get made.",
       "price": "free"
@@ -1298,6 +1474,7 @@
     {
       "name": "Internet Society Blog",
       "url": "https://www.internetsociety.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Internet infrastructure, policy and deployment.",
       "summary": "Internet Society Blog is an archive of technical writing on internet infrastructure, policy and deployment. Use the collection to investigate case studies and articles about connectivity, routing and operating the open internet.",
       "price": "free"
@@ -1305,6 +1482,7 @@
     {
       "name": "Wikimedia Tech Blog",
       "url": "https://diff.wikimedia.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Wikimedia platform engineering.",
       "summary": "Wikimedia Tech Blog is an archive of technical writing on Wikimedia platform engineering. Use the collection to investigate how the infrastructure behind Wikipedia and its sister projects evolves.",
       "price": "free"
@@ -1312,6 +1490,7 @@
     {
       "name": "Internet Engineering Notes",
       "url": "https://blog.apnic.net/category/tech-matters/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Internet operations and protocol deployment.",
       "summary": "Internet Engineering Notes collects written articles on internet operations and protocol deployment. The archive includes discussions of observations and measurements on routing, DNS and the evolution of core protocols.",
       "price": "free"
@@ -1319,6 +1498,7 @@
     {
       "name": "ARIN Blog",
       "url": "https://www.arin.net/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "IP address allocation and network operations.",
       "summary": "Browse ARIN Blog for articles about IP address allocation and network operations. Its posts cover articles explaining IPv6 deployment, registry services and routing infrastructure.",
       "price": "free"
@@ -1326,6 +1506,7 @@
     {
       "name": "LACNIC Blog",
       "url": "https://blog.lacnic.net/en/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Internet infrastructure in Latin America and the Caribbean.",
       "summary": "The articles at LACNIC Blog explore internet infrastructure in Latin America and the Caribbean. Read the posts to learn about examples and reports on routing, IPv6, DNS and network measurement.",
       "price": "free"
@@ -1333,6 +1514,7 @@
     {
       "name": "NLnet Labs Blog",
       "url": "https://blog.nlnetlabs.nl/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "DNS infrastructure and internet routing.",
       "summary": "NLnet Labs Blog collects written articles on DNS infrastructure and internet routing. The archive includes discussions of engineering notes on open-source implementations and operational practices.",
       "price": "free"
@@ -1340,6 +1522,7 @@
     {
       "name": "Network to Code Blog",
       "url": "https://networktocode.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Network automation and infrastructure as code.",
       "summary": "Network to Code Blog collects written articles on network automation and infrastructure as code. The archive includes discussions of how teams model network data, test configuration and automate across vendors.",
       "price": "free"
@@ -1347,6 +1530,7 @@
     {
       "name": "Noction Blog",
       "url": "https://www.noction.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "BGP routing and network operations.",
       "summary": "Noction Blog is an archive of technical writing on BGP routing and network operations. Use the collection to investigate practical examples of interpreting routes and diagnosing changes in network paths.",
       "price": "free"
@@ -1354,6 +1538,7 @@
     {
       "name": "Artsy Engineering Blog",
       "url": "https://artsy.github.io/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Web applications and the engineering of online marketplaces.",
       "summary": "Browse Artsy Engineering Blog for articles about web applications and the engineering of online marketplaces. Its posts cover how a product team works across APIs, mobile apps and delivery infrastructure.",
       "price": "free"
@@ -1361,6 +1546,7 @@
     {
       "name": "Bandcamp Tech",
       "url": "https://bandcamptech.wordpress.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Site operations and application engineering.",
       "summary": "The articles at Bandcamp Tech explore site operations and application engineering. Read the posts to learn about incident and infrastructure notes from the team behind a music marketplace.",
       "price": "free"
@@ -1368,6 +1554,7 @@
     {
       "name": "Code Flickr",
       "url": "https://code.flickr.net/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Photo application engineering and open-source work.",
       "summary": "Code Flickr is an archive of technical writing on photo application engineering and open-source work. Use the collection to investigate historical developer notes on operating and extending an image-sharing service.",
       "price": "free"
@@ -1375,6 +1562,7 @@
     {
       "name": "Galois Blog",
       "url": "https://www.galois.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Formal methods and dependable software.",
       "summary": "Browse Galois Blog for articles about formal methods and dependable software. Its posts cover written examples of verification and engineering approaches to high-assurance systems.",
       "price": "free"
@@ -1382,6 +1570,7 @@
     {
       "name": "GitHub Engineering Archive",
       "url": "https://githubengineering.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Search infrastructure and the operation of a hosted code platform.",
       "summary": "GitHub Engineering Archive collects written articles on search infrastructure and the operation of a hosted code platform. The archive includes discussions of historical accounts of operating data services and improving development infrastructure.",
       "price": "free"
@@ -1389,6 +1578,7 @@
     {
       "name": "Heroku Engineering Blog",
       "url": "https://www.heroku.com/blog/category/engineering/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Application hosting and platform engineering.",
       "summary": "Browse Heroku Engineering Blog for articles about application hosting and platform engineering. Its posts cover technical articles about deploys, runtime behavior and operating applications.",
       "price": "free"
@@ -1396,6 +1586,7 @@
     {
       "name": "Indeed Engineering Blog",
       "url": "https://engineering.indeedblog.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Search, data infrastructure and product engineering.",
       "summary": "Indeed Engineering Blog is an archive of technical writing on search, data infrastructure and product engineering. Use the collection to investigate write-ups on evaluating systems, building services and making operational decisions.",
       "price": "free"
@@ -1403,6 +1594,7 @@
     {
       "name": "Riot Games Tech Blog",
       "url": "https://www.riotgames.com/en/news?q=tech%20blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Game infrastructure, networking and client engineering.",
       "summary": "Riot Games Tech Blog is an archive of technical writing on game infrastructure, networking and client engineering. Use the collection to investigate technical write-ups on how game systems run, communicate and evolve.",
       "price": "free"
@@ -1410,6 +1602,7 @@
     {
       "name": "SoundCloud Backstage Blog",
       "url": "https://developers.soundcloud.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Media infrastructure and software engineering.",
       "summary": "Browse SoundCloud Backstage Blog for articles about media infrastructure and software engineering. Its posts cover how a streaming product's teams design APIs, manage data and operate services.",
       "price": "free"
@@ -1417,6 +1610,7 @@
     {
       "name": "thoughtbot Giant Robots",
       "url": "https://thoughtbot.com/blog",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Web application engineering and software practice.",
       "summary": "Browse thoughtbot Giant Robots for articles about web application engineering and software practice. Its posts cover walkthroughs covering Ruby, front-end code, testing and team practices.",
       "price": "free"
@@ -1424,6 +1618,7 @@
     {
       "name": "Microsoft Edge Blog",
       "url": "https://blogs.windows.com/msedgedev/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Browser features, developer tools and web compatibility.",
       "summary": "Microsoft Edge Blog collects written articles on browser features, developer tools and web compatibility. The archive includes discussions of technical posts about changes to the Chromium-based browser and web platform.",
       "price": "free"
@@ -1431,6 +1626,7 @@
     {
       "name": "RocksDB Blog",
       "url": "https://rocksdb.org/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Embedded storage and high-performance key-value databases.",
       "summary": "RocksDB Blog collects written articles on embedded storage and high-performance key-value databases. The archive includes discussions of implementation write-ups about compaction, caching and storage engine I/O.",
       "price": "free"
@@ -1438,6 +1634,7 @@
     {
       "name": "Igalia Planet",
       "url": "https://planet.igalia.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Browser engineering and open-source systems.",
       "summary": "The articles at Igalia Planet explore browser engineering and open-source systems. Read the posts to learn about developer accounts of implementing and maintaining web standards and graphics infrastructure.",
       "price": "free"
@@ -1445,6 +1642,7 @@
     {
       "name": "Mozilla Add-ons Community Blog",
       "url": "https://blog.mozilla.org/addons/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Browser extension development and maintenance.",
       "summary": "The articles at Mozilla Add-ons Community Blog explore browser extension development and maintenance. Read the posts to learn about written guidance on how extension APIs, reviews and compatibility evolve.",
       "price": "free"
@@ -1452,6 +1650,7 @@
     {
       "name": "Arduino Blog",
       "url": "https://blog.arduino.cc/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Microcontrollers and practical embedded development.",
       "summary": "Arduino Blog collects written articles on microcontrollers and practical embedded development. The archive includes discussions of written project accounts that show how sensors, firmware and external components work together.",
       "price": "free"
@@ -1459,6 +1658,7 @@
     {
       "name": "Fedora Community Blog",
       "url": "https://communityblog.fedoraproject.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "The Fedora software distribution and contributor infrastructure.",
       "summary": "Fedora Community Blog is an archive of technical writing on the Fedora software distribution and contributor infrastructure. Use the collection to investigate project reports on packaging, testing and coordinating releases.",
       "price": "free"
@@ -1466,6 +1666,7 @@
     {
       "name": "Open Data Institute Blog",
       "url": "https://theodi.org/news-and-events/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Open data practices and data infrastructure.",
       "summary": "Open Data Institute Blog collects written articles on open data practices and data infrastructure. The archive includes discussions of case studies about data quality, publishing and how datasets can serve different communities.",
       "price": "free"
@@ -1473,6 +1674,7 @@
     {
       "name": "Arkency Blog",
       "url": "https://blog.arkency.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Ruby, Rails and event-driven systems.",
       "summary": "Arkency Blog collects written articles on Ruby, Rails and event-driven systems. The archive includes discussions of written examples of domain modeling, refactoring and keeping application code maintainable.",
       "price": "free"
@@ -1480,6 +1682,7 @@
     {
       "name": "Bazaarvoice Engineering Blog",
       "url": "https://blog.developer.bazaarvoice.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Search, cloud infrastructure and software development.",
       "summary": "Browse Bazaarvoice Engineering Blog for articles about search, cloud infrastructure and software development. Its posts cover technical reports on engineering and operating services for handling large sets of product content.",
       "price": "free"
@@ -1487,6 +1690,7 @@
     {
       "name": "Booking.com Tech Blog",
       "url": "https://blog.booking.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Application engineering, data and infrastructure.",
       "summary": "Booking.com Tech Blog collects written articles on application engineering, data and infrastructure. The archive includes discussions of case studies covering software delivery, large-scale experiments and running product services.",
       "price": "free"
@@ -1494,6 +1698,7 @@
     {
       "name": "GameChanger Tech Blog",
       "url": "https://tech.gc.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Mobile applications and application infrastructure.",
       "summary": "GameChanger Tech Blog is an archive of technical writing on mobile applications and application infrastructure. Use the collection to investigate firsthand engineering articles from a product that records and shares sports data.",
       "price": "free"
@@ -1501,6 +1706,7 @@
     {
       "name": "Engineering Effectiveness at Mozilla",
       "url": "https://planet.mozilla.org/ateam/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Software testing and developer infrastructure.",
       "summary": "Browse Engineering Effectiveness at Mozilla for articles about software testing and developer infrastructure. Its posts cover historical engineering notes on automation and the tools used to validate Firefox builds.",
       "price": "free"
@@ -1508,6 +1714,7 @@
     {
       "name": "Stitch Fix Multithreaded",
       "url": "https://multithreaded.stitchfix.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Applied statistics, data platforms and software engineering.",
       "summary": "Browse Stitch Fix Multithreaded for articles about applied statistics, data platforms and software engineering. Its posts cover firsthand technical writing on systems that combine algorithmic and human decisions.",
       "price": "free"
@@ -1515,6 +1722,7 @@
     {
       "name": "Vinted Engineering Blog",
       "url": "https://vinted.engineering/",
+      "addedAt": "2026-12-10T00:35:38Z",
       "description": "Marketplace engineering and software infrastructure.",
       "summary": "Vinted Engineering Blog is an archive of technical writing on marketplace engineering and software infrastructure. Use the collection to investigate operational reports on running services, handling workloads and improving developer tools.",
       "price": "free"
@@ -1522,6 +1730,7 @@
     {
       "name": "Microsoft Visual Studio Engineering Blog",
       "url": "https://devblogs.microsoft.com/visualstudio/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read engineering articles about the Visual Studio toolchain.",
       "summary": "Use Microsoft Visual Studio Engineering Blog to read engineering articles about the Visual Studio toolchain. Use blog posts to trace changes in debugging, build tooling and developer workflows for different programming languages.",
       "price": "free"
@@ -1529,6 +1738,7 @@
     {
       "name": "Microsoft C++ Team Blog",
       "url": "https://devblogs.microsoft.com/cppblog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read technical articles on C++ tooling and compilation.",
       "summary": "Use Microsoft C++ Team Blog to read technical articles on C++ tooling and compilation. Browse posts about compiler behavior, standard-library support and implementing or diagnosing C++ code.",
       "price": "free"
@@ -1536,6 +1746,7 @@
     {
       "name": "Microsoft DirectX Developer Blog",
       "url": "https://devblogs.microsoft.com/directx/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read engineering notes on graphics APIs and hardware support.",
       "summary": "Use Microsoft DirectX Developer Blog to read engineering notes on graphics APIs and hardware support. Find technical articles about graphics features and performance and trace how API changes affect client applications and tooling.",
       "price": "free"
@@ -1543,6 +1754,7 @@
     {
       "name": "Microsoft PowerShell Team Blog",
       "url": "https://devblogs.microsoft.com/powershell/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read technical writing on PowerShell development and operations.",
       "summary": "Use Microsoft PowerShell Team Blog to read technical writing on PowerShell development and operations. Browse articles about language behavior, cross-platform support, automation and the evolution of PowerShell tooling.",
       "price": "free"
@@ -1550,6 +1762,7 @@
     {
       "name": "Google Research Blog – Algorithms and Theory",
       "url": "https://research.google/blog/?category=algorithms-and-theory",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read explanations of original work in algorithms and theory.",
       "summary": "Use Google Research Blog – Algorithms and Theory to read explanations of original work in algorithms and theory. Browse research articles that explain what problem was studied, the approach used and how to locate the underlying paper.",
       "price": "free"
@@ -1557,6 +1770,7 @@
     {
       "name": "AWS Database Blog",
       "url": "https://aws.amazon.com/blogs/database/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read engineering case studies about managed database systems.",
       "summary": "Use AWS Database Blog to read engineering case studies about managed database systems. Explore technical articles about query performance, migration, availability and the choices involved in operating databases.",
       "price": "free"
@@ -1564,6 +1778,7 @@
     {
       "name": "AWS Storage Blog",
       "url": "https://aws.amazon.com/blogs/storage/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read technical articles about storing and moving data in the cloud.",
       "summary": "Use AWS Storage Blog to read technical articles about storing and moving data in the cloud. Use case studies and written examples about replication, backup, data transfer and selecting storage for different workloads.",
       "price": "free"
@@ -1571,6 +1786,7 @@
     {
       "name": "AWS Networking and Content Delivery Blog",
       "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read engineering articles on building and operating cloud networks.",
       "summary": "Use AWS Networking and Content Delivery Blog to read engineering articles on building and operating cloud networks. Browse written pieces about routing, DNS, connectivity and traffic delivery and compare how engineers use the features in practice.",
       "price": "free"
@@ -1578,6 +1794,7 @@
     {
       "name": "Azure SQL Devs' Corner",
       "url": "https://devblogs.microsoft.com/azure-sql/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read engineering articles about relational databases in Azure.",
       "summary": "Use Azure SQL Devs' Corner to read engineering articles about relational databases in Azure. Find examples of query behavior, application integration and deployment, with explanations of how SQL services support real workloads.",
       "price": "free"
@@ -1585,6 +1802,7 @@
     {
       "name": "Platform Engineering Blog by Humanitec",
       "url": "https://humanitec.com/blog",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read engineering articles about internal developer platforms.",
       "summary": "Use Platform Engineering Blog by Humanitec to read engineering articles about internal developer platforms. Explore written cases on deployment automation, platform interfaces and the trade-offs of building shared developer infrastructure.",
       "price": "free"
@@ -1592,6 +1810,7 @@
     {
       "name": "Rust Foundation Project News",
       "url": "https://rustfoundation.org/media/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read engineering reports about the Rust ecosystem and its infrastructure.",
       "summary": "Use Rust Foundation Project News to read engineering reports about the Rust ecosystem and its infrastructure. Browse written updates about compiler support, distribution infrastructure and improving the processes behind a programming language.",
       "price": "free"
@@ -1599,6 +1818,7 @@
     {
       "name": "NGINX Technical Blog",
       "url": "https://www.f5.com/company/blog/pillar/nginx",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Read technical articles about web service and proxy operation.",
       "summary": "Use NGINX Technical Blog to read technical articles about web service and proxy operation. Browse written explainers about load balancing, routing, application infrastructure and the configuration choices behind those behaviors.",
       "price": "free"
@@ -1606,6 +1826,7 @@
     {
       "name": "Asana Engineering",
       "url": "https://asana.com/inside-asana/engineering-spotlight",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on collaboration software and systems engineering.",
       "summary": "Asana Engineering collects articles on collaboration software and systems engineering. Browse its archive for how a product team works on data systems, web infrastructure and performance.",
       "price": "free"
@@ -1613,6 +1834,7 @@
     {
       "name": "Avenue Code Technology Blog",
       "url": "https://blog.avenuecode.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on software delivery and application architecture.",
       "summary": "Avenue Code Technology Blog collects articles on software delivery and application architecture. Browse its archive for technical examples about building, testing and operating software.",
       "price": "free"
@@ -1620,6 +1842,7 @@
     {
       "name": "Cerner Engineering Blog",
       "url": "https://engineering.cerner.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on health software engineering and infrastructure.",
       "summary": "Cerner Engineering Blog collects articles on health software engineering and infrastructure. Browse its archive for implementation reports about building, testing and operating software for healthcare workloads.",
       "price": "free"
@@ -1627,6 +1850,7 @@
     {
       "name": "Clever Engineering Blog",
       "url": "https://engineering.clever.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on education infrastructure and application engineering.",
       "summary": "Clever Engineering Blog collects articles on education infrastructure and application engineering. Browse its archive for hands-on accounts of operating identity systems and learning-software integrations.",
       "price": "free"
@@ -1634,6 +1858,7 @@
     {
       "name": "Codename One Technical Blog",
       "url": "https://www.codenameone.com/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on cross-platform Java application engineering.",
       "summary": "Codename One Technical Blog collects articles on cross-platform Java application engineering. Browse its archive for tutorials and release write-ups about mobile APIs, build tooling and application development.",
       "price": "free"
@@ -1641,6 +1866,7 @@
     {
       "name": "Curalate Engineering Blog",
       "url": "https://engineering.curalate.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on data systems and web product architecture.",
       "summary": "Curalate Engineering Blog collects articles on data systems and web product architecture. Browse its archive for engineering accounts of handling visual content, organizing data and scaling product services.",
       "price": "free"
@@ -1648,6 +1874,7 @@
     {
       "name": "Discord Engineering Posts",
       "url": "https://discord.com/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on real-time communication and large distributed services.",
       "summary": "Discord Engineering Posts collects articles on real-time communication and large distributed services. Browse its archive for engineering accounts of scaling message delivery, data storage and operational systems.",
       "price": "free"
@@ -1655,6 +1882,7 @@
     {
       "name": "eBay Tech Blog",
       "url": "https://innovation.ebayinc.com/stories/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on online marketplace systems and applied research.",
       "summary": "eBay Tech Blog collects articles on online marketplace systems and applied research. Browse its archive for engineering articles about search, data management and development at marketplace scale.",
       "price": "free"
@@ -1662,6 +1890,7 @@
     {
       "name": "Findmypast Tech Blog",
       "url": "https://tech.findmypast.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on software engineering for an online records platform.",
       "summary": "Findmypast Tech Blog collects articles on software engineering for an online records platform. Browse its archive for case studies about data, testing, infrastructure and working with historical records.",
       "price": "free"
@@ -1669,6 +1898,7 @@
     {
       "name": "FINN Engineering Archives",
       "url": "https://tech.finn.no/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on software systems behind a marketplace.",
       "summary": "FINN Engineering Archives collects articles on software systems behind a marketplace. Browse its archive for engineering accounts of maintaining systems, serving requests and evolving a product over time.",
       "price": "free"
@@ -1676,6 +1906,7 @@
     {
       "name": "Freeletics Engineering Blog",
       "url": "https://freeletics.engineering/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on mobile applications and software systems.",
       "summary": "Freeletics Engineering Blog collects articles on mobile applications and software systems. Browse its archive for technical posts about the architecture, release workflows and data processing of an interactive product.",
       "price": "free"
@@ -1683,6 +1914,7 @@
     {
       "name": "GoDaddy Engineering Blog",
       "url": "https://godaddy.github.io/engineering/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on engineering domain and hosting infrastructure.",
       "summary": "GoDaddy Engineering Blog collects articles on engineering domain and hosting infrastructure. Browse its archive for how teams build and operate services for domains, websites and application deployment.",
       "price": "free"
@@ -1690,6 +1922,7 @@
     {
       "name": "GoSquared Engineering Blog",
       "url": "https://www.gosquared.com/blog/category/engineering",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on analytics infrastructure and developer workflows.",
       "summary": "GoSquared Engineering Blog collects articles on analytics infrastructure and developer workflows. Browse its archive for engineering discussion of collecting, serving and displaying application data.",
       "price": "free"
@@ -1697,6 +1930,7 @@
     {
       "name": "Haptik Technical Blog",
       "url": "https://www.haptik.ai/tech",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on conversational software systems.",
       "summary": "Haptik Technical Blog collects articles on conversational software systems. Browse its archive for engineering write-ups about dialogue tools, integrations and operating services that respond to users.",
       "price": "free"
@@ -1704,6 +1938,7 @@
     {
       "name": "Hashrocket Articles",
       "url": "https://hashrocket.com/blog",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on Ruby, Elixir and full-stack application engineering.",
       "summary": "Hashrocket Articles collects articles on Ruby, Elixir and full-stack application engineering. Browse its archive for practical examples of queries, tests and application behavior.",
       "price": "free"
@@ -1711,6 +1946,7 @@
     {
       "name": "Honeybadger Developer Blog",
       "url": "https://www.honeybadger.io/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on application reliability and web engineering.",
       "summary": "Honeybadger Developer Blog collects articles on application reliability and web engineering. Browse its archive for tutorials on deploying, debugging and testing web services.",
       "price": "free"
@@ -1718,6 +1954,7 @@
     {
       "name": "Hostinger Engineering Blog",
       "url": "https://www.hostinger.com/blog/engineering/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on hosting infrastructure and web service engineering.",
       "summary": "Hostinger Engineering Blog collects articles on hosting infrastructure and web service engineering. Browse its archive for technical accounts of maintaining services and measuring performance at scale.",
       "price": "free"
@@ -1725,6 +1962,7 @@
     {
       "name": "HubSpot Product and Engineering",
       "url": "https://hubspot.engineering/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on service architecture and developer infrastructure.",
       "summary": "HubSpot Product and Engineering collects articles on service architecture and developer infrastructure. Browse its archive for case studies about scaling data systems and making changes to live products.",
       "price": "free"
@@ -1732,6 +1970,7 @@
     {
       "name": "Kinvolk Engineering Blog",
       "url": "https://kinvolk.io/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on Linux and container infrastructure.",
       "summary": "Kinvolk Engineering Blog collects articles on Linux and container infrastructure. Browse its archive for technical write-ups on Kubernetes, system tooling and how container workloads run.",
       "price": "free"
@@ -1739,6 +1978,7 @@
     {
       "name": "Kogan Engineering Blog",
       "url": "https://devblog.kogan.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on online retail software engineering.",
       "summary": "Kogan Engineering Blog collects articles on online retail software engineering. Browse its archive for articles about building and operating application features, test systems and infrastructure.",
       "price": "free"
@@ -1746,6 +1986,7 @@
     {
       "name": "Kolosek Engineering Blog",
       "url": "https://kolosek.com/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on web application development.",
       "summary": "Kolosek Engineering Blog collects articles on web application development. Browse its archive for worked examples of software architecture, Ruby, and building maintainable services.",
       "price": "free"
@@ -1753,6 +1994,7 @@
     {
       "name": "Localytics Engineering Blog",
       "url": "https://eng.localytics.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on event-processing and analytics infrastructure.",
       "summary": "Localytics Engineering Blog collects articles on event-processing and analytics infrastructure. Browse its archive for technical accounts of collecting, processing and serving usage data.",
       "price": "free"
@@ -1760,6 +2002,7 @@
     {
       "name": "MapTiler Technical Blog",
       "url": "https://www.maptiler.com/news/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on web mapping and geospatial systems.",
       "summary": "MapTiler Technical Blog collects articles on web mapping and geospatial systems. Browse its archive for articles explaining map tiles, related data formats, rendering and processing workflows.",
       "price": "free"
@@ -1767,6 +2010,7 @@
     {
       "name": "Microsoft for Python Developers Blog",
       "url": "https://devblogs.microsoft.com/python/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on Python application tooling and runtime support.",
       "summary": "Microsoft for Python Developers Blog collects articles on Python application tooling and runtime support. Browse its archive for engineering updates on Python versions, editor integrations and building Python applications.",
       "price": "free"
@@ -1774,6 +2018,7 @@
     {
       "name": "Mozilla Release Engineering",
       "url": "https://planet.mozilla.org/releng/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on browser delivery and automation.",
       "summary": "Mozilla Release Engineering collects articles on browser delivery and automation. Browse its archive for historical engineering articles about build systems, release processes and validating deployments.",
       "price": "free"
@@ -1781,6 +2026,7 @@
     {
       "name": "NPR Visuals and Editorial Graphics",
       "url": "https://blog.apps.npr.org/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on data journalism and web graphics.",
       "summary": "NPR Visuals and Editorial Graphics collects articles on data journalism and web graphics. Browse its archive for write-ups on building visual stories, data-driven web applications and editorial tooling.",
       "price": "free"
@@ -1788,6 +2034,7 @@
     {
       "name": "Okta Developer Blog",
       "url": "https://developer.okta.com/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on identity and web application engineering.",
       "summary": "Okta Developer Blog collects articles on identity and web application engineering. Browse its archive for technical articles on authentication protocols and designing applications around identity.",
       "price": "free"
@@ -1795,6 +2042,7 @@
     {
       "name": "PubNub Developer Blog",
       "url": "https://www.pubnub.com/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on real-time applications and event delivery.",
       "summary": "PubNub Developer Blog collects articles on real-time applications and event delivery. Browse its archive for tutorials for building software that uses message streams and live user interactions.",
       "price": "free"
@@ -1802,6 +2050,7 @@
     {
       "name": "REA Group Tech Blog",
       "url": "https://www.rea-group.com/category/tech/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on engineering marketplace applications and infrastructure.",
       "summary": "REA Group Tech Blog collects articles on engineering marketplace applications and infrastructure. Browse its archive for case studies about supporting application data, search and engineering workflows.",
       "price": "free"
@@ -1809,6 +2058,7 @@
     {
       "name": "Remind Engineering Blog",
       "url": "https://engineering.remind.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on real-time communication systems.",
       "summary": "Remind Engineering Blog collects articles on real-time communication systems. Browse its archive for technical accounts of delivering messages and operating infrastructure used at school scale.",
       "price": "free"
@@ -1816,6 +2066,7 @@
     {
       "name": "RisingStack Engineering Blog",
       "url": "https://blog.risingstack.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on Node.js services and distributed systems.",
       "summary": "RisingStack Engineering Blog collects articles on Node.js services and distributed systems. Browse its archive for technical examples of building, observing and operating JavaScript applications.",
       "price": "free"
@@ -1823,6 +2074,7 @@
     {
       "name": "Serverless Framework Engineering Blog",
       "url": "https://www.serverless.com/blog",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on event-driven applications and infrastructure as code.",
       "summary": "Serverless Framework Engineering Blog collects articles on event-driven applications and infrastructure as code. Browse its archive for technical posts about packaging, deploying and monitoring serverless workloads.",
       "price": "free"
@@ -1830,6 +2082,7 @@
     {
       "name": "Small Improvements Engineering Blog",
       "url": "https://tech.small-improvements.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on application engineering and product infrastructure.",
       "summary": "Small Improvements Engineering Blog collects articles on application engineering and product infrastructure. Browse its archive for technical accounts of maintaining a service, testing changes and making design choices.",
       "price": "free"
@@ -1837,6 +2090,7 @@
     {
       "name": "Target Tech Blog",
       "url": "https://target.github.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on retail engineering and infrastructure.",
       "summary": "Target Tech Blog collects articles on retail engineering and infrastructure. Browse its archive for engineering articles about building, operating and maintaining systems across retail workloads.",
       "price": "free"
@@ -1844,6 +2098,7 @@
     {
       "name": "theScore Engineering Blog",
       "url": "https://techblog.thescore.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on software for sports information systems.",
       "summary": "theScore Engineering Blog collects articles on software for sports information systems. Browse its archive for technical posts about building data services and applications that respond to live events.",
       "price": "free"
@@ -1851,6 +2106,7 @@
     {
       "name": "Wealthfront Engineering Blog",
       "url": "https://eng.wealthfront.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on application infrastructure and product development.",
       "summary": "Wealthfront Engineering Blog collects articles on application infrastructure and product development. Browse its archive for engineering write-ups about managing services and communicating design choices.",
       "price": "free"
@@ -1858,6 +2114,7 @@
     {
       "name": "Wingify Engineering Blog",
       "url": "https://engineering.wingify.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on experimentation and web application infrastructure.",
       "summary": "Wingify Engineering Blog collects articles on experimentation and web application infrastructure. Browse its archive for written accounts of application design, performance and delivery.",
       "price": "free"
@@ -1865,6 +2122,7 @@
     {
       "name": "WyeWorks Technical Blog",
       "url": "https://www.wyeworks.com/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on Ruby, Elixir and software delivery.",
       "summary": "WyeWorks Technical Blog collects articles on Ruby, Elixir and software delivery. Browse its archive for examples of developing and maintaining applications with practical language patterns.",
       "price": "free"
@@ -1872,6 +2130,7 @@
     {
       "name": "Bootstrap Blog",
       "url": "https://blog.getbootstrap.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
       "description": "Written articles on CSS frameworks and interface development.",
       "summary": "Bootstrap Blog collects articles on CSS frameworks and interface development. Browse its archive for written releases and implementation notes about responsive components, styling and compatibility.",
       "price": "free"
@@ -1879,20 +2138,15 @@
     {
       "name": "Discord Engineering Blog",
       "url": "https://discord.com/category/engineering",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Browse Discord Engineering Blog for written articles on mobile application development and programming and the tools used to build software.",
       "summary": "Discord Engineering Blog collects written work on mobile application development and programming and the tools used to build software. Recurring subjects include react native, android app. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
     },
     {
-      "name": "7 Will Larson Staff engineering",
-      "url": "https://lethain.com/",
-      "description": "Browse 7 Will Larson Staff engineering for written articles on programming and the tools used to build software and software delivery, observability and service reliability.",
-      "summary": "7 Will Larson Staff engineering collects written work on programming and the tools used to build software and software delivery, observability and service reliability. Recurring subjects include testing, programming, python. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
-      "price": "free"
-    },
-    {
       "name": "Culture Engineering Blog",
       "url": "https://www.elastic.co/blog/category/culture",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
       "summary": "Culture Engineering Blog publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1900,6 +2154,7 @@
     {
       "name": "RSS Feed Engineering Blog",
       "url": "https://redditinc.com/news",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "RSS Feed Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1907,6 +2162,7 @@
     {
       "name": "Development Environments at Slack Engineering Blog",
       "url": "https://slack.engineering/development-environments-at-slack/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Development Environments at Slack Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1914,6 +2170,7 @@
     {
       "name": "Docker Engineering Blog",
       "url": "https://www.docker.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on container orchestration and application deployment.",
       "summary": "Docker Engineering Blog publishes written articles on container orchestration and application deployment. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1921,6 +2178,7 @@
     {
       "name": "Docutain Engineering Blog",
       "url": "https://sdk.docutain.com/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on mobile application development.",
       "summary": "Docutain Engineering Blog publishes written articles on mobile application development. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1928,6 +2186,7 @@
     {
       "name": "Facebook AI Research Engineering Blog",
       "url": "https://engineering.fb.com/category/ai-research/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Facebook AI Research Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1935,6 +2194,7 @@
     {
       "name": "Memsql Engineering Blog",
       "url": "https://www.singlestore.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on database internals and data management.",
       "summary": "Memsql Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1942,6 +2202,7 @@
     {
       "name": "Novoda Engineering Blog",
       "url": "https://novoda.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on mobile application development.",
       "summary": "Novoda Engineering Blog publishes written articles on mobile application development. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1949,6 +2210,7 @@
     {
       "name": "Nvidia Engineering Blog",
       "url": "https://blogs.nvidia.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Nvidia Engineering Blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1956,6 +2218,7 @@
     {
       "name": "Okta Engineering Blog",
       "url": "https://developer.okta.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on software protection and security engineering.",
       "summary": "Okta Engineering Blog publishes written articles on software protection and security engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1963,6 +2226,7 @@
     {
       "name": "RoseHosting Engineering Blog",
       "url": "https://www.rosehosting.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on Linux and operating-system engineering.",
       "summary": "RoseHosting Engineering Blog publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1970,6 +2234,7 @@
     {
       "name": "Schibsted Tech Polska",
       "url": "https://schibsted-vend.pl/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Schibsted Tech Polska publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1977,6 +2242,7 @@
     {
       "name": "Sensible Engineering Blog",
       "url": "https://blog.sensible.io/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on database internals and data management.",
       "summary": "Sensible Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1984,6 +2250,7 @@
     {
       "name": "Squarespace Engineering Blog",
       "url": "https://engineering.squarespace.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on database internals and data management.",
       "summary": "Squarespace Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1991,6 +2258,7 @@
     {
       "name": "Stridenyc Engineering Blog",
       "url": "https://www.stride.build/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
       "summary": "Stridenyc Engineering Blog publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -1998,6 +2266,7 @@
     {
       "name": "Tinder Engineering Blog",
       "url": "https://lifeattinder.com/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on machine learning systems and applied methods.",
       "summary": "Tinder Engineering Blog publishes written articles on machine learning systems and applied methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2005,6 +2274,7 @@
     {
       "name": "Twilio Engineering Blog",
       "url": "https://www.twilio.com/en-us/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on software protection and security engineering.",
       "summary": "Twilio Engineering Blog publishes written articles on software protection and security engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2012,6 +2282,7 @@
     {
       "name": "Worldline Engineering Blog",
       "url": "https://blog.worldline.tech/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on browser and front-end engineering.",
       "summary": "Worldline Engineering Blog publishes written articles on browser and front-end engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2019,6 +2290,7 @@
     {
       "name": "DeepMind Blog",
       "url": "https://deepmind.google/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "feedUrl": "https://deepmind.google/blog/rss.xml",
       "description": "Written articles and engineering notes on algorithms and computational methods.",
       "summary": "DeepMind Blog publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
@@ -2027,6 +2299,7 @@
     {
       "name": "Mistral AI News Engineering Blog",
       "url": "https://mistral.ai/news/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "feedUrl": "https://mistral.ai/news/rss",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Mistral AI News Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
@@ -2035,6 +2308,7 @@
     {
       "name": "Meta Engineering",
       "url": "https://engineering.fb.com/category/ml-applications/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on algorithms and computational methods.",
       "summary": "Meta Engineering publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2042,6 +2316,7 @@
     {
       "name": "GitHub Blog",
       "url": "https://blog.github.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on container orchestration and application deployment.",
       "summary": "GitHub Blog publishes written articles on container orchestration and application deployment. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2049,6 +2324,7 @@
     {
       "name": "GitHub Changelog Engineering Blog",
       "url": "https://blog.github.com/changelog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on back-end development and application architecture.",
       "summary": "GitHub Changelog Engineering Blog publishes written articles on back-end development and application architecture. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2056,6 +2332,7 @@
     {
       "name": "GitHub Copilot Changelog Engineering Blog",
       "url": "https://blog.github.com/changelog/?label=copilot",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on back-end development and application architecture.",
       "summary": "GitHub Copilot Changelog Engineering Blog publishes written articles on back-end development and application architecture. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2063,6 +2340,7 @@
     {
       "name": "Google Developers Blog",
       "url": "https://developers.googleblog.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on mobile application development.",
       "summary": "Google Developers Blog publishes written articles on mobile application development. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2070,6 +2348,7 @@
     {
       "name": "Stripe Blog",
       "url": "https://stripe.com/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on data engineering and analytics.",
       "summary": "Stripe Blog publishes written articles on data engineering and analytics. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2077,6 +2356,7 @@
     {
       "name": "Pinecone Blog",
       "url": "https://www.pinecone.io/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on database internals and data management.",
       "summary": "Pinecone Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2084,6 +2364,7 @@
     {
       "name": "Replicate Blog",
       "url": "https://replicate.com/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on machine learning systems and applied methods.",
       "summary": "Replicate Blog publishes written articles on machine learning systems and applied methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2091,6 +2372,7 @@
     {
       "name": "Technical Advisory: Microsoft Windows kernel pointers disclosed to removable media via NTFS",
       "url": "https://www.nccgroup.com/research/technical-advisory-microsoft-windows-kernel-pointers-disclosed-to-removable-media-via-ntfs/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
       "summary": "Technical Advisory: Microsoft Windows kernel pointers disclosed to removable media via NTFS publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2098,6 +2380,7 @@
     {
       "name": "Oxide Computer Company Blog",
       "url": "https://oxide.computer/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on hardware and embedded systems.",
       "summary": "Oxide Computer Company Blog publishes written articles on hardware and embedded systems. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2105,6 +2388,7 @@
     {
       "name": "Backblaze Blog",
       "url": "https://www.backblaze.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on graphics and visual computing.",
       "summary": "Backblaze Blog publishes written articles on graphics and visual computing. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2112,6 +2396,7 @@
     {
       "name": "incident.io Blog",
       "url": "https://incident.io/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on database internals and data management.",
       "summary": "incident.io Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2119,6 +2404,7 @@
     {
       "name": "Notion Engineering",
       "url": "https://www.notion.com/blog/topic/tech",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
       "summary": "Notion Engineering publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2126,6 +2412,7 @@
     {
       "name": "Anthropic Engineering",
       "url": "https://www.anthropic.com/engineering",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Anthropic Engineering publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2133,6 +2420,7 @@
     {
       "name": "The Stack Overflow Blog",
       "url": "https://stackoverflow.blog/engineering/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "The Stack Overflow Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2140,20 +2428,15 @@
     {
       "name": "AWS Machine Learning Engineering Blog",
       "url": "https://aws.amazon.com/blogs/machine-learning/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
       "summary": "AWS Machine Learning Engineering Blog publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
     },
     {
-      "name": "Hayden James Engineering Blog",
-      "url": "https://linuxblog.io/",
-      "description": "Written articles and engineering notes on Linux and operating-system engineering.",
-      "summary": "Hayden James Engineering Blog publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
-      "price": "free"
-    },
-    {
       "name": "Scrapinghub Engineering Blog",
       "url": "https://www.zyte.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Scrapinghub Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2161,6 +2444,7 @@
     {
       "name": "SeveralNines Engineering Blog",
       "url": "https://severalnines.com/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
       "description": "Written articles and engineering notes on database internals and data management.",
       "summary": "SeveralNines Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -2168,6 +2452,7 @@
     {
       "name": "Ramp Builders Blog",
       "url": "https://engineering.ramp.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on engineering financial software and developer infrastructure.",
       "summary": "Read how teams deliver features that depend on reliable data. Look for the operational constraints behind the design of an internal platform.",
       "price": "free"
@@ -2175,6 +2460,7 @@
     {
       "name": "Block Engineering",
       "url": "https://engineering.block.xyz/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches payment systems and the infrastructure supporting them.",
       "summary": "Follow engineering decisions about service boundaries and reliability. Check how failures in one component affect a larger transaction.",
       "price": "free"
@@ -2182,6 +2468,7 @@
     {
       "name": "Intercom Engineering",
       "url": "https://www.intercom.com/blog/category/engineering",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about building and operating customer messaging systems.",
       "summary": "Read the engineering accounts behind messaging features. Compare the requirements of delivering a message with those of storing and searching its history.",
       "price": "free"
@@ -2189,6 +2476,7 @@
     {
       "name": "Spotify Engineering – Data",
       "url": "https://engineering.atspotify.com/category/data",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind data pipelines and analytics infrastructure.",
       "summary": "Study how teams collect, process and serve data for different workloads. Identify the guarantees a downstream consumer expects from a pipeline.",
       "price": "free"
@@ -2196,6 +2484,7 @@
     {
       "name": "Cloudflare – Incident Reports",
       "url": "https://blog.cloudflare.com/tag/post-mortem/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on network outages and service recovery.",
       "summary": "Use the timelines to reconstruct the sequence of events behind an outage. Compare the immediate mitigation with the changes proposed to prevent recurrence.",
       "price": "free"
@@ -2203,6 +2492,7 @@
     {
       "name": "Meta – Production Engineering",
       "url": "https://engineering.fb.com/category/production-engineering/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches reliability, capacity and production operations.",
       "summary": "Look for case studies where a small change has a fleet-wide effect. Examine how engineers measured a rollout and detected regressions.",
       "price": "free"
@@ -2210,6 +2500,7 @@
     {
       "name": "PagerDuty Engineering",
       "url": "https://www.pagerduty.com/eng/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about incident response and reliable service delivery.",
       "summary": "Read how engineers handle operational work on a platform used during outages. Follow a failure from detection through recovery and review.",
       "price": "free"
@@ -2217,6 +2508,7 @@
     {
       "name": "Mercari Engineering",
       "url": "https://engineering.mercari.com/en/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind marketplace infrastructure, mobile applications and data processing.",
       "summary": "Browse engineering reports from teams responsible for different parts of a marketplace. Compare the constraints of a user-facing change with a backend migration.",
       "price": "free"
@@ -2224,6 +2516,7 @@
     {
       "name": "LY Corporation Tech Blog",
       "url": "https://techblog.lycorp.co.jp/en/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on messaging, search and web infrastructure.",
       "summary": "Find English-language articles about operating large consumer services. Compare the metrics used to assess frontend responsiveness and backend throughput.",
       "price": "free"
@@ -2231,6 +2524,7 @@
     {
       "name": "Tailscale Blog",
       "url": "https://tailscale.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches network connectivity, NAT traversal and Go.",
       "summary": "Follow the path of a packet between devices on different networks. Use the technical deep dives to understand why a direct connection sometimes needs a relay.",
       "price": "free"
@@ -2238,6 +2532,7 @@
     {
       "name": "Signal Blog",
       "url": "https://signal.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about private messaging and encrypted communication.",
       "summary": "Explore how messaging features interact with privacy requirements. Look for the information a server needs to deliver a message and the data it can avoid retaining.",
       "price": "free"
@@ -2245,6 +2540,7 @@
     {
       "name": "Matrix Blog",
       "url": "https://matrix.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind federation and decentralized messaging.",
       "summary": "Read about changes to the protocol and server implementations. Trace how independent servers reconcile events when their views of a room diverge.",
       "price": "free"
@@ -2252,6 +2548,7 @@
     {
       "name": "Zed Engineering Blog",
       "url": "https://zed.dev/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on editor performance, collaboration and Rust.",
       "summary": "Examine how a code editor renders text and handles simultaneous edits. Compare the latency constraints of local interaction with network synchronization.",
       "price": "free"
@@ -2259,6 +2556,7 @@
     {
       "name": "Warp Engineering and Product Blog",
       "url": "https://www.warp.dev/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches terminal rendering and developer workflows.",
       "summary": "Use the engineering posts to follow how commands, output and user input are represented. Compare implementation choices for interactive terminal sessions.",
       "price": "free"
@@ -2266,6 +2564,7 @@
     {
       "name": "Cursor Blog",
       "url": "https://cursor.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about code search and AI-assisted software development.",
       "summary": "Read accounts of indexing repositories and evaluating coding models. Look for how the system selects context from a codebase before suggesting a change.",
       "price": "free"
@@ -2273,6 +2572,7 @@
     {
       "name": "Bun Blog",
       "url": "https://bun.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind JavaScript runtime design, bundling and package management.",
       "summary": "Read the release articles alongside their benchmarks. Inspect which part of installation, startup or execution a runtime change improves.",
       "price": "free"
@@ -2280,6 +2580,7 @@
     {
       "name": "Vite Blog",
       "url": "https://vite.dev/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on frontend build tools and development servers.",
       "summary": "Trace how module handling and bundling evolve across releases. Check which changes affect the development loop and which affect production output.",
       "price": "free"
@@ -2287,6 +2588,7 @@
     {
       "name": "The Vue Point",
       "url": "https://blog.vuejs.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches Vue reactivity and compiler development.",
       "summary": "Read the technical explanations behind framework changes. Compare what the compiler can infer from a template with the work left for the runtime.",
       "price": "free"
@@ -2294,6 +2596,7 @@
     {
       "name": "Nuxt Updates",
       "url": "https://nuxt.com/updates",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about server rendering and full-stack Vue applications.",
       "summary": "Follow examples of routing, data loading and deployment changes. Determine which parts of a page run on the server and which are deferred to a browser.",
       "price": "free"
@@ -2301,6 +2604,7 @@
     {
       "name": "Biome Blog",
       "url": "https://biomejs.dev/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind JavaScript parsing, linting and formatting.",
       "summary": "Explore how a toolchain processes source code and reports diagnostics. Compare the scope of a syntax check with rules that need information from other files.",
       "price": "free"
@@ -2308,6 +2612,7 @@
     {
       "name": "Chromium Blog",
       "url": "https://blog.google/chromium/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on browser architecture and the web platform.",
       "summary": "Study changes to how browsers load, isolate and execute web content. Check how a change affects developers and people using existing sites.",
       "price": "free"
@@ -2315,6 +2620,7 @@
     {
       "name": "WebKit – JavaScript Articles",
       "url": "https://webkit.org/blog/category/javascript/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches JavaScriptCore, JIT compilation and runtime optimization.",
       "summary": "Follow the engine’s handling of a small JavaScript example. Compare specialized execution paths with the fallback used when assumptions stop holding.",
       "price": "free"
@@ -2322,6 +2628,7 @@
     {
       "name": "V8 – JavaScript and WebAssembly Features",
       "url": "https://v8.dev/features",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about new language features in the V8 engine.",
       "summary": "Read focused examples of language additions and their implementation. Check the supported engine version before trying a feature in a browser or Node.js.",
       "price": "free"
@@ -2329,6 +2636,7 @@
     {
       "name": "W3C Blog",
       "url": "https://www.w3.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind web standards and interoperability.",
       "summary": "Read reports from groups developing web specifications. Follow how implementation feedback and compatibility tests shape a proposed feature.",
       "price": "free"
@@ -2336,6 +2644,7 @@
     {
       "name": "Godot Engine – Development Blog",
       "url": "https://godotengine.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on open source game engine development.",
       "summary": "Browse progress reports on rendering, physics and editor tooling. Look for examples where a compatibility requirement constrains an engine change.",
       "price": "free"
@@ -2343,6 +2652,7 @@
     {
       "name": "QEMU Blog",
       "url": "https://www.qemu.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches virtualization and hardware emulation.",
       "summary": "Read how virtual devices and execution backends are implemented. Compare which operations run on the host and which must be emulated.",
       "price": "free"
@@ -2350,6 +2660,7 @@
     {
       "name": "Bootlin – Embedded Linux Articles",
       "url": "https://bootlin.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about Linux drivers, board support and real-time behavior.",
       "summary": "Follow kernel development examples on embedded hardware. Relate latency measurements to the scheduling and device behavior behind them.",
       "price": "free"
@@ -2357,6 +2668,7 @@
     {
       "name": "OpenBSD Journal",
       "url": "https://undeadly.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind OpenBSD kernel, networking and userland development.",
       "summary": "Read developer accounts and hackathon reports. Track how a proposed system change moves from an experiment to a patch that other developers test.",
       "price": "free"
@@ -2364,6 +2676,7 @@
     {
       "name": "Zig Development Logs",
       "url": "https://ziglang.org/devlog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on compiler implementation and the Zig toolchain.",
       "summary": "Browse logs by year to follow the development of compiler backends. Compare the engineering work behind a change with its impact on compilation time.",
       "price": "free"
@@ -2371,6 +2684,7 @@
     {
       "name": "TinyGo Blog",
       "url": "https://tinygo.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches compiling Go for microcontrollers and WebAssembly.",
       "summary": "Explore posts about constrained targets and hardware support. Check how memory limits and peripheral interfaces influence a program’s design.",
       "price": "free"
@@ -2378,6 +2692,7 @@
     {
       "name": "Gleam News",
       "url": "https://gleam.run/news/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about language development for the Erlang and JavaScript runtimes.",
       "summary": "Read release walkthroughs of type checking and code generation. Compare the generated behavior of a language feature on the two targets.",
       "price": "free"
@@ -2385,6 +2700,7 @@
     {
       "name": "Crystal Language Blog",
       "url": "https://crystal-lang.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind static typing and native compilation in Crystal.",
       "summary": "Examine compiler and standard library changes through the examples in release articles. Look for how type inference affects everyday code.",
       "price": "free"
@@ -2392,6 +2708,7 @@
     {
       "name": "Inside Rust",
       "url": "https://blog.rust-lang.org/inside-rust/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on Rust compiler, tooling and language team projects.",
       "summary": "Use team reports and design updates to follow a proposal through implementation. Compare the compiler work with the testing needed before stabilization.",
       "price": "free"
@@ -2399,6 +2716,7 @@
     {
       "name": "Racket Blog",
       "url": "https://blog.racket-lang.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches language-oriented programming and the Racket runtime.",
       "summary": "Read explanations of compiler and library changes. Follow how developers use macros and language extensions to build new forms of notation.",
       "price": "free"
@@ -2406,6 +2724,7 @@
     {
       "name": "The Julia Language Blog",
       "url": "https://julialang.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about multiple dispatch and scientific computing.",
       "summary": "Follow numerical examples and compiler improvements from the Julia community. Compare the high-level expression of a calculation with the code the runtime can specialize.",
       "price": "free"
@@ -2413,6 +2732,7 @@
     {
       "name": "Haskell.org Blog",
       "url": "https://blog.haskell.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind the Haskell toolchain and developer experience.",
       "summary": "Browse articles on compiler tooling, packages and the language server. Follow how a change to a tool affects the feedback available while editing a program.",
       "price": "free"
@@ -2420,6 +2740,7 @@
     {
       "name": "JetBrains – Kotlin Blog",
       "url": "https://blog.jetbrains.com/kotlin/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on Kotlin language features and multiplatform development.",
       "summary": "Work through code samples explaining language and compiler changes. Check what can be shared between targets and what still depends on a platform.",
       "price": "free"
@@ -2427,6 +2748,7 @@
     {
       "name": "JetBrains – IntelliJ Platform Blog",
       "url": "https://blog.jetbrains.com/platform/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches IDE infrastructure and plugin development.",
       "summary": "Explore how plugins participate in analysis and editing. Track the responsibilities of an extension when work moves off the user interface thread.",
       "price": "free"
@@ -2434,6 +2756,7 @@
     {
       "name": "Saeloun – Ruby and Rails Engineering",
       "url": "https://blog.saeloun.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about Ruby and Rails implementation changes.",
       "summary": "Read short comparisons of framework behavior across versions. Reproduce a query or migration example to see what changes for an existing application.",
       "price": "free"
@@ -2441,6 +2764,7 @@
     {
       "name": "Fly.io – The Ruby Dispatch",
       "url": "https://fly.io/ruby-dispatch/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind deploying and scaling Ruby applications.",
       "summary": "Follow articles about running Rails on distributed infrastructure. Compare approaches to process management, storage and request routing.",
       "price": "free"
@@ -2448,6 +2772,7 @@
     {
       "name": "Industrial Logic – Technical Articles",
       "url": "https://www.industriallogic.com/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on refactoring, test design and incremental software delivery.",
       "summary": "Use examples from software teams to practice breaking a large change into smaller steps. Check where tests provide feedback during a refactoring.",
       "price": "free"
@@ -2455,6 +2780,7 @@
     {
       "name": "ACM SIGPLAN Blog",
       "url": "https://blog.sigplan.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches programming languages, compilers and verification.",
       "summary": "Read research explanations by language designers and compiler authors. Follow references from a high-level idea to the formal construction in a paper.",
       "price": "free"
@@ -2462,6 +2788,7 @@
     {
       "name": "Berkeley Artificial Intelligence Research Blog",
       "url": "https://bair.berkeley.edu/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about robotics, vision and learning algorithms.",
       "summary": "Lab members explain methods from their papers with figures and experiments. Compare what a demonstration shows with the evidence in the linked research.",
       "price": "free"
@@ -2469,6 +2796,7 @@
     {
       "name": "Machine Learning at Carnegie Mellon Blog",
       "url": "https://blog.ml.cmu.edu/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind statistical learning and AI research.",
       "summary": "Read accessible explanations of research projects and follow the links to technical papers. Check how an experiment distinguishes a new method from its baseline.",
       "price": "free"
@@ -2476,6 +2804,7 @@
     {
       "name": "OpenAI News",
       "url": "https://openai.com/news/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "feedUrl": "https://openai.com/news/rss.xml",
       "description": "Follow OpenAI model releases, research findings, deployment reports and safety evaluations.",
       "summary": "OpenAI News brings together model announcements, engineering articles and safety reports. Follow the links to system cards and technical papers to compare evaluation methods, benchmark results and limitations across model releases.",
@@ -2484,6 +2813,7 @@
     {
       "name": "OpenAI Engineering",
       "url": "https://openai.com/news/engineering/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "feedUrl": "https://openai.com/news/engineering/rss.xml",
       "description": "Read engineering articles on infrastructure and tools for AI applications.",
       "summary": "Read case studies on scaling developer tools and reducing latency. Compare the bottleneck engineers measured with the changes they made to address it.",
@@ -2492,6 +2822,7 @@
     {
       "name": "Together AI Blog",
       "url": "https://www.together.ai/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches distributed training and model inference.",
       "summary": "Explore technical reports about serving and training models. Inspect how changes to precision, batching and hardware affect throughput.",
       "price": "free"
@@ -2499,6 +2830,7 @@
     {
       "name": "Modal Blog",
       "url": "https://modal.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about cloud execution and GPU infrastructure.",
       "summary": "Trace what happens between a remote function call and the start of a workload. Compare the costs of loading code, moving data and initializing a GPU.",
       "price": "free"
@@ -2506,6 +2838,7 @@
     {
       "name": "LMSYS Org Blog",
       "url": "https://www.lmsys.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind language model serving and evaluation.",
       "summary": "Read reports about comparing models and scheduling inference requests. Examine how prompt choice or traffic patterns affect the reported ranking or speed.",
       "price": "free"
@@ -2513,6 +2846,7 @@
     {
       "name": "vLLM Blog",
       "url": "https://vllm.ai/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on high-throughput inference for language models.",
       "summary": "Study how inference engines schedule requests and reuse cached attention state. Compare latency and throughput across workloads before interpreting a benchmark.",
       "price": "free"
@@ -2520,6 +2854,7 @@
     {
       "name": "MLflow Blog",
       "url": "https://mlflow.org/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches experiment tracking and model evaluation.",
       "summary": "Follow examples of recording model runs and evaluating outputs. Identify which inputs and artifacts are needed to reproduce a comparison.",
       "price": "free"
@@ -2527,6 +2862,7 @@
     {
       "name": "TensorFlow Blog",
       "url": "https://blog.tensorflow.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about model training and deployment across devices.",
       "summary": "Read engineering walkthroughs of machine learning projects. Compare the execution constraints of training a model on a server and running it on a device.",
       "price": "free"
@@ -2534,6 +2870,7 @@
     {
       "name": "Redis Blog",
       "url": "https://redis.io/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind in-memory data structures and distributed caching.",
       "summary": "Find technical articles on memory use and data access. Compare how a chosen data structure affects latency and storage for a workload.",
       "price": "free"
@@ -2541,6 +2878,7 @@
     {
       "name": "DuckDB Engineering Blog",
       "url": "https://duckdb.org/news/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on analytical SQL and columnar query execution.",
       "summary": "Explore query optimization and file format internals. Use the SQL examples to connect a change in a query plan to the amount of data read.",
       "price": "free"
@@ -2548,6 +2886,7 @@
     {
       "name": "Tiger Data – Engineering",
       "url": "https://www.tigerdata.com/blog/tag/engineering",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches time-series storage and PostgreSQL internals.",
       "summary": "Read engineering explanations of compression and query execution. Compare the access patterns of recent measurements and historical aggregates.",
       "price": "free"
@@ -2555,6 +2894,7 @@
     {
       "name": "DBOS Blog",
       "url": "https://www.dbos.dev/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about durable execution and database-backed workflows.",
       "summary": "Follow the execution of a workflow across a failure. Identify which operations are recorded in a database and which may run again during recovery.",
       "price": "free"
@@ -2562,6 +2902,7 @@
     {
       "name": "Polars Blog",
       "url": "https://pola.rs/posts/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind DataFrame execution and query optimization.",
       "summary": "Read about expression planning, streaming and memory use. Compare an eager computation with a plan that can push filters closer to the input.",
       "price": "free"
@@ -2569,6 +2910,7 @@
     {
       "name": "Ibis Project Blog",
       "url": "https://ibis-project.org/posts",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on portable analytics with Python expressions.",
       "summary": "Use the examples to see how one expression translates to different database backends. Check where computation happens and when data moves into Python.",
       "price": "free"
@@ -2576,6 +2918,7 @@
     {
       "name": "Trino Blog",
       "url": "https://trino.io/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches distributed SQL and federated query execution.",
       "summary": "Study connector behavior and query planning. Follow what work is delegated to a source system and what must happen on Trino workers.",
       "price": "free"
@@ -2583,6 +2926,7 @@
     {
       "name": "Apache Hudi Blog",
       "url": "https://hudi.apache.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about incremental data processing and table storage.",
       "summary": "Read how updates and deletes are recorded in analytical tables. Compare the work done during ingestion with the cost of serving a later read.",
       "price": "free"
@@ -2590,6 +2934,7 @@
     {
       "name": "Apache Doris Blog",
       "url": "https://doris.apache.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind analytical databases and columnar storage.",
       "summary": "Browse implementation articles and workload studies. Connect data partitioning and indexing decisions to query latency and resource use.",
       "price": "free"
@@ -2597,6 +2942,7 @@
     {
       "name": "StarRocks Blog",
       "url": "https://www.starrocks.io/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on real-time analytics and SQL optimization.",
       "summary": "Follow accounts of analytical workloads and database migrations. Check how the shape and freshness of source data influence the query plan.",
       "price": "free"
@@ -2604,6 +2950,7 @@
     {
       "name": "Citus Data Blog",
       "url": "https://www.citusdata.com/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches distributed PostgreSQL and sharding.",
       "summary": "Study examples of distributing tables across workers. Compare queries that stay on one shard with joins requiring data from several nodes.",
       "price": "free"
@@ -2611,6 +2958,7 @@
     {
       "name": "pganalyze Blog",
       "url": "https://pganalyze.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about PostgreSQL performance and query planning.",
       "summary": "Read investigations of real query plans. Identify an inaccurate estimate or an expensive scan and examine what the proposed change does to the plan.",
       "price": "free"
@@ -2618,6 +2966,7 @@
     {
       "name": "Prisma Blog",
       "url": "https://www.prisma.io/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind typed database access and ORM implementation.",
       "summary": "Follow engineering posts on translating application queries into SQL. Compare the convenience of a generated client with the work performed by the database.",
       "price": "free"
@@ -2625,6 +2974,7 @@
     {
       "name": "EDB – PostgreSQL Blog",
       "url": "https://www.enterprisedb.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on PostgreSQL internals and operations.",
       "summary": "Browse articles about database administration, performance and replication. Examine the workload and configuration behind each operational recommendation.",
       "price": "free"
@@ -2632,6 +2982,7 @@
     {
       "name": "Crunchy Data – PostgreSQL Blog",
       "url": "https://www.crunchydata.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches SQL, PostGIS and PostgreSQL operations.",
       "summary": "Use the runnable examples to explore queries and extensions. Compare how different SQL formulations process the same set of records.",
       "price": "free"
@@ -2639,6 +2990,7 @@
     {
       "name": "Microsoft Agent Framework Blog",
       "url": "https://devblogs.microsoft.com/agent-framework/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about AI agent orchestration and workflow execution.",
       "summary": "Follow examples of coordinating model calls with application code. Track how state passes between steps and where a workflow can pause.",
       "price": "free"
@@ -2646,6 +2998,7 @@
     {
       "name": "Microsoft for Java Developers",
       "url": "https://devblogs.microsoft.com/java/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind Java tooling, application development and JVM workloads.",
       "summary": "Read engineering articles on Java runtimes and development environments. Compare the effect of a tooling change on building and running an application.",
       "price": "free"
@@ -2653,6 +3006,7 @@
     {
       "name": "Microsoft for Go Developers",
       "url": "https://devblogs.microsoft.com/go/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on Go runtime integration and developer tools.",
       "summary": "Read technical posts from the Go team at Microsoft. Check how runtime, build and platform choices affect compiling and distributing a Go application.",
       "price": "free"
@@ -2660,6 +3014,7 @@
     {
       "name": "Aspire Blog",
       "url": "https://devblogs.microsoft.com/aspire/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches composing and testing distributed applications.",
       "summary": "Follow examples that connect several services in a development environment. Trace how configuration and telemetry move across process boundaries.",
       "price": "free"
@@ -2667,6 +3022,7 @@
     {
       "name": "Azure SDK Blog",
       "url": "https://devblogs.microsoft.com/azure-sdk/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about client library design and cloud APIs.",
       "summary": "Compare how SDKs in different languages expose similar services. Look for shared approaches to authentication, retries and long-running operations.",
       "price": "free"
@@ -2674,6 +3030,7 @@
     {
       "name": "Azure VM Runtime Team Blog",
       "url": "https://devblogs.microsoft.com/azure-vm-runtime/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind virtual machine runtimes and cloud infrastructure.",
       "summary": "Read accounts of engineering work close to the virtual machine boundary. Examine how host and guest behavior influence compatibility and reliability.",
       "price": "free"
@@ -2681,6 +3038,7 @@
     {
       "name": "Azure Cosmos DB Blog",
       "url": "https://devblogs.microsoft.com/cosmosdb/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on distributed data modeling and partitioning.",
       "summary": "Follow examples of choosing partition keys and indexing policies. Compare the request cost of accessing a single partition with a query spanning many partitions.",
       "price": "free"
@@ -2688,6 +3046,7 @@
     {
       "name": "Azure DevOps Blog",
       "url": "https://devblogs.microsoft.com/devops/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches continuous integration and release pipelines.",
       "summary": "Read technical walkthroughs of build and deployment workflows. Identify how a pipeline selects work, produces artifacts and reports failures.",
       "price": "free"
@@ -2695,6 +3054,7 @@
     {
       "name": "OData Blog",
       "url": "https://devblogs.microsoft.com/odata/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about queryable HTTP services and data models.",
       "summary": "Work through server and client examples. Trace how a filter or projection expressed in a URL translates into operations on application data.",
       "price": "free"
@@ -2702,6 +3062,7 @@
     {
       "name": "Windows Command Line Blog",
       "url": "https://devblogs.microsoft.com/commandline/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind Windows Terminal, console internals and WSL.",
       "summary": "Follow explanations of terminal rendering and Linux integration. Compare what a shell writes with what the terminal displays.",
       "price": "free"
@@ -2709,6 +3070,7 @@
     {
       "name": "#ifdef Windows",
       "url": "https://devblogs.microsoft.com/ifdef-windows/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on Windows application development and native APIs.",
       "summary": "Explore code examples from Windows platform engineers. Trace how a desktop application interacts with the operating system and its user interface services.",
       "price": "free"
@@ -2716,6 +3078,7 @@
     {
       "name": "Windows MIDI and Music Development Blog",
       "url": "https://devblogs.microsoft.com/windows-music-dev/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches MIDI services and low-latency music software.",
       "summary": "Read about the route a musical event takes between software and a device. Look for the timing and compatibility constraints of each interface.",
       "price": "free"
@@ -2723,6 +3086,7 @@
     {
       "name": "React Native for Windows Blog",
       "url": "https://devblogs.microsoft.com/react-native/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about cross-platform React Native applications.",
       "summary": "Follow articles about native components and rendering on Windows. Identify which parts of an application can share JavaScript and which require platform code.",
       "price": "free"
@@ -2730,6 +3094,7 @@
     {
       "name": "Performance and Diagnostics Blog",
       "url": "https://devblogs.microsoft.com/performance-diagnostics/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind profiling and debugging applications.",
       "summary": "Read examples of investigating memory use and execution time. Connect the evidence shown in a diagnostic view with the code responsible for a slowdown.",
       "price": "free"
@@ -2737,6 +3102,7 @@
     {
       "name": "PIX on Windows Blog",
       "url": "https://devblogs.microsoft.com/pix/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on GPU profiling and Direct3D frame debugging.",
       "summary": "Follow examples of inspecting a frame capture and timing GPU work. Look for bottlenecks caused by resource use or synchronization between commands.",
       "price": "free"
@@ -2744,6 +3110,7 @@
     {
       "name": "Google Testing Blog",
       "url": "https://testing.googleblog.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore how the team approaches test automation and software quality at Google.",
       "summary": "Use the Testing on the Toilet posts to investigate a single testing habit. Compare short examples of tests that communicate intent with ones that are hard to maintain.",
       "price": "free"
@@ -2751,6 +3118,7 @@
     {
       "name": "Agile Alliance – Experience Reports",
       "url": "https://agilealliance.org/resources/experience-reports/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read about agile software delivery in practice.",
       "summary": "Browse conference reports written by practitioners who changed how their teams work. Check the stated goals, organizational constraints and outcomes of each change.",
       "price": "free"
@@ -2758,6 +3126,7 @@
     {
       "name": "Crisp – Software Development Blog",
       "url": "https://blog.crisp.se/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study engineering decisions behind team collaboration, facilitation and agile development.",
       "summary": "Read accounts of teams experimenting with planning and coordination. Compare how the authors adapt a practice to different organizations.",
       "price": "free"
@@ -2765,6 +3134,7 @@
     {
       "name": "CocoaPods Blog",
       "url": "https://blog.cocoapods.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read engineering articles on dependency management for Apple platforms.",
       "summary": "Read historical engineering articles about distributing libraries and maintaining the package index. Trace how repository growth affected the design of the tooling.",
       "price": "free"
@@ -2772,6 +3142,7 @@
     {
       "name": "ByteDance Seed – AI Infrastructure",
       "url": "https://seed.bytedance.com/en/blog_list/ai-infra",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Study distributed model training and communication between GPUs.",
       "summary": "Start with VeOmni and COMET to compare two kinds of engineering work. One addresses how to train models across modalities, while the other targets communication overhead in mixture-of-experts workloads.",
       "price": "free"

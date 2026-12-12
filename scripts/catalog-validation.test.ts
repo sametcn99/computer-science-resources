@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { validateFile } from './catalog-validation'
+import { validateFile, validateSummaries } from './catalog-validation'
 
 function topic(url: string, id = 'video-courses') {
   validateFile(
@@ -10,6 +10,7 @@ function topic(url: string, id = 'video-courses') {
         {
           name: 'Introduction to programming',
           url,
+          addedAt: '2026-05-16T21:47:34Z',
           description: 'Learn programming through guided lessons.',
           summary:
             'Follow a course about writing your first program, then use variables, loops and functions to build a small project.',
@@ -59,4 +60,26 @@ test('single videos and invalid playlist links are rejected', () => {
 test('written resources and coding projects about video stay in their subject', () => {
   topic('https://example.org/learn/video-player', 'coding-exercises')
   topic('https://example.org/system-design/youtube', 'system-design')
+})
+
+test('require a real UTC addition time shared by repeated listings', () => {
+  const row = {
+    url: 'https://example.org/',
+    summary: 'Example',
+    description: 'Learn',
+    addedAt: '2026-05-16T21:47:34Z'
+  }
+  expect(validateSummaries([row, row]).size).toBe(1)
+  for (const addedAt of ['2026-02-30T00:00:00Z', '2999-01-01T00:00:00Z', '2026-01-01', 'invalid'])
+    expect(() => validateSummaries([{ ...row, addedAt }])).toThrow('addedAt')
+  expect(() => validateSummaries([row, { ...row, addedAt: '2026-05-16T21:47:35Z' }])).toThrow(
+    'Conflicting addedAt'
+  )
+  expect(() =>
+    validateFile(
+      'topic',
+      { name: 'Examples', resources: [{ ...row, addedAt: undefined }] },
+      'example.json'
+    )
+  ).toThrow('addedAt')
 })

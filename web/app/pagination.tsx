@@ -191,20 +191,6 @@ export function Pagination({
           )}
         </div>
       </div>
-      {!local && page === 1 && count > 10 && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-(--soft)">
-          Jump to page
-          {Array.from({ length: Math.floor((count - 1) / 10) }, (_, i) => (i + 1) * 10).map((n) => (
-            <SiteLink
-              key={n}
-              className="inline-flex min-h-9 min-w-9 items-center justify-center text-(--accent) hover:underline"
-              href={pagePath(base, n)}
-            >
-              {n}
-            </SiteLink>
-          ))}
-        </div>
-      )}
     </nav>
   )
 }

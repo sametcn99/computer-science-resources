@@ -1,13 +1,13 @@
 import { storage } from '../../shared/runtime/database'
 import { record } from '../metadata/schedule'
-import { catalogSources } from '../catalog'
+import { catalogSources, sites } from '../catalog'
 import { openStore, poll, publish } from './store'
 
 export async function runRSS() {
   const concurrency = Number(Bun.env.RSS_REFRESH_CONCURRENCY ?? 8)
   if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 48)
     throw Error('RSS_REFRESH_CONCURRENCY must be an integer from 1 to 48')
-  const db = openStore(storage, await catalogSources())
+  const db = openStore(storage, await catalogSources(), Date.now(), await sites())
   try {
     if (!Bun.argv.includes('--init')) {
       const watch = Bun.argv.includes('--watch')

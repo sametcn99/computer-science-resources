@@ -1,4 +1,6 @@
-import type { CatalogSource } from '../catalog'
+import type { CatalogSource, Site } from '../catalog'
+import { resourceAnnouncements } from './announcements'
+import type { Post } from '../../shared/rss/posts'
 import { buildFeed, removeUnpublishedArticles } from './search-index'
 import { openRuntime } from '../runtime'
 import { current } from '../../shared/rss/publication'
@@ -45,16 +47,27 @@ export function intervalFor(posts: FeedPosts, now: number) {
   )
 }
 
-export function openStore(root: string, rows: CatalogSource[], now = Date.now()) {
+export function openStore(
+  root: string,
+  rows: CatalogSource[],
+  now = Date.now(),
+  inventory?: Site[]
+) {
   if (!rows.length) throw Error('Missing RSS catalog')
   const db = openRuntime(root)
-  const store = Object.assign(db, { rows, single: singleHost(rows), expiresAt: Infinity })
+  const store = Object.assign(db, {
+    rows,
+    single: singleHost(rows),
+    expiresAt: Infinity,
+    announcements: [] as Post[]
+  })
   db.transaction(() => {
+    if (inventory) store.announcements = resourceAnnouncements(db, inventory, now, retention)
     db.run(`CREATE TABLE IF NOT EXISTS rss_events(
       sequence INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT UNIQUE, payload TEXT, discovered INTEGER)`)
     db.run('CREATE INDEX IF NOT EXISTS event_age ON rss_events(discovered)')
     db.run(
-      'INSERT OR IGNORE INTO rss_events(url,payload,discovered) SELECT url,payload,? FROM articles',
+      'INSERT OR IGNORE INTO rss_events(url,payload,discovered) SELECT url,payload,? FROM articles WHERE url NOT IN (SELECT url FROM rss_events)',
       [now]
     )
     const active = new Set(rows.map((row) => row.url))
@@ -124,21 +137,22 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
         entries.set(feed.url, retained)
       }
 
+      const announcements = db.announcements.filter((post) => post.published! >= cutoff)
       // A cursor, facet list and compressed export must expire together.
       const expiredSlots = db
-        .query<{ slot: number }, [string]>(`
+        .query<{ slot: number }, [string, string]>(`
       SELECT DISTINCT p.slot FROM articles a JOIN positions p ON p.article=a.id
-      WHERE a.source NOT IN (SELECT url FROM sources)
+      WHERE (a.source NOT IN (SELECT url FROM sources) AND a.url NOT IN (SELECT value FROM json_each(?)))
         OR json_extract(a.payload,'$.published') IS NULL
         OR json_extract(a.payload,'$.published') < ?
     `)
-        .all(cutoff)
+        .all(JSON.stringify(announcements.map((post) => post.url)), cutoff)
       for (const { slot } of expiredSlots) {
         db.run('DELETE FROM positions WHERE slot=?', [slot])
         db.run('DELETE FROM publications WHERE slot=?', [slot])
       }
 
-      const posts = collectPosts(db.rows, links, Object.fromEntries(entries))
+      const posts = collectPosts(db.rows, links, Object.fromEntries(entries), announcements)
       const previous = current(db)
       let manifest: Publication | undefined
       if (!posts.length) {

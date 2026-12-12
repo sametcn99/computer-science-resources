@@ -2,7 +2,8 @@ import { publisherCount, searchFeed } from './query'
 import type { Post } from '../../../shared/rss/posts'
 import { all, categories, sections } from '../catalog'
 import { metadataFor, schemaPage } from '../seo'
-import { siteName } from '../shared'
+import { publicChannel } from '../../../shared/telegram-channel'
+import { siteName, origin } from '../shared'
 import { connection } from 'next/server'
 import { current } from '../../../shared/rss/publication'
 import Reader from './reader'
@@ -51,6 +52,7 @@ export default async function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
       <Reader
+        telegram={publicChannel(origin)}
         connections={
           process.env.WEBHOOK_SERVICE ? (process.env.CSBUDDY_DEMO === '1' ? 'demo' : 'enabled') : ''
         }

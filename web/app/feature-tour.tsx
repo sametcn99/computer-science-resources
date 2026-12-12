@@ -176,6 +176,7 @@ function TourSection({
   choose,
   href,
   action,
+  secondaryAction,
   reverse = false,
   color,
   children
@@ -189,6 +190,7 @@ function TourSection({
   choose: (index: number) => void
   href: string
   action: string
+  secondaryAction?: ReactNode
   reverse?: boolean
   color: string
   children: ReactNode
@@ -251,6 +253,7 @@ function TourSection({
         >
           {action} <ArrowRight />
         </SiteLink>
+        {secondaryAction}
       </div>
       <div
         ref={ref}
@@ -278,7 +281,7 @@ function TourSection({
   )
 }
 
-export function FeatureTour({ examples }: { examples: Example[] }) {
+export function FeatureTour({ examples, telegram }: { examples: Example[]; telegram?: string }) {
   const [topic, setTopic] = useState(0)
   const [view, setView] = useState(0)
   const [task, setTask] = useState(0)
@@ -333,6 +336,20 @@ export function FeatureTour({ examples }: { examples: Example[] }) {
         choose={setView}
         href="/rss"
         action="Open RSS Feed"
+        secondaryAction={
+          telegram && (
+            <div className="mt-3">
+              <a
+                href={'https://t.me/' + telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gap-2 text-inherit! font-semibold hover:underline underline-offset-4"
+              >
+                <Send aria-hidden="true" /> Follow on Telegram <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+          )
+        }
       >
         <div className="flex items-center gap-2 p-2 mb-3">
           <Rss />

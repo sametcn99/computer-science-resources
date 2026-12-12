@@ -17,7 +17,7 @@ const compose = [
 ]
 try {
   await $`${compose} build`
-  await $`${compose} up -d --no-build --wait --wait-timeout 90 app webhooks connections-auth connections-delivery vault-sync`
+  await $`${compose} up -d --no-build --wait --wait-timeout 90 app webhooks connections-auth connections-delivery vault-sync telegram`
   const address = (await $`${compose} port app 3000`.text()).trim()
   const get = (path: string) =>
     fetch('http://' + address + path, { signal: AbortSignal.timeout(5000) })
@@ -56,6 +56,29 @@ try {
   }
   await $`${compose} up -d --no-build --wait --wait-timeout 120 worker`
   const initial = await ready()
+  expect(await (await get('/rss')).text()).toContain('https://t.me/csbuddy_smoke')
+  const receipt =
+    await $`${compose} exec -T telegram bun --preload /telegram.ts dist/check.js test-message`.text()
+  expect(receipt).toContain('Sent test message 42')
+  // Insert an event after the initial cursor is established and verify the running service delivers it.
+  const state = async () =>
+    await $`${compose} exec -T telegram bun -e ${`
+    import {Database} from 'bun:sqlite'
+    const db = new Database('/data/telegram.sqlite',{readonly:true})
+    console.log(JSON.stringify({cursor:db.query('SELECT cursor FROM progress').get()?.cursor,
+      receipt:db.query("SELECT message FROM queue WHERE url='https://example.org/new'").get()?.message}))
+  `}`.json()
+  for (let i = 0; i < 25 && (await state()).cursor == null; i++) await Bun.sleep(1000)
+  expect((await state()).cursor).toBeNumber()
+  await $`${compose} exec -T worker bun -e ${`
+    import {Database} from 'bun:sqlite'
+    const db = new Database('/storage/csbuddy.sqlite')
+    const url = 'https://example.org/new'
+    const payload = JSON.parse(db.query('SELECT payload FROM rss_events LIMIT 1').get().payload)
+    db.run('INSERT INTO rss_events(url,payload,discovered) VALUES(?,?,?)',[url,JSON.stringify({...payload,url}),Date.now()])
+  `}`
+  for (let i = 0; i < 25 && !(await state()).receipt; i++) await Bun.sleep(1000)
+  expect((await state()).receipt).toBe(42)
   const operational =
     await $`${compose} exec -T webhooks bun -e 'console.log(JSON.stringify(await (await fetch("http://127.0.0.1:4318/internal/metrics")).json()))'`.json()
   expect(operational.worker.workerRssBytes).toBeGreaterThan(0)

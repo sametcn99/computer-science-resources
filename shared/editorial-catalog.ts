@@ -55,6 +55,7 @@ export const categories = catalog.map((c) => {
       t.resources.map((r) => ({
         ...(r.accessCheck ? { accessCheck: r.accessCheck } : {}),
         name: r.name,
+        addedAt: r.addedAt,
         url: r.url,
         description: r.description,
         price: r.price,

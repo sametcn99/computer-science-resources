@@ -8,6 +8,7 @@
     {
       "name": "Hacker News",
       "url": "https://news.ycombinator.com/",
+      "addedAt": "2026-12-11T00:27:17Z",
       "description": "Browse front-page stories about computing, science and startups.",
       "summary": "Follow links selected by the Hacker News community and open the discussion alongside each submission. Compare a technical claim with comments from practitioners who have worked on similar systems.",
       "price": "free"
@@ -15,6 +16,7 @@
     {
       "name": "Hacker News – New",
       "url": "https://news.ycombinator.com/newest",
+      "addedAt": "2026-12-11T00:27:17Z",
       "description": "See the newest submissions before they reach the front page.",
       "summary": "Browse recent submissions in chronological order to find early project releases, research notes and technical writing. Open a story’s discussion to see the first questions from readers.",
       "price": "free"
@@ -22,6 +24,7 @@
     {
       "name": "Hacker News – Ask HN",
       "url": "https://news.ycombinator.com/ask",
+      "addedAt": "2026-12-11T00:27:17Z",
       "description": "Explore community questions about engineering decisions, careers and tools.",
       "summary": "Read how developers approach a practical problem and compare the tradeoffs in their answers. Look for details about team size, workloads and constraints before applying a recommendation.",
       "price": "free"
@@ -29,6 +32,7 @@
     {
       "name": "Hacker News – Show HN",
       "url": "https://news.ycombinator.com/show",
+      "addedAt": "2026-12-11T00:27:17Z",
       "description": "Try projects shared by their creators and read the technical feedback.",
       "summary": "Find prototypes, developer tools and open-source projects that people have built. Follow the discussion to learn why the author chose a particular design and how early users tested it.",
       "price": "free"
@@ -36,6 +40,7 @@
     {
       "name": "Hacker News – Jobs",
       "url": "https://news.ycombinator.com/jobs",
+      "addedAt": "2026-12-11T00:27:17Z",
       "description": "Find startup openings posted by Y Combinator companies.",
       "summary": "Explore roles at startups and follow each listing to the employer’s description. Compare the engineering responsibilities, experience requirements and location policies across teams.",
       "price": "free"
@@ -43,6 +48,7 @@
     {
       "name": "Hacker News – Comments",
       "url": "https://news.ycombinator.com/newcomments",
+      "addedAt": "2026-12-11T00:27:17Z",
       "description": "Follow the latest replies across active Hacker News threads.",
       "summary": "Read recent comments as they arrive across different discussions. Use the parent and story links to reconstruct the context of a reply before following a technical debate.",
       "price": "free"
@@ -50,6 +56,7 @@
     {
       "name": "Hacker News – Past",
       "url": "https://news.ycombinator.com/front",
+      "addedAt": "2026-12-11T00:27:17Z",
       "description": "Revisit popular submissions and discussions from previous days.",
       "summary": "Browse a historical front page by date to see how developers responded to a release or research result at the time. Compare those early reactions with later reports and adoption.",
       "price": "free"
@@ -57,6 +64,7 @@
     {
       "name": "Hacker News – Best",
       "url": "https://news.ycombinator.com/best",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Explore recent submissions with the most votes.",
       "summary": "Read the linked material alongside its discussion. Compare which technical details readers found important across several highly ranked submissions.",
       "price": "free"
@@ -64,6 +72,7 @@
     {
       "name": "Hacker News – New Ask HN",
       "url": "https://news.ycombinator.com/asknew",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Browse the latest questions submitted to Ask HN.",
       "summary": "Find fresh questions about software design and engineering practice. Follow how an initial problem statement changes as readers ask for context.",
       "price": "free"
@@ -71,6 +80,7 @@
     {
       "name": "Hacker News – New Show HN",
       "url": "https://news.ycombinator.com/shownew",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Find newly submitted projects and prototypes.",
       "summary": "Explore work while its first users are trying it out. Read the author’s explanation and compare the intended use with early feedback from developers.",
       "price": "free"
@@ -78,6 +88,7 @@
     {
       "name": "Hacker News – Best Comments",
       "url": "https://news.ycombinator.com/bestcomments",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read highly rated recent contributions to discussions.",
       "summary": "Open the parent thread to understand the question a comment addresses. Follow technical explanations back to the evidence and examples readers cite.",
       "price": "free"
@@ -85,6 +96,7 @@
     {
       "name": "Hacker News – Active Threads",
       "url": "https://news.ycombinator.com/active",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Follow discussions with substantial recent activity.",
       "summary": "Find conversations that are still developing. Use the thread structure to compare different answers to a technical question and follow later corrections.",
       "price": "free"
@@ -92,6 +104,7 @@
     {
       "name": "Hacker News – Classic",
       "url": "https://news.ycombinator.com/classic",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Browse stories ranked using votes from longstanding accounts.",
       "summary": "Compare this selection with the regular front page. Open the comments to see how readers connect a current project with earlier tools and research.",
       "price": "free"
@@ -99,6 +112,7 @@
     {
       "name": "Hacker News – Second-Chance Pool",
       "url": "https://news.ycombinator.com/pool",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Discover submissions selected for another opportunity on the front page.",
       "summary": "Browse links that readers may have missed when first submitted. Read the source and look at the existing discussion before following a renewed conversation.",
       "price": "free"
@@ -106,6 +120,7 @@
     {
       "name": "Hacker News – Invited Reposts",
       "url": "https://news.ycombinator.com/invited",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Find overlooked submissions that authors were invited to share again.",
       "summary": "Explore articles and projects that received little initial attention. Follow the discussion links to see the technical context behind each submission.",
       "price": "free"
@@ -113,6 +128,7 @@
     {
       "name": "Hacker News – Launch HN",
       "url": "https://news.ycombinator.com/launches",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Browse Y Combinator startup launches and technical discussions.",
       "summary": "Read founders’ explanations of the problems they are solving. Look for details on implementation, limitations and alternatives in their replies to readers.",
       "price": "free"
@@ -120,6 +136,7 @@
     {
       "name": "Hacker News – Comment Highlights",
       "url": "https://news.ycombinator.com/highlights",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read a selection of notable comments from past discussions.",
       "summary": "Open each thread to see what prompted a technical explanation or first-hand account. Follow the surrounding replies for corrections and additional references.",
       "price": "free"
@@ -127,6 +144,7 @@
     {
       "name": "Hacker News – New Account Submissions",
       "url": "https://news.ycombinator.com/noobstories",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Browse stories submitted by recently created accounts.",
       "summary": "Explore technical writing and projects shared by newer community members. Check the original source and compare the author’s claims with the discussion.",
       "price": "free"
@@ -134,6 +152,7 @@
     {
       "name": "Hacker News – New Account Comments",
       "url": "https://news.ycombinator.com/noobcomments",
+      "addedAt": "2026-12-11T21:17:04Z",
       "description": "Read contributions from new accounts across Hacker News threads.",
       "summary": "Use the parent links to place each reply in context. Look for questions from newcomers and explanations by people involved in the project under discussion.",
       "price": "free"

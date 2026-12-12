@@ -1,3 +1,4 @@
+import { resourceTimestamp } from '../shared/resources'
 import { readCatalog } from '../data/catalog'
 import { validateFile, validateSummaries } from './catalog-validation'
 
@@ -15,6 +16,7 @@ for (const { previous, current } of moved) {
     throw Error('Invalid resource move ' + previous)
 }
 for (const { entry } of await Bun.file('data/paused.json').json()) {
+  resourceTimestamp(entry)
   if (summaries.has(entry.url)) throw Error('Paused resource still active ' + entry.url)
 }
 for (const url of Object.keys(await Bun.file('data/practice-tasks.json').json())) {

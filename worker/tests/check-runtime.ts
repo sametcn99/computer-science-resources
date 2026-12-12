@@ -36,11 +36,24 @@ try {
   db.run('INSERT INTO previews VALUES(?,?,?)', [url, '{"title":"Saved"}', now])
   expect(db.query('SELECT hex(webp) AS bytes FROM images').get()).toEqual({ bytes: '010203' })
   expect(db.query('SELECT rank FROM ranks').get()).toEqual({ rank: 23 })
+  const addedAt = '2026-05-16T21:47:34Z'
   const rows = [
-    { url, name: 'Example' },
-    { url: 'https://other.org/', name: 'Other' }
+    { url, name: 'Example', addedAt },
+    { url: 'https://other.org/', name: 'Other', addedAt }
   ]
+  const dates = () => db.query('SELECT url, added_at FROM resource_dates ORDER BY url').values()
+  seedJobs(db, [
+    { ...rows[0], addedAt: '2026-05-15T00:00:00Z' },
+    { url: 'https://removed.org/', name: 'Removed', addedAt }
+  ])
+  expect(dates()[0]).toEqual([url, Date.parse('2026-05-15T00:00:00Z')])
   const catalog = seedJobs(db, rows)
+  const expectedDates = rows.map((row) => [row.url, Date.parse(row.addedAt)])
+  expect(dates()).toEqual(expectedDates)
+  seedJobs(db, rows)
+  expect(dates()).toEqual(expectedDates)
+  expect(() => seedJobs(db, [{ ...rows[0], addedAt: 'bad' }])).toThrow('Invalid addedAt')
+  expect(dates()).toEqual(expectedDates)
   const job = (kind: string, target: string) =>
     db
       .query<Job, [string, string]>('SELECT * FROM jobs WHERE kind=? AND target=?')
@@ -109,11 +122,23 @@ try {
   expect(() => reader.run('DELETE FROM feeds')).toThrow()
   reader.close()
   const before = current(writer)
-  writer.run('UPDATE sources SET discovery=12345 WHERE feed IS NULL')
-  writer.run('DROP TABLE rss_discovery; PRAGMA user_version=2')
+  writer.run('DROP TABLE resource_history; PRAGMA user_version=4')
   writer.close()
+  const v5 = openRuntime(base)
+  expect(schemaVersion(v5)).toBe(5)
+  expect(v5.query('SELECT count(*) FROM resource_history').values()).toEqual([[0]])
+  expect(current(v5)).toEqual(before)
+  v5.run('DROP TABLE resource_dates; PRAGMA user_version=3')
+  v5.close()
+  const fromV3 = openRuntime(base)
+  expect(schemaVersion(fromV3)).toBe(5)
+  expect(fromV3.query('SELECT count(*) FROM resource_dates').values()).toEqual([[0]])
+  expect(current(fromV3)).toEqual(before)
+  fromV3.run('UPDATE sources SET discovery=12345 WHERE feed IS NULL')
+  fromV3.run('DROP TABLE rss_discovery; PRAGMA user_version=2')
+  fromV3.close()
   const migrated = openRuntime(base)
-  expect(schemaVersion(migrated)).toBe(3)
+  expect(schemaVersion(migrated)).toBe(5)
   expect(
     migrated.query('SELECT DISTINCT discovery FROM sources WHERE feed IS NULL').values()
   ).toEqual([[1]])
@@ -130,7 +155,7 @@ try {
   `)
   legacyRanks.close()
   const upgraded = openRuntime(base)
-  expect(schemaVersion(upgraded)).toBe(3)
+  expect(schemaVersion(upgraded)).toBe(5)
   expect(upgraded.query('SELECT count(*) n FROM catalog_rank_order').get()).toEqual({ n: 0 })
   expect(current(upgraded)).toEqual(before)
   expect(upgraded.query("SELECT count(*) n FROM terms WHERE terms MATCH 'New'").get()).toEqual({

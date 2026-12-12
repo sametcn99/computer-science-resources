@@ -49,7 +49,7 @@ jobs:
         run: bun run check:search && bun run check:ranking
 
       - name: Verify RSS discovery, persistence and worker scheduling
-        run: bun run check:rss
+        run: bun run check:rss && bun run check:telegram
 
       - name: Verify webhook deliveries, lifecycle and personal feeds
         run: bun run check:connections && bun run check:security
