@@ -2,7 +2,7 @@
 
 Choose a personal feed to read matching articles in a feed reader, a webhook to send them to an app, or enable both on a verified webhook connection. CSBuddy checks feeds on the server, so deliveries continue after you close the browser. You can create several connections with different destinations, filters and schedules. Each has its own management key. You can use them without an account or OAuth.
 
-[Personal feeds](#personal-feeds) · [Recipes](#automation-recipes) · [Webhook setup](#create-a-connection) · [Filters](#choose-articles) · [Schedules](#schedule-deliveries) · [Templates](#customize-the-payload) · [Manage connections](#manage-existing-connections) · [History](#check-delivery-history) · [Lifecycle](#connection-lifecycle) · [Recovery](#recover-access) · [Unsubscribe](#stop-deliveries) · [API](#management-api) · [Local setup](#run-locally)
+[Personal feeds](#personal-feeds) · [Recipes](#automation-recipes) · [Webhook setup](#create-a-connection) · [Filters](#choose-articles) · [Schedules](#schedule-deliveries) · [Templates](#customize-the-payload) · [Manage connections](#manage-existing-connections) · [History](#check-delivery-history) · [Lifecycle](#connection-lifecycle) · [Recovery](#recover-access) · [Unsubscribe](#stop-deliveries) · [How it works](#how-connections-works) · [Delivery queue](#inside-the-delivery-queue) · [Operations](#operating-the-service) · [API](#management-api) · [Local setup](#run-locally)
 
 Open **RSS → Connections**. A browser with saved management keys starts on **My connections**. A new browser starts on **Recipes**. Choose **Import** for backup files, management links and webhook recovery.
 
@@ -343,7 +343,7 @@ Open **History** to see up to 30 recent requests with status, HTTP result, durat
 | 429, 5xx or network failure | CSBuddy retries after 1 minute, 5 minutes, 30 minutes, 2 hours and 12 hours. A longer valid `Retry-After` can extend a delay up to 24 hours. |
 | Redirect or other HTTP error | The request fails. Check the final endpoint URL, method and template. |
 
-Use **Retry** on an active connection to submit a failed delivery again. The queued body and delivery ID stay the same. Use **Test webhook** to try the current template after edits.
+Use **Retry** on an active connection to submit a failed delivery again when a stored body exists. The queued body and delivery ID stay the same. Use **Test webhook** to try the current template after edits.
 
 The service limits bodies to 256 KiB, tests to 10 per connection per hour and dispatch attempts to 500 per connection per 24 hours. A destination hostname shares a limit of 120 attempts per minute. Oversized digests split into smaller requests. A single oversized article records 413 locally. Omit summaries or shorten the template and test again.
 
@@ -411,6 +411,161 @@ A recipient can follow the link in `X-CSBuddy-Unsubscribe` or `List-Unsubscribe`
 ## Use a browser agent
 
 Choose **Ask AI** on the RSS page in a WebMCP browser. The [Connections tool guide](agent-access.md#browser-tools-for-rss-connections) explains recipe lookup, sample payloads, filter checks, drafts, delivery diagnostics and confirmed actions. A draft opens this same editor. You enter the destination and verification code and save it yourself. Keep recovery keys and feed URLs out of prompts.
+
+## How Connections works
+
+A connection is a saved set of rules. Creating one adds a record to a shared service. It does not start another RSS crawler, allocate a process or keep a socket open to the destination. The browser can close as soon as setup is complete. The service makes a separate HTTP request for each verification, test or scheduled delivery.
+
+The default [Compose deployment](../compose.yaml) runs three services. The browser and feed reader both contact the public app. The destination only needs to accept incoming requests from the delivery service.
+
+```mermaid
+flowchart TD
+  Publishers[Publisher feeds] --> Worker[RSS worker]
+  Worker --> Snapshot[Current publication]
+  Worker --> Events[New article events]
+  Events --> Match[Match active webhooks]
+  Match --> Wait[Wait for schedule]
+  Wait --> Queue[Delivery queue]
+  Queue --> App[Destination app]
+  Snapshot --> Select[Select latest matches]
+  Reader[Feed reader] -->|GET| Select
+  Select -->|RSS, Atom or JSON| Reader
+```
+
+| Service | Responsibility | Persistent data |
+| --- | --- | --- |
+| `app` | Serves the drawer and proxies management requests and private feed reads to `WEBHOOK_SERVICE`. | Reads the shared catalog. The browser retains the management keys it has saved. |
+| `worker` | Fetches publisher feeds, builds the reader’s current article list and records discoveries. | Writes `/storage/csbuddy.sqlite`. |
+| `webhooks` | Verifies destinations, matches events, schedules work, delivers requests and serves personal feeds. | Reads the worker database and owns `/connections/connections.sqlite` and `/connections/key`. |
+
+The distinction between **publication** and **discovery** matters. A publisher might date a post Monday, but CSBuddy might first discover it Tuesday. The webhook sees a new event on Tuesday. A maximum-age filter still compares the article’s publication time with the time of evaluation. Editing the title of an already known URL does not by itself create another discovery.
+
+### From verification to the first match
+
+1. The [management API](#management-api) accepts the editor configuration. For a new webhook, the service validates the destination and sends a challenge. A successful HTTP response means the destination accepted the challenge. The connection remains pending until the user supplies the code. A verified draft can satisfy this step on save.
+2. Activation records the latest event sequence as the connection’s starting point. With **Only new articles**, events at or before that point are skipped. With backfill enabled, the service also takes up to 5 or 10 matches from the current publication and places them in the waiting list. These articles follow the configured delivery schedule.
+3. The [RSS publisher](../worker/rss/store.ts) commits the publication and new URL entries in `rss_events` together. Each event contains a sequence number, URL, article snapshot and discovery timestamp. During publication the worker prunes events older than 30 days only when their URLs are also absent from the article store.
+4. The [matcher](../webhooks/store.ts) first looks up connections by selected source. When no sources are selected it uses topics, or a catch-all entry if both are empty. It then evaluates the [full filter](#choose-articles), including exclusions and age. Selecting a source does not bypass a topic constraint.
+5. A match creates an `items` row keyed by connection ID and article URL. The same article can go to several destinations. Two rules on one connection cannot enqueue the same URL twice while that row exists.
+
+One ingestion transaction reads at most 50 events and examines at most 500 candidate connections. If a single article matches a widely followed topic, the service saves the last candidate ID alongside its event progress. The next pass continues with the remaining candidates. The checkpoint and matching rows commit together, so a restart cannot advance that checkpoint past unsaved matches.
+
+### Why a feed and a webhook can differ
+
+A personal feed is a view of the latest publication. On each read, the [feed handler](../webhooks/feeds.ts) validates the read token and connection status, checks the read budget and selects up to 50 matching posts in reader order. A standalone feed has no webhook routing entry. A combined connection uses the same filters for both paths.
+
+The service caches up to 128 selections in memory for 60 seconds each. A different stored configuration or publication version produces a new cache key. The service serializes the selection into the requested format and hashes the response body for its ETag. Conditional reads count toward the read budget even when they return 304.
+
+| Situation | Personal feed | Webhook |
+| --- | --- | --- |
+| A matching post predates activation | Can appear immediately. | Requires backfill to include it at activation. |
+| Quiet hours are in effect | A reader can still fetch new matches. | Waiting articles stay in the scheduler. |
+| A filter changes | The next read uses the new selection. | Future matches use the new filter. Previously accepted items can still be sent. |
+| A connection resumes after a pause | The next read can include posts from the pause. | Discovery restarts from the latest sequence. Work queued before the pause can continue. |
+
+## Inside the delivery queue
+
+A waiting article, a delivery and an HTTP attempt are different units. A digest can combine many articles into one delivery. A delivery can require several attempts. **History** shows deliveries, so an article waiting for its scheduled time may have no history entry yet.
+
+### A worked example
+
+Suppose a verified connection uses **15 minutes**, a digest limit of 10, no quiet hours and a JSON template with `{{articles}}`. Its personal feed is enabled. All times below are in the same time zone.
+
+| Time | What happens |
+| --- | --- |
+| 09:00 | Activation records sequence 420. A matching article already in the publication can appear in the feed. With backfill off it creates no delivery. |
+| 09:07 | Event 421 matches. The first waiting item starts the 15-minute interval. |
+| 09:11 | Event 422 fails an exclusion rule. It adds no item and does not restart the timer. |
+| 09:18 | Event 423 matches. A reader polling now can see both new matches. |
+| Around 09:22 | The scheduler can render one digest with events 421 and 423 and assign it a delivery ID. |
+| 09:22 | Suppose the receiver returns 429 with `Retry-After: 120`. The first retry waits at least two minutes because the receiver requested longer than the one-minute default. |
+| 09:24 or later | A 204 response completes the same delivery. History shows one delivery with two attempts. |
+
+The times illustrate eligibility. Source refresh, scheduler wakeups, rate limits and network latency affect the actual arrival time.
+
+### Batching and concurrency
+
+The scheduler checks up to 100 due connections per pass. It considers the oldest waiting item first. If the schedule or quiet hours prevent a batch, the service checks again at the next minute boundary. Instant uses one item. Other schedules take up to the configured digest limit. **Per article** and **Form** payload styles split a batch into individual requests. Oversized batches split recursively until they fit or a single item fails the size check.
+
+Rendering and removing the waiting article bodies happen in one transaction. The URL rows remain for duplicate suppression. Cleanup removes consumed rows once they are more than 30 days old, measured from insertion. This window is separate from the seven-day delivery history.
+
+The service can dispatch four requests concurrently, with at most one in flight per connection. It selects eligible jobs by due time. A later delivery can therefore arrive before an earlier one waiting for a retry. A local quota delay moves the due time to the quota reset without counting an HTTP attempt. A remote 429 counts as an attempt.
+
+### Retries and receiver behavior
+
+```mermaid
+flowchart TD
+  Pending[Pending delivery] -->|Quota available| Sending[Sending]
+  Sending -->|2xx| Success[Success]
+  Sending -->|Transient error with retries left| Pending
+  Sending -->|Other error or retries exhausted| Failed[Failed]
+  Sending -->|Service restarts| Pending
+  Failed -->|Manual retry with stored body| Pending
+```
+
+The service stores the rendered body, format and notification headers before dispatch. At send time it applies destination settings, unsubscribe information and the optional signature. See [Processing deliveries](#processing-deliveries) for the receiver contract and [Check delivery history](#check-delivery-history) for the retry intervals.
+
+A retryable failure allows up to five automatic retries after the first attempt. A pause can interrupt that sequence. On startup the service returns interrupted `sending` rows to `pending`. If the destination processed a request just before a timeout or restart, it can receive that ID again. Use `X-CSBuddy-Delivery` as an idempotency key and return success for an already completed operation. Where possible, commit the ID and the local business change in the same transaction.
+
+A manual retry resets the attempt counter and reuses the stored payload and ID. A local 413 has no stored body to resend. Shorten the template and send a new test instead.
+
+### What happens to queued work after an edit
+
+| Action | Effect on existing work |
+| --- | --- |
+| Change filters, schedule or template only | Waiting articles remain. The scheduler uses the updated settings when forming the next batch. Already rendered deliveries retain their saved payload. |
+| Change routing | Saving clears waiting items and delivery history for that connection, including queued retries. The destination must be verified again unless a matching draft already passed verification. |
+| Pause | Blocks new dispatches and matching. A request already sent may still reach its destination. |
+| Recipient unsubscribes | Clears waiting items and pending or sending records. Completed history remains subject to retention. |
+| Delete | Removes the connection and dependent records. Previously accepted messages remain at the destination. |
+
+Routing changes include the provider, URL, HTTP method, custom headers, forum settings, tags, thread, Telegram chat or Telegram topic. To keep the previous destination’s history while trying a different one, use **Duplicate** and configure a separate connection.
+
+## Operating the service
+
+Run one delivery service per connections volume. The [service loop](../webhooks/main.ts) sleeps for 10 milliseconds after a busy pass and 1.5 seconds after an idle pass or an exception. Each pass waits for its dispatches to finish. These delays are separate from publisher refresh times and delivery schedules.
+
+### Stored data and access
+
+The service uses SQLite in WAL mode. In Compose the writable directory is `/connections`. A direct Bun run uses `.storage/webhooks` unless `WEBHOOK_STORAGE` overrides it.
+
+| Record | What the service keeps |
+| --- | --- |
+| Connection | SHA-256 digest of the bearer authorization value, encrypted configuration, state, activation cursor and lifecycle timestamps. |
+| Personal feed | Separate read-token digest for lookup and an encrypted copy for authenticated retrieval. Rotating a feed token leaves management access intact. |
+| Waiting item | Connection ID, URL, insertion time and article JSON until the item is consumed. |
+| Delivery | Encrypted request data when available, delivery ID, status, attempt count, due time and most recent result. |
+| Draft verification | Temporary in-memory proof bound to the destination. After a restart, start verification again for an unsaved draft. |
+
+The [storage layer](../webhooks/store.ts) uses AES-256-GCM for encrypted fields. Article URLs, waiting article JSON and operational metadata remain readable in SQLite. Protect the whole volume. A database backup without its matching 32-byte key cannot restore encrypted settings or queued bodies. Follow the [backup and deployment instructions](maintenance.md#deployment) and redact private feed paths from access logs.
+
+### Check the queue without sending a test
+
+From the repository root on a running Compose instance, inspect the internal service using the following read-only commands. Keep these endpoints private.
+
+```sh
+docker compose ps
+docker compose exec -T webhooks bun -e 'console.log((await fetch("http://127.0.0.1:4318/health")).status)'
+docker compose exec -T webhooks bun -e 'console.log(await (await fetch("http://127.0.0.1:4318/internal/metrics")).json())'
+```
+
+A 204 from `/health` means the last completed queue pass was less than a minute ago. A 503 can occur before the first pass or after the loop stops making progress. Check source freshness and delivery outcomes separately.
+
+- **Discovery** — Compare `worker.heartbeat` with `now` in milliseconds. If the worker record is missing or stale, check `docker compose logs worker` and the reader’s latest publication.
+- **Queue** — `queue.depth` counts pending and sending deliveries. `oldestAgeMs` measures age since creation, including time intentionally spent waiting for a retry. It is null for an empty queue. Articles waiting for a digest are outside this count.
+- **Attempts** — `total` and `providers` aggregate the current hourly bucket and the preceding 23 buckets. A retry adds another attempt. A failed attempt followed by success contributes to both the error count and the retry count. Rates and mean duration can be null when there are no attempts.
+- **Capacity** — `databaseBytes` measures SQLite pages. `webhookProcessRssBytes` measures resident process memory. Neither value counts articles. See the [metrics implementation](../webhooks/metrics.ts) for the exact queries.
+
+### Diagnose a missing delivery
+
+| Symptom | What to check first |
+| --- | --- |
+| The drawer cannot reach Connections | Check the app’s `WEBHOOK_SERVICE` setting and service health. The management proxy returns 503 when disabled or offline. |
+| A test succeeds but normal deliveries never start | Check activation time, source freshness, exclusions and quiet hours. A test can use sample data even when no real article matches. |
+| An article appears in the feed but History is empty | Compare discovery with activation, then check the first waiting match and schedule. The article may predate activation or still be waiting for a batch. |
+| A delivery stays pending | Inspect its next due time and last HTTP result. Local quotas, an earlier in-flight request or a remote retry delay can defer dispatch. |
+| A private feed returns 503 | A paused connection sets `Retry-After: 3600`. Also check service reachability and whether the worker database is available. |
+| A receiver reports duplicates | Compare delivery IDs before article titles. Repeated IDs indicate repeated attempts of the same delivery. Different connections or a new test can send the same article under different IDs. |
 
 ## Management API
 
