@@ -1,0 +1,449 @@
+{
+  "$schema": "../../../../schemas/topic.json",
+  "order": 110,
+  "name": "Security & Privacy",
+  "searchTitle": "Security & Privacy Personal Blogs",
+  "description": "Read about secure software design, privacy, authentication, applied cryptography and defensive engineering.",
+  "resources": [
+    {
+      "name": "Filippo Valsorda's Articles",
+      "url": "https://words.filippo.io/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Applied cryptographic engineering and protocols.",
+      "summary": "Browse Filippo Valsorda's Articles for articles about applied cryptographic engineering and protocols. Its posts cover technical explanations of cryptographic implementations and library design choices.",
+      "price": "free"
+    },
+    {
+      "name": "A Few Thoughts on Cryptographic Engineering",
+      "url": "https://blog.cryptographyengineering.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Applied cryptography and protocol design.",
+      "summary": "A Few Thoughts on Cryptographic Engineering collects written articles on applied cryptography and protocol design. The archive includes discussions of critical explanations of how cryptographic choices affect privacy and security.",
+      "price": "free"
+    },
+    {
+      "name": "Nicholas Carlini – Technical Writing",
+      "url": "https://nicholas.carlini.com/writing",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Nicholas Carlini – Technical Writing for written articles on machine learning systems and applied methods.",
+      "summary": "Nicholas Carlini – Technical Writing collects written work on machine learning systems and applied methods. The archive includes multiple articles on machine learning systems and applied methods, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "The Desolation of Blog",
+      "url": "https://lapcatsoftware.com/articles/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on software protection and security engineering.",
+      "summary": "The Desolation of Blog publishes written articles on software protection and security engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "ImperialViolet – Technical Writing",
+      "url": "https://www.imperialviolet.org/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on algorithms and computational methods.",
+      "summary": "ImperialViolet – Technical Writing publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Schneier on Security – Technical Writing",
+      "url": "https://www.schneier.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on software protection and security engineering.",
+      "summary": "Schneier on Security – Technical Writing publishes written articles on software protection and security engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Soatok's blog",
+      "url": "https://soatok.blog/b/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Soatok's blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Firstyear's blog-a-log",
+      "url": "https://fy.blackhats.net.au/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Firstyear's blog-a-log publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Gaynor's blog",
+      "url": "https://alexgaynor.net/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Alex Gaynor's blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Lukasz Olejnik's blog",
+      "url": "https://blog.lukaszolejnik.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on software protection and security engineering.",
+      "summary": "Lukasz Olejnik's blog publishes written articles on software protection and security engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Aaron Parecki – Articles",
+      "url": "https://aaronparecki.com/articles",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on OAuth, identity and the independent web.",
+      "summary": "Follow the roles of a client, user and authorization server through a protocol discussion. Compare the problem each proposal addresses with its assumptions about identity.",
+      "price": "free"
+    },
+    {
+      "name": "CybersecKyle",
+      "url": "https://www.kylereddoch.me/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read CybersecKyle on Windows, password and plugin.",
+      "summary": "Read “How to tell whether Windows LAPS actually rotated the password” alongside “Already patched Acronis Backup? Check the cPanel plugin build again”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Tsai",
+      "url": "https://mjtsai.com/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Michael Tsai on AI, Cryptography and Bugs.",
+      "summary": "For developers evaluating AI tools, the archive pairs “NSA Restrictions on AI Cryptography Work” with “Golden Gate Bugs”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "UNMITIGATED RISK",
+      "url": "https://unmitigatedrisk.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read UNMITIGATED RISK on cryptography and Agents.",
+      "summary": "Read “When can regulated systems move to post-quantum cryptography?” alongside “Agents Should Earn Authority, Not Inherit It”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "chs.us",
+      "url": "https://chs.us",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read chs.us on Web, Security and API.",
+      "summary": "Read “Web Security Hub 2026” alongside “API Security Hub 2026”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "PRBS23",
+      "url": "https://www.prbs23.com/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read PRBS23 on Engineering, Rust and open source.",
+      "summary": "Read “Reverse Engineering the Gravity 800 Smoker Controller” alongside “Announcement: FreeFall 800 (v0.1.0)”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "evilsocket",
+      "url": "https://www.evilsocket.net/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read evilsocket on AI, Engineering and Agent.",
+      "summary": "For developers evaluating AI tools, the archive pairs “TP-Link Tapo C200: Hardcoded Keys, Buffer Overflows and Privacy in the Era of AI Assisted Reverse Engineering” with “How to Write an Agent”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Cloudberry Engineering",
+      "url": "https://cloudberry.engineering",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Cloudberry Engineering on Agents, Security and Agentic.",
+      "summary": "Read “Security as Backpressure for Coding Agents” alongside “Agentic Security Engineering”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Nadel",
+      "url": "https://www.bennadel.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ben Nadel on Function and Security.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “An isComponent() Decision Function In ColdFusion” with “Dump4CSP: A ColdFusion Dump Compatible With My Content Security Policy”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Wayne Armstrong",
+      "url": "https://www.dwarmstrong.org/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Daniel Wayne Armstrong on Servers and Encryption.",
+      "summary": "For developers operating services, the archive pairs “Configure SSH for Passwordless Logins to OpenBSD Servers” with “NetBSD 11.1 Installation with Disk Encryption”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Nithin Bekal",
+      "url": "https://nithinbekal.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Nithin Bekal on AI, Rails and authentication.",
+      "summary": "Start with “How I Use AI (Nov 2026)” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Migrate from Devise to Rails authentication generator”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Miloslav Homer",
+      "url": "https://blog.miloslavhomer.cz",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Miloslav Homer on AI and Security.",
+      "summary": "Start with “Overwhelmed by AI Bots” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Security Is A Political Problem”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "ty-porter",
+      "url": "https://blog.ty-porter.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read ty-porter on Server and Engineering.",
+      "summary": "Start with “Preserving Hell Fighter Session Directory Server” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Reverse Engineering A Link to the Past Randomizer”. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "cendyne.dev",
+      "url": "https://cendyne.dev/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read cendyne.dev on LLMs, infrastructure and function.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Fable took my jorb” with “Can you even \"own\" a passkey?”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "BrixIT Blog",
+      "url": "https://blog.brixit.nl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and web development through “Reverse engineering the Variax guitar” and related posts.",
+      "summary": "Read “Reverse engineering the Variax guitar” alongside “CSS is simple, stop making it hard”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Koos Looijesteijn",
+      "url": "https://www.kooslooijesteijn.net/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Koos Looijesteijn on passwords and APIs.",
+      "summary": "Read “How to migrate passwords from Proton Pass to Apple Passwords” alongside “APIs are cool”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Chuck Carroll",
+      "url": "https://chuck.is/writing/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Chuck Carroll on LLMs, Self Hosting and Passwords.",
+      "summary": "Read “Are LLMs 'Other Minds'?” alongside “Self Hosting Passwords”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Ethan Hawksley",
+      "url": "https://hawksley.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ethan Hawksley on passkeys and websites.",
+      "summary": "For developers working on shared codebases, the archive pairs “I don't like passkeys” with “JSON-LD explained for personal websites”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "a terrible device",
+      "url": "https://wretched.computer",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read a terrible device on AI and Engineering.",
+      "summary": "Start with “I don't use generative AI” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Reverse Engineering Crazy Taxi, Part 3”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "text/plain",
+      "url": "https://textslashplain.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read text/plain on Browser, Security and Windows.",
+      "summary": "Start with “Simple Browser Security Improvements” and trace how an implementation choice affects a web application. For web developers, the next reading is “The Windows Security App”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "K3XEC",
+      "url": "https://k3xec.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read K3XEC on kernel, IPv6 and parsers.",
+      "summary": "For systems programmers, the archive pairs “IP over Avian Carriers (Part 12/12) 🕊️” with “can you hear me now? good! (Part 11/12) 🕊️”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Timbits",
+      "url": "https://blog.timcappalli.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Timbits on Web, Authentication and passkeys.",
+      "summary": "For web developers, the archive pairs “Web Authentication API (WebAuthn) Level 3” with “Please, please, please stop using passkeys for encrypting user data”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Ulveon's Thoughts",
+      "url": "https://ulveon.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ulveon's Thoughts on Coding and Windows.",
+      "summary": "Read “Coding was never the hard part” alongside “A eulogy for the most misunderstood Windows version”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Greenman.org",
+      "url": "https://greenman.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Greenman.org on AI and Testing.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Hyperbolic Headlines and AI security” with “Testing is Engineering”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Evan Todd",
+      "url": "https://etodd.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Evan Todd on Passkeys and Git.",
+      "summary": "Read “Passkeys Are Too Hard” alongside “Should I Switch From Git to Jujutsu”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Volution Notes",
+      "url": "https://notes.volution.ro",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore data storage and systems programming through “Designing a single-file mmap-backed read-only hashed multi-table database” and related posts.",
+      "summary": "For developers working with persistent data, the archive pairs “Designing a single-file mmap-backed read-only hashed multi-table database” with “Misusing Linux policy based routing for firewalling”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Satyam Kapoor",
+      "url": "https://satyamkapoor.com/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Satyam Kapoor on AI and Authentication.",
+      "summary": "Start with “AI Generated Experiments – European Driving Resources” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Germany's Unique User Authentication”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Elliot Blackburn",
+      "url": "https://www.elliotblackburn.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Elliot Blackburn on dotfiles, DNS and Encryption.",
+      "summary": "Start with “Managing dotfiles with Nix” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Understanding VPNs vs DNS Encryption: What Actually Protects Your Privacy?”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Songs on the Security of Networks",
+      "url": "https://rys.io/en/index.html",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore infrastructure and AI systems through “Entirely Foreseeable AWS Outages” and related posts.",
+      "summary": "Start with “Entirely Foreseeable AWS Outages” and identify dependencies and possible points of failure. For developers operating services, the next reading is “AI will compromise your cybersecurity posture”. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Almost Secure",
+      "url": "https://palant.info",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Almost Secure on protocol and encryption.",
+      "summary": "For developers operating services, the archive pairs “Supporting Wayland’s XDG activation protocol with Gtk/Glib” with “Analysis of PPPP “encryption””. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Andrea Fortuna",
+      "url": "https://andreafortuna.org/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “AI, quantum computers and the encryption panic: what actually happened” and other articles.",
+      "summary": "For developers evaluating AI tools, “AI, quantum computers and the encryption panic: what actually happened” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “The folder your browser keeps after you clear your history” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "etbe",
+      "url": "https://etbe.coker.com.au/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “The Meaning of Replacing Software” and other articles.",
+      "summary": "In “The Meaning of Replacing Software”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “SSH and Post Quantum Cryptography” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jonah Aragon",
+      "url": "https://www.jonaharagon.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Encryption Mayhem and 256-bit ECC” and other articles.",
+      "summary": "For developers working on shared codebases, “Encryption Mayhem and 256-bit ECC” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “The Protestors' Guide to Smartphone Security” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Key Material",
+      "url": "https://keymaterial.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “The Riemann hypothesis and cryptography” and other articles.",
+      "summary": "Read “The Riemann hypothesis and cryptography” alongside “So you want to deploy FN-DSA”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "BlogGeek.me",
+      "url": "https://bloggeek.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and software engineering through “What exactly is a WebRTC media server?” and other articles.",
+      "summary": "Read “What exactly is a WebRTC media server?” alongside “Is WebRTC safe? Security and privacy explained (2026)”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Andrea Corbellini",
+      "url": "https://andrea.corbellini.blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and software engineering through “This blog has moved to a new domain” and other articles.",
+      "summary": "In “This blog has moved to a new domain”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Testing crash recovery features in a CI environment” next. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Ricky Mondello",
+      "url": "https://rmondello.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Switching Password Managers in 2026” and other articles.",
+      "summary": "In “Switching Password Managers in 2026”, web developers can look for the assumptions behind the author’s conclusions. Read “How I’m Doing at the End of 2025” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Sookocheff",
+      "url": "https://sookocheff.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “Give your LLM memory with a personal knowledge base” and other articles.",
+      "summary": "Start with “Give your LLM memory with a personal knowledge base” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Building your own Tool Calling Agent”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "decryption's blog",
+      "url": "https://blog.decryption.net.au/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and AI systems through “Over Thinking Password Managers in 2026” and other articles.",
+      "summary": "Start with “Over Thinking Password Managers in 2026” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “My Notes on Running LLMs Locally (Part 1)”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Neil Madden",
+      "url": "https://neilmadden.blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Java’s SSLContext protocol name is a footgun” and other articles.",
+      "summary": "Start with “Java’s SSLContext protocol name is a footgun” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Java sealed classes and exhaustive pattern matching”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "With Blue Ink",
+      "url": "https://withblue.ink/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and data storage through “AI agents and the new economics of account takeover” and other articles.",
+      "summary": "Read “AI agents and the new economics of account takeover” alongside “Business logic does not (usually) belong in the database”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Connor's Blog",
+      "url": "https://cedwards.xyz/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Tests Should Listen on Port 0” and other articles.",
+      "summary": "In “Tests Should Listen on Port 0”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Agent Sandboxing” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Growing SWE",
+      "url": "https://growingswe.com/blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and software engineering through “TLS ECH (Encrypted Client Hello) visually explained” and other articles.",
+      "summary": "In “TLS ECH (Encrypted Client Hello) visually explained”, developers operating services can look for the assumptions behind the author’s conclusions. Read “An interactive intro to Elliptic Curve Cryptography (ECC)” next. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "mattst88's blog",
+      "url": "https://mattst88.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “Reverse Engineering the PROM for the SGI O2” and other articles.",
+      "summary": "In “Reverse Engineering the PROM for the SGI O2”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “GNOME 40 available in Gentoo” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Mangum",
+      "url": "https://danielmangum.com/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “Determining Current Arm Cortex-M Security State with GDB” and other articles.",
+      "summary": "For systems programmers, “Determining Current Arm Cortex-M Security State with GDB” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “How Immutable is Your Immutable Root of Trust?” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    }
+  ]
+}

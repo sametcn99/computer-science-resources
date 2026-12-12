@@ -16,6 +16,10 @@ export const choice = (...values: string[]) => ({ type: 'string', enum: values }
 const price = choice(...prices)
 const entry = { name: text, url, slug: text, description: text, price, category: text, topic: text }
 const node = { id: text, name: text, count: integer, path: text }
+export const rssTopic = object(
+  { name: text, count: integer, subtopics: array(object({ name: text, count: integer })) },
+  ['name', 'count']
+)
 const source = object({ name: text, url })
 const numbered = { page: integer, nextPage: nullableInt, total: integer }
 const filters = object(
@@ -53,14 +57,14 @@ export const schemas = {
     },
     [...Object.keys(entry), 'addedAt']
   ),
-  Resource: object({ ...entry, path: text }),
+  Resource: object({ ...entry, path: text, subtopic: text }, [...Object.keys(entry), 'path']),
   Batch: object({
     results: array({ oneOf: [ref('ResourceDetail'), object({ slug: text, error: text })] })
   }),
   Facets: object({
     version: text,
     sources: array(source),
-    topics: array(object({ name: text, count: integer }))
+    topics: array(rssTopic)
   }),
   ResourceDetail: object(
     {
@@ -69,13 +73,17 @@ export const schemas = {
       preview: ref('Preview'),
       ...entry,
       path: text,
+      subtopic: text,
       summary: text,
       exercise: text,
       topics: array(object({ id: text, name: text, path: text, category: text }))
     },
     [...Object.keys(entry), 'path', 'summary', 'topics']
   ),
-  Category: object({ ...node, topics: array(object(node)) }),
+  Category: object({
+    ...node,
+    topics: array(object({ ...node, subtopics: array(object(node)) }, Object.keys(node)))
+  }),
   Categories: object({
     all: object({ path: text, count: integer }),
     categories: array(ref('Category'))
@@ -104,7 +112,7 @@ export const schemas = {
       url,
       summary: text,
       published: nullableText,
-      source: object({ name: text, url, topic: text })
+      source: object({ name: text, url, topic: text, subtopic: text }, ['name', 'url', 'topic'])
     },
     ['title', 'url', 'summary', 'published', 'source']
   ),
@@ -118,7 +126,7 @@ export const schemas = {
     },
     ['count', 'updated', 'version']
   ),
-  RssTopics: object({ version: text, topics: array(object({ name: text, count: integer })) }),
+  RssTopics: object({ version: text, topics: array(rssTopic) }),
   Preset: object({ id: text, name: text, filters }),
   Preview: {
     anyOf: [object({ title: text, description: text, site: text }, ['title']), { type: 'null' }]

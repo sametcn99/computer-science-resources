@@ -48,6 +48,10 @@ for await (const file of new Bun.Glob('web/app/**/route.ts').scan({ dot: true })
           .replace(/^\/resources\/(?!page\/)[^/]+/, '/resources/{category}')
           .replace(/^\/resources\/\{category\}\/(?!page\/)[^/]+/, '/resources/{category}/{topic}')
           .replace(/\/(free|freemium|paid)(?=\/|$)/, '/{price}')
+          .replace(
+            /(\/\{topic\}\/)(?!page\/|\{price\})[^/]+(\/\{price\})?/,
+            (_, prefix, price) => prefix + (price ? '{subtopic}' + price : '{price}')
+          )
         expected.add(method + ' /markdown' + (route === '/' ? '' : route))
       }
     } else expected.add(method + ' ' + path.replace(/\[(\w+)\]/g, '{$1}'))

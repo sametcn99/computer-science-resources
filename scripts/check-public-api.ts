@@ -66,6 +66,26 @@ for (const [path, methods] of Object.entries(spec.paths) as [
 }
 
 const categories = await read('/api/v1/categories')
+for (const section of categories.categories) {
+  for (const topic of section.topics) {
+    if (!topic.subtopics) continue
+    let count = 0
+    for (const child of topic.subtopics) {
+      expect(child.path).toBe(topic.path + '/' + child.id)
+      const result = await read(
+        '/api/v1/resources',
+        '/api/v1/resources?collection=' + encodeURIComponent(child.path)
+      )
+      expect(result.total).toBe(child.count)
+      for (const row of result.resources) {
+        expect(row.topic).toBe(topic.name)
+        expect(row.subtopic).toBe(child.name)
+      }
+      count += child.count
+    }
+    expect(count).toBe(topic.count)
+  }
+}
 const category = categories.categories[0]
 expect(await read('/api/v1/categories/{category}', '/api/v1/categories/' + category.id)).toEqual(
   category

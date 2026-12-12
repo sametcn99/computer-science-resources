@@ -132,6 +132,7 @@ export default function Archive({
       document.removeEventListener('click', trackResource, true)
     }
   }, [])
+  const [showSubtopics, setShowSubtopics] = useState(false)
   const [mounted, setMounted] = useState(false)
   const [searchPage, setSearchPage] = useState<{
     load: ReturnType<typeof resourcePages>
@@ -268,7 +269,8 @@ export default function Archive({
       })
     return () => controller.abort()
   }, [remote, quick, load, current, attempt, savedUrls, refresh, term, c.title, price])
-  const singleTopic = c.topics?.length === 1 ? c.topics[0].id : undefined
+  const singleTopic = !c.parent && c.topics?.length === 1 ? c.topics[0].id : undefined
+  const group = c.topics?.find((t) => t.id === (c.parent?.id ?? c.topic ?? singleTopic))
   const topicBase = '/resources/' + c.category + '/' + (c.topic ?? singleTopic)
   const unfiltered = singleTopic ? '/resources/' + c.category : topicBase
   const canonicalBase =
@@ -415,6 +417,14 @@ export default function Archive({
               <ChevronRight />
             </>
           )}
+          {c.parent && (
+            <>
+              <SiteLink href={'/resources/' + c.category + '/' + c.parent.id}>
+                {c.parent.name}
+              </SiteLink>
+              <ChevronRight />
+            </>
+          )}
           {c.price && !singleTopic ? (
             <SiteLink href={unfiltered}>{c.title}</SiteLink>
           ) : (
@@ -553,6 +563,47 @@ export default function Archive({
             </SiteLink>
           )}
         </div>
+      )}
+      {!term && group?.subtopics && (
+        <nav aria-label={group.name + ' subtopics'} className="mt-4">
+          {mounted && (
+            <button
+              type="button"
+              aria-expanded={showSubtopics}
+              aria-controls="subtopic-links"
+              className="hidden max-700:flex w-full min-h-10 justify-between items-center px-3 border border-(--line) rounded-lg text-sm text-(--accent)"
+              onClick={() => setShowSubtopics(!showSubtopics)}
+            >
+              Browse {group.subtopics.length} subtopics
+              <ChevronDown
+                aria-hidden="true"
+                className={showSubtopics ? 'size-4 rotate-180' : 'size-4'}
+              />
+            </button>
+          )}
+          <div
+            id="subtopic-links"
+            className={
+              'flex flex-wrap gap-2 max-700:mt-2 ' +
+              (mounted && !showSubtopics ? 'max-700:hidden' : '')
+            }
+          >
+            {[group, ...group.subtopics].map((t) => {
+              const id = t === group ? group.id : group.id + '/' + t.id
+              return (
+                <SiteLink
+                  key={id}
+                  href={'/resources/' + c.category + '/' + id}
+                  aria-current={c.topic === id ? 'page' : undefined}
+                  className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-(--line) px-3 py-1 text-[13px] text-(--soft) hover:bg-(--slate-3) hover:text-(--slate-12) aria-[current=page]:border-(--mint-7) aria-[current=page]:bg-(--mint-3) aria-[current=page]:text-(--accent)"
+                >
+                  {t === group ? 'All' : t.name}
+                  <span className="text-xs tabular-nums opacity-80">{t.count}</span>
+                </SiteLink>
+              )
+            })}
+          </div>
+        </nav>
       )}
       {!term && c.topics && !singleTopic && !c.topic && (
         <nav

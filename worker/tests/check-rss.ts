@@ -84,6 +84,11 @@ const inventory = await sites()
 const rssSources = await catalogSources()
 const blog = rssSources.find((source) => source.url === 'https://jvns.ca/')!
 expect(blog.topic).toBe('Personal Blogs')
+expect(blog.subtopic).toBeTruthy()
+expect(
+  collectPosts([blog], { [blog.url]: blog.feedUrl! }, { [blog.feedUrl!]: [post] })[0].source
+    .subtopic
+).toBe(blog.subtopic)
 expect(blog.feedUrl).toBe('https://jvns.ca/atom.xml')
 expect(
   collectPosts([blog], { [blog.url]: blog.feedUrl! }, { [blog.feedUrl!]: [post] })[0].source.topic

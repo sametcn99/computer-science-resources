@@ -18,9 +18,10 @@ export function collectPosts(
   announcements: Post[] = []
 ) {
   const sources = new Map<string, Source>()
-  for (const { name, url, topic, feedUrl } of articleRows) {
+  for (const { name, url, topic, subtopic, feedUrl } of articleRows) {
     const feed = links[url]
-    if (feed && (!sources.has(feed) || feedUrl === feed)) sources.set(feed, { name, url, topic })
+    if (feed && (!sources.has(feed) || feedUrl === feed))
+      sources.set(feed, { name, url, topic, ...(subtopic ? { subtopic } : {}) })
   }
   const unique = new Map<string, Post>()
   for (const [feed, items] of Object.entries(entries)) {

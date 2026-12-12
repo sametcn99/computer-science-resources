@@ -9,17 +9,30 @@ if (positionals.length !== 1)
 const [input] = positionals
 const additions = await Bun.file(input).json()
 if (!additions || typeof additions !== 'object' || Array.isArray(additions))
-  throw new Error('Expected a JSON object keyed by category/topic in ' + input)
+  throw new Error(
+    'Expected a JSON object keyed by category/topic or category/topic/subtopic in ' + input
+  )
 
 type CatalogTopic = Awaited<ReturnType<typeof readCatalog>>[number]['subcategories'][number]
-type MergeTarget = { data: Omit<CatalogTopic, 'id'>; path: string }
+type MergeTarget = {
+  data: Omit<CatalogTopic, 'id' | 'subtopics'>
+  path: string
+  groupUrls?: Set<string>
+}
 const topics = new Map<string, MergeTarget>()
 for (const category of await readCatalog(validateFile)) {
-  for (const { id, ...data } of category.subcategories) {
-    topics.set(category.id + '/' + id, {
-      data,
-      path: `${resourceRoot}/${category.id}/topics/${id}.json`
-    })
+  for (const { subtopics, ...topic } of category.subcategories) {
+    const groupUrls = subtopics
+      ? new Set(topic.resources.map((r) => r.url.replace(/\/$/, '')))
+      : undefined
+    for (const { id, ...data } of subtopics ?? [topic]) {
+      const target = subtopics ? topic.id + '/' + id : id
+      topics.set(category.id + '/' + target, {
+        data,
+        path: resourceRoot + '/' + category.id + '/topics/' + target + '.json',
+        groupUrls
+      })
+    }
   }
 }
 
@@ -28,9 +41,15 @@ let skipped = 0
 const changed = new Set<MergeTarget>()
 for (const [key, rows] of Object.entries(additions)) {
   // Old imports used bare topic IDs. Accept those only when unambiguous.
-  const matches = [...topics.keys()].filter((path) => path === key || path.endsWith('/' + key))
+  const matches = [...topics.keys()].filter(
+    (path) =>
+      path === key ||
+      (!key.includes('/') && path.split('/').length === 2 && path.endsWith('/' + key))
+  )
   if (matches.length !== 1 || !Array.isArray(rows))
-    throw new Error('Expected a unique category/topic key and array for ' + key)
+    throw new Error(
+      'Expected a unique category/topic or category/topic/subtopic key and array for ' + key
+    )
   if (!rows.length) continue
   const topic = topics.get(matches[0])!
   validateFile('topic', { name: key, resources: rows }, topic.path)
@@ -41,6 +60,8 @@ for (const [key, rows] of Object.entries(additions)) {
       skipped++
       continue
     }
+    if (topic.groupUrls?.has(url)) throw Error('URL already listed in another subtopic: ' + url)
+    topic.groupUrls?.add(url)
     urls.add(url)
     topic.data.resources.push(row)
     changed.add(topic)

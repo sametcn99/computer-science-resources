@@ -88,6 +88,15 @@ export function dateLabel(days: Filters['days']) {
   return dateRanges.find(([value]) => value === days)![1]
 }
 
+// A parent already includes all its children. Selecting a child narrows that group.
+export function toggleTopic(selected: string[], value: string) {
+  const parent = value.split(' / ')[0]
+  const remaining = selected.filter((t) =>
+    value === parent ? !t.startsWith(parent + ' / ') : t !== parent
+  )
+  return toggle(remaining, value)
+}
+
 export function toggle(values: string[], value: string) {
   return values.includes(value) ? values.filter((item) => item !== value) : [...values, value]
 }

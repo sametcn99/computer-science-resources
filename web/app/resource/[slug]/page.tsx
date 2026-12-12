@@ -46,10 +46,15 @@ export default async function Detail(props: Props) {
   const related = matches.slice(0, 6)
   const section = sections.find((s) => s.id === row.category)!
   const path = resourcePath(row)
+  const child = topics.find(
+    (t) => t.category === row.category && t.id.startsWith(topics[0].id + '/')
+  )
+  const current = child ?? topics[0]
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: section.name, path: '/resources/' + row.category },
     ...(section.topics.length > 1 ? [{ name: topics[0].name, path: topics[0].path }] : []),
+    ...(child ? [{ name: child.name, path: child.path }] : []),
     { name: row.name, path: canonicalResourcePath(row) }
   ]
   const { title, description } = resourceCopy(row, summary)
@@ -69,7 +74,7 @@ export default async function Detail(props: Props) {
   }
   return (
     <Shell
-      collection={{ base: path, category: row.category, topic: topics[0].id }}
+      collection={{ base: path, category: row.category, topic: current.id }}
       sections={sections}
       total={all.length}
     >
@@ -189,7 +194,7 @@ export default async function Detail(props: Props) {
               [&_a:hover]:text-(--accent) max-800:[&_h2]:text-[18px] max-800:gap-[8px] max-800:flex-wrap"
         >
           <h2 id="similar">Similar resources</h2>
-          <SiteLink href={topics[0].path}>
+          <SiteLink href={current.path}>
             View topic <ArrowRight />
           </SiteLink>
         </div>

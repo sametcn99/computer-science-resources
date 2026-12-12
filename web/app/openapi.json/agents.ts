@@ -41,6 +41,12 @@ const rpcErrors = {
 }
 const category = parameter('category', text, 'Category ID.', 'interactive', true, 'path')
 const topic = parameter('topic', text, 'Topic ID.', 'coding-exercises', true, 'path')
+const tierOrSubtopic = parameter('price', text, 'Price tier or subtopic ID.', 'free', true, 'path')
+const blogPath = [
+  { ...category, example: 'articles-research' },
+  { ...topic, example: 'personal-blogs' }
+]
+const subtopic = parameter('subtopic', text, 'Subtopic ID.', 'systems', true, 'path')
 const price = parameter(
   'price',
   choice('free', 'freemium', 'paid'),
@@ -83,13 +89,23 @@ export const agentPaths = {
   ),
   '/markdown/resources/{category}/{topic}/{price}': archive(
     'readPriceTopic',
-    'Read a Markdown topic by price',
-    [category, topic, price]
+    'Read a Markdown subtopic or a topic by price',
+    [category, topic, tierOrSubtopic]
   ),
   '/markdown/resources/{category}/{topic}/{price}/page/{page}': archive(
     'readPriceTopicPage',
-    'Page through a Markdown topic by price',
-    [category, topic, price, page]
+    'Page through a Markdown subtopic or a topic by price',
+    [category, topic, tierOrSubtopic, page]
+  ),
+  '/markdown/resources/{category}/{topic}/{subtopic}/{price}': archive(
+    'readPriceSubtopic',
+    'Read a Markdown subtopic by price',
+    [...blogPath, subtopic, price]
+  ),
+  '/markdown/resources/{category}/{topic}/{subtopic}/{price}/page/{page}': archive(
+    'readPriceSubtopicPage',
+    'Page through a Markdown subtopic by price',
+    [...blogPath, subtopic, price, page]
   ),
   '/sitemap.xml': download('getSitemap', 'List canonical site URLs', 'application/xml'),
   '/robots.txt': download('getCrawlerPolicy', 'Read crawler directives', 'text/plain'),

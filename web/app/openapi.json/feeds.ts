@@ -1,6 +1,6 @@
 import { maxQuery } from '../../../shared/search'
 import { maxSources, maxTopics } from '../rss/filters'
-import { array, choice, integer, object, ref, text, nullableText, url } from './models'
+import { rssTopic, array, choice, integer, object, ref, text, nullableText, url } from './models'
 import {
   bad,
   content,
@@ -200,7 +200,11 @@ export const dataPaths = {
             expiresAt: integer,
             title: text,
             published: text,
-            source: object({ name: text, url, topic: text })
+            source: object({ name: text, url, topic: text, subtopic: text }, [
+              'name',
+              'url',
+              'topic'
+            ])
           })
         )
       }),
@@ -261,7 +265,7 @@ export const dataPaths = {
       {
         errors: unchanged,
         description:
-          'Returns topic names and article counts for the current snapshot. Use a name as the topics filter in the article search.'
+          'Returns topic counts with optional subtopics. Filter by parent name or combine the names as Personal Blogs / Databases. Parent counts include all children.'
       }
     )
   },
@@ -361,7 +365,7 @@ export const dataPaths = {
           object({
             version: text,
             sources: listOfPairs(text, text),
-            topics: array(object({ name: text, count: integer }))
+            topics: array(rssTopic)
           }),
           object({ version: text, sources: listOfPairs(text, text) }),
           object({ rows: array(ref('Post')) }),

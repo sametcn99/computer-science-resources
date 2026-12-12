@@ -101,6 +101,26 @@ const report = [
     (c) => '| ' + display(c.name) + ' | ' + fmt(c.topics.length) + ' | ' + fmt(c.rows.length) + ' |'
   ),
   '',
+  ...categories.flatMap((category) =>
+    category.topics.flatMap((topic) =>
+      topic.subtopics
+        ? [
+            '### ' + display(category.name) + ' / ' + display(topic.name),
+            '',
+            'The ' +
+              fmt(topic.rows.length) +
+              ' URLs below are already counted in their parent topic.',
+            '',
+            '| Subtopic | Unique URLs |',
+            '| --- | ---: |',
+            ...topic.subtopics.map(
+              (child) => '| ' + display(child.name) + ' | ' + fmt(child.rows.length) + ' |'
+            ),
+            ''
+          ]
+        : []
+    )
+  ),
   '## Pricing',
   '',
   '| Price | Unique URLs |',

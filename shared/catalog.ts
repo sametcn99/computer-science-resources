@@ -3,10 +3,25 @@ import { studyGuide } from './study-guides'
 import { categories, editorial, rankCatalog } from './editorial-catalog'
 export { categories, searchTitles, summaries } from './editorial-catalog'
 import { popularPicks, popularPicksByPrice } from './popular'
-import { pagePath, pageSize, prices, type Entry, type Price, type Section } from './resources'
+import {
+  pagePath,
+  pageSize,
+  prices,
+  type Entry,
+  type Price,
+  type Section,
+  type TopicSection
+} from './resources'
 
 function topicLinks(c: (typeof categories)[number]) {
-  return c.topics.map((t) => ({ id: t.id, name: t.name, count: t.rows.length }))
+  return c.topics.map((t) => ({
+    id: t.id,
+    name: t.name,
+    count: t.rows.length,
+    ...(t.subtopics
+      ? { subtopics: t.subtopics.map((s) => ({ id: s.id, name: s.name, count: s.rows.length })) }
+      : {})
+  }))
 }
 export const sections = categories.map((c) => ({
   id: c.id,
@@ -24,7 +39,8 @@ export type Collection = {
   description: string
   rows: Entry[]
   category?: string
-  topics?: Section[]
+  topics?: TopicSection[]
+  parent?: Section
   topic?: string
   guide?: ReturnType<typeof studyGuide>
   availablePrices?: Price[]
@@ -50,7 +66,7 @@ function add(collection: Collection, equivalent?: string) {
   const count = Math.max(1, Math.ceil(starts.length / pageSize))
   // A category with one topic exposes the same list at both legacy paths.
   const canonicalBase =
-    collection.topic && !collection.price && collection.topics?.length === 1
+    collection.topic && !collection.parent && !collection.price && collection.topics?.length === 1
       ? '/resources/' + collection.category
       : collection.base
   for (let page = 1; page <= count; page++)
@@ -94,37 +110,41 @@ for (const c of categories) {
     description: c.description,
     rows: c.rows
   })
-  for (const t of c.topics) {
-    const topicBase = base + '/' + t.id
-    const info = {
-      ...common,
-      topic: t.id,
-      availablePrices: available(t.rows),
-      searchTitle: t.searchTitle
+  for (const group of c.topics)
+    for (const t of [group, ...(group.subtopics ?? [])]) {
+      const child = t !== group
+      const topic = child ? group.id + '/' + t.id : t.id
+      const topicBase = base + '/' + topic
+      const info = {
+        ...common,
+        topic,
+        parent: child ? { id: group.id, name: group.name, count: group.rows.length } : undefined,
+        availablePrices: available(t.rows),
+        searchTitle: t.searchTitle
+      }
+      add({
+        ...info,
+        base: topicBase,
+        title: t.name,
+        description:
+          t.description ?? `Browse ${t.rows.length} resources for ${t.name}. ${c.description}`,
+        rows: t.rows
+      })
+      for (const price of prices) {
+        const rows = t.rows.filter((r) => r.price === price)
+        add(
+          {
+            ...info,
+            base: topicBase + '/' + price,
+            price,
+            title: t.name,
+            description:
+              t.description ??
+              `Explore ${rows.length} ${price} resources for ${t.name}. ${c.description}`,
+            rows
+          },
+          rows.length === t.rows.length ? pages.get(topicBase)!.canonical : undefined
+        )
+      }
     }
-    add({
-      ...info,
-      base: topicBase,
-      title: t.name,
-      description:
-        t.description ?? `Browse ${t.rows.length} resources for ${t.name}. ${c.description}`,
-      rows: t.rows
-    })
-    for (const price of prices) {
-      const rows = t.rows.filter((r) => r.price === price)
-      add(
-        {
-          ...info,
-          base: topicBase + '/' + price,
-          price,
-          title: t.name,
-          description:
-            t.description ??
-            `Explore ${rows.length} ${price} resources for ${t.name}. ${c.description}`,
-          rows
-        },
-        rows.length === t.rows.length ? pages.get(topicBase)!.canonical : undefined
-      )
-    }
-  }
 }

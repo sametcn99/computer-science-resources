@@ -88,6 +88,102 @@
         "query": "machine learning",
         "days": "7"
       }
+    },
+    {
+      "id": "personal-blogs-ai",
+      "name": "AI & Machine Learning",
+      "filters": {
+        "topics": ["Personal Blogs / AI & Machine Learning"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-software-engineering",
+      "name": "Software Engineering",
+      "filters": {
+        "topics": ["Personal Blogs / Software Engineering"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-web",
+      "name": "Web Development",
+      "filters": {
+        "topics": ["Personal Blogs / Web Development"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-mobile",
+      "name": "Mobile Development",
+      "filters": {
+        "topics": ["Personal Blogs / Mobile Development"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-languages",
+      "name": "Programming Languages",
+      "filters": {
+        "topics": ["Personal Blogs / Programming Languages"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-systems",
+      "name": "Systems Programming",
+      "filters": {
+        "topics": ["Personal Blogs / Systems Programming"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-infrastructure",
+      "name": "Cloud & Infrastructure",
+      "filters": {
+        "topics": ["Personal Blogs / Cloud & Infrastructure"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-databases",
+      "name": "Databases",
+      "filters": {
+        "topics": ["Personal Blogs / Databases"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-data-science",
+      "name": "Data Science & Algorithms",
+      "filters": {
+        "topics": ["Personal Blogs / Data Science & Algorithms"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-tools",
+      "name": "Developer Tools",
+      "filters": {
+        "topics": ["Personal Blogs / Developer Tools"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-security",
+      "name": "Security & Privacy",
+      "filters": {
+        "topics": ["Personal Blogs / Security & Privacy"],
+        "days": "30"
+      }
+    },
+    {
+      "id": "personal-blogs-hardware",
+      "name": "Hardware & Graphics",
+      "filters": {
+        "topics": ["Personal Blogs / Hardware & Graphics"],
+        "days": "30"
+      }
     }
   ]
 }

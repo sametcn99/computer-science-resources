@@ -23,7 +23,9 @@ const now = Date.now()
 let clock = now
 const queue = store(':memory:', 'test', () => clock)
 const url = 'https://example.org/'
-const sources = [{ url, feedUrl: url + 'feed', name: 'Publisher', topic: 'Databases' }]
+const sources = [
+  { url, feedUrl: url + 'feed', name: 'Publisher', topic: 'Databases', subtopic: 'Query Engines' }
+]
 let db = openStore(root, sources, now)
 try {
   queue.ingest(db)
@@ -36,6 +38,19 @@ try {
   db.run('UPDATE feeds SET posts=?', [JSON.stringify([post])])
   publish(db, now)
   const item = current(db).initial[0]
+  expect(item.source.subtopic).toBe('Query Engines')
+  const key = 'Databases / Query Engines'
+  for (const topic of ['Databases', key, 'Other / Query Engines', 'Query Engines']) {
+    const params = new URLSearchParams({ topic })
+    const expected = topic === key || topic === 'Databases' ? 1 : 0
+    expect((await searchFeed(params).json()).total).toBe(expected)
+    params.set('mode', 'keys')
+    expect((await searchFeed(params).json()).length).toBe(expected)
+  }
+  const facets = await searchFeed(new URLSearchParams({ mode: 'facets' })).json()
+  expect(facets.topics).toEqual([
+    { name: 'Databases', count: 1, subtopics: [{ name: 'Query Engines', count: 1 }] }
+  ])
   const version = current(db).version
   expect(resourcePublishers(version, db, now)).toEqual([[url]])
   expect(resourcePublishers(version, db, item.expiresAt)).toEqual([])
@@ -123,6 +138,8 @@ try {
   await go(id, { headers: { 'Sec-Purpose': 'prefetch' } })
   expect(event('reader').status).toBe(204)
   const page = await searchFeed(new URLSearchParams('window=7d&q=indexes&topic=Databases')).json()
+  const childPage = await searchFeed(new URLSearchParams({ window: '7d', topic: key })).json()
+  expect(childPage.rows).toEqual(page.rows)
   expect(page.rows[0]).toMatchObject({
     opens: 3,
     outboundOpens: 2,

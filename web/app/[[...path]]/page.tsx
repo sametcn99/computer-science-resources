@@ -56,7 +56,9 @@ export default async function Page(props: Props) {
       name: sections.find((s) => s.id === c.category)!.name,
       path: '/resources/' + c.category
     })
-  if (c.topic && c.topics!.length > 1)
+  if (c.parent)
+    crumbs.push({ name: c.parent.name, path: '/resources/' + c.category + '/' + c.parent.id })
+  if (c.topic && (c.parent || c.topics!.length > 1))
     crumbs.push({ name: c.title, path: '/resources/' + c.category + '/' + c.topic })
   if (c.price && c.availablePrices?.length !== 1) crumbs.push({ name: c.price, path: c.base })
   if (page > 1) crumbs.push({ name: 'Page ' + page, path: canonical })

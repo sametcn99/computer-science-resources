@@ -2,6 +2,7 @@ import video from '../data/catalog-settings/video.json'
 import { resourceTimestamp } from '../shared/resources'
 import { basename } from 'node:path'
 import Ajv from 'ajv'
+import groupSchema from '../data/schemas/topic-group.json'
 import categorySchema from '../data/schemas/category.json'
 import topicSchema from '../data/schemas/topic.json'
 
@@ -16,7 +17,11 @@ const ajv = new Ajv({
     }
   }
 })
-const validators = { category: ajv.compile(categorySchema), topic: ajv.compile(topicSchema) }
+const validators = {
+  group: ajv.compile(groupSchema),
+  category: ajv.compile(categorySchema),
+  topic: ajv.compile(topicSchema)
+}
 // Offline checks can identify player links and topic placement. Reviewers
 // verify English instruction, lesson count and the channel's full content.
 function checkVideoLink(value: string, topic: string) {

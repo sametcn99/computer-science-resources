@@ -1,6 +1,6 @@
 import { forumFields, compose, type Payload } from './payloads'
 import { telegramPost, telegramTarget, type TelegramSettings } from './telegram'
-import type { Post } from './rss/posts'
+import { matchesTopic, type Post } from './rss/posts'
 import { normalize, wholeWord } from './search'
 
 export const templates = {
@@ -65,7 +65,7 @@ export type Article = Post & { discoveredAt: string }
 export function matches(c: Config, p: Post, now = Date.now()) {
   if (c.mostRead && (!(p.opens && p.opens > 0) || (p.expiresAt ?? 0) <= now)) return false
   if (c.hours && Date.parse(p.published ?? '') < now - c.hours * 3600000) return false
-  if (c.topics.length && !c.topics.includes(p.source.topic)) return false
+  if (!matchesTopic(c.topics, p.source)) return false
   if (c.sources.length && !c.sources.includes(p.source.url)) return false
   if (c.excludedSources.includes(p.source.url)) return false
   const fields: Record<string, string> = {

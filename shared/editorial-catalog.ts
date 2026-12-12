@@ -1,6 +1,6 @@
 import priority from '../data/catalog-settings/editorial-priority.json'
 import moves from '../data/resource-moves.json'
-import { readCatalog } from '../data/catalog'
+import { readCatalog, interleave } from '../data/catalog'
 import type { Entry } from './resources'
 import type { RankCatalog } from './runtime/catalog-order'
 
@@ -43,13 +43,13 @@ function canonicalSlug(url: string) {
 }
 
 export const categories = catalog.map((c) => {
-  const topics = c.subcategories.map((t) => ({
-    id: t.id,
-    name: t.name,
-    searchTitle: t.searchTitle,
-    description: t.description,
-    rows: unique(
+  const topics = c.subcategories.map((t) => {
+    const byUrl = new Map(
+      t.subtopics?.flatMap((child) => child.resources.map((r) => [r.url, child.name] as const))
+    )
+    const rows = unique(
       t.resources.map((r) => ({
+        ...(byUrl.has(r.url) ? { subtopic: byUrl.get(r.url) } : {}),
         ...(r.accessCheck ? { accessCheck: r.accessCheck } : {}),
         ...(r.exercise ? { exercise: r.exercise } : {}),
         name: r.name,
@@ -63,7 +63,23 @@ export const categories = catalog.map((c) => {
         topic: t.name
       }))
     )
-  }))
+    const entries = new Map(rows.map((row) => [row.url, row]))
+    const subtopics = t.subtopics?.map((child) => ({
+      id: child.id,
+      name: child.name,
+      description: child.description,
+      searchTitle: child.searchTitle,
+      rows: child.resources.map((r) => entries.get(r.url)!)
+    }))
+    return {
+      id: t.id,
+      name: t.name,
+      description: t.description,
+      searchTitle: t.searchTitle,
+      rows,
+      subtopics
+    }
+  })
   return {
     id: c.id,
     name: c.name,
@@ -72,11 +88,7 @@ export const categories = catalog.map((c) => {
     description: c.description,
     topics,
     // Interleave topics so the category's first pages represent the full subject.
-    rows: unique(
-      Array.from({ length: Math.max(...topics.map((t) => t.rows.length)) }, (_, i) =>
-        topics.flatMap((t) => (t.rows[i] ? [t.rows[i]] : []))
-      ).flat()
-    )
+    rows: unique(interleave(topics.map((t) => t.rows)))
   }
 })
 
@@ -91,12 +103,16 @@ const collections: RankCatalog['collections'] = [{ base: '/', rows: forRanking(e
 for (const category of categories) {
   const base = '/resources/' + category.id
   collections.push({ base, rows: forRanking(category.rows) })
-  for (const topic of category.topics)
-    collections.push({
-      base: base + '/' + topic.id,
-      rows: forRanking(topic.rows),
-      priceRoutes: true
-    })
+  for (const parent of category.topics)
+    for (const topic of [
+      parent,
+      ...(parent.subtopics ?? []).map((t) => ({ ...t, id: parent.id + '/' + t.id }))
+    ])
+      collections.push({
+        base: base + '/' + topic.id,
+        rows: forRanking(topic.rows),
+        priceRoutes: true
+      })
 }
 export const rankCatalog: RankCatalog = {
   id: Bun.SHA256.hash(JSON.stringify(collections), 'hex'),

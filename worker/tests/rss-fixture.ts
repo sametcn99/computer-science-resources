@@ -7,7 +7,11 @@ export async function fixture(root: string, now: number) {
   if (existsSync(root + '/csbuddy.sqlite')) throw Error('Fixture requires an unused RSS directory')
   const rows = await catalogSources()
   const db = openStore(root, rows, now)
-  const sample = rows.filter((row) => !row.feedUrl).slice(0, 5)
+  const unpinned = rows.filter((row) => !row.feedUrl)
+  const sample = [
+    ...unpinned.filter((row) => !row.subtopic).slice(0, 4),
+    unpinned.find((row) => row.topic === 'Personal Blogs' && row.subtopic === 'Databases')!
+  ]
   for (const [group, row] of sample.entries()) {
     const url = 'https://example.org/feed/' + group
     const rows = Array.from({ length: 20 }, (_, index) => {

@@ -4,6 +4,7 @@ import publications from '../data/catalog-settings/publications.json'
 import guides from '../data/catalog-settings/study-guides.json'
 import { validateRssFiles } from '../data/rss-schemas'
 import { readRules, validateSources } from '../data/rss-config'
+import { topicLabel } from '../shared/rss/posts'
 import { resourceTimestamp } from '../shared/resources'
 import { readCatalog } from '../data/catalog'
 import { validateFile, validateSummaries } from './catalog-validation'
@@ -30,7 +31,15 @@ validateSources(
   rules,
   topics.flatMap((t) => t.resources.map(({ url }) => ({ url, topic: t.name })))
 )
-validateRssFiles(new Set(topics.map((t) => t.name)), summaries)
+validateRssFiles(
+  new Set(
+    topics.flatMap((t) => [
+      t.name,
+      ...(t.subtopics ?? []).map((s) => topicLabel({ topic: t.name, subtopic: s.name }))
+    ])
+  ),
+  summaries
+)
 console.log('Validated RSS rules for', rules.pins.size, 'pinned feeds.')
 console.log(
   `Validated ${categories.length} categories, ${topics.length} topics and ${entries.length} entries (${summaries.size} distinct URLs).`

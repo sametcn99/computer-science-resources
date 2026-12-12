@@ -16,4 +16,4 @@ bun run build:catalog
 bun run dev
 ```
 
-[rss-fixture.ts](rss-fixture.ts) creates 100 articles and sample preview data. Keep the live worker stopped for this directory. After stopping the server, run `unset CSBUDDY_STORAGE` to return to the default store. For production-build measurements, follow the [performance guide](../../docs/performance.md).
+[rss-fixture.ts](rss-fixture.ts) creates 100 articles, including 20 under Personal Blogs / Databases, and sample preview data. Keep the live worker stopped for this directory. After stopping the server, run `unset CSBUDDY_STORAGE` to return to the default store. For production-build measurements, follow the [performance guide](../../docs/performance.md).

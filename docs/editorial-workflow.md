@@ -102,9 +102,35 @@ flowchart TD
 | Course, university material or guided project | Check the syllabus, a lesson, instructions and an assignment or outcome. Distinguish prerequisites from things the resource teaches. |
 | Practice platform, lab, educational game or interview preparation | Identify a runnable task, challenge, feedback mechanism or worked solution. A standalone utility or empty playground supplies too little instruction. |
 | Journal, research repository, proceedings or technical publication | Review several written pieces and link to the collection or a stable topical index. A single article can support the recommendation. |
-| Personal blog, team blog or multi-author archive | Choose **Personal Blogs**, **Engineering Publications** or **Technical Articles** based on authorship and scope. Check that the archive contains substantive computing work. |
+| Personal blog, team blog or multi-author archive | Choose **Personal Blogs**, **Engineering Publications** or **Technical Articles** based on authorship and scope. For [Personal Blogs](../data/resources/articles-research/topics/personal-blogs/), choose one subject file based on recurring themes. Check that the archive contains substantive computing work. |
 | Product homepage, generic documentation, API reference, newsletter or podcast | Look for a qualifying course, guided lab or written collection within the site. Decline the original suggestion if none fits. |
 | Multilingual site | Verify complete English lessons, instructions, exercises and assessment material. Link to the English edition or a fully eligible series. Hold uncertain candidates. |
+
+### Classify a personal blog
+
+Choose **Articles & Research → Personal Blogs** for an individual author’s technical archive. Link to the readable English archive. Use the author byline and several articles to distinguish a personal blog from a company publication. A social profile can help establish authorship. A dated article provides evidence of activity.
+
+1. Check the author, language, access terms and recurring technical subjects. For an active-blog search, record a qualifying article URL and its original publication date within the requested window. A feed refresh, an edit or the catalog’s `addedAt` date cannot establish when a post first appeared.
+2. Select one subject from the table. For mixed archives, choose the subject that best describes the recurring lessons. For example, place database engine internals under **Databases** and general memory management under **Systems Programming**, even if both authors use Rust.
+3. Search all subjects for the URL and its redirects. To reclassify a blog, move the complete entry between files in one change. Preserve its URL and `addedAt`. A subject change alone needs no redirect or RSS pin.
+4. Run `bun run validate`. Check the blog in its subject and in **All** on the parent page. Verify the detail breadcrumb and the outbound link. After the worker republishes, check the subject under **RSS → Filters → Personal Blogs** and its matching **Views** preset. The parent filter still includes every subject. When adding or renaming a subject, review [RSS views](../data/rss/views.json) and run `bun run check:rss`.
+
+| Subject | Recurring themes | File |
+| --- | --- | --- |
+| AI & Machine Learning | Models, training, inference and evaluation | [ai.json](../data/resources/articles-research/topics/personal-blogs/ai.json) |
+| Software Engineering | Architecture, testing, teams and engineering practice | [software-engineering.json](../data/resources/articles-research/topics/personal-blogs/software-engineering.json) |
+| Web Development | Browsers, accessibility and web applications | [web.json](../data/resources/articles-research/topics/personal-blogs/web.json) |
+| Mobile Development | Native and cross-platform apps | [mobile.json](../data/resources/articles-research/topics/personal-blogs/mobile.json) |
+| Programming Languages | Language design, type systems, libraries and compilers | [languages.json](../data/resources/articles-research/topics/personal-blogs/languages.json) |
+| Systems Programming | Operating systems, memory and performance | [systems.json](../data/resources/articles-research/topics/personal-blogs/systems.json) |
+| Cloud & Infrastructure | Networking, deployment, operations and reliability | [infrastructure.json](../data/resources/articles-research/topics/personal-blogs/infrastructure.json) |
+| Databases | Storage, indexing, queries and transactions | [databases.json](../data/resources/articles-research/topics/personal-blogs/databases.json) |
+| Data Science & Algorithms | Algorithms, statistics, visualization and analysis | [data-science.json](../data/resources/articles-research/topics/personal-blogs/data-science.json) |
+| Developer Tools | Editors, version control, shells and builds | [tools.json](../data/resources/articles-research/topics/personal-blogs/tools.json) |
+| Security & Privacy | Privacy, authentication and defensive engineering | [security.json](../data/resources/articles-research/topics/personal-blogs/security.json) |
+| Hardware & Graphics | Electronics, embedded software, graphics and games | [hardware.json](../data/resources/articles-research/topics/personal-blogs/hardware.json) |
+
+For imports, append the filename without `.json` to `articles-research/personal-blogs/`. For example, `articles-research/personal-blogs/systems` maps to the collection `/resources/articles-research/personal-blogs/systems`. The parent combines all subjects automatically. Its [index.json](../data/resources/articles-research/topics/personal-blogs/index.json) contains metadata only.
 
 ### Review video submissions
 
@@ -163,13 +189,20 @@ Use the closest existing subject first. If the collection needs a new topic, exp
 
 ```text
 data/resources/
+├── articles-research/
+│   ├── category.json
+│   └── topics/
+│       └── personal-blogs/
+│           ├── index.json
+│           ├── databases.json
+│           └── systems.json
 └── interactive/
     ├── category.json
     └── topics/
         └── sql-practice.json
 ```
 
-A [category](../data/schemas/category.json) requires `name`, `description` and `icon`. Each category needs a topic, and every topic requires a name and a nonempty resource list. Include a short topic description. Category folders and topic filenames use lowercase letters, digits and hyphens, start with a letter and cannot be `page`. A nonnegative `order` controls placement. Keep temporary files outside this tree.
+A [category](../data/schemas/category.json) requires `name`, `description` and `icon`. Each category needs at least one topic. A [topic file](../data/schemas/topic.json) requires a name and a nonempty resource list. A grouped topic instead requires a [group index](../data/schemas/topic-group.json) with a name and description plus at least one subject file. Use the topic schema for each subject. Reserve `index`, `free`, `freemium` and `paid` within a group. Never give a file and a directory the same topic ID. Include a short topic description. Category folders and topic filenames use lowercase letters, digits and hyphens, start with a letter and cannot be `page`. A nonnegative `order` controls placement. Keep temporary files outside this tree.
 
 A display-name edit keeps the route ID. Review topic names used by RSS rules, built-in views and recipes. Renaming a folder or filename changes the public collection path. Check old links, study guides, sitemap entries and any needed route redirects. The resource move registry handles individual detail pages. Review collection redirects separately.
 
@@ -191,7 +224,7 @@ Distinguish topic order, editorial ordering, popular picks and the worker’s po
 
 ### Import a reviewed batch
 
-Prepare a JSON object keyed by `category/topic` with arrays of complete entries. Use the [batch example](maintenance.md#import-several-resources). Keep the file outside `data/resources`. For a local file called `additions.json`, run the preview first.
+Prepare a JSON object keyed by `category/topic` for flat topics or `category/topic/subtopic` for grouped topics with arrays of complete entries. Use the [batch example](maintenance.md#import-several-resources). Keep the file outside `data/resources`. For a local file called `additions.json`, run the preview first.
 
 ```sh
 bun run merge:resources --dry-run additions.json
@@ -272,7 +305,7 @@ bun -e 'import { all } from "./shared/catalog"; console.log(all.find(row => row.
 | Situation | Action and follow-up |
 | --- | --- |
 | One duplicate membership | Keep the correct occurrence. Inspect every other topic and leave valid memberships in place. |
-| Course retired or destination now unrelated | Remove active memberships for that URL. Preserve each original topic, reason and full entry in [data/paused.json](../data/paused.json), including the original timestamp and exercise. |
+| Course retired or destination now unrelated | Remove active memberships for that URL. Preserve each full topic or subtopic key, reason and full entry in [data/paused.json](../data/paused.json), including the original timestamp and exercise. |
 | Entire listing outside the archive scope | Document the reason, remove the affected entries and reconcile references. Avoid redirecting readers to unrelated material. |
 | Paused activity returns | Recheck language, ownership, access, price and relevance. Restore eligible memberships and remove the paused records for the active URL together. Preserve the original date. Verify any new address as a move. |
 | Only the feed is unsuitable | Preserve the catalog record. Evaluate a narrower feed or an RSS-only exclusion. |
@@ -285,7 +318,7 @@ After a catalog change, the web build and worker use the same editorial data in 
 
 ```mermaid
 flowchart TD
-    A["Reviewed topic JSON"] --> B["Web catalog and search index"]
+    A["Reviewed topic and subtopic files"] --> B["Web catalog and search index"]
     A --> C["Worker inventory by exact URL"]
     B --> D["Archive and resource pages"]
     C --> E["Resource history"]

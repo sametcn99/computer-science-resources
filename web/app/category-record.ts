@@ -5,6 +5,15 @@ export function categoryRecord(section: NavigationSection) {
   return {
     ...section,
     path,
-    topics: section.topics.map((topic) => ({ ...topic, path: path + '/' + topic.id }))
+    topics: section.topics.map(({ subtopics, ...topic }) => {
+      const base = path + '/' + topic.id
+      return {
+        ...topic,
+        path: base,
+        ...(subtopics
+          ? { subtopics: subtopics.map((t) => ({ ...t, path: base + '/' + t.id })) }
+          : {})
+      }
+    })
   }
 }

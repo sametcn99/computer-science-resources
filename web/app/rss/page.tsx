@@ -1,6 +1,6 @@
 import publications from '../../../data/catalog-settings/publications.json'
 import { publisherCount, searchFeed } from './query'
-import type { Post } from '../../../shared/rss/posts'
+import { topicLabel, type Post } from '../../../shared/rss/posts'
 import { all, categories, sections } from '../catalog'
 import { metadataFor, schemaPage } from '../seo'
 import { publicChannel } from '../../../shared/telegram-channel'
@@ -10,7 +10,12 @@ import { connection } from 'next/server'
 import { current } from '../../../shared/rss/publication'
 import Reader from './reader'
 
-const topics = categories.find((c) => c.id === publications.category)!.topics.map((t) => t.name)
+const topics = categories
+  .find((c) => c.id === publications.category)!
+  .topics.flatMap((t) => [
+    t.name,
+    ...(t.subtopics ?? []).map((child) => topicLabel({ topic: t.name, subtopic: child.name }))
+  ])
 const title = 'Computer Science News and Engineering Blogs | ' + siteName + ' RSS'
 const description =
   'Follow the latest computer science articles, engineering publications and research papers. Filter by source or topic and save posts for later.'

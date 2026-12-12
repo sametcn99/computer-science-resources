@@ -27,7 +27,17 @@ function define<Schema extends z.ZodType>(
 
 function resource(row: Entry) {
   const { name, slug, url, description, price, category, topic } = row
-  return { name, slug, path: resourcePath(row), url, description, price, category, topic }
+  return {
+    name,
+    slug,
+    path: resourcePath(row),
+    url,
+    description,
+    price,
+    category,
+    topic,
+    subtopic: row.subtopic
+  }
 }
 
 const directory = {

@@ -8,10 +8,8 @@ import { pageSize } from '../shared'
 import { maxQuery } from '../../../shared/search'
 import { maxFilterLength, maxSources, maxTopics } from './filters'
 
-const facets = new Map<
-  string,
-  { sources: [string, string][]; topics: { name: string; count: number }[] }
->()
+type TopicCount = { name: string; count: number; subtopics?: { name: string; count: number }[] }
+const facets = new Map<string, { sources: [string, string][]; topics: TopicCount[] }>()
 export function publisherCount(version: string) {
   const cached = facets.get(version)
   if (cached) return cached.sources.length
@@ -79,11 +77,23 @@ function search(params: URLSearchParams, limit: number, db?: Database) {
           .query<{ facets: string }, [number]>('SELECT facets FROM publications WHERE slot=?')
           .get(slot)!.facets
       )
-      const topics = db
+      const topics: TopicCount[] = db
         .query<{ name: string; count: number }, [number]>(
           'SELECT a.topic AS name,count(*) AS count FROM positions i JOIN articles a ON a.id=i.article WHERE i.slot=? GROUP BY a.topic ORDER BY count DESC,a.topic'
         )
         .all(slot)
+      const parents = new Map(topics.map((t) => [t.name, t]))
+      for (const { topic, child: name, count } of db
+        .query<{ topic: string; child: string; count: number }, [number]>(
+          `SELECT a.topic,json_extract(a.payload,'$.source.subtopic') AS child,count(*) AS count
+         FROM positions i JOIN articles a ON a.id=i.article WHERE i.slot=?
+         GROUP BY a.topic,child HAVING child IS NOT NULL ORDER BY count(*) DESC,child`
+        )
+        .all(slot)) {
+        const parent = parents.get(topic)!
+        parent.subtopics ??= []
+        parent.subtopics.push({ name, count })
+      }
       entry = { sources, topics }
       if (facets.size >= 2) facets.delete(facets.keys().next().value!)
       facets.set(version, entry)
@@ -118,8 +128,16 @@ function search(params: URLSearchParams, limit: number, db?: Database) {
     args.push(...sources)
   }
   if (topics.length) {
-    filter += ' AND a.topic IN (' + topics.map(() => '?').join(',') + ')'
+    const children = topics.filter((t) => t.includes(' / '))
+    const clauses = ['a.topic IN (' + topics.map(() => '?').join(',') + ')']
     args.push(...topics)
+    if (children.length) {
+      clauses.push(
+        `(a.topic || ' / ' || json_extract(a.payload,'$.source.subtopic')) IN (${children.map(() => '?').join(',')})`
+      )
+      args.push(...children)
+    }
+    filter += ' AND (' + clauses.join(' OR ') + ')'
   }
   if (since) {
     filter += " AND json_extract(a.payload,'$.published') >= ?"

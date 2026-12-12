@@ -55,7 +55,13 @@ export function buildCatalog(
         id,
         name,
         normalize(
-          [row.topic, row.category, labels.get(row.category), searchTitles.get(row.url)].join(' ')
+          [
+            row.topic,
+            row.subtopic,
+            row.category,
+            labels.get(row.category),
+            searchTitles.get(row.url)
+          ].join(' ')
         ),
         normalize(
           [

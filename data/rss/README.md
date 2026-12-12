@@ -38,6 +38,8 @@ Remove the pin to resume discovery. To keep the listing out of RSS, remove its p
 
 ## Validate and apply
 
+Use the parent label or a qualified label such as `Personal Blogs / Databases` in a view’s `filters.topics`. A single qualified topic groups the view under its parent in the reader. Keep one 30-day preset per personal blog subject and preserve existing preset IDs when renaming subjects. Parent counts include all child posts.
+
 Run `bun run validate` and `bun run check:rss` from the repository root. Validation checks schemas, regular expressions, duplicate keys across entries, topic names, catalog URLs and recipe references. When changing the configuration format, edit [worker schemas](../rss-config.ts) or [reader schemas](../rss-schemas.ts), regenerate with `bun run schemas:rss` and commit the generated schemas with the change.
 
 The running `bun run worker` checks the four worker files before each batch. It validates them together and reconciles mappings, cached posts and publication in a transaction. Invalid edits retain the previous rules and produce a warning. Startup requires valid files. A parser change clears affected HTTP validators and schedules a fresh download while respecting retries. Attribution changes can use cached posts immediately.

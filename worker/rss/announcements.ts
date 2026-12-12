@@ -39,7 +39,12 @@ export function resourceAnnouncements(
       summary: row.description,
       url: origin + '/resource/' + row.slug,
       published: new Date(published).toISOString(),
-      source: { name: 'CSBuddy', url: origin + '/resources', topic: row.topic }
+      source: {
+        name: 'CSBuddy',
+        url: origin + '/resources',
+        topic: row.topic,
+        ...(row.subtopic ? { subtopic: row.subtopic } : {})
+      }
     })
   }
   return posts

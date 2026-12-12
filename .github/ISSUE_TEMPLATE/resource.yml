@@ -54,6 +54,6 @@ body:
   - type: input
     id: topic
     attributes:
-      label: Suggested category or topic (optional)
-      description: Use the closest video topic for courses taught through video, playlists and eligible channels.
-      placeholder: SQL & Database Practice
+      label: Suggested category, topic and subtopic (optional)
+      description: For a personal blog, suggest one recurring subject and include a dated article in your description. Use the closest video topic for courses taught through video, playlists and eligible channels.
+      placeholder: Articles & Research → Personal Blogs → Systems Programming

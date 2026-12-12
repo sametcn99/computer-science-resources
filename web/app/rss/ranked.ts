@@ -2,7 +2,7 @@ import { rankedArticles } from '../../../shared/rss/ranking'
 import type { Database } from 'bun:sqlite'
 import { ranking } from './metrics'
 import { normalize } from '../../../shared/search'
-import type { Post } from '../../../shared/rss/posts'
+import { matchesTopic, type Post } from '../../../shared/rss/posts'
 import { json } from '../search-db/common'
 import { groupedLength } from '../../../shared/source-runs'
 
@@ -24,7 +24,7 @@ export function ranked(
   for (const { post } of rankedArticles(db, ranking(window))) {
     if (
       (sources.length && !sources.includes(post.source.url)) ||
-      (topics.length && !topics.includes(post.source.topic)) ||
+      !matchesTopic(topics, post.source) ||
       (since && (post.published ?? '') < since)
     )
       continue

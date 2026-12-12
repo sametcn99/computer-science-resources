@@ -9,7 +9,7 @@ import { contactEmail, githubSponsorsUrl, sponsorPath, sponsorshipUrl } from '..
 
 const title = 'Sponsor CSBuddy'
 const description =
-  'Help keep CSBuddy open. Preview sponsorships in Resources and the RSS Feed, or support the computer science archive through GitHub Sponsors.'
+  'Help readers discover personal blogs and technical writing. Support the CSBuddy archive and RSS reader through GitHub Sponsors or a labeled placement.'
 export const metadata = metadataFor({
   title: title + ' | CSBuddy',
   description,
@@ -39,8 +39,8 @@ export default function Sponsor() {
               <em className="font-serif font-normal tracking-[-.065em]">open.</em>
             </h1>
             <p className="mt-6! max-w-[41ch] text-[clamp(16px,1.5vw,20px)] leading-relaxed">
-              <Wordmark /> is an open-source guide to computer science. Your support helps pay for
-              hosting, keep the archive up to date and run the RSS reader.
+              Help more readers discover technical writing on personal blogs and keep up with the
+              authors they find on <Wordmark />.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -66,12 +66,23 @@ export default function Sponsor() {
       </header>
 
       <section className="grid gap-4 border-0 border-b border-solid border-(--line) py-[clamp(32px,4vw,60px)] md:grid-cols-[1fr_2fr] md:gap-10">
-        <h2 className={spotHeading}>Why sponsorship?</h2>
-        <p className="max-w-[68ch] text-[clamp(16px,1.4vw,20px)] leading-relaxed text-(--soft)">
-          We work directly with supporters, without an ad network. Every placement is labeled.
-          Sponsorship helps keep <Wordmark /> running and has no influence on which resources we
-          list or how we rank them.
-        </p>
+        <h2 className={spotHeading}>What your support makes possible</h2>
+        <div className="grid max-w-[64ch] gap-4 text-[clamp(16px,1.4vw,20px)] leading-relaxed text-(--soft)">
+          <p>
+            I prefer reading technical articles to watching videos. Finding a good personal blog
+            often meant stumbling across a link someone else had shared. I built <Wordmark /> for
+            myself, then made it public so other readers could find those writers more easily.
+          </p>
+          <p>
+            As reading becomes a bigger part of the project, your support helps pay for hosting,
+            keep links up to date and run the RSS reader. That way, someone who discovers a blog
+            today can come back for the author’s next post.
+          </p>
+          <p className="text-base">
+            We work directly with sponsors and label every placement. Sponsorship has no influence
+            on which resources we list or how we rank them.
+          </p>
+        </div>
       </section>
       <section id="placements" className="pt-[clamp(36px,5vw,72px)]">
         <h2 className={heading}>Sponsored placements</h2>

@@ -129,7 +129,7 @@ const hints: Record<string, string> = {
   after: 'Pass the previous next value together with its version.',
   since: 'Earliest timestamp in UTC with milliseconds.',
   sources: 'Repeat the parameter for each publisher URL.',
-  topics: 'Repeat the parameter for each RSS topic name.'
+  topics: 'Repeat for each topic or qualified subtopic, such as Personal Blogs / Databases.'
 }
 export function resourceOperations() {
   const paths: Record<string, Record<string, unknown>> = {}

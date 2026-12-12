@@ -29,7 +29,7 @@ import { ArticleDetails, Share } from './article-actions'
 import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
 import { ResultsSkeleton, Skeleton } from '../skeleton'
-import { activity, type Post } from '../../../shared/rss/posts'
+import { activity, matchesTopic, topicLabel, type Post } from '../../../shared/rss/posts'
 import { focusAfterRemoval } from '../archive-position'
 import { useFeed } from './use-feed'
 import { maxQuery, normalize } from '../../../shared/search'
@@ -190,7 +190,7 @@ export default function Reader({
     const words = normalize(query).split(' ')
     return orderPosts(
       saved.filter((p) => {
-        if (selectedTopics.length && !selectedTopics.includes(p.source.topic)) return false
+        if (!matchesTopic(selectedTopics, p.source)) return false
         if (selectedSources.length && !selectedSources.includes(p.source.url)) return false
         if (since && (!p.published || p.published < since)) return false
         const text = normalize([p.title, p.summary, p.source.name, p.source.topic].join(' '))
@@ -406,7 +406,9 @@ export default function Reader({
                 <Connections
                   demo={connections === 'demo'}
                   {...controls}
-                  topics={feed.facets?.topics.map((t) => t.name) ?? topics}
+                  topics={[
+                    ...new Set([...topics, ...(feed.facets?.topics.map((t) => t.name) ?? [])])
+                  ]}
                   posts={visiblePosts}
                 />
               )}
@@ -671,8 +673,8 @@ export default function Reader({
                       [.results[data-view=list]_&]:self-end [.results[data-view=compact]_&]:justify-end"
                   >
                     {view !== 'compact' && (
-                      <span className="min-w-0 truncate" title={source.topic}>
-                        {source.topic}
+                      <span className="min-w-0 truncate" title={topicLabel(source)}>
+                        {topicLabel(source)}
                       </span>
                     )}
                     <div className="rss-actions flex shrink-0 items-center gap-1 [&_button]:size-[36px] [.results[data-view=compact]_&_button]:size-[32px]">

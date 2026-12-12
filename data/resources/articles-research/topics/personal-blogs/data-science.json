@@ -1,0 +1,497 @@
+{
+  "$schema": "../../../../schemas/topic.json",
+  "order": 90,
+  "name": "Data Science & Algorithms",
+  "searchTitle": "Data Science & Algorithms Personal Blogs",
+  "description": "Explore algorithms, mathematics, data structures, statistical methods, visualization and data analysis.",
+  "resources": [
+    {
+      "name": "John D. Cook's Blog",
+      "url": "https://www.johndcook.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Browse written articles about applied mathematics, programming and computational methods.",
+      "summary": "Short essays explain a mathematical result or how it relates to algorithms, numerical computing or software. Examples give readers a practical path from a formula to its implementation or interpretation.",
+      "price": "free"
+    },
+    {
+      "name": "Orlp.net Blog Archive",
+      "url": "https://orlp.net/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Browse articles on algorithms, data structures and implementation performance.",
+      "summary": "The written archive covers subjects such as arithmetic, hashing and low-level software. Posts use code and practical reasoning to connect algorithmic choices with measurable behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Lemire's Blog",
+      "url": "https://lemire.me/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Browse written analysis of software performance, data processing and algorithms.",
+      "summary": "Posts use measurements and small programs to examine assumptions about how code runs. Readers can compare techniques involving parsing, memory access and processor features across practical examples.",
+      "price": "free"
+    },
+    {
+      "name": "Dragan Djuric's Articles",
+      "url": "https://dragan.rocks/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Clojure, numerical computing and machine learning.",
+      "summary": "Dragan Djuric's Articles is an archive of technical writing on Clojure, numerical computing and machine learning. Use the collection to investigate engineering notes on applying functional code to matrices, numerical libraries and data processing.",
+      "price": "free"
+    },
+    {
+      "name": "Evan Miller's Articles",
+      "url": "https://www.evanmiller.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Applied statistics and software engineering.",
+      "summary": "Evan Miller's Articles is an archive of technical writing on applied statistics and software engineering. Use the collection to investigate tutorials and experiments involving A/B testing, measurement and data tools.",
+      "price": "free"
+    },
+    {
+      "name": "The Buckblog",
+      "url": "https://weblog.jamisbuck.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Algorithms, mazes and procedural generation.",
+      "summary": "Browse The Buckblog for articles about algorithms, mazes and procedural generation. Its posts cover written walkthroughs of graph traversal, grid layouts and implementing maze generators.",
+      "price": "free"
+    },
+    {
+      "name": "Math ∩ Programming",
+      "url": "https://www.jeremykun.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Mathematics, algorithms and programming.",
+      "summary": "Math ∩ Programming is an archive of technical writing on mathematics, algorithms and programming. Use the collection to investigate primers and examples that connect proofs and mathematical concepts to executable programs.",
+      "price": "free"
+    },
+    {
+      "name": "Alperen Keleş – Technical Writing",
+      "url": "https://alperenkeles.com/posts/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Alperen Keleş – Technical Writing for written articles on programming and the tools used to build software and algorithms and computational methods.",
+      "summary": "Alperen Keleş – Technical Writing collects written work on programming and the tools used to build software and algorithms and computational methods. Recurring subjects include testing, programming. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Philip Zucker – Technical Writing",
+      "url": "https://www.philipzucker.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Philip Zucker – Technical Writing for written articles on programming and the tools used to build software and algorithms and computational methods.",
+      "summary": "Philip Zucker – Technical Writing collects written work on programming and the tools used to build software and algorithms and computational methods. Recurring subjects include python, programming, rust. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Marcelo Rinesi – Technical Writing",
+      "url": "https://blog.rinesi.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on algorithms and computational methods.",
+      "summary": "Marcelo Rinesi – Technical Writing publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Robin Wilson – Technical Writing",
+      "url": "https://blog.rtwilson.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on networking and communication infrastructure.",
+      "summary": "Robin Wilson – Technical Writing publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Bellovin – Technical Writing",
+      "url": "https://www.cs.columbia.edu/~smb/blog/control/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on algorithms and computational methods.",
+      "summary": "Steve Bellovin – Technical Writing publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Robert Alexander's blog",
+      "url": "https://alexsci.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on data engineering and analytics.",
+      "summary": "Robert Alexander's blog publishes written articles on data engineering and analytics. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Mallory Knodel's blog",
+      "url": "https://internet.exchangepoint.tech/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on algorithms and computational methods.",
+      "summary": "Mallory Knodel's blog publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Nicola Rennie blog",
+      "url": "https://nrennie.rbind.io/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Nicola Rennie blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Bob Rudis' daily drops – Technical Writing",
+      "url": "https://dailydrop.hrbrmstr.dev/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on graphics and visual computing.",
+      "summary": "Bob Rudis' daily drops – Technical Writing publishes written articles on graphics and visual computing. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Peter Norvig – Programming Essays and Tutorials",
+      "url": "https://www.norvig.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study search algorithms, Python and artificial intelligence.",
+      "summary": "Work through Norvig’s spelling corrector or Sudoku solver. Identify the representation that makes each problem small enough to solve with a short program.",
+      "price": "free"
+    },
+    {
+      "name": "Mark Dominus – The Universe of Discourse",
+      "url": "https://blog.plover.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on programming puzzles, Perl and mathematics.",
+      "summary": "Browse the programming and mathematics entries for small counterexamples. Reconstruct the mistaken assumption before reading how the author resolved it.",
+      "price": "free"
+    },
+    {
+      "name": "Ben Frederickson – Data Science Articles",
+      "url": "https://www.benfrederickson.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study recommender systems, visualization and Python performance.",
+      "summary": "Follow the experiments and visual explanations of algorithms. Compare the quality of a recommendation with the cost of computing it on a larger dataset.",
+      "price": "free"
+    },
+    {
+      "name": "Jake VanderPlas – Pythonic Perambulations",
+      "url": "https://jakevdp.github.io/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about scientific Python, statistics and visualization.",
+      "summary": "Reproduce numerical experiments from the posts. Change a distribution or sampling assumption to see how it affects a plot or an estimate.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Bostock – Visualization Essays",
+      "url": "https://bost.ocks.org/mike/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on D3, interactive charts and visual explanations of algorithms.",
+      "summary": "Explore animated examples of sorting, sampling and other algorithms. Relate each visual change to the operation performed on the underlying data.",
+      "price": "free"
+    },
+    {
+      "name": "Gregor Aisch – vis4.net",
+      "url": "https://www.vis4.net/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about data visualization, maps and color scales.",
+      "summary": "Read about choices behind maps and charts. Compare how different scales and palettes communicate differences between values in a dataset.",
+      "price": "free"
+    },
+    {
+      "name": "Gregory Gundersen – Mathematical Notes",
+      "url": "https://gregorygundersen.com/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about statistics, numerical computing and machine learning.",
+      "summary": "Reproduce the intermediate algebra in a derivation and check it with a small numerical example. The archive connects probability identities to algorithms.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Aaronson – Shtetl-Optimized",
+      "url": "https://scottaaronson.blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on quantum algorithms and complexity theory.",
+      "summary": "Follow discussions of new claims in quantum computing. Identify the input, computational model and classical comparison needed to interpret a claimed speedup.",
+      "price": "free"
+    },
+    {
+      "name": "Terence Tao – What’s New",
+      "url": "https://terrytao.wordpress.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study mathematical proofs, combinatorics and analysis.",
+      "summary": "The expository posts and lecture notes develop mathematical tools used in theoretical computing. Work through a proof and identify what changes under a weaker assumption.",
+      "price": "free"
+    },
+    {
+      "name": "Gil Kalai – Combinatorics and More",
+      "url": "https://gilkalai.wordpress.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on discrete mathematics and theoretical computer science.",
+      "summary": "Explore questions about polytopes, Boolean functions and computation. Use the linked papers to follow an informal conjecture to its precise mathematical statement.",
+      "price": "free"
+    },
+    {
+      "name": "Timothy Gowers – Mathematics Weblog",
+      "url": "https://gowers.wordpress.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on combinatorics, problem solving and collaborative proofs.",
+      "summary": "Follow a mathematical idea through successive posts and reader discussions. Compare tentative approaches with the argument that eventually resolves a problem.",
+      "price": "free"
+    },
+    {
+      "name": "Guilherme Kunigami – NP-Incompleteness",
+      "url": "https://www.kuniga.me/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on algorithms, compiler optimization and implementation notes.",
+      "summary": "Follow a worked algorithm or an experiment with profile-guided optimization. Compare the measured effect with the behavior predicted by the source code.",
+      "price": "free"
+    },
+    {
+      "name": "Anton Zhiyanov",
+      "url": "https://antonz.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Study probabilistic data structures through Anton Zhiyanov’s Go examples.",
+      "summary": "Follow the two articles on probabilistic data structures in Go. For each structure, identify the question it answers, the information it keeps and the kind of approximation a caller has to accept.",
+      "price": "free"
+    },
+    {
+      "name": "2^x bits",
+      "url": "https://imapenguin.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering in “Advent of Code 2026 on a Commodore 64” and related posts.",
+      "summary": "For developers working on shared codebases, the archive pairs “Advent of Code 2026 on a Commodore 64” with “My favorite Advent of Code 2026 puzzle so far”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Probably Overthinking It",
+      "url": "https://www.allendowney.com/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Probably Overthinking It on Agentic, Data Science and Java.",
+      "summary": "Read “An Agentic Data Science Story” alongside “Think Java, but interactive”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Michael R. Bock",
+      "url": "https://michaelrbock.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Michael R. Bock on algorithm and Engineering.",
+      "summary": "Start with “The 4 step algorithm to making your first hires” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “How to hire your first VP of Engineering”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ken Shirriff's blog",
+      "url": "https://www.righto.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering through “Inside the Intel 8087 chip: logarithm algorithms” and related posts.",
+      "summary": "Read “Inside the Intel 8087 chip: logarithm algorithms” alongside “Reverse engineering a vintage diode-transistor logic chip”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Bits of DNA",
+      "url": "https://liorpachter.wordpress.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Bits of DNA on Bugs and AI.",
+      "summary": "Read “Bugs and not bugs in DESeq2 and edgeR” alongside “Align AI and Mathematics—to Something Else”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Yet Another Math Programming Consultant",
+      "url": "https://yetanothermathprogrammingconsultant.blogspot.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore infrastructure through “Should solvers ever return nonoptimal or infeasible solutions?” and related posts.",
+      "summary": "Read “Should solvers ever return nonoptimal or infeasible solutions?” alongside “A note on variable splitting: complementarity”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Personal Site of Andrei N. Ciobanu",
+      "url": "https://www.andreinc.net/tags/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering through “The post-code generation” and related posts.",
+      "summary": "For developers working on shared codebases, the archive pairs “The post-code generation” with “My list of challenging software projects some programmers should try”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Tanya Khovanova's Math Blog",
+      "url": "https://blog.tanyakhovanova.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and software engineering through “Sleeping Beauty and ChatGPT” and related posts.",
+      "summary": "Start with “Sleeping Beauty and ChatGPT” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Immensely Questionable Tests”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "yurichev.com",
+      "url": "https://yurichev.com/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering in “[Crypto] Time-based one-time password (TOTP) for 2FA, part II: YubiKey” and related posts.",
+      "summary": "Read “[Crypto] Time-based one-time password (TOTP) for 2FA, part II: YubiKey” alongside “[Crypto] Time-based one-time password (TOTP) for 2FA, part I”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan's Blog",
+      "url": "https://jonathan-frere.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering through “Anatomy of a Test” and related posts.",
+      "summary": "Read “Anatomy of a Test” alongside “Pushing and Pulling: Three Reactivity Algorithms”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Dickson's blog",
+      "url": "https://tom-dickson.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems through “A prompt pattern for working an epic to completion” and related posts.",
+      "summary": "For developers evaluating AI tools, the archive pairs “A prompt pattern for working an epic to completion” with “Building My Own AI-Native Cloudflare Hosted Project Management Tool”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Bytepawn",
+      "url": "https://bytepawn.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Bytepawn on server and async.",
+      "summary": "Start with “The same server in five languages, and where they secretly disagree” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Writing a simple Go async message queue server”. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Brett Fitzgerald",
+      "url": "https://brettgfitzgerald.com/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Brett Fitzgerald on Azure, Gemini and CLI.",
+      "summary": "For developers operating services, the archive pairs “Building a Medallion Data Pipeline in Azure with Data Factory, Databricks, and Power BI” with “Project Management with Gemini CLI”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Computing Math and Beauty",
+      "url": "https://blog.yellowflash.in",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Computing Math and Beauty on programmers and Programming.",
+      "summary": "For developers working on shared codebases, the archive pairs “Information theory for programmers” with “Programming Bitcoin: Handwaved Field”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Fred's Blog",
+      "url": "https://buchanan.one",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and software engineering through “AI Follows the 80/20 Rule” and related posts.",
+      "summary": "Read “AI Follows the 80/20 Rule” alongside “Unit Testing Numerical Routines”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Computing Ed Research",
+      "url": "https://computinged.wordpress.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Computing Ed Research on AI, Data Science and Debugging.",
+      "summary": "Start with “Personally Meaningful Data to Motivate Learning in Data Science and AI” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Dr. Tamara Nelson-Fromm defends her dissertation: What Debugging Looks like in Alternative Endpoints”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Breder.org",
+      "url": "https://breder.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Breder.org on Bash and Data Structures.",
+      "summary": "For developers refining their workflow, the archive pairs “A strategy for Bash aliases and personal scripts” with “From a Data Structures and Algorithms class to professional software engineering”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "John Wang",
+      "url": "https://johnjwang.com/post",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “How X's ranking algorithm works” and other articles.",
+      "summary": "Read “How X's ranking algorithm works” alongside “The engineering behind the US Strategic Petroleum Reserve”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Yehonathan Sharvit",
+      "url": "https://blog.klipse.tech/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “A 13th-Century Enumeration Algorithm, Ignored for 700 Years” and other articles.",
+      "summary": "Start with “A 13th-Century Enumeration Algorithm, Ignored for 700 Years” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “An elegant formulation inspired by the one and only paper Bill Gates ever wrote”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Constructive Criticism",
+      "url": "https://parametricity.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Lost in Translation (Getting Over AI)” and other articles.",
+      "summary": "In “Lost in Translation (Getting Over AI)”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “How is qualitative change possible?” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Bits'n'Bites",
+      "url": "https://www.bitsnbites.eu/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “A spatial domain variable block size luma dependent chroma compression algorithm” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “A spatial domain variable block size luma dependent chroma compression algorithm” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Debunking CISC vs RISC code density” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "fromthebottomoftheheap.net",
+      "url": "https://fromthebottomoftheheap.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and data storage through “Updating posterior sampling code for gratia 0.12.1” and other articles.",
+      "summary": "In “Updating posterior sampling code for gratia 0.12.1”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Customising gratia plots with ggplot2 themes” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Lior Sinai",
+      "url": "https://liorsinai.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Notes on the Martinez-Rueda Polygon Clipping algorithm: Segments to Paths” and other articles.",
+      "summary": "In “Notes on the Martinez-Rueda Polygon Clipping algorithm: Segments to Paths”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Names in the USA (1880-2025)” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Kshitij Lauria",
+      "url": "https://klauria.tech/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and web development through “What happens if there's a fast factoring algorithm? And related scenarios” and other articles.",
+      "summary": "In “What happens if there's a fast factoring algorithm? And related scenarios”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “I'm quite pleased by the tech architecture of my art website” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Gaël Varoquaux",
+      "url": "https://gael-varoquaux.info/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “What knowledge do AIs mediate: consolidated, statistical, or social?” and other articles.",
+      "summary": "For developers working on shared codebases, “What knowledge do AIs mediate: consolidated, statistical, or social?” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “How much plagiarism is there in the mathematical genius of big AI?” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Infinite Wishes",
+      "url": "https://emmas.site",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “Good posts on AI” and other articles.",
+      "summary": "In “Good posts on AI”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Speaker to Regression Models” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Locklin on science",
+      "url": "https://scottlocklin.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “LLMs are not AGI (though some have internal monologue)” and other articles.",
+      "summary": "For developers evaluating AI tools, “LLMs are not AGI (though some have internal monologue)” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Statistical picture of Quantum Mechanics” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Math ∪ Code by Sahand Saba",
+      "url": "https://sahandsaba.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore data storage and AI systems through “The Deadlock-Detection Storm That Brings PostgreSQL to a Halt” and other articles.",
+      "summary": "For developers working with persistent data, “The Deadlock-Detection Storm That Brings PostgreSQL to a Halt” is a starting point to compare the cost of reading data with the cost of maintaining it. Follow it with “From AI Agents to AI Controllers” and compare the two accounts. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Count Bayesie",
+      "url": "https://www.countbayesie.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “Making LLMs Better at Creative Writing using Entropy” and other articles.",
+      "summary": "For developers evaluating AI tools, “Making LLMs Better at Creative Writing using Entropy” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Building an AI Director for Continuous Video Generation” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Peter’s Notes",
+      "url": "https://peterroelants.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “From A/B to RL (1/3): Bayesian A/B Testing” and other articles.",
+      "summary": "Read “From A/B to RL (1/3): Bayesian A/B Testing” alongside “From A/B to RL (2/3): Bandits and Thompson Sampling”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "David Richeson",
+      "url": "https://divisbyzero.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore hardware and graphics and programming through “3D-Printed Slices and Traces of Functions of Two Variables” and other articles.",
+      "summary": "For developers exploring hardware or graphics, “3D-Printed Slices and Traces of Functions of Two Variables” is a starting point to relate an implementation decision to the limits of a device. Follow it with “Type Math on a Mac—Remapping My Keyboard” and compare the two accounts. Which constraints come from the device and which come from the software?",
+      "price": "free"
+    },
+    {
+      "name": "Something Something Programming",
+      "url": "https://nickdrozd.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and data storage through “AI Reproduction of Lin’s Busy Beaver Proof” and other articles.",
+      "summary": "In “AI Reproduction of Lin’s Busy Beaver Proof”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Blanking Beavers: Results and Open Problems” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    }
+  ]
+}

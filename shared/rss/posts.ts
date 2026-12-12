@@ -1,4 +1,12 @@
-export type Source = { name: string; url: string; topic: string }
+export type Source = { name: string; url: string; topic: string; subtopic?: string }
+
+export function topicLabel({ topic, subtopic }: Pick<Source, 'topic' | 'subtopic'>) {
+  return subtopic ? topic + ' / ' + subtopic : topic
+}
+
+export function matchesTopic(topics: string[], source: Source) {
+  return !topics.length || topics.includes(source.topic) || topics.includes(topicLabel(source))
+}
 export type Post = {
   publisherUrl?: string
   discussion?: { id: number; url: string; label: string; points?: number; comments?: number }

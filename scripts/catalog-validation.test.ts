@@ -1,3 +1,5 @@
+import { mkdtempSync, mkdirSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { expect, test } from 'bun:test'
 import { validateFile, validateSummaries } from './catalog-validation'
 
@@ -97,4 +99,57 @@ test('an optional exercise must agree across every topic for one URL', () => {
   expect(() =>
     validateSummaries([withTask, { ...withTask, exercise: 'Compare the results.' }])
   ).toThrow('Conflicting exercises')
+})
+
+test('grouped imports write only to the selected leaf and reject URL conflicts', async () => {
+  const temp = mkdtempSync(tmpdir() + '/catalog-')
+  const root = temp + '/resources'
+  const dir = root + '/articles/topics/blogs'
+  const batch = temp + '/batch.json'
+  const row = (id: string) => ({
+    name: 'Example ' + id,
+    url: 'https://example.org/' + id,
+    addedAt: '2026-05-16T21:47:34Z',
+    description: 'Learn programming through guided lessons.',
+    summary:
+      'Follow a course about writing your first program, then use variables, loops and functions to build a small project.',
+    price: 'free'
+  })
+  async function merge(key: string, dry = false) {
+    await Bun.write(batch, JSON.stringify({ [key]: [row('new')] }))
+    return Bun.spawnSync(
+      [process.execPath, 'scripts/merge_resources.ts', ...(dry ? ['--dry-run'] : []), batch],
+      {
+        env: { ...process.env, CSBUDDY_RESOURCE_ROOT: root }
+      }
+    )
+  }
+  try {
+    mkdirSync(dir, { recursive: true })
+    await Bun.write(
+      root + '/articles/category.json',
+      JSON.stringify({ name: 'Articles', description: 'Read articles', icon: 'Book' })
+    )
+    await Bun.write(
+      dir + '/index.json',
+      JSON.stringify({ name: 'Blogs', description: 'Read blogs' })
+    )
+    for (const name of ['web', 'systems'])
+      await Bun.write(dir + '/' + name + '.json', JSON.stringify({ name, resources: [row(name)] }))
+    const web = Bun.file(dir + '/web.json')
+    const target = 'articles/blogs/web'
+    expect((await merge(target, true)).exitCode).toBe(0)
+    expect((await web.json()).resources).toHaveLength(1)
+    expect((await merge('articles/blogs')).exitCode).not.toBe(0)
+    expect((await merge(target)).exitCode).toBe(0)
+    expect(await web.json()).toEqual({ name: 'web', resources: [row('web'), row('new')] })
+    expect((await merge('articles/blogs/systems')).stderr.toString()).toContain(
+      'already listed in another subtopic'
+    )
+    expect((await Bun.file(dir + '/systems.json').json()).resources).toHaveLength(1)
+    await Bun.write(dir + '/paid.json', JSON.stringify({ name: 'Paid', resources: [row('paid')] }))
+    expect((await merge(target)).stderr.toString()).toContain('Reserved price path')
+  } finally {
+    rmSync(temp, { recursive: true, force: true })
+  }
 })

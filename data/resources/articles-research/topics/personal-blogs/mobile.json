@@ -1,0 +1,1025 @@
+{
+  "$schema": "../../../../schemas/topic.json",
+  "order": 40,
+  "name": "Mobile Development",
+  "searchTitle": "Mobile Development Personal Blogs",
+  "description": "Learn how developers build, test and ship apps for iOS and Android using native and cross-platform tools.",
+  "resources": [
+    {
+      "name": "Jake Wharton's Posts",
+      "url": "https://jakewharton.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Android, Kotlin and library engineering.",
+      "summary": "Browse Jake Wharton's Posts for articles about Android, Kotlin and library engineering. Its posts cover developer explanations of how language and platform features influence mobile code.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Ash's NSBlog",
+      "url": "https://www.mikeash.com/pyblog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "MacOS, iOS and Objective-C internals.",
+      "summary": "Mike Ash's NSBlog collects written articles on macOS, iOS and Objective-C internals. The archive includes discussions of technical articles on runtime behavior, memory management and Cocoa APIs.",
+      "price": "free"
+    },
+    {
+      "name": "Ole Begemann's Articles",
+      "url": "https://oleb.net/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Swift and Apple-platform development.",
+      "summary": "The articles at Ole Begemann's Articles explore Swift and Apple-platform development. Read the posts to learn about language and API write-ups that explain how specific implementation choices behave.",
+      "price": "free"
+    },
+    {
+      "name": "Blundell's Android Tutorials",
+      "url": "https://blog.blundellapps.co.uk/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on Android and Kotlin engineering.",
+      "summary": "Blundell's Android Tutorials collects articles on Android and Kotlin engineering. Browse its archive for worked examples involving mobile interfaces, testing and Android APIs.",
+      "price": "free"
+    },
+    {
+      "name": "Android Essence – Technical Writing",
+      "url": "https://androidessence.com/posts/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Android Essence – Technical Writing for written articles on mobile application development.",
+      "summary": "Android Essence – Technical Writing collects written work on mobile application development. Recurring subjects include kotlin, android app. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Donny Wals – Swift and iOS Articles",
+      "url": "https://www.donnywals.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Swift concurrency, SwiftUI and app architecture.",
+      "summary": "Follow focused walkthroughs of state and asynchronous operations. Trace which task owns a value and which changes cause a view to update.",
+      "price": "free"
+    },
+    {
+      "name": "John Sundell – Swift by Sundell",
+      "url": "https://www.swiftbysundell.com/articles/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on Swift APIs, testing and application architecture.",
+      "summary": "Browse articles by topic and work through the examples. Compare how alternative API shapes affect call sites and the ability to isolate a unit under test.",
+      "price": "free"
+    },
+    {
+      "name": "Antoine van der Lee – SwiftLee",
+      "url": "https://www.avanderlee.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on Swift programming and iOS development.",
+      "summary": "Investigate a language feature through short examples and common pitfalls. Look for the differences between compile-time checks and runtime behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Bruno Rocha – SwiftRocks",
+      "url": "https://swiftrocks.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about Swift compiler behavior and runtime internals.",
+      "summary": "Examine what lies beneath a Swift language feature. Follow an example from its source syntax to the representation or dispatch mechanism that implements it.",
+      "price": "free"
+    },
+    {
+      "name": "Arkadiusz Holko – iOS Engineering Notes",
+      "url": "https://holko.pl/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study UIKit, interaction design and animation.",
+      "summary": "Study small interface experiments and their implementation details. Trace the relationship between a gesture, the view hierarchy and the visual response.",
+      "price": "free"
+    },
+    {
+      "name": "The Ian Atha Museum of Internet Curiosities",
+      "url": "https://atha.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and programming through “The LLM Said 'You're Absolutely Right.' She Quit Treatment, Pressed Charges.” and related posts.",
+      "summary": "Read “The LLM Said 'You're Absolutely Right.' She Quit Treatment, Pressed Charges.” alongside “Introducing BabaBASIC: QBasic 4.5 on Android”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Birchtree",
+      "url": "https://birchtree.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Birchtree on software and developer.",
+      "summary": "Start with “A computer that runs software, not just apps, is timeless” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “The big developer problem of using the iPhone Duo”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Christian Tietze",
+      "url": "https://christiantietze.de",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Christian Tietze on Swift and Code.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Swift @TestOnly Macro to Remove Property Setter in Production” with “How Do You Design a Code Retreat in 2026?”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Max Glenister",
+      "url": "https://blog.omgmog.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Max Glenister on API and Jekyll.",
+      "summary": "Start with “Last.fm's API rug pull, and the now-playing service I built instead” and trace how an implementation choice affects a web application. For web developers, the next reading is “Giving every Jekyll post its own Open Graph image”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jayden’s Blog",
+      "url": "https://jayd.ml",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development and AI systems through “Laserweb: Decoding and Playing 4K UHD Blu-ray Discs in your browser and Android and ChromeOS” and related posts.",
+      "summary": "Start with “Laserweb: Decoding and Playing 4K UHD Blu-ray Discs in your browser and Android and ChromeOS” and trace how an implementation choice affects a web application. For web developers, the next reading is “Porting Rockbox to an undocumented $9 Aliexpress ‘YP3’ MP3 Player with LLMs”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "The Wayfinder",
+      "url": "https://hughhowey.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore programming in “NEO on the iOS Store!” and related posts.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “NEO on the iOS Store!” with “NEO on iOS”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Shadowfacts",
+      "url": "https://shadowfacts.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Shadowfacts on ai, software and key-value.",
+      "summary": "For developers evaluating AI tools, the archive pairs “They Don't Have to Be Horrible” with “Custom Property Wrappers in SwiftUI”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Digital Bunker",
+      "url": "https://digitalbunker.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Digital Bunker on iOS, APIs and macOS.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “I Built a Run in iOS Simulator Button for Pull Requests” with “Building SimTag: A Deep Dive Through macOS Window APIs, CoreSimulator, DerivedData, and Git”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Gunwant Jain",
+      "url": "https://wantguns.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Gunwant Jain on AI, GPU and infrastructure.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Weeknote #3: Sunday, 5th July 2026” with “Anchor your .gitignore entries”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "foosel.net",
+      "url": "https://foosel.net/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read foosel.net on Hugo, Android and Linux.",
+      "summary": "Start with “TIL: How to manage this Hugo based page from my Android phone in 2026” and trace how an implementation choice affects a web application. For web developers, the next reading is “TIL: How to fix the Chromium WebHID connection for a Keychron G5 under Linux”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "I'm Konstantin",
+      "url": "https://iamkonstantin.eu/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read I'm Konstantin on website and Concurrency.",
+      "summary": "Read “Meet Inlay, a Gleam library to embed common urls on your website” alongside “My (Concurrency) Wishlist for Xcode 27”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Dodgy Coder",
+      "url": "https://www.dodgycoder.net/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Dodgy Coder on AI and Server.",
+      "summary": "Read “The Great AI Arbitrage: making a killing before your client wises up” alongside “Dark IT Patterns: The Rainy Day Server Pool”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Christian Selig",
+      "url": "https://christianselig.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore iOS interface behavior and hardware prototyping for the iPhone Duo.",
+      "summary": "Selig documents unexpected Dynamic Island behavior in iOS 27 and experiments with printed accessories for the Duo. Mobile developers can compare the constraints imposed by system software with those imposed by the physical device.",
+      "price": "free"
+    },
+    {
+      "name": "Sagar Unagar",
+      "url": "https://www.sagarunagar.com/blog/tags/all/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and systems programming through “Export Xcode 27 Agent Skills for SwiftUI” and other articles.",
+      "summary": "Start with “Export Xcode 27 Agent Skills for SwiftUI” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “SwiftUI appearsActive - Dim Views in Inactive Windows”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Fatbobman",
+      "url": "https://fatbobman.com/en/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “A Few Reflections on Learning and Building with AI Agents Over the Past Few Months” and other articles.",
+      "summary": "Read “A Few Reflections on Learning and Building with AI Agents Over the Past Few Months” alongside “AI-Friendly Frameworks: As Abstraction Moves Up, How Can Verification Keep Pace?”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Mihaela Mihaljević Jakić",
+      "url": "https://aleahim.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “Why I Am Moving Typetoon from SwiftUI to Core Animation” and other articles.",
+      "summary": "Start with “Why I Am Moving Typetoon from SwiftUI to Core Animation” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “I Work With LLMs. My Codebase Is Learning to Need Them Less”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Edelman",
+      "url": "https://www.benedelman.org/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Stand-Down Violations by Checkmate and Karma iOS Extensions” and other articles.",
+      "summary": "Start with “Stand-Down Violations by Checkmate and Karma iOS Extensions” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Forced Clicks and Stand-Down Violations by Shopping Plugin Phia”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Muhammad Zeeshan",
+      "url": "https://mzeeshan.me/blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Mastering Pickers in SwiftUI: Every Style, With Examples” and other articles.",
+      "summary": "In “Mastering Pickers in SwiftUI: Every Style, With Examples”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Mastering Sheets in SwiftUI: Every Presentation Style, With Examples” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Khoa Pham",
+      "url": "https://onmyway133.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and programming through “How to use the Xcode 27 MCP server and agent tools” and other articles.",
+      "summary": "Start with “How to use the Xcode 27 MCP server and agent tools” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “How to master ScrollView in SwiftUI”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Blake Crosley",
+      "url": "https://blakecrosley.com/writing/series/apple-ecosystem",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure through “Xcode's Headless MCP Server: What One Approval Grants” and other articles.",
+      "summary": "For developers operating services, “Xcode's Headless MCP Server: What One Approval Grants” is a starting point to identify dependencies and possible points of failure. Follow it with “What a Read-Only App Store Connect MCP Server Taught Me” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Rizwan Mohamed Ibrahim",
+      "url": "https://rizwan.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “iOS CI on your own Mac minis” and other articles.",
+      "summary": "Read “iOS CI on your own Mac minis” alongside “Blacksmith Testbox for iOS development”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Alex Paul",
+      "url": "https://alexpaul.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and software engineering through “First DNS for me. IRONMAN Cozumel” and other articles.",
+      "summary": "For developers operating services, “First DNS for me. IRONMAN Cozumel” is a starting point to identify dependencies and possible points of failure. Follow it with “Setting up Apple Pay Testing” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Ivan Magda",
+      "url": "https://ivanmagda.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “An Agent Framework Hiding Inside a Session: Dynamic Profiles in Foundation Models” and other articles.",
+      "summary": "For developers evaluating AI tools, “An Agent Framework Hiding Inside a Session: Dynamic Profiles in Foundation Models” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Swift synchronization benchmarks: Mutex, locks, queues, atomics, and actors on real iPhones” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Majid Jabrayilov",
+      "url": "https://swiftwithmajid.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “The many faces of localizable strings in Swift” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “The many faces of localizable strings in Swift” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Iterative data loading in Swift” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ahmed Komsan",
+      "url": "https://ahmedkomsan.com/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “From ASCII to Emoji: The Story of String Encoding in Swift” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “From ASCII to Emoji: The Story of String Encoding in Swift” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Swift - Powerful Yet Overlooked Functions for problem solving -- Part 1” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Harshil Shah",
+      "url": "https://harshil.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “WWDC 2027 Wishlist” and other articles.",
+      "summary": "Start with “WWDC 2027 Wishlist” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Less Janky Placeholders in SwiftUI”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Alberto De Bortoli",
+      "url": "https://albertodebortoli.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Authentication and Authorization: A Comprehensive Guide” and other articles.",
+      "summary": "Read “Authentication and Authorization: A Comprehensive Guide” alongside “In-House Over-the-Air Localizations in a Modular iOS App”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Kristaps Grinbergs",
+      "url": "https://kristaps.me",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “What is x402? How I charged a weather API in stablecoins so an AI agent could pay” and other articles.",
+      "summary": "In “What is x402? How I charged a weather API in stablecoins so an AI agent could pay”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Creating Interactive Maps with Custom Markers Using SwiftUI in iOS 17” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Pawel Kozielecki",
+      "url": "https://swiftandmemes.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “Developer Skills After AI: Survival of the Valuable” and other articles.",
+      "summary": "In “Developer Skills After AI: Survival of the Valuable”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “AI Broke Code Review. Here’s How to Rebuild It” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Alex Zhuk",
+      "url": "https://alexzh.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Handling Asynchronous Images in Android Screenshot Tests” and other articles.",
+      "summary": "Read “Handling Asynchronous Images in Android Screenshot Tests” alongside “Why Visual Testing Is Critical for Mobile App Quality”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "The.Swift.Dev.",
+      "url": "https://theswiftdev.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Building scalable backend apps in Swift” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “Building scalable backend apps in Swift” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Swift, AI, and the future of software development” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Joseph Heck",
+      "url": "https://rhonabwy.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Software Engineering fundamentals matter more than ever” and other articles.",
+      "summary": "Read “Software Engineering fundamentals matter more than ever” alongside “Navigation Notes – Agentic coding”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Shreyas Patil's Blog",
+      "url": "https://blog.shreyaspatil.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Inside SubcomposeLayout: Jetpack Compose’s Most Misunderstood API” and other articles.",
+      "summary": "Start with “Inside SubcomposeLayout: Jetpack Compose’s Most Misunderstood API” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Building My Dream Developer Blog with Astro, Cloudflare, and AI”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Reda Lemeden",
+      "url": "https://redalemeden.com/derived-data/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools through “How to Use OpenCode in Xcode 27” and other articles.",
+      "summary": "Start with “How to Use OpenCode in Xcode 27” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Using Xcode 27 Skills with Any Harness”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Marco Eidinger",
+      "url": "https://blog.eidinger.info/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “All new frameworks presented at WWDC26” and other articles.",
+      "summary": "For web developers, “All new frameworks presented at WWDC26” is a starting point to trace how an implementation choice affects a web application. Follow it with “SwiftUI Bottom Sheet: How to Hide Unwanted UI Components” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Dr. Christian Kohlschütter",
+      "url": "https://kohlschuetter.github.io/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and infrastructure through “xcesp: Developing for ESP32 devices with Xcode” and other articles.",
+      "summary": "Read “xcesp: Developing for ESP32 devices with Xcode” alongside “The Serial TTL connector we deserve”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Łukasz Domaradzki",
+      "url": "https://ldomaradzki.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore hardware and graphics and web development through “3D Printing Real Objects with Swift” and other articles.",
+      "summary": "For developers exploring hardware or graphics, “3D Printing Real Objects with Swift” is a starting point to relate an implementation decision to the limits of a device. Follow it with “iOS Accessibility Inspector in Your Terminal” and compare the two accounts. Which constraints come from the device and which come from the software?",
+      "price": "free"
+    },
+    {
+      "name": "Ioannis Diamantidis",
+      "url": "https://diamantidis.github.io",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “How to Create Dynamic Quick Actions in iOS” and other articles.",
+      "summary": "In “How to Create Dynamic Quick Actions in iOS”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Improve In App Video Guides with Picture-in-Picture in SwiftUI” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Amanjeet Singh",
+      "url": "https://www.amanjeet.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Hunting iOS Memory Leaks: S1E1” and other articles.",
+      "summary": "Start with “Hunting iOS Memory Leaks: S1E1” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Discovering iOS Memory Leaks IV: Detecting via Unit Tests”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Mateusz Nadolski",
+      "url": "https://nadol.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Closing the loop on iOS” and other articles.",
+      "summary": "Read “Closing the loop on iOS” alongside “Developer experience is agent experience”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "laurent brusa",
+      "url": "https://laurentbrusa.hashnode.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and software engineering through “Connecting Antigravity to Xcode” and other articles.",
+      "summary": "In “Connecting Antigravity to Xcode”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Notes about my SAP Masterclass - Agile Development in Practice” next. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Marcin Krzyżanowski",
+      "url": "https://blog.krzyzanowskim.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools through “Shipping Snake Oil” and other articles.",
+      "summary": "Start with “Shipping Snake Oil” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Local unit tests with Xcode”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Nachbaur",
+      "url": "https://nachbaur.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and systems programming through “👾 The Dungeon of Ymir: A Daughter, Disassembler, and Her Dad's RPG” and other articles.",
+      "summary": "In “👾 The Dungeon of Ymir: A Daughter, Disassembler, and Her Dad's RPG”, web developers can look for the assumptions behind the author’s conclusions. Read “Working with multiple architectures & compiled binaries” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Anees",
+      "url": "https://anees.xyz",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “Why I Built Sentinel” and other articles.",
+      "summary": "Start with “Why I Built Sentinel” and trace how an implementation choice affects a web application. For web developers, the archive also includes “DIY home Security System with an Old iPhone”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Mauricio Chirino",
+      "url": "https://geekingwithmauri.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “The easiest code I didn’t write” and other articles.",
+      "summary": "Read “The easiest code I didn’t write” alongside “From Swift to React Native”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "James Bottomley's random Pages",
+      "url": "https://blog.hansenpartnership.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “Adding Two Factor Authentication to Android (LineageOS)” and other articles.",
+      "summary": "Start with “Adding Two Factor Authentication to Android (LineageOS)” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Figuring out how ipsec transforms work in Linux”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "JC Pastant",
+      "url": "https://swiftunwrap.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and developer tools through “The unexpected @Binding side effect” and other articles.",
+      "summary": "Start with “The unexpected @Binding side effect” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Running a package from Xcode Build phase”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Trott",
+      "url": "https://twocentstudios.com/blog/tags/apple/index.html",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Closing the Loop on iOS with Claude Code” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “Closing the Loop on iOS with Claude Code” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Shinkansen Live - Developing the App for iOS” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Hanning",
+      "url": "https://www.thomashanning.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and software engineering through “Xcode for Windows: Can You Build iOS Apps on a PC?” and other articles.",
+      "summary": "In “Xcode for Windows: Can You Build iOS Apps on a PC?”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “The Future of Software Development” next. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Trevor Whittingham",
+      "url": "https://www.theswift.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Migrate UIKit Window Lookups With a Coding Agent” and other articles.",
+      "summary": "Start with “Migrate UIKit Window Lookups With a Coding Agent” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Keep a SwiftUI Picker Valid When Its Options Change”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin McMahon",
+      "url": "https://mcmizzle.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “My iOS app held a Mac's display awake, and I never asked it to” and other articles.",
+      "summary": "In “My iOS app held a Mac's display awake, and I never asked it to”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Preparing build for App Store Connect failed, and the authentication errors weren't why” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Roland Leth",
+      "url": "https://roland.leth.ro/blog/tech/archive",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Detecting a new day in a SwiftUI app” and other articles.",
+      "summary": "Start with “Detecting a new day in a SwiftUI app” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Parsing a past time from text in Swift”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Sai Ram Kotha",
+      "url": "https://sairamkotha.hashnode.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “What Spotify's Page Match sends to the server” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “What Spotify's Page Match sends to the server” is a starting point to trace one programming decision back to the problem it solves. Follow it with “I found no AI model in Spotify's Android download. It still reads your book on-device” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ivan Chernoknizhnikov",
+      "url": "https://treamz.me/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “SVG vs Lottie vs Rive in Flutter: which animation format to pick” and other articles.",
+      "summary": "Read “SVG vs Lottie vs Rive in Flutter: which animation format to pick” alongside “A period tracker in ChatGPT: AskCycle logs your cycle in the chat”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Martin Blistan",
+      "url": "https://blishtan.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Now What? Sharing Your First iOS Build” and other articles.",
+      "summary": "Read “Now What? Sharing Your First iOS Build” alongside “Bridging Callback APIs to async/await”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Shahid Hussain",
+      "url": "https://shahidhussain.dev/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Taking over an app from another developer” and other articles.",
+      "summary": "Start with “Taking over an app from another developer” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Mobile app accessibility checklist”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Grokking Android",
+      "url": "https://www.grokkingandroid.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “How the Compose Compiler Plugin Works” and other articles.",
+      "summary": "Read “How the Compose Compiler Plugin Works” alongside “A Rough First Sketch of the Compose Runtime”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Mark Szymczyk",
+      "url": "https://swiftdevjournal.com/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Open a SwiftUI View in a New Window” and other articles.",
+      "summary": "Start with “Open a SwiftUI View in a New Window” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Getting the Name of a SwiftUI Document”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "WeZZard",
+      "url": "https://wezzard.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and AI systems through “9 Tips to Make Antigravity CLI Less Painful” and other articles.",
+      "summary": "Read “9 Tips to Make Antigravity CLI Less Painful” alongside “Using an Opus 5.5 Subagent With Opus 4.6 as the Main Agent”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Adam Wulf",
+      "url": "https://adamwulf.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and developer tools through “Google Maps for Claude” and other articles.",
+      "summary": "In “Google Maps for Claude”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “MathDown native markdown editor with LaTeX support for macOS and iOS” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Artur Gruchała",
+      "url": "https://arturgruchala.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “Stop paying tokens for grep: compiler-accurate call graphs for AI agents” and other articles.",
+      "summary": "For systems programmers, “Stop paying tokens for grep: compiler-accurate call graphs for AI agents” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Assembler for Swift developers - part 2” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Alexander Grebenyuk",
+      "url": "https://kean.blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “Release Testing with Agents” and other articles.",
+      "summary": "For developers evaluating AI tools, “Release Testing with Agents” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Bring Receipts” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "DYNOMIGHT",
+      "url": "https://dynomight.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “The Android lockdown seems under-theorized” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “The Android lockdown seems under-theorized” is a starting point to trace one programming decision back to the problem it solves. Follow it with “LLMs predict my coffee” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Saidi",
+      "url": "https://danielsaidi.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and developer tools through “Creating Lightweight, Web-Based Videos with AI and Remotion” and other articles.",
+      "summary": "In “Creating Lightweight, Web-Based Videos with AI and Remotion”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Optimizing Claude Code’s Xcode build token usage” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Roy Tanck",
+      "url": "https://roytanck.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read personal accounts of software engineering and programming on Roy Tanck.",
+      "summary": "In “My new “rapid” open source photography workflow”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Using the Android device migration tool” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Nick Randall",
+      "url": "https://ko9.org/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “Creating a Static Site Generator” and other articles.",
+      "summary": "In “Creating a Static Site Generator”, web developers can look for the assumptions behind the author’s conclusions. Read “Parsing CSV natively in Swift” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Bas Broek",
+      "url": "https://www.basbroek.nl/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and web development through “Assistive Access — iOS Easy Mode, Revisited” and other articles.",
+      "summary": "Start with “Assistive Access — iOS Easy Mode, Revisited” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Dynamically Setting Accessibility Custom Content Pairs in SwiftUI”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Screaming At My Screen by Timo Zimmermann",
+      "url": "https://www.screamingatmyscreen.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and developer tools through “Software development on iPadOS 27” and other articles.",
+      "summary": "In “Software development on iPadOS 27”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Oh Xcode,... please change” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Karolina Samorek",
+      "url": "https://skarol.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and programming through “Where did my disk go? Xcode, worktrees and AI agents” and other articles.",
+      "summary": "Start with “Where did my disk go? Xcode, worktrees and AI agents” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Scripting the iPhone Duo simulator: how Device Hub folds, rotates and touches it”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Jaim Zuber",
+      "url": "https://jaimzuber.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “Decompose Run-On Tests (In Swift Testing)” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “Decompose Run-On Tests (In Swift Testing)” is a starting point to trace one programming decision back to the problem it solves. Follow it with “AI-assisted wins and anti-patterns” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Max Seelemann",
+      "url": "https://macguru.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and programming through “Using Xcode 27’s localization skills over MCP” and other articles.",
+      "summary": "In “Using Xcode 27’s localization skills over MCP”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “SwiftUI should become Open-Source” next. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Robin Winters",
+      "url": "https://robinwinters.github.io/writing/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools through “Xclawd Duo: an early iPhone Duo IDE preview” and other articles.",
+      "summary": "Read “Xclawd Duo: an early iPhone Duo IDE preview” alongside “Verify a Swift package’s minimum toolchain and CLI contract”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Kennett",
+      "url": "https://ikennd.ac/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and hardware and graphics through “My Thoughts on Generative AI: October 2026” and other articles.",
+      "summary": "Start with “My Thoughts on Generative AI: October 2026” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Technology That Brings Me Joy”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Omar Elsayed",
+      "url": "https://www.swiftdifferently.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “withTaskCancellationShield: Swift 6.4 new feature” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “withTaskCancellationShield: Swift 6.4 new feature” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Actors in Swift: The Problem They Solve and How it Works” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "TechYourChance",
+      "url": "https://www.techyourchance.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Did AI Kill Cross-Platform Mobile Development” and other articles.",
+      "summary": "Read “Did AI Kill Cross-Platform Mobile Development” alongside “I’m Going All-In on Kotlin Multiplatform, Here is Why”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Eidhof",
+      "url": "https://chris.eidhof.nl/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “Animations in the SwiftUI Field Guide” and other articles.",
+      "summary": "Read “Animations in the SwiftUI Field Guide” alongside “Learning in the age of LLMs”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Tony Morales",
+      "url": "https://vision.engineer/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “An Open Source Look at iOS 27 and visionOS 27 Object Tracking” and other articles.",
+      "summary": "Start with “An Open Source Look at iOS 27 and visionOS 27 Object Tracking” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Wallhack Your Home: A Realtime 3D Map of Your Home Inspired by RoboCop and Perfect Dark”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Joe Kirwin",
+      "url": "https://www.josephkirwin.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Rethinking the PR Review Flow for LLM-Generated Bug Fixes” and other articles.",
+      "summary": "For developers evaluating AI tools, “Rethinking the PR Review Flow for LLM-Generated Bug Fixes” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Explaining how Android Secure-Copy-Paste (US10754929B2) works” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Alpay Calalli",
+      "url": "https://alpayc.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and developer tools through “How to protect your users from Scam Coaching in your iOS App with Trust Insights” and other articles.",
+      "summary": "Start with “How to protect your users from Scam Coaching in your iOS App with Trust Insights” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Building an On-Device Video Editor app with Swift/SwiftUI and SpeechAnalyzer — Part 3”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Brent Deverman",
+      "url": "https://deverman.org",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and web development through “Preorder Fdoo iOS App: Help Boost Rankings!” and other articles.",
+      "summary": "Start with “Preorder Fdoo iOS App: Help Boost Rankings!” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Discover Swift tools for browser-based development”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Konstantin Wright",
+      "url": "https://appsdonewright.com/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “When the Architecture Survives the Rewrite” and other articles.",
+      "summary": "For developers working on shared codebases, “When the Architecture Survives the Rewrite” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Why AI-First Roles Feel Surprisingly Familiar” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Damian Mehers",
+      "url": "https://damian.fyi",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “The Curious Case of the missing SwiftUI Clicks” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “The Curious Case of the missing SwiftUI Clicks” is a starting point to trace one programming decision back to the problem it solves. Follow it with “My TV tacking app, TV Next is done” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Alexander Weiß",
+      "url": "https://alexanderweiss.dev/blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Concentric Buttons with OS 27's SwiftUI APIs” and other articles.",
+      "summary": "Start with “Concentric Buttons with OS 27's SwiftUI APIs” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “The Anatomy of a Reusable SwiftUI View”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Heron's Perch",
+      "url": "https://heronsperch.blogspot.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Open Source Is Hobbling Itself Over Generative AI” and other articles.",
+      "summary": "In “Open Source Is Hobbling Itself Over Generative AI”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Objective-C end of life?? Not a chance” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Rizwan Ahmed",
+      "url": "https://ohmyswift.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read personal accounts of programming and software engineering on Rizwan Ahmed.",
+      "summary": "For programmers familiar with basic syntax, “Stop Burning Tokens on “Fix my iOS app performance” is a starting point to trace one programming decision back to the problem it solves. Follow it with “WWDC26 Platforms State of the Union: A Developer Recap” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Marco Gomiero",
+      "url": "https://www.marcogomiero.com/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Code review comments are the rules you forgot to write down” and other articles.",
+      "summary": "In “Code review comments are the rules you forgot to write down”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “From messy inbox to actionable board, with one AI skill” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Robin Kunde",
+      "url": "https://recoursive.com/tag/ios/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and developer tools through “How-to: Run Ren'Py-based visual novels on macOS” and other articles.",
+      "summary": "For systems programmers, “How-to: Run Ren'Py-based visual novels on macOS” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “How-to: Create compile time reminders in Xcode” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Joe Birch",
+      "url": "https://joebirch.co/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read personal accounts of programming on Joe Birch.",
+      "summary": "Read “Practical Kotlin Multiplatform: Implementing the Firebase Sign-up Operation with Ktor” alongside “Practical Kotlin Multiplatform: Creating the Firebase Auth Remote Store with Ktor”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Bill Gestrich",
+      "url": "https://pilotcoder.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Conditional Expressions in Swift” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “Conditional Expressions in Swift” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Fun with Swift Numbers” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Public Object",
+      "url": "https://publicobject.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Test & Set” and other articles.",
+      "summary": "Start with “Test & Set” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Keep Android Open”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Rob Whitaker",
+      "url": "https://mobilea11y.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “10 Tips for Building iOS Apps That Handle Dynamic Type Well” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “10 Tips for Building iOS Apps That Handle Dynamic Type Well” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Generating image description alt text with Foundation Models on iOS 27” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Nick Arner",
+      "url": "https://nickarner.com/notes",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “Building StitchAI: From Prompt to Graph” and other articles.",
+      "summary": "In “Building StitchAI: From Prompt to Graph”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Bringing AR to Stitch” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Cocoanetics",
+      "url": "https://www.cocoanetics.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and software engineering through “JSON All the Way Down” and other articles.",
+      "summary": "Start with “JSON All the Way Down” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Responses Bug in LM Studio”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Makwan Barzan",
+      "url": "https://blog.makwanbk.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and developer tools through “iOS 27 SDK: 3 Major Requirements That Might Break Your App” and other articles.",
+      "summary": "Read “iOS 27 SDK: 3 Major Requirements That Might Break Your App” alongside “How a new Xcode 16 feature helped my work project eliminate 66,000 lines of code”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Paulo Andrade",
+      "url": "https://pfandrade.me/tags/ios/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “A WWDC 26 Update on Building a Mac-assed App with SwiftUI” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “A WWDC 26 Update on Building a Mac-assed App with SwiftUI” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Swift Modules and Code/Assets Duplication” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Cocoa with Love",
+      "url": "https://cocoawithlove.com/archive/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “Training an LLM in Swift, Part 2: macOS built-in frameworks” and other articles.",
+      "summary": "Start with “Training an LLM in Swift, Part 2: macOS built-in frameworks” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Training an LLM in Swift, Part 1: Taking matrix multiplication from Gflop/s to Tflop/s”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Adrian Ross",
+      "url": "https://luxmentis.org/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and software engineering through “Developing Xcode apps in Zed: Make your life easier with xcede's profile switcher” and other articles.",
+      "summary": "In “Developing Xcode apps in Zed: Make your life easier with xcede's profile switcher”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Apple Dev Search: A search engine for Apple developer blogs” next. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Dominik Hauser",
+      "url": "https://dasdom.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Why I Hate AI (And You Should Too)” and other articles.",
+      "summary": "In “Why I Hate AI (And You Should Too)”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Frames in the iOS simulator in landscape” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Vera Dias",
+      "url": "https://codingwithvera.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and programming through “Why Your pbxproj Is Bloated (and How to Fix It)” and other articles.",
+      "summary": "In “Why Your pbxproj Is Bloated (and How to Fix It)”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “How to fix truncated text in SwiftUI” next. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Collin Donnell",
+      "url": "https://collin.blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Optimizing social media for mental health” and other articles.",
+      "summary": "For developers working on shared codebases, “Optimizing social media for mental health” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “I live in Australia now” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "William Lumley",
+      "url": "https://lumley.io/blogs/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Enums. Swift's Secret Superpower” and other articles.",
+      "summary": "Read “Enums. Swift's Secret Superpower” alongside “AsyncCombine: Because Async Code Shouldn’t Be Ugly”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Cihat Gündüz",
+      "url": "https://fline.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “My Top 5 AI Wishes for WWDC26” and other articles.",
+      "summary": "In “My Top 5 AI Wishes for WWDC26”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Pair Programming for Claude and Codex, Without the Copy-Paste” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "A+ programming moments",
+      "url": "https://aplus.rs/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and hardware and graphics through “Issue with SPM unable to resolve package update” and other articles.",
+      "summary": "In “Issue with SPM unable to resolve package update”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Check fan speed if your Mac mini UI becomes super slow” next. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Gruenthal",
+      "url": "https://www.drowsydays.com/Drowsy-Days-blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “I got my coding agent to admit it was stuck. That’s when everything changed…” and other articles.",
+      "summary": "For developers working on shared codebases, “I got my coding agent to admit it was stuck. That’s when everything changed…” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Agentic overconfidence is a real problem. Here’s what you can do about it” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Khan Winter",
+      "url": "https://khanwinter.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and web development through “Localization in Swift Packages” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “Localization in Swift Packages” is a starting point to trace one programming decision back to the problem it solves. Follow it with “OpenBudget Dev Log - Part 2” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Scripting OS X",
+      "url": "https://scriptingosx.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “macOS 26.4 brings more default app confirmation prompts” and other articles.",
+      "summary": "Read “macOS 26.4 brings more default app confirmation prompts” alongside “Swift re-write for QuickPkg and some thoughts on LLM aided coding”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Zac Sweers",
+      "url": "https://www.zacsweers.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Two Pillars of (Engineering) Management” and other articles.",
+      "summary": "Read “Two Pillars of (Engineering) Management” alongside “Where are all the staff+ Android product engineers?”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Wu",
+      "url": "https://chriswu.com/categories/development/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Claude Code Brought My App Back From the Dead” and other articles.",
+      "summary": "Start with “Claude Code Brought My App Back From the Dead” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “I Made A Workout App!”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Rill",
+      "url": "https://www.michaelrill.xyz/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Unsung – Marcin Wichary’s blog about software craft and quality” and other articles.",
+      "summary": "Read “Unsung – Marcin Wichary’s blog about software craft and quality” alongside “Taylor Swift dropped the Opalite video”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Sven A. Schmidt",
+      "url": "https://finestructure.co/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and infrastructure through “Thoughts on LLMs” and other articles.",
+      "summary": "For developers evaluating AI tools, “Thoughts on LLMs” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Trying new Swift features on Linux via VS Code dev containers” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Kamil Buczel",
+      "url": "https://buczel.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “iOS 26 TabView UI Tests: Making Identifiers Work Everywhere” and other articles.",
+      "summary": "Start with “iOS 26 TabView UI Tests: Making Identifiers Work Everywhere” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Swift Task Coalescing: From Duplicate Callers to a Single Request”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Dodson",
+      "url": "https://bendodson.com/weblog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Restoring the traditional icon-based tab bar on iPad with Liquid Glass” and other articles.",
+      "summary": "Start with “Restoring the traditional icon-based tab bar on iPad with Liquid Glass” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Getting the new portrait artwork from the iOS 26 Apple TV app”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "aarol.dev",
+      "url": "https://aarol.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “Building in-browser autocomplete for millions of entries with Radix Tries” and other articles.",
+      "summary": "Start with “Building in-browser autocomplete for millions of entries with Radix Tries” and trace how an implementation choice affects a web application. For web developers, the archive also includes “It's all about the allocator”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Handstand Sam",
+      "url": "https://handstandsam.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “How I’m Using Agents for Development – January 2026” and other articles.",
+      "summary": "In “How I’m Using Agents for Development – January 2026”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Running Specific Android UI Tests using TestParameterInjector via a Regex” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Ryan Ashcraft",
+      "url": "https://ryanwesley.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “My Beef with the iOS 26 Tab Bar” and other articles.",
+      "summary": "Read “My Beef with the iOS 26 Tab Bar” alongside “Introducing FabBar: The Liquid Glass Tab Bar I Wish Apple Made”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Bartosz Kunat",
+      "url": "https://kunat.dev/notes/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Swift Package Manager Mirrors for Local Development” and other articles.",
+      "summary": "Read “Swift Package Manager Mirrors for Local Development” alongside “Instant Platinum: My QR Code Shortcut”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jeff Verkoeyen",
+      "url": "https://jeffverkoeyen.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools through “10× faster Xcode CI builds with slot caching” and other articles.",
+      "summary": "Start with “10× faster Xcode CI builds with slot caching” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Saving $4000+/month with self-hosted runners”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    }
+  ]
+}

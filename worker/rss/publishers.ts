@@ -17,5 +17,10 @@ export function credit(
   if (publisher.onlyPaths && !publisher.onlyPaths.some((path) => article.pathname.startsWith(path)))
     return source
   const { name, url, topic } = publisher
-  return { name, url, topic }
+  return {
+    name,
+    url,
+    topic,
+    ...(topic === source.topic && source.subtopic ? { subtopic: source.subtopic } : {})
+  }
 }

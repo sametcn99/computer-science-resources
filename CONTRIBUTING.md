@@ -39,7 +39,7 @@ Link to the learning material directly. For example, an interactive SQL course w
 
 For [Articles & Research](https://csbuddy.dev/resources/articles-research), link to a journal, proceedings archive, research repository or curated technical publication with multiple written articles. An engineering blog fits if its archive contains substantive technical writing. Link to the collection or its topical index so readers can browse several pieces. Use `free` for an open collection and `freemium` if some full text requires a subscription.
 
-Use [Personal Blogs](data/resources/articles-research/topics/personal-blogs.json) for a developer’s or researcher’s own writing archive. Keep team blogs in **Engineering Publications** and multi-author article collections in **Technical Articles**. The RSS reader uses the same topic labels.
+Use [Personal Blogs](data/resources/articles-research/topics/personal-blogs/) for a developer’s or researcher’s own writing archive. Choose one subject file based on the main focus of several recent articles. For example, add a database author to [databases.json](data/resources/articles-research/topics/personal-blogs/databases.json). The parent index contains only metadata. Keep team blogs in **Engineering Publications** and multi-author article collections in **Technical Articles**. RSS supports both the **Personal Blogs** filter and individual subjects. See the [subject guide](docs/editorial-workflow.md#classify-a-personal-blog) for all twelve files and how to handle mixed subjects.
 
 ### English content is required
 
@@ -66,7 +66,7 @@ Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLI
 ## Add a resource on GitHub
 
 1. Search the [archive](https://csbuddy.dev/), [catalog files](data/resources), [issues](https://github.com/sametcn99/computer-science-resources/issues) and [open pull requests](https://github.com/sametcn99/computer-science-resources/pulls) for the URL and resource name.
-2. Choose the closest category and topic. For example, open [SQL & Database Practice](data/resources/interactive/topics/sql-practice.json) and use GitHub’s pencil button to edit it.
+2. Choose the closest category, topic and, where available, subtopic. For example, open [SQL & Database Practice](data/resources/interactive/topics/sql-practice.json) and use GitHub’s pencil button to edit it.
 3. Append one object to the `resources` array. Separate it from the previous object with a comma. Replace the fictional example below with the details you verified.
 4. Review the diff, propose the change on a branch and open a pull request against `main`. Mention how you checked the destination and price. GitHub runs the project checks for you.
 
@@ -107,7 +107,7 @@ Search all topic files for the exact URL before editing. From the repository roo
 grep -rF 'https://sqlzoo.net/' -- data/resources
 ```
 
-- **Repeated URLs** share one detail page. Keep their summaries identical across topics. Validation rejects conflicting summaries. A listing can belong to several topics, so check the context before removing a duplicate.
+- **Repeated URLs** share one detail page. Keep their summaries identical across topics. Validation rejects conflicting summaries. A listing can belong to several independent topics but only one subtopic within a group, so check the context before removing a duplicate.
 - **Moved resources** need a verified replacement URL. Update the affected listings together. Changing the URL changes the detail path and the key used by saved resources. Record the previous and current URL and both detail slugs in [the move registry](data/resource-moves.json). This keeps old links, local bookmarks and imported backups usable. Mention both URLs in the pull request.
 - **Uncertain access** can be flagged with `"accessCheck": {"status": "unconfirmed", "date": "YYYY-MM-DD"}` after repeating the check. Record the actual check date. Retest the intended activity and price before changing the status to `reviewed`. A successful HTTP request alone cannot establish that a lab works.
 - **Closed or unrelated destinations** belong in [the paused list](data/paused.json) with their original topic, entry and reason. Check all memberships and preserve any inline `exercise` before pausing or restoring a URL.
@@ -124,6 +124,13 @@ The [catalog reader](data/catalog.ts) discovers folders and files automatically.
 
 ```text
 data/resources/
+├── articles-research/
+│   ├── category.json
+│   └── topics/
+│       └── personal-blogs/
+│           ├── index.json
+│           ├── databases.json
+│           └── systems.json
 └── interactive/
     ├── category.json
     └── topics/
@@ -134,7 +141,9 @@ data/resources/
 - **New category** — Create a folder with a [category.json](data/resources/interactive/category.json) and at least one topic file. The [category schema](data/schemas/category.json) requires `name`, `description` and `icon`. Use `label` for a shorter sidebar name if needed.
 - **IDs and order** — Start each ID with a lowercase English letter and use only lowercase letters, digits and hyphens. The ID `page` is reserved. Optional `order` values are nonnegative integers. Lower values come first, missing values come last and ties use the ID.
 
-The example maps to `/resources/interactive/sql-practice`. Changing a folder or filename changes the public path. Edit the display name to change wording while keeping links stable. Keep supporting files outside the catalog tree.
+The SQL file maps to `/resources/interactive/sql-practice`. The systems blog file maps to `/resources/articles-research/personal-blogs/systems`. Changing a folder or filename changes the public path. Edit the display name to change wording while keeping links stable. Keep supporting files outside the catalog tree.
+
+A topic with subtopics uses a directory named after the topic ID. Put the parent name, description and optional metadata in [index.json](data/resources/articles-research/topics/personal-blogs/index.json) following the [group schema](data/schemas/topic-group.json). Put each subtopic in a sibling file following the ordinary topic schema. Reserve `index`, `page`, `free`, `freemium` and `paid`. Keep each URL in exactly one sibling file. The parent includes every subtopic automatically.
 
 ## Prepare a pull request
 

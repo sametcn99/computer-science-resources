@@ -1,3 +1,5 @@
+import { prices } from '../shared/resources'
+
 type Named = { name: string; order?: number; searchTitle?: string }
 type Category = Named & { description: string; icon: string; label?: string }
 type Topic = Named & {
@@ -14,7 +16,10 @@ type Topic = Named & {
     price: string
   }[]
 }
-type CheckFile = (kind: 'category' | 'topic', data: unknown, file: string) => void
+type Leaf = Topic & { id: string }
+type CatalogTopic = Leaf & { subtopics?: Leaf[] }
+type FileKind = 'category' | 'topic' | 'group'
+type CheckFile = (kind: FileKind, data: unknown, file: string) => void
 
 export const resourceRoot = process.env.CSBUDDY_RESOURCE_ROOT ?? 'data/resources'
 const entries = new Bun.Glob('*')
@@ -24,7 +29,7 @@ function scan(cwd: string, glob: Bun.Glob, onlyFiles = false) {
   return glob.scan({ cwd, onlyFiles })
 }
 
-async function read<T>(path: string, kind: 'category' | 'topic', check?: CheckFile): Promise<T> {
+async function read<T>(path: string, kind: FileKind, check?: CheckFile): Promise<T> {
   let value: unknown
   try {
     value = await Bun.file(path).json()
@@ -42,6 +47,44 @@ function checkId(id: string, path: string) {
 
 function byOrder(a: Named & { id: string }, b: Named & { id: string }) {
   return (a.order ?? Infinity) - (b.order ?? Infinity) || a.id.localeCompare(b.id, 'en')
+}
+
+// Distribute the first page across subjects while retaining order within each file.
+export function interleave<T>(groups: T[][]) {
+  const rows: T[] = []
+  for (let i = 0, count = Math.max(...groups.map((g) => g.length)); i < count; i++)
+    for (const group of groups) if (i < group.length) rows.push(group[i])
+  return rows
+}
+
+async function readTopic(path: string, name: string, check?: CheckFile): Promise<Leaf> {
+  const file = path + '/' + name
+  if (!name.endsWith('.json')) throw new Error('Expected a topic JSON file at ' + file)
+  const id = name.slice(0, -5)
+  checkId(id, file)
+  return { ...(await read<Topic>(file, 'topic', check)), id }
+}
+
+async function readGroup(path: string, id: string, check?: CheckFile): Promise<CatalogTopic> {
+  checkId(id, path)
+  const info = await read<Omit<Topic, 'resources'>>(path + '/index.json', 'group', check)
+  const subtopics: Leaf[] = []
+  const urls = new Set<string>()
+  for await (const name of scan(path, entries)) {
+    if (name === 'index.json') continue
+    const child = await readTopic(path, name, check)
+    if (prices.some((price) => price === child.id))
+      throw Error('Reserved price path at ' + path + '/' + name)
+    for (const row of child.resources) {
+      const url = row.url.replace(/\/$/, '')
+      if (urls.has(url)) throw Error('Duplicate URL in ' + path + ': ' + url)
+      urls.add(url)
+    }
+    subtopics.push(child)
+  }
+  if (!subtopics.length) throw Error('No subtopics in ' + path)
+  subtopics.sort(byOrder)
+  return { ...info, id, subtopics, resources: interleave(subtopics.map((t) => t.resources)) }
 }
 
 // Folder names and topic filenames are the canonical URL segments.
@@ -63,15 +106,15 @@ export async function readCatalog(check?: CheckFile) {
     }
     const info = await read<Category>(`${path}/category.json`, 'category', check)
     const topicsPath = `${path}/topics`
-    const topicFiles = new Set(await Array.fromAsync(scan(topicsPath, entries, true)))
-    const subcategories = []
+    const groups = new Set(await Array.fromAsync(scan(topicsPath, directories)))
+    const subcategories: CatalogTopic[] = []
     for await (const name of scan(topicsPath, entries)) {
-      const filename = `${topicsPath}/${name}`
-      if (!topicFiles.has(name) || !name.endsWith('.json'))
-        throw new Error(`Expected a topic JSON file at ${filename}`)
-      const topicId = name.slice(0, -5)
-      checkId(topicId, filename)
-      subcategories.push({ ...(await read<Topic>(filename, 'topic', check)), id: topicId })
+      const topic = groups.has(name)
+        ? await readGroup(topicsPath + '/' + name, name, check)
+        : await readTopic(topicsPath, name, check)
+      if (subcategories.some((t) => t.id === topic.id))
+        throw Error('Duplicate topic ID at ' + topicsPath + '/' + topic.id)
+      subcategories.push(topic)
     }
     if (!subcategories.length) throw new Error(`No topics in ${path}`)
     categories.push({ ...info, id, subcategories: subcategories.sort(byOrder) })

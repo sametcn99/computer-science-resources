@@ -8,7 +8,7 @@ import type { Entry } from '../shared/resources'
 // Compile the editorial inventory only. Discovery and its history belong to the worker.
 export type Site = Pick<
   Entry,
-  'url' | 'name' | 'addedAt' | 'slug' | 'exercise' | 'description' | 'topic'
+  'url' | 'name' | 'addedAt' | 'slug' | 'exercise' | 'description' | 'topic' | 'subtopic'
 >
 export type CatalogSource = Source & { feedUrl?: string }
 async function load(): Promise<Site[]> {
@@ -20,9 +20,18 @@ async function load(): Promise<Site[]> {
     (a, b) => Number(b.id === publications.category) - Number(a.id === publications.category)
   )
   for (const category of ordered) {
-    for (const { url, name, topic, addedAt, slug, exercise, description } of category.rows) {
+    for (const {
+      url,
+      name,
+      topic,
+      subtopic,
+      addedAt,
+      slug,
+      exercise,
+      description
+    } of category.rows) {
       if (inventory.has(url)) continue
-      inventory.set(url, { url, name, addedAt, slug, exercise, description, topic })
+      inventory.set(url, { url, name, addedAt, slug, exercise, description, topic, subtopic })
     }
   }
   return [...inventory.values()]
@@ -39,7 +48,13 @@ export function selectSources(rows: Site[]): CatalogSource[] {
         !rules.catalogOnly.has(row.url) &&
         (!rules.sources.pinnedOnlyTopics.includes(row.topic) || rules.pins.has(row.url))
     )
-    .map(({ url, name, topic }) => ({ url, name, topic, feedUrl: rules.pins.get(url)?.feedUrl }))
+    .map(({ url, name, topic, subtopic }) => ({
+      url,
+      name,
+      topic,
+      subtopic,
+      feedUrl: rules.pins.get(url)?.feedUrl
+    }))
 }
 export async function catalogSources() {
   return selectSources(await sites())

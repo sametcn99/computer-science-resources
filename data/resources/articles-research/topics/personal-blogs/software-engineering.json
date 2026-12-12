@@ -1,0 +1,1313 @@
+{
+  "$schema": "../../../../schemas/topic.json",
+  "order": 20,
+  "name": "Software Engineering",
+  "searchTitle": "Software Engineering Personal Blogs",
+  "description": "Explore software design, testing, architecture, engineering leadership and lessons from working on development teams.",
+  "resources": [
+    {
+      "name": "The Morning Paper",
+      "url": "https://blog.acolyer.org/",
+      "addedAt": "2026-12-10T00:09:41Z",
+      "description": "Browse written explanations of computer science research papers with links to the originals.",
+      "summary": "Adrian Colyer's archive summarizes papers on distributed systems, software engineering, databases and related areas. It helps readers discover work beyond their own specialty and decide which papers to read in full.",
+      "price": "free"
+    },
+    {
+      "name": "Hillel Wayne – Articles",
+      "url": "https://www.hillelwayne.com/post/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read essays about formal methods, software specifications and engineering practice.",
+      "summary": "The archive explores ways of modeling software and finding problems before implementation. Many articles introduce a method with small worked examples or show what happens when specification ideas are applied to an actual system.",
+      "price": "free"
+    },
+    {
+      "name": "Metadata – Murat Demirbas",
+      "url": "https://muratbuffalo.blogspot.com/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read written distributed systems discussions and reviews of research papers.",
+      "summary": "The archive covers coordination, transactions, cloud infrastructure and research results in distributed computing. Posts identify assumptions and summarize the practical questions raised by a system or paper.",
+      "price": "free"
+    },
+    {
+      "name": "Henrik Warne's Blog",
+      "url": "https://henrikwarne.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Software maintenance and debugging.",
+      "summary": "Henrik Warne's Blog is an archive of technical writing on software maintenance and debugging. Use the collection to investigate firsthand accounts of how developers investigate failures and improve software practices.",
+      "price": "free"
+    },
+    {
+      "name": "Joel on Software",
+      "url": "https://www.joelonsoftware.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Software development and the work of building products.",
+      "summary": "Joel on Software collects written articles on software development and the work of building products. The archive includes discussions of the archive of essays on design, engineering teams and long-lived software.",
+      "price": "free"
+    },
+    {
+      "name": "Mary Rose Cook's Blog",
+      "url": "https://maryrosecook.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Programming concepts and creative computing.",
+      "summary": "Mary Rose Cook's Blog collects written articles on programming concepts and creative computing. The archive includes discussions of written explanations and examples that work through how small software systems are built.",
+      "price": "free"
+    },
+    {
+      "name": "Devroom by Ariejan de Vroom",
+      "url": "https://www.devroom.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on software engineering and developer tooling.",
+      "summary": "Devroom by Ariejan de Vroom collects articles on software engineering and developer tooling. Browse its archive for practical articles about using Git and building and operating services.",
+      "price": "free"
+    },
+    {
+      "name": "Coding Horror",
+      "url": "https://blog.codinghorror.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on software development and engineering practice.",
+      "summary": "Coding Horror collects articles on software development and engineering practice. Browse its archive for written essays about programming, tooling, performance and designing software products.",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Cox - All Articles",
+      "url": "https://kevincox.ca/posts/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Kevin Cox - All Articles for written articles on back-end development and application architecture.",
+      "summary": "Kevin Cox - All Articles collects written work on back-end development and application architecture. The archive includes multiple articles on back-end development and application architecture, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Tony Finch – Technical Writing",
+      "url": "https://dotat.at/@/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Tony Finch – Technical Writing for written articles on programming and the tools used to build software and back-end development and application architecture.",
+      "summary": "Tony Finch – Technical Writing collects written work on programming and the tools used to build software and back-end development and application architecture. Recurring subjects include rust, golang, testing. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Digital Flapjack – Technical Writing",
+      "url": "https://digitalflapjack.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Digital Flapjack – Technical Writing for written articles on programming and the tools used to build software.",
+      "summary": "Digital Flapjack – Technical Writing collects written work on programming and the tools used to build software. Recurring subjects include testing, golang. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "José Cabeda – Technical Writing",
+      "url": "https://www.cabeda.dev/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse José Cabeda – Technical Writing for written articles on programming and the tools used to build software.",
+      "summary": "José Cabeda – Technical Writing collects written work on programming and the tools used to build software. Recurring subjects include testing, python, rust. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "16 Marc Brooker Distributed systems – Technical Writing",
+      "url": "https://brooker.co.za/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse the archive for written articles on distributed systems and service infrastructure and database internals and data management.",
+      "summary": "16 Marc Brooker Distributed systems – Technical Writing collects written work on distributed systems and service infrastructure and database internals and data management. Recurring subjects include distributed system, distributed comput, replication. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Tim Riley – Technical Writing",
+      "url": "https://timriley.info/posts",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Tim Riley – Technical Writing for written articles on programming and the tools used to build software.",
+      "summary": "Tim Riley – Technical Writing collects written work on programming and the tools used to build software. The archive includes multiple articles on programming and the tools used to build software, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Wesley Aptekar-Cassels – Technical Writing",
+      "url": "https://blog.wesleyac.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Wesley Aptekar-Cassels – Technical Writing for written articles on programming and the tools used to build software.",
+      "summary": "Wesley Aptekar-Cassels – Technical Writing collects written work on programming and the tools used to build software. Recurring subjects include testing, rust. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Hynek’s Blog",
+      "url": "https://hynek.me/articles/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Hynek’s Blog for written articles on programming and the tools used to build software.",
+      "summary": "Hynek’s Blog collects written work on programming and the tools used to build software. Recurring subjects include python, testing. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Julio Merino – Technical Writing",
+      "url": "https://jmmv.dev/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Julio Merino – Technical Writing for written articles on programming and the tools used to build software.",
+      "summary": "Julio Merino – Technical Writing collects written work on programming and the tools used to build software. Recurring subjects include rust, testing. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Sam Rose – Technical Writing",
+      "url": "https://samwho.dev/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Sam Rose – Technical Writing for written articles on back-end development and application architecture.",
+      "summary": "Sam Rose – Technical Writing collects written work on back-end development and application architecture. The archive includes multiple articles on back-end development and application architecture, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Varun Upadhyay – Technical Writing",
+      "url": "https://distributed-computing-musings.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Varun Upadhyay – Technical Writing for written articles on back-end development and application architecture.",
+      "summary": "Varun Upadhyay – Technical Writing collects written work on back-end development and application architecture. Recurring subjects include microservices, api gateway. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Federico Cargnelutti – Technical Writing",
+      "url": "https://blog.fedecarg.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Federico Cargnelutti – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Josh Haberman – Technical Writing",
+      "url": "https://blog.reverberate.org/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Josh Haberman – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Junior Grossi – Technical Writing",
+      "url": "https://blog.jgrossi.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Junior Grossi – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Robert C. Martin – Technical Writing",
+      "url": "https://blog.cleancoder.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Robert C. Martin – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Johnson – Technical Writing",
+      "url": "https://fuzzyblog.io/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Scott Johnson – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Joseph Hall's blog",
+      "url": "https://josephhall.org/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Joseph Hall's blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Laurence Tratt blog",
+      "url": "https://tratt.net/laurie/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Laurence Tratt blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Kevin McDonald's blog",
+      "url": "https://kmcd.dev/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Kevin McDonald's blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Fowler – Bliki",
+      "url": "https://martinfowler.com/bliki/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on refactoring, domain-driven design and software architecture.",
+      "summary": "Fowler explains named patterns with small examples and links to related entries. Start with a design problem and follow the vocabulary back to the decisions it describes.",
+      "price": "free"
+    },
+    {
+      "name": "Paul Graham – Essays",
+      "url": "https://paulgraham.com/articles.html",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about Lisp, programming languages and how programmers work.",
+      "summary": "Find the essays on building software in Lisp and on the maker’s schedule. Compare the technical case for a language with the conditions its users need to concentrate.",
+      "price": "free"
+    },
+    {
+      "name": "Bret Victor – Essays and Explorables",
+      "url": "https://worrydream.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about interactive explanations and visual programming.",
+      "summary": "Explore how direct manipulation can expose the state of a running program. Try changing a value in a demonstration and follow the visual consequences.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Yegge – Stevey’s Blog Rants",
+      "url": "https://steve-yegge.blogspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on programming languages, developer tools and software teams.",
+      "summary": "Yegge’s long essays draw on experience building software at large companies. Compare the language and tooling arguments with the constraints of your own team.",
+      "price": "free"
+    },
+    {
+      "name": "James Shore – Essays and Blog",
+      "url": "https://www.jamesshore.com/v2/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about test-driven development and agile software delivery.",
+      "summary": "Look for worked examples of testing, refactoring and continuous integration. Consider which feedback each practice gives a team during a change.",
+      "price": "free"
+    },
+    {
+      "name": "Dave Farley – Continuous Delivery Essays",
+      "url": "https://www.davefarley.net/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study deployment pipelines and software development as an experiment.",
+      "summary": "Farley connects release practices to feedback from tests and production. Identify which parts of a proposed pipeline provide evidence that a change is ready.",
+      "price": "free"
+    },
+    {
+      "name": "John Allspaw – Kitchen Soap",
+      "url": "https://www.kitchensoap.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on systems safety and learning from incidents.",
+      "summary": "Read accounts of operational failures and incident reviews. Reconstruct what engineers knew at each decision point before evaluating their response.",
+      "price": "free"
+    },
+    {
+      "name": "Ben Kuhn – Essays",
+      "url": "https://www.benkuhn.net/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on programming practice, debugging and engineering leadership.",
+      "summary": "Browse the technical and management essays side by side. Look for examples of how a team’s choice of tools affects the time it takes to understand a problem.",
+      "price": "free"
+    },
+    {
+      "name": "Dan McKinley – Software Engineering Essays",
+      "url": "https://mcfunley.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about technology choices and operating software in production.",
+      "summary": "Start with the argument for choosing familiar technology. Compare the benefits of a new dependency with the operational work it introduces.",
+      "price": "free"
+    },
+    {
+      "name": "The Paper Trail – Distributed Systems",
+      "url": "https://www.the-paper-trail.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on distributed algorithms, consensus and replication.",
+      "summary": "Follow an explanation of a replicated system and write down the sequence of messages. Check which guarantees still hold when one of the participants stops responding.",
+      "price": "free"
+    },
+    {
+      "name": "Ted Kaminski – Software Design",
+      "url": "https://www.tedinski.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on interfaces, compatibility and evolving software.",
+      "summary": "Explore how callers depend on details of an interface. Use the examples to distinguish changes that preserve behavior from changes that merely keep code compiling.",
+      "price": "free"
+    },
+    {
+      "name": "Mark Seemann – ploeh blog",
+      "url": "https://blog.ploeh.dk/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about functional design, dependency injection and testing.",
+      "summary": "Follow examples in C# and functional languages. Compare how different representations of dependencies affect composition and the tests a design needs.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Smith – Ardalis",
+      "url": "https://ardalis.com/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on software architecture, testing and .NET development.",
+      "summary": "Use examples of application boundaries and domain logic to evaluate dependency direction. Consider how a proposed refactoring changes the tests you can write.",
+      "price": "free"
+    },
+    {
+      "name": "Derek Comartin – CodeOpinion",
+      "url": "https://codeopinion.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on event-driven design and distributed application architecture.",
+      "summary": "Read through examples of service boundaries and asynchronous messages. Trace what happens when the same message arrives twice or a handler fails.",
+      "price": "free"
+    },
+    {
+      "name": "Yegor Bugayenko – Software Design Blog",
+      "url": "https://www.yegor256.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study object-oriented design and software development practices.",
+      "summary": "Read opinionated arguments about objects, testing and maintainability. Use the code examples to test whether each rule improves a design you know.",
+      "price": "free"
+    },
+    {
+      "name": "Patrick Kua – patkua@work",
+      "url": "https://thekua.com/atwork/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on technical leadership and software teams.",
+      "summary": "Explore accounts of how engineers make decisions together. Compare the responsibilities of a technical lead with those of individual developers on a project.",
+      "price": "free"
+    },
+    {
+      "name": "Johanna Rothman – Management and Delivery Articles",
+      "url": "https://www.jrothman.com/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on agile planning and software project management.",
+      "summary": "Read examples of managing work across teams. Examine how batch size, interruptions and competing commitments influence the time needed to finish a feature.",
+      "price": "free"
+    },
+    {
+      "name": "Jimmy Koppel – Path-Sensitive",
+      "url": "https://www.pathsensitive.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about program transformations and software design.",
+      "summary": "Explore arguments about abstraction and program structure. Use the worked examples to identify the hidden assumptions that make a refactoring difficult.",
+      "price": "free"
+    },
+    {
+      "name": "Bartosz Sypytkowski – Distributed Systems Blog",
+      "url": "https://www.bartoszsypytkowski.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about replication, collaborative editing and CRDTs.",
+      "summary": "Work through examples of concurrent edits to shared data. Check whether replicas reach the same state when they receive updates in different orders.",
+      "price": "free"
+    },
+    {
+      "name": "Havoc Pennington – Engineering Blog",
+      "url": "https://blog.ometer.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study desktop applications, software interfaces and open source projects.",
+      "summary": "Read a developer’s accounts of designing systems and maintaining libraries. Consider how changing a default affects existing applications and their users.",
+      "price": "free"
+    },
+    {
+      "name": "Paul Buchheit – Essays",
+      "url": "https://paulbuchheit.blogspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on software product development and engineering decisions.",
+      "summary": "Read accounts from the creator of Gmail about building early versions of software. Look for examples where a technical constraint changed the design of a product.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Cohn – Mountain Goat Software Blog",
+      "url": "https://www.mountaingoatsoftware.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about Scrum, user stories and software estimation.",
+      "summary": "Examine worked examples of splitting stories and planning iterations. Compare how assumptions about scope affect an estimate and its uncertainty.",
+      "price": "free"
+    },
+    {
+      "name": "Peter Bourgon – Go Articles",
+      "url": "https://peter.bourgon.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on Go service design, testing and error handling.",
+      "summary": "Compare approaches to package boundaries and integration tests. Look at where each design handles failure and how callers recover useful context.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Feathers – Software Design Essays",
+      "url": "https://michaelfeathers.silvrback.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study legacy code and the practice of changing software.",
+      "summary": "Read short explorations of design constraints and code generation. Consider what information a developer needs to change an unfamiliar system safely.",
+      "price": "free"
+    },
+    {
+      "name": "7 Will Larson Staff engineering",
+      "url": "https://lethain.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse 7 Will Larson Staff engineering for written articles on programming and the tools used to build software and software delivery, observability and service reliability.",
+      "summary": "7 Will Larson Staff engineering collects written work on programming and the tools used to build software and software delivery, observability and service reliability. Recurring subjects include testing, programming, python. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Boris Tane",
+      "url": "https://boristane.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering in “Self-improving software is inevitable” and related posts.",
+      "summary": "Read “Self-improving software is inevitable” alongside “Slop Creep: The Great Enshittification of Software”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Steve Kinney",
+      "url": "https://stevekinney.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Steve Kinney on AI, Codex and Code.",
+      "summary": "Read “Thoughts on AI Safety” alongside “Using Codex for a Second Opinion in Claude Code”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Swizec Teller",
+      "url": "https://swizec.com/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Swizec Teller on coding and prompts.",
+      "summary": "Start with “Vibe coding is the new spreadsheet” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Hillclimbing your prompts”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Adventures in Automation",
+      "url": "https://www.tjmaher.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Adventures in Automation on Deploying, Refactoring and API.",
+      "summary": "For developers operating services, the archive pairs “Refactoring The-Internet: Deploying the web app to Render” with “The thoroughness of Tom Johnson's free Documenting API's course on OpenAPI 3.0 and Swagger UI”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Ertu's Blog",
+      "url": "https://ertu.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and programming through “Software Engineering Is Cool, But Is It Interesting?” and related posts.",
+      "summary": "For developers working on shared codebases, the archive pairs “Software Engineering Is Cool, But Is It Interesting?” with “Clojure is almost as fast as C (with some help)”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "James Hartig",
+      "url": "https://jameshartig.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read James Hartig on Debugging and IDE.",
+      "summary": "Start with “Debugging Firestore Excessive Reads” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “The Antigravity IDE”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Cory Zue",
+      "url": "https://www.coryzue.com/writing/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Cory Zue on Software and code.",
+      "summary": "Read “Software got weird” alongside “How I’m writing code in 2026”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jakub Brzozowski",
+      "url": "https://www.brzozowski.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Jakub Brzozowski on bug and code.",
+      "summary": "Read “One year with bug bounty automation” alongside “LG WebOS ‘Pwnage’ – getting unauthenticated code execution on enterprise Signage TVs”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Thejesh GN",
+      "url": "https://thejeshgn.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Thejesh GN on Test, Hugging Face and Website.",
+      "summary": "Start with “Test ride to Horsley Hills” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Love Tau ❤️ Two Times Pi”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jake Worth",
+      "url": "https://www.jakeworth.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Jake Worth on Proxy and Refactoring.",
+      "summary": "Read “Better Error Handling in a Proxy” alongside “Refactoring a Code Exercise”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Maaike Brinkhof's blog",
+      "url": "https://www.maaikebrinkhof.nl/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering through “Blogmas Day 11 - The Universal Testing Machine” and related posts.",
+      "summary": "For developers working on shared codebases, the archive pairs “Blogmas Day 11 - The Universal Testing Machine” with “Blogmas Day 5: Tools Can't Test”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "mtlynch.io",
+      "url": "https://mtlynch.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering in “Refactoring English: Month 24” and related posts.",
+      "summary": "Read “Refactoring English: Month 24” alongside “Refactoring English: Month 23”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "devz.cl",
+      "url": "https://devz.cl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read devz.cl on Code and AI.",
+      "summary": "Read “Clean Code is Dead and We Killed It” alongside “Lets Stop Harassing People Online for Using AI”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jeff Kaufman",
+      "url": "https://www.jefftk.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Jeff Kaufman on Testing and Linux.",
+      "summary": "Start with “Testing Nano Banana 3 on Hypothetical Things” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “How Microsoft Got Me Into Linux”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "www.bitlog.com",
+      "url": "https://www.bitlog.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering in “Every software engineer can write good blog posts” and related posts.",
+      "summary": "Read “Every software engineer can write good blog posts” alongside “Software may be getting worse, but it used to be horrible”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "June Kim",
+      "url": "https://june.kim",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read June Kim on Benchmarks and Benchmark.",
+      "summary": "Read “Benchmarks Are a Skill Library” alongside “Benchmark-Driven Development”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Thoughts, Ruminations, & Pontifications",
+      "url": "https://www.codevoid.net/ruminations/index.html",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and AI systems through “Software is Dead, Dying, or On Notice” and related posts.",
+      "summary": "Read “Software is Dead, Dying, or On Notice” alongside “Coding Agents are 3D Printers for software”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Congdon",
+      "url": "https://benjamincongdon.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ben Congdon on Software and Agent.",
+      "summary": "For developers working on shared codebases, the archive pairs “Late Mid-Game Software Engineering” with “Agent Gadgets”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Hatim Rih",
+      "url": "https://hrih.si",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Hatim Rih on coding and AI.",
+      "summary": "Read “Spreadsheets were the first vibe coding” alongside “Signs of AI writing, and how to fix each one”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Alex Hyett",
+      "url": "https://www.alexhyett.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering in “Is this Software Development now?” and related posts.",
+      "summary": "For developers working on shared codebases, the archive pairs “Is this Software Development now?” with “Software is dead and my private key is \"4\"”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Up to Interpretation",
+      "url": "https://uptointerpretation.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Up to Interpretation on Software and AI.",
+      "summary": "Read “Software Engineering is Worth Teaching” alongside “An AI Challenge”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Maxwell Omdal",
+      "url": "https://dizzard.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Maxwell Omdal on Software and Prompt.",
+      "summary": "Start with “Crafting Software Can Be As Accessible As Design” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “The Prompt-to-App Landscape”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Annie Vella",
+      "url": "https://annievella.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Annie Vella on Engineering and Software.",
+      "summary": "Start with “Supervisory Engineering Work” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “The Heart of Software Engineering Still Beats”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ashwin's blog",
+      "url": "https://www.ashwinmenon.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and AI systems through “The death of software engineering (and all other fields)” and related posts.",
+      "summary": "Read “The death of software engineering (and all other fields)” alongside “Wr-AI-ting”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Karim Jedda",
+      "url": "https://karimjedda.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Karim Jedda on programming and Engineering.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Four levels of programming” with “Engineering management after the cost of code collapsed”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Dan Lew Codes",
+      "url": "https://blog.danlew.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Dan Lew Codes on code and software.",
+      "summary": "For developers working on shared codebases, the archive pairs “Nitpicking in code reviews wastes time” with “There's more to software development than coding”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Josh Swords",
+      "url": "https://joshs.bearblog.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Josh Swords on code and AI.",
+      "summary": "Start with “The era of beautiful code” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “How to become an AI engineer”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "hec.works",
+      "url": "https://hec.works",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read hec.works on Software and Test.",
+      "summary": "Start with “The Era of (Good) Personal Software has Arrived” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Pull Request now means Pull & Test”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Stephen Ramsay",
+      "url": "https://stephenramsay.net/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Stephen Ramsay on Programmer and Code.",
+      "summary": "Read “The Fate of the Hobbiest Programmer” alongside “If You’re Going to Vibe Code, Why Not Do It in C?”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Dinosaurs Eat Everybody :",
+      "url": "https://dinosaurseateverybody.com/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Dinosaurs Eat Everybody : on Coding and AI.",
+      "summary": "Read “Coding Used To Be Amazing” alongside “Random Thoughts About AI”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Going back to electronic after a 20 years break",
+      "url": "https://goingbacktoelectronic.blogspot.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and developer tools through “Swindle : Downloading code to the CH32VXX faster” and related posts.",
+      "summary": "For developers working on shared codebases, the archive pairs “Swindle : Downloading code to the CH32VXX faster” with “CH32V3, debug in ram with vscode continued”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jack Vanlightly",
+      "url": "https://jack-vanlightly.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Jack Vanlightly on Benchmarking and Architecture.",
+      "summary": "Read “Benchmarking Hardwood 1.0 on a Threadripper 9980X” alongside “Can We Agree on a Storage/Workload Architecture Taxonomy?”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Frederick Vanbrabant's Delirious Rantings",
+      "url": "https://frederickvanbrabant.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and software engineering through “I don't think AI will make your processes go faster” and related posts.",
+      "summary": "Read “I don't think AI will make your processes go faster” alongside “\"What’s In It For Me\" Architecture”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "PJ Onori’s blog",
+      "url": "https://pjonori.blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering through “Testing agents on design systems” and related posts.",
+      "summary": "Start with “Testing agents on design systems” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Design systems are today’s cure and tomorrow’s cause of shitty software”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "developerjesse.com",
+      "url": "https://developerjesse.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read developerjesse.com on Code and Developer.",
+      "summary": "Read “Writing Code Was the Easy Part” alongside “A Developer’s Guide to Storytelling”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Grady Simon",
+      "url": "https://grady.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Grady Simon on software and GPT.",
+      "summary": "For developers working on shared codebases, the archive pairs “Will there still be professional software developers?” with “Post-GPT computing”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Matthias Noback",
+      "url": "https://matthiasnoback.nl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering in “Fortran - Testing - Improving the design of the test framework - Part 2” and related posts.",
+      "summary": "Start with “Fortran - Testing - Improving the design of the test framework - Part 2” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Fortran - Testing - Improving the design of the test framework - Part 1”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Nicola Iarocci",
+      "url": "https://nicolaiarocci.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Nicola Iarocci on software and AI.",
+      "summary": "Read “The future of software engineering” alongside “An AI-generated pull request that actually makes sense”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Moss' blog",
+      "url": "https://banay.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore systems programming and software engineering through “Don't waste your back pressure” and related posts.",
+      "summary": "Read “Don't waste your back pressure” alongside “Debugging some GANs”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "ajxs.me",
+      "url": "https://ajxs.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read ajxs.me on Architecture and Memory.",
+      "summary": "For developers working on shared codebases, the archive pairs “μCOM-87: The Strangest Architecture You've Never Worked With” with “How Does Ada's Memory Safety Compare Against Rust?”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Milan Jovanović",
+      "url": "https://milanjovanovic.tech/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Compare vertical slices with layered architecture and explore isolated coding environments.",
+      "summary": "Jovanović asks how much context a coding agent needs to change a feature in different application architectures. Backend developers can trace that question through the vertical slice comparison and then examine the separate problem of isolating an agent on a VPS.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Francia – spf13",
+      "url": "https://spf13.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore the TypeScript compiler rewrite in Go and the role of AI in reviewing ideas.",
+      "summary": "Francia discusses the decision to rewrite TypeScript in Go and what that means for developers. Pair this with his reflections on AI feedback to identify which parts of a technical decision can be tested and which depend on engineering judgment.",
+      "price": "free"
+    },
+    {
+      "name": "Angadh Nanjangud",
+      "url": "https://angadh.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Notes on the CubeSat as a Protocol” and other articles.",
+      "summary": "In “Notes on the CubeSat as a Protocol”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “A Blog-shaped Case for a Field of Spaceship Engineering” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Dion Almaer",
+      "url": "https://blog.almaer.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Open Source May Be More Important Than Ever” and other articles.",
+      "summary": "For developers working on shared codebases, “Open Source May Be More Important Than Ever” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Stitching with the new Jules API” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Dirk Riehle",
+      "url": "https://dirkriehle.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Do we still need to teach programming? (Again…)” and other articles.",
+      "summary": "In “Do we still need to teach programming? (Again…)”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “How much should you charge for your open source solution?” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Aviv Ben-Yosef",
+      "url": "https://avivbenyosef.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “Build vs. Buy with AI” and other articles.",
+      "summary": "In “Build vs. Buy with AI”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “How to Refactor a Legacy Team” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "jovidecroock.com",
+      "url": "https://jovidecroock.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “GraphQL as a foundation for malleable UI” and other articles.",
+      "summary": "Read “GraphQL as a foundation for malleable UI” alongside “Making Referential Stability a Type”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Aishwarya Goel (Ash)",
+      "url": "https://aishwaryagoel.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Thinking in code” and other articles.",
+      "summary": "Start with “Thinking in code” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Delay the Inference”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ritik Sahni",
+      "url": "https://ritiksahni.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Your Voice in Software” and other articles.",
+      "summary": "Read “Your Voice in Software” alongside “AI Doom Is Stupid”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Szymon Kulec",
+      "url": "https://blog.scooletz.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Your code is just a cache” and other articles.",
+      "summary": "In “Your code is just a cache”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “The advent of a lazy software engineer” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Vlado Vince",
+      "url": "https://blog.vladovince.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “99 Bottles of Beer: Headless Macintosh Testing” and other articles.",
+      "summary": "In “99 Bottles of Beer: Headless Macintosh Testing”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Mitigating the CrowdStrike outage without BitLocker keys + how to get into Windows Recovery mode via SecureBoot toggling” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Joe M.",
+      "url": "https://joecmarshall.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “\"Vibe coding\" is the new \"Internet dating\"” and other articles.",
+      "summary": "In “\"Vibe coding\" is the new \"Internet dating\"”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Non-Devs Just Don't Understand” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Steno & PL",
+      "url": "https://blog.waleedkhan.name/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and data storage through “Commit message test plans” and other articles.",
+      "summary": "For developers working on shared codebases, “Commit message test plans” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Half my work is adding a cache” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Oskar Wickström",
+      "url": "https://wickstrom.tech/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Coding on Paper” and other articles.",
+      "summary": "For developers working on shared codebases, “Coding on Paper” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Catching Typos on My Website with Browser Testing” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Nikola Brežnjak blog",
+      "url": "https://nikola-breznjak.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “FOMO as a Developer: You’re Not Behind, You’re Just Human” and other articles.",
+      "summary": "Start with “FOMO as a Developer: You’re Not Behind, You’re Just Human” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Why You Should Start Blogging (Even If Nobody Will Read It)”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Andy's Thoughts",
+      "url": "https://denner.co/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “Flatpak Deep Dive: Portal Architecture and the Bubblewrap Sandbox (Part 4)” and other articles.",
+      "summary": "Read “Flatpak Deep Dive: Portal Architecture and the Bubblewrap Sandbox (Part 4)” alongside “Universal Packages vs Docker: When Does a Package Become a Container? (part 5)”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jakub Jarosz",
+      "url": "https://jarosz.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Simplify Go Tests with cmp” and other articles.",
+      "summary": "Read “Simplify Go Tests with cmp” alongside “Making Go Tests Nice & Tidy”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ftrain.com",
+      "url": "https://ftrain.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Don’t Ship Software!” and other articles.",
+      "summary": "Start with “Don’t Ship Software!” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Ask Aboard: Technical Debt Cannons”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "CodingItWrong.com",
+      "url": "https://codingitwrong.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “The Costs of Mobile End-to-End Testing” and other articles.",
+      "summary": "In “The Costs of Mobile End-to-End Testing”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Four Essentials for an Effective Software Development Process” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Agile & Coding",
+      "url": "https://davidvujic.blogspot.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “What is the Impact of this code change?” and other articles.",
+      "summary": "Read “What is the Impact of this code change?” alongside “Reflections: 6 months of Agentic Engineering”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Philip Greenspun’s Weblog",
+      "url": "https://philip.greenspun.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and hardware and graphics through “Adventures in Tropical Hotel HVAC engineering” and other articles.",
+      "summary": "For developers working on shared codebases, “Adventures in Tropical Hotel HVAC engineering” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “NADA Miami art fair 2026” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Paul Miller",
+      "url": "https://paulmiller.org",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “The engineering state and the lawyerly state” and other articles.",
+      "summary": "Start with “The engineering state and the lawyerly state” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Using AI to apply to BGV”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Loren's blog",
+      "url": "https://lorendb.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “The Era of Personal Software” and other articles.",
+      "summary": "Start with “The Era of Personal Software” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Shades of self-driving”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Accidentally in Code",
+      "url": "https://cate.blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “What validation looks like in a two-person software factory” and other articles.",
+      "summary": "In “What validation looks like in a two-person software factory”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Seeing the bottlenecks in the software factory” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "lamby",
+      "url": "https://chris-lamb.co.uk/blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Free software activities in November 2026” and other articles.",
+      "summary": "Start with “Free software activities in November 2026” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Free software activities in October 2026”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "pseudocount.com",
+      "url": "https://pseudocount.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Beta vs M values: which scale to test methylation on” and other articles.",
+      "summary": "Start with “Beta vs M values: which scale to test methylation on” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “A fixed mitochondrial cutoff can delete a cell type”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "ronjeffries.com",
+      "url": "https://ronjeffries.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “Type Hinting” and other articles.",
+      "summary": "In “Type Hinting”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Refactoring = Learning” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Computer Science Teacher",
+      "url": "https://blog.acthompson.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Rubber Duck Debugging” and other articles.",
+      "summary": "Start with “Rubber Duck Debugging” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Google AI, Product lock In, and Schools”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Considerations on Codecrafting",
+      "url": "https://blog.polybdenum.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Fable 5.2 incorrectly fixes bug in 3 out of 4 trials” and other articles.",
+      "summary": "Read “Fable 5.2 incorrectly fixes bug in 3 out of 4 trials” alongside “1SubML: Plan vs Reality”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Mack Grenfell",
+      "url": "https://mackgrenfell.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Does more software mean more businesses?” and other articles.",
+      "summary": "Read “Does more software mean more businesses?” alongside “Company software still stops on Friday”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Understand Legacy Code",
+      "url": "https://understandlegacycode.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “7 ways to use AI to understand legacy code” and other articles.",
+      "summary": "Start with “7 ways to use AI to understand legacy code” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “I built a visual tool for the Mikado Method”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Nate Meyvis",
+      "url": "https://www.natemeyvis.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Programming and fatigue” and other articles.",
+      "summary": "Start with “Programming and fatigue” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “What I'm doing with AI these days”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Mohamed Elashri",
+      "url": "https://blog.melashri.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Introducing mdiff, a code review app” and other articles.",
+      "summary": "For developers working on shared codebases, “Introducing mdiff, a code review app” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “The password you set while debugging” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Hypha Pub",
+      "url": "https://hypha.pub/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Handmade code needs a WARNING label” and other articles.",
+      "summary": "For developers working on shared codebases, “Handmade code needs a WARNING label” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Engineering moved out of the code” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Streaming Learning Center",
+      "url": "https://streaminglearningcenter.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “Optimizing x265 with FFmpeg” and other articles.",
+      "summary": "For developers working on shared codebases, “Optimizing x265 with FFmpeg” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “When Will AV2 and VVC Be Worth Deploying?” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Bassili",
+      "url": "https://bassi.li/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “The Rise of Highly Personal Software” and other articles.",
+      "summary": "Start with “The Rise of Highly Personal Software” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Evaluating AI Systems: From Criteria to Pipelines”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Joe Hellerstein – Async Stream",
+      "url": "https://jhellerstein.github.io/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “No Room for Bugs” and other articles.",
+      "summary": "For developers working on shared codebases, “No Room for Bugs” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “AI and the Mixed-Consistency Future” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Life Beyond Fife",
+      "url": "https://lifebeyondfife.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Aligning Product and Engineering” and other articles.",
+      "summary": "For developers working on shared codebases, “Aligning Product and Engineering” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “The Three Layers of Software Engineering” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "quanttype",
+      "url": "https://quanttype.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “Code review, autumn 2026” and other articles.",
+      "summary": "For developers working on shared codebases, “Code review, autumn 2026” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Perfect Dockerfile for Rust backends” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Blogs on",
+      "url": "https://jarbus.net/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “Software Engineering with a God” and other articles.",
+      "summary": "Start with “Software Engineering with a God” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “I Predict Apple Will Open Their Platforms Within 5 Years”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "var0.xyz",
+      "url": "https://var0.xyz/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Engineering excellence is a business term” and other articles.",
+      "summary": "Read “Engineering excellence is a business term” alongside “Mindful coding: Purpose and intention”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "phpied.com",
+      "url": "https://www.phpied.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Debugging download initiator” and other articles.",
+      "summary": "Read “Debugging download initiator” alongside “llms.txt: agent-optimization wishful thinking”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Artur Dryomov",
+      "url": "https://arturdryomov.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “Logs in Parallel Go Tests and Where to Find Them” and other articles.",
+      "summary": "In “Logs in Parallel Go Tests and Where to Find Them”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Quotes and Dashes for Typography Novices” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "tn1ck.com",
+      "url": "https://tn1ck.com/blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Testing decision models for content moderation” and other articles.",
+      "summary": "Read “Testing decision models for content moderation” alongside “Claude Code made me love meetings again”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Helwer",
+      "url": "https://ahelwer.ca/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Textbook review: Is Parallel Programming Hard, And, If So, What Can You Do About It?” and other articles.",
+      "summary": "For developers working on shared codebases, “Textbook review: Is Parallel Programming Hard, And, If So, What Can You Do About It?” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Create your own TLA⁺ tools” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "zanlib",
+      "url": "https://zanlib.dev/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “\"Do You Still Read the Code?\"” and other articles.",
+      "summary": "For developers working on shared codebases, “\"Do You Still Read the Code?\"” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “On AI in the Current Year” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Brick Experiment Channel",
+      "url": "https://brickexperimentchannel.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “RC Submarine 5.0 – code (8/10)” and other articles.",
+      "summary": "Start with “RC Submarine 5.0 – code (8/10)” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Where do I get video ideas?”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Somewhere Within Boredom",
+      "url": "https://withinboredom.info/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “What does distributed systems have to do with AI?” and other articles.",
+      "summary": "Read “What does distributed systems have to do with AI?” alongside “The Hard Parts”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "// Ewal",
+      "url": "https://ewal.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “TrendWeight Has an API Now” and other articles.",
+      "summary": "For developers working on shared codebases, “TrendWeight Has an API Now” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Fitbit, Google Health, and What's Next” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Kenneth Reitz",
+      "url": "https://kennethreitz.org/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “The Mind Builds an API” and other articles.",
+      "summary": "For developers working on shared codebases, “The Mind Builds an API” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “An API With No Error States” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Stefan-Marr.de",
+      "url": "https://stefan-marr.de/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Pitfalls of Benchmarking on Modern Systems” and other articles.",
+      "summary": "Read “Pitfalls of Benchmarking on Modern Systems” alongside “SSW@ECOOP’26: On Debugging, Benchmarking and (Meta-)Compilation”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Agile Otter Blog",
+      "url": "https://agileotter.blogspot.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Eight Code Virtues” and other articles.",
+      "summary": "Start with “Eight Code Virtues” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Do agents think you're doing agile wrong?”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Mark B Tomlinson",
+      "url": "https://markbtomlinson.com/post/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “MacBook Wi-Fi MAC Address” and other articles.",
+      "summary": "Read “MacBook Wi-Fi MAC Address” alongside “HUGO Limited RSS”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Sofia Fischer Philodev",
+      "url": "https://philodev.one/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Testing does more than finding bugs” and other articles.",
+      "summary": "In “Testing does more than finding bugs”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “📚 Code is for Humans” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Abyss of Software Engineering",
+      "url": "https://abbyssoul.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “The crash that wasn’t: debugging Kinjo’s CI with AI” and other articles.",
+      "summary": "Start with “The crash that wasn’t: debugging Kinjo’s CI with AI” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Kinjo: the home lab menu I wanted”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Sada Caraveo",
+      "url": "https://danielsada.tech/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “COBOL Programmers Are the Original Vibe Coders” and other articles.",
+      "summary": "Read “COBOL Programmers Are the Original Vibe Coders” alongside “AI Lazyslop, and Personal Responsibility”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "The Engineering Manager",
+      "url": "https://www.theengineeringmanager.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Code Yellow, Code Red” and other articles.",
+      "summary": "Read “Code Yellow, Code Red” alongside “The right kind of AI sceptic”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Digital Seams",
+      "url": "https://digitalseams.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Zero-defects code: the prescient Microsoft memo from 1989” and other articles.",
+      "summary": "For developers working on shared codebases, “Zero-defects code: the prescient Microsoft memo from 1989” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Pray, Mr. Babbage, what about search?” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Robot Daycare",
+      "url": "https://robot-daycare.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “Drafting Table: an engineering sketchbook” and other articles.",
+      "summary": "Start with “Drafting Table: an engineering sketchbook” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Zipp 2001 Part 4: The Build Starts”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Caspar von Wrede",
+      "url": "https://casparwre.de/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Branding an open-source URL shortener: Zip1.io” and other articles.",
+      "summary": "Read “Branding an open-source URL shortener: Zip1.io” alongside “Reimplementing a paid service took its costs from 180 USD to 1 USD per month”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "A Neighborhood of Infinity",
+      "url": "https://blog.sigfpe.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Some type constructors are tensor products” and other articles.",
+      "summary": "Start with “Some type constructors are tensor products” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “A Simple Switch Makes Code Differentiable”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jacob Brazeal",
+      "url": "https://jacobbrazeal.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Looking back on Stripe’s payment API migration” and other articles.",
+      "summary": "For developers working on shared codebases, “Looking back on Stripe’s payment API migration” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Asyncio in Promise Terms” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Atsushi Yamamoto",
+      "url": "https://yatsushi.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Cypress vs Playwright: Architecture deep dive” and other articles.",
+      "summary": "In “Cypress vs Playwright: Architecture deep dive”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Bazel Skyframe explained” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "darragh",
+      "url": "https://darragh.bearblog.dev/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “I Stopped Coding for 11 Weeks — and Still Placed 3rd on Kaggle” and other articles.",
+      "summary": "Start with “I Stopped Coding for 11 Weeks — and Still Placed 3rd on Kaggle” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “I got it wrong: the agent needs a brain”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Mark Simonson’s Notebook",
+      "url": "https://www.marksimonson.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “The Day I Discovered Type Design” and other articles.",
+      "summary": "In “The Day I Discovered Type Design”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “New Site Design” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "fredbenenson.com",
+      "url": "https://fredbenenson.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Introducing: Code Canary” and other articles.",
+      "summary": "In “Introducing: Code Canary”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Repurposing Claude Code for Better Spotify Recommendations” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Paul Osman",
+      "url": "https://paulosman.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Building The Web: A History of Web Architecture” and other articles.",
+      "summary": "For developers working on shared codebases, “Building The Web: A History of Web Architecture” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Where I'm at with AI” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Renan LE CARO",
+      "url": "https://lecaro.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “Software I use every day” and other articles.",
+      "summary": "In “Software I use every day”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “KanbanMD update” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Hellen Chemtai",
+      "url": "https://hellenchemtai.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “Career Growth Through Open Source: A Personal Journey” and other articles.",
+      "summary": "For developers working on shared codebases, “Career Growth Through Open Source: A Personal Journey” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Internship Highlights at Outreachy: My Journey with Debian OpenQA” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Nothing Easy About This",
+      "url": "https://www.nothingeasyaboutthis.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “How to pick a vibe coding project you can actually finish” and other articles.",
+      "summary": "In “How to pick a vibe coding project you can actually finish”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Vibe coding is a moving target (so don’t marry the tool)” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jake Zimmerman",
+      "url": "https://blog.jez.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Bugs Block Blogs” and other articles.",
+      "summary": "Read “Bugs Block Blogs” alongside “Why have lower bounds on generics?”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    }
+  ]
+}

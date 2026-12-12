@@ -34,6 +34,8 @@ Use the [editorial workflow](docs/editorial-workflow.md) for resource submission
 
 Follow the [English content](CONTRIBUTING.md#english-content-is-required) and [video rules](CONTRIBUTING.md#video-courses-playlists-and-channels) for individual edits and batch imports. Verify the complete material is in English. File video courses, educational playlists and exclusively educational English channels under the subject’s `video-*` topic. Exclude single videos. For news, entertainment or mixed channels, only an entirely educational English playlist with multiple lessons qualifies.
 
+For [personal blogs](docs/editorial-workflow.md#classify-a-personal-blog), use one subject file under `data/resources/articles-research/topics/personal-blogs/`. Keep `index.json` for group metadata. Use the full `category/topic/subtopic` key for discovery and imports. Preserve the entry and original addition time when reclassifying a blog.
+
 ## RSS editorial review
 
 Use the [RSS quality guide](docs/rss-quality.md) when reporting, reviewing or fixing a publisher issue. Use [rss.yml](.github/ISSUE_TEMPLATE/rss.yml) for missing or stale posts, [rss-source.yml](.github/ISSUE_TEMPLATE/rss-source.yml) for feed selection, attribution and RSS-only exclusions, [rss-content.yml](.github/ISSUE_TEMPLATE/rss-content.yml) for filtering and [rss-metadata.yml](.github/ISSUE_TEMPLATE/rss-metadata.yml) for article details and duplicates.

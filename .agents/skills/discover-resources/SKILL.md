@@ -13,7 +13,7 @@ Read `AGENTS.md`, the selection criteria and required fields in `CONTRIBUTING.md
 
 - Extract the subject, audience, format, price, account restrictions and requested quantity. Answer in the user's language. Catalog text must be English.
 - For a broad request, look for gaps in the current topic files. Compare the exercises already available, learner levels and publishers. Use `docs/catalog-analytics.md` for leads and check the live files before drawing conclusions. State which gaps you chose and why.
-- Pick an existing category/topic ID pair for each candidate. If nothing fits, present a separate taxonomy proposal. Creating a topic or category needs specific approval and the steps in `CONTRIBUTING.md`.
+- Choose the full import key for each candidate. Use `category/topic` for a flat file or `category/topic/subtopic` for a grouped topic. Read the group’s `index.json` for context and select a sibling file containing `resources`. For example, use `articles-research/personal-blogs/systems` for a systems author. If nothing fits, present a separate taxonomy proposal. Creating a subtopic, topic or category needs specific approval and the steps in `CONTRIBUTING.md`.
 
 ## Research on the public web
 
@@ -25,6 +25,7 @@ Apply these filters before recommending anything.
 
 - Prefer direct English-language courses, exercises, labs, interview practice, educational games, university materials and guided projects. Skip standalone tools, product homepages, general docs, API references, newsletters, podcasts and video channels.
 - For Articles & Research, select a journal, proceedings archive, research repository or curated technical publication with multiple substantive written pieces. Link to the collection or topical index. A single paper or post can support the recommendation but cannot serve as the collection.
+- For individual authors, follow the [personal blog subject guide](../../../docs/editorial-workflow.md#classify-a-personal-blog). Check several substantive English posts and choose one recurring subject. For a recency requirement, record the requested date range, a qualifying post URL and its original publication date. Exclude unverified dates from the selection. Use social profiles as leads and link the readable archive in the catalog.
 - Classify the linked material itself. Use `free` for full free access, `freemium` for a free tier with paid features or a partly paywalled collection, and `paid` for required payment. Report account requirements, trial limits and optional paid certificates separately. A free preview alone does not establish a free tier.
 - Check redirects and the cleaned link again. Prefer public HTTPS. Strip tracking, credentials and session data while preserving functional query parameters and fragments. A search snippet, HTTP 200 or login screen alone cannot verify a working exercise. Distinguish observed activities from publisher claims.
 - Retry unclear destinations through official navigation. Separate unresolved access, ownership or price from eligible picks. If browsing is unavailable, disclose that limitation and keep leads unverified. If too few qualify, explain the shortfall instead of filling a quota.
@@ -44,7 +45,7 @@ Exclude existing listings and pending submissions from new picks. Flag paused en
 
 ## Prepare and preview candidates
 
-Draft complete entries using the [batch format](../../../docs/maintenance.md#import-several-resources). Use a private temporary JSON file outside the checkout, e.g. `batch=$(mktemp)`. The top-level object maps each `category/topic` key to an array of entries. Keep research notes and selection IDs outside the JSON.
+Draft complete entries using the [batch format](../../../docs/maintenance.md#import-several-resources). Use a private temporary JSON file outside the checkout, e.g. `batch=$(mktemp)`. The top-level object maps each full import key to an array of entries. Keep research notes and selection IDs outside the JSON.
 
 - Supply `name`, `url`, `addedAt`, `description`, `summary` and `price`. Include the UTC addition time (`date -u +%FT%TZ`) in the preview. Write an original English description of 10–200 characters naming the activity and subject. Write a distinct English summary of 100–800 characters explaining the content, how learners use it and who benefits. Include a verified example. Avoid promotional claims.
 - When the resource supports a specific hands-on task, include an optional English `exercise` (10–800 characters) in the preview and the approved resource. Keep the exercise identical across repeated URLs, including when omitted.
@@ -55,11 +56,11 @@ Draft complete entries using the [batch format](../../../docs/maintenance.md#imp
 bun run merge:resources --dry-run "$batch"
 ```
 
-Resolve schema errors, conflicting summaries or feeds and unexpected counts. The importer skips same-topic duplicates ignoring a trailing slash. It cannot establish global novelty, live access, educational value or pricing. Remove temporary files when finished. Keep the proposal recoverable from the conversation across turns.
+Resolve schema errors, conflicting summaries or feeds and unexpected counts. The importer skips duplicate URLs in the target file and rejects a URL already assigned to a sibling subtopic. Both comparisons ignore a trailing slash. It cannot establish global novelty, live access, educational value or pricing. Remove temporary files when finished. Keep the proposal recoverable from the conversation across turns.
 
 ## Present the shortlist and stop
 
-Give each eligible candidate a stable number. For each, include a clickable name, proposed `category/topic`, concrete learning activity, intended audience, what it adds over nearby listings, price, account restrictions and linked evidence. Mention any proposed optional feed. Summarize the check date, duplicate checks, preview counts and limitations. Keep rejected or unresolved leads separate and outside the selectable set. If none qualify, report the outcome without requesting approval.
+Give each eligible candidate a stable number. For each, include a clickable name, full import key, concrete learning activity, intended audience, what it adds over nearby listings, price, account restrictions and linked evidence. Mention any proposed optional feed. Summarize the check date, duplicate checks, preview counts and limitations. Keep rejected or unresolved leads separate and outside the selectable set. If none qualify, report the outcome without requesting approval.
 
 Ask which numbers to add. For example, “Hangi kaynakları ekleyeyim? 1 ve 3, tümü veya hiçbiri diyebilirsin.” **End the turn here.** Silence, praise, requests for details or more research do not authorize edits. Keep numbers stable when extending a list. Clarify ambiguous selections. If the user declines, leave the catalog unchanged.
 
@@ -83,5 +84,5 @@ Ask which numbers to add. For example, “Hangi kaynakları ekleyeyim? 1 ve 3, t
    git status --short
    ```
 
-4. `scripts/validate.ts` additionally checks moves, paused URLs and practice task references. Resolve failures caused by the import without altering unrelated entries or weakening checks. Check the topic, search result, detail page and outbound link locally as described in `CONTRIBUTING.md`. Leave SQLite, generated reports and worker data alone.
+4. `scripts/validate.ts` additionally checks moves, paused URLs and practice task references. Resolve failures caused by the import without altering unrelated entries or weakening checks. Check the parent topic, selected subtopic where applicable, search result, detail page and outbound link locally as described in `CONTRIBUTING.md`. Leave SQLite, generated reports and worker data alone.
 5. Report added and skipped items, changed files, checks and any remaining uncertainty. Approval to add covers local catalog edits. Commit, push or open a PR only when authorized. Follow `AGENTS.md` including `bun run format` before each commit and push.

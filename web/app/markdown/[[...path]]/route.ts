@@ -62,6 +62,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
     frontMatter(),
     '# ' + plain(c.title),
     plain(c.description),
+    ...(c.topics
+      ?.find((t) => t.id === c.topic)
+      ?.subtopics?.map(
+        (t) =>
+          `[${plain(t.name)}](${origin}/resources/${c.category}/${c.topic}/${t.id}) · ${t.count}`
+      ) ?? []),
     links(c.rows.slice(window.start, window.end))
   ]
   if (page > 1) parts.push(`[Previous page](${origin}${pagePath(base, page - 1)})`)

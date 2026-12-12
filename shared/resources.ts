@@ -14,9 +14,11 @@ export type Entry = {
   price: string
   category: string
   topic: string
+  subtopic?: string
 }
 export type Section = { id: string; name: string; count: number }
-export type NavigationSection = Section & { topics: Section[] }
+export type TopicSection = Section & { subtopics?: Section[] }
+export type NavigationSection = Section & { topics: TopicSection[] }
 
 export function pagePath(base: string, page: number) {
   return page === 1 ? base : (base === '/' ? '/resources' : base) + '/page/' + page

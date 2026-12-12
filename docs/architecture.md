@@ -75,7 +75,7 @@ The web and worker builds consume the editorial model and read contracts from `s
 
 ## Catalog source and build
 
-Git tracks one category file and a directory of topic files per category under `data/resources`. The reader discovers categories and topics from the filesystem and respects their editorial ordering. AJV schemas and application-level validation check fields, identifiers and summaries. An entry has a name, URL, short description, long summary and price. Optional search titles clarify ambiguous labels.
+Each category under `data/resources` contains `category.json` and a `topics/` directory. A topic is either a single JSON file or a directory containing `index.json` and one JSON file per subtopic. The [catalog reader](../data/catalog.ts) interleaves the subtopic lists to build the parent. Parent and child collections share entries, so subtopics add browse paths without increasing the parent total. The catalog exposes the subtopic label alongside the parent topic. RSS keeps the parent label and carries the optional subtopic in the source payload for more specific filters. AJV schemas and application-level validation check fields, identifiers and summaries. An entry has a name, URL, short description, long summary and price. Optional search titles clarify ambiguous labels.
 
 The [catalog model](../shared/catalog.ts) builds category, topic and price collections, navigation counts, the route map and compact card entries. It deduplicates identical URLs within each collection and interleaves topics on category pages. A detail page aggregates topic membership across the catalog. A plain HTTPS root URL uses the hostname as its slug. Other URLs use the hostname, a path stem when present and a digest of the original URL. [Resource moves](../data/resource-moves.json) record verified redirects and [catalog settings](../data/catalog-settings/) supply source-specific presentation and ranking choices. Route identity depends on the underlying URL.
 
@@ -87,7 +87,7 @@ The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) run
 
 ```mermaid
 flowchart TD
-    JSON["Category and topic JSON"] --> Validate["Schema and editorial checks"]
+    JSON["Category, topic and subtopic JSON"] --> Validate["Schema and editorial checks"]
     Validate --> Model["Ordered collections and stable resource identities"]
     Model --> Hashes["Catalog page fingerprints"]
     Hashes --> Bundle

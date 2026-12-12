@@ -1,0 +1,2393 @@
+{
+  "$schema": "../../../../schemas/topic.json",
+  "order": 50,
+  "name": "Programming Languages",
+  "searchTitle": "Programming Languages Personal Blogs",
+  "description": "Study programming languages, libraries, type systems, compilers and practical approaches to writing code.",
+  "resources": [
+    {
+      "name": "research!rsc",
+      "url": "https://research.swtch.com/",
+      "addedAt": "2026-12-10T00:09:41Z",
+      "description": "Browse Russ Cox's articles on programming languages, algorithms and software development.",
+      "summary": "The archive includes long-form explanations of implementation techniques and the history of computing ideas, including regular expressions and programming tools. It connects design ideas to code and traces how different approaches behave.",
+      "price": "free"
+    },
+    {
+      "name": "Fred Hébert's Blog",
+      "url": "https://ferd.ca/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read technical essays on reliable systems, operational practice and Erlang.",
+      "summary": "The written archive examines how software and the people operating it respond to errors and change. Articles illustrate trade-offs in logging, system design and building services that can recover from failures.",
+      "price": "free"
+    },
+    {
+      "name": "Joseph Gentle's Blog",
+      "url": "https://josephg.com/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read technical essays about software design, programming languages and collaborative editing.",
+      "summary": "The archive discusses issues such as data synchronization and what happens when interfaces are designed differently. Articles often include small models or working examples that make the problem concrete.",
+      "price": "free"
+    },
+    {
+      "name": "matklad – Articles",
+      "url": "https://matklad.github.io/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read technical writing on compilers, systems, Rust and developer tools.",
+      "summary": "The archive focuses on the internals of tools and software design decisions. Articles frequently use code, measurements or comparisons to explain why an implementation technique works.",
+      "price": "free"
+    },
+    {
+      "name": "Eli Bendersky's Article Archive",
+      "url": "https://eli.thegreenplace.net/archives/all",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read deep dives on programming languages, algorithms and software internals.",
+      "summary": "The archive covers topics from interpreters and compilers to libraries and language tooling. Detailed examples allow readers to follow an implementation and examine the reasoning behind it.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Klabnik's Writing",
+      "url": "https://steveklabnik.com/writing/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Browse written articles on Rust, programming languages and open-source development.",
+      "summary": "The archive includes explanations of language concepts and discussions of maintaining software projects. Articles give developers context on both language design and the practical work surrounding it.",
+      "price": "free"
+    },
+    {
+      "name": "Baby Steps – Niko Matsakis",
+      "url": "https://smallcultfollowing.com/babysteps/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read technical writing on Rust design, type systems and compiler work.",
+      "summary": "The articles explain questions around ownership, concurrency and language ergonomics from a language designer's perspective. Examples show how a proposed change might affect Rust code and compiler behavior.",
+      "price": "free"
+    },
+    {
+      "name": "fasterthanlime – Articles",
+      "url": "https://fasterthanli.me/articles",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Browse long-form written articles about Rust, systems software and developer tools.",
+      "summary": "The archive explores technical problems with executable examples and detailed investigations. Readers can follow how the author builds, debugs or profiles software and see which implementation details matter.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Edwards – Blog Articles",
+      "url": "https://www.alexedwards.net/blog",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read written articles and walkthroughs about Go, HTTP services and backend development.",
+      "summary": "The technical archive discusses building and operating Go applications, using example programs and implementation detail. Articles help developers connect the standard library and service design with the concerns of real projects.",
+      "price": "free"
+    },
+    {
+      "name": "Gunnar Morling's Blog",
+      "url": "https://www.morling.dev/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read technical writing about Java, data systems and software infrastructure.",
+      "summary": "Articles explain topics such as database changes, stream processing and language features using examples. Readers can see how low-level software choices affect data movement and maintaining applications.",
+      "price": "free"
+    },
+    {
+      "name": "Adrian Sampson's Blog",
+      "url": "https://www.cs.cornell.edu/~asampson/blog/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read written articles on compilers, programming languages and computer systems.",
+      "summary": "The archive includes technical investigations, research context and explanations for systems students. Posts connect ideas about hardware and software design with concrete implementation problems.",
+      "price": "free"
+    },
+    {
+      "name": "Matt Might's Technical Article Archive",
+      "url": "https://matt.might.net/articles/",
+      "addedAt": "2026-12-10T00:22:00Z",
+      "description": "Read technical articles on programming languages, algorithms and formal reasoning.",
+      "summary": "The written archive includes worked explanations of parsing, functional programming, type systems and program analysis. Readers can use examples to connect abstract language concepts with implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Dave Cheney – Articles",
+      "url": "https://dave.cheney.net/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Go runtime behavior and application design.",
+      "summary": "Dave Cheney – Articles is an archive of technical writing on Go runtime behavior and application design. Use the collection to investigate practical discussions of interfaces, testing and performance in Go.",
+      "price": "free"
+    },
+    {
+      "name": "Go Blog by Carl Johnson",
+      "url": "https://blog.carlana.net/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Go programming and web development.",
+      "summary": "The articles at Go Blog by Carl Johnson explore Go programming and web development. Read the posts to learn about code-based articles on building, testing and understanding Go applications.",
+      "price": "free"
+    },
+    {
+      "name": "Pythonspeed Articles",
+      "url": "https://pythonspeed.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Python performance and reliable deployment.",
+      "summary": "Pythonspeed Articles is an archive of technical writing on Python performance and reliable deployment. Use the collection to investigate measurements and examples for managing memory, using vectorization and packaging services.",
+      "price": "free"
+    },
+    {
+      "name": "Armin Ronacher's Writings",
+      "url": "https://lucumr.pocoo.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Python, programming languages and software infrastructure.",
+      "summary": "Browse Armin Ronacher's Writings for articles about Python, programming languages and software infrastructure. Its posts cover firsthand essays about open-source projects, language behavior and developer tools.",
+      "price": "free"
+    },
+    {
+      "name": "Dave Beazley's Blog",
+      "url": "https://www.dabeaz.com/blog.html",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Python, concurrency and language internals.",
+      "summary": "The articles at Dave Beazley's Blog explore Python, concurrency and language internals. Read the posts to learn about programming examples and experiments that explore how Python behaves.",
+      "price": "free"
+    },
+    {
+      "name": "Fabulous Adventures in Coding",
+      "url": "https://ericlippert.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "C#, type systems and the art of programming.",
+      "summary": "Fabulous Adventures in Coding is an archive of technical writing on C#, type systems and the art of programming. Use the collection to investigate technical series that reason step by step about language features and their implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Preshing on Programming",
+      "url": "https://preshing.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "C++, concurrency and memory ordering.",
+      "summary": "Browse Preshing on Programming for articles about C++, concurrency and memory ordering. Its posts cover illustrated walkthroughs of how compiler and hardware choices affect concurrent code.",
+      "price": "free"
+    },
+    {
+      "name": "Ruslan Spivak's Blog",
+      "url": "https://ruslanspivak.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Interpreters, network servers and programming fundamentals.",
+      "summary": "Ruslan Spivak's Blog collects written articles on interpreters, network servers and programming fundamentals. The archive includes discussions of multi-part written tutorials that build language and protocol implementations from scratch.",
+      "price": "free"
+    },
+    {
+      "name": "Stephen Colebourne's Blog",
+      "url": "https://blog.joda.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Java language design and date-time libraries.",
+      "summary": "Browse Stephen Colebourne's Blog for articles about Java language design and date-time libraries. Its posts cover engineering discussion of Java APIs, the JVM ecosystem and their evolution.",
+      "price": "free"
+    },
+    {
+      "name": "Vanilla Java",
+      "url": "https://blog.vanillajava.blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "JVM internals, concurrency and low-latency software.",
+      "summary": "Vanilla Java collects written articles on JVM internals, concurrency and low-latency software. The archive includes discussions of technical examples focused on the runtime effects of ordinary Java code.",
+      "price": "free"
+    },
+    {
+      "name": "Wilfred Hughes's Blog",
+      "url": "https://www.wilfred.me.uk/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Programming tools, syntax and editors.",
+      "summary": "Wilfred Hughes's Blog is an archive of technical writing on programming tools, syntax and editors. Use the collection to investigate technical posts on structural diffs, language design and source code tooling.",
+      "price": "free"
+    },
+    {
+      "name": "C++ Stories",
+      "url": "https://www.cppstories.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Modern C++ language and libraries.",
+      "summary": "C++ Stories collects written articles on modern C++ language and libraries. The archive includes discussions of source examples explaining standard library features, templates and changes across C++ versions.",
+      "price": "free"
+    },
+    {
+      "name": "Pat Shaughnessy's Articles",
+      "url": "https://patshaughnessy.net/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Ruby, databases and runtime internals.",
+      "summary": "Pat Shaughnessy's Articles is an archive of technical writing on Ruby, databases and runtime internals. Use the collection to investigate technical articles that follow application behavior into the libraries and databases underneath.",
+      "price": "free"
+    },
+    {
+      "name": "Sam Saffron's Writings",
+      "url": "https://samsaffron.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Ruby performance and application infrastructure.",
+      "summary": "Browse Sam Saffron's Writings for articles about Ruby performance and application infrastructure. Its posts cover measurements and engineering notes from maintaining the Discourse forum platform.",
+      "price": "free"
+    },
+    {
+      "name": "Tikhon Jelvis's Blog",
+      "url": "https://jelv.is/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Functional programming and software design.",
+      "summary": "Browse Tikhon Jelvis's Blog for articles about functional programming and software design. Its posts cover technical essays about reading and writing programs, type systems and program structure.",
+      "price": "free"
+    },
+    {
+      "name": "Chris Wellons' Lisp Articles",
+      "url": "https://nullprogram.com/tags/lisp/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Read interpreter, editor and language discussions in Lisp.",
+      "summary": "Use Chris Wellons' Lisp Articles to read interpreter, editor and language discussions in Lisp. Browse Lisp-specific articles and code examples examining language behavior and how to implement related programming tools.",
+      "price": "free"
+    },
+    {
+      "name": "A Year of Commits",
+      "url": "https://jakeyesbeck.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on Ruby and application engineering.",
+      "summary": "A Year of Commits collects articles on Ruby and application engineering. Browse its archive for technical articles about Rails, code design and working through common software problems.",
+      "price": "free"
+    },
+    {
+      "name": "Jon Skeet's Coding Blog",
+      "url": "https://codeblog.jonskeet.uk/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on C# and .NET programming.",
+      "summary": "Jon Skeet's Coding Blog collects articles on C# and .NET programming. Browse its archive for technical notes on language features, date and time handling and API behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Pamela Fox's Blog",
+      "url": "https://blog.pamelafox.org/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on Python application development and teaching.",
+      "summary": "Pamela Fox's Blog collects articles on Python application development and teaching. Browse its archive for worked examples of deploying apps, testing and learning developer workflows.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Hanselman's Blog",
+      "url": "https://www.hanselman.com/blog/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on .NET, Windows and developer experience.",
+      "summary": "Scott Hanselman's Blog collects articles on .NET, Windows and developer experience. Browse its archive for technical posts explaining tooling and the design and debugging of applications.",
+      "price": "free"
+    },
+    {
+      "name": "UpCoder",
+      "url": "https://upcoder.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on C++, Python and game development.",
+      "summary": "UpCoder collects articles on C++, Python and game development. Browse its archive for practical technical articles about algorithms and implementing software systems.",
+      "price": "free"
+    },
+    {
+      "name": "Caffeinspiration – Technical Writing",
+      "url": "https://alexanderell.is/posts/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Caffeinspiration – Technical Writing for written articles on programming and the tools used to build software and back-end development and application architecture.",
+      "summary": "Caffeinspiration – Technical Writing collects written work on programming and the tools used to build software and back-end development and application architecture. Recurring subjects include programming, python. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Heinz's Blog",
+      "url": "https://martinheinz.dev/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Martin Heinz's Blog for written articles on programming and the tools used to build software.",
+      "summary": "Martin Heinz's Blog collects written work on programming and the tools used to build software. The archive includes multiple articles on programming and the tools used to build software, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "xavd.id – Technical Writing",
+      "url": "https://xavd.id/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse xavd.id – Technical Writing for written articles on programming and the tools used to build software.",
+      "summary": "xavd.id – Technical Writing collects written work on programming and the tools used to build software. Recurring subjects include python, rust. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Mathspp Blog",
+      "url": "https://mathspp.com/blog",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Mathspp Blog for written articles on programming and the tools used to build software.",
+      "summary": "Mathspp Blog collects written work on programming and the tools used to build software. Recurring subjects include python, rust. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Austin Henley – Technical Writing",
+      "url": "https://austinhenley.com/blog.html",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Austin Henley – Technical Writing for written articles on programming and the tools used to build software and programming languages and compiler tooling.",
+      "summary": "Austin Henley – Technical Writing collects written work on programming and the tools used to build software and programming languages and compiler tooling. Recurring subjects include python, programming. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Lindsey Kuper – Technical Writing",
+      "url": "https://decomposition.al/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Lindsey Kuper – Technical Writing for written articles on networking and communication infrastructure and programming languages and compiler tooling.",
+      "summary": "Lindsey Kuper – Technical Writing collects written work on networking and communication infrastructure and programming languages and compiler tooling. The archive includes multiple articles on networking and communication infrastructure, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Max Bernstein – Technical Writing",
+      "url": "https://bernsteinbear.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Max Bernstein – Technical Writing for written articles on programming languages and compiler tooling and programming and the tools used to build software.",
+      "summary": "Max Bernstein – Technical Writing collects written work on programming languages and compiler tooling and programming and the tools used to build software. The archive includes multiple articles on programming languages and compiler tooling, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Ralf Jung – Technical Writing",
+      "url": "https://www.ralfj.de/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Ralf Jung – Technical Writing for written articles on programming and the tools used to build software and programming languages and compiler tooling.",
+      "summary": "Ralf Jung – Technical Writing collects written work on programming and the tools used to build software and programming languages and compiler tooling. Recurring subjects include rust, testing, programming. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Lerner Consulting Blog",
+      "url": "https://lernerpython.com/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Lerner Consulting Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Frank Denis' blog",
+      "url": "https://00f.net/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming languages and compiler tooling.",
+      "summary": "Frank Denis' blog publishes written articles on programming languages and compiler tooling. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Mouse vs. Python – Technical Writing",
+      "url": "https://blog.pythonlibrary.org/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Mouse vs. Python – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Sutter's Mill – Technical Writing",
+      "url": "https://herbsutter.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on programming and the tools used to build software.",
+      "summary": "Sutter's Mill – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Richard P. Gabriel – Essays",
+      "url": "https://www.dreamsongs.com/Essays.html",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on Lisp, software design and programming culture.",
+      "summary": "Read the essays on how software spreads and changes. Use the examples from programming languages to examine the tension between simplicity of implementation and ease of use.",
+      "price": "free"
+    },
+    {
+      "name": "Robert Harper – Existential Type",
+      "url": "https://existentialtype.wordpress.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on programming language semantics and type theory.",
+      "summary": "Harper uses short arguments about real languages to motivate formal distinctions. Try restating an example in terms of types, values and evaluation rules.",
+      "price": "free"
+    },
+    {
+      "name": "Bruce Eckel – Computing Thoughts",
+      "url": "https://www.bruceeckel.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about object-oriented programming and language design.",
+      "summary": "Eckel writes about teaching and using programming languages. Compare how different languages express a design and which details readers must infer.",
+      "price": "free"
+    },
+    {
+      "name": "Aleksey Shipilëv – JVM Anatomy Quarks",
+      "url": "https://shipilev.net/jvm/anatomy-quarks/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study the Java virtual machine and runtime performance.",
+      "summary": "Each installment isolates a JVM behavior with a small experiment. Read the benchmark and generated code together before drawing conclusions about Java performance.",
+      "price": "free"
+    },
+    {
+      "name": "Bob Nystrom – The Stuff With Stuff Journal",
+      "url": "https://journal.stuffwithstuff.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about interpreters, game development and programming language design.",
+      "summary": "Follow Nystrom’s experiments with parsers and language features. Try implementing a small variation and identify where it changes the interpreter.",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Boccara – Fluent C++",
+      "url": "https://www.fluentcpp.com/posts/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on readability, algorithms and expressive C++ interfaces.",
+      "summary": "Use the archive to compare implementations of the same operation. Look for cases where a standard algorithm or a stronger type communicates the author’s intent.",
+      "price": "free"
+    },
+    {
+      "name": "Rainer Grimm – Modernes C++",
+      "url": "https://www.modernescpp.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on modern C++ features and concurrency.",
+      "summary": "Read code examples of synchronization and generic programming. Examine which guarantees come from the language and which depend on how an object is used.",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Müller – foonathan::blog",
+      "url": "https://www.foonathan.net/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about C++ libraries, templates and memory management.",
+      "summary": "The posts develop library abstractions from concrete examples. Follow the implications of an interface choice for both the caller and the generated code.",
+      "price": "free"
+    },
+    {
+      "name": "Arthur O’Dwyer – C++ Articles",
+      "url": "https://quuxplusone.github.io/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study C++ standard library behavior and language rules.",
+      "summary": "Try the short code puzzles before reading the explanation. Follow the references to see why an overload wins or why an object is copied.",
+      "price": "free"
+    },
+    {
+      "name": "Sumant Tambe – C++ Truths",
+      "url": "https://cpptruths.blogspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on generic programming and C++ idioms.",
+      "summary": "Study how template techniques express reusable behavior. Modify one of the examples to see which errors the compiler can catch at instantiation time.",
+      "price": "free"
+    },
+    {
+      "name": "Andy Chu – Oils Blog",
+      "url": "https://www.oilshell.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study shell language design and interpreter implementation.",
+      "summary": "The archive documents the evolution of a shell and its parser. Track how compatibility with existing scripts influences syntax, error messages and implementation choices.",
+      "price": "free"
+    },
+    {
+      "name": "Without Boats – Rust Language Design",
+      "url": "https://without.boats/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on asynchronous Rust, generators and ownership.",
+      "summary": "Compare proposals for expressing asynchronous control flow. Follow what happens to borrowed data and local state when a computation is suspended.",
+      "price": "free"
+    },
+    {
+      "name": "Mara Bos – Rust Articles",
+      "url": "https://blog.m-ou.se/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on Rust atomics, synchronization and language evolution.",
+      "summary": "Study how low-level primitives support safe concurrent abstractions. Use the examples to separate the ordering of operations from the ownership of data.",
+      "price": "free"
+    },
+    {
+      "name": "Yosh Wuyts – Rust Blog",
+      "url": "https://blog.yoshuawuyts.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on async Rust and language ergonomics.",
+      "summary": "Read design explorations of cancellation, iteration and asynchronous functions. Compare the caller’s view of an API with the state a runtime has to track.",
+      "price": "free"
+    },
+    {
+      "name": "Nick Cameron – Featherweight Musings",
+      "url": "https://www.ncameron.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about Rust tooling and programming language design.",
+      "summary": "Follow discussions of language evolution and developer tools. Look for the tradeoffs between accepting new syntax and keeping existing projects easy to maintain.",
+      "price": "free"
+    },
+    {
+      "name": "Huon Wilson – Rust Internals",
+      "url": "https://huonw.github.io/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study Rust traits, closures and dynamic dispatch.",
+      "summary": "Use the examples to compare generic functions and trait objects. Trace which decisions are made at compile time and which depend on a runtime value.",
+      "price": "free"
+    },
+    {
+      "name": "Manish Goregaokar – In Pursuit of Laziness",
+      "url": "https://manishearth.github.io/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Rust, Unicode and internationalization.",
+      "summary": "Explore how text representation affects API design. Compare byte offsets, code points and user-perceived characters in examples involving multiple writing systems.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Gallant – BurntSushi",
+      "url": "https://burntsushi.net/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on regular expressions, Rust and fast text search.",
+      "summary": "Read the implementation notes behind ripgrep and related libraries. Examine how input selection and matching semantics affect benchmark comparisons.",
+      "price": "free"
+    },
+    {
+      "name": "Felix Klock – Rust Compiler Notes",
+      "url": "https://blog.pnkfx.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on borrowing, memory safety and compiler implementation.",
+      "summary": "Work through examples of lifetime analysis in Rust. Compare the flow of a reference through a function with the compiler’s view of its valid uses.",
+      "price": "free"
+    },
+    {
+      "name": "Haskell for All",
+      "url": "https://haskellforall.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study functional programming and typed abstractions.",
+      "summary": "Use the Haskell examples to explore composition and program structure. Follow how the type of a function narrows the choices for its implementation.",
+      "price": "free"
+    },
+    {
+      "name": "Justin Le – In Code",
+      "url": "https://blog.jle.im/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Haskell, dependent types and mathematical programming.",
+      "summary": "Work through examples that encode invariants in types. Compare a runtime check with an implementation where invalid states cannot be constructed.",
+      "price": "free"
+    },
+    {
+      "name": "Brent Yorgey – Functional Programming Articles",
+      "url": "https://byorgey.wordpress.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on Haskell, algorithms and combinatorics.",
+      "summary": "Follow worked solutions to programming problems. Compare the mathematical recurrence with its translation into a lazy functional program.",
+      "price": "free"
+    },
+    {
+      "name": "Alexis King – Programming Language Essays",
+      "url": "https://lexi-lambda.github.io/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about parsing, types and language implementation.",
+      "summary": "Start with the essays on representing valid data. See how parsing at a boundary changes the checks needed in the rest of a program.",
+      "price": "free"
+    },
+    {
+      "name": "Joachim Breitner – Functional Programming Blog",
+      "url": "https://www.joachim-breitner.de/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study Haskell compilation and formal methods.",
+      "summary": "Follow the implementation notes and experiments on functional programs. Compare what the source suggests with what an optimizer can actually prove.",
+      "price": "free"
+    },
+    {
+      "name": "Benjamin Hodgson – Programming Articles",
+      "url": "https://www.benjamin.pizza/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on type systems and functional programming.",
+      "summary": "Use the worked examples to investigate how types express relationships between values. Try adapting an idea across different programming languages.",
+      "price": "free"
+    },
+    {
+      "name": "Neil Mitchell – Haskell and Build Systems",
+      "url": "https://neilmitchell.blogspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about functional programming, build tools and developer feedback.",
+      "summary": "Use the posts about Shake and related tools to trace a dependency change. Work out which steps must run again and which results can be reused.",
+      "price": "free"
+    },
+    {
+      "name": "Guido van Rossum – Neopythonic",
+      "url": "https://neopythonic.blogspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Python language design and implementation choices.",
+      "summary": "Read the Python creator’s discussions of language features and proposed changes. Examine how an apparently convenient feature would interact with existing code.",
+      "price": "free"
+    },
+    {
+      "name": "Ned Batchelder – Python Blog",
+      "url": "https://nedbatchelder.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on Python internals, testing and coverage measurement.",
+      "summary": "Study examples of surprising Python behavior and the details of measuring test coverage. Trace which lines or branches a short test actually executes.",
+      "price": "free"
+    },
+    {
+      "name": "Trey Hunner – Python Morsels Articles",
+      "url": "https://www.pythonmorsels.com/articles/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on Python iteration, functions and everyday idioms.",
+      "summary": "Compare short Python solutions and inspect the intermediate values. The articles are freely readable, while some exercises and course material require a subscription.",
+      "price": "freemium"
+    },
+    {
+      "name": "Brett Cannon – Tall, Snarky Canadian",
+      "url": "https://snarky.ca/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about Python packaging, imports and interpreter development.",
+      "summary": "Read a core developer’s explanations of how Python loads code. Follow the relationship between an installed distribution and the modules a program imports.",
+      "price": "free"
+    },
+    {
+      "name": "Alyssa Coghlan – Curious Efficiency",
+      "url": "https://www.curiousefficiency.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study CPython, packaging and language evolution.",
+      "summary": "Browse notes on Python design proposals and implementation details. Examine how a new feature affects compatibility and the behavior of existing programs.",
+      "price": "free"
+    },
+    {
+      "name": "Glyph – Deciphering Glyph",
+      "url": "https://glyph.twistedmatrix.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Python, asynchronous I/O and software maintenance.",
+      "summary": "Explore how event-driven programs coordinate work. Trace where control passes between an application and its event loop when an operation completes.",
+      "price": "free"
+    },
+    {
+      "name": "Ionel Cristian Mărieș – Python Notes",
+      "url": "https://blog.ionelmc.ro/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on Python packaging, testing and project structure.",
+      "summary": "Follow examples of arranging modules and tests in a repository. Check whether a test imports the installed package or a local source directory.",
+      "price": "free"
+    },
+    {
+      "name": "Stephen Cleary – Async Programming Blog",
+      "url": "https://blog.stephencleary.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study asynchronous programming and concurrency in .NET.",
+      "summary": "Trace the execution of small C# examples using tasks and await. Pay attention to where a continuation runs and how an exception reaches the caller.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Lock – .NET Escapades",
+      "url": "https://andrewlock.net/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on ASP.NET Core and C# internals.",
+      "summary": "Follow requests through middleware, routing and dependency injection. The source walkthroughs connect application behavior to the underlying framework code.",
+      "price": "free"
+    },
+    {
+      "name": "Phil Haack – You’ve Been Haacked",
+      "url": "https://haacked.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on ASP.NET, C# and developer tools.",
+      "summary": "Browse long-running discussions of web application design and open source development. Check the framework version before adapting an older example.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Shpilt – Michael’s Coding Spot",
+      "url": "https://michaelscodingspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on C# debugging and .NET performance.",
+      "summary": "Use worked investigations of memory and threading problems to practice choosing diagnostic tools. Compare a symptom with the evidence in a profiler.",
+      "price": "free"
+    },
+    {
+      "name": "Steven Giesel – .NET Blog",
+      "url": "https://steven-giesel.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on C# language features and runtime efficiency.",
+      "summary": "Explore benchmarks and small examples of collection, task and allocation behavior. Check which runtime version and inputs a measurement applies to.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Perham – Ruby and Sidekiq Articles",
+      "url": "https://www.mikeperham.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about background processing and Ruby concurrency.",
+      "summary": "Follow the design of job queues and workers. Examine what happens to queued work when a process stops, a task fails or demand increases.",
+      "price": "free"
+    },
+    {
+      "name": "Aaron Patterson – Tenderlove Making",
+      "url": "https://tenderlovemaking.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study Ruby internals, Rails and performance.",
+      "summary": "Read investigations into how Ruby executes programs. Follow an object’s lifetime or inspect the cost of an operation using the accompanying examples.",
+      "price": "free"
+    },
+    {
+      "name": "Nate Berkopec – Speedshop",
+      "url": "https://www.speedshop.co/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Ruby on Rails performance and capacity planning.",
+      "summary": "Compare request latency and throughput under different worker configurations. Use the examples to connect memory consumption with server concurrency.",
+      "price": "free"
+    },
+    {
+      "name": "Jesus Castello – RubyGuides",
+      "url": "https://www.rubyguides.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on Ruby syntax, collections and object-oriented programming.",
+      "summary": "Practice with focused examples of blocks, enumerables and classes. Change the inputs and predict the result before running a snippet.",
+      "price": "free"
+    },
+    {
+      "name": "James Coglan – The If Works",
+      "url": "https://blog.jcoglan.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on parsing, concurrency and implementation techniques.",
+      "summary": "Follow multipart explanations that build a mechanism from smaller pieces. Try tracing a parser or concurrent operation by hand on a short input.",
+      "price": "free"
+    },
+    {
+      "name": "Bartosz Milewski – Programming Cafe",
+      "url": "https://bartoszmilewski.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study category theory and functional programming.",
+      "summary": "Read the series connecting categorical constructions with familiar programming concepts. Compare a mathematical definition with its implementation in Haskell or C++.",
+      "price": "free"
+    },
+    {
+      "name": "Scott Meyers – The View from Aristeia",
+      "url": "https://scottmeyers.blogspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on modern C++ and technical authorship.",
+      "summary": "Follow discussions of difficult language rules and revisions to published examples. Test a short example against the behavior the author describes.",
+      "price": "free"
+    },
+    {
+      "name": "Guido van Rossum – The History of Python",
+      "url": "https://python-history.blogspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on the origins of Python syntax and language features.",
+      "summary": "Read the language designer’s account of early decisions. Compare an original use case with the syntax Python eventually adopted to support it.",
+      "price": "free"
+    },
+    {
+      "name": "Graham Dumpleton – Engineering Notes",
+      "url": "https://grahamdumpleton.me/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on Python application deployment and runtime diagnostics.",
+      "summary": "Follow examples of inspecting an application while it runs. Identify what a worker process is doing and what additional evidence would explain a stalled request.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Hadlow – Code Rant",
+      "url": "https://mikehadlow.blogspot.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on C#, messaging and .NET application design.",
+      "summary": "The archive includes practical accounts of building services and libraries. Compare how a design isolates message processing from the rest of an application.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Fogus – Send More Paramedics",
+      "url": "https://blog.fogus.me/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Lisp, functional programming and language experiments.",
+      "summary": "Explore notes about language design and programming projects. Try expressing an idea from one of the essays in a small Clojure or Lisp function.",
+      "price": "free"
+    },
+    {
+      "name": "Nicolas Fränkel – A Java Geek",
+      "url": "https://blog.frankel.ch/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study JVM applications, APIs and cloud infrastructure.",
+      "summary": "Follow practical experiments with application platforms and network services. Trace how a request passes between a client, a gateway and a backend.",
+      "price": "free"
+    },
+    {
+      "name": "Nicolai Parlog – nipafx",
+      "url": "https://nipafx.dev/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Java language evolution and the module system.",
+      "summary": "Read technical articles about Java features and migration choices. Use the code examples to explore how a module exposes a package to other components.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Kelley",
+      "url": "https://andrewkelley.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore Zig’s asynchronous I/O design and Andrew Kelley’s analysis of the Bun rewrite.",
+      "summary": "Systems programmers can compare Kelley’s assessment of rewriting Bun in Rust with his explanation of asynchronous I/O in Zig. Identify which arguments concern the language and which concern the cost of changing an existing project.",
+      "price": "free"
+    },
+    {
+      "name": "Loris Cro",
+      "url": "https://kristoff.it",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Loris Cro on Zig and Code.",
+      "summary": "Start with “The Zig Journey” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Who Should Pay For Source Code Availability?”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ariya Hidayat",
+      "url": "https://ariya.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ariya Hidayat on LLM, Code and Front-End.",
+      "summary": "For developers evaluating AI tools, the archive pairs “The Illusion of Perfect LLM Code” with “One Decade Later: Revisiting Five Front-End Kung Fu Moves”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Gavin Ray",
+      "url": "https://gavinray97.github.io/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Gavin Ray on Programming, LLM and code.",
+      "summary": "Read “Optimize Programming Languages for Verifying Code, Not Writing It” alongside “Design by Contract and effects are essential for LLM-generated code”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Beat Hagenlochers Digital Garden",
+      "url": "https://beathagenlocher.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Beat Hagenlochers Digital Garden on Functions and AI.",
+      "summary": "Start with “Modeling with Functions” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “You should probably drop everything right now, figure out what you can do for AI Safety, and then do that”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Visness",
+      "url": "https://bvisness.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ben Visness on Programming, Robotics and Lua.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Periodic-Oriented Programming for FIRST Robotics” with “I made JSX for Lua (because I hate static sites)”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Nikhil's blog",
+      "url": "https://nikhilism.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore systems programming and software engineering through “ConcurrentML: Improving on Go's concurrency model” and related posts.",
+      "summary": "Read “ConcurrentML: Improving on Go's concurrency model” alongside “Nudge: A skill to offer in-line feedback to coding agents”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Artem Golubin (rushter)",
+      "url": "https://rushter.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Artem Golubin (rushter) on Python and bug.",
+      "summary": "Start with “Python's binary wheels and supply chain attacks” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Real attackers don't think in bug bounty scopes”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Barry's C++ Blog",
+      "url": "https://brevzin.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore programming through “Generating Operator Functions” and related posts.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Generating Operator Functions” with “Type-based vs Value-based Reflection”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Sander ten Brinke",
+      "url": "https://stenbrinke.nl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Sander ten Brinke on Cloud, Code and Agent.",
+      "summary": "For developers operating services, the archive pairs “Introducing Cloud & Code Oost, a new Microsoft meetup in the east of the Netherlands” with “Why You Should Ship an Agent Skill That Installs Itself With Your Library”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Healey",
+      "url": "https://healeycodes.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Andrew Healey on LLM, TypeScript and Compiler.",
+      "summary": "For developers evaluating AI tools, the archive pairs “What Makes LLM Tokenization Slow?” with “Adding Go's defer to the TypeScript Compiler”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Let us chat about nothing.",
+      "url": "https://336699.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore programming in “Learn Regex the Easy Way, Part 7: Capturing Groups and Backreferences” and related posts.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Learn Regex the Easy Way, Part 7: Capturing Groups and Backreferences” with “Learn Regex the Easy Way, Part 6: Alternation and Grouping”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Victor Shepelev – On Software Development",
+      "url": "https://zverok.space/writing/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and web development through “Thinking about tests: assertions and matchers” and related posts.",
+      "summary": "Start with “Thinking about tests: assertions and matchers” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “It is 2026; where were we?”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "byroot’s blog",
+      "url": "https://byroot.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore programming through “Speeding Up (small) Ruby Hashes” and related posts.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Speeding Up (small) Ruby Hashes” with “Shrinking Ruby Hashes”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Tea and Bits",
+      "url": "https://ohadravid.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Tea and Bits on Memory and Query.",
+      "summary": "Read “Practical Memory Safety” alongside “The Best (Query) Plans of Mice and Men”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Yossi Kreinin",
+      "url": "https://yosefk.com/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Yossi Kreinin on LLMs, Wasm and Python.",
+      "summary": "Start with “LLMs struggle with the shell, too” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “\"Enabling\" C threads in a Python / Wasm environment”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "zackoverflow",
+      "url": "https://zackoverflow.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read zackoverflow on Coding, Rust and Zig.",
+      "summary": "Read “Coding on an e-ink monitor” alongside “Zig vs Rust in 2026”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Functional[Justin]",
+      "url": "https://justinhj.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Functional[Justin] on Neovim and Database.",
+      "summary": "For developers refining their workflow, the archive pairs “Refreshing your Neovim config for 0.12.0” with “Visualizing K-Way Merge: An Interactive Guide to Database Sorting”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "rockoder",
+      "url": "https://www.rockoder.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read rockoder on Agents, Observability and AI.",
+      "summary": "Read “The Context Observability Gap: Why \"Magic\" Agents Fail in Production” alongside “From $11/Month to $0: How I Used AI to Reclaim My Evening”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Ivan Yurchenko",
+      "url": "https://ivanyu.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ivan Yurchenko on Embedding and Rust.",
+      "summary": "Start with “Embedding JVM in Rust” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Proptest: property testing in Rust”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Observational Hazard",
+      "url": "https://www.observationalhazard.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Observational Hazard on LLM, Java and Web.",
+      "summary": "Start with “C -> Java != Java -> LLM” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Book Review: Weaving the Web”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "vito.nyc",
+      "url": "https://blog.vito.nyc",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read vito.nyc on Concurrency and Async.",
+      "summary": "Start with “For Strong Structured Concurrency” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Make it Async”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Gavin D. Howard",
+      "url": "https://gavinhoward.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Gavin D. Howard on Rust, Java and Code.",
+      "summary": "Read “Piecemeal Formal Verification: Cloudflare, Java Exceptions, and Rust Mutexes” alongside “Advent of Code 2024: Report”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Andy Balaam's Blog",
+      "url": "https://artificialworlds.net/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and web development through “Major AI lab announces cancellation of Christmas” and related posts.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Major AI lab announces cancellation of Christmas” with “Rust WASM crashed when calling key on a KeyboardEvent”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Abstract Heresies",
+      "url": "https://funcall.blogspot.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Abstract Heresies on Operating System, Lisp and Assembly.",
+      "summary": "Start with “DJOS: A Common Lisp Operating System on Bare Metal” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “LAP: Lisp Assembly Program”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Done's Homepage",
+      "url": "https://chrisdone.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Chris Done's Homepage on Algorithm, LLM and programming.",
+      "summary": "Start with “JIT the Algorithm” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “LLM-Complete: The next 700 programming languages”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Sitegui's Blog",
+      "url": "https://sitegui.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore programming and systems programming through “Programming Massively Parallel Advent of Codes” and related posts.",
+      "summary": "Read “Programming Massively Parallel Advent of Codes” alongside “A Rust trick: use method-call resolution order to implement trait fallback”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ankur Sethi's Lab Notebook",
+      "url": "https://ankursethi.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ankur Sethi's Lab Notebook on type, emulator and SIMD.",
+      "summary": "Start with “I can’t type Hindustani into my terminal emulator, and that makes me very sad” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “An experiment with SIMD in Rust using fearless_simd”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "anders murphy",
+      "url": "https://andersmurphy.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read anders murphy on CSS and benchmark.",
+      "summary": "For web developers, the archive pairs “Paint holding with CSS” with “Discrete time based systems are simple to benchmark”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "(iterate think thoughts)",
+      "url": "https://yogthos.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read (iterate think thoughts) on Clojure and B+tree.",
+      "summary": "Start with “Native regions: a borrow-checked sublanguage inside Clojure” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Swapping Jolt's sorted collections to a B+tree”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "David Vlijmincx",
+      "url": "https://davidvlijmincx.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read David Vlijmincx on Java, Performance and Cache.",
+      "summary": "Read “Java io_uring Performance: Matching fio and Seastar with Pure Java” alongside “Hidden Costs of Java Virtual Threads: GC & Cache Locality”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "joshua stein",
+      "url": "https://jcs.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read joshua stein on Programming and AI.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Video: C Programming on System 6 - Detritus” with “On AI”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "derekrodriguez.dev",
+      "url": "https://derekrodriguez.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read derekrodriguez.dev on OpenAI, API and CUDA.",
+      "summary": "For developers evaluating AI tools, the archive pairs “How I used the 28 Days of Shipping” with “A training cluster for this economy”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "linhpham.org",
+      "url": "https://linhpham.org/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read linhpham.org on Python and Security.",
+      "summary": "Start with “Building and Installing Python and Ruby on Fedora 45” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Installing and Using Fedora on Apple MacBooks with T2 Security Chips”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Lisp journey",
+      "url": "https://lisp-journey.gitlab.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Lisp journey on WASM, editor and parsing.",
+      "summary": "Read “🎥 Lem editor quick tour (screencast): a modern Emacs? + Lem on WASM in the browser” alongside “CSV parsing in Common Lisp, data manipulation by columns with data frames”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "learnbyexample",
+      "url": "https://learnbyexample.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read learnbyexample on Linux, Vim and Python.",
+      "summary": "For systems programmers, the archive pairs “Festive offers for books on Python, Linux, Regular Expressions, Vim and more!” with “Python regular expression cheatsheet and examples”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Giovanni Dicanio's Blog",
+      "url": "https://giodicanio.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and systems programming through “C++ String Benchmark: STL vs. ATL vs. Custom Pool Allocator” and related posts.",
+      "summary": "Start with “C++ String Benchmark: STL vs. ATL vs. Custom Pool Allocator” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “The C++20’s u8/char8_t Backward-Compatibility Fiasco”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Hugo van Kemenade",
+      "url": "https://hugovk.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Hugo van Kemenade on GitHub and Python.",
+      "summary": "Start with “Lock your GitHub Actions” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Lots of Python releases for Cybersecurity Awareness Month”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "xlii.space",
+      "url": "https://xlii.space",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read xlii.space on Agent and software.",
+      "summary": "Read “Master of Puppets: Voice-Driven Agent Development” alongside “How I advertise malicious software on Google Ads”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "The Sharat's",
+      "url": "https://sharats.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read The Sharat's on browser, Vim and type.",
+      "summary": "For web developers, the archive pairs “Start simple and describe what you want” with “Use a proxy for LLM app development”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Adolfo Ochagavía",
+      "url": "https://ochagavia.nl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Adolfo Ochagavía on Zig and container.",
+      "summary": "Start with “The glorious @xkcdRandom Zig builtin” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “A container is just a process”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Clint McMahon",
+      "url": "https://clintmcmahon.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Clint McMahon on Parsing and AI.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Parsing the City of Minneapolis crime data” with “AI Killed My Blog Traffic”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Blogomatano",
+      "url": "https://chriskiehl.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Blogomatano on programming and AI.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “It's still OK to enjoy programming” with “Evolving thoughts on AI”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "rpep.dev",
+      "url": "https://rpep.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read rpep.dev on AI and Python.",
+      "summary": "Start with “Physics AI - The Illusion of Ground Truth” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “10 years of Python - a personal retrospective from 2015 to 2025”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "yyhh.org",
+      "url": "https://yyhh.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read yyhh.org on AI and Performance.",
+      "summary": "Start with “AI Is a Tool. Using It Well Takes Skill.” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Datalevin 1.1.0: State-of-the-Art Performance Across Data Models”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Deciphering Glyph :",
+      "url": "https://blog.glyph.im",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Deciphering Glyph : on Programming and AI.",
+      "summary": "Read “Programming Isn’t Special” alongside “What Would A Serious AI Product Look Like?”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "sgt.hootr.club",
+      "url": "https://sgt.hootr.club/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read sgt.hootr.club on Rust and server.",
+      "summary": "Start with “Driving the GDEH0154D67 e-paper display with Rust” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “The death and rebirth of my home server”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Dan Cocos",
+      "url": "https://dancocos.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Dan Cocos on iNet and Proxy.",
+      "summary": "Read “GL.iNet Finally Meshes” alongside “Tailscale Service Jellyfin Proxy”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Kobzol’s blog",
+      "url": "https://kobzol.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore systems programming through “Upstream Rust maintenance report (August-September 2026)” and related posts.",
+      "summary": "Start with “Upstream Rust maintenance report (August-September 2026)” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Sovereign Tech Fellowship for Rust maintenance (June-July 2026 report)”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Wickopedia",
+      "url": "https://johnwickerson.wordpress.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Wickopedia on Machine Learning and FPGA.",
+      "summary": "Start with “In which John becomes a Machine Learning researcher!” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Finding bugs in FPGA place-and-route tools”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Arthur Jamet",
+      "url": "https://arthi-chaud.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Arthur Jamet on Parsing, Haskell and emulator.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Parsing JSON Objects without intermediate ASTs” with “Writing an NES emulator in Haskell”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Lukas Valatka",
+      "url": "https://valatka.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Lukas Valatka on Agents, code and LLMs.",
+      "summary": "Read “Battle-tested - the new north star for quality” alongside “FOSDEM 2026. A weekend of tech talks and beer”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "jerf.org",
+      "url": "https://jerf.org/iri/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read jerf.org on Function and Open Source.",
+      "summary": "Start with “Why Function Arguments Are Not Function Colors” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Please Don't Start An Open Source Project, Join One”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian Sastre",
+      "url": "https://blog.sebastiansastre.co",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Sebastian Sastre on Coding and Rust.",
+      "summary": "Start with “What Are You Coding?” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Ban From on your Rust Error Variants”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ashton Wiersdorf",
+      "url": "https://lambdaland.org/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ashton Wiersdorf on Programming and AI.",
+      "summary": "Read “Two Ends of Programming” alongside “Writing with AI is Stupid”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Michael-F-Bryan",
+      "url": "https://adventures.michaelfbryan.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Michael-F-Bryan on Code and Runtime.",
+      "summary": "For developers working on shared codebases, the archive pairs “Run Your Code Generator as a Test” with “The Accidental Application Runtime”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Rohit Goswami",
+      "url": "https://rgoswami.me/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Rohit Goswami on Types and Pointer.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Parameterized Types and MSVC Complex Portability” with “Pointer Members and Deferred-Length Strings”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Predrag Gruevski",
+      "url": "https://predr.ag",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Predrag Gruevski on Rust and code.",
+      "summary": "Start with “Protecting the Rust standard library from accidental breakage” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Unsoundness and accidental features in the <nobr><code>#[target_feature]</code></nobr> attribute”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Dan's Musings",
+      "url": "https://blog.djhaskin.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Dan's Musings on AI and Tmux.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Muxxy: Like Slime, for AI + Tmux” with “The AI Curse”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Stonecharioteer on Tech",
+      "url": "https://tech.stonecharioteer.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Stonecharioteer on Tech on Git and Code.",
+      "summary": "For developers refining their workflow, the archive pairs “Dottler - Manage .env Files Across Git Worktrees” with “Code blocks in your books, finally”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Moertel’s Blog",
+      "url": "https://blog.moertel.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Browse personal articles on programming and software engineering.",
+      "summary": "Start with “How I would do the “Bowling Game Kata” in Haskell today” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Beyond “Clean Code”: Why Your Comments Matter”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "AIBodh",
+      "url": "https://aibodh.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read AIBodh on Async and Editor.",
+      "summary": "Start with “Reasoning About Async Rust with State Machines” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Bevy Tutorial: Build Your First 3D Editor - Create a 3D Space on an Infinite Grid”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "arp242.net",
+      "url": "https://www.arp242.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read arp242.net on programming, github and Ruby.",
+      "summary": "Start with “Chesterton's middle finger” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Dependencies should be fetched directly from VCS”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Mumbling about computers",
+      "url": "https://blog.davidv.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Mumbling about computers on inference, Android and algorithm.",
+      "summary": "Read “Live image/video translation” alongside “Improving OCR quality on the translator”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Jonas Devlieghere",
+      "url": "https://jonasdevlieghere.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Jonas Devlieghere on Python and Test.",
+      "summary": "Read “Breaking the LLDB/Python Revlock” alongside “Enabling MTE for the LLDB Test Suite”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jamie Magee",
+      "url": "https://jamiemagee.co.uk",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Jamie Magee on API, GitHub and package.",
+      "summary": "For web developers, the archive pairs “Beyond SBOMs: making license data actionable with ClearlyDefined” with “A new way to catch a vulnerable .NET SDK”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "sunshowers",
+      "url": "https://sunshowers.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore systems programming in “iddqd, or the hardest kind of unsafe Rust” and related posts.",
+      "summary": "For systems programmers, the archive pairs “iddqd, or the hardest kind of unsafe Rust” with “In defense of lock poisoning in Rust”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Akash Goswami",
+      "url": "https://akashgoswami.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Akash Goswami on programming, developers and emulator.",
+      "summary": "Start with “Minimal shell setup” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Stop hardcoding secrets in .zshrc”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Anthony's Blog",
+      "url": "https://atempleton.bearblog.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and systems programming through “The Quiet Resurgence of RF Engineering” and related posts.",
+      "summary": "Start with “The Quiet Resurgence of RF Engineering” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “I Made Zig Compute 33 Million Satellite Positions in 3 Seconds. No GPU Required.”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "nickmonad",
+      "url": "https://nickmonad.blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read nickmonad on software and Zig.",
+      "summary": "Start with “Working software runs locally” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Static Allocation with Zig”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Caffeinated Bitstream",
+      "url": "https://cafbit.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Caffeinated Bitstream on software, rendering and Rust.",
+      "summary": "For developers working on shared codebases, the archive pairs “A game of zones: A cartographic exploration of Colorado's strangest city limits” with “Tokio internals: Understanding Rust's asynchronous I/O framework from the bottom up”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Justin Miller",
+      "url": "https://www.justinrmiller.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Justin Miller on database, browser and server.",
+      "summary": "Start with “Building an E2E Encrypted Chat Application with LanceDB and libsodium” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “Building a Ray Data Integration for Apache Kafka with confluent-kafka”. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Stuart Blackler",
+      "url": "https://codewithstu.tv",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Stuart Blackler on AWS, Performance and Next.js.",
+      "summary": "For developers operating services, the archive pairs “Building a High-Performance .NET AWS SDK” with “Deploying Next.js 15 Static Export to Cloudflare Workers with OpenTofu”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Here You Are",
+      "url": "https://llogiq.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Here You Are on Benchmarks and Rust.",
+      "summary": "Start with “Matching Puzzle Pieces and Disappointing Benchmarks” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Write small Rust scripts”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Russell Ballestrini",
+      "url": "https://russell.ballestrini.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Russell Ballestrini on Software and Elixir.",
+      "summary": "For developers working on shared codebases, the archive pairs “I Am a Software Mechanic” with “fix \"the dependency requires Elixir ~> 1.16 but you are running on v1.14\" on Ubuntu”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "joaoabbottgribben.bearblog.dev",
+      "url": "https://joaoabbottgribben.bearblog.dev/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read joaoabbottgribben.bearblog.dev on Agents and Rust.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Looms & Agents” with “What's in an ampersand? How learning Rust references first can make learning Go pointers harder”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Maori Geek",
+      "url": "https://maori.geek.nz",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Maori Geek on HTTP, Zig and Type.",
+      "summary": "Read “I Tried to Write a HTTP Service in Zig and Failed” alongside “Being On Call for Type 1 Diabetes with Carer”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "fragmede",
+      "url": "https://blog.onepatchdown.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read fragmede on Compilers and open source.",
+      "summary": "Read “Are Compilers Deterministic?” alongside “model available not open source”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Rhys' Ramblings",
+      "url": "https://spikepuppet.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Rhys' Ramblings on Python and Programming.",
+      "summary": "Read “Snake Charmer - making Python docs look better” alongside “Programming languages still matter”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ophion.org",
+      "url": "https://www.ophion.org/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore programming in “Java Full Stack Development in 2026” and related posts.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “Java Full Stack Development in 2026” with “5 Wishes for Java in 2025”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Lilley Brinker",
+      "url": "https://www.alilleybrinker.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Andrew Lilley Brinker on Claude and Rust.",
+      "summary": "Start with “Claude Has First-Party Agent Orchestration” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Rust’s Culture of Semantic Precision”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian Aigner",
+      "url": "https://sebi.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Sebastian Aigner on AI, browser and open source.",
+      "summary": "Read “Working out on the Kickr Core without a subscription” alongside “Generating thumbnails 3.8x faster by using ffmpeg seeking instead of fps filtering”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Romes' Musings",
+      "url": "https://alt-romes.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore programming in “Haskell Debugger for GHC 9.14” and related posts.",
+      "summary": "Read “Haskell Debugger for GHC 9.14” alongside “Automatically Packaging a Haskell Library as a Swift Binary XCFramework”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "@moze",
+      "url": "https://zenadi.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read @moze on Python and Code.",
+      "summary": "Start with “Announcing Weft - A reactive and interactive Python experience” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Advent of Code 2025 - Day 4; 2D or Flat?”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Zahlblog",
+      "url": "https://zahlman.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore programming through “Python Packaging 外伝１: Oxidation and Radiation — The Rise of uv in 2025” and related posts.",
+      "summary": "Read “Python Packaging 外伝１: Oxidation and Radiation — The Rise of uv in 2025” alongside “Python packaging: Why we can't have nice things — Part 3: Premature Compilation”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "evalapply.org",
+      "url": "https://www.evalapply.org/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read evalapply.org on AI and Clojure.",
+      "summary": "Start with “After \"AI\": Anticipating a post-LLM science & technology revolution” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Understanding not just Clojure's comp function by re-implementing it”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Abhinav Omprakash",
+      "url": "https://www.abhinavomprakash.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore data storage and programming through “CMU Intro to Database Systems Project 1 Buffer Pool manager” and other articles.",
+      "summary": "Read “CMU Intro to Database Systems Project 1 Buffer Pool manager” alongside “Implementing Adaptive Cache Replacement (ARC) Policy in Python”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Sandor Dargo's Blog",
+      "url": "https://www.sandordargo.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “C++ Reflections What is it and why does it matter?” and other articles.",
+      "summary": "In “C++ Reflections What is it and why does it matter?”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Trip report: Meeting C++ 2026” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Trevoir Williams",
+      "url": "https://www.trevoirwilliams.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and infrastructure through “New course: OpenTelemetry for .NET Developers” and other articles.",
+      "summary": "In “New course: OpenTelemetry for .NET Developers”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Give your first DevOps agent a failed build” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "farlow.dev",
+      "url": "https://farlow.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and infrastructure through “Agents Can Find Novel Speedrunning Glitches” and other articles.",
+      "summary": "Start with “Agents Can Find Novel Speedrunning Glitches” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Running a Minecraft Server and more on a 1960s UNIVAC Computer”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Aaronontheweb",
+      "url": "https://aaronstannard.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Curbing AI-Coded C# and F# Slop with .NET Slopwatch” and other articles.",
+      "summary": "Read “Curbing AI-Coded C# and F# Slop with .NET Slopwatch” alongside “Software 2.0: a Security-Critical Project Where I Don't Read the Code”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ivan Kahl's Blog",
+      "url": "https://ivankahl.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “What It Takes to Let AI Agents Work While You Walk Away” and other articles.",
+      "summary": "Start with “What It Takes to Let AI Agents Work While You Walk Away” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Why AI Slop Is a Human Problem”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "MCU on Eclipse",
+      "url": "https://mcuoneclipse.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “Optimizing Zephyr RTOS: ARM Toolchain Installation & Usage” and other articles.",
+      "summary": "Start with “Optimizing Zephyr RTOS: ARM Toolchain Installation & Usage” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Zephyr RTOS Workspace Setup Cheat Sheet (west, SDK, Python, Build Tools)”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Maarten Balliauw",
+      "url": "https://blog.maartenballiauw.be/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “System.Text.Json polymorphic deserialization in .NET” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “System.Text.Json polymorphic deserialization in .NET” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Discriminated unions in C# before C# 15: the workarounds” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jason Taylor",
+      "url": "https://jasontaylor.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Clean Architecture Template 11.0.0: .NET 10 and .NET 11 Side by Side” and other articles.",
+      "summary": "Read “Clean Architecture Template 11.0.0: .NET 10 and .NET 11 Side by Side” alongside “Clean Architecture Template 10.8.0 Released”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Random thoughts of Peter 'CzP' Czanik",
+      "url": "https://peter.czanik.hu/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “The syslog-ng Insider 2026-11: Tor; Java; Elasticsearch” and other articles.",
+      "summary": "In “The syslog-ng Insider 2026-11: Tor; Java; Elasticsearch”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Test syslog-ng before the 4.13 release” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "le0nidas",
+      "url": "https://le0nidas.gr/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Clear your Kotlin’s code mutation report using Jev” and other articles.",
+      "summary": "Read “Clear your Kotlin’s code mutation report using Jev” alongside “Engineer yourself out of writing and reading code”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Renato Golia",
+      "url": "https://renatogolia.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “What I would like in C#” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “What I would like in C#” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Beyond faster code: AI and the engineering we could be doing” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Dayvster",
+      "url": "https://dayvster.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “We Put a Browser in Everything and Called It Progress” and other articles.",
+      "summary": "Start with “We Put a Browser in Everything and Called It Progress” and trace how an implementation choice affects a web application. For web developers, the archive also includes “We Were Not All Terrible Developers”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "mrale.ph",
+      "url": "https://mrale.ph/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore hardware and graphics and programming through “Microbenchmarks in the age of clankers” and other articles.",
+      "summary": "Read “Microbenchmarks in the age of clankers” alongside “Microbenchmarking Dart (Part 1)”. A useful exercise for developers exploring hardware or graphics is to relate an implementation decision to the limits of a device. Which constraints come from the device and which come from the software?",
+      "price": "free"
+    },
+    {
+      "name": "Davide Bellone",
+      "url": "https://www.code4it.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read personal accounts of programming on Davide Bellone.",
+      "summary": "For programmers familiar with basic syntax, “Microsoft Agent Framework for .NET (part 4): static methods, instance methods, MCP Clients as custom Agent tools” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Testing beyond your imagination: Property-based testing in C# with FsCheck” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "minidump.net",
+      "url": "https://minidump.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “The hidden trap of fixed buffers in C#” and other articles.",
+      "summary": "Read “The hidden trap of fixed buffers in C#” alongside “Writing a .NET Garbage Collector in C# - Part 10: Finalizers”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Honza Pokorný",
+      "url": "https://honza.pokorny.ca",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and systems programming through “Double-entry bookkeeping and paper and tokens” and other articles.",
+      "summary": "In “Double-entry bookkeeping and paper and tokens”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “How to use Common Lisp on NixOS with C libraries” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Martin Leitner-Ankerl",
+      "url": "https://martin.ankerl.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “The Index Structures of Fast C++ Hash Maps” and other articles.",
+      "summary": "Start with “The Index Structures of Fast C++ Hash Maps” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Which C++ Hashmap Should You Actually Use?”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Snoyman's Homepage",
+      "url": "https://www.snoyman.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “job-watcher: Monitoring background jobs in Rust” and other articles.",
+      "summary": "For systems programmers, “job-watcher: Monitoring background jobs in Rust” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Kabbalah, Haskell, and the ST Monad” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Pointers Gone Wild",
+      "url": "https://pointersgonewild.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “Replacing a Rust Enum with a 64-bit Word Made My Interpreter 17% Faster” and other articles.",
+      "summary": "Start with “Replacing a Rust Enum with a 64-bit Word Made My Interpreter 17% Faster” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Speeding Up the Plush Garbage Collector”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Adnan Rafiq",
+      "url": "https://adnanrafiq.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and software engineering through “Even agents need discipline” and other articles.",
+      "summary": "For developers operating services, “Even agents need discipline” is a starting point to identify dependencies and possible points of failure. Follow it with “Refactoring code - All about variables” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "World of Matthew",
+      "url": "https://worldofmatthew.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “Your TV Won’t Connect to Open Wi-Fi Without Permission or Have a 4G Modem” and other articles.",
+      "summary": "Start with “Your TV Won’t Connect to Open Wi-Fi Without Permission or Have a 4G Modem” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “My BC-250 Journey (with 40 CUs Unlocked)”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "ISciNumPy.dev",
+      "url": "https://iscinumpy.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Claude Code Reviews with Fable” and other articles.",
+      "summary": "Read “Claude Code Reviews with Fable” alongside “Python 3.15”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Wireless Pi",
+      "url": "https://wirelesspi.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Demodulating P25 CQPSK Signals Using a C4FM Receiver” and other articles.",
+      "summary": "Start with “Demodulating P25 CQPSK Signals Using a C4FM Receiver” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Top 5 Software Defined Radios (SDR) for RF Experimentation”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Carroll",
+      "url": "https://jcarroll.com.au/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Functions over Idioms - Writing R in Python with rfuns” and other articles.",
+      "summary": "Read “Functions over Idioms - Writing R in Python with rfuns” alongside “Comparing R's {targets} and dbt for Data Engineering”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jef Claes",
+      "url": "https://jefclaes.be/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and infrastructure through “Into the middlegame” and other articles.",
+      "summary": "In “Into the middlegame”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Passing the AWS Certified Solutions Architect exam” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Montalenti",
+      "url": "https://amontalenti.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools and software engineering through “From laptop to cloud cluster within seconds (via the PX CLI)” and other articles.",
+      "summary": "Read “From laptop to cloud cluster within seconds (via the PX CLI)” alongside “Programming in 2026: excitement, dread, and the coming wave”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Protzenko",
+      "url": "https://jonathan.protzenko.fr/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “A case study with Aeneas and jxl-rs” and other articles.",
+      "summary": "For systems programmers, “A case study with Aeneas and jxl-rs” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Eurydice: a Rust to C compiler (yes)” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Steve Gordon",
+      "url": "https://www.stevejgordon.co.uk/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Encrypting Properties with System.Text.Json and a TypeInfoResolver Modifier (Part 2)” and other articles.",
+      "summary": "Start with “Encrypting Properties with System.Text.Json and a TypeInfoResolver Modifier (Part 2)” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Talk: Application Performance Optimisation in Practice (60 mins)”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "DevLog",
+      "url": "https://duerrenberger.dev/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and programming through “Disable Access Policy for Cloudflare Preview Pages” and other articles.",
+      "summary": "In “Disable Access Policy for Cloudflare Preview Pages”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Quest for Permissively Licensed PDF Library in C#” next. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Cazzulino",
+      "url": "https://www.cazzulino.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Bitcent: The 10⁻¹⁰ Dollar Unit for AI Pricing” and other articles.",
+      "summary": "In “Bitcent: The 10⁻¹⁰ Dollar Unit for AI Pricing”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “How to run .NET tools without the SDK” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Peter Yaacoub",
+      "url": "https://yaacoub.github.io/articles/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “1 App, 20 Programming Languages (Part 2)” and other articles.",
+      "summary": "Read “1 App, 20 Programming Languages (Part 2)” alongside “1 App, 20 Programming Languages (Part 1)”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Petr Zemek",
+      "url": "https://blog.petrzemek.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and developer tools through “Anti-Patterns Concerning Engineering Career Ladders” and other articles.",
+      "summary": "Start with “Anti-Patterns Concerning Engineering Career Ladders” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Editing Descriptions of Jira Issues in Vim”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "F# for Fun and Profit",
+      "url": "https://fsharpforfunandprofit.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “Designing weaving software” and other articles.",
+      "summary": "Start with “Designing weaving software” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Weaving design, part 2”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "One Big Fluke",
+      "url": "https://www.onebigfluke.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Regional Python talks” and other articles.",
+      "summary": "Read “Regional Python talks” alongside “Worst Practices in Software Development”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Matt Eland",
+      "url": "https://accessibleai.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “16 Tips for Writing AI-Ready C# Code” and other articles.",
+      "summary": "Start with “16 Tips for Writing AI-Ready C# Code” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “The Ghost of AI Past, Present, and Future”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "podsnap",
+      "url": "https://blog.podsnap.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “AI and Software - Why we write” and other articles.",
+      "summary": "Start with “AI and Software - Why we write” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Performance Enhancement”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "hisham.hm",
+      "url": "https://hisham.hm/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “Scattered thoughts on the state of software” and other articles.",
+      "summary": "For developers working on shared codebases, “Scattered thoughts on the state of software” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “The Lua community needs to learn to move on” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Khalid Abuhakmeh",
+      "url": "https://khalidabuhakmeh.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and hardware and graphics through “Ship Agent Skills and a Spectre.Console Card in a NuGet Package” and other articles.",
+      "summary": "Read “Ship Agent Skills and a Spectre.Console Card in a NuGet Package” alongside “Fix: Antiforgery Token Was Not Provided in ASP.NET Core”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Luca Guidi",
+      "url": "https://lucaguidi.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Moon MCHN: the path towards post-quantum encryption” and other articles.",
+      "summary": "For developers working on shared codebases, “Moon MCHN: the path towards post-quantum encryption” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Moon MCHN v0.1.0: native microVMs for AI development” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "the logic grimoire",
+      "url": "https://logicgrimoire.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “The Swift Scheme Interpreter and its Listener” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “The Swift Scheme Interpreter and its Listener” is a starting point to trace one programming decision back to the problem it solves. Follow it with “How I Orchestrate Multiple Coding Agents From My Phone Using Muse” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "A day of coding",
+      "url": "https://www.jongerius.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Spring AI: stop building chat wrappers” and other articles.",
+      "summary": "Read “Spring AI: stop building chat wrappers” alongside “Using OpenTelemetry in Spring Boot 4 to monitor your application”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Rondam Ramblings",
+      "url": "https://blog.rongarret.info/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Seeking God in Science part 13: Quantum mechanics part 3: Wave Functions” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “Seeking God in Science part 13: Quantum mechanics part 3: Wave Functions” is a starting point to trace one programming decision back to the problem it solves. Follow it with “A relativity visualization” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ramon van Sprundel",
+      "url": "https://ramones.dev/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and hardware and graphics through “Findings when making a Rust bridge for Blender” and other articles.",
+      "summary": "For systems programmers, “Findings when making a Rust bridge for Blender” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “I'm going back to creative work” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "AndreasFertig.com",
+      "url": "https://andreasfertig.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “const Integers are special in C++” and other articles.",
+      "summary": "Read “const Integers are special in C++” alongside “C++26 DIS failed, how does C++ survive?”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Rabidgremlin's Soapbox",
+      "url": "https://blog.rabidgremlin.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read personal accounts of programming and infrastructure on Rabidgremlin's Soapbox.",
+      "summary": "For programmers familiar with basic syntax, “We don't need super intelligence, we just need programming languages for all the things” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Using Docker to run Manim in Jupyter notebooks” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "death and gravity",
+      "url": "https://death.andgravity.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “reader 3.28 released – slow down, no AI redux” and other articles.",
+      "summary": "Read “reader 3.28 released – slow down, no AI redux” alongside “pyinfra – simple infrastructure automation in Python”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "donsz.nl",
+      "url": "https://donsz.nl/blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “Optimizing Rustc's next trait solver” and other articles.",
+      "summary": "Read “Optimizing Rustc's next trait solver” alongside “Optimizing the new trait solver”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "John Farrier",
+      "url": "https://johnfarrier.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and software engineering through “Feature Flags in Modern C++: Beyond the Preprocessor” and other articles.",
+      "summary": "In “Feature Flags in Modern C++: Beyond the Preprocessor”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Vibe Coding Is Not a Software Engineering Methodology” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Jacob Tomlinson",
+      "url": "https://jacobtomlinson.dev/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Foundation Software” and other articles.",
+      "summary": "In “Foundation Software”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “AI as an accessibility layer” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "mccue.dev",
+      "url": "https://mccue.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “Java4Shell is a reason to use Java” and other articles.",
+      "summary": "Start with “Java4Shell is a reason to use Java” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “People Hate AI Art”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "ykiko's blog",
+      "url": "https://ykiko.me/en/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “clice v1.0 Released: Welcome to Modern C++” and other articles.",
+      "summary": "Read “clice v1.0 Released: Welcome to Modern C++” alongside “Starting with import std: Modern C++ Toolchain Best Practices”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Noos",
+      "url": "https://noos.blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “Setting up a Rust crate for Google's style guide” and other articles.",
+      "summary": "In “Setting up a Rust crate for Google's style guide”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Google's Rust style guide next to the official one” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "citizen428.net",
+      "url": "https://citizen428.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “C-like bit flags in Ruby” and other articles.",
+      "summary": "In “C-like bit flags in Ruby”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Writing Ruby Extensions in Odin” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Simple Programmer",
+      "url": "https://simpleprogrammer.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “Will AI Replace Software Engineers? 2026 Data from 162 Developers” and other articles.",
+      "summary": "For developers evaluating AI tools, “Will AI Replace Software Engineers? 2026 Data from 162 Developers” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Codecademy vs. Coursera: Which Is Better for Learning to Code?” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Nicholas Nethercote",
+      "url": "https://nnethercote.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “How to speed up the Rust compiler in November 2026” and other articles.",
+      "summary": "Read “How to speed up the Rust compiler in November 2026” alongside “How to speed up the Rust compiler in September 2026”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Anna Liberty",
+      "url": "https://gracefulliberty.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Four Months of Zig” and other articles.",
+      "summary": "In “Four Months of Zig”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Iteration in Literate Programming” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Pavel Yosifovich",
+      "url": "https://scorpiosoftware.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read personal accounts of software engineering and AI systems on Pavel Yosifovich.",
+      "summary": "For developers working on shared codebases, “Is Software Development a “Solved Problem”?” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Is AI Coding the end of Human Coding?” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Yoyo Code",
+      "url": "https://yoyo-code.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and AI systems through “2026 is an exciting year for the Rust compiler (and me)” and other articles.",
+      "summary": "For systems programmers, “2026 is an exciting year for the Rust compiler (and me)” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “The key insight for programming with LLMs effectively” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Bruno Schaatsbergen",
+      "url": "https://bschaatsbergen.com/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and infrastructure through “Fetching AMD SEV Reports (With Zig)” and other articles.",
+      "summary": "Start with “Fetching AMD SEV Reports (With Zig)” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Nobody encrypts container images”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Bumbershoot Software",
+      "url": "https://bumbershootsoft.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and hardware and graphics through “Trying Out the New VBCC-65816 Compiler” and other articles.",
+      "summary": "Start with “Trying Out the New VBCC-65816 Compiler” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “DOSember 2026: EGA Strikes Back”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Laurent Kempé",
+      "url": "https://laurentkempe.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Building a TypeSafe's Jev MCP server with .NET” and other articles.",
+      "summary": "Read “Building a TypeSafe's Jev MCP server with .NET” alongside “C# 15 Collection Expression Arguments: What's New vs C# 12 and 13”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "filiph.net/text",
+      "url": "https://filiph.net/text/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “Benchmark: Which Dart loop is the fastest?” and other articles.",
+      "summary": "Start with “Benchmark: Which Dart loop is the fastest?” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “What grinds my gears: macOS 26 Tahoe”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Sergey \"Shnatsel\" Davidoff",
+      "url": "https://shnatsel.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “The state of SIMD in Rust in 2026” and other articles.",
+      "summary": "In “The state of SIMD in Rust in 2026”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Implementing FMA and finding bugs in C and Rust standard libraries” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "drmowinckels.io",
+      "url": "https://drmowinckels.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “Why ggseg Atlases Became Function Calls” and other articles.",
+      "summary": "In “Why ggseg Atlases Became Function Calls”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “A Rust Crate, an R Package, and One Very Stubborn Windows Crash” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "ian erik varatalu",
+      "url": "https://iev.ee/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Labeled matches: why is this not in every regex engine?” and other articles.",
+      "summary": "Read “Labeled matches: why is this not in every regex engine?” alongside “what 262,715 regex questions on stack overflow haven't answered (part 2)”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "smolnero",
+      "url": "https://smolnero.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “Worms Are Hip: Hijacking the GPU” and other articles.",
+      "summary": "In “Worms Are Hip: Hijacking the GPU”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Between the Graph and the Silicon: Inside the Apple Neural Engine Compiler” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Gianni Rosato",
+      "url": "https://giannirosato.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “The case against JPEG XL” and other articles.",
+      "summary": "Read “The case against JPEG XL” alongside “QOI Encoding in Zig”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "rjbs forgot what he was saying",
+      "url": "https://rjbs.cloud/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “perl-ci: new container images for CI of CPAN modules” and other articles.",
+      "summary": "Start with “perl-ci: new container images for CI of CPAN modules” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “nerflearning: learning SwiftUI by not writing any”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "PJB blog",
+      "url": "https://slugcat.systems/post/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “It's not the YAML spec's fault, but” and other articles.",
+      "summary": "Start with “It's not the YAML spec's fault, but” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “How to open calc.exe from S&Box”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Simonas Kazlauskas’ blog",
+      "url": "https://kazlauskas.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and infrastructure through “Quick and precise debugging of Rust macro_rules!” and other articles.",
+      "summary": "For systems programmers, “Quick and precise debugging of Rust macro_rules!” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Rack-mount N100-based firewall at 10W idle from CWWK” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Abhiroop Sarkar",
+      "url": "https://abhiroop.github.io/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and software engineering through “Navigating the Fragmented World of Machine Learning Compilers” and other articles.",
+      "summary": "Read “Navigating the Fragmented World of Machine Learning Compilers” alongside “Solving Monty Hall with the List monad (or Probabilistic Programming)”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "matheusmoreira.com",
+      "url": "https://www.matheusmoreira.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Code reviewing lone lisp with Sol and Fable” and other articles.",
+      "summary": "In “Code reviewing lone lisp with Sol and Fable”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “The lone lisp heap” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Tim Heaney",
+      "url": "https://oylenshpeegul.gitlab.io/blog/tags/emacs/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “Alpine Linux” and other articles.",
+      "summary": "Start with “Alpine Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Computing Days Until with Perl and Rust”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Nibble Stew",
+      "url": "https://nibblestew.blogspot.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and systems programming through “Stanisław Lem foretold the current LLM mania in 1964” and other articles.",
+      "summary": "In “Stanisław Lem foretold the current LLM mania in 1964”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Faking keyword arguments to functions in C++” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Richard Cocks",
+      "url": "https://blog.eterm.uk/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “Classic Bugs: Progress bar noticeably slows down npm install #11283” and other articles.",
+      "summary": "Start with “Classic Bugs: Progress bar noticeably slows down npm install #11283” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Agentic Perfectionism”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Flo's Blog",
+      "url": "https://lasernoises.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “A Shared Syntax for Custom Languages” and other articles.",
+      "summary": "In “A Shared Syntax for Custom Languages”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “What is a monad again?” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Hannes Hauswedell",
+      "url": "https://hannes.hauswedell.net/post/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore hardware and graphics and systems programming through “Open, future-proof, multi-room audio” and other articles.",
+      "summary": "Start with “Open, future-proof, multi-room audio” and relate an implementation decision to the limits of a device. For developers exploring hardware or graphics, the archive also includes “Owning and non-owning C++ Ranges”. Which constraints come from the device and which come from the software?",
+      "price": "free"
+    },
+    {
+      "name": "vitaut.net",
+      "url": "https://vitaut.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “The fastest double-to-string algorithm you’ve never heard of” and other articles.",
+      "summary": "In “The fastest double-to-string algorithm you’ve never heard of”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “A complete floating-point to_chars in 18 kB” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "boostedcpp.net",
+      "url": "https://boostedcpp.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “Neoclassical C++ (2): Exploring input-output segmented algorithms” and other articles.",
+      "summary": "Read “Neoclassical C++ (2): Exploring input-output segmented algorithms” alongside “Neoclassical C++: segmented iterators revisited (1)”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Ruby Inside",
+      "url": "https://rubyinside.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “What Happens When You Get Codex to Golf Ruby” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “What Happens When You Get Codex to Golf Ruby” is a starting point to trace one programming decision back to the problem it solves. Follow it with “An Overview of Spinel, Matz's AOT Ruby Compiler” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "josh iza.ac",
+      "url": "https://iza.ac/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and software engineering through “We accidentally built an LLVM compiler for JAX” and other articles.",
+      "summary": "Start with “We accidentally built an LLVM compiler for JAX” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Refactoring cuisine: how an Iraqi stew sailed to Singapore”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Lockwood",
+      "url": "https://lockwood.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “How is the Bun Rewrite in Rust Going?” and other articles.",
+      "summary": "Read “How is the Bun Rewrite in Rust Going?” alongside “Bruteforcing Beautiful Cellular Automata Rulesets with Golang”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "pboyd.io",
+      "url": "https://pboyd.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and AI systems through “The death of the programmer” and other articles.",
+      "summary": "Start with “The death of the programmer” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Coming to terms with AI Coding Tools”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Matt Hall's Ramblings",
+      "url": "https://mattjhall.co.uk/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and developer tools through “Taking OCaml and Eio for a spin” and other articles.",
+      "summary": "Read “Taking OCaml and Eio for a spin” alongside “Gas Town Is The Second Worst Place To Live”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ken Jin’s Blog",
+      "url": "https://fidget-spinner.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Python 3.15’s Ultra-Low Overhead Interpreter Profiling Mode” and other articles.",
+      "summary": "In “Python 3.15’s Ultra-Low Overhead Interpreter Profiling Mode”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Python 3.15’s JIT is now back on track” next. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Thoughts from Alan",
+      "url": "https://alanwu.space/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “Hitting a Reverted Breaking Change in Rust” and other articles.",
+      "summary": "Read “Hitting a Reverted Breaking Change in Rust” alongside “No Ephemerons in Ruby's WeakMap”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Joel Sikström",
+      "url": "https://joelsiks.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and systems programming through “Agentic AI Workflows for OpenJDK Development” and other articles.",
+      "summary": "Start with “Agentic AI Workflows for OpenJDK Development” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “JIT Compilers and Cache Coherency”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "mitander@xyz",
+      "url": "https://mitander.xyz/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “Buildcraft Is a Compiler Problem” and other articles.",
+      "summary": "Start with “Buildcraft Is a Compiler Problem” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Not Every Byte Gets a Vote”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "James Haydon",
+      "url": "https://jameshaydon.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Using algebra and LLMs to verify a flight-plan bug fix in Lean” and other articles.",
+      "summary": "In “Using algebra and LLMs to verify a flight-plan bug fix in Lean”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Solving `Passport Application` with Haskell” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Doug Slater",
+      "url": "https://slater.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Why English will never be a programming language” and other articles.",
+      "summary": "Read “Why English will never be a programming language” alongside “Why you should still type code in 2026”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Eric Kidd",
+      "url": "https://www.randomhacks.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and AI systems through “Redoubtful: Linux agent sandbox progress” and other articles.",
+      "summary": "In “Redoubtful: Linux agent sandbox progress”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Lab notebook: Edit completion #1” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Adrian’s Notes",
+      "url": "https://abuehl.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “The Anatomy of a C++ Module Interface” and other articles.",
+      "summary": "For systems programmers, “The Anatomy of a C++ Module Interface” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Small C++ Modules Are Fine” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Christian Nagel",
+      "url": "https://csharp.christiannagel.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and AI systems through “Streamline Aspire SDK Updates with GitHub Actions” and other articles.",
+      "summary": "For developers operating services, “Streamline Aspire SDK Updates with GitHub Actions” is a starting point to identify dependencies and possible points of failure. Follow it with “The Evolution of My Coding Journey: From Pascal to AI” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Ruud van Asseldonk",
+      "url": "https://ruuda.nl/writing",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and AI systems through “Building the deployment tool I wish I had” and other articles.",
+      "summary": "For developers operating services, “Building the deployment tool I wish I had” is a starting point to identify dependencies and possible points of failure. Follow it with “AI is making me paranoid about contributions” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "James Hawley",
+      "url": "https://jrhawley.ca/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and data storage through “Making a Tree-sitter parser for FASTA” and other articles.",
+      "summary": "Read “Making a Tree-sitter parser for FASTA” alongside “Performing surgery on my Zotero database”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "esoteric.codes",
+      "url": "https://esoteric.codes/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and infrastructure through “EsoNatLangs Bring the Complexity of Natural Language into Code” and other articles.",
+      "summary": "For developers working on shared codebases, “EsoNatLangs Bring the Complexity of Natural Language into Code” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Interview with yayimhere” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Functional programming debugs you",
+      "url": "https://nikita-volkov.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read personal accounts of data storage on Functional programming debugs you.",
+      "summary": "Read “My 14-Year Journey Away from ORMs - How I Built pGenie, the SQL-First Postgres Code Generator” alongside “Hasql v2: the Native Era Begins”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Yongwei’s Blog",
+      "url": "https://yongweiwu.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “Let the Compiler Check Your Units — A Quick Look at C++ Unit Libraries” and other articles.",
+      "summary": "In “Let the Compiler Check Your Units — A Quick Look at C++ Unit Libraries”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Static Reflection in C++” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "A CODERS JOURNEY",
+      "url": "https://acodersjourney.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and AI systems through “Top 20 C++ multithreading mistakes and how to avoid them” and other articles.",
+      "summary": "Read “Top 20 C++ multithreading mistakes and how to avoid them” alongside “Temperature vs Top P in Amazon Bedrock — What’s the Actual Difference?”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "bkataru",
+      "url": "https://bkataru.bearblog.dev/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and AI systems through “software with taste, finally” and other articles.",
+      "summary": "In “software with taste, finally”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “from the OGs to the AI hackers” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "blog.vmchale.com",
+      "url": "https://blog.vmchale.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “Doubly-linked Lists in Haskell” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “Doubly-linked Lists in Haskell” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Fast Arcsine in Apple” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Darin Senneff",
+      "url": "https://www.darins.page/articles",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and web development through “Easier striped tables with the 'of [selector]' syntax” and other articles.",
+      "summary": "Start with “Easier striped tables with the 'of [selector]' syntax” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “My 3 most-wanted CSS table features”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "$ cat /dev/blog",
+      "url": "https://sergey-melnychuk.github.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and systems programming through “Deterministic Deposit Proxy in Solidity” and other articles.",
+      "summary": "Start with “Deterministic Deposit Proxy in Solidity” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “Elliptic Curves math in Rust”. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Alexander Fadeev's Blog",
+      "url": "https://fadeevab.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and systems programming through “Reaching AI Limits (and Ending Up on StackOverflow Again)” and other articles.",
+      "summary": "Read “Reaching AI Limits (and Ending Up on StackOverflow Again)” alongside “Rust GOes Async”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Josh Austin",
+      "url": "https://joshaustin.tech/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “I'm Investing In Ruby” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “I'm Investing In Ruby” is a starting point to trace one programming decision back to the problem it solves. Follow it with “On Rust's Tooling” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jacob Van Order",
+      "url": "https://jacobvanorder.github.io",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and systems programming through “UIKit Gestures in a SwiftUI Context” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “UIKit Gestures in a SwiftUI Context” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Structured Concurrency Conversion (Part 5)” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Thunderseethe's Devlog",
+      "url": "https://thunderseethe.dev/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and programming through “Compiler Education Deserves a Revolution” and other articles.",
+      "summary": "Read “Compiler Education Deserves a Revolution” alongside “ML Modules for Mere Mortals”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Mark-James McDougall’s Blog",
+      "url": "https://markjames.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and programming through “6502 Emulation - The Jump Indirect Bug” and other articles.",
+      "summary": "In “6502 Emulation - The Jump Indirect Bug”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Bit Masking Made Easy with .NET Enum Flags” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Channon's Blog",
+      "url": "https://blog.jonathanchannon.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming through “Agentic Semantic Data Modelling in C#” and other articles.",
+      "summary": "Read “Agentic Semantic Data Modelling in C#” alongside “Running C# against Ollama”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Dusty Phillips Codes",
+      "url": "https://dusty.phillips.codes/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “Some Gleam Projects” and other articles.",
+      "summary": "For web developers, “Some Gleam Projects” is a starting point to trace how an implementation choice affects a web application. Follow it with “My AI-Driven Identity Crisis” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Joerg Jaspert",
+      "url": "https://blog.ganneff.de/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and systems programming through “AI Shit, go away; iocaine to the rescue” and other articles.",
+      "summary": "Start with “AI Shit, go away; iocaine to the rescue” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Rust? Munin? munin-plugin…”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Ten thousand meters",
+      "url": "https://tenthousandmeters.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and data storage through “I switched from VSCode to Zed” and other articles.",
+      "summary": "In “I switched from VSCode to Zed”, web developers can look for the assumptions behind the author’s conclusions. Read “SQLite concurrent writes and \"database is locked\" errors” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Samuel Mullen",
+      "url": "https://samuelmullen.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Asynchronous Tasks and Streaming UIs in Phoenix Liveview” and other articles.",
+      "summary": "In “Asynchronous Tasks and Streaming UIs in Phoenix Liveview”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Differences Between Elixir’s Protocols and Behaviours” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Volatile Int",
+      "url": "https://www.volatileint.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and software engineering through “Applying Template Concepts to Tuples in C++” and other articles.",
+      "summary": "In “Applying Template Concepts to Tuples in C++”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Introducing Crunch: A Message Definition Protocol for Getting Things Right” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Coding Adventures with the ZX Spectrum",
+      "url": "https://zxspectrumcoding.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “Handy Macros for usage in Z88dk or any C compiler” and other articles.",
+      "summary": "For systems programmers, “Handy Macros for usage in Z88dk or any C compiler” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “128k Programming basics using Z88DK and the SCCZ80 compiler Lesson 13” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    }
+  ]
+}

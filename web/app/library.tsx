@@ -190,6 +190,7 @@ function Sidebar({
                   {s.topics.map((topic) => {
                     const path = s.topics.length === 1 ? base : base + '/' + topic.id
                     const selected = active && c.topic === topic.id
+                    const nested = active && c.topic?.startsWith(topic.id + '/')
                     return (
                       <li key={topic.id}>
                         <SiteLink
@@ -202,6 +203,31 @@ function Sidebar({
                           {topic.name}
                           <span>{topic.count}</span>
                         </SiteLink>
+                        {topic.subtopics && (selected || nested) && (
+                          <ul aria-label={topic.name + ' subtopics'}>
+                            {topic.subtopics.map((child) => {
+                              const href = path + '/' + child.id
+                              return (
+                                <li key={child.id}>
+                                  <SiteLink
+                                    href={href}
+                                    beforeNavigate={close}
+                                    aria-current={
+                                      c.topic === topic.id + '/' + child.id
+                                        ? c.base === href
+                                          ? 'page'
+                                          : 'location'
+                                        : undefined
+                                    }
+                                  >
+                                    {child.name}
+                                    <span>{child.count}</span>
+                                  </SiteLink>
+                                </li>
+                              )
+                            })}
+                          </ul>
+                        )}
                       </li>
                     )
                   })}

@@ -1,0 +1,2697 @@
+{
+  "$schema": "../../../../schemas/topic.json",
+  "order": 30,
+  "name": "Web Development",
+  "searchTitle": "Web Development Personal Blogs",
+  "description": "Explore browsers, web standards, accessibility, frontend frameworks and server-side web applications.",
+  "resources": [
+    {
+      "name": "Ahmad Shadeed – Articles",
+      "url": "https://ishadeed.com/articles/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "CSS layout and responsive interface design.",
+      "summary": "Browse Ahmad Shadeed – Articles for articles about CSS layout and responsive interface design. Its posts cover illustrated breakdowns of how browser layout techniques behave in practice.",
+      "price": "free"
+    },
+    {
+      "name": "CSS in Real Life",
+      "url": "https://css-irl.info/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Practical CSS and responsive layouts.",
+      "summary": "CSS in Real Life is an archive of technical writing on practical CSS and responsive layouts. Use the collection to investigate articles using concrete examples to explain alignment, grids and visual design.",
+      "price": "free"
+    },
+    {
+      "name": "Modern CSS Solutions",
+      "url": "https://moderncss.dev/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Modern CSS layout and component patterns.",
+      "summary": "Browse Modern CSS Solutions for articles about modern CSS layout and component patterns. Its posts cover working examples covering responsive layouts, selectors and interaction states.",
+      "price": "free"
+    },
+    {
+      "name": "Rachel Andrew – Articles",
+      "url": "https://rachelandrew.co.uk/archives/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "CSS layout and browser standards.",
+      "summary": "Rachel Andrew – Articles is an archive of technical writing on CSS layout and browser standards. Use the collection to investigate explanations of grids, flow and modern layout features by a standards contributor.",
+      "price": "free"
+    },
+    {
+      "name": "Adrian Roselli – Written Articles",
+      "url": "https://adrianroselli.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Web accessibility and inclusive interfaces.",
+      "summary": "The articles at Adrian Roselli – Written Articles explore web accessibility and inclusive interfaces. Read the posts to learn about practical articles on labels, focus, keyboard navigation and assistive-technology testing.",
+      "price": "free"
+    },
+    {
+      "name": "Sara Soueidan – Articles",
+      "url": "https://www.sarasoueidan.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Inclusive front-end design and accessibility.",
+      "summary": "Browse Sara Soueidan – Articles for articles about inclusive front-end design and accessibility. Its posts cover articles combining semantic HTML, CSS and interaction patterns for accessible pages.",
+      "price": "free"
+    },
+    {
+      "name": "Addy Osmani's Blog",
+      "url": "https://addyosmani.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Front-end performance and engineering practices.",
+      "summary": "Addy Osmani's Blog collects written articles on front-end performance and engineering practices. The archive includes discussions of how developers measure web performance and choose approaches to deliver faster applications.",
+      "price": "free"
+    },
+    {
+      "name": "Infrequently Noted",
+      "url": "https://infrequently.org/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Browser standards and performance.",
+      "summary": "Infrequently Noted is an archive of technical writing on browser standards and performance. Use the collection to investigate analyses that connect platform decisions with the experience of running websites and web applications.",
+      "price": "free"
+    },
+    {
+      "name": "Chen Hui Jing's Blog",
+      "url": "https://chenhuijing.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "CSS, typography and web layouts.",
+      "summary": "Browse Chen Hui Jing's Blog for articles about CSS, typography and web layouts. Its posts cover illustrated examples that explain browser behaviors and design choices.",
+      "price": "free"
+    },
+    {
+      "name": "Gleb Bahmutov's Blog",
+      "url": "https://glebbahmutov.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "JavaScript applications and automated testing.",
+      "summary": "The articles at Gleb Bahmutov's Blog explore JavaScript applications and automated testing. Read the posts to learn about concrete examples for debugging tests and handling browser automation in development.",
+      "price": "free"
+    },
+    {
+      "name": "Nick Craver's Software Imagineering",
+      "url": "https://nickcraver.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Large-scale web performance and .NET infrastructure.",
+      "summary": "The articles at Nick Craver's Software Imagineering explore large-scale web performance and .NET infrastructure. Read the posts to learn about firsthand case studies of how Stack Overflow and related services were engineered.",
+      "price": "free"
+    },
+    {
+      "name": "Aerotwist Writing",
+      "url": "https://aerotwist.com/blog/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Browser rendering and web performance.",
+      "summary": "Aerotwist Writing collects written articles on browser rendering and web performance. The archive includes discussions of developer essays about frame rendering, animation and how to diagnose slow interfaces.",
+      "price": "free"
+    },
+    {
+      "name": "Philip Walton's Articles",
+      "url": "https://philipwalton.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Web APIs, performance and front-end architecture.",
+      "summary": "Philip Walton's Articles is an archive of technical writing on web APIs, performance and front-end architecture. Use the collection to investigate practical experiments and explanations from work on browser-based software.",
+      "price": "free"
+    },
+    {
+      "name": "Amit Merchant's Blog",
+      "url": "https://www.amitmerchant.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "PHP, JavaScript and web development.",
+      "summary": "The articles at Amit Merchant's Blog explore PHP, JavaScript and web development. Read the posts to learn about small worked examples for readers developing and maintaining web applications.",
+      "price": "free"
+    },
+    {
+      "name": "Jake Trent's Posts",
+      "url": "https://jaketrent.com/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Front-end development and developer tools.",
+      "summary": "Jake Trent's Posts collects written articles on front-end development and developer tools. The archive includes discussions of worked solutions for debugging and implementing application behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Justin Weiss's Articles",
+      "url": "https://www.justinweiss.com/articles/archives/",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "description": "Ruby and Rails application development.",
+      "summary": "The articles at Justin Weiss's Articles explore Ruby and Rails application development. Read the posts to learn about written techniques for debugging applications and using the language and framework effectively.",
+      "price": "free"
+    },
+    {
+      "name": "Flavio Copes Programming Articles",
+      "url": "https://flaviocopes.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Read practical articles about programming and web development.",
+      "summary": "Use Flavio Copes Programming Articles to read practical articles about programming and web development. Use the written archive to find small examples on programming languages, browser APIs and building applications.",
+      "price": "free"
+    },
+    {
+      "name": "David Walsh Blog",
+      "url": "https://davidwalsh.name/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on JavaScript and web platform programming.",
+      "summary": "David Walsh Blog collects articles on JavaScript and web platform programming. Browse its archive for code-based explanations of browser APIs, CSS interactions and practical front-end behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Dean Hume's Blog",
+      "url": "https://deanhume.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on web performance and progressive web applications.",
+      "summary": "Dean Hume's Blog collects articles on web performance and progressive web applications. Browse its archive for practical examples of caching, browser measurements and native-like web behavior.",
+      "price": "free"
+    },
+    {
+      "name": "Dereuromark Articles",
+      "url": "https://www.dereuromark.de/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on PHP development and CakePHP applications.",
+      "summary": "Dereuromark Articles collects articles on PHP development and CakePHP applications. Browse its archive for implementation notes on framework features, libraries and software maintenance.",
+      "price": "free"
+    },
+    {
+      "name": "ef4's Dev Blog",
+      "url": "https://eaf4.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on JavaScript packaging and front-end tooling.",
+      "summary": "ef4's Dev Blog collects articles on JavaScript packaging and front-end tooling. Browse its archive for written explorations of build behavior, modules and the tools that turn source code into applications.",
+      "price": "free"
+    },
+    {
+      "name": "Ilija Eftimov's Articles",
+      "url": "https://ieftimov.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on Go, testing and web application architecture.",
+      "summary": "Ilija Eftimov's Articles collects articles on Go, testing and web application architecture. Browse its archive for worked examples of keeping backend services modular, testable and maintainable.",
+      "price": "free"
+    },
+    {
+      "name": "Juan Treminio's Articles",
+      "url": "https://jtreminio.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on PHP application development and local environments.",
+      "summary": "Juan Treminio's Articles collects articles on PHP application development and local environments. Browse its archive for worked explanations of development setups, configuration and framework practices.",
+      "price": "free"
+    },
+    {
+      "name": "Ocramius's Blog",
+      "url": "https://ocramius.github.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on PHP and application architecture.",
+      "summary": "Ocramius's Blog collects articles on PHP and application architecture. Browse its archive for technical writing about object modeling, PHP tooling and how libraries fit larger systems.",
+      "price": "free"
+    },
+    {
+      "name": "Monica Dinculescu's Technical Writing",
+      "url": "https://meowni.ca/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on browser features, typography and creative computing.",
+      "summary": "Monica Dinculescu's Technical Writing collects articles on browser features, typography and creative computing. Browse its archive for experiments and explanations that connect web standards with interactive interfaces.",
+      "price": "free"
+    },
+    {
+      "name": "Akrabat by Rob Allen",
+      "url": "https://akrabat.com/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on web application engineering and PHP.",
+      "summary": "Akrabat by Rob Allen collects articles on web application engineering and PHP. Browse its archive for technical essays on request handling, application structure and programming tools.",
+      "price": "free"
+    },
+    {
+      "name": "Muffin Man's Articles",
+      "url": "https://muffinman.io/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on front-end development and browser graphics.",
+      "summary": "Muffin Man's Articles collects articles on front-end development and browser graphics. Browse its archive for practical experiments involving CSS, JavaScript and interactive visuals.",
+      "price": "free"
+    },
+    {
+      "name": "Tania Rascia's Articles",
+      "url": "https://tania.dev/",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "description": "Written articles on web application development.",
+      "summary": "Tania Rascia's Articles collects articles on web application development. Browse its archive for written walkthroughs about JavaScript, interface design and maintaining full-stack projects.",
+      "price": "free"
+    },
+    {
+      "name": "Holovaty.com – Technical Writing",
+      "url": "https://www.holovaty.com/writing/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Holovaty.com – Technical Writing for written articles on browser and front-end engineering and programming and the tools used to build software.",
+      "summary": "Holovaty.com – Technical Writing collects written work on browser and front-end engineering and programming and the tools used to build software. Recurring subjects include browser, accessibility. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Adam Keys is typing – Technical Writing",
+      "url": "https://therealadam.com/archive/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Adam Keys is typing – Technical Writing for written articles on programming and the tools used to build software and browser and front-end engineering.",
+      "summary": "Adam Keys is typing – Technical Writing collects written work on programming and the tools used to build software and browser and front-end engineering. Recurring subjects include programming, developer tools, rust. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "erock's blog",
+      "url": "https://bower.sh/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse erock's blog for written articles on browser and front-end engineering.",
+      "summary": "erock's blog collects written work on browser and front-end engineering. Recurring subjects include front end, browser. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "James Stanley – Technical Writing",
+      "url": "https://incoherency.co.uk/blog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse James Stanley – Technical Writing for written articles on browser and front-end engineering and Linux and operating-system engineering.",
+      "summary": "James Stanley – Technical Writing collects written work on browser and front-end engineering and Linux and operating-system engineering. The archive includes multiple articles on browser and front-end engineering, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Anže's Blog",
+      "url": "https://blog.pecar.me/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Anže's Blog for written articles on programming and the tools used to build software.",
+      "summary": "Anže's Blog collects written work on programming and the tools used to build software. Recurring subjects include python, testing, programming. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Weblog archive",
+      "url": "https://www.b-list.org/weblog/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Weblog archive for written articles on programming and the tools used to build software.",
+      "summary": "Weblog archive collects written work on programming and the tools used to build software. Recurring subjects include python, testing, programming. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "HeydonWorks: Latest Writing",
+      "url": "https://heydonworks.com/latest/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse HeydonWorks: Latest Writing for written articles on browser and front-end engineering.",
+      "summary": "HeydonWorks: Latest Writing collects written work on browser and front-end engineering. The archive includes multiple articles on browser and front-end engineering, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "JakeArchibald.com – Technical Writing",
+      "url": "https://jakearchibald.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse JakeArchibald.com – Technical Writing for written articles on browser and front-end engineering.",
+      "summary": "JakeArchibald.com – Technical Writing collects written work on browser and front-end engineering. The archive includes multiple articles on browser and front-end engineering, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Robin Rendle – Technical Writing",
+      "url": "https://robinrendle.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Robin Rendle – Technical Writing for written articles on browser and front-end engineering.",
+      "summary": "Robin Rendle – Technical Writing collects written work on browser and front-end engineering. Recurring subjects include accessibility, browser, front-end. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "mediocregopher's lil web corner – Technical Writing",
+      "url": "https://mediocregopher.com/posts/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse mediocregopher's lil web corner – Technical Writing for written articles on programming and the tools used to build software.",
+      "summary": "mediocregopher's lil web corner – Technical Writing collects written work on programming and the tools used to build software. Recurring subjects include rust, golang, programming. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Chan – Technical Writing",
+      "url": "https://alexwlchan.net/articles/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Alex Chan – Technical Writing for written articles on programming and the tools used to build software and browser and front-end engineering.",
+      "summary": "Alex Chan – Technical Writing collects written work on programming and the tools used to build software and browser and front-end engineering. Recurring subjects include python, rust, testing. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Gazagnaire – Technical Writing",
+      "url": "https://gazagnaire.org/blog.html",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Thomas Gazagnaire – Technical Writing for written articles on browser and front-end engineering and Linux and operating-system engineering.",
+      "summary": "Thomas Gazagnaire – Technical Writing collects written work on browser and front-end engineering and Linux and operating-system engineering. The archive includes multiple articles on browser and front-end engineering, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Josh Comeau joshwcomeau.com CSS, frontend, delightful visual explanations – Technical Writing",
+      "url": "https://www.joshwcomeau.com/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Browse Josh Comeau joshwcomeau.com CSS, frontend, delightful visual explanations – Technical Writing for written articles on browser and front-end engineering.",
+      "summary": "Josh Comeau joshwcomeau.com CSS, frontend, delightful visual explanations – Technical Writing collects written work on browser and front-end engineering. The archive includes multiple articles on browser and front-end engineering, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "price": "free"
+    },
+    {
+      "name": "Bramus Van Damme's blog",
+      "url": "https://www.bram.us/",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "description": "Written articles and engineering notes on browser and front-end engineering.",
+      "summary": "Bramus Van Damme's blog publishes written articles on browser and front-end engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "price": "free"
+    },
+    {
+      "name": "Adam Johnson – Django and Python Articles",
+      "url": "https://adamj.eu/tech/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on Django, databases and testing.",
+      "summary": "Use short examples to investigate a migration or simplify a test. Compare the behavior of the Python code with the SQL that Django issues.",
+      "price": "free"
+    },
+    {
+      "name": "Peter Bengtsson – Programming Blog",
+      "url": "https://www.peterbe.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study Python, web applications and performance measurement.",
+      "summary": "Read practical comparisons of ways to implement a web feature. Inspect the timing setup and dataset before applying a result to another application.",
+      "price": "free"
+    },
+    {
+      "name": "Dan Abramov – Overreacted",
+      "url": "https://overreacted.io/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about React, rendering and mental models for JavaScript.",
+      "summary": "Follow the examples of state and effects across successive renders. Predict which values an event handler will see before stepping through the explanation.",
+      "price": "free"
+    },
+    {
+      "name": "Robin Wieruch – Web Development Articles",
+      "url": "https://www.robinwieruch.de/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study React, JavaScript and full-stack web development.",
+      "summary": "Use the examples to trace a feature from a component to its server-side data source. Compare approaches to routing, fetching and updating state.",
+      "price": "free"
+    },
+    {
+      "name": "Kent C. Dodds – Programming Blog",
+      "url": "https://kentcdodds.com/blog",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on React testing, JavaScript and web applications.",
+      "summary": "Follow worked examples of testing through a user interface. Identify which assertions describe visible behavior and which depend on implementation details.",
+      "price": "free"
+    },
+    {
+      "name": "Dmitri Pavlutin – JavaScript Articles",
+      "url": "https://dmitripavlutin.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on JavaScript functions, objects and React hooks.",
+      "summary": "Run the small code examples and predict how scope or closure state affects the output. Use related articles to investigate surprising results.",
+      "price": "free"
+    },
+    {
+      "name": "Mathias Bynens – Technical Notes",
+      "url": "https://mathiasbynens.be/notes",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on JavaScript, Unicode and web standards.",
+      "summary": "Read about character encoding and escaping in web languages. Try the examples with characters outside the basic multilingual plane.",
+      "price": "free"
+    },
+    {
+      "name": "Eric Meyer – Thoughts From Eric",
+      "url": "https://meyerweb.com/eric/thoughts/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study CSS, web standards and browser rendering.",
+      "summary": "Follow a CSS problem from an unexpected layout to a reduced test case. Compare the observed browser behavior with the intent of the relevant rule.",
+      "price": "free"
+    },
+    {
+      "name": "Lea Verou – Web Platform Blog",
+      "url": "https://lea.verou.me/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on CSS, color and web API design.",
+      "summary": "Explore how proposed web features solve common authoring problems. Experiment with the examples to see how a color or layout changes with its inputs.",
+      "price": "free"
+    },
+    {
+      "name": "Jeffrey Zeldman – The Daily Report",
+      "url": "https://zeldman.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on web standards, accessibility and design practice.",
+      "summary": "Use the archive to follow the history of standards-based web design. Compare earlier constraints on authors with the features available in modern browsers.",
+      "price": "free"
+    },
+    {
+      "name": "Harry Roberts – CSS Wizardry",
+      "url": "https://csswizardry.com/archive/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study web performance and CSS architecture.",
+      "summary": "Follow investigations into slow page rendering. Connect the order in which a browser discovers resources to the changes suggested in the articles.",
+      "price": "free"
+    },
+    {
+      "name": "Una Kravets – Web Development Blog",
+      "url": "https://una.im/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on CSS features and responsive design.",
+      "summary": "Work through visual demonstrations of layout techniques. Change the size of a container and observe which styles respond to the new space.",
+      "price": "free"
+    },
+    {
+      "name": "Jeremy Keith – Adactio Journal",
+      "url": "https://adactio.com/journal/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on progressive enhancement and web standards.",
+      "summary": "Browse reflections on building sites that work across devices. Look at which parts of an interaction depend on scripting and which the browser provides.",
+      "price": "free"
+    },
+    {
+      "name": "Peter-Paul Koch – QuirksBlog",
+      "url": "https://www.quirksmode.org/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on browser compatibility and the mobile web.",
+      "summary": "This historical archive records tests of mobile browsers and viewport behavior. Use the dates and device details to interpret results in their original context.",
+      "price": "free"
+    },
+    {
+      "name": "Remy Sharp – Programming Blog",
+      "url": "https://remysharp.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study JavaScript, browser tools and retro computing.",
+      "summary": "Follow a debugging session from an unexpected result to a minimal reproduction. Compare how the author inspects a browser program and a small hardware project.",
+      "price": "free"
+    },
+    {
+      "name": "Mark Erikson – Development Blog",
+      "url": "https://blog.isquaredsoftware.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on Redux, React and state management.",
+      "summary": "Follow the evolution of Redux and its tooling through a maintainer’s explanations. Trace an update from an action to the components that render the result.",
+      "price": "free"
+    },
+    {
+      "name": "Jacob Paris – Web Articles",
+      "url": "https://www.jacobparis.com/content",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on React, TypeScript and server-rendered web applications.",
+      "summary": "Read worked examples of form handling and data loading. Identify where a feature relies on the browser and where the server owns the state.",
+      "price": "free"
+    },
+    {
+      "name": "João Antunes – Coding Militia",
+      "url": "https://blog.codingmilitia.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about ASP.NET Core and distributed application development.",
+      "summary": "Follow working examples of service communication and web infrastructure. Trace what happens to a request as it moves between application components.",
+      "price": "free"
+    },
+    {
+      "name": "Brendan Eich – Blog",
+      "url": "https://brendaneich.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about JavaScript evolution and browser development.",
+      "summary": "Read the language creator’s discussions of web programming and standardization. Follow how compatibility with existing sites influenced proposed JavaScript features.",
+      "price": "free"
+    },
+    {
+      "name": "David Heinemeier Hansson – Essays",
+      "url": "https://world.hey.com/dhh",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study Rails, open source software and operating web applications.",
+      "summary": "Browse DHH’s writing about making and running software alongside his personal essays. Look for how the scale and ownership of an application influence his engineering choices.",
+      "price": "free"
+    },
+    {
+      "name": "Douglas Crockford – JavaScript Essays",
+      "url": "https://www.crockford.com/javascript/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read essays on JavaScript objects, functions and language conventions.",
+      "summary": "Explore historical explanations of closures, inheritance and coding style. Compare the patterns used before modern JavaScript classes with current language features.",
+      "price": "free"
+    },
+    {
+      "name": "Don Norman – Design Essays",
+      "url": "https://jnd.org/category/essays/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Browse articles on human-centered design and interaction with technology.",
+      "summary": "Explore how people interpret controls and recover from mistakes. Use the examples to distinguish what an interface permits from what it communicates.",
+      "price": "free"
+    },
+    {
+      "name": "Tim Bray – ongoing",
+      "url": "https://www.tbray.org/ongoing/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about web architecture, structured data and software engineering.",
+      "summary": "Browse technical entries among Bray’s personal writing. Compare the practical constraints on data formats and network services with the standards they implement.",
+      "price": "free"
+    },
+    {
+      "name": "Feross Aboukhadijeh – Programming Articles",
+      "url": "https://feross.org/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about JavaScript, peer-to-peer systems and open source development.",
+      "summary": "Read project reports on WebTorrent and related software. Trace how a browser capability changes which peers can communicate with one another.",
+      "price": "free"
+    },
+    {
+      "name": "Raymond Camden – Developer Blog",
+      "url": "https://www.raymondcamden.com/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Explore articles about JavaScript, browser APIs and web applications.",
+      "summary": "Follow incremental web development examples. Reproduce the smallest working version of a feature before adding a data source or another browser API.",
+      "price": "free"
+    },
+    {
+      "name": "Matt Stauffer – Laravel Articles",
+      "url": "https://mattstauffer.com/blog/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Study PHP, Laravel and web application design.",
+      "summary": "Browse explanations of framework features and application structure. Trace how a request reaches the relevant code and how dependencies are provided.",
+      "price": "free"
+    },
+    {
+      "name": "Freek Van der Herten – Programming Blog",
+      "url": "https://freek.dev/",
+      "addedAt": "2026-12-11T21:17:04Z",
+      "description": "Read technical notes on PHP packages, Laravel and application maintenance.",
+      "summary": "Read package design notes and practical accounts of maintaining PHP applications. Compare the public API of a library with the problem that prompted it.",
+      "price": "free"
+    },
+    {
+      "name": "Samet Can Cıncık’s Blog",
+      "url": "https://sametcc.me/blog",
+      "addedAt": "2026-12-12T17:46:58Z",
+      "description": "Explore React and TypeScript architecture and how to evaluate AI model benchmarks.",
+      "summary": "Samet Can Cıncık’s English engineering posts compare a server-rendered Next.js inbox with a live Vite dashboard. Follow how each application loads data, handles forms and tests components. A separate essay examines how benchmark design shapes claims about new AI models.",
+      "price": "free"
+    },
+    {
+      "name": "Marko Denic",
+      "url": "https://markodenic.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Marko Denic on CSS and HTML.",
+      "summary": "Read “CSS :nth-child(), :first-child and :last-child Explained” alongside “HTML Style Tag and Inline CSS: How and When to Use Them”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Paul Kinlan – Modern Web Development",
+      "url": "https://paul.kinlan.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and web development through “Where my head is at with LLMs and the web” and related posts.",
+      "summary": "Start with “Where my head is at with LLMs and the web” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “<generate-html> Web Component”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "johnnyreilly",
+      "url": "https://johnnyreilly.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read johnnyreilly on TypeScript, Operating System and GitHub.",
+      "summary": "Read “TypeScript 7.1 and the ts-loader v10 beta” alongside “Cross Operating System Test Probes with GitHub Actions”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Zachary Proser",
+      "url": "https://zackproser.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Zachary Proser on Browser and Developers.",
+      "summary": "Start with “Inside Fragbreak, a Multiplayer Shooter You Can Play in a Browser” and trace how an implementation choice affects a web application. For web developers, the next reading is “Best Voice-to-Text for Developers in 2026: My Tested Recommendations”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Matt Hobbs",
+      "url": "https://nooshu.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Matt Hobbs on CSS and Frontend.",
+      "summary": "For web developers, the archive pairs “8-Bit Nostalgia Meets Modern CSS: My ZX Spectrum Blog Theme” with “Building Services to GDS Standards Without a Frontend Framework”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Joshua Rogers' Scribbles",
+      "url": "https://joshua.hu",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Joshua Rogers' Scribbles on code and Docker.",
+      "summary": "Start with “Quick UX note: Firefox’s QR code dialog should close when you click outside it” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Why ASan crashes one run in four in Docker on Ubuntu”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Vue.js & Nuxt.js Freelancer",
+      "url": "https://mokkapps.de",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Vue.js & Nuxt.js Freelancer on AI and Website.",
+      "summary": "Start with “How to Add an AI Chatbot to Your Nuxt Website with Aiduko” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Why I Built Aiduko, an AI Chatbot for Your Content, and How It Works”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "kashifaziz.me",
+      "url": "https://kashifaziz.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read kashifaziz.me on Astro, Editor and Codex.",
+      "summary": "For web developers, the archive pairs “goastro: A Visual Editor for Astro Markdown and MDX” with “Building Sumito: How I Built a Strategy Board Game with Codex and Claude”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "alexop.dev",
+      "url": "https://alexop.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read alexop.dev on Vue, Developers and GraphQL.",
+      "summary": "Read “Effect UI for Vue Developers: Your First Component” alongside “GraphQL Mock Factories in Vue 3: A Style Guide for Type-Safe Tests”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Tommaso Amici",
+      "url": "https://tommasoamici.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Tommaso Amici on prompts and React.",
+      "summary": "Start with “A collection of prompts to improve your codebase” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Demistifying list virtualization in React”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Yasoob Khalid",
+      "url": "https://yasoob.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development in “Dark Mode for Websites - Privacy Policy” and related posts.",
+      "summary": "Read “Dark Mode for Websites - Privacy Policy” alongside “Dark Mode for Websites - Support Page”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "RichSnapp.com",
+      "url": "https://www.richsnapp.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read RichSnapp.com on agentic, AI and website.",
+      "summary": "Start with “Managing agentic workflows with state machines: jr2” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Can AI autonomously redesign my entire website?”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Julik Tarkhanov",
+      "url": "https://blog.julik.nl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Julik Tarkhanov on Ruby and Rails.",
+      "summary": "Start with “Living in the Weimar era of Ruby” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Making Rails Global IDs safer”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "James Brooks",
+      "url": "https://james.brooks.page",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read James Brooks on AI and API.",
+      "summary": "Read “Introducing CloudPost: privacy-first iCloud Mail for AI assistants” alongside “Laravel Artisan Cheatsheet API”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Frank Wiles",
+      "url": "https://frankwiles.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Frank Wiles on LLM, Open Source and Docker.",
+      "summary": "Read “Open Source Maintainership in an LLM world” alongside “Docker Compose reads .env files by default”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Phil Nash",
+      "url": "https://philna.sh/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Phil Nash on Astro and JavaScript.",
+      "summary": "For web developers, the archive pairs “Build a contact form with Astro and Resend” with “How wrong can a JavaScript Date calculation go?”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Zell Liew",
+      "url": "https://zellwk.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Zell Liew on Function and AI.",
+      "summary": "Start with “The omitEmpty Function” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “I've Built an AI Clone That Works!”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "shaneosullivan.wordpress.com",
+      "url": "https://shaneosullivan.wordpress.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read shaneosullivan.wordpress.com on Windows and Memory.",
+      "summary": "Start with “Clean your Mac & Windows/Linux PC with Disk Space” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Undah (Memory) Pressha… do do do do do do do”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Blog of Marian Posaceanu",
+      "url": "https://marianposaceanu.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Blog of Marian Posaceanu on LLMs and programmer.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Ouroboros: how LLMs keep eating themselves” with “The analogue programmer in the land of LLMs”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "David Dodda",
+      "url": "https://blog.daviddodda.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read David Dodda on Websites, Claude and Code.",
+      "summary": "Start with “Why Don’t Websites Put All Their Images Into One Giant JPEG? (Nerd-Sniped by My Brain)” and trace how an implementation choice affects a web application. For web developers, the next reading is “Using Claude Code as Your Lab Partner: A Framework for Running Experiments”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Tejas' Blog",
+      "url": "https://tejasbubane.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development through “Distributive Conditional Types in TypeScript” and related posts.",
+      "summary": "For web developers, the archive pairs “Distributive Conditional Types in TypeScript” with “Upcoming changes in Rails rate limiter”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Tomer Aberbach",
+      "url": "https://tomeraberba.ch",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Tomer Aberbach on HTTP, Rust and Server.",
+      "summary": "Read “Your Interface Has Two Channels” alongside “What I Worked On at Stainless”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "En kodare",
+      "url": "https://kodare.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read En kodare on Django, AI and APIs.",
+      "summary": "For web developers, the archive pairs “Smoother translations in Django” with “AI and readable APIs”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Ronalds Vilciņš",
+      "url": "https://ronaldsvilcins.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ronalds Vilciņš on CSS, query and container.",
+      "summary": "Read “CSS linear() for a Small Bounce Animation” alongside “Size text with container query units”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Cassidy Williams",
+      "url": "https://cassidoo.co/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Cassidy Williams on CSS and website.",
+      "summary": "For web developers, the archive pairs “Relative Units in CSS: cqi and rch” with “I love fonts (and updated my website)”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Henrique Dias",
+      "url": "https://hacdias.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Henrique Dias on Code, Caching and TypeScript.",
+      "summary": "Start with “The Trouble With QR Code Sign-Ins” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Caching CRLs in TypeScript”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Functional Front-End & Feelings",
+      "url": "https://toast.al",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Functional Front-End & Feelings on llms, package and software.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Things I Find Dumb About llms.txt: & General Gripes about the situation” with “Nix on Sailfish X (Sailfish OS for Sony Xperia): Drowning in software from Nixpkgs, the largest software package set”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "0110.be",
+      "url": "https://0110.be",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read 0110.be on wasm and website.",
+      "summary": "Start with “ffmpeg.audio.wasm — an updated audio focused FFmpeg build for the web” and trace how an implementation choice affects a web application. For web developers, the next reading is “A new website for the IPEM sound archive, built on Pihka”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Ondřej Konečný",
+      "url": "https://www.ondrejkonecny.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ondřej Konečný on CSS, React and Rendering.",
+      "summary": "Start with “Writing CSS: How we got to where we are today” and trace how an implementation choice affects a web application. For web developers, the next reading is “Rendering content in React”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Igor Varyvoda's Website",
+      "url": "https://www.varyvoda.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Igor Varyvoda's Website on AI and React.",
+      "summary": "Start with “I deleted 163,900 lines of AI tests. Here is the QA loop that replaced them.” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Our React grid dropped from 155ms to 1.6ms. Then it edited the wrong row.”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Bob Matyas",
+      "url": "https://bobmatyas.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Bob Matyas on Plugin and MCP.",
+      "summary": "Read “Closing the Pretty RSS Feeds WordPress Plugin” alongside “Working with MCP and Claude to Automate Tedious WordPress Tasks”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Greg's Half Ideas",
+      "url": "https://gregraiz.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Greg's Half Ideas on Performance, Web and Terminal.",
+      "summary": "Start with “Performance is a Feature” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “KittyBrowser: A Real Web Browser Inside Your Terminal”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Steve Dylan",
+      "url": "https://stevedylan.dev/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Steve Dylan on Server, API and iOS.",
+      "summary": "For developers operating services, the archive pairs “A Simple File Server” with “API Calls in iOS Shortcuts”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Adam Young's Web Log",
+      "url": "https://adam.younglogic.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Adam Young's Web Log on Codex and Python.",
+      "summary": "Start with “A fortnight with Codex” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Teaching Python using a Caesar Cipher”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Evan Hahn (dot com)",
+      "url": "https://evanhahn.com/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Evan Hahn (dot com) on JavaScript, Java and Static site.",
+      "summary": "Read “Java and JavaScript are similar, actually” alongside “Static site generators are weird”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Neil's blog",
+      "url": "https://neilzone.co.uk",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development and programming through “Custom CSS to tune the Mastodon v5 UI to my liking” and related posts.",
+      "summary": "For web developers, the archive pairs “Custom CSS to tune the Mastodon v5 UI to my liking” with “A review of the BigMe B6, an Android colour eInk tablet”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "niqwithq",
+      "url": "https://niqwithq.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read niqwithq on Software and Web.",
+      "summary": "Read “Software Discrimination” alongside “Don't kill my Web”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Marius – Technical Blog",
+      "url": "https://xn--gckvb8fzb.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development and systems programming through “How I Publish This Website” and related posts.",
+      "summary": "Read “How I Publish This Website” alongside “sysdeck: Raycast for Linux & BSD”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Meadowhawk Blog",
+      "url": "https://blog.meadowhawk.xyz",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development through “How to set up OpenHeart on your blog. (AKA: REST How-to)” and related posts.",
+      "summary": "Start with “How to set up OpenHeart on your blog. (AKA: REST How-to)” and trace how an implementation choice affects a web application. For web developers, the next reading is “OpenHeart API Addition”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Matt Fantinel",
+      "url": "https://fantinel.dev/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Matt Fantinel on CSS and macOS.",
+      "summary": "Read “Cool Link: The CSS lh unit” alongside “4 Years Later, Stage Manager on macOS is still just a single checkbox away from being great”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Writing Slowly",
+      "url": "https://writingslowly.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Writing Slowly on Web and data structure.",
+      "summary": "For web developers, the archive pairs “A Web Built for Reading” with “The swamp and the swamp monster: On seeing like a data structure”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "b3n.org",
+      "url": "https://b3n.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read b3n.org on Astro and Claude.",
+      "summary": "For web developers, the archive pairs “From WordPress to Astro” with “Automating Quicken with Claude AI”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Herr Herrmann",
+      "url": "https://herrherrmann.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Herr Herrmann on AI and software.",
+      "summary": "Read “Thoughts on AI (pt. 2)” alongside “Thoughts on AI for software development (pt. 1)”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Christian Oliff",
+      "url": "https://christianoliff.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Christian Oliff on VS Code and Code.",
+      "summary": "For developers refining their workflow, the archive pairs “DESIGN.md VS Code Extension” with “Image Info VS Code Extension”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "P.T.C.",
+      "url": "https://peateasea.de",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read P.T.C. on Django and Python.",
+      "summary": "For web developers, the archive pairs “Three-ish ways to add placeholders to Django form fields” with “Computational physics with Python: tool setup”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Benbow",
+      "url": "https://abmurrow.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Andrew Benbow on API and Open Source.",
+      "summary": "Start with “Creating a New API Documentation Website for Drupal” and trace how an implementation choice affects a web application. For web developers, the next reading is “Drupal As A Service: A Year In Open Source”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Joost de Valk",
+      "url": "https://joost.blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Joost de Valk on Astro and server.",
+      "summary": "Read “A contact form for your Astro site, without an email provider” alongside “A 503 page while your server reboots”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "harrisonbroadbent.com",
+      "url": "https://harrisonbroadbent.com/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read harrisonbroadbent.com on Benchmarking and Tailwind.",
+      "summary": "For developers working on shared codebases, the archive pairs “Benchmarking ImageOptim settings (for optimal image optimizations)” with “New Tailwind v4.2 colors now in Tailcolors”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "orivega.io",
+      "url": "https://orivega.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read orivega.io on HTML and kernel.",
+      "summary": "Start with “I Minified My Site's HTML, Then Laid It Out as a Donut” and trace how an implementation choice affects a web application. For web developers, the next reading is “stargate-kernel: One Command to Build My Laptop's Kernel”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Will Keleher",
+      "url": "https://will-keleher.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Will Keleher on REST and Test.",
+      "summary": "For web developers, the archive pairs “What goes into a legible REST 4xx response?” with “That Test isn't Flaky. It's Broken.”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jeff Huleatt",
+      "url": "https://jhuleatt.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Jeff Huleatt on React and Cloud.",
+      "summary": "Read “Avoid a flash of unauthenticated UI with Firebase Auth and React Router” alongside “Google Cloud's new spend caps work with Firebase”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Django Andy",
+      "url": "https://djangoandy.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Django Andy on AI and Coding.",
+      "summary": "Start with “From Typing to Deciding: How AI Changed the Day Job” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “My Current AI Coding Setup”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Kilian Valkhof",
+      "url": "https://kilianvalkhof.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Kilian Valkhof on HTML and CSS.",
+      "summary": "Read “State of HTML results” alongside “I’d like to have a universal pseudo selector in CSS”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "LornaJane's Website",
+      "url": "https://lornajane.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read LornaJane's Website on Agents, API and Static Site.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Describe Your API For Agents” with “From Wordpress to Static Site Generator”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "mgmarlow.com",
+      "url": "https://mgmarlow.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read mgmarlow.com on Cryptography and Web.",
+      "summary": "Read “Unpacking Atproto Cryptography” alongside “Web Key Directory with Sequoia”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Aaron Gustafson – My Notebook",
+      "url": "https://www.aaron-gustafson.com/notebook/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Aaron Gustafson – My Notebook on accessibility and Prompt.",
+      "summary": "For developers working on shared codebases, the archive pairs “✍🏻 Build faster without leaving accessibility behind” with “✍🏻 Prompt and Circumstance”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Everything Flows",
+      "url": "https://lukerodgers.ca",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Everything Flows on website and programming.",
+      "summary": "For web developers, the archive pairs “Setting up a static website with TierHive” with “On the expressive power of programming languages”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Write Software, Well",
+      "url": "https://writesoftwarewell.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Write Software, Well on Claude, Code and Rails.",
+      "summary": "For developers evaluating AI tools, the archive pairs “How Claude Uses Tools to Get Data and Run Code in Your App” with “How to Safely Drop Columns in Rails”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Chad Mazzola",
+      "url": "https://www.chad.is/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Chad Mazzola on Web, Type and code.",
+      "summary": "For web developers, the archive pairs “A bigger, better Beautiful Web Type” with “Beautiful code does not make a beautiful product”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Keith J. Grant",
+      "url": "https://keithjgrant.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Keith J. Grant on CSS and AI.",
+      "summary": "Start with “Do We Need a Modern, Lightweight CSS Toolset?” and trace how an implementation choice affects a web application. For web developers, the next reading is “An AI Skeptic Uses AI for a Week”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Johnny Metz",
+      "url": "https://johnnymetz.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Johnny Metz on Caching and Django.",
+      "summary": "For developers working with persistent data, the archive pairs “Caching at Scale in Django: Lessons from Production” with “Stop Django Bulk Operations From Silently Skipping Signals”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "andri.dk",
+      "url": "https://andri.dk",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read andri.dk on Agents, Software and engineering.",
+      "summary": "Start with “Software Engineering with Coding Agents” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Over-engineering our vacation in 2026”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "The Roohr Way",
+      "url": "https://blog.eamonnmr.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development in “September/October ’26 Web links” and related posts.",
+      "summary": "For web developers, the archive pairs “September/October ’26 Web links” with “July/August ’26 Web Links”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Kitty Giraudel",
+      "url": "https://kittygiraudel.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Kitty Giraudel on CSS and React.",
+      "summary": "Start with “Playing with CSS Layers” and trace how an implementation choice affects a web application. For web developers, the next reading is “Typed Polymorphic React Component”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Cardwell",
+      "url": "https://www.grepular.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Mike Cardwell on API and  Net.",
+      "summary": "For web developers, the archive pairs “Caging the PowerDNS API” with “GKG Net Bad Domain Registrar”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "splitbrain.org",
+      "url": "https://www.splitbrain.org/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read splitbrain.org on PHP and Terminal.",
+      "summary": "Read “TIL: PHP IIS 8kb Request Limit?” alongside “My new favorite Terminal”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "code and society",
+      "url": "https://www.codedge.de",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read code and society on JavaScript and static site.",
+      "summary": "For web developers, the archive pairs “No JavaScript needed” with “Deploy your static site with curl”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Dries Buytaert",
+      "url": "https://dri.es/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Dries Buytaert on Website and test.",
+      "summary": "For web developers, the archive pairs “Website migration costs are going to zero” with “The 60-second procurement test”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Nolan Lawson – Read the Tea Leaves",
+      "url": "https://nolanlawson.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and software engineering through “The AI cost of JavaScript frameworks” and related posts.",
+      "summary": "Read “The AI cost of JavaScript frameworks” alongside “Why don’t more developers “use the platform”?”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Vale.Rocks",
+      "url": "https://vale.rocks/posts",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development in “Quirks and Vintage Uses of CSS Table Display” and related posts.",
+      "summary": "Start with “Quirks and Vintage Uses of CSS Table Display” and trace how an implementation choice affects a web application. For web developers, the next reading is “CSS Curiosities of the Past”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Avraam Mavridis",
+      "url": "https://www.avraam.dev/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Avraam Mavridis on JavaScript and Reinforcement Learning.",
+      "summary": "Read “When Berlin ran on Pizza, Club-Mate, and JavaScript” alongside “Finding a book through Reinforcement Learning”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Benjamin Smallwood",
+      "url": "https://benjaminsmallwood.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Benjamin Smallwood on AI and Website.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Purposefully Limiting AI Use” with “Creating and Hosting a Static Website on CloudFlare for Free”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Vinit Kumar",
+      "url": "https://vinitkumar.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Vinit Kumar on django, Rust and Open Source.",
+      "summary": "For web developers, the archive pairs “My Week in Open Source: Python 3.15, Faster Django CMS, and a Stable Rust Release” with “Hunting Down Quadratic Loops in django CMS”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Reinout van Rees' personal website",
+      "url": "https://reinout.vanrees.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore developer tools and programming through “Pycon NL keynote: sustaining open source for the future - Georgi Ker” and related posts.",
+      "summary": "Read “Pycon NL keynote: sustaining open source for the future - Georgi Ker” alongside “Pycon NL: building resumable Python pipelines - Yuvraj Singh Pathania”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "JohnFraney.ca",
+      "url": "https://johnfraney.ca/blog/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read JohnFraney.ca on Vue and test.",
+      "summary": "For web developers, the archive pairs “How to use Vue DevTools with Void” with “How to test a Vue composable with TypeScript”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "The Homepage of Dave Rupert",
+      "url": "https://daverupert.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read The Homepage of Dave Rupert on HTML, Recursion and browser.",
+      "summary": "Start with “Recursion is DEAD and HTML killed it” and trace how an implementation choice affects a web application. For web developers, the next reading is “The duality of language models in the browser”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Brandon's Website",
+      "url": "https://www.brandons.me/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Brandon's Website on Agents, infrastructure and code.",
+      "summary": "For developers evaluating AI tools, the archive pairs “You have to be able to reason about the verification” with “Thoughts on Testing”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Maurycy's blog",
+      "url": "https://maurycyz.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development and infrastructure through “The indicators of a quality website (somewhat silly)” and related posts.",
+      "summary": "For web developers, the archive pairs “The indicators of a quality website (somewhat silly)” with “A rant about phishing: It's not the user's fault (and not DNS either)”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Hotel Existence",
+      "url": "https://www.hotelexistence.ca/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Hotel Existence on Rails, GO and Agent.",
+      "summary": "Start with “Rails to Ales - Visiting Greater Toronto Area Breweries by GO Transit” and trace how an implementation choice affects a web application. For web developers, the next reading is “Creating a game with the OpenCode Coding Agent”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Lloyd Atkinson",
+      "url": "https://www.lloydatkinson.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Lloyd Atkinson on Website, Memory and AWS.",
+      "summary": "For web developers, the archive pairs “Building a Toolbox for My Website” with “Reducing .NET AWS Lambda Cold Starts by Adding Memory”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Alex's Notebook",
+      "url": "https://blog.alexseifert.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Alex's Notebook on Website and Gemini.",
+      "summary": "Start with “Replacing My Portfolio Website” and trace how an implementation choice affects a web application. For web developers, the next reading is “Gemini’s Technology Recommendations for a Publishing Platform”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jason Eckert's Website and Blog",
+      "url": "https://jasoneckert.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore developer tools through “The Terminal Before the Terminal” and related posts.",
+      "summary": "For developers refining their workflow, the archive pairs “The Terminal Before the Terminal” with “Open Source Gatherings Still Rock in 2026”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "dav.one",
+      "url": "https://dav.one",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read dav.one on Prompts and Tailwind.",
+      "summary": "Read “Generate Music with YuE2: A Simple Guide to Style and Lyrics Prompts” alongside “Tailwind Finds a Home: Inside the Shopify Acquisition”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Pete Warden's blog",
+      "url": "https://petewarden.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and web development through “Why the software industry needs a lot of regulation” and related posts.",
+      "summary": "Read “Why the software industry needs a lot of regulation” alongside “Why I ported Moonshine to Javascript”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Discard Pile",
+      "url": "https://discardpile.pika.page",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Discard Pile on Website and Claude.",
+      "summary": "Read “I Have A Website Now” alongside “The Endless Temptation of Claude”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Technical inconsistencies blog",
+      "url": "https://blog.lanzani.nl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development and AI systems through “Real HTTPS Certificates for Local Docker Services with Caddy and Let's Encrypt” and related posts.",
+      "summary": "For web developers, the archive pairs “Real HTTPS Certificates for Local Docker Services with Caddy and Let's Encrypt” with “Copilot Messes Up Big Time”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Bifulco",
+      "url": "https://mikebifulco.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Mike Bifulco on LLM, prompt and cache.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Your LLM doesn't know what day it is: date handling for AI tool calls” with “Why your prompt cache hit rate is zero: the silent invalidators”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Blog . Ahmad Alfy",
+      "url": "https://alfy.blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Blog . Ahmad Alfy on browser and Testing.",
+      "summary": "Read “I wanted the browser to just ship jQuery. Cross-Origin Storage came for rescue” alongside “Testing Google’s “modern-web-guidance” skill against a real React app”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Edwin Martins weblog",
+      "url": "https://bitstorm.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore data storage and software engineering through “Don't use a dark-light toggle at all” and related posts.",
+      "summary": "Read “Don't use a dark-light toggle at all” alongside “Vibe coding with Firebase Studio”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Max Dietrich",
+      "url": "https://mxd.codes",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Max Dietrich on Homelab, PostgreSQL and Next.js.",
+      "summary": "Start with “An E-Ink Homelab Dashboard on a Jailbroken Kindle” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Self-hosted Analytics with Next.js and PostgreSQL”. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Bradley Taunt",
+      "url": "https://btxx.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Bradley Taunt on Web, Self-Hosted and Website.",
+      "summary": "Start with “Setup a Simple, Self-Hosted Web Server with OpenBSD” and trace how an implementation choice affects a web application. For web developers, the next reading is “Serving a Website on a Raspberry Pi Zero Running Entirely in RAM”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Doce Fernandes",
+      "url": "https://doce.sh",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Doce Fernandes on websites, GPU and editor.",
+      "summary": "Read “I love websites with sidebars!” alongside “Introducing Sprinkles: GPU particle system & editor for Bevy”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Maciej Litwiniuk",
+      "url": "https://maciej.litwiniuk.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Maciej Litwiniuk on AI, Rails and Security.",
+      "summary": "Start with “Overmaxxing the AI” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “I Got Paranoid About Security, So I Vibe-Coded a Rails Engine (Use at Your Own Risk)”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Hook’s Humble Homepage",
+      "url": "https://matija.suklje.name",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development in “Solving copyright & licensing information in client-side JavaScript, CSS and similar – agreeing on a useful solution” and related posts.",
+      "summary": "Read “Solving copyright & licensing information in client-side JavaScript, CSS and similar – agreeing on a useful solution” alongside “Persistent copyright & licensing information in client-side JavaScript, CSS and similar – feedback and second proposal”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Bryan Hogan",
+      "url": "https://bryanhogan.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Bryan Hogan on AI, Coding and Astro.",
+      "summary": "Start with “How to Use AI Coding Tools Well” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Setting up Sveltia CMS for an Astro Markdown Blog”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "glorifiedgluer",
+      "url": "https://gluer.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read glorifiedgluer on Node.js and website.",
+      "summary": "Read “Cloning private Forgejo repositories in Actions without Node.js” alongside “Rethinking Perplex Systems website”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Nick Hayden",
+      "url": "https://nickhayden.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Nick Hayden on React and Software.",
+      "summary": "Start with “I Made Good Money Off Engineers Who Refused to Learn React” and trace how an implementation choice affects a web application. For web developers, the next reading is “Writing Tickets for Software Engineers”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Nicky Reinert",
+      "url": "https://nickyreinert.de/en/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Nicky Reinert on Browser and Claude.",
+      "summary": "Start with “9 – Simple, Secure Browser-Based Text Sharing” and trace how an implementation choice affects a web application. For web developers, the next reading is “LEAKED: Anthropic's Secret Claude Strategy”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "CSSence.com «The Essence of CSS»",
+      "url": "https://cssence.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read CSSence.com «The Essence of CSS» on Frontend and HTML.",
+      "summary": "For web developers, the archive pairs “Frontend Graz meetup #10” with “HTML boilerplate”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Sylhare’s blog",
+      "url": "https://sylhare.github.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and web development through “Make Claude smarter and more efficient” and related posts.",
+      "summary": "For developers evaluating AI tools, the archive pairs “Make Claude smarter and more efficient” with “State management with React Context Provider”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "wojtek.im",
+      "url": "https://wojtek.im/journal",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read wojtek.im on query, CSS and Postgres.",
+      "summary": "For developers working with persistent data, the archive pairs “How to target Safari with a CSS @supports media query” with “You need PgBouncer when deploying Postgres on Railway”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "blog.welcomehome.city",
+      "url": "https://blog.welcomehome.city",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read blog.welcomehome.city on CSS and neovim.",
+      "summary": "Read “The three lines of CSS that saved me 40kb and might do the same for you” alongside “I don’t mean to brag, but I use neovim on Arch”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Christopher Bennell",
+      "url": "https://cbennell.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Christopher Bennell on Script and CSS.",
+      "summary": "Start with “A Tangled.org Deploy Script for Cloudflare” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “I Tried Three CSS Frameworks So You Don't Have To”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jessica Dussault",
+      "url": "https://jessicadussault.com/posts/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development in “Summer CSS Clouds” and related posts.",
+      "summary": "Start with “Summer CSS Clouds” and trace how an implementation choice affects a web application. For web developers, the next reading is “Mini CSS part 2”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Kelly Sutton",
+      "url": "https://kellysutton.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Kelly Sutton on React and AI.",
+      "summary": "For web developers, the archive pairs “Moving on from React, 2 Years Later” with “AI Retrospective, Predictions”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Vlad's Website",
+      "url": "https://vlad.website",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore developer tools in “Open Source Burnout Claims Another Project” and related posts.",
+      "summary": "Start with “Open Source Burnout Claims Another Project” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “npmx: A Lesson in Open Source's Collaboration Feedback Loops”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "flow2",
+      "url": "https://flowtwo.io",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read flow2 on PHP and Software.",
+      "summary": "For programmers familiar with basic syntax, the archive pairs “PHP's Oddities” with “Fundamentals of Software Architecture”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Morgan",
+      "url": "https://chrismorgan.info",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Chris Morgan on CSS and query.",
+      "summary": "For web developers, the archive pairs “A few ways of specifying <br class=w><b>per-theme colours</b><br class=w> in only CSS” with “I’ve banned query strings”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Baker’s son turned web developer",
+      "url": "https://medienbaecker.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Baker’s son turned web developer on AI, accessibility and browser.",
+      "summary": "For developers evaluating AI tools, the archive pairs “AI replacing accessibility” with “Trusting the browser”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Hunter II",
+      "url": "https://thomashunter.name",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Thomas Hunter II on JavaScript, Runtime and Server.",
+      "summary": "Read “Server-Side JavaScript Arc Part 2: Oden, a Server-First JavaScript Runtime” alongside “Server-Side JavaScript Arc Part 1: A Retrospective on the Golden Age of Node.js”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Nick Babcock",
+      "url": "https://nickb.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Nick Babcock on React and Wasm.",
+      "summary": "Read “When React strict mode meets a one-way door” alongside “Wasm is not an implementation detail”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "dammIT",
+      "url": "https://dammit.nl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read dammIT on code and websites.",
+      "summary": "Start with “If you thought the speed of writing code was your problem - you have bigger problems” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Broken websites in Apache2 (on Debian)”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "jakelazaroff.com",
+      "url": "https://jakelazaroff.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read jakelazaroff.com on Software and Web.",
+      "summary": "For developers working on shared codebases, the archive pairs “Building More Resilient Local-First Software with atproto” with “Isomorphic Web Components”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Silvestar Bistrović",
+      "url": "https://www.silvestar.codes/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Silvestar Bistrović on Web and CSS.",
+      "summary": "For web developers, the archive pairs “Web dev is making me hear voices and see things” with “Weird issues with CSS calculations in Safari 26.2”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Hello my name is Niels Leenheer",
+      "url": "https://nielsleenheer.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Hello my name is Niels Leenheer on CSS, Agent and macOS.",
+      "summary": "Start with “CSS is DOOMed” and trace how an implementation choice affects a web application. For web developers, the next reading is “The User-Agent string of Safari on iOS 26 and macOS 26”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Tim Severien",
+      "url": "https://tsev.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Tim Severien on coding and JavaScript.",
+      "summary": "For developers working on shared codebases, the archive pairs “Techniques for sampling colour in creative coding” with “Safe environment variables in JavaScript”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Brain Dump",
+      "url": "https://geoff.tuxpup.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development in “Using marimo with Django” and related posts.",
+      "summary": "Read “Using marimo with Django” alongside “A New Management Command for Running Django + npm dev scripts”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Lagging Indicators",
+      "url": "https://laggingindicators.blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Lagging Indicators on VUE and Performance.",
+      "summary": "Read “I spent $16 opting out of Pearson VUE's facial comparison policy” alongside “Visualizing SNAP Performance Indicators”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Wordius",
+      "url": "https://www.wordius.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore developer tools in “European and open source office suites” and related posts.",
+      "summary": "Start with “European and open source office suites” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “European and open source email services”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "iamsteve",
+      "url": "https://iamsteve.me",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read iamsteve on LLM, queries and CSS.",
+      "summary": "Read “Have LLM’s finally cracked smart quotes?” alongside “Bento grid layout with CSS grid and container queries”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "dfoley.ie",
+      "url": "https://www.dfoley.ie/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read dfoley.ie on https, developer and container.",
+      "summary": "Start with “Disabling private chat in Odoo 18+” and trace how an implementation choice affects a web application. For web developers, the next reading is “libvirt network forwarding inconsistencies”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "osc.garden",
+      "url": "https://osc.garden",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development in “Developing a Web App to Generate Private yet Shareable Diffs” and related posts.",
+      "summary": "Read “Developing a Web App to Generate Private yet Shareable Diffs” alongside “Creating Like Buttons for the Small Web”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "bstjohn.net",
+      "url": "https://www.bstjohn.net/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read bstjohn.net on Astro, AWS and HTTPS.",
+      "summary": "Start with “How This Blog Works: Astro, AWS, and Bluesky Comments” and trace how an implementation choice affects a web application. For web developers, the next reading is “Automated Wildcard HTTPS Behind NAT with Let's Encrypt”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "markround.com",
+      "url": "https://www.markround.com/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read markround.com on Rails and TLS.",
+      "summary": "Read “Returning To Rails in 2026” alongside “Stop Breaking TLS”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Lennart Jörgens",
+      "url": "https://www.lekoarts.de/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Lennart Jörgens on Tailwind and Nginx.",
+      "summary": "Read “Tailwind Typography in vanilla-extract” alongside “Using Nginx Proxy Manager on Unraid”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Salma makes stuff on The Internet.",
+      "url": "https://whitep4nth3r.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore developer tools and web development through “How to make your first contribution to an open source project” and related posts.",
+      "summary": "For developers refining their workflow, the archive pairs “How to make your first contribution to an open source project” with “I built a website for drummers”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "dimden's hotel",
+      "url": "https://dimden.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read dimden's hotel on code, HTML and Optimizing.",
+      "summary": "Read “WebTiles: It's fine to accept user-supplied code, actually” alongside “Optimizing rendering of 100,000+ HTML nodes”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Danny van Kooten",
+      "url": "https://www.dannyvankooten.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Danny van Kooten on server, Linux and PHP.",
+      "summary": "For developers operating services, the archive pairs “Using phpactor as a language server for WordPress development” with “Using Composer with a specific PHP version on Alpine Linux”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Jeff Triplett's Micro.blog",
+      "url": "https://micro.webology.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development and developer tools through “How I Use django-simple-nav for Dashboards, Command Palettes, and More” and related posts.",
+      "summary": "Read “How I Use django-simple-nav for Dashboards, Command Palettes, and More” alongside “Jordan Baird's Ice beta fixed my macOS Tahoe menu bar issues”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Andrea Bergia's Website",
+      "url": "https://andreabergia.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Andrea Bergia's Website on ai, Python and code.",
+      "summary": "Start with “PyChat.ai: A live Python REPL with an agentic LLM that edits and evaluates code” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Website Redesign!”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "boat.horse",
+      "url": "https://boat.horse",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read boat.horse on Web and Hardware.",
+      "summary": "For web developers, the archive pairs “Séance for the Human Web” with “Hardware”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "George Rodier",
+      "url": "https://georgerodier.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read George Rodier on Website and Software.",
+      "summary": "Read “Website Refresh 2026” alongside “It's Not Enough To Build Great Software that Solves Problems”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Alex.Party",
+      "url": "https://alex.party",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Alex.Party on CSS, Functions and Query.",
+      "summary": "Read “Fresh Hot CSS: Trig Functions” alongside “Recent Container Query Use: Content next to navigation”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Aaron's blog",
+      "url": "https://aaron.axvigs.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore AI systems and infrastructure through “LLM-assisted websites may be the next Microsoft Access” and related posts.",
+      "summary": "Start with “LLM-assisted websites may be the next Microsoft Access” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Benchmarking this Drupal server”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Keith Cirkel",
+      "url": "https://www.keithcirkel.co.uk/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Keith Cirkel on Css and browser.",
+      "summary": "Read “Bad At Css” alongside “100 browser patches in 18 months”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Snake’s Hands",
+      "url": "https://snakeshands.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Snake’s Hands on AI and Astro.",
+      "summary": "Start with “AI Curb Cuts” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Asides in Astro Markdown”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "lowmess",
+      "url": "https://lowmess.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read lowmess on Astro and API.",
+      "summary": "Read “Generating Open Graph Images With Astro & Satori” alongside “Request Timeouts With the Fetch API”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Articles & Experiments by Roman Komarov",
+      "url": "https://kizu.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development through “Solving Shrinkwrap: <span class=\"wrp\">New Experimental Technique</span>” and related posts.",
+      "summary": "For web developers, the archive pairs “Solving Shrinkwrap: <span class=\"wrp\">New Experimental Technique</span>” with “Passing Data into SVG: Linked Parameters Workaround”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Slatians hideout on the Web",
+      "url": "https://slatecave.net",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Slatians hideout on the Web on SQLite and Web.",
+      "summary": "For developers working with persistent data, the archive pairs “The SQLite strict Guide” with “Modern Web Search: Not Just an Index”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Luciano Battagliero",
+      "url": "https://battaglr.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Luciano Battagliero on Tailwind and TypeScript.",
+      "summary": "Start with “Dynamic Styling in Tailwind” and trace how an implementation choice affects a web application. For web developers, the next reading is “Optional vs. Required Properties in TypeScript”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Kirill So",
+      "url": "https://www.kirillso.com/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Kirill So on Astro, OpenAI and Svelte.",
+      "summary": "For web developers, the archive pairs “Migrating Astro site from Vercel to Cloudflare Pages” with “Chat component with Svelte, Supabase & OpenAI”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Hari's Weblog",
+      "url": "https://haripm.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore web development and infrastructure through “Nixmas Pt. 2 - The Wild, Wild Web” and related posts.",
+      "summary": "Start with “Nixmas Pt. 2 - The Wild, Wild Web” and trace how an implementation choice affects a web application. For web developers, the next reading is “Nixmas Pt. 3 - Friendship ended with Docker...”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Ahmad Rosid",
+      "url": "https://ahmadrosid.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ahmad Rosid on CLI and AI.",
+      "summary": "Read “Building a CLI Music Player Because YouTube is Too Distracting” alongside “My Conversation with AI to Get Clarity in My Life”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Ishan Das Sharma",
+      "url": "https://ishan.page",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Ishan Das Sharma on browser, AWS and Type.",
+      "summary": "Read “How to Generate Presigned URLs for R2 When Using Cloudflare Workers (And Make Sure They Actually Work)” alongside “How to Handle \"Bracket\" Array Query Parameters (key[]=val) in FastAPI”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Abid Omar",
+      "url": "https://omarabid.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Abid Omar on LLMs, Tailwind and Claude.",
+      "summary": "Read “LLMs have burned Billions but couldn't build another Tailwind” alongside “Why Claude Code feels like magic?”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "adamhl.dev",
+      "url": "https://adamhl.dev/blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read adamhl.dev on websites and package.",
+      "summary": "Start with “Please stop building scroll-driven websites” and trace how an implementation choice affects a web application. For web developers, the next reading is “Which npm package has the largest version number?”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Kerrick’s Blog",
+      "url": "https://kerrick.blog",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Explore software engineering and web development through “2025 in Books: Software, Business, and Magic” and related posts.",
+      "summary": "Read “2025 in Books: Software, Business, and Magic” alongside “Re: Affordances and Lean CSS”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Blocking Queue",
+      "url": "https://blog.blockingqueue.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Read Blocking Queue on JavaScript, Java and ChatGPT.",
+      "summary": "Start with “Language Switcher Cheatsheet: Java, JavaScript, Python, Go” and trace how an implementation choice affects a web application. For web developers, the next reading is “From Backend to Frontend: My Journey Building a Web App with Svelte and ChatGPT”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Christopher Chedeau – Vjeux",
+      "url": "https://blog.vjeux.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read about a large TypeScript to Rust port and a search across Minecraft seeds.",
+      "summary": "Follow the account of using Claude Code to port a large TypeScript codebase to Rust. Then look at the search for a mushroom island and compare what counts as a correct result in a software migration and a large computational search.",
+      "price": "free"
+    },
+    {
+      "name": "Ben Houston's Website",
+      "url": "https://ben3d.ca/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and hardware and graphics through “How I Doubled three-mesh-bvh Performance” and other articles.",
+      "summary": "For developers working on shared codebases, “How I Doubled three-mesh-bvh Performance” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “How Unity's Surface Cache GI Works” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "kinow",
+      "url": "https://kinoshita.eti.br/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “The HPC Online Master's of USC and UDC Spanish Universities” and other articles.",
+      "summary": "Read “The HPC Online Master's of USC and UDC Spanish Universities” alongside “Loading JavaScript in Jenkins Active Choices parameters”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "kirupa.com",
+      "url": "https://www.kirupa.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “Ben Marte on Flash, Local AI, and the Software Factory” and other articles.",
+      "summary": "Read “Ben Marte on Flash, Local AI, and the Software Factory” alongside “AEO: Showing Up in AI Answers”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Adventures in Nodeland",
+      "url": "https://adventures.nodeland.dev/archive",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and hardware and graphics through “Why I cannot fully migrate to post-quantum cryptography yet” and other articles.",
+      "summary": "For developers working on shared codebases, “Why I cannot fully migrate to post-quantum cryptography yet” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “How Booking.com cut Node.js costs by 38% with Watt” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Alvaro Montoro's website",
+      "url": "https://alvaromontoro.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “System Colors in CSS” and other articles.",
+      "summary": "Read “System Colors in CSS” alongside “My Commit Your Code'26 Experience”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "TheCodeBarbarian.com",
+      "url": "https://thecodebarbarian.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “Getting Started with x402 Payments in Node.js” and other articles.",
+      "summary": "In “Getting Started with x402 Payments in Node.js”, web developers can look for the assumptions behind the author’s conclusions. Read “Faster SSE Responses with Async Generators and Promise.race()” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jono Alderson",
+      "url": "https://www.jonoalderson.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “The house that JavaScript built” and other articles.",
+      "summary": "Start with “The house that JavaScript built” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Why should you win? A framework for modern SEO”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "incolumitas.com",
+      "url": "https://incolumitas.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Read personal accounts of web development and AI systems on incolumitas.com.",
+      "summary": "Start with “The Machine Behind the Browser: New Chrome Automation Signals and Timing Side Channels on botstop.io” and trace how an implementation choice affects a web application. For web developers, the archive also includes “The Rise of AI and Its Implications for Entrepreneurs”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Creative Juiz",
+      "url": "https://www.creativejuiz.fr/blog/en",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “Why Accessibility Has Never Been More Profitable” and other articles.",
+      "summary": "Start with “Why Accessibility Has Never Been More Profitable” and trace how an implementation choice affects a web application. For web developers, the archive also includes “AI saves us time. Who pockets the difference?”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Scott Helme",
+      "url": "https://scotthelme.co.uk/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “We Know 15,579 Websites Are Infected. How Do We Tell Them?” and other articles.",
+      "summary": "Read “We Know 15,579 Websites Are Infected. How Do We Tell Them?” alongside “Passkeys Are Not a Trap”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jacob 'kurtextrem' Groß",
+      "url": "https://kurtextrem.de/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “How software engineering is changing at Framer” and other articles.",
+      "summary": "Start with “How software engineering is changing at Framer” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Great React UX: Replay input after hydration”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Dilshan R Jayakody’s Web Log",
+      "url": "https://jayakody2000lk.blogspot.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and AI systems through “Flash C - Compiler” and other articles.",
+      "summary": "Read “Flash C - Compiler” alongside “Building a Dual V100 AI Workstation for Local LLMs”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Karri Saarinen",
+      "url": "https://karrisaarinen.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “This website is written and built with Linear” and other articles.",
+      "summary": "Start with “This website is written and built with Linear” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Someone behind the software”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "{bjørn:johansen}",
+      "url": "https://bjornjohansen.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “Running Claude Code unattended” and other articles.",
+      "summary": "In “Running Claude Code unattended”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Five models pass the easy code reviews. Then the diffs get hard” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "tomekdev",
+      "url": "https://tomekdev.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Chasing 100 Lighthouse scores on my Astro blog” and other articles.",
+      "summary": "Start with “Chasing 100 Lighthouse scores on my Astro blog” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Blog migration from Gatsby to Astro for a cup of coffee”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Nitay Neeman's Blog",
+      "url": "https://nitayneeman.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “Claude Connectors vs MCP vs Skills vs Plugins - What Goes Where” and other articles.",
+      "summary": "In “Claude Connectors vs MCP vs Skills vs Plugins - What Goes Where”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “How to Sync a Design System with Claude Design” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "benbrougher.tech",
+      "url": "https://benbrougher.tech",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “Here's to the Old Times” and other articles.",
+      "summary": "In “Here's to the Old Times”, web developers can look for the assumptions behind the author’s conclusions. Read “We Programmers - A Retrospective” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "blog.luap.info",
+      "url": "https://blog.luap.info/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Who is going to teach junior developers ?” and other articles.",
+      "summary": "Start with “Who is going to teach junior developers ?” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Wrap a website with a Webextension”. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Bromley",
+      "url": "https://www.michaelbromley.co.uk/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “The Problem With Your AI Tests” and other articles.",
+      "summary": "Read “The Problem With Your AI Tests” alongside “AI Made Me Write This”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Hussein Al Hammad",
+      "url": "https://hussein-alhammad.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore hardware and graphics and web development through “Breaking changes in email clients rendering” and other articles.",
+      "summary": "Read “Breaking changes in email clients rendering” alongside “Expired email click tracking? There is a more resilient solution”. A useful exercise for developers exploring hardware or graphics is to relate an implementation decision to the limits of a device. Which constraints come from the device and which come from the software?",
+      "price": "free"
+    },
+    {
+      "name": "madelinecaples.hashnode.dev",
+      "url": "https://madelinecaples.hashnode.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “Vue Hydration Mismatches” and other articles.",
+      "summary": "In “Vue Hydration Mismatches”, web developers can look for the assumptions behind the author’s conclusions. Read “Learning at Ruby Conf: A Workflow For AI Assisted Study” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Words",
+      "url": "https://crisal.io/words/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Thoughts on code reviews” and other articles.",
+      "summary": "In “Thoughts on code reviews”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Developing Firefox on Windows on MSYS2 with zsh and the Windows Terminal” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Josh Adams",
+      "url": "https://racecondition.software/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “The Aside That Built a Test Suite” and other articles.",
+      "summary": "For developers working on shared codebases, “The Aside That Built a Test Suite” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Borrowing Taste from the Web” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "joel.net",
+      "url": "https://joel.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Building a native app install experience with a Progressive Web App (PWA)” and other articles.",
+      "summary": "For web developers, “Building a native app install experience with a Progressive Web App (PWA)” is a starting point to trace how an implementation choice affects a web application. Follow it with “JavaScript and Type Narrowing Magic” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "tim.sh",
+      "url": "https://timsh.org/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and infrastructure through “Would you like a drainer served at the very top of DuckDuckGo?” and other articles.",
+      "summary": "Start with “Would you like a drainer served at the very top of DuckDuckGo?” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Switching to Claude Code + VSCode inside Docker”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Matthias Klumpp",
+      "url": "https://blog.tenstral.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Introducing pkgcli: A nicer command-line interface for PackageKit” and other articles.",
+      "summary": "Read “Introducing pkgcli: A nicer command-line interface for PackageKit” alongside “Changes on freedesktop.org!”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Dhananjay Kumar",
+      "url": "https://debugmode.net",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Resources from my talks in Angular Conferences 2026” and other articles.",
+      "summary": "Start with “Resources from my talks in Angular Conferences 2026” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Contravariance on TypeScript Function Parameters”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Joyee Cheung's Blog",
+      "url": "https://joyeecheung.github.io/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “How Node.js and V8 keep each other working - workflows, challenges and tips” and other articles.",
+      "summary": "In “How Node.js and V8 keep each other working - workflows, challenges and tips”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Tinkering with Node.js Core on ARM64 Windows” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ishan Khanna",
+      "url": "https://blog.droidchef.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and hardware and graphics through “Generate editorial React presentations with one Claude Code prompt” and other articles.",
+      "summary": "Start with “Generate editorial React presentations with one Claude Code prompt” and trace how an implementation choice affects a web application. For web developers, the archive also includes “I Built My Own WisprFlow — Fully Local, Under $50, and It Types Into Any Computer”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "vittorio romeo's website",
+      "url": "https://vittorioromeo.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming through “stackless coroutines for gamedev in ~200 lines of C++” and other articles.",
+      "summary": "Read “stackless coroutines for gamedev in ~200 lines of C++” alongside “cost of enum-to-string: C++26 reflection vs the old ways”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Code of Honor",
+      "url": "https://www.codeofhonor.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and developer tools through “Migrating away from WordPress” and other articles.",
+      "summary": "Read “Migrating away from WordPress” alongside “Mike McQuaid on SandVault and git worktrees”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Weston Ruter",
+      "url": "https://weston.ruter.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Adding an MCP Server to the WordPress Core Development Environment” and other articles.",
+      "summary": "Read “Adding an MCP Server to the WordPress Core Development Environment” alongside “Post Date Block: Published & Modified”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "James Harding",
+      "url": "https://jameshard.ing/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and infrastructure through “Astro, Cloudflare Pages, and Non-Trailing Slash Canonical URLs” and other articles.",
+      "summary": "In “Astro, Cloudflare Pages, and Non-Trailing Slash Canonical URLs”, web developers can look for the assumptions behind the author’s conclusions. Read “All About Containers - The Physical Edition” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "The Cat Fox Life",
+      "url": "https://catfox.life/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “HTTP 303: See Other Blog” and other articles.",
+      "summary": "For web developers, “HTTP 303: See Other Blog” is a starting point to trace how an implementation choice affects a web application. Follow it with “An RSpec matcher for validating Rails <meta/> tags” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Francis",
+      "url": "https://tola.me.uk/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Putting the Web back in the Web of Things” and other articles.",
+      "summary": "In “Putting the Web back in the Web of Things”, web developers can look for the assumptions behind the author’s conclusions. Read “How I think Web Apps Should be Installed” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "roguelazer's website",
+      "url": "https://www.roguelazer.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and software engineering through “trying out aerospace, a macos window manager” and other articles.",
+      "summary": "In “trying out aerospace, a macos window manager”, systems programmers can look for the assumptions behind the author’s conclusions. Read “what makes programming great?” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Grant Isom",
+      "url": "https://grantisom.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and data storage through “HealthQL Now Supports React Native” and other articles.",
+      "summary": "In “HealthQL Now Supports React Native”, web developers can look for the assumptions behind the author’s conclusions. Read “HealthQL: SQL for Apple HealthKit” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Rob Mensching",
+      "url": "https://robmensching.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Open Source Maintenance Fee v1.1” and other articles.",
+      "summary": "Read “Open Source Maintenance Fee v1.1” alongside “How can Tailwind CSS be so popular yet still struggle with sustainability?”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ondrej Sevcik",
+      "url": "https://ondrejsevcik.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “The CRIT Framework: How to Make AI Interview You” and other articles.",
+      "summary": "For developers evaluating AI tools, “The CRIT Framework: How to Make AI Interview You” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Patterns for Organizing State in React Applications” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "felix-arntz.me",
+      "url": "https://felix-arntz.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “A New Chapter: Joining Vercel” and other articles.",
+      "summary": "Start with “A New Chapter: Joining Vercel” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Introducing AI Code Agents: A TypeScript SDK to Solve Vendor Lock-in for Coding Agents”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Trae Blain",
+      "url": "https://traeblain.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore developer tools through “What am I doing?” and other articles.",
+      "summary": "Read “What am I doing?” alongside “Static Site CMS”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Effective TypeScript",
+      "url": "https://effectivetypescript.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “A Small Year for tsc, a Giant Year for TypeScript” and other articles.",
+      "summary": "In “A Small Year for tsc, a Giant Year for TypeScript”, web developers can look for the assumptions behind the author’s conclusions. Read “What TypeScript & Elixir Can Learn from each Other (Advent of Code 2024)” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "amosbbatto.wordpress.com",
+      "url": "https://amosbbatto.wordpress.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and systems programming through “Why the tech industry addresses post-quantum cryptography faster than other problems” and other articles.",
+      "summary": "Read “Why the tech industry addresses post-quantum cryptography faster than other problems” alongside “The advantages of mobile Linux over AOSP”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Ingo Juergensmann",
+      "url": "https://blog.windfluechter.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and systems programming through “Last Post in Wordpress” and other articles.",
+      "summary": "For web developers, “Last Post in Wordpress” is a starting point to trace how an implementation choice affects a web application. Follow it with “Debian GR on Responsible Use of Generative AI” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Terence Eden",
+      "url": "https://shkspr.mobi/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “uvx livereload is the easiest server for testing static HTML pages” and other articles.",
+      "summary": "Read “uvx livereload is the easiest server for testing static HTML pages” alongside “Gadget Review: Smart Clock Pro Ultra - Mini WiFi Display ★★★★⯪”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Elia Scotto",
+      "url": "https://scotto.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “Web content and intellectual property” and other articles.",
+      "summary": "Read “Web content and intellectual property” alongside “A Road to Lisp: Reading and Evaluating Lisp”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "9lessons Programming Blog",
+      "url": "https://www.9lessons.info/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and infrastructure through “OpenCode Tutorial: Build an Angular Mini Project with a Free AI Model” and other articles.",
+      "summary": "In “OpenCode Tutorial: Build an Angular Mini Project with a Free AI Model”, web developers can look for the assumptions behind the author’s conclusions. Read “Deploy a PHP Application on AWS Lambda Function Serverless” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "louisgray.com",
+      "url": "https://blog.louisgray.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Web 2.0 Services Lookback Exposes Risk of Brittle Foundation” and other articles.",
+      "summary": "Start with “Web 2.0 Services Lookback Exposes Risk of Brittle Foundation” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Seven Stubborn Web 2.0 Survivors Still Doing One Job”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Max Frequency",
+      "url": "https://maxfrequency.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and developer tools through “Spider-Man: Beyond the Spider-Verse Trailer Hits the Web” and other articles.",
+      "summary": "Start with “Spider-Man: Beyond the Spider-Verse Trailer Hits the Web” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Dylan Bates Releases a Template Saver Plugin for Final Cut Pro and Changes My Life”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Alexander Lehner",
+      "url": "https://www.oidaisdes.org",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “Roll the Dice with CSS random()” and other articles.",
+      "summary": "For web developers, “Roll the Dice with CSS random()” is a starting point to trace how an implementation choice affects a web application. Follow it with “Coding Agents: Are They Making Me Dumber?” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Gonçalo Valério",
+      "url": "https://blog.ovalerio.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “my!bangs, custom bangs in any browser with any search engine” and other articles.",
+      "summary": "Start with “my!bangs, custom bangs in any browser with any search engine” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Interesting and worrisome views of the European public digital infrastructure”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Nerd (Vasilis)",
+      "url": "https://vasilis.nl/nerd/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Taming unwanted firefox messages” and other articles.",
+      "summary": "In “Taming unwanted firefox messages”, web developers can look for the assumptions behind the author’s conclusions. Read “I like The Web They Want” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "rostrum.blog",
+      "url": "https://www.rostrum.blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and developer tools through “MySpace taught me HTML” and other articles.",
+      "summary": "Read “MySpace taught me HTML” alongside “A tiny CLI weather {Rapp}ort”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Unplanned Obsolescence",
+      "url": "https://unplannedobsolescence.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Notes on Setting Up OpenBSD Web Hosting” and other articles.",
+      "summary": "In “Notes on Setting Up OpenBSD Web Hosting”, web developers can look for the assumptions behind the author’s conclusions. Read “Getting off the Modernization Treadmill” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Expanded Universe",
+      "url": "https://betaveros.bearblog.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “JavaScript: is the user on an Apple device?” and other articles.",
+      "summary": "Start with “JavaScript: is the user on an Apple device?” and trace how an implementation choice affects a web application. For web developers, the archive also includes “scattered notes from setting up a macbook and updating my website”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "mariospr.org",
+      "url": "https://mariospr.org",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Igalia and WebKit: status update and plans (2026)” and other articles.",
+      "summary": "Start with “Igalia and WebKit: status update and plans (2026)” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Letting an AI agent migrate this blog from WordPress to Hugo”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Joe Dolson Web Accessibility",
+      "url": "https://www.joedolson.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “My Calendar 3.8.14: Security Release” and other articles.",
+      "summary": "For developers working on shared codebases, “My Calendar 3.8.14: Security Release” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “My Calendar 3.8.8: Critical Security Release” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "Omar Alshaker",
+      "url": "https://blog.omaralshaker.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “Building Resilient (Signup) Flows” and other articles.",
+      "summary": "Start with “Building Resilient (Signup) Flows” and trace how an implementation choice affects a web application. For web developers, the archive also includes “I’m not an Insect, I’m Not a Software Developer”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "JP's Website",
+      "url": "https://thejpster.org.uk/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and hardware and graphics through “30 years of Windows NT 4” and other articles.",
+      "summary": "For systems programmers, “30 years of Windows NT 4” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Why are my two Cortex-A9 cores cache coherent?” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "José Pablo Ramírez Vargas",
+      "url": "https://webjose.hashnode.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Turning the Page: Replacing single-spa with CollageJS” and other articles.",
+      "summary": "In “Turning the Page: Replacing single-spa with CollageJS”, web developers can look for the assumptions behind the author’s conclusions. Read “Svelte Reactivity: Let's Talk About $Effects” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "NRK's Website",
+      "url": "https://nrk.neocities.org/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and software engineering through “Rootless Xorg without (e)logind” and other articles.",
+      "summary": "Start with “Rootless Xorg without (e)logind” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Immediate Mode Option Parser: Small, Simple, Elegant”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Tiffany B. Brown",
+      "url": "https://tiffanybbrown.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Migrating GoFugYourself.com from WordPress to Ghost” and other articles.",
+      "summary": "Read “Migrating GoFugYourself.com from WordPress to Ghost” alongside “Why is my WordPress dashboard so slow?”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Sasha Firsov",
+      "url": "https://blog.firsov.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “XHR by CEM, The data request API made right” and other articles.",
+      "summary": "In “XHR by CEM, The data request API made right”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “UI TDD with StoryBook” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "anderegg.ca",
+      "url": "https://anderegg.ca/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and web development through “Safari’s .webloc files in macOS 27.2” and other articles.",
+      "summary": "In “Safari’s .webloc files in macOS 27.2”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Just put some HTML on the web” next. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Simon Hearne",
+      "url": "https://simonhearne.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and software engineering through “Adding site search to static sites using Zilliz Cloud” and other articles.",
+      "summary": "In “Adding site search to static sites using Zilliz Cloud”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Haystack Europe 2026: the bleeding edge of retrieval engineering” next. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Tame the Bots Blog Posts",
+      "url": "https://tamethebots.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and hardware and graphics through “Gemini and AI Mode Fetch with Google and Google-Lens User-Agents” and other articles.",
+      "summary": "Start with “Gemini and AI Mode Fetch with Google and Google-Lens User-Agents” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Google doesn't cut off rendering after 5 seconds, but I understand why you might think it does”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "David Cordero",
+      "url": "https://dcordero.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Beneath React Native on Vega” and other articles.",
+      "summary": "Start with “Beneath React Native on Vega” and trace how an implementation choice affects a web application. For web developers, the archive also includes “A Pragmatic Guide to Migrating from Native to React Native (or choosing not to)”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Unnamed Website",
+      "url": "https://unnamed.website/posts/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “What's the Cosine of an LLM?” and other articles.",
+      "summary": "Start with “What's the Cosine of an LLM?” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “KDE and Lean Integration”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Lynagh's website",
+      "url": "https://kevinlynagh.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and hardware and graphics through “LLM programming and theory building” and other articles.",
+      "summary": "Read “LLM programming and theory building” alongside “Multitouch UI, remote microcontroller flashing, LLM task workflow”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Pragmatic Pineapple",
+      "url": "https://pragmaticpineapple.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “How to Block Bots from Visiting Your Website” and other articles.",
+      "summary": "For web developers, “How to Block Bots from Visiting Your Website” is a starting point to trace how an implementation choice affects a web application. Follow it with “One Rules Folder for All Your Coding Agents” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "ABGEO's Personal website",
+      "url": "https://www.abgeo.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and programming through “Georgia MCP” and other articles.",
+      "summary": "Read “Georgia MCP” alongside “php2shell, Two Critical PHP Bugs Leaked Before the Patch”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Ken Hawkins",
+      "url": "https://www.allaboutken.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and systems programming through “Rehabilitating Johnny Castaway for the browser” and other articles.",
+      "summary": "Start with “Rehabilitating Johnny Castaway for the browser” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Mac OS 9 is having a renaissance”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "craigabbott.co.uk",
+      "url": "https://www.craigabbott.co.uk/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “Automated screen reader testing with Claude Code, VoiceOver and Gherkin” and other articles.",
+      "summary": "Read “Automated screen reader testing with Claude Code, VoiceOver and Gherkin” alongside “The Dunning-Kruger effect in accessibility”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Cory Rylan",
+      "url": "https://coryrylan.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “Enforcing Design System Rules in AI-Generated UI” and other articles.",
+      "summary": "Start with “Enforcing Design System Rules in AI-Generated UI” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Your Context Files Are a Code Smell”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "WaspDev Blog",
+      "url": "https://waspdev.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and systems programming through “AI isn't just a tool and it might be dangerous” and other articles.",
+      "summary": "In “AI isn't just a tool and it might be dangerous”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “I'll probably never use Windows” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Maybe-Ray",
+      "url": "https://mayberay.bearblog.dev/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and web development through “I Was A Meat Proxy For A Day” and other articles.",
+      "summary": "Read “I Was A Meat Proxy For A Day” alongside “I Dislike TypeScript Because I've Never Maintained JavaScript Before”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "pat-s.me",
+      "url": "https://pat-s.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and systems programming through “roost: Forge-agnostic self-hosted preview environments for pull requests” and other articles.",
+      "summary": "For web developers, “roost: Forge-agnostic self-hosted preview environments for pull requests” is a starting point to trace how an implementation choice affects a web application. Follow it with “Codeberg is (most likely) not under attack” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Simone Bellavia's Web Page",
+      "url": "https://sibellavia.lol/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “The Renaissance of Gaming” and other articles.",
+      "summary": "For web developers, “The Renaissance of Gaming” is a starting point to trace how an implementation choice affects a web application. Follow it with “GPT-5-Codex and Codex improvements” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jan's Development Microblog",
+      "url": "https://microblog.jvdezign.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and developer tools through “CSS-Tricks is dead again. Where to find CSS resources now” and other articles.",
+      "summary": "For web developers, “CSS-Tricks is dead again. Where to find CSS resources now” is a starting point to trace how an implementation choice affects a web application. Follow it with “Save 30 minutes a day with VS Code Action Buttons” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Falkus.co",
+      "url": "https://falkus.co/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “The Uncanny AI Valley of Text” and other articles.",
+      "summary": "Start with “The Uncanny AI Valley of Text” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “BPM List: A Drummer’s Set List Website”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Right Bad Code",
+      "url": "https://rightbadcode.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “CSS Media Features and Privacy: A Word of Caution” and other articles.",
+      "summary": "Start with “CSS Media Features and Privacy: A Word of Caution” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Mapping the Revised 508/255 ICT Accessibility Standards to the WCAG 2.2”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "gbl08ma.com on gbl08ma's personal website",
+      "url": "https://gbl08ma.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and software engineering through “Steam Frame, a Linux machine, doesn't support Linux?” and other articles.",
+      "summary": "Start with “Steam Frame, a Linux machine, doesn't support Linux?” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “On illegal software”. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Joshua Tzucker's Site",
+      "url": "https://joshuatz.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “Depth-Viewport: A Headset-Free 2D to 3D Web App Demo” and other articles.",
+      "summary": "Read “Depth-Viewport: A Headset-Free 2D to 3D Web App Demo” alongside “A Surprising Python Gotcha - Clashing Package Names”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Duncan Davidson",
+      "url": "https://duncandavidson.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Coding agents love decision records” and other articles.",
+      "summary": "Read “Coding agents love decision records” alongside “What is a personal website in the age of AI?”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "jfmengels' blog",
+      "url": "https://jfmengels.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and systems programming through “Problem with concurrent linter fixes” and other articles.",
+      "summary": "Read “Problem with concurrent linter fixes” alongside “Removing unused parameters, and then some”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Mahoney",
+      "url": "https://kevinmahoney.co.uk/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “AI Review Loops Don’t Always Stabilise” and other articles.",
+      "summary": "Read “AI Review Loops Don’t Always Stabilise” alongside “Focustro: Development Notes for a Replicating React Application”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Adam Varn",
+      "url": "https://blog.varn.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “Stop vibe coding your website!” and other articles.",
+      "summary": "For web developers, “Stop vibe coding your website!” is a starting point to trace how an implementation choice affects a web application. Follow it with “Another AI rant” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Peter Mbanugo",
+      "url": "https://pmbanugo.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore systems programming and web development through “A Crash Course on Concurrency: Build a Tiny Scheduler from Scratch” and other articles.",
+      "summary": "For systems programmers, “A Crash Course on Concurrency: Build a Tiny Scheduler from Scratch” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Building an HTTP Server on a Thread-per-Core Framework, without Async/Await” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "arfy's cozy place :3",
+      "url": "https://mystie.dev/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “Website updates: August 2026” and other articles.",
+      "summary": "In “Website updates: August 2026”, web developers can look for the assumptions behind the author’s conclusions. Read “Making toasts with the Popover API” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Dave Henry Blog",
+      "url": "https://davehenry.blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and systems programming through “2026 Blaugust 02 - Fixing problems with my HTML” and other articles.",
+      "summary": "Read “2026 Blaugust 02 - Fixing problems with my HTML” alongside “Back-ups in Linux”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "ByteofDev",
+      "url": "https://byteofdev.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore data storage through “Turning Claude into Postgres so I can raise a Series A” and other articles.",
+      "summary": "Start with “Turning Claude into Postgres so I can raise a Series A” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the archive also includes “Making Postgres 42,000x slower because I am unemployed”. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Enger",
+      "url": "https://michaelenger.com/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and web development through “Encoding an Object as a String in Swift” and other articles.",
+      "summary": "Start with “Encoding an Object as a String in Swift” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Making a Single-Binary Website Using Rust”. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Alexander Sandberg",
+      "url": "https://alexandersandberg.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “Leaving the Swift Website Workgroup” and other articles.",
+      "summary": "Start with “Leaving the Swift Website Workgroup” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Composer is joining SoFi”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Brian Douglas",
+      "url": "https://briandouglas.ie/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “MariaDB Typescript enum fix” and other articles.",
+      "summary": "For web developers, “MariaDB Typescript enum fix” is a starting point to trace how an implementation choice affects a web application. Follow it with “Tailwind and slop apps” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Notes from notnotp.com",
+      "url": "https://notnotp.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering through “End-to-end encrypted secret sharing with the Web Crypto API” and other articles.",
+      "summary": "In “End-to-end encrypted secret sharing with the Web Crypto API”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Will expensive RAM change how we code?” next. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "OlegWock blog",
+      "url": "https://sinja.io/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore software engineering and web development through “Guide to data tools landscape for developers” and other articles.",
+      "summary": "For developers working on shared codebases, “Guide to data tools landscape for developers” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Practicing design and website rehaul” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
+      "price": "free"
+    },
+    {
+      "name": "@vtbag",
+      "url": "https://vtbag.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “View Transition JavaScript API” and other articles.",
+      "summary": "In “View Transition JavaScript API”, web developers can look for the assumptions behind the author’s conclusions. Read “The View Transition API” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Diomidis D. Spinellis Web Log",
+      "url": "https://www.spinellis.gr/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems through “Why agentic AI needs better experts” and other articles.",
+      "summary": "Start with “Why agentic AI needs better experts” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Documenting AI-generated code commits”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "David Leadbeater",
+      "url": "https://dgl.cx",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore infrastructure and web development through “SSH port knocking with OpenBSD 7.9” and other articles.",
+      "summary": "In “SSH port knocking with OpenBSD 7.9”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Switchable dark mode with 5 lines of JavaScript” next. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Liza Shulyayeva",
+      "url": "https://liza.io",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “Exploring color matching in JavaScript [2013 post brought back from the dead]” and other articles.",
+      "summary": "In “Exploring color matching in JavaScript [2013 post brought back from the dead]”, web developers can look for the assumptions behind the author’s conclusions. Read “AI, Structural Change, and the Future of Work (seminar notes)” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "JonLuca's Blog",
+      "url": "https://jonlu.ca/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “Snowmen, Recruiters, and Terry Pratchett: The Web's HTTP Header Junk Drawer” and other articles.",
+      "summary": "In “Snowmen, Recruiters, and Terry Pratchett: The Web's HTTP Header Junk Drawer”, web developers can look for the assumptions behind the author’s conclusions. Read “Smoothing the jagged frontier” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jerry Jones",
+      "url": "https://jerryjones.dev",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “Improving Procedural AI Reliability” and other articles.",
+      "summary": "Start with “Improving Procedural AI Reliability” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “The Future of AI UX Is Not Just Chat: Building a WordPress-based personal grocery shopping assistant”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Almost looks like work",
+      "url": "https://jasmcole.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and programming through “Almost looks like a... real website?” and other articles.",
+      "summary": "Start with “Almost looks like a... real website?” and trace how an implementation choice affects a web application. For web developers, the archive also includes “A decade of WiFi”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Websanova",
+      "url": "https://www.websanova.com/articles",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “A Few Months With Claude Code” and other articles.",
+      "summary": "Start with “A Few Months With Claude Code” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Introducing the Websanova Starters”. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Olson",
+      "url": "https://mwolson.org/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Fixing typescript-ts-mode in Emacs 30.2” and other articles.",
+      "summary": "Start with “Fixing typescript-ts-mode in Emacs 30.2” and trace how an implementation choice affects a web application. For web developers, the archive also includes “eglot-python-preset and eglot-typescript-preset: Now on MELPA”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Stefan Judis",
+      "url": "https://www.stefanjudis.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “The scope of type guards and assertion functions (#tilPost)” and other articles.",
+      "summary": "Read “The scope of type guards and assertion functions (#tilPost)” alongside “Knowember 2026 (#blogPost)”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Taggart Tech",
+      "url": "https://taggart-tech.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and software engineering through “I used AI. It worked. I hated it” and other articles.",
+      "summary": "Read “I used AI. It worked. I hated it” alongside “Introducing Ringspace: A Proposal for the Human Web”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Joshua Barretto's Blog",
+      "url": "https://blog.jsbarretto.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and developer tools through “Adding 'human.json' support to this blog” and other articles.",
+      "summary": "In “Adding 'human.json' support to this blog”, web developers can look for the assumptions behind the author’s conclusions. Read “Writing my own text editor, and daily-driving it” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "smoores.dev",
+      "url": "https://smoores.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development through “Making React ProseMirror really, really fast” and other articles.",
+      "summary": "Start with “Making React ProseMirror really, really fast” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Using React Transitions for low priority text editor updates”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jerred's Blog",
+      "url": "https://sjer.red/blog/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and developer tools through “Things I've done with AI” and other articles.",
+      "summary": "Read “Things I've done with AI” alongside “I can't scale my CI”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Conley's Web Presence",
+      "url": "https://kevintechnology.com",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore hardware and graphics and AI systems through “Nissan's Response (?) to my LEAF® Home Screen Widget” and other articles.",
+      "summary": "For developers exploring hardware or graphics, “Nissan's Response (?) to my LEAF® Home Screen Widget” is a starting point to relate an implementation decision to the limits of a device. Follow it with “Using Machine Learning to Recommend Heroes for Dota 2 Matches” and compare the two accounts. Which constraints come from the device and which come from the software?",
+      "price": "free"
+    },
+    {
+      "name": "Mitchell A. Gordon",
+      "url": "https://mitchgordon.me/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and software engineering through “A Taxonomy of Agent Architectures: ReAct to Recursive Language Models” and other articles.",
+      "summary": "In “A Taxonomy of Agent Architectures: ReAct to Recursive Language Models”, web developers can look for the assumptions behind the author’s conclusions. Read “Vibe Coding With Aider: Tips And Tricks” next. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "knowler.dev",
+      "url": "https://knowler.dev/blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and data storage through “2026 CSS wishlist” and other articles.",
+      "summary": "Start with “2026 CSS wishlist” and trace how an implementation choice affects a web application. For web developers, the archive also includes “2027 Interop picks”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "David Loukidelis’ Website",
+      "url": "https://loukidelis.com/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore AI systems and web development through “Education after ChatGPT” and other articles.",
+      "summary": "In “Education after ChatGPT”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Frontend State Beyond useState” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "EmNudge's Blog",
+      "url": "https://emnudge.dev/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore web development and AI systems through “What Happened To WebAssembly” and other articles.",
+      "summary": "Start with “What Happened To WebAssembly” and trace how an implementation choice affects a web application. For web developers, the archive also includes “How I Use LLMs”. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Jeff Morhous",
+      "url": "https://jeffmorhous.com/blog",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore programming and software engineering through “You should still bother to learn to actually program” and other articles.",
+      "summary": "For programmers familiar with basic syntax, “You should still bother to learn to actually program” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Software Engineers Need a Brag Doc” and compare the two accounts. Which language features or library choices shape the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jantrid",
+      "url": "https://www.jantrid.net/",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Explore hardware and graphics and web development through “Native Instruments Kontrol S MK3 Firmware Update Windows Driver” and other articles.",
+      "summary": "Start with “Native Instruments Kontrol S MK3 Firmware Update Windows Driver” and relate an implementation decision to the limits of a device. For developers exploring hardware or graphics, the archive also includes “WhatsApp Web and Messenger Accessibility Fixes”. Which constraints come from the device and which come from the software?",
+      "price": "free"
+    }
+  ]
+}

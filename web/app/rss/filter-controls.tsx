@@ -11,6 +11,7 @@ import {
   maxTopics,
   presets,
   toggle,
+  toggleTopic,
   type FeedFilters,
   type Filters
 } from './filters'
@@ -187,12 +188,33 @@ function FilterPanel({
             <legend>Topics</legend>
             <div className={`rss-chips ${rssChipsClasses}`}>
               <TopicChips
-                topics={topics}
+                topics={topics.filter((t) => !t.includes(' / '))}
                 selected={draft.topics}
-                onChange={(topic) => setDraft({ ...draft, topics: toggle(draft.topics, topic) })}
+                onChange={(topic) =>
+                  setDraft({ ...draft, topics: toggleTopic(draft.topics, topic) })
+                }
               />
             </div>
           </fieldset>
+          {Object.entries(
+            Object.groupBy(
+              topics.filter((t) => t.includes(' / ')),
+              (t) => t.split(' / ')[0]
+            )
+          ).map(([parent, children]) => (
+            <fieldset key={parent}>
+              <legend>{parent}</legend>
+              <div className={`rss-chips ${rssChipsClasses}`}>
+                <TopicChips
+                  topics={children ?? []}
+                  selected={draft.topics}
+                  onChange={(topic) =>
+                    setDraft({ ...draft, topics: toggleTopic(draft.topics, topic) })
+                  }
+                />
+              </div>
+            </fieldset>
+          ))}
           <fieldset>
             <legend>Published</legend>
             <div className={`rss-chips ${rssChipsClasses}`}>
@@ -250,6 +272,15 @@ function FilterPanel({
   )
 }
 
+const viewGroups = Object.entries(
+  Object.groupBy(presets, (view) => {
+    const topics = view.filters.topics
+    return topics.length === 1 && topics[0].includes(' / ')
+      ? topics[0].split(' / ')[0]
+      : 'Recommended'
+  })
+)
+
 function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'sources' | 'apply'>) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
@@ -286,40 +317,42 @@ function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'source
       </Dialog.Trigger>
       <Panel title="Feed views">
         <div className={`rss-panel-body ${rssPanelBodyClasses}`}>
-          <section>
-            <h3>Recommended</h3>
-            <div
-              className={`rss-view-list rss-recommended-views grid-cols-[repeat(auto-fit,minmax(min(100%,148px),1fr))] ${rssViewListClasses}`}
-            >
-              {presets.map((view) => (
-                <button
-                  type="button"
-                  key={view.id}
-                  aria-pressed={active === filterParams(view.filters).toString()}
-                  onClick={() => activate(view.filters)}
-                >
-                  <strong>{view.name}</strong>
-                  <small>
-                    {[
-                      view.filters.tab === 'Most Read'
-                        ? 'Ranked by opens'
-                        : view.filters.tab === 'All'
-                          ? ''
-                          : view.filters.tab,
-                      ...view.filters.topics,
-                      ...view.filters.sources.map(
-                        (url) => sourceNames.get(url) ?? displayHost(url)
-                      ),
-                      view.filters.query && '“' + view.filters.query + '”',
-                      view.filters.tab !== 'Most Read' && dateLabel(view.filters.days)
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </small>
-                </button>
-              ))}
-            </div>
-          </section>
+          {viewGroups.map(([group, views]) => (
+            <section key={group}>
+              <h3>{group}</h3>
+              <div
+                className={`rss-view-list rss-recommended-views grid-cols-[repeat(auto-fit,minmax(min(100%,148px),1fr))] ${rssViewListClasses}`}
+              >
+                {views?.map((view) => (
+                  <button
+                    type="button"
+                    key={view.id}
+                    aria-pressed={active === filterParams(view.filters).toString()}
+                    onClick={() => activate(view.filters)}
+                  >
+                    <strong>{view.name}</strong>
+                    <small>
+                      {[
+                        view.filters.tab === 'Most Read'
+                          ? 'Ranked by opens'
+                          : view.filters.tab === 'All'
+                            ? ''
+                            : view.filters.tab,
+                        ...view.filters.topics.filter((t) => !t.startsWith(group + ' / ')),
+                        ...view.filters.sources.map(
+                          (url) => sourceNames.get(url) ?? displayHost(url)
+                        ),
+                        view.filters.query && '“' + view.filters.query + '”',
+                        view.filters.tab !== 'Most Read' && dateLabel(view.filters.days)
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </small>
+                  </button>
+                ))}
+              </div>
+            </section>
+          ))}
           <section>
             <h3>Saved on this browser</h3>
             {savedViews.length ? (
@@ -399,11 +432,13 @@ function TopicChips({
         type="button"
         className={`rss-chip rss-topic-chip max-700:[.rss-filter-strip_&]:aria-[pressed=false]:hidden! ${rssChipClasses}`}
         key={topic}
-        disabled={!active && selected.length >= maxTopics}
+        disabled={
+          !active && selected.length >= maxTopics && toggleTopic(selected, topic).length > maxTopics
+        }
         aria-pressed={active}
         onClick={() => onChange(topic)}
       >
-        {topic}
+        {topic.split(' / ').at(-1)}
         {active && (
           <X
             className="rss-topic-remove hidden max-700:[.rss-filter-strip_&]:block"
@@ -448,7 +483,9 @@ export function FeedControls(props: Props) {
 
 export function ActiveFilters({ filters, topics, sources, apply }: Props) {
   const labels = new Map(sources)
-  const visibleTopics = [...new Set([...topics, ...filters.topics])]
+  const visibleTopics = [
+    ...new Set([...filters.topics, ...topics.filter((t) => !t.includes(' / '))])
+  ]
   const chips = filters.sources.map((url) => ({
     id: url,
     label: labels.get(url) ?? displayHost(url),
@@ -466,7 +503,7 @@ export function ActiveFilters({ filters, topics, sources, apply }: Props) {
         <TopicChips
           topics={visibleTopics}
           selected={filters.topics}
-          onChange={(topic) => apply({ topics: toggle(filters.topics, topic) })}
+          onChange={(topic) => apply({ topics: toggleTopic(filters.topics, topic) })}
         />
         {chips.map(({ id, label, remove }) => (
           <button

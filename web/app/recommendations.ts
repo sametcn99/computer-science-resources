@@ -11,9 +11,22 @@ for (const category of categories) {
       category: category.id,
       path: '/resources/' + category.id + (category.topics.length === 1 ? '' : '/' + topic.id)
     }
+    const children = new Map(
+      topic.subtopics?.flatMap((child) => {
+        const subtopic = {
+          category: category.id,
+          id: topic.id + '/' + child.id,
+          name: child.name,
+          path: '/resources/' + category.id + '/' + topic.id + '/' + child.id
+        }
+        return child.rows.map((r) => [r.url, subtopic] as const)
+      })
+    )
     for (const row of topic.rows) {
       const topics = memberships.get(row.url) ?? []
       topics.push(record)
+      const child = children.get(row.url)
+      if (child) topics.push(child)
       memberships.set(row.url, topics)
     }
   }

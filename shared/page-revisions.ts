@@ -14,7 +14,8 @@ export function detailRevision(row: Entry, summary?: string, title?: string) {
     row.accessCheck,
     summary,
     title,
-    row.exercise
+    row.exercise,
+    ...(row.subtopic ? [row.subtopic] : [])
   ])
 }
 export function revisions(

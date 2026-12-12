@@ -2,6 +2,8 @@
 
 Run the commands defined in [package.json](../package.json) from the repository root. Choose checks according to the data or service involved.
 
+For batch imports, target an existing topic file or subtopic file by its full path key. See [importing resources](../docs/maintenance.md#import-several-resources) for examples.
+
 | Task | Command | Setup |
 | --- | --- | --- |
 | Validate editorial data, RSS settings and generated schemas | `bun run validate` | Local [catalog](../data/README.md) |

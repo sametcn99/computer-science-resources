@@ -6,7 +6,7 @@ For a walkthrough of catalog and RSS decisions, see the [editorial workflow](edi
 
 ## From a topic file to a page
 
-1. [The catalog reader](../data/catalog.ts) discovers each category folder and its topic files. `bun run validate` checks the [schemas](../data/schemas), folder names, addition dates and summaries across topics.
+1. [The catalog reader](../data/catalog.ts) discovers flat topic files and grouped topics. A group combines the resources from its subtopic files in round-robin order. Its `index.json` holds display metadata. `bun run validate` checks the [schemas](../data/schemas), folder names, addition dates and summaries across topics.
 2. [The site catalog](../shared/catalog.ts) builds collections in display order. Within each collection the first listing for a URL wins. One detail page collects all topic memberships for that exact URL.
 3. Next.js prerenders collections at build time and generates cached resource pages on first request. The short description feeds cards and search. Detail metadata uses complete sentences from the summary when they fit, with the short description as a fallback. The longer summary appears in the detail body, its `LearningResource` structured data and [Markdown](agent-access.md). Search results omit the longer summaries.
 4. Collection pages send the visible page and its total count. SQLite FTS5 handles resource search, price filters and sorting. Infinite scrolling requests visible pages and retains the initial and visible pages, evicting other pages when the cache exceeds 12. Detail pages show five search suggestions at most and load similar resources six at a time. Radix UI supplies controls and the dark palette. Zustand persists saved URLs and the chosen view in local storage.
@@ -95,10 +95,20 @@ Set `addedAt` in each entry. Use the current UTC timestamp from `date -u +%FT%TZ
 
 The initial backfill used the first Git commit containing each URL in the original `data/resources.json` or the split topic files, following known URL moves. Ongoing builds read the JSON directly. Runtime schema version 4 mirrors every active URL in `resource_dates(url, added_at)` as Unix milliseconds. The metadata worker synchronizes additions, corrections and removals at startup, including catalog-only URLs. Rebuild and restart the worker after catalog changes. Run `bun worker/main.ts --init` locally to synchronize the catalog without polling feeds.
 
-Use [merge_resources.ts](../scripts/merge_resources.ts) for batches targeting existing topics. Prepare a temporary JSON object outside the catalog tree. Each key is a category ID and topic ID separated by a slash. Each value is an array of complete [resource objects](../CONTRIBUTING.md#required-fields).
+Use [merge_resources.ts](../scripts/merge_resources.ts) for batches targeting existing topics. Prepare a temporary JSON object outside the catalog tree. Use `category/topic` for a single topic file and `category/topic/subtopic` for a grouped topic. For example, `articles-research/personal-blogs/systems` targets [systems.json](../data/resources/articles-research/topics/personal-blogs/systems.json). A group index cannot receive imports. To change an existing blog’s subject, [move the entry between files](editorial-workflow.md#classify-a-personal-blog) in the same edit. Repeating a URL across sibling files fails validation. Each value is an array of complete [resource objects](../CONTRIBUTING.md#required-fields).
 
 ```json
 {
+  "articles-research/personal-blogs/systems": [
+    {
+      "name": "Example Systems Journal",
+      "url": "https://example.org/systems/",
+      "addedAt": "2026-05-17T12:00:00Z",
+      "description": "Explore memory allocators and scheduler behavior through small experiments.",
+      "summary": "Read a developer’s experiments with allocation strategies and thread scheduling. Compare memory traces and benchmark results to understand how workloads affect latency.",
+      "price": "free"
+    }
+  ],
   "interactive/sql-practice": [
     {
       "name": "Example SQL Lab",
@@ -317,7 +327,7 @@ Each batch checks up to 100 due feeds and up to two discovery candidates per con
 
 The RSS toolbar uses the reader’s available width so opening the sidebar keeps related controls together. At 640 CSS pixels and above, the first row holds tabs and feed actions, and the second holds reading and display controls. Below that width, feed actions and display controls each get their own row. Below 480 pixels, enabling Connections gives the four feed actions a two-column layout. Topic and applied filter buttons scroll horizontally within the reader when space runs out.
 
-The worker commits the FTS5 index, positions, source filters, manifest and compressed export in one transaction. The last two versions share unchanged articles and FTS rows. The previous version remains available for in-flight requests. The app mounts the volume read-only. The initial grid and matching article JSON-LD are rendered on request. The reader uses `/rss/search.json` for subsequent pages and keeps saved articles, read state and named views in `cs-resources-rss`. Topic chips apply immediately and the filter panel applies its draft in one step. The Views panel opens recommended combinations and lets users save or delete local views. Infinite scroll is off by default and persisted in the same store when enabled. An intersection observer advances the existing cursor when the Load more button approaches the viewport. Without observer support, the button still loads the next batch. The web app serves the worker’s precompressed publication at `/rss/posts.json` with gzip and ETag support. Static catalog pages fetch the sidebar count and active publisher URLs together from `/rss/meta.json?resources=1` with a 60-second browser cache. Resource cards use those URLs to open the reader with one source selected. Single-source results show individual posts without changing the saved stacking preference.
+The worker commits the FTS5 index, positions, source filters, manifest and compressed export in one transaction. The last two versions share unchanged articles and FTS rows. The previous version remains available for in-flight requests. The app mounts the volume read-only. The initial grid and matching article JSON-LD are rendered on request. The reader uses `/rss/search.json` for subsequent pages and keeps saved articles, read state and named views in `cs-resources-rss`. Topic chips apply immediately and the filter panel applies its draft in one step. The Views panel opens recommended combinations and lets users save or delete local views. In **Filters**, selecting a Personal Blogs subject replaces the parent filter. Multiple subjects match any selected subject. Selecting the parent replaces its children and includes the entire group. **Views → Personal Blogs** opens one subject for the last 30 days. These filters follow the catalog classification of the publisher, independent of the article title. Infinite scroll is off by default and persisted in the same store when enabled. An intersection observer advances the existing cursor when the Load more button approaches the viewport. Without observer support, the button still loads the next batch. The web app serves the worker’s precompressed publication at `/rss/posts.json` with gzip and ETag support. Static catalog pages fetch the sidebar count and active publisher URLs together from `/rss/meta.json?resources=1` with a 60-second browser cache. Resource cards use those URLs to open the reader with one source selected. Single-source results show individual posts without changing the saved stacking preference.
 
 ### Local verification
 
@@ -367,7 +377,7 @@ The RSS reader also counts consecutive publisher groups when loading more. Curso
 
 ## Catalog analytics
 
-The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) regenerates [the report](catalog-analytics.md) after changes to `data/` on `main` and accepts manual runs from GitHub Actions. The job summary shows headline counts and links to the full report. A changed report becomes a documentation commit on `main` using the workflow's repository token. Each run reads the latest branch and retries against a fresh checkout if a concurrent push arrives first. Run `bun run report:catalog` followed by `bun run format` to reproduce the document locally.
+The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) regenerates [the report](catalog-analytics.md) after changes to `data/` on `main` and accepts manual runs from GitHub Actions. The report breaks grouped topics down by subtopic. The parent already includes each child URL, so these rows do not add topic memberships. The job summary shows headline counts and links to the full report. A changed report becomes a documentation commit on `main` using the workflow's repository token. Each run reads the latest branch and retries against a fresh checkout if a concurrent push arrives first. Run `bun run report:catalog` followed by `bun run format` to reproduce the document locally.
 
 ## Sponsorship
 

@@ -23,7 +23,7 @@ body:
         - Price or access changed
         - Duplicate entry
         - Incorrect description or detailed summary
-        - Wrong category or topic
+        - Wrong category, topic or subtopic
         - Missing or incorrect icon or source preview
         - Other
     validations:
@@ -32,6 +32,6 @@ body:
     id: details
     attributes:
       label: What did you find?
-      description: Mention the affected topic and suggest a correction. Include a public source if available.
+      description: Include the current collection path and suggest a correction. For a blog in the wrong subject, name the proposed subtopic. Include a public source if available.
     validations:
       required: true

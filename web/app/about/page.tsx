@@ -10,7 +10,7 @@ import { repo } from '../shared'
 
 const title = 'About CSBuddy'
 const description =
-  'Inside the open-source CSBuddy archive. Explore the computer science catalog by subject, see how entries are maintained and contribute a resource of your own.'
+  'How a personal search for technical blogs grew into CSBuddy, an open-source archive and RSS reader for people learning computer science.'
 export const metadata = metadataFor({ title, description, path: '/about', canonical: '/about' })
 
 export default function About() {
@@ -34,13 +34,13 @@ export default function About() {
         <div className="grid items-center gap-2 px-[clamp(22px,4vw,64px)] py-[clamp(24px,3vw,50px)] md:grid-cols-[1fr_.95fr]">
           <div>
             <h1 className="font-serif! text-[clamp(64px,8.6vw,136px)]! font-normal! leading-[.89]! tracking-[-.073em]!">
-              A living
+              For
               <br />
-              <em className="text-[#dfb477]">index.</em>
+              <em className="text-[#dfb477]">readers.</em>
             </h1>
             <p className="mt-6! max-w-[42ch] text-[clamp(16px,1.55vw,21px)] leading-relaxed text-[#e0d0b6]">
-              <Wordmark /> is an open-source collection for people learning computer science. Follow
-              a question from its first explanation to an exercise you can try yourself.
+              I started <Wordmark /> because I wanted an easier way to find the people writing about
+              the things I was trying to learn.
             </p>
           </div>
           <Image
@@ -66,25 +66,39 @@ export default function About() {
       </header>
       <div className="my-[clamp(40px,6vw,90px)] grid items-start gap-[clamp(30px,5vw,86px)] lg:grid-cols-[.94fr_1fr]">
         <section>
-          <h2 className={heading}>Inside the archive</h2>
+          <h2 className={heading}>
+            Why I built <Wordmark />
+          </h2>
           <p className="mt-5! max-w-[52ch] text-lg leading-relaxed text-[#e2ded6]">
-            A good link often raises another question. Can I practise this? What does it cost? Who
-            wrote it? Each catalog entry pairs its original source with a summary, topic and price
-            label to help you decide where to spend your time.
+            When I’m learning something technical, I’d rather read an article than watch a video. I
+            like being able to pause over a piece of code, jump back to a paragraph and follow a
+            link when a new question comes up.
           </p>
           <p className="mt-4! max-w-[57ch] leading-relaxed text-(--soft)">
-            The catalog lives in public topic files on GitHub. Readers can suggest a missing course,
-            correct a description or send a change directly. Bookmarks stay in the browser where you
-            save them. Contributors propose listings and maintainers review changes on GitHub.
-            Popular picks combine domain popularity and editorial order. Check the course
-            requirements before choosing a lesson.
+            Some of my favorite writing lives on personal blogs. I love reading how someone tracked
+            down a bug, what they tried first and why it didn’t work. But how do you find that
+            person’s blog if you’ve never heard of them?
           </p>
+          <p className="mt-4! max-w-[57ch] leading-relaxed text-(--soft)">
+            I started collecting those sites for myself. I opened the collection to everyone because
+            I wanted you to be able to start with a subject you’re curious about and leave with a
+            new writer to follow.
+          </p>
+          <p className="mt-4! max-w-[57ch] leading-relaxed text-(--soft)">
+            That’s why reading has become such a big part of <Wordmark />. You can browse personal
+            blogs by subject, catch up on new posts in the RSS reader and share a writer you think
+            more people should know about.
+          </p>
+          <p className="mt-4! text-(--soft)">— Samet</p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <a href="/resources" className={action + ' bg-[#ecdfc9] text-[#32291c]!'}>
-              Browse resources <ArrowUpRight />
+            <a
+              href="/resources/articles-research/personal-blogs"
+              className={action + ' bg-[#ecdfc9] text-[#32291c]!'}
+            >
+              Browse personal blogs <ArrowUpRight />
             </a>
-            <a href={repo + '/tree/main/data/resources'} className="gap-2 hover:underline">
-              Read the catalog source <ArrowUpRight />
+            <a href="/rss" className="gap-2 hover:underline">
+              Read recent posts <ArrowUpRight />
             </a>
           </div>
         </section>
@@ -125,11 +139,26 @@ export default function About() {
       </div>
       <section className="border-0 border-t border-solid border-(--line) pt-8">
         <h2 className={heading}>Take part</h2>
+        <p className="mt-4! max-w-[68ch] leading-relaxed text-(--soft)">
+          The{' '}
+          <a href="/resources" className="inline! underline underline-offset-4">
+            archive
+          </a>{' '}
+          also includes courses, exercises and projects. Each listing links to the original source
+          and includes a summary, topic and price. You can suggest a change or edit the{' '}
+          <a
+            href={repo + '/tree/main/data/resources'}
+            className="inline! underline underline-offset-4"
+          >
+            catalog files on GitHub
+          </a>
+          . Maintainers review each contribution.
+        </p>
         <div className="mt-5 grid gap-5 md:grid-cols-3">
           {[
             [
               'Suggest a resource',
-              'Share an English course, educational playlist or exercise and tell us who it helped.',
+              'Share an English-language blog, course or exercise and tell us what you learned.',
               repo + '/issues/new?template=resource.yml'
             ],
             [
