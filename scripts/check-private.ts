@@ -12,7 +12,8 @@ const source = Bun.serve({
   fetch(r) {
     const path = new URL(r.url).pathname
     if (path.startsWith('/api/v2/')) return vault.handle(r)
-    if (path === '/rss/posts.json') return Response.json([sample])
+    if (path === '/rss/posts.json')
+      return Response.json([{ ...sample, published: new Date().toISOString() }])
     return Response.json({ latest: 1, events: [] })
   }
 })
