@@ -105,17 +105,29 @@ export function store(path: string, channel: string, clock = Date.now) {
         return
       }
       if (latest === cursor) return
-      const events = source
-        .query<Event, [number]>(
-          'SELECT sequence,url,payload FROM rss_events WHERE sequence>? ORDER BY sequence LIMIT 500'
-        )
-        .all(cursor)
-      if (!events.length || events[0].sequence > cursor + 1)
-        console.warn('RSS sequence gap, events may have expired')
-      save(events, events.at(-1)?.sequence ?? latest)
+      // Drain the snapshot before delivery so a single import cannot split at page boundaries.
+      const page = source.query<Event, [number, number]>(
+        'SELECT sequence,url,payload FROM rss_events WHERE sequence>? AND sequence<=? ORDER BY sequence LIMIT 500'
+      )
+      let after = cursor
+      while (after < latest) {
+        const events = page.all(after, latest)
+        if (!events.length || events[0].sequence > after + 1)
+          console.warn('RSS sequence gap, events may have expired')
+        after = events.at(-1)?.sequence ?? latest
+        save(events, after)
+      }
     },
     next: () => pending(1)[0] ?? null,
     pending,
+    pendingResources() {
+      return db
+        .query<Pending, [string]>(
+          `SELECT id,payload,attempts,expires,solo FROM queue WHERE channel=? AND payload IS NOT NULL
+         AND CASE WHEN json_valid(payload) THEN json_extract(payload,'$.kind') END='resource' ORDER BY id`
+        )
+        .all(channel)
+    },
     finish,
     delay,
     closeStack,

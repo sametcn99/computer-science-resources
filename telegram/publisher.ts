@@ -107,7 +107,13 @@ export function publisher(settings: Settings, request: typeof fetch = fetch) {
         throw new TelegramError(0)
       return id
     },
-    async send(chatId: number, { text, ...options }: ReturnType<typeof message>) {
+    async send(
+      chatId: number,
+      {
+        text,
+        ...options
+      }: Pick<ReturnType<typeof message>, 'text' | 'entities' | 'disable_notification'>
+    ) {
       const result = await call(() => api.sendMessage(chatId, text, options))
       if (!Number.isSafeInteger(result?.message_id) || result.message_id <= 0)
         throw new TelegramError(0)

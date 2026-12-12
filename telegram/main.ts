@@ -21,7 +21,7 @@ export function delivery(
   return async function deliver() {
     if (queue.progress().resume > Date.now()) return
     // Every article needs at least a details block and a link paragraph.
-    const rows = queue.pending(250)
+    let rows = queue.pending(250)
     const item = rows[0]
     let batch: ReturnType<typeof plan> | undefined
     let sending = false
@@ -36,6 +36,7 @@ export function delivery(
       if (!item) return
       const active = queue.active()
       try {
+        if (JSON.parse(item.payload)?.kind === 'resource') rows = queue.pendingResources()
         batch = plan(rows, active, settings, tags)
       } catch {
         console.warn('Invalid Telegram article', item.id)
@@ -210,11 +211,6 @@ async function start() {
         )
       }
     }
-    if ((await deliver()) === 'disabled') {
-      queue.db.close()
-      lock.close()
-      return disabled()
-    }
     if (Date.now() >= poll) {
       queue.purge()
       poll = Date.now() + 15000
@@ -226,6 +222,11 @@ async function start() {
         console.error('Unable to read RSS events or update queue')
       }
       heartbeat()
+    }
+    if ((await deliver()) === 'disabled') {
+      queue.db.close()
+      lock.close()
+      return disabled()
     }
     await Bun.sleep(1500)
   }

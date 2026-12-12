@@ -88,6 +88,28 @@ function fixture(path = ':memory:') {
   }
 }
 
+test('a bulk import produces one count across intake pages and preserves unrelated posts', async () => {
+  const f = fixture()
+  try {
+    for (let i = 0; i < 2000; i++) {
+      f.add('a', { kind: 'resource' })
+      if (i === 500) f.add('b')
+    }
+    await f.step()
+    expect(f.calls).toHaveLength(1)
+    expect(f.calls[0]).toMatchObject({
+      method: 'sendMessage',
+      body: { text: '2,000 new resources added to CSBuddy.' }
+    })
+    expect(f.queue.pending(5)).toHaveLength(1)
+    await f.step()
+    expect(f.calls).toHaveLength(2)
+    expect(f.queue.next()).toBeNull()
+  } finally {
+    f.close()
+  }
+})
+
 test('one request per run, durable edits, publisher changes and resource boundaries', async () => {
   const root = mkdtempSync(tmpdir() + '/telegram-stack-')
   const f = fixture(root + '/db')

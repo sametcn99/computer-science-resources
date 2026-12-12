@@ -83,6 +83,20 @@ export function plan(
 ) {
   const first = rows[0]
   const post: Post = JSON.parse(first.payload)
+  if (
+    post.kind === 'resource' &&
+    rows.length > 1 &&
+    rows.every((row) => JSON.parse(row.payload).kind === 'resource')
+  ) {
+    return {
+      count: rows.length,
+      single: {
+        text: rows.length.toLocaleString('en-US') + ' new resources added to CSBuddy.',
+        entities: [],
+        disable_notification: settings.silent
+      }
+    }
+  }
   const category = tags?.get(post.source.topic)
   const single = message(post, settings, category)
   const source = post.source.url
