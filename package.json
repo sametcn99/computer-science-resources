@@ -43,7 +43,7 @@
     "merge:resources": "bun scripts/merge_resources.ts",
     "refresh:sites": "bun worker/metadata/sites.ts --all",
     "refresh:rss": "bun worker/rss/loop.ts",
-    "check:rss": "bun worker/tests/check-rss.ts && bun worker/tests/check-rss-store.ts && bun worker/tests/check-runtime.ts",
+    "check:rss": "bun worker/tests/check-rss.ts && bun worker/tests/check-rss-store.ts && bun worker/tests/check-runtime.ts && bun scripts/check-rss-links.ts",
     "check:rss-ui": "bun scripts/check-rss-ui.ts",
     "check:pagination": "bun scripts/check-pagination.ts",
     "check:loading-ui": "bun scripts/check-loading-ui.ts",

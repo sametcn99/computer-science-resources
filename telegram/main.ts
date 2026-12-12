@@ -80,7 +80,12 @@ function disabled() {
   // Keep Compose healthy without polling RSS or retrying an immutable credential.
   if (process.argv.includes('--container')) {
     heartbeat()
-    setInterval(heartbeat, 30000)
+    mkdirSync(stateDir, { recursive: true })
+    const maintenance = store(stateDir + '/telegram.sqlite', 'disabled')
+    setInterval(() => {
+      maintenance.purge()
+      heartbeat()
+    }, 30000)
   }
 }
 
@@ -108,6 +113,7 @@ async function start() {
       return disabled()
     }
     if (Date.now() >= poll) {
+      queue.purge()
       poll = Date.now() + 15000
       try {
         const source = runtime()

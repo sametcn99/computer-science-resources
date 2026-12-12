@@ -23,6 +23,10 @@ export function publicFeed(root: string, origin: string) {
     return response.json()
   }
   async function refresh() {
+    db.run(
+      "DELETE FROM rss_events WHERE json_extract(payload,'$.published') IS NULL OR json_extract(payload,'$.published')<=?",
+      [new Date(Date.now() - 2592000000).toISOString()]
+    )
     const last = db.query<{ version: string }, []>('SELECT version FROM publications').get()
     const page = await read('/api/v1/rss/events' + (last ? '?after=' + last.version : ''))
     const reset = !last || page.reset
@@ -39,9 +43,10 @@ export function publicFeed(root: string, origin: string) {
       )
       for (const record of records) {
         const value = post.safeParse(record.payload)
-        if (value.success) insert.run(value.data.url, JSON.stringify(value.data), record.discovered)
+        if (value.success && Date.parse(value.data.published ?? '') > Date.now() - 2592000000)
+          insert.run(value.data.url, JSON.stringify(value.data), record.discovered)
       }
-      db.run('DELETE FROM rss_events WHERE discovered<?', [Date.now() - 30 * 86400000])
+
       db.run('INSERT OR REPLACE INTO publications VALUES(1,?,?)', [
         String(reset ? page.latest : records.at(-1).sequence),
         JSON.stringify({ updated: new Date().toISOString() })

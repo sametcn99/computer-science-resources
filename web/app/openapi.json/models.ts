@@ -79,6 +79,10 @@ export const schemas = {
   Post: object(
     {
       kind: choice('resource'),
+      articleId: text,
+      expiresAt: integer,
+      publisherUrl: url,
+      opens: integer,
       title: text,
       url,
       summary: text,

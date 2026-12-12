@@ -104,6 +104,7 @@ export default {
         '/rss/posts.json',
         '/rss/meta.json',
         '/rss/search.json',
+        '/rss/most-read.json',
         '/worker.json',
         '/site-icon/:host',
         '/.well-known/:path*',

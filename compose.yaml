@@ -25,6 +25,7 @@ services:
       TELEGRAM_CHANNEL: ${TELEGRAM_CHANNEL:-}
       SOURCE_COMMIT: ${SOURCE_COMMIT:-}
       CSBUDDY_STORAGE: /storage
+      CSBUDDY_OUTBOUND_DB: /outbound/outbound.sqlite
       CSBUDDY_CLIENT_IP_HEADER: ${CSBUDDY_CLIENT_IP_HEADER:-}
       WEBHOOK_SERVICE: http://webhooks:4318
       CONNECTIONS_AUTH_SERVICE: http://connections-auth:4321
@@ -32,6 +33,7 @@ services:
     networks: [default, public-api, feeds, sync]
     volumes:
       - storage:/storage:ro
+      - outbound-data:/outbound
     expose:
       - '3000'
     restart: unless-stopped
@@ -52,6 +54,7 @@ services:
       context: .
       target: telegram
     environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://csbuddy.dev}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHANNEL: ${TELEGRAM_CHANNEL:-}
       TELEGRAM_SILENT: ${TELEGRAM_SILENT:-true}
@@ -255,6 +258,7 @@ networks:
   outgoing:
 
 volumes:
+  outbound-data:
   telegram-data:
   storage:
   connections:

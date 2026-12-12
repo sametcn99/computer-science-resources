@@ -277,6 +277,60 @@ export const dataPaths = {
   },
   '/rss/posts.json': publicationExport(false),
   '/api/rss/posts': publicationExport(true),
+  '/go/{id}': {
+    get: {
+      tags: ['RSS reader'],
+      operationId: 'openRssPublisher',
+      summary: 'Open a stored publisher link and record an anonymous open',
+      parameters: [
+        parameter('id', text, 'Article ID from the RSS feed.', undefined, true, 'path'),
+        parameter('via', choice('telegram', 'detail'), 'Link placement.')
+      ],
+      responses: {
+        302: empty('Redirect to the article.'),
+        404: empty('Unknown article.'),
+        410: content('Article expired.', text, 'text/html')
+      }
+    }
+  },
+  '/api/rss/events': {
+    post: {
+      tags: ['RSS reader'],
+      operationId: 'recordRssEvent',
+      summary: 'Report a same-origin reader event',
+      parameters: [
+        parameter('id', text, 'Active article ID.', undefined, true),
+        parameter(
+          'via',
+          choice('reader', 'most_read', 'homepage', 'view'),
+          'Direct click placement or detail view.',
+          undefined,
+          true
+        )
+      ],
+      responses: {
+        204: empty('Event received.'),
+        400: empty('Invalid event.'),
+        403: empty('Origin rejected.')
+      }
+    }
+  },
+  '/rss/most-read.json': {
+    get: operation(
+      'RSS reader',
+      'getMostRead',
+      'Rank articles by anonymous outbound opens',
+      ref('PostPage'),
+      [
+        parameter('window', choice('24h', '7d'), 'Time window in hourly buckets. Defaults to 24h.'),
+        query,
+        parameter('topic', array(text), 'Repeat for each topic.'),
+        parameter('source', array(url), 'Repeat for each publisher.'),
+        parameter('after', { ...integer, minimum: 0 }, 'Offset from the previous response.')
+      ],
+      { errors: { ...bad, ...stale } }
+    )
+  },
   '/rss/search.json': {
     get: operation(
       'Archive views',
@@ -305,6 +359,7 @@ export const dataPaths = {
         ),
         parameter('topic', { ...array(text), maxItems: maxTopics }, 'Repeat for each topic.'),
         parameter('since', { type: 'string', format: 'date-time' }, 'UTC with milliseconds.'),
+        parameter('window', choice('24h', '7d'), 'Rank by outbound opens within this period.'),
         parameter('sort', choice('new', 'old'), 'Newest or oldest first.'),
         parameter('after', { ...integer, minimum: 0 }, 'Position from the previous response.'),
         parameter('version', text, 'Pin a publication version.'),

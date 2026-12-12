@@ -1,3 +1,4 @@
+import { expired } from './app/rss/expired'
 import { NextResponse, type NextRequest } from 'next/server'
 
 function prefersMarkdown(accept: string) {
@@ -19,7 +20,9 @@ function prefersMarkdown(accept: string) {
 }
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
-  if (url.pathname === '/rss') {
+  if (url.pathname === '/rss' || url.pathname.startsWith('/rss/post/')) {
+    const gone = expired(url.pathname.split('/')[3] ?? '')
+    if (gone) return gone
     const nonce = btoa(crypto.randomUUID())
     const dev = process.env.NODE_ENV === 'development'
     const policy = [
@@ -75,4 +78,6 @@ export function proxy(request: NextRequest) {
   }
   return NextResponse.redirect(url, 308)
 }
-export const config = { matcher: ['/', '/rss', '/resources/:path*', '/resource/:slug'] }
+export const config = {
+  matcher: ['/', '/rss', '/rss/post/:id', '/resources/:path*', '/resource/:slug']
+}

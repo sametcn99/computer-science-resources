@@ -35,6 +35,7 @@ flowchart LR
     Worker --> Publishers["Publishers, icon providers, Tranco and OpenPageScore"]
     Worker -->|writes| Runtime["Persistent runtime SQLite"]
     Runtime -->|read-only mount| Web
+    Web -->|hourly anonymous counters| Opens["outbound-data / outbound.sqlite"]
     Browser --> Preferences["Local bookmarks, pins and reader settings"]
     Browser -->|explicit export and merge| Backup["Local JSON file"]
     Web --> Windows["In-process order, recommendation and facet caches"]
@@ -210,6 +211,23 @@ The [RSS worker](../worker/rss/announcements.ts) records the first inventory wit
 
 [Feed parser and discovery](../worker/rss/feeds.ts) · [Scheduling and publication](../worker/rss/store.ts) · [Hostname scheduling](../worker/rss/hosts.ts)
 
+### Article details, redirects and Most Read
+
+The worker adds optional `articleId` and `expiresAt` (Unix milliseconds) to external posts. The canonical `url` remains the deduplication and local bookmark key. Optional `publisherUrl` preserves publisher campaign parameters. Referral links append missing UTM fields, skipping recognizable signed URLs. Resource announcements keep their own catalog URLs.
+
+Schema 6 indexes the existing event payload. Active events gain IDs in place without replaying the delivery cursor. The feed summary is capped at 240 characters. No article body is fetched for detail pages. Events can outlive a feed's 20-entry window. The first publication date sets the 30-day deadline for the event, queues, counters and detail page. Expired paths return 410 from the timestamp in the public ID without a permanent lookup. The worker prunes the feed and search generations during publication. Telegram and webhook queues prune independently. Digests expire with their earliest article. Drain older webhook jobs before upgrading because untraceable legacy payloads expire during migration. Browser saves and third-party messages remain under the recipient's control.
+
+| Route | Behavior |
+| --- | --- |
+| `GET /rss/post/{articleId}` | Non-indexed summary with social metadata and related links |
+| `GET /go/{articleId}?via=telegram` | 302 to the stored destination. Detail buttons use `via=detail`. |
+| `POST /api/rss/events?id={articleId}&via=reader` | Same-origin browser notification. Other accepted values are `homepage`, `most_read` and `view`. |
+| `GET /rss/most-read.json?window=7d` | Ranked rows with `opens`, total and next offset. Defaults to `24h`. Supports reader search, topic and source filters. |
+
+The app writes aggregated counts to `CSBUDDY_OUTBOUND_DB` in the separate writable `outbound-data` volume. Local runs default to `outbound.sqlite` in the storage directory. The worker database remains read-only to the web service. The app checks expired counters at startup and every minute. Rankings cover the current UTC hour and the preceding 23 or 167 hour buckets. They count observed outbound opens, excluding detail views, direct Telegram title clicks and recognized preview requests. Counts can include repeat visits. The table contains no IP addresses, user agents or user IDs. Counter failure leaves outbound navigation available.
+
+Run `bun run check:rss` for isolated link and expiry tests and `bun run check:rss-ui` against the local fixture server for reader and detail flows.
+
 ### Publication lifecycle and pagination
 
 ```mermaid
@@ -293,7 +311,7 @@ All catalog representations use the same editorial source and search index. [The
 - The HTTPS proxy exposes the app. The worker and webhook service have no public domain or published host port. Docker runs the services as the unprivileged `bun` user with read-only root filesystems, all capabilities dropped and privilege escalation disabled. All services have memory and PID limits. The app and worker also have CPU, temporary storage and log rotation limits. The worker has a dedicated discovery network in Compose. Coolify can also attach services to its project network.
 - The worker downloader requires HTTPS, rejects credentials and nondefault ports, resolves and pins an allowed public IPv4 address and repeats validation across permitted redirects. Site and feed redirects stay within the registrable domain. Icon fetches can follow approved HTTPS redirects across domains. Tranco downloads reject redirects. Timeouts and input size limits bound the work.
 - Feed parsing rejects DTD declarations and bounds nesting, entries and resolved URL lengths. Publisher content becomes plain text or normalized image data. The web app reads stored enrichment rather than fetching arbitrary destinations on behalf of requests.
-- SQL filters use parameters. FTS terms are normalized and quoted. A2A and MCP limit body size, validate query input and check browser origins. The app sends CSP, HSTS, permissions, framing, referrer and MIME protections. The RSS document uses a per-response nonce and excludes analytics. Other pages permit inline scripts needed by the current Next.js build, the configured Umami host and the Cloudflare analytics beacon paths for the production CSBuddy origin. [Next.js configuration](../web/next.config.ts) · [Download validation](../worker/download.ts) · [Security policy](../SECURITY.md)
+- SQL filters use parameters. FTS terms are normalized and quoted. A2A and MCP limit body size, validate query input and check browser origins. The app sends CSP, HSTS, permissions, framing, referrer and MIME protections. The RSS reader and article pages use a per-response nonce and exclude third-party analytics. Other pages permit inline scripts needed by the current Next.js build, the configured Umami host and the Cloudflare analytics beacon paths for the production CSBuddy origin. [Next.js configuration](../web/next.config.ts) · [Download validation](../worker/download.ts) · [Security policy](../SECURITY.md)
 
 ## Deployment, observability and recovery
 

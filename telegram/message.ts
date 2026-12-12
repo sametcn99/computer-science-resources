@@ -1,3 +1,4 @@
+import { referralUrl, webOrigin } from '../shared/rss/links'
 import type { Post } from '../shared/rss/posts'
 import { FormattedString } from '@grammyjs/parse-mode'
 import { InlineKeyboard } from 'grammy'
@@ -39,7 +40,23 @@ export function message(post: Post, settings: Pick<Settings, 'silent' | 'preview
   const url = new URL(post.url)
   if (!['https:', 'http:'].includes(url.protocol) || !post.title.trim())
     throw Error('Invalid article')
-  let body = FormattedString.b(FormattedString.link(clip(post.title, 500), post.url))
+  const id = post.kind ? undefined : post.articleId
+  const title = id ? referralUrl(post.publisherUrl ?? post.url, 'telegram', 'title') : post.url
+  const buttons = new InlineKeyboard().url(
+    post.kind === 'resource' ? 'View resource' : 'Read article',
+    id ? webOrigin + '/go/' + id + '?via=telegram' : post.url
+  )
+  if (id)
+    buttons
+      .url(
+        'Details',
+        webOrigin +
+          '/rss/post/' +
+          id +
+          '?utm_source=telegram&utm_medium=social&utm_campaign=csbuddy_feed&utm_content=details'
+      )
+      .row()
+  let body = FormattedString.b(FormattedString.link(clip(post.title, 500), title))
   const summary = clip(post.summary, 300)
   if (summary) body = body.plain('\n\n').blockquote(summary)
 
@@ -54,7 +71,7 @@ export function message(post: Post, settings: Pick<Settings, 'silent' | 'preview
   const published = Date.parse(post.published ?? '')
   if (Number.isFinite(published)) footer += '\n📅 ' + dateFormat.format(published)
 
-  const more = new URL('https://csbuddy.dev/rss')
+  const more = new URL('/rss', webOrigin)
   if (topic) more.searchParams.set('topic', topic)
   const { text, entities } = body.plain(footer)
   return {
@@ -62,16 +79,14 @@ export function message(post: Post, settings: Pick<Settings, 'silent' | 'preview
     entities,
     disable_notification: settings.silent,
     protect_content: false,
-    link_preview_options: settings.previews ? { url: post.url } : { is_disabled: true },
-    reply_markup: new InlineKeyboard()
-      .url(post.kind === 'resource' ? 'View resource' : 'Read article', post.url)
-      .url(
-        post.kind === 'resource'
-          ? 'All resources'
-          : topic === 'Personal Blogs'
-            ? 'More blogs'
-            : 'More articles',
-        post.kind === 'resource' ? post.source.url : more.href
-      )
+    link_preview_options: settings.previews ? { url: title } : { is_disabled: true },
+    reply_markup: buttons.url(
+      post.kind === 'resource'
+        ? 'All resources'
+        : topic === 'Personal Blogs'
+          ? 'More blogs'
+          : 'More articles',
+      post.kind === 'resource' ? post.source.url : more.href
+    )
   }
 }

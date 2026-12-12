@@ -8,8 +8,8 @@ import { store } from '../store'
 
 test('baseline is silent, later resources reach RSS and Telegram once and expire', () => {
   const root = mkdtempSync(tmpdir() + '/csbuddy-additions-')
-  const queue = store(':memory:', '@fixture')
   const start = Date.parse('2026-05-17T00:00:00Z')
+  const queue = store(':memory:', '@fixture', () => start + 120000)
   const existing = {
     url: 'https://old.example/',
     slug: 'old.example',

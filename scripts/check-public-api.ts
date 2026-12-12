@@ -90,6 +90,7 @@ await read('/api/v1/popular', '/api/v1/popular?collection=' + encodeURIComponent
 await read('/suggestions.json', '/suggestions.json?q=sql')
 await read('/preview.json', '/preview.json?slug=' + encodeURIComponent(resource.slug))
 await read('/api/v1/sponsors')
+await read('/rss/most-read.json')
 await read('/api/v1/rss/presets')
 const publication = await read('/rss/meta.json')
 const topics = await read('/api/v1/rss/topics')

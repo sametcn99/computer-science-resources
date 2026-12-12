@@ -14,17 +14,17 @@ export function GET(req: Request) {
   const events =
     param && !reset
       ? db
-          .query<{ sequence: number; payload: string; discovered: number }, [number]>(
-            'SELECT sequence,payload,discovered FROM rss_events WHERE sequence>? ORDER BY sequence LIMIT 100'
+          .query<{ sequence: number; payload: string; discovered: number }, [number, string]>(
+            "SELECT sequence,payload,discovered FROM rss_events WHERE sequence>? AND json_extract(payload,'$.published')>? ORDER BY sequence LIMIT 100"
           )
-          .all(after)
+          .all(after, new Date(Date.now() - 2592000000).toISOString())
           .map((e) => ({ ...e, payload: JSON.parse(e.payload) }))
       : []
   return Response.json(
     { reset, latest: last ?? 0, events },
     {
       headers: {
-        'Cache-Control': 'public, max-age=30',
+        'Cache-Control': 'no-store',
         'X-CSBuddy-Connections': '3',
         ...(/^[a-f0-9]{40}$/.test(process.env.SOURCE_COMMIT ?? '')
           ? { 'X-CSBuddy-Revision': process.env.SOURCE_COMMIT! }

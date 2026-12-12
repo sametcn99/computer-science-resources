@@ -52,6 +52,17 @@ try {
     expect(page.total).toBe(1)
     expect(page.rows[0].title).toBe('Deployment canary')
     expect((await (await get('/rss/posts.json')).json())[0]).toEqual(page.rows[0])
+    const id = page.rows[0].articleId
+    expect(id).toBeString()
+    expect((await get('/rss/post/' + id)).status).toBe(200)
+    const redirect = await fetch('http://' + address + '/go/' + id + '?via=telegram', {
+      redirect: 'manual'
+    })
+    expect(redirect.status).toBe(302)
+    expect(redirect.headers.get('location')).toContain('utm_campaign=telegram')
+    const top = await (await get('/rss/most-read.json?window=7d')).json()
+    expect(top.rows[0].articleId).toBe(id)
+    expect(top.rows[0].opens).toBeGreaterThan(0)
     return page.version
   }
   await $`${compose} up -d --no-build --wait --wait-timeout 120 worker`

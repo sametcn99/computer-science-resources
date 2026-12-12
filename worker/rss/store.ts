@@ -4,6 +4,8 @@ import type { Post } from '../../shared/rss/posts'
 import { buildFeed, removeUnpublishedArticles } from './search-index'
 import { openRuntime } from '../runtime'
 import { current } from '../../shared/rss/publication'
+import { lifetime } from '../../shared/rss/links'
+import { identify } from './permalinks'
 import { collectPosts } from './posts'
 import { jobsByHost, singleHost } from './hosts'
 import { pageSize } from '../../shared/resources'
@@ -15,12 +17,17 @@ import { retryDelay } from '../retry'
 const minute = 60_000
 const day = 1440 * minute
 const week = 7 * day
-export const retention = 30 * day
+export const retention = lifetime
 
-function recentPosts(posts: FeedPosts, now: number) {
+function recentPosts(db: ReturnType<typeof openRuntime>, posts: FeedPosts, now: number) {
+  const existing = db.query<{ published: string }, [string]>(
+    "SELECT json_extract(payload,'$.published') published FROM rss_events WHERE url=?"
+  )
   return posts.filter((post) => {
+    const previous = existing.get(post.url)
+    if (previous) post.published = previous.published
     const date = Date.parse(post.published ?? '')
-    return date >= now - retention
+    return date > now - retention
   })
 }
 type Feed = Validators & { url: string; failures: number; interval: number }
@@ -63,13 +70,11 @@ export function openStore(
   })
   db.transaction(() => {
     if (inventory) store.announcements = resourceAnnouncements(db, inventory, now, retention)
-    db.run(`CREATE TABLE IF NOT EXISTS rss_events(
-      sequence INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT UNIQUE, payload TEXT, discovered INTEGER)`)
-    db.run('CREATE INDEX IF NOT EXISTS event_age ON rss_events(discovered)')
     db.run(
       'INSERT OR IGNORE INTO rss_events(url,payload,discovered) SELECT url,payload,? FROM articles WHERE url NOT IN (SELECT url FROM rss_events)',
       [now]
     )
+    identify(db, [], now, true)
     const active = new Set(rows.map((row) => row.url))
     for (const { url } of db.query<{ url: string }, []>('SELECT url FROM sources').all())
       if (!active.has(url)) db.run('DELETE FROM sources WHERE url=?', [url])
@@ -112,10 +117,6 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
   const upper = new Date(now).toISOString()
   const { expiresAt, manifest } = db
     .transaction(() => {
-      db.run(
-        'DELETE FROM rss_events WHERE discovered < ? AND url NOT IN (SELECT url FROM articles)',
-        [now - retention]
-      )
       const links = Object.fromEntries(
         db
           .query<Source, []>('SELECT url,feed FROM sources')
@@ -131,20 +132,26 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
         )
         .all()) {
         const cached: FeedPosts = JSON.parse(feed.posts)
-        const retained = recentPosts(cached, now)
-        if (cached.length !== retained.length) update.run(JSON.stringify(retained), feed.url)
+        const retained = recentPosts(db, cached, now)
+        const data = JSON.stringify(retained)
+        if (data !== feed.posts) update.run(data, feed.url)
         for (const post of retained) oldest = Math.min(oldest, Date.parse(post.published!))
         entries.set(feed.url, retained)
       }
 
-      const announcements = db.announcements.filter((post) => post.published! >= cutoff)
+      db.run(
+        "DELETE FROM rss_events WHERE json_extract(payload,'$.published') <= ? OR json_extract(payload,'$.published') IS NULL",
+        [cutoff]
+      )
+      db.announcements = db.announcements.filter((post) => post.published! > cutoff)
+      const announcements = db.announcements
       // A cursor, facet list and compressed export must expire together.
       const expiredSlots = db
         .query<{ slot: number }, [string, string]>(`
       SELECT DISTINCT p.slot FROM articles a JOIN positions p ON p.article=a.id
       WHERE (a.source NOT IN (SELECT url FROM sources) AND a.url NOT IN (SELECT value FROM json_each(?)))
         OR json_extract(a.payload,'$.published') IS NULL
-        OR json_extract(a.payload,'$.published') < ?
+        OR json_extract(a.payload,'$.published') <= ?
     `)
         .all(JSON.stringify(announcements.map((post) => post.url)), cutoff)
       for (const { slot } of expiredSlots) {
@@ -153,6 +160,7 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
       }
 
       const posts = collectPosts(db.rows, links, Object.fromEntries(entries), announcements)
+      identify(db, posts, now)
       const previous = current(db)
       let manifest: Publication | undefined
       if (!posts.length) {
@@ -214,7 +222,13 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
         )
         .get()?.published
       if (article) oldest = Math.min(oldest, Date.parse(article))
-      return { manifest, expiresAt: oldest + retention + 1 }
+      const first = db
+        .query<{ published: string }, []>(
+          "SELECT min(json_extract(payload,'$.published')) published FROM rss_events"
+        )
+        .get()?.published
+      if (first) oldest = Math.min(oldest, Date.parse(first))
+      return { manifest, expiresAt: oldest + retention }
     })
     .immediate()
   db.expiresAt = expiresAt
@@ -287,7 +301,7 @@ export async function poll(
         : Math.min(day, Math.ceil(feed.interval * 1.25))
       db.transaction(() => {
         if (posts) {
-          const data = JSON.stringify(recentPosts(posts, now))
+          const data = JSON.stringify(recentPosts(db, posts, now))
           if (
             db.query('UPDATE feeds SET posts=? WHERE url=? AND posts<>?').run(data, feed.url, data)
               .changes
@@ -356,7 +370,7 @@ export async function poll(
               `INSERT OR IGNORE INTO feeds(url,posts,etag,modified,due,interval,checked,success) VALUES(?,?,?,?,?,?,?,?)`,
               [
                 link,
-                JSON.stringify(recentPosts(posts, now)),
+                JSON.stringify(recentPosts(db, posts, now)),
                 validators.etag,
                 validators.modified,
                 now + interval,

@@ -1,6 +1,6 @@
 import { maxQuery } from '../../../shared/search'
 
-export const tabs = ['All', 'Unread', 'Saved'] as const
+export const tabs = ['All', 'Unread', 'Saved', 'Most Read'] as const
 export const dateRanges = [
   ['', 'Any time'],
   ['1', 'Last 24 hours'],
@@ -18,6 +18,7 @@ export type Filters = {
   topics: string[]
   sources: string[]
   days: (typeof dateRanges)[number][0]
+  window?: '24h' | '7d'
   oldest: boolean
 }
 
@@ -83,7 +84,8 @@ function selected(values: string[], size: number, limit: number) {
 
 export function readFilters(params: URLSearchParams): Filters {
   return {
-    tab: tabs.find((tab) => tab.toLowerCase() === params.get('view')) ?? 'All',
+    tab: tabs.find((tab) => tab.toLowerCase().replace(' ', '-') === params.get('view')) ?? 'All',
+    window: params.get('window') === '7d' ? '7d' : '24h',
     query: (params.get('q') ?? '').slice(0, maxQuery),
     topics: selected(params.getAll('topic'), 256, maxTopics),
     sources: selected(params.getAll('source'), 2048, maxSources),
@@ -97,12 +99,13 @@ export function filterParams(filters: Filters, since?: string) {
   if (filters.query.trim()) params.set('q', filters.query.trim())
   for (const topic of [...filters.topics].sort()) params.append('topic', topic)
   for (const source of [...filters.sources].sort()) params.append('source', source)
-  if (filters.oldest) params.set('sort', 'old')
+  if (filters.tab === 'Most Read') params.set('window', filters.window ?? '24h')
+  else if (filters.oldest) params.set('sort', 'old')
   if (since !== undefined) {
     if (since) params.set('since', since)
   } else {
     if (filters.days) params.set('days', filters.days)
-    if (filters.tab !== 'All') params.set('view', filters.tab.toLowerCase())
+    if (filters.tab !== 'All') params.set('view', filters.tab.toLowerCase().replace(' ', '-'))
   }
   return params
 }

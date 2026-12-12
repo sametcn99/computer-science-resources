@@ -1,3 +1,4 @@
+import { signed } from '../../shared/rss/links'
 import { Parser } from 'htmlparser2'
 import { SaxesParser } from 'saxes'
 import { domain, download, HttpError, maxUrlLength, type Validators } from '../download'
@@ -134,6 +135,7 @@ function plain(value: string | undefined, limit: number) {
 }
 
 export type FeedPosts = {
+  publisherUrl?: string
   title: string
   url: string
   summary: string
@@ -212,11 +214,25 @@ export function parseFeed(xml: string, base: URL): FeedPosts {
     const summary = plain(item.summary || item.description, 240)
     item = undefined
     if (!title || !url || url.href === base.href || date > Date.now()) return
-    for (const key of [...url.searchParams.keys()])
+    // Preserve publisher campaign parameters for outbound navigation while
+    // keeping the existing canonical deduplication and saved-state key.
+    const publisher = new URL(url)
+    if (publisher.href.length > maxUrlLength) return
+    const preserve = signed(publisher)
+    for (const key of [...url.searchParams.keys()]) {
       if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key)
+      if (!preserve && /^(fbclid|gclid)$/i.test(key)) publisher.searchParams.delete(key)
+    }
     const published = Number.isFinite(date) ? new Date(date).toISOString() : null
     if (url.href.length > maxUrlLength) return
-    posts.set(url.href, { title, url: url.href, published, summary })
+    const publisherUrl = publisher.href
+    posts.set(url.href, {
+      title,
+      url: url.href,
+      published,
+      summary,
+      ...(publisherUrl !== url.href ? { publisherUrl } : {})
+    })
   })
   parser.write(xml).close()
   if (!posts.size) throw Error('No usable entries')

@@ -39,6 +39,71 @@ CREATE INDEX IF NOT EXISTS history ON deliveries(connection,created);
 CREATE TABLE IF NOT EXISTS limits(bucket TEXT PRIMARY KEY,count INTEGER,expires INTEGER);
 PRAGMA secure_delete=ON; PRAGMA temp_store=MEMORY;`)
 
+// Older rendered webhook bodies have no reliable publication dates.
+db.transaction(() => {
+  if (!db.query("SELECT 1 FROM pragma_table_info('items') WHERE name='expires'").get()) {
+    db.run(
+      'ALTER TABLE items ADD COLUMN expires INTEGER; ALTER TABLE deliveries ADD COLUMN expires INTEGER'
+    )
+    for (const row of db
+      .query<{ connection: string; url: string; article: string }, []>(
+        'SELECT connection,url,article FROM items WHERE article IS NOT NULL'
+      )
+      .all()) {
+      const p = box.decrypt<Article>(row.connection, 'article', row.url, row.article)
+      db.run('UPDATE items SET expires=? WHERE connection=? AND url=?', [
+        expiry(p),
+        row.connection,
+        row.url
+      ])
+    }
+    // Legacy custom templates need not include a date or URL. Recover a
+    // conservative deadline from the consumed item keys for pending sends.
+    const pending = db
+      .query<{ connection: string }, []>(
+        'SELECT DISTINCT connection FROM deliveries WHERE body IS NOT NULL'
+      )
+      .all()
+    if (pending.length) {
+      const source = runtime()
+      const events =
+        source
+          ?.query<{ url: string; published: string }, []>(
+            "SELECT url,json_extract(payload,'$.published') published FROM rss_events"
+          )
+          .all() ?? []
+      for (const { connection } of pending) {
+        const consumed = new Set(
+          db
+            .query<{ url: string }, [string]>(
+              'SELECT url FROM items WHERE connection=? AND article IS NULL'
+            )
+            .all(connection)
+            .map((r) => r.url)
+        )
+        let earliest = Infinity
+        for (const event of events) {
+          if (!consumed.size) break
+          if (consumed.delete(box.mac('item', connection, event.url)))
+            earliest = Math.min(earliest, Date.parse(event.published) + 2592000000)
+        }
+        const until = consumed.size || !Number.isFinite(earliest) ? 0 : earliest
+        db.run('UPDATE deliveries SET expires=? WHERE connection=? AND body IS NOT NULL', [
+          until,
+          connection
+        ])
+      }
+    }
+    db.run('DELETE FROM items WHERE article IS NULL')
+    db.run('DELETE FROM deliveries WHERE expires<=?', [Date.now()])
+  }
+  db.run(
+    'CREATE INDEX IF NOT EXISTS items_expiry ON items(expires);CREATE INDEX IF NOT EXISTS delivery_expiry ON deliveries(expires)'
+  )
+}).immediate()
+function expiry(p: Article) {
+  return p === sample ? Date.now() + 86400000 : (Date.parse(p.published ?? '') || 0) + 2592000000
+}
 initMetrics(db)
 db.run('CREATE TABLE IF NOT EXISTS retired(owner TEXT,ref TEXT PRIMARY KEY)')
 export function remove(id: string) {
@@ -213,10 +278,11 @@ export function recent(c: Config, count: number) {
   return posts
 }
 function add(id: string, p: Article) {
+  if (expiry(p) <= Date.now()) return
   const ref = box.mac('item', id, p.url)
   const insert = db
-    .query('INSERT OR IGNORE INTO items VALUES(?,?,?,?)')
-    .run(id, ref, box.encrypt(id, 'article', ref, p), Date.now())
+    .query('INSERT OR IGNORE INTO items(connection,url,article,created,expires) VALUES(?,?,?,?,?)')
+    .run(id, ref, box.encrypt(id, 'article', ref, p), Date.now(), expiry(p))
   if (insert.changes) db.query('INSERT OR IGNORE INTO wakeups VALUES(?,0)').run(id)
 }
 export function activate(id: string, c: Config) {
@@ -232,6 +298,8 @@ export function queue(id: string, c: Config, posts: Article[], test = false) {
     for (const post of posts) queue(id, c, [post], test)
     return
   }
+  const expires = Math.min(...posts.map(expiry))
+  if (expires <= Date.now()) return
   const delivery = crypto.randomUUID()
   const now = Date.now()
   const body = render(
@@ -267,7 +335,7 @@ export function queue(id: string, c: Config, posts: Article[], test = false) {
     return
   }
   db.run(
-    "INSERT INTO deliveries(id,connection,body,status,created,due) VALUES(?,?,?,'pending',?,?)",
+    "INSERT INTO deliveries(id,connection,body,status,created,due,expires) VALUES(?,?,?,'pending',?,?,?)",
     [
       delivery,
       id,
@@ -277,7 +345,8 @@ export function queue(id: string, c: Config, posts: Article[], test = false) {
         notification: notificationHeaders(c, posts[0])
       }),
       now,
-      now
+      now,
+      expires
     ]
   )
 }
@@ -379,7 +448,7 @@ function consume(row: Row) {
   const c: Config = decrypt(row.id, row.config)
   const pending = db
     .query<{ url: string; article: string; created: number }, [string, number]>(
-      'SELECT url,article,created FROM items WHERE connection=? AND article IS NOT NULL ORDER BY created LIMIT ?'
+      "SELECT url,article,created FROM items WHERE connection=? AND article IS NOT NULL AND expires>unixepoch('subsec')*1000 ORDER BY created LIMIT ?"
     )
     .all(row.id, c.schedule === 'Instant' ? 1 : c.limit)
   if (!pending.length) {
@@ -442,7 +511,7 @@ async function dispatch() {
       },
       [number]
     >(`SELECT d.id,d.connection,c.config,c.epoch,d.attempts,d.body FROM deliveries d JOIN connections c ON c.id=d.connection
- WHERE c.status='active' AND d.status='pending' AND d.due<=? AND NOT EXISTS(SELECT 1 FROM deliveries busy WHERE busy.connection=d.connection AND busy.status='sending') ORDER BY d.due LIMIT 1`)
+ WHERE c.status='active' AND d.status='pending' AND d.due<=? AND d.expires>unixepoch('subsec')*1000 AND NOT EXISTS(SELECT 1 FROM deliveries busy WHERE busy.connection=d.connection AND busy.status='sending') ORDER BY d.due LIMIT 1`)
     .get(Date.now())
   if (!job) return false
   const start = Date.now()
@@ -530,6 +599,7 @@ export function cleanup(now = Date.now()) {
   db.run("DELETE FROM deliveries WHERE created<? AND status IN ('success','failed')", [
     now - 604800000
   ])
-  db.run('DELETE FROM items WHERE article IS NULL AND created<?', [now - 30 * 86400000])
+  db.run('DELETE FROM items WHERE expires<=?', [now])
+  db.run('DELETE FROM deliveries WHERE expires<=?', [now])
   db.run('DELETE FROM limits WHERE expires<?', [now])
 }

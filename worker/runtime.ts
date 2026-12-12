@@ -70,7 +70,13 @@ const runtimeV5 = `
   ) WITHOUT ROWID;
 `
 
-const migrations = [runtimeV1, runtimeV2, runtimeV3, runtimeV4, runtimeV5]
+const runtimeV6 = `
+ CREATE TABLE IF NOT EXISTS rss_events(sequence INTEGER PRIMARY KEY AUTOINCREMENT,url TEXT UNIQUE,payload TEXT,discovered INTEGER);
+ CREATE INDEX IF NOT EXISTS rss_permalink ON rss_events(json_extract(payload,'$.articleId'));
+ CREATE INDEX IF NOT EXISTS rss_published ON rss_events(json_extract(payload,'$.published'));
+ CREATE INDEX IF NOT EXISTS rss_publisher ON rss_events(json_extract(payload,'$.source.url'),json_extract(payload,'$.published') DESC);
+`
+const migrations = [runtimeV1, runtimeV2, runtimeV3, runtimeV4, runtimeV5, runtimeV6]
 
 function migrate(db: Database) {
   // Take the writer lock before reading the version, including on concurrent first boot.

@@ -239,7 +239,7 @@ try {
     ...expired,
     title: 'Expiringsoon',
     url: sourceUrl + 'boundary',
-    published: new Date(now - retention).toISOString()
+    published: new Date(now - retention + 1).toISOString()
   }
   const recent = {
     ...expired,
@@ -293,10 +293,10 @@ try {
     expect(JSON.parse(new TextDecoder().decode(Bun.gunzipSync(archive)))).toEqual(
       currentVersion.initial
     )
-    expect(restarted.expiresAt).toBe(now + retention + 1)
-    publish(restarted, now + retention + 1)
+    expect(restarted.expiresAt).toBe(now + retention)
+    publish(restarted, now + retention)
     expect(current(restarted).version).toBe('empty')
-    for (const name of ['publications', 'positions', 'articles', 'terms'])
+    for (const name of ['publications', 'positions', 'articles', 'terms', 'rss_events'])
       expect(restarted.query('SELECT count(*) FROM ' + name).values()).toEqual([[0]])
     expect(restarted.query('SELECT posts FROM feeds').values()).toEqual([['[]']])
     expect(restarted.expiresAt).toBe(Infinity)

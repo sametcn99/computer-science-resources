@@ -13,16 +13,7 @@ export const sponsorPath = '/sponsor'
 export const resourcesSponsorPath = sponsorPath + '#resources-spot'
 export const rssSponsorPath = sponsorPath + '#rss-spot'
 export const sponsorshipUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(siteName + ' sponsorship')}`
-export function referralUrl(href: string) {
-  const url = new URL(href)
-  const referral = new URLSearchParams()
-  if (!url.searchParams.has('utm_source')) referral.set('utm_source', site.hostname)
-  if (!url.searchParams.has('utm_medium')) referral.set('utm_medium', 'referral')
-  // Append to the original query so existing parameter encoding stays intact.
-  if (referral.size) url.search += (url.search ? '&' : '?') + referral.toString()
-  return url.href
-}
-
+export { referralUrl } from '../../shared/rss/links'
 export const agentSearch = {
   instructions: 'Search the computer science archive by keyword. Results are returned as Markdown.',
   endpoint: origin + '/.well-known/search?q={query}',

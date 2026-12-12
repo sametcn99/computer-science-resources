@@ -393,7 +393,7 @@ function TopicChips({
     return (
       <button
         type="button"
-        className={`rss-chip rss-topic-chip ${rssChipClasses}`}
+        className={`rss-chip rss-topic-chip max-700:[.rss-filter-strip_&]:aria-[pressed=false]:hidden! ${rssChipClasses}`}
         key={topic}
         disabled={!active && selected.length >= maxTopics}
         aria-pressed={active}
@@ -417,15 +417,27 @@ export function FeedControls(props: Props) {
     <>
       <FilterPanel {...props} />
       <ViewsPanel filters={filters} sources={props.sources} apply={apply} />
-      <button
-        type="button"
-        className={`rss-control ${rssControlClasses}`}
-        aria-label="Sort posts"
-        onClick={() => apply({ oldest: !filters.oldest })}
-      >
-        <ArrowDownUp aria-hidden="true" />
-        {filters.oldest ? 'Oldest first' : 'Newest first'}
-      </button>
+      {filters.tab === 'Most Read' ? (
+        <select
+          className="rounded-lg bg-(--slate-3) text-xs px-2 min-h-9"
+          aria-label="Most read period"
+          value={filters.window ?? '24h'}
+          onChange={(e) => apply({ window: e.target.value === '7d' ? '7d' : '24h' })}
+        >
+          <option value="24h">Last 24 hours</option>
+          <option value="7d">Last 7 days</option>
+        </select>
+      ) : (
+        <button
+          type="button"
+          className={`rss-control ${rssControlClasses}`}
+          aria-label="Sort posts"
+          onClick={() => apply({ oldest: !filters.oldest })}
+        >
+          <ArrowDownUp aria-hidden="true" />
+          {filters.oldest ? 'Oldest first' : 'Newest first'}
+        </button>
+      )}
     </>
   )
 }

@@ -368,7 +368,11 @@ try {
   queue(
     'telegram',
     telegram,
-    [sample, sample].map((p) => ({ ...p, title: 'a'.repeat(2200) }))
+    [sample, sample].map((p) => ({
+      ...p,
+      published: new Date().toISOString(),
+      title: 'a'.repeat(2200)
+    }))
   )
   expect(
     db.query("SELECT id FROM deliveries WHERE connection='telegram' AND status='pending'").all()
@@ -384,7 +388,11 @@ try {
     queue(
       'telegram',
       notification,
-      [sample, sample].map((p) => ({ ...p, title: '📰'.repeat(550) }))
+      [sample, sample].map((p) => ({
+        ...p,
+        published: new Date().toISOString(),
+        title: '📰'.repeat(550)
+      }))
     )
     expect(
       db.query("SELECT id FROM deliveries WHERE connection='telegram' AND status='pending'").all()
@@ -493,7 +501,7 @@ try {
         db.run("DELETE FROM deliveries WHERE connection='telegram'")
         const posts = Array.from(
           { length: style === 'Block Kit' ? 30 : style === 'Embeds' ? 11 : 2 },
-          (_, i) => ({ ...sample, url: sample.url + i })
+          (_, i) => ({ ...sample, published: new Date().toISOString(), url: sample.url + i })
         )
         queue('telegram', app, posts)
         const requests = queued()

@@ -1,3 +1,4 @@
+import { ranked } from './ranked'
 import type { Database } from 'bun:sqlite'
 import { runtime } from '../../../shared/runtime/database'
 import { current } from '../../../shared/rss/publication'
@@ -52,10 +53,14 @@ function search(params: URLSearchParams, limit: number, db?: Database) {
     !['page', 'keys', 'sources', 'facets', 'initial'].includes(mode)
   )
     return invalid()
+  const window = params.get('window')
+  if (window !== null && !['7d', '24h'].includes(window)) return invalid()
   const publication = current(db)
   if (mode === 'initial') return json(publication)
   const version = params.get('version') ?? publication.version
   if (version !== publication.version && version !== publication.previous) return invalid(409)
+  if (db && window && (mode === 'page' || mode === 'keys'))
+    return ranked(db, window, version, mode, term, sources, topics, since, after, limit, stacked)
   if (!db || !publication.count) {
     if (mode === 'facets') return json({ version, sources: [], topics: [] })
     if (mode === 'sources') return json({ version, sources: [] })

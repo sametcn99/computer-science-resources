@@ -22,6 +22,7 @@ import { Shell } from '../library'
 import { AgentCard } from '../agent-card'
 import { BrowsingSwitches } from '../browsing-switches'
 import { FeedResults } from './feed-results'
+import { report, Share } from './article-actions'
 import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
 import { ResultsSkeleton, Skeleton } from '../skeleton'
@@ -189,10 +190,10 @@ export default function Reader({
   }, [saved, isSaved, selectedTopics, selectedSources, since, query, oldest])
   const filtered = isSaved ? local : (feed.page?.rows ?? [])
   const visiblePosts = useMemo(() => {
-    if (!isSaved) return filtered
+    if (!isSaved) return filtered.filter((p) => !p.expiresAt || p.expiresAt > now)
     const end = stacked ? groupedLength(filtered, limit, (post) => post.source.url) : limit
     return filtered.slice(0, end)
-  }, [filtered, limit, isSaved, stacked])
+  }, [filtered, limit, isSaved, stacked, now])
   const matches = isSaved ? local.length : (feed.page?.total ?? 0)
   const status = isSaved ? 'ready' : feed.error ? 'error' : feed.loading ? 'loading' : 'ready'
   const waitingForFilter = status === 'loading' && !feed.page
@@ -308,7 +309,7 @@ export default function Reader({
                 <noscript>{rssCount.toLocaleString('en')} posts</noscript>
               </>
             ) : (
-              matches.toLocaleString('en') + ' posts'
+              matches.toLocaleString('en') + (matches === 1 ? ' post' : ' posts')
             )}
           </span>
         </div>
@@ -352,7 +353,7 @@ export default function Reader({
               [&_.rss-agent-control]:col-start-2 [&_.rss-agent-control]:row-start-1 @min-[640px]:[&_.rss-agent-control]:col-start-3"
           >
             <div
-              className="filters flex items-center gap-0.5 [&>*:hover]:bg-(--slate-3) [&>*:hover]:text-(--slate-12)
+              className="filters flex flex-wrap items-center gap-0.5 [&>*:hover]:bg-(--slate-3) [&>*:hover]:text-(--slate-12)
               [&>*]:h-[34px] [&>*]:px-2.5 [&>*]:rounded-[7px] [&>*]:text-[13px] [&>*]:font-[520] [&>*]:text-(--soft)
               [&>[aria-pressed=true]]:bg-(--slate-4) [&>[aria-pressed=true]]:text-(--slate-12)
               [&>[aria-pressed=true]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)]
@@ -525,6 +526,11 @@ export default function Reader({
               const publishedAt = published ? fullDate.format(new Date(published)) + ' UTC' : ''
               const seen = readSet.has(url)
               const marked = savedSet.has(url)
+              const active = post.articleId && (post.expiresAt ?? 0) > now
+              const open = () => {
+                mark([url], true)
+                if (active) report(post, tab === 'Most Read' ? 'most_read' : 'reader')
+              }
               const action = seen ? 'Mark as unread' : 'Mark as read'
               return (
                 <li
@@ -548,8 +554,8 @@ export default function Reader({
                     [.rss_.results:not(.grid-view)_&]:items-center [.rss_.results:not(.grid-view)_&]:gap-[5px_16px]
                     [.rss_.results:not(.grid-view)_&]:p-[12px_16px] [.rss_.results:not(.grid-view)_&_p]:[grid-area:summary]
                     [.rss_.results:not(.grid-view)_&_p]:m-0 [.rss_.results[data-view=compact]_&_h2]:text-[14px]
-                    max-700:[.rss_.results[data-view=list]_&]:grid-cols-[minmax(0,1fr)]
-                    max-700:[.rss_.results[data-view=list]_&]:[grid-template-areas:'source'_'title'_'summary'_'details']"
+                    max-700:[.rss_.results:not(.grid-view)_&]:grid-cols-[minmax(0,1fr)]
+                    max-700:[.rss_.results:not(.grid-view)_&]:[grid-template-areas:'source'_'title'_'summary'_'details']"
                   key={url}
                   data-read={seen}
                   data-post-url={url}
@@ -594,6 +600,9 @@ export default function Reader({
                             tabIndex={0}
                           >
                             {posted}
+                            {tab === 'Most Read' && post.opens
+                              ? ' · ' + post.opens + (post.opens === 1 ? ' open' : ' opens')
+                              : ''}
                             <span className={`sr ${srClasses}`}> · {publishedAt}</span>
                           </time>
                           <span
@@ -611,12 +620,20 @@ export default function Reader({
                   </div>
                   <h2>
                     <a
-                      href={post.kind === 'resource' ? url : referralUrl(url)}
+                      href={
+                        post.kind === 'resource'
+                          ? url
+                          : referralUrl(
+                              post.publisherUrl ?? url,
+                              'rss',
+                              tab === 'Most Read' ? 'most_read' : 'reader'
+                            )
+                      }
                       target="_blank"
                       rel="noopener"
-                      onClick={() => mark([url], true)}
+                      onClick={open}
                       onAuxClick={(e) => {
-                        if (e.button === 1) mark([url], true)
+                        if (e.button === 1) open()
                       }}
                     >
                       {title}
@@ -635,8 +652,18 @@ export default function Reader({
                       [.rss_.results:not(.grid-view)_&]:[grid-area:details] [.rss_.results:not(.grid-view)_&]:gap-[12px]
                       [.rss_.results:not(.grid-view)_&]:m-0 [.rss_.results:not(.grid-view)_&]:p-0"
                   >
-                    {view !== 'compact' && <span>{source.topic}</span>}
+                    {view !== 'compact' && <span className="min-w-0 truncate">{source.topic}</span>}
+                    {active && (
+                      <a
+                        className="relative z-1 text-(--accent) font-semibold"
+                        aria-label={'Details for ' + title}
+                        href={'/rss/post/' + post.articleId}
+                      >
+                        Details
+                      </a>
+                    )}
                     <div className="rss-actions flex gap-[4px] [.rss_.results[data-view=compact]_&_button]:size-[32px]">
+                      {active && <Share post={post} compact />}
                       <button
                         type="button"
                         className="bookmark absolute top-[16px] right-[12px] text-[#a1a7ae] rounded-[7px] z-1 size-[36px]
@@ -679,11 +706,13 @@ export default function Reader({
             <h2>
               {query || selectedTopics.length || selectedSources.length || since
                 ? 'No matching posts'
-                : tab === 'Saved'
-                  ? 'No saved posts yet'
-                  : tab === 'Unread'
-                    ? 'You’re all caught up'
-                    : 'No posts yet'}
+                : tab === 'Most Read'
+                  ? 'No article opens in this period'
+                  : tab === 'Saved'
+                    ? 'No saved posts yet'
+                    : tab === 'Unread'
+                      ? 'You’re all caught up'
+                      : 'No posts yet'}
             </h2>
             {since && (
               <button

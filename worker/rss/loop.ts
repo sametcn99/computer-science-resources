@@ -20,7 +20,13 @@ export async function runRSS() {
         if (result.checked || result.discovery) console.log(result)
         record(db, 'rss', start, result.checked + result.discovery, result.failures, result)
         if (!watch) break
-        await Bun.sleep(result.backlog ? 5000 : 60000)
+        const wake = Date.now() + (result.backlog ? 5000 : 60000)
+        // Expiration must not wait for a slow publisher or the next network poll.
+        while (db.expiresAt <= wake) {
+          await Bun.sleep(Math.max(0, db.expiresAt - Date.now()))
+          publish(db)
+        }
+        await Bun.sleep(Math.max(0, wake - Date.now()))
       } while (watch)
     }
   } finally {

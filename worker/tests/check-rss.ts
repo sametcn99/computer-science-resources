@@ -47,6 +47,7 @@ expect(parseFeed(rss(item + item), base)).toStrictEqual([
   {
     title: 'Test & title',
     url: 'https://example.org/post',
+    publisherUrl: 'https://example.org/post?utm_source=rss',
     summary: 'Summary',
     published: '2023-12-06T12:00:00.000Z'
   }

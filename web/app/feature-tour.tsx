@@ -1,5 +1,6 @@
 'use client'
 
+import { MostRead } from './rss/most-read'
 import { agentGuides, connectionPrompts, type connectionGuide } from './agent-guidance'
 import type { ToolName } from './webmcp/schema'
 import { CopyButton } from './copy-button'
@@ -390,6 +391,7 @@ export function FeatureTour({ examples, telegram }: { examples: Example[]; teleg
             ))}
         </div>
       </TourSection>
+      <MostRead />
       <TourSection
         label="Connections"
         color="text-[#c1a5ff]"

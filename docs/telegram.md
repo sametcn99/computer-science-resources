@@ -1,6 +1,6 @@
 # Official Telegram channel
 
-[CSBuddy on Telegram](https://t.me/CSBuddy_feed) follows the public RSS reader. The optional publisher sends one silent message per new article with a bold linked title and an optional quoted summary of up to 300 characters. The footer includes searchable publisher and topic hashtags (for example, `#ExampleDevBlog · #PersonalBlogs`) and the original publication date in UTC when available. Identical tags appear once. **Read article** opens the original post. **More blogs** or **More articles** opens the same topic in the CSBuddy reader. It uses the worker's event stream independently of [personal Connections](rss-connections.md).
+[CSBuddy on Telegram](https://t.me/CSBuddy_feed) follows the public RSS reader. The optional publisher sends one silent message per new article with a bold linked title and an optional quoted summary of up to 300 characters. The footer includes searchable publisher and topic hashtags (for example, `#ExampleDevBlog · #PersonalBlogs`) and the original publication date in UTC when available. Identical tags appear once. The title links straight to the publisher with referral parameters. **Read article** uses a CSBuddy 302 redirect and records an anonymous open. **Details** opens the short RSS summary, related links and sharing controls. Both buttons expire 30 days after publication. The title still works while the original URL remains available. **More blogs** or **More articles** opens the same topic in the CSBuddy reader. It uses the worker's event stream independently of [personal Connections](rss-connections.md).
 
 After the initial catalog import, each eligible new resource gets one channel post with `#NewResource`, **View resource** and **All resources**. The worker skips the initial inventory and keeps its announcement history across restarts. The publisher must have completed its first poll before new events arrive.
 
@@ -17,6 +17,7 @@ On Home, choose **Follow on Telegram** below **Open RSS Feed** to open the confi
 | --- | --- | --- |
 | `TELEGRAM_BOT_TOKEN` | Empty | BotFather token, passed only to the publisher |
 | `TELEGRAM_CHANNEL` | `@CSBuddy_feed` on the official site | Public channel handle including `@`. Set this explicitly for other channels. |
+| `NEXT_PUBLIC_SITE_URL` | `https://csbuddy.dev` | Public origin for buttons and referral links. Match the web build. |
 | `TELEGRAM_SILENT` | `true` | Send without notification sound |
 | `TELEGRAM_PREVIEWS` | `false` | Enable article link previews with `true` |
 
@@ -45,7 +46,7 @@ The publisher uses the [grammY API client](https://grammy.dev/guide/api) for per
 
 The first successful poll records the current event sequence without replaying the archive. On an empty database, the first subsequent batch counts as new. Start after the initial worker import to skip that batch. Polling runs every 15 seconds, reading up to 500 events at a time. Messages are spaced at least 1.5 seconds apart.
 
-The private SQLite file in `/data` stores a cursor per channel, pending payloads, URL history and Telegram message IDs. Back it up with the service stopped. Losing it skips queued work and resets deduplication. The publisher pins the numeric channel ID and pauses if the same handle resolves to another channel. A renamed handle starts a new history.
+The private SQLite file in `/data` stores a cursor per channel, pending payloads, URL history and Telegram message IDs. At the 30-day publication deadline the publisher drops queued and completed rows while retaining the channel cursor and identity. Old messages on Telegram are unaffected. Back it up with the service stopped. Losing it skips queued work and resets deduplication. The publisher pins the numeric channel ID and pauses if the same handle resolves to another channel. A renamed handle starts a new history.
 
 - For a pause, verify the channel, token and posting permission. The publisher retries channel permission failures after five minutes. Token rejections (401 or 404) disable delivery until restart. Revoke exposed tokens through BotFather and replace the secret.
 - Rate limits respect Telegram's retry delay. Temporary failures back off. A timeout or crash after Telegram accepts a message can produce a duplicate on retry.

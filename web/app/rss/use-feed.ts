@@ -195,7 +195,11 @@ export function useFeed(
           read,
           ids,
           limit: (page?.limit ?? 0) + pageSize,
-          rows: [...(page?.rows ?? []), ...result.rows]
+          rows: key.includes('window=')
+            ? Array.from(
+                new Map([...(page?.rows ?? []), ...result.rows].map((p) => [p.url, p])).values()
+              )
+            : [...(page?.rows ?? []), ...result.rows]
         })
     }
     load().catch((error) => {
@@ -209,6 +213,7 @@ export function useFeed(
     first,
     batch,
     query,
+    key,
     needsPage,
     read,
     latest.version,

@@ -83,7 +83,7 @@ WORKDIR /app/web
 COPY --from=build --chown=bun:bun /app/web/.next/static ./.next/static
 COPY --from=build --chown=bun:bun /app/web/.search ./.search
 COPY --from=build --chown=bun:bun /app/web/public ./public
-RUN mkdir /storage && chown bun:bun /storage
+RUN mkdir /storage /outbound && chown bun:bun /storage /outbound
 USER bun
 EXPOSE 3000
 CMD ["bun", "server.js"]

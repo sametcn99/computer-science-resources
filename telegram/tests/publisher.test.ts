@@ -18,7 +18,7 @@ function fixture() {
   const add = (url: string, payload = JSON.stringify({ ...sample, url })) =>
     source.run('INSERT INTO rss_events(url,payload) VALUES(?,?)', [url, payload])
   add('https://example.org/archive')
-  const queue = store(':memory:', settings.channel)
+  const queue = store(':memory:', settings.channel, () => Date.parse(sample.published!))
   queue.ingest(source)
   return { source, add, queue }
 }
@@ -90,7 +90,7 @@ test('publisher and topic are separate searchable hashtags', () => {
 test('skip archive, deliver in order, survive restarts and deduplicate by URL', async () => {
   const dir = mkdtempSync(tmpdir() + '/telegram-')
   const { source, add } = fixture()
-  const open = () => store(dir + '/db', settings.channel)
+  const open = () => store(dir + '/db', settings.channel, () => Date.parse(sample.published!))
   try {
     let queue = open()
     queue.ingest(source)
