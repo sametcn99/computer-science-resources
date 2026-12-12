@@ -2,8 +2,8 @@ import { liveRanks } from '../live-metadata'
 import { popularPicks, popularPicksByPrice } from '../../../shared/popular'
 import { collectionCopy, metadataFor, schemaPage } from '../seo'
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { pages, sections } from '../catalog'
+import { notFound, redirect } from 'next/navigation'
+import { legacyPages, pages, sections } from '../catalog'
 import { origin, resourcePath } from '../shared'
 import { HomePage, homeInfo } from '../home'
 import Archive from '../archive'
@@ -12,11 +12,15 @@ type Props = { params: Promise<{ path?: string[] }> }
 export const revalidate = 300
 export const dynamicParams = false
 export function generateStaticParams() {
-  return ['/resources', ...pages.keys()].map((path) => ({ path: path.split('/').filter(Boolean) }))
+  return ['/resources', ...pages.keys(), ...legacyPages.keys()].map((path) => ({
+    path: path.split('/').filter(Boolean)
+  }))
 }
 async function resolve({ params }: Props) {
   const path = '/' + ((await params).path ?? []).join('/')
   if (path === '/') return null
+  const destination = legacyPages.get(path)
+  if (destination) redirect(destination)
   // Keep the catalog and JSON API's global collection identifier stable.
   const entry = pages.get(path === '/resources' ? '/' : path)
   if (!entry?.collection.rows.length) notFound()
@@ -25,7 +29,7 @@ async function resolve({ params }: Props) {
     ...entry,
     canonical: entry.canonical === '/' ? '/resources' : entry.canonical,
     path,
-    ...collectionCopy(c, page)
+    ...collectionCopy(c, page, entry.window)
   }
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -84,6 +88,7 @@ export default async function Page(props: Props) {
         key={path}
         collection={collection}
         initialRows={rows}
+        initialWindow={entry.window}
         rowCount={catalogRows.length}
         page={page}
         sections={sections}

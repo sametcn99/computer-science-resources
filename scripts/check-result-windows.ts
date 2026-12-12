@@ -476,12 +476,33 @@ try {
   }
   await carousel.close()
   const grouped = await page()
+  const videos = '/resources/courses/video-courses'
+  await grouped.goto(videos + '/page/3')
+  await grouped.locator('.results[aria-busy=false]').waitFor()
+  expect(await grouped.locator('.results > li').count()).toBe(pageSize)
+  await grouped.getByLabel('Previous page').click()
+  await grouped.waitForURL('**' + videos + '/page/2')
+  await grouped.locator('.results[aria-busy=false]').waitFor()
+  expect(await grouped.locator('.results > li').count()).toBe(pageSize)
+  const stack = grouped.locator('.results > .source-stack').first()
+  const members = await stack.locator('.card').count()
+  expect(members).toBeGreaterThan(1)
+  await stack.locator('summary').click()
+  await stack.locator('details[open] .card').first().waitFor()
+  expect(await grouped.locator('.results .card:visible, .results summary:visible').count()).toBe(
+    pageSize + members - 1
+  )
+  await grouped.getByRole('switch', { name: 'Stack by source' }).click()
+  await grouped.locator('.results[aria-busy=false]').waitFor()
+  expect(await grouped.locator('.results .card').count()).toBe(pageSize)
+  await grouped.getByRole('switch', { name: 'Stack by source' }).click()
+  await grouped.locator('.results > .source-stack').first().waitFor()
   const collection = '/resources/games'
   await grouped.goto(collection)
   const slots = grouped.locator('.results > li')
   await grouped.waitForFunction(
     () =>
-      document.querySelectorAll('.results .card').length === 24 &&
+      document.querySelectorAll('.results > li').length === 24 &&
       document.querySelector('.results > .source-stack')
   )
   const links = () =>
@@ -489,7 +510,8 @@ try {
   const editorialPage = async (page: number) => {
     const { rows }: { rows: Entry[] } = await (
       await grouped.request.get(
-        '/collection-search.json?' + new URLSearchParams({ collection, page: String(page) })
+        '/collection-search.json?' +
+          new URLSearchParams({ collection, page: String(page), mode: 'stacked' })
       )
     ).json()
     return rows.map(resourcePath)
@@ -499,7 +521,7 @@ try {
   await grouped.getByLabel('Next page').click()
   await grouped.waitForFunction(
     () =>
-      document.querySelectorAll('.results .card').length === 24 && location.pathname.endsWith('/2')
+      document.querySelectorAll('.results > li').length === 24 && location.pathname.endsWith('/2')
   )
   const secondPage = await editorialPage(2)
   await grouped.waitForFunction(
@@ -511,7 +533,7 @@ try {
   await grouped.getByLabel('Previous page').click()
   await grouped.waitForFunction(
     (base) =>
-      document.querySelectorAll('.results .card').length === 24 && location.pathname === base,
+      document.querySelectorAll('.results > li').length === 24 && location.pathname === base,
     collection
   )
   await grouped.waitForFunction(

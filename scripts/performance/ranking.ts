@@ -1,6 +1,6 @@
 import { expect } from 'bun:test'
 import { Database } from 'bun:sqlite'
-import { sourceHost } from '../../shared/source-runs'
+import { sourceSlots, slotWindow } from '../../shared/source-runs'
 import { catalogOrder, currentCatalogOrder } from '../../shared/runtime/catalog-order'
 import { catalogOrderId } from '../../web/app/catalog'
 import { pageSize } from '../../web/app/shared'
@@ -20,30 +20,22 @@ const db = new Database('web/.search/resources.sqlite', { readonly: true })
 try {
   const start = performance.now()
   const urls: string[] = JSON.parse(order)
-  const starts: number[] = []
-  let previous = ''
-  for (const [index, url] of urls.entries()) {
-    const host = sourceHost(url)
-    if (host !== previous) starts.push(index)
-    previous = host
-  }
-  const boundaries = Array.from(
-    { length: Math.ceil(starts.length / pageSize) },
-    (_, i) => starts[i * pageSize]
-  )
+  const starts = sourceSlots(urls, pageSize)
+  const pageCount = Math.ceil(starts.length / pageSize)
   const setupMs = performance.now() - start
   const statement = db.query<{ payload: string }, [string]>(
     `SELECT i.payload FROM json_each(?) k ${join} items i ON i.url=k.value ${join} membership m ON m.id=i.id AND m.base='/' ORDER BY k.key`
   )
   function cached(page: number) {
-    const slice = urls.slice(boundaries[page - 1], boundaries[page])
+    const { start, end, stacks } = slotWindow(starts, urls.length, page, pageSize)
+    const slice = urls.slice(start, end)
     const rows = statement.all(JSON.stringify(slice)).map((r) => JSON.parse(r.payload))
-    return { rows, total: urls.length, slots: starts.length, page, suggestion: undefined }
+    return { rows, total: urls.length, slots: starts.length, stacks, page, suggestion: undefined }
   }
   const current = (page: number) =>
     queryCatalog(db, '', '/', 'all', '0', page, false, false, true, order)
-  const pages = [1, 2, 100, boundaries.length]
-  if (boundaries.length < 100) throw Error('Expected at least 100 groups of pages')
+  const pages = [1, 2, 100, pageCount]
+  if (pageCount < 100) throw Error('Expected at least 100 groups of pages')
   const results = []
   for (const page of pages) {
     expect(current(page)).toEqual(cached(page))
@@ -73,7 +65,7 @@ try {
         setupMs,
         urls: urls.length,
         slots: starts.length,
-        pages: boundaries.length,
+        pages: pageCount,
         results
       },
       null,

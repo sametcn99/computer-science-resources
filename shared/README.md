@@ -6,6 +6,7 @@ These modules define data formats and behavior used across CSBuddy services. Kee
 
 [Catalog settings](../data/catalog-settings/) and [resource moves](../data/resource-moves.json) supply the editorial rules for shared catalog helpers.
 
+- [source-runs.ts](source-runs.ts) groups the ordered catalog before pagination. Static pages, indexed search and saved selections use the same visible positions.
 - [runtime/](runtime/) reads worker state, page dates and catalog order. Schema changes belong in [worker/runtime.ts](../worker/runtime.ts).
 - [rss/](rss/) contains article, link, ranking and publication helpers. Feed fetching and publishing live in [worker/rss/](../worker/rss/README.md).
 - [connection-schema.ts](connection-schema.ts), [destinations.ts](destinations.ts) and [payloads.ts](payloads.ts) support connection configuration and delivery.

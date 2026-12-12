@@ -195,5 +195,12 @@ export function queryCatalog(
       term
     )
   }
-  return { rows, total, page: window?.page ?? page, slots: window?.slots, suggestion }
+  return {
+    rows,
+    total,
+    page: window?.page ?? page,
+    slots: window?.slots,
+    stacks: window?.stacks,
+    suggestion
+  }
 }

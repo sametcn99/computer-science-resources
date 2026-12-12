@@ -22,7 +22,7 @@ import {
   Terminal,
   ArrowRight
 } from 'lucide-react'
-import type { Collection } from './catalog'
+import type { Collection, CatalogPage } from '../../shared/catalog'
 import {
   resourcesSponsorPath,
   pageSize,
@@ -54,6 +54,7 @@ const sorts = ['Default', 'Name A–Z', 'Name Z–A', 'Popularity']
 type Props = {
   collection: Omit<Collection, 'rows'>
   initialRows: Entry[]
+  initialWindow: CatalogPage['window']
   rowCount: number
   page: number
   sections: NavigationSection[]
@@ -105,6 +106,7 @@ function SortMenu({ sort, onChange }: { sort: string; onChange: (value: string) 
 export default function Archive({
   collection: c,
   initialRows,
+  initialWindow,
   rowCount,
   sections,
   page,
@@ -196,7 +198,8 @@ export default function Archive({
   })
   if (version && local) params.set('rank', version)
   const key = params.toString()
-  const grouped = local && mounted && stacked && !infinite
+  const grouped = stacked && !infinite
+  const flat = mounted && !stacked && !infinite
   const load = useMemo(
     () => resourcePages(key, savedUrls, grouped, refreshRanking),
     [key, savedUrls, grouped, refreshRanking]
@@ -209,17 +212,25 @@ export default function Archive({
     snapshot &&
     snapshot.catalog === document.body.dataset.catalog &&
     Date.now() - snapshot.at < 86400000
-  // Public pages keep their editorial slice. Grouping can only collapse adjacent cards within it.
-  const remote = version !== undefined && (infinite || local || current !== page)
+  // Numbered public pages already have their complete grouped editorial window.
+  // Flat and virtual views use the original 24-row offsets.
+  const reuseFlat =
+    flat && !local && current === page && initialWindow.start === (page - 1) * pageSize
+  const remote =
+    version !== undefined && !reuseFlat && (infinite || flat || local || current !== page)
   const quick: ResourcePage | undefined = fresh
     ? { rows: [snapshot.row], total: 1, page: 1 }
-    : remote && searchPage?.load === load && searchPage.requested === current
-      ? searchPage.data
-      : undefined
+    : reuseFlat
+      ? { rows: initialRows.slice(0, pageSize), total: rowCount, page }
+      : remote && searchPage?.load === load && searchPage.requested === current
+        ? searchPage.data
+        : undefined
   // Keep the committed page in place while fetching another page of the same query.
   const displayed =
     quick ??
-    (!infinite && !failed && local && searchPage?.load === load ? searchPage.data : undefined)
+    (!infinite && !failed && (local || flat) && searchPage?.load === load
+      ? searchPage.data
+      : undefined)
   const waiting = !displayed && (remote || local || current !== page)
   const ready = mounted && version !== undefined && !waiting
   useEffect(() => {
@@ -282,7 +293,8 @@ export default function Archive({
   }
   const suggestion = displayed?.suggestion
   const resultCount = displayed?.total ?? (savedOnly ? 0 : rowCount)
-  const count = Math.ceil((displayed?.slots ?? resultCount) / pageSize)
+  const slots = displayed ? displayed.slots : initialWindow.slots
+  const count = Math.ceil((slots ?? resultCount) / pageSize)
   const active = displayed?.page ?? Math.min(current, count || 1)
   const selectedPrice = prices.find((value) => value === price)
   const priced = selectedPrice && !c.price ? c.picksByPrice?.[selectedPrice] : undefined
@@ -323,7 +335,11 @@ export default function Archive({
       saved: next.savedOnly ? '1' : '',
       q: next.query.trim(),
       price: c.topic || next.price === 'all' ? '' : next.price,
-      sort: next.sort === sorts[0] ? '' : String(sorts.indexOf(next.sort)),
+      // Keep flat page numbers out of the grouped document redirect.
+      sort:
+        next.sort === sorts[0] && !(flat && next.current > 1)
+          ? ''
+          : String(sorts.indexOf(next.sort)),
       page: next.current > 1 ? String(next.current) : ''
     })) {
       if (value) params.set(key, value)
@@ -772,6 +788,7 @@ export default function Archive({
         >
           <SourceStacks
             rows={results}
+            stacks={displayed ? displayed.stacks : initialWindow.stacks}
             source={resourceSource}
             label={resourceSource}
             title={entryTitle}
@@ -857,7 +874,7 @@ export default function Archive({
           base={canonicalBase}
           page={active}
           count={count}
-          local={local}
+          local={local || flat}
           grouped={grouped}
           canJump={mounted}
           onChange={(n) => {

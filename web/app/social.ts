@@ -23,10 +23,10 @@ function register(path: string, card: SocialCard) {
   files.set(path, id)
 }
 
-for (const [path, { collection: c, page }] of pages) {
+for (const [path, { collection: c, page, window }] of pages) {
   const category = categories.find((item) => item.id === c.category)
   const count = c.rows.length
-  const pageCount = Math.ceil(count / pageSize)
+  const pageCount = Math.ceil(window.slots / pageSize)
   const home = c.base === '/'
   let label = c.topic ? category!.label : 'Category'
   let description = c.description
@@ -43,10 +43,10 @@ for (const [path, { collection: c, page }] of pages) {
   }
   if (pageCount > 1) badge = 'Page ' + page + ' of ' + pageCount
   if (page > 1 || c.topic) {
-    const start = (page - 1) * pageSize
+    const start = window.start
     description =
       c.rows
-        .slice(start, start + 4)
+        .slice(start, Math.min(start + 4, window.end))
         .map((row) => row.name)
         .join(' · ') || 'No resources match this filter yet.'
   }

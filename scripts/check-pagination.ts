@@ -1,5 +1,5 @@
 import { expect } from 'bun:test'
-import { all, pages } from '../web/app/catalog'
+import { all, legacyPages, pages } from '../web/app/catalog'
 import { pageSize, type Entry } from '../web/app/shared'
 import { sourceRuns } from '../shared/source-runs'
 import type { Post } from '../shared/rss/posts'
@@ -12,6 +12,23 @@ async function get(path: string, status = 200) {
 }
 const catalog = '/collection-search.json?'
 const feed = '/rss/search.json?'
+// Verify every public collection, including topic, price and alias routes.
+const offsets = new Map<string, number>()
+for (const [path, { collection, page, window }] of pages) {
+  const { start, end, stacks, slots } = window
+  expect(start, path).toBe(offsets.get(collection.base) ?? 0)
+  offsets.set(collection.base, end)
+  const hidden = Object.values(stacks).reduce((sum, n) => sum + n - 1, 0)
+  expect(end - start - hidden, path).toBe(Math.min(pageSize, slots - (page - 1) * pageSize))
+  if (end < collection.rows.length) expect(end - start - hidden, path).toBe(pageSize)
+}
+for (const [path, end] of offsets) expect(end, path).toBe(pages.get(path)!.collection.rows.length)
+for (const [oldPath, destination] of legacyPages) {
+  const row = (Number(oldPath.split('/').at(-1)) - 1) * pageSize
+  const { window } = pages.get(destination === '/resources' ? '/' : destination)!
+  expect(window.start, oldPath).toBeLessThanOrEqual(row)
+  expect(window.end, oldPath).toBeGreaterThan(row)
+}
 for (const [path, { collection, page }] of pages) {
   if (page !== 1) continue
   const data = await get(catalog + new URLSearchParams({ collection: path, page: '2' }))
@@ -19,27 +36,37 @@ for (const [path, { collection, page }] of pages) {
   expect(data.total).toBe(collection.rows.length)
   expect(data.rows).toEqual(collection.rows.slice(offset, offset + pageSize))
 }
-// Walking stacked pages must cover the exact flat sequence, including long boundary runs.
-const scope = '/resources/interactive/coding-exercises'
-for (const sort of ['0', '1']) {
-  const query = catalog + new URLSearchParams({ collection: scope, sort })
-  const flat: [number, string][] = await get(query + '&mode=keys')
-  const urls = flat.map(([, url]) => url)
-  expect(await get(query + '&mode=runs')).toEqual(sourceRuns(urls))
-  if (sort === '0') expect(urls).toEqual(pages.get(scope)!.collection.rows.map(({ url }) => url))
-  const seen: string[] = []
-  let lastHost = ''
-  for (let page = 1; ; page++) {
-    const data = await get(query + '&mode=stacked&page=' + page)
-    const hosts = data.rows.map((r: Entry) => new URL(r.url).hostname.replace(/^www\./, ''))
-    expect(hosts[0]).not.toBe(lastHost)
-    lastHost = hosts.at(-1)
-    const visible = hosts.filter((host: string, index: number) => host !== hosts[index - 1]).length
-    expect(visible).toBe(Math.min(pageSize, data.slots - (page - 1) * pageSize))
-    seen.push(...data.rows.map((r: Entry) => r.url))
-    if (page * pageSize >= data.slots) break
+// A page boundary can cut a long unstacked run, never a collapsed stack.
+for (const scope of [
+  '/resources/interactive/coding-exercises',
+  '/resources/courses/video-courses'
+]) {
+  for (const sort of ['0', '1']) {
+    const query = catalog + new URLSearchParams({ collection: scope, sort })
+    const flat: [number, string][] = await get(query + '&mode=keys')
+    const urls = flat.map(([, url]) => url)
+    const runs = sourceRuns(urls)
+    expect(await get(query + '&mode=runs')).toEqual(runs)
+    if (sort === '0') expect(urls).toEqual(pages.get(scope)!.collection.rows.map(({ url }) => url))
+    const collapsed = new Map(runs.filter(([, n]) => n < pageSize && n < urls.length))
+    const seen: string[] = []
+    for (let page = 1; ; page++) {
+      const data = await get(query + '&mode=stacked&page=' + page)
+      let visible = 0
+      for (let i = 0; i < data.rows.length; ) {
+        const length = collapsed.get(seen.length + i)
+        expect(data.stacks[i]).toBe(length)
+        i += length ?? 1
+        expect(i).toBeLessThanOrEqual(data.rows.length)
+        visible++
+      }
+      seen.push(...data.rows.map((r: Entry) => r.url))
+      expect(visible).toBe(Math.min(pageSize, data.slots - (page - 1) * pageSize))
+      if (seen.length < urls.length) expect(visible).toBe(pageSize)
+      if (page * pageSize >= data.slots) break
+    }
+    expect(seen).toEqual(urls)
   }
-  expect(seen).toEqual(urls)
 }
 const python = await get(catalog + 'q=python&price=free&sort=1')
 const second = await get(catalog + 'q=python&price=free&sort=1&page=2')

@@ -22,7 +22,8 @@ function test(db: Database, rank?: string) {
       rows: expected.rows,
       page: expected.page,
       total: expected.total,
-      slots: expected.slots
+      slots: expected.slots,
+      stacks: expected.stacks
     })
     return result
   }

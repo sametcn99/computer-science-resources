@@ -1,3 +1,4 @@
+import type { CatalogPage } from '../../shared/catalog'
 import type { Metadata } from 'next'
 import { priceLabels } from '../../data/pricing.json'
 import { searchTitles, type Collection } from './catalog'
@@ -48,20 +49,19 @@ export function resourceCopy(row: Entry, summary: string) {
   return { title, description }
 }
 
-export function collectionCopy(c: Collection, page: number) {
+export function collectionCopy(c: Collection, page: number, window: CatalogPage['window']) {
   const home = c.base === '/'
   const price = c.price ? priceLabels[c.price] + ' ' : ''
   const subject = c.guide?.title ?? (home ? fullName : price + (c.searchTitle ?? c.title))
   const suffix = page > 1 ? ' – Page ' + page : ''
   const name = subject + suffix
   const title = home ? name + ' | ' + siteName : branded(name)
-  const start = (page - 1) * pageSize
-  const rows = c.rows.slice(start, start + pageSize)
+  const rows = c.rows.slice(window.start, window.end)
   let description = c.description
   if (!rows.length)
     description = 'No results for ' + subject + '. Browse all price options for ' + c.title + '.'
   else if (page > 1 || c.price) {
-    const total = c.rows.length
+    const total = window.slots
     const group = home
       ? 'computer science resources'
       : price.toLowerCase() + (c.searchTitle ?? c.title)
@@ -93,6 +93,7 @@ type PageInfo = {
   description: string
   noindex?: boolean
   collection?: Collection
+  window?: CatalogPage['window']
   page?: number
 }
 export function metadataFor({
@@ -102,6 +103,7 @@ export function metadataFor({
   description,
   noindex,
   collection,
+  window,
   page = 1
 }: PageInfo): Metadata {
   const images = socialImages(path, title)
@@ -111,7 +113,7 @@ export function metadataFor({
     collection && !noindex
       ? {
           previous: page > 1 ? pagePath(base, page - 1) : undefined,
-          next: page * pageSize < collection.rows.length ? pagePath(base, page + 1) : undefined
+          next: window && window.end < collection.rows.length ? pagePath(base, page + 1) : undefined
         }
       : undefined
   return {

@@ -1,3 +1,4 @@
+import { slotWindow, sourceSlots } from './source-runs'
 import { studyGuide } from './study-guides'
 import { categories, editorial, rankCatalog } from './editorial-catalog'
 export { categories, searchTitles, summaries } from './editorial-catalog'
@@ -31,13 +32,25 @@ export type Collection = {
   picks?: Entry[]
   picksByPrice?: Record<Price, Entry[]>
 }
-export const pages = new Map<string, { collection: Collection; page: number; canonical: string }>()
+export type CatalogPage = {
+  collection: Collection
+  page: number
+  canonical: string
+  window: ReturnType<typeof slotWindow>
+}
+export const pages = new Map<string, CatalogPage>()
+export const legacyPages = new Map<string, string>()
 function add(collection: Collection, equivalent?: string) {
   collection.guide = studyGuide(collection.base, collection.rows)
   const global = collection.base === '/'
   collection.picks = popularPicks(collection.rows, {}, global)
   if (!collection.topic) collection.picksByPrice = popularPicksByPrice(collection.rows, {}, global)
-  const count = Math.max(1, Math.ceil(collection.rows.length / pageSize))
+  const total = collection.rows.length
+  const starts = sourceSlots(
+    collection.rows.map((r) => r.url),
+    pageSize
+  )
+  const count = Math.max(1, Math.ceil(starts.length / pageSize))
   // A category with one topic exposes the same list at both legacy paths.
   const canonicalBase =
     collection.topic && !collection.price && collection.topics?.length === 1
@@ -47,8 +60,19 @@ function add(collection: Collection, equivalent?: string) {
     pages.set(pagePath(collection.base, page), {
       collection,
       page,
+      window: slotWindow(starts, total, page, pageSize),
       canonical: pagePath(equivalent ?? canonicalBase, page)
     })
+  // Keep old flat bookmarks beyond the grouped range pointed at their first resource.
+  let target = 1
+  for (let page = count + 1; page <= Math.ceil(total / pageSize); page++) {
+    while (target < count && starts[target * pageSize] <= (page - 1) * pageSize) target++
+    const base = equivalent ?? canonicalBase
+    legacyPages.set(
+      pagePath(collection.base, page),
+      pagePath(base === '/' ? '/resources' : base, target)
+    )
+  }
 }
 add({
   base: '/',

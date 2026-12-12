@@ -5,6 +5,7 @@ export type ResourcePage = {
   rows: Entry[]
   total: number
   slots?: number
+  stacks?: Record<number, number>
   page: number
   suggestion?: string
 }
@@ -69,7 +70,13 @@ export function resourcePages(
       )
       rows.push(...batch.rows)
     }
-    return { rows, total: ids.length, page: window?.page ?? active, slots: window?.slots }
+    return {
+      rows,
+      total: ids.length,
+      page: window?.page ?? active,
+      slots: window?.slots,
+      stacks: window?.stacks
+    }
   }
   return Object.assign(load, {
     async runs(signal: AbortSignal) {

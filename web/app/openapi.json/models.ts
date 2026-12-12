@@ -144,7 +144,19 @@ export const schemas = {
   }),
   Popular: object({ collection: text, resources: array(ref('Entry')) }),
   CatalogRows: object(
-    { rows: array(ref('Entry')), total: integer, page: integer, slots: integer, suggestion: text },
+    {
+      rows: array(ref('Entry')),
+      total: integer,
+      page: integer,
+      slots: integer,
+      stacks: {
+        type: 'object',
+        additionalProperties: integer,
+        description:
+          'Zero-based row index to stack size within this page. Other rows are individual cards.'
+      },
+      suggestion: text
+    },
     ['rows', 'total', 'page']
   ),
   Worker: object(

@@ -1,6 +1,6 @@
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
-import { pages, all, summaries, searchTitles } from '../shared/catalog'
+import { pages, legacyPages, all, summaries, searchTitles } from '../shared/catalog'
 import { pageSize, pagePath } from '../shared/resources'
 import moves from '../data/resource-moves.json'
 import { revisions } from '../shared/page-revisions'
@@ -88,9 +88,9 @@ try {
   async function verify(path: string) {
     await p.waitForURL((url) => url.pathname === path && !url.search)
     await p.locator('.results[aria-busy=false]').waitFor()
-    const { collection, page } = pages.get(path === '/resources' ? '/' : path)!
+    const { collection, page, window } = pages.get(path === '/resources' ? '/' : path)!
     const expected = collection.rows
-      .slice((page - 1) * pageSize, page * pageSize)
+      .slice(window.start, window.end)
       .map((r) => '/resource/' + r.slug)
     const canonical = origin + path
     await p.waitForFunction(
@@ -109,6 +109,9 @@ try {
       overflow: document.documentElement.scrollWidth > innerWidth
     }))
     expect(data.cards, path).toEqual(expected)
+    expect(await p.locator('.results > li').count(), path).toBe(
+      Math.min(pageSize, window.slots - (page - 1) * pageSize)
+    )
     expect(data.schema.url).toBe(canonical)
     expect(
       data.schema.mainEntity.itemListElement.map((r: { url: string }) => new URL(r.url).pathname)
@@ -121,12 +124,12 @@ try {
         pagePath(collection.base === '/' ? '/resources' : collection.base, page - 1)
       )
     }
-    if (page * pageSize < collection.rows.length)
+    if (window.end < collection.rows.length)
       expect(await p.getByLabel('Next page').getAttribute('href')).toBe(
         pagePath(collection.base, page + 1)
       )
   }
-  const last = Math.ceil(all.length / pageSize)
+  const last = Math.ceil(pages.get('/')!.window.slots / pageSize)
   for (const path of [
     '/resources',
     '/resources/page/2',
@@ -140,7 +143,14 @@ try {
     await p.goto(path)
     await verify(path)
   }
-  expect((await get(pagePath('/', last + 1))).status).toBe(404)
+  const oldLast = Math.ceil(all.length / pageSize)
+  if (last < oldLast) {
+    const oldPath = pagePath('/', oldLast)
+    const response = await get(oldPath)
+    expect(response.status).toBe(307)
+    expect(response.headers.get('location')).toBe(legacyPages.get(oldPath)!)
+  }
+  expect((await get(pagePath('/', oldLast + 1))).status).toBe(404)
   await p.getByLabel('Next page').click()
   await verify(sql + '/page/3')
   await p.reload()

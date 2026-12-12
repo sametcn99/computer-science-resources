@@ -1,8 +1,8 @@
 import { resourcePosts, type PostLink } from '../../rss/resource-posts'
 import { resources, similarResources } from '../../recommendations'
-import { pages } from '../../catalog'
+import { legacyPages, pages } from '../../catalog'
 import { links, frontMatter, markdown, plain } from '../../agent-content'
-import { origin, pagePath, pageSize } from '../../shared'
+import { origin, pagePath } from '../../shared'
 function headlines(heading: string, posts: PostLink[]) {
   if (!posts.length) return []
   return [
@@ -53,20 +53,19 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
       headers
     )
   }
-  const entry = pages.get(path)
+  const entry = pages.get(legacyPages.get(path) ?? path)
   if (!entry?.collection.rows.length) return new Response('Not found', { status: 404 })
-  const { collection: c, page } = entry
+  const { collection: c, page, window } = entry
   const root = entry.canonical.replace(/\/page\/\d+$/, '')
   const base = root === '/' ? '/resources' : root
   const parts = [
     frontMatter(),
     '# ' + plain(c.title),
     plain(c.description),
-    links(c.rows.slice((page - 1) * pageSize, page * pageSize))
+    links(c.rows.slice(window.start, window.end))
   ]
   if (page > 1) parts.push(`[Previous page](${origin}${pagePath(base, page - 1)})`)
-  if (page * pageSize < c.rows.length)
-    parts.push(`[Next page](${origin}${pagePath(base, page + 1)})`)
+  if (window.end < c.rows.length) parts.push(`[Next page](${origin}${pagePath(base, page + 1)})`)
   parts.push(`[Category index](${origin}/llms.txt)`)
   return markdown(parts.join('\n\n'), headers)
 }

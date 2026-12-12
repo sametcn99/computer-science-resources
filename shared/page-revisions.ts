@@ -1,6 +1,5 @@
-import type { Collection } from './catalog'
+import type { CatalogPage } from './catalog'
 import type { Entry } from './resources'
-import { pageSize } from './resources'
 
 export function fingerprint(data: unknown) {
   return Bun.SHA256.hash(JSON.stringify(data), 'hex').slice(0, 24)
@@ -20,7 +19,7 @@ export function detailRevision(row: Entry, summary?: string, title?: string) {
 }
 export function revisions(
   all: Entry[],
-  pages: Map<string, { collection: Collection; page: number; canonical: string }>,
+  pages: Map<string, CatalogPage>,
   summaries: Map<string, string>,
   titles: Map<string, string>
 ) {
@@ -32,9 +31,9 @@ export function revisions(
       detailRevision(row, summaries.get(row.url), titles.get(row.url))
     )
   }
-  for (const [path, { collection: c, page, canonical }] of pages) {
+  for (const [path, { collection: c, page, canonical, window }] of pages) {
     if (canonical !== path || !c.rows.length) continue
-    const rows = c.rows.slice((page - 1) * pageSize, page * pageSize)
+    const rows = c.rows.slice(window.start, window.end)
     hashes.set(
       path,
       fingerprint([

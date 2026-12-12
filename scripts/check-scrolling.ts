@@ -104,8 +104,11 @@ try {
 
   const staticPage = await browser.newPage({ baseURL, javaScriptEnabled: false })
   await staticPage.goto('/resources')
-  expect(await staticPage.locator('.results .card').count()).toBe(24)
+  expect(await staticPage.locator('.results > li').count()).toBe(pageSize)
   expect(await staticPage.getByLabel('Next page').getAttribute('href')).toBe('/resources/page/2')
+  await staticPage.goto('/resources/courses/video-courses/page/2')
+  expect(await staticPage.locator('.results > li').count()).toBe(pageSize)
+  expect(await staticPage.locator('.results .card').count()).toBeGreaterThan(pageSize)
   await staticPage.close()
 
   // Click the sticky agent trigger after scrolling, then check every way to dismiss its dialog.
@@ -346,7 +349,7 @@ try {
   await page.locator('.pagination').waitFor()
   expect(await cards.first().locator('h2 a').getAttribute('href')).toBe(pageTwo)
   await page.reload()
-  await page.locator('.results.list').waitFor()
+  await page.locator('.results.list[aria-busy=false]').waitFor()
   expect(await mode.getAttribute('aria-checked')).toBe('false')
   expect(await cards.count()).toBe(24)
   expect(errors).toStrictEqual([])

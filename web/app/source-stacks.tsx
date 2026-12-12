@@ -4,7 +4,7 @@ import { sourceHost } from '../../shared/source-runs'
 import { NewResource } from './new-resource'
 import { Mark } from './mark'
 import { usePreferences } from './store'
-import { pageSize, type Entry } from './shared'
+import type { Entry } from './shared'
 
 export function resourceSource(row: Entry) {
   return sourceHost(row.url)
@@ -174,6 +174,7 @@ export function SourceStacks<T extends { url: string }>({
   description,
   noun,
   children,
+  stacks,
   offset,
   onExpand,
   sourceUrl = (row) => row.url
@@ -187,6 +188,7 @@ export function SourceStacks<T extends { url: string }>({
   children: (row: T, index: number) => ReactNode
   sourceUrl?: (row: T) => string
   onExpand?: (position: number) => void
+  stacks?: Record<number, number>
   offset?: number
 }) {
   const stacked = usePreferences((state) => state.stacked)
@@ -194,17 +196,11 @@ export function SourceStacks<T extends { url: string }>({
   const items: ReactNode[] = []
   for (let start = 0; start < rows.length; ) {
     const first = rows[start]
-    const key = source(first)
-    let end = start + 1
-    while (end < rows.length && source(rows[end]) === key) end++
-    if (
-      noun === 'resources' &&
-      !onExpand &&
-      start === 0 &&
-      end === rows.length &&
-      rows.length <= pageSize
-    )
-      return rows.map(children)
+    let end = start + (stacks?.[start] ?? 1)
+    if (!stacks) {
+      const key = source(first)
+      while (end < rows.length && source(rows[end]) === key) end++
+    }
     if (end === start + 1) items.push(children(first, start))
     else {
       const name = label(first)

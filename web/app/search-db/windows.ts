@@ -1,5 +1,5 @@
 import type { Database } from 'bun:sqlite'
-import { sourceHost } from '../../../shared/source-runs'
+import { slotWindow, sourceSlots } from '../../../shared/source-runs'
 import { pageSize, type Entry } from '../shared'
 
 type Index = { keys: [number, string][]; starts: number[] }
@@ -23,24 +23,20 @@ export function indexedPage(
   const hit = !!index
   if (!index) {
     const keys = build()
-    const starts: number[] = []
-    let previous = ''
-    for (const [i, [, url]] of keys.entries()) {
-      const host = sourceHost(url)
-      if (host !== previous) starts.push(i)
-      previous = host
-    }
+    const starts = sourceSlots(
+      keys.map(([, url]) => url),
+      pageSize
+    )
     index = { keys, starts }
     if (cache.size >= 2) cache.delete(cache.keys().next().value!)
     cache.set(version, index)
   }
   const { keys, starts } = index
   const total = keys.length
-  const slots = grouped ? starts.length : undefined
-  const page = Math.min(requested, Math.max(1, Math.ceil((slots ?? total) / pageSize)))
-  const offset = (page - 1) * pageSize
-  const start = grouped ? (starts[offset] ?? 0) : offset
-  const end = grouped ? (starts[offset + pageSize] ?? total) : offset + pageSize
+  const window = grouped ? slotWindow(starts, total, requested, pageSize) : undefined
+  const page = window?.page ?? Math.min(requested, Math.max(1, Math.ceil(total / pageSize)))
+  const start = window?.start ?? (page - 1) * pageSize
+  const end = window?.end ?? start + pageSize
   const ids = keys.slice(start, end).map(([id]) => id)
   const rows = db
     .query<{ payload: string }, [string]>(
@@ -48,5 +44,5 @@ export function indexedPage(
     )
     .all(JSON.stringify(ids))
     .map(({ payload }) => JSON.parse(payload) as Entry)
-  return { hit, result: { rows, total, page, slots } }
+  return { hit, result: { rows, total, page, slots: window?.slots, stacks: window?.stacks } }
 }
