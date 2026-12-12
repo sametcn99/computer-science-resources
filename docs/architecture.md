@@ -167,7 +167,7 @@ Resource bookmarks, RSS unread filtering and bulk read actions can request publi
 
 ## RSS and enrichment worker
 
-One Bun process starts independent RSS and metadata loops. Each loop opens a connection to the same SQLite file. On startup the worker reconciles the queues with the built inventory, keeps data for active sources and removes orphaned sources and jobs. The worker can also reconcile the inventory with `--init` without fetching publishers. RSS discovery covers every category and prefers the **Articles & Research** listing for a repeated URL. Bash Shell Scripting Wikibook and Crackmes remain in the resource catalog and are excluded from RSS discovery. The Hacker News front page, New, Ask, Show and Jobs have pinned feeds. Other Hacker News pages remain catalog links because they advertise the same front page feed.
+One Bun process starts independent RSS and metadata loops. Each loop opens a connection to the same SQLite file. On startup the worker reconciles the queues with the built inventory, keeps data for active sources and removes orphaned sources and jobs. The worker can also reconcile the inventory with `--init` without fetching publishers. RSS discovery covers every category and prefers the **Articles & Research** listing for a repeated URL. Bash Shell Scripting Wikibook and Crackmes remain in the resource catalog and are excluded from RSS discovery. The worker also ignores the shared Wikibooks RecentChanges feed and detaches cached mappings on startup. The Hacker News front page, New, Ask, Show and Jobs have pinned feeds. Other Hacker News pages remain catalog links because they advertise the same front page feed.
 
 ```mermaid
 flowchart LR

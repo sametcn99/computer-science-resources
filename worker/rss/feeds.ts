@@ -2,6 +2,12 @@ import { Parser } from 'htmlparser2'
 import { SaxesParser } from 'saxes'
 import { domain, download, HttpError, maxUrlLength, type Validators } from '../download'
 
+// Every English Wikibooks page advertises the same unrelated site-wide edit log.
+export function isWikiEditLog(href: string) {
+  if (!href.startsWith('https://en.wikibooks.org/w/index.php?')) return false
+  return new URL(href).searchParams.get('title') === 'Special:RecentChanges'
+}
+
 export function safeUrl(value: string | undefined, base?: URL) {
   if (!value || value.length > maxUrlLength || !value.trim()) return
   try {
@@ -47,7 +53,7 @@ export function scanPage(html: string, page: URL, header = '') {
     if (!link || domain(link) !== pageDomain || /\bcomments?\b/i.test(link.pathname + link.search))
       return
     link.hash = ''
-    if (link.href === page.href) return
+    if (link.href === page.href || isWikiEditLog(link.href)) return
     if (alternate && typed) advertised.add(link.href)
     else if (
       typed ||
@@ -272,7 +278,7 @@ export async function discoverFeed(
 
   async function tryLinks(links: string[]) {
     for (const link of links) {
-      if (visited.has(link)) continue
+      if (visited.has(link) || isWikiEditLog(link)) continue
       visited.add(link)
       const known = options.known?.(link)
       if (known === 'ready') return { link }

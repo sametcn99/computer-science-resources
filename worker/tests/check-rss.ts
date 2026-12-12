@@ -72,6 +72,12 @@ expect(
   )
 ).toEqual([{ ...post, source: publisher }])
 const wiki = { ...publisher, url: 'https://en.wikibooks.org/wiki/Bash_Shell_Scripting' }
+expect(
+  discover(
+    '<link rel="alternate" type="application/atom+xml" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom">',
+    new URL(wiki.url)
+  )
+).toEqual([])
 const inventory = await sites()
 const rssSources = await catalogSources()
 for (const url of [wiki.url, 'https://crackmes.one/']) {

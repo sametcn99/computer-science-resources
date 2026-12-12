@@ -6,7 +6,7 @@ import { collectPosts } from './posts'
 import { jobsByHost, singleHost } from './hosts'
 import { pageSize } from '../../shared/resources'
 import type { Publication } from '../../shared/rss/publication'
-import { discoverFeed, fetchFeed, type FeedPosts } from './feeds'
+import { discoverFeed, fetchFeed, isWikiEditLog, type FeedPosts } from './feeds'
 import { HttpError, type Validators } from '../download'
 import { retryDelay } from '../retry'
 
@@ -60,6 +60,15 @@ export function openStore(root: string, rows: CatalogSource[], now = Date.now())
     const active = new Set(rows.map((row) => row.url))
     for (const { url } of db.query<{ url: string }, []>('SELECT url FROM sources').all())
       if (!active.has(url)) db.run('DELETE FROM sources WHERE url=?', [url])
+    // Detach cached mappings too, otherwise a different book inherits the same posts.
+    for (const { url } of db
+      .query<{ url: string }, []>(
+        "SELECT url FROM feeds WHERE url LIKE 'https://en.wikibooks.org/%'"
+      )
+      .all()) {
+      if (isWikiEditLog(url))
+        db.run('UPDATE sources SET feed=NULL, discovery=? WHERE feed=?', [now, url])
+    }
     // Pinned feeds use the normal refresh and retry queues, never HTML rediscovery.
     // Mark them so removing a pin returns the page to discovery on the next startup.
     const pinned = Number.MAX_SAFE_INTEGER
