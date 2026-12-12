@@ -37,14 +37,22 @@ export const useReader = create<ReaderState>()(
       save: (post) => {
         const { saved } = get()
         const at = saved.findIndex((p) => p.url === post.url)
-        if (at < 0) return set({ saved: [post, ...saved] })
+        if (at < 0) {
+          set({ saved: [post, ...saved] })
+          notify('Article saved', 'success', 'article:' + post.url)
+          return
+        }
         set({ saved: saved.filter((p) => p.url !== post.url) })
-        notify('Removed saved article', () => {
-          const next = [...get().saved]
-          if (next.some((p) => p.url === post.url)) return
-          next.splice(at, 0, post)
-          set({ saved: next })
-        })
+        notify(
+          'Removed saved article',
+          () => {
+            const next = [...get().saved]
+            if (next.some((p) => p.url === post.url)) return
+            next.splice(at, 0, post)
+            set({ saved: next })
+          },
+          'article:' + post.url
+        )
       },
       mark: (urls, read, explicit = false) => {
         for (const url of urls) undoable.delete(url)

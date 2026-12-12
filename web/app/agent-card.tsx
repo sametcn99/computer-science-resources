@@ -3,6 +3,7 @@
 import { brandText } from './wordmark'
 import { useRef, useState } from 'react'
 import { useRegistration } from './webmcp/register'
+import { createNotifications, Notifications } from './notice'
 import { CopyButton } from './copy-button'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowUpRight, Bot, ChevronRight, X } from 'lucide-react'
@@ -44,6 +45,7 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
   }
   const [context, setContext] = useState('')
   const [include, setInclude] = useState(false)
+  const [channel] = useState(createNotifications)
   const guide = agentGuides[area]
   const rss = area === 'rss'
   const panel = (
@@ -60,6 +62,7 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
         }
         onCloseAutoFocus={(event) => {
           event.preventDefault()
+          channel.clear()
           trigger.current?.focus({ preventScroll: true })
         }}
       >
@@ -104,7 +107,11 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
                 <ChevronRight aria-hidden="true" />
                 {label}
               </summary>
-              <CopyButton value={prompt + (include ? context : '')} label="Copy prompt with URL" />
+              <CopyButton
+                write={channel.copyText}
+                value={prompt + (include ? context : '')}
+                label="Copy prompt with URL"
+              />
               <p>
                 {brandText(prompt)}
                 {include && context}
@@ -124,7 +131,11 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
                     <ChevronRight aria-hidden="true" />
                     {label}
                   </summary>
-                  <CopyButton value={text} label={'Copy prompt: ' + label} />
+                  <CopyButton
+                    write={channel.copyText}
+                    value={text}
+                    label={'Copy prompt: ' + label}
+                  />
                   <p>{brandText(text)}</p>
                 </details>
               ))}
@@ -159,13 +170,14 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
             ))}
           </dl>
         </section>
-        <CopyButton value={guide.url} label={guide.urlLabel} link />
+        <CopyButton write={channel.copyText} value={guide.url} label={guide.urlLabel} link />
         <a
           className="agent-fallback inline-flex items-center gap-[5px] my-[10px_4px] text-(--mint-11) [&_svg]:size-[14px]"
           href={guide.fallback.href}
         >
           {guide.fallback.label} <ArrowUpRight aria-hidden="true" />
         </a>
+        <Notifications channel={channel} />
       </Dialog.Content>
     </>
   )

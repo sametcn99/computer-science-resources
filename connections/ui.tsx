@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Notifications, copyText } from '../web/app/notice'
 import { Editor } from '../web/app/rss/connection-editor'
 import { defaults } from '../web/app/rss/filters'
 import { decodeRecipe, encodeRecipe } from '../shared/connection-transfer'
@@ -212,8 +213,9 @@ function App() {
                           type="button"
                           key={ext}
                           onClick={() =>
-                            navigator.clipboard.writeText(
-                              'http://127.0.0.1:4326/feeds/' + item.feedToken + '.' + ext
+                            copyText(
+                              'http://127.0.0.1:4326/feeds/' + item.feedToken + '.' + ext,
+                              ext.toUpperCase() + ' URL copied'
                             )
                           }
                         >
@@ -245,4 +247,9 @@ function App() {
     </main>
   )
 }
-createRoot(document.getElementById('app')!).render(<App />)
+createRoot(document.getElementById('app')!).render(
+  <>
+    <Notifications />
+    <App />
+  </>
+)

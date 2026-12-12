@@ -12,7 +12,7 @@ export const sample: Post = {
   published: '2026-12-12T09:00:00Z'
 }
 
-function clip(value: string, max: number) {
+export function clip(value: string, max: number) {
   const chars = Array.from(value.trim())
   return chars.length > max
     ? chars

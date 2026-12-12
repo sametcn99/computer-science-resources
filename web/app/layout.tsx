@@ -1,6 +1,7 @@
 import { catalogOrderId } from './catalog'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { Notifications } from './notice'
 import Footer from './footer'
 import { NavigationProvider } from './navigation'
 import { WebMcpTools } from './webmcp/register'
@@ -65,6 +66,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         motion-reduce:[transition:none]! motion-reduce:[:where(&)_*]:[transition:none]! dark ${inter.variable} ${display.variable}`}
     >
       <body id="top" data-catalog={catalogOrderId}>
+        <Notifications />
         <WebMcpTools />
         <NavigationProvider>
           {children}

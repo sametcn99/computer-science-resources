@@ -2,7 +2,7 @@
 import { NewResource } from './new-resource'
 import { Wordmark } from './wordmark'
 import { focusAfterRemoval } from './archive-position'
-import { UndoNotice, notify } from './notice'
+import { copyText, notify } from './notice'
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { priceLabels } from '../../data/pricing.json'
@@ -11,7 +11,6 @@ import {
   ArrowUpRight,
   Bookmark,
   BriefcaseBusiness,
-  Check,
   ChevronRight,
   CodeXml,
   FolderCode,
@@ -340,7 +339,7 @@ export function Card({
             type="button"
             className="relative z-1 min-h-8"
             aria-label="What does Freemium mean?"
-            onClick={() => notify('Some features may cost extra. Check the provider.')}
+            onClick={() => notify('Some features may cost extra. Check the provider.', 'warning')}
           >
             <PriceBadge price={r.price} />
           </button>
@@ -377,7 +376,6 @@ export function Shell({
       >
         Skip to resources
       </a>
-      <UndoNotice />
       <header
         className="[header:where(&)]:[background:var(--slate-1)] [header:where(&)]:[border-bottom:1px_solid_var(--line)]
           [header:where(&)]:sticky [header:where(&)]:top-0 [header:where(&)]:z-3"
@@ -540,13 +538,10 @@ export function DetailActions({ row }: { row: Entry }) {
   const marked = saved.includes(row.url)
   const url = origin + resourcePath(row)
   const manual = useRef<HTMLInputElement>(null)
-  const [feedback, setFeedback] = useState<'idle' | 'copied' | 'manual'>('idle')
+  const [fallback, setFallback] = useState(false)
   useEffect(() => {
-    if (feedback === 'manual') manual.current?.select()
-    if (feedback !== 'copied') return
-    const timer = setTimeout(() => setFeedback('idle'), 2200)
-    return () => clearTimeout(timer)
-  }, [feedback])
+    if (fallback) manual.current?.select()
+  }, [fallback])
 
   async function share() {
     const data = {
@@ -554,7 +549,7 @@ export function DetailActions({ row }: { row: Entry }) {
       text: `I thought you might find ${row.name} useful!`,
       url
     }
-    setFeedback('idle')
+    setFallback(false)
     try {
       if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
         await navigator.share(data)
@@ -564,12 +559,7 @@ export function DetailActions({ row }: { row: Entry }) {
       // Closing the native share sheet must leave the clipboard alone.
       if (error instanceof Error && error.name === 'AbortError') return
     }
-    try {
-      await navigator.clipboard.writeText(url)
-      setFeedback('copied')
-    } catch {
-      setFeedback('manual')
-    }
+    await copyText(url, 'Resource link copied', () => setFallback(true))
   }
   return (
     <div className="detail-tools flex-none max-800:order-1 max-800:mt-[18px]">
@@ -610,14 +600,10 @@ export function DetailActions({ row }: { row: Entry }) {
           className="share-resource [.detail-actions_&]:min-w-[128px]"
           onClick={share}
         >
-          {feedback === 'copied' ? <Check aria-hidden="true" /> : <Share2 aria-hidden="true" />}
-          {feedback === 'copied' ? 'Copied URL' : 'Share'}
+          <Share2 aria-hidden="true" /> Share
         </button>
       </div>
-      <span role="status" className={`sr ${srClasses}`}>
-        {feedback === 'copied' ? 'Copied URL' : ''}
-      </span>
-      {feedback === 'manual' && (
+      {fallback && (
         <label
           className="share-manual grid gap-[6px] mt-[12px] text-(--soft) text-[13px] [&_input]:min-w-0 [&_input]:w-full
             [&_input]:[background:var(--slate-1)] [&_input]:text-(--slate-12) [&_input]:[border:1px_solid_var(--slate-6)]

@@ -25,6 +25,24 @@
 }
 
 @theme {
+  --animate-notice-in: notice-in 180ms ease-out both;
+  --animate-notice-time: notice-time linear forwards;
+  @keyframes notice-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes notice-time {
+    to {
+      transform: scaleX(0);
+    }
+  }
+
   --spacing-mobile-dialog: min(70dvh, 40rem);
   --animate-tour-in: tour-in 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-tour-packet: tour-packet 700ms ease-in-out both;

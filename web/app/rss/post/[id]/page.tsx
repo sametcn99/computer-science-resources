@@ -1,5 +1,6 @@
+import { ArrowLeft, ArrowRight, ArrowUpRight, Rss, Send, Library, Newspaper } from 'lucide-react'
 import { notFound } from 'next/navigation'
-import { article, publisherPosts } from '../../article'
+import { article, publisherPosts, relatedPosts } from '../../article'
 import { Actions } from '../../article-actions'
 import { metadataFor } from '../../../seo'
 import { Shell } from '../../../library'
@@ -60,6 +61,7 @@ export default async function Page({ params }: Props) {
   const post = article((await params).id)
   if (!post) notFound()
   const more = publisherPosts(post)
+  const stories = relatedPosts(post)
   const resources = await related(post)
   const telegram = publicChannel(origin)
   return (
@@ -69,83 +71,169 @@ export default async function Page({ params }: Props) {
       total={all.length}
       rssCount={current().count}
     >
-      <article className="mx-auto max-w-3xl py-4 wrap-anywhere">
-        <a href="/rss" className="text-sm text-(--soft) hover:underline">
-          ← Back to RSS
-        </a>
-        <div className="mt-10 mb-3 text-xs font-semibold tracking-widest uppercase text-(--accent)">
-          {post.source.topic}
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
-          {post.title}
-        </h1>
-        <div className="my-6 flex flex-wrap items-center gap-3 text-sm text-(--soft)">
-          <Mark row={post.source} />
-          <strong>{post.source.name}</strong>
-          <time dateTime={post.published!}>
-            {new Date(post.published!).toLocaleDateString('en-US', {
-              dateStyle: 'medium',
-              timeZone: 'UTC'
-            })}
-          </time>
-          {new URL(post.url).hostname}
-        </div>
-        {post.summary && <p className="mb-6 text-lg leading-relaxed">{post.summary}</p>}
-        <Actions post={post} />
-        {more.length > 0 && (
-          <section className="mt-10 border-t border-(--line) pt-7">
-            <h2 className="mb-4 text-xl font-semibold">More from {post.source.name}</h2>
-            {more.map((item) => (
+      <div className="mx-auto max-w-[1140px] wrap-anywhere @container">
+        <nav
+          aria-label="Article navigation"
+          className="flex items-center justify-between gap-4 text-[13px] font-medium text-(--soft)"
+        >
+          <a href="/rss" className="gap-2 hover:text-(--accent)">
+            <ArrowLeft />
+            Back to RSS
+          </a>
+          <a
+            href={'/rss?topic=' + encodeURIComponent(post.source.topic)}
+            className="gap-2 text-right hover:text-(--accent)"
+          >
+            {post.source.topic}
+            <ArrowUpRight />
+          </a>
+        </nav>
+        <div
+          className={
+            more.length
+              ? 'mt-8 grid items-start gap-10 @min-[830px]:grid-cols-[minmax(0,1fr)_minmax(270px,30%)]'
+              : 'mt-8'
+          }
+        >
+          <article className="max-w-[800px]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <a
-                key={item.articleId}
-                href={'/rss/post/' + item.articleId}
-                className="py-2 hover:underline"
+                href={'/rss?source=' + encodeURIComponent(post.source.url)}
+                className="gap-3 text-[15px] font-semibold hover:text-(--accent)"
               >
-                {item.title}
+                <Mark row={post.source} />
+                <span>
+                  {post.source.name}
+                  <span className="block text-[12px] font-normal text-(--soft)">
+                    {new URL(post.url).hostname}
+                  </span>
+                </span>
               </a>
-            ))}
-            <a
-              className="mt-4 text-sm text-(--accent)"
-              href={'/rss?source=' + encodeURIComponent(post.source.url)}
-            >
-              View all articles from {post.source.name} →
-            </a>
+              <Published post={post} />
+            </div>
+            <h1 className="mt-6! mb-5! text-[clamp(26px,4.7cqw,44px)]! leading-[1.15]! tracking-[-0.035em]! text-balance">
+              {post.title}
+            </h1>
+            {post.summary && (
+              <p className="max-w-[68ch] text-[clamp(16px,2cqw,18px)] leading-[1.7] text-(--slate-12) opacity-85">
+                {post.summary}
+              </p>
+            )}
+            <div className="mt-7 pt-5 [border-top:1px_solid_var(--line)]">
+              <Actions post={post} />
+            </div>
+          </article>
+          {more.length > 0 && (
+            <aside className="rounded-2xl [border:1px_solid_var(--line)] bg-(--slate-2) px-5 py-5">
+              <h2 className="text-[17px] leading-snug font-semibold">
+                More from {post.source.name}
+              </h2>
+              {more.map((item) => (
+                <a
+                  key={item.articleId}
+                  href={'/rss/post/' + item.articleId}
+                  className="flex-col items-start! gap-1 py-3 [border-bottom:1px_solid_var(--line)] hover:text-(--accent)"
+                >
+                  <span className="font-medium leading-snug">{item.title}</span>
+                  <Published post={item} />
+                </a>
+              ))}
+              <a
+                className="mt-4 gap-2 text-[13px] font-medium text-(--accent) hover:underline"
+                href={'/rss?source=' + encodeURIComponent(post.source.url)}
+              >
+                View all articles <ArrowRight />
+              </a>
+            </aside>
+          )}
+        </div>
+        {stories.length > 0 && (
+          <section className="mt-10">
+            <h2 className="flex items-center gap-3 text-[21px] tracking-tight font-semibold">
+              <Newspaper className="text-(--accent)" />
+              From other publishers
+            </h2>
+            <div className="mt-4 grid gap-3 @min-[625px]:grid-cols-2">
+              {stories.map((item) => (
+                <a
+                  key={item.articleId}
+                  href={'/rss/post/' + item.articleId}
+                  className="group block! rounded-xl [border:1px_solid_var(--line)] p-5 hover:bg-(--slate-2) hover:border-(--slate-8) transition-colors"
+                >
+                  <span className="flex items-center gap-3 text-[13px] font-medium">
+                    <Mark row={item.source} />
+                    {item.source.name}
+                    <span className="ml-auto">
+                      <Published post={item} />
+                    </span>
+                  </span>
+                  <h3 className="mt-4! text-[17px] font-semibold leading-snug tracking-tight group-hover:text-(--accent)">
+                    {item.title}
+                  </h3>
+                  {item.summary && (
+                    <p className="mt-2! text-(--soft) line-clamp-2">{item.summary}</p>
+                  )}
+                </a>
+              ))}
+            </div>
           </section>
         )}
         {resources.length > 0 && (
-          <section className="mt-10 border-t border-(--line) pt-7">
-            <h2 className="mb-4 text-xl font-semibold">Related learning resources</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+          <section className="mt-10">
+            <h2 className="flex gap-3 items-center text-[21px] tracking-tight font-semibold">
+              <Library className="text-(--accent)" />
+              Related learning resources
+            </h2>
+            <div className="mt-4 grid gap-3 @min-[625px]:grid-cols-2 @min-[940px]:grid-cols-3">
               {resources.map((item) => (
                 <a
-                  className="gap-3 p-4 rounded-xl border border-(--line) hover:bg-(--slate-3)"
                   key={item.url}
                   href={'/resource/' + (item.canonicalSlug ?? item.slug)}
+                  className="gap-3 p-4 [border:1px_solid_var(--line)] rounded-xl hover:bg-(--slate-2) hover:text-(--accent)"
                 >
                   <Mark row={item} />
-                  <span>
+                  <span className="font-medium">
                     {item.name}
-                    <small className="block text-(--soft)">{item.topic}</small>
+                    <small className="block text-(--soft) font-normal">{item.topic}</small>
                   </span>
+                  <ArrowRight className="ml-auto text-(--soft)" />
                 </a>
               ))}
             </div>
             <a
-              className="mt-4 text-sm text-(--accent)"
+              className="mt-4 text-(--accent) gap-2 hover:underline w-fit"
               href={'/resources?q=' + encodeURIComponent(resources[0].topic)}
             >
-              Explore {resources[0].topic} resources →
+              Explore {resources[0].topic} resources <ArrowRight />
             </a>
           </section>
         )}
-        <section className="mt-10 border-t border-(--line) pt-7">
-          <h2 className="text-xl font-semibold">Discover more articles on CSBuddy</h2>
-          <div className="flex flex-wrap gap-5 mt-4 text-sm text-(--accent)">
-            <a href="/rss">Open RSS Feed →</a>
-            {telegram && <a href={'https://t.me/' + telegram}>Follow on Telegram ↗</a>}
-          </div>
-        </section>
-      </article>
+        <div className="mt-10 flex gap-6 flex-wrap pt-6 [border-top:1px_solid_var(--line)] text-(--soft)">
+          <a className="gap-2 hover:text-(--accent)" href="/rss">
+            <Rss />
+            Open RSS Feed
+          </a>
+          {telegram && (
+            <a className="gap-2 hover:text-(--accent)" href={'https://t.me/' + telegram}>
+              <Send />
+              Follow on Telegram
+            </a>
+          )}
+        </div>
+      </div>
     </Shell>
+  )
+}
+
+function Published({ post }: { post: Post }) {
+  return (
+    post.published && (
+      <time className="text-[12px] text-(--soft) whitespace-nowrap" dateTime={post.published}>
+        {new Date(post.published).toLocaleDateString('en-US', {
+          dateStyle: 'medium',
+          timeZone: 'UTC'
+        })}
+      </time>
+    )
   )
 }

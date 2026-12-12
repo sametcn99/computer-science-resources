@@ -10,6 +10,9 @@ const root = mkdtempSync(tmpdir() + '/csbuddy-links-')
 process.env.CSBUDDY_STORAGE = root
 process.env.CSBUDDY_OUTBOUND_DB = root + '/outbound.sqlite'
 const { openStore, publish } = await import('../worker/rss/store')
+const { relatedPosts, publisherPosts } = await import('../web/app/rss/article')
+const { buildFeed } = await import('../worker/rss/search-index')
+const { identify } = await import('../worker/rss/permalinks')
 const { current } = await import('../shared/rss/publication')
 const { GET } = await import('../web/app/go/[id]/route')
 const { POST } = await import('../web/app/api/rss/events/route')
@@ -86,6 +89,48 @@ try {
   expect(searchFeed(new URLSearchParams('window=30d')).status).toBe(400)
   expect(ranking('24h', now + 25 * 3600000)).toHaveLength(0)
   expect(ranking('7d', now + 25 * 3600000)).toHaveLength(1)
+  // Include a stale generation and a topic-only match to exercise both selection paths.
+  const candidates = [
+    'Query plans',
+    'Indexes in SQLite',
+    'Indexes in Rust',
+    'Indexing basics',
+    'Fast indexes',
+    'Indexes in SQLite',
+    'Expired indexes',
+    'Older indexes'
+  ].map((title, i) => ({
+    ...item,
+    title,
+    summary: '',
+    url: url + i,
+    source: {
+      ...item.source,
+      url: [1, 2].includes(i)
+        ? 'https://sqlite.org/'
+        : i === 4
+          ? url
+          : 'https://publisher' + i + '.test/',
+      topic: i === 3 ? 'Networking' : 'Databases'
+    }
+  }))
+  identify(db, candidates, now)
+  candidates[6].expiresAt = now
+  db.run("INSERT INTO publications(slot,version) VALUES(100,'older'),(101,'latest')")
+  buildFeed(db, [candidates[7]], 100)
+  buildFeed(db, candidates.slice(0, 7), 101)
+  db.run('INSERT INTO rss_events(url,payload,discovered) VALUES(?,?,?)', [
+    candidates[4].url,
+    JSON.stringify(candidates[4]),
+    now
+  ])
+  expect(publisherPosts(item).map((p) => p.title)).toEqual(['Fast indexes'])
+  expect(relatedPosts(item, db, now).map((p) => p.title)).toEqual([
+    'Indexes in SQLite',
+    'Query plans'
+  ])
+  db.run('DELETE FROM publications WHERE slot IN (100,101)')
+  db.run('DELETE FROM positions WHERE slot IN (100,101)')
   clock = item.expiresAt!
   publish(db, clock)
   queue.purge()

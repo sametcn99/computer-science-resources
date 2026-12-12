@@ -22,7 +22,7 @@ import { Shell } from '../library'
 import { AgentCard } from '../agent-card'
 import { BrowsingSwitches } from '../browsing-switches'
 import { FeedResults } from './feed-results'
-import { report, Share } from './article-actions'
+import { ArticleDetails, report, Share } from './article-actions'
 import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
 import { ResultsSkeleton, Skeleton } from '../skeleton'
@@ -642,26 +642,22 @@ export default function Reader({
                   </h2>
                   {summary && view !== 'compact' && <p>{summary}</p>}
                   <div
-                    className="details flex items-center justify-between gap-[8px] mt-auto text-[12px] text-(--soft)
-                      [&_a:hover]:text-(--accent) [&_a]:relative [&_a]:gap-[7px] [&_a]:min-h-[26px] [&_svg]:size-[15px]
+                    className={`details flex items-center justify-between gap-[8px] ${active && view !== 'compact' ? 'max-359:flex-wrap max-359:gap-y-1! max-359:[&>span]:basis-full' : ''} mt-auto text-[12px] text-(--soft)
+                      [&_svg]:size-[15px]
                       [.list_&]:col-2 [.list_&]:row-[1/3] [.list_&]:m-0 [.list_&]:gap-[18px]
                       max-950:[.list_&]:m-[8px_0_0_44px] max-700:[.list_&]:ml-0 [.skeleton-results_&]:min-h-[26px]
                       [.skeleton-results.list_&]:min-w-[105px] [.skeleton-results[data-skeleton-feed=grid]_&]:min-h-[36px]
                       [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-area:details]
                       [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:m-0 [.rss_&]:pt-[13px]
                       [.rss_.results:not(.grid-view)_&]:[grid-area:details] [.rss_.results:not(.grid-view)_&]:gap-[12px]
-                      [.rss_.results:not(.grid-view)_&]:m-0 [.rss_.results:not(.grid-view)_&]:p-0"
+                      [.rss_.results:not(.grid-view)_&]:m-0 [.rss_.results:not(.grid-view)_&]:p-0`}
                   >
-                    {view !== 'compact' && <span className="min-w-0 truncate">{source.topic}</span>}
-                    {active && (
-                      <a
-                        className="relative z-1 text-(--accent) font-semibold"
-                        aria-label={'Details for ' + title}
-                        href={'/rss/post/' + post.articleId}
-                      >
-                        Details
-                      </a>
+                    {view !== 'compact' && (
+                      <span className="min-w-0 truncate" title={source.topic}>
+                        {source.topic}
+                      </span>
                     )}
+                    {active && <ArticleDetails post={post} />}
                     <div className="rss-actions flex gap-[4px] [.rss_.results[data-view=compact]_&_button]:size-[32px]">
                       {active && <Share post={post} compact />}
                       <button
@@ -684,7 +680,7 @@ export default function Reader({
                       </button>
                       <button
                         type="button"
-                        className="rss-toggle [&:hover]:text-(--accent) relative mr-[-7px] size-[36px] [.rss_.results:not(.grid-view)_&]:m-0"
+                        className="rss-toggle [&:hover]:text-(--accent) relative size-[36px] [.rss_.results:not(.grid-view)_&]:m-0"
                         aria-label={action + ' — ' + title}
                         title={action}
                         onClick={(event) => {

@@ -201,6 +201,11 @@ try {
   await page.goBack()
   await first.waitFor()
   await first.locator('.bookmark').click()
+  const savedToast = page.locator('[data-notice=success]')
+  await savedToast.waitFor()
+  await noOverflow()
+  await savedToast.getByRole('button', { name: 'Dismiss notification' }).press('Escape')
+  await savedToast.waitFor({ state: 'detached' })
   requests.length = 0
   const toggleSaved = button('Saved')
   const transfer = button('Import & export')
@@ -303,6 +308,10 @@ try {
   await button('Ask your AI agent').click()
   await page.getByLabel(/Include public scope/).check()
   await button('Copy prompt with URL').first().click()
+  const dialogToast = page.getByRole('dialog').locator('[data-notice=success]')
+  await dialogToast.waitFor()
+  await button('Copy prompt with URL').first().click()
+  expect(await dialogToast.count()).toBe(1)
   const copied = await page.evaluate(() => navigator.clipboard.readText())
   expect(copied).toContain('price free')
   expect(copied).not.toContain('q=')
@@ -378,6 +387,39 @@ try {
   await noOverflow()
   expect(failures).toEqual([])
   console.log('Verified active documentation links on desktop and mobile.')
+
+  const rankingRows = Array.from({ length: 6 }, (_, i) => ({
+    articleId: 'sample-' + i,
+    expiresAt: Date.now() + 60000,
+    opens: 6 - i,
+    url: 'https://example.org/' + i,
+    title: 'Sample story ' + i,
+    summary: 'Feed summary',
+    source: { name: 'Publisher', url: 'https://example.org/', topic: 'Engineering' }
+  }))
+  await page.route('**/rss/most-read.json?*', (route) =>
+    route.fulfill({
+      json: {
+        rows: route.request().url().endsWith('24h') ? rankingRows.slice(1, 3) : rankingRows
+      }
+    })
+  )
+  await page.goto('/')
+  const ranking = page.locator('section[aria-labelledby=most-read]')
+  await ranking.getByText('Sample story 0', { exact: false }).waitFor()
+  expect(await ranking.locator('li').count()).toBe(5)
+  await noOverflow()
+  await ranking.getByRole('button', { name: 'Last 24 hours' }).click()
+  await ranking.locator('[aria-busy=false]').waitFor()
+  expect(await ranking.locator('li').count()).toBe(2)
+  expect(
+    await ranking.getByRole('link', { name: 'Details for Sample story 1' }).getAttribute('href')
+  ).toBe('/rss/post/sample-1')
+  expect(await ranking.getByText('View all most read articles').getAttribute('href')).toBe(
+    '/rss?view=most-read&window=24h'
+  )
+  expect(failures).toEqual([])
+  console.log('Verified homepage rankings, article details and period selection.')
 } finally {
   await browser.close()
 }

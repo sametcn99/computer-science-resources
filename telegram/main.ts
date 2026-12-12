@@ -1,3 +1,4 @@
+import { reportSync } from './reports'
 import { activeSources, directory, categoryTags, type Inventory } from './directory'
 import { directorySync } from './directory-sync'
 import { Database } from 'bun:sqlite'
@@ -110,6 +111,10 @@ async function start() {
       : (await import('./inventory')).inventory
     : undefined
   const sync = index ? directorySync(queue.db, settings.channel.toLowerCase()) : undefined
+  const reports = settings.reports
+    ? reportSync(queue.db, settings.channel.toLowerCase(), settings.silent)
+    : undefined
+  let nextReportCheck = 0
   let nextCheck = 0
   let verified = false
   const deliver = delivery(settings, queue, api, index ? categoryTags(index) : undefined, () => {
@@ -146,6 +151,25 @@ async function start() {
         console.warn(
           'Telegram directory sync deferred',
           error instanceof TelegramError ? error.code : 'Check inventory and message limits'
+        )
+      }
+    }
+    if (
+      reports &&
+      verified &&
+      Date.now() >= nextReportCheck &&
+      queue.progress().resume <= Date.now()
+    ) {
+      nextReportCheck = Date.now() + 60000
+      try {
+        const chat = queue.progress().chat
+        if (chat && (await reports(chat, api))) queue.delay(Date.now() + 1500)
+      } catch (error) {
+        const wait = error instanceof TelegramError ? error.retryAfter : 0
+        if (wait) queue.delay(Date.now() + wait * 1000)
+        console.warn(
+          'Telegram Most Read check failed',
+          error instanceof TelegramError ? error.code : 'Check rankings or report state'
         )
       }
     }

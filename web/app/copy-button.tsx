@@ -1,32 +1,28 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { Copy, Check, Link2 } from 'lucide-react'
+import { Copy, Link2 } from 'lucide-react'
+import { copyText } from './notice'
 export function CopyButton({
   value,
   label,
+  write = copyText,
   link = false
 }: {
   value: string
   label: string
+  write?: typeof copyText
   link?: boolean
 }) {
   const manual = useRef<HTMLTextAreaElement>(null)
-  const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle')
+  const [fallback, setFallback] = useState(false)
   useEffect(() => {
-    if (state === 'manual') manual.current?.focus()
-    if (state !== 'copied') return
-    const timer = window.setTimeout(() => setState('idle'), 2200)
-    return () => window.clearTimeout(timer)
-  }, [state])
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value)
-      setState('copied')
-    } catch {
-      setState('manual')
-    }
+    if (fallback) manual.current?.focus()
+  }, [fallback])
+  function copy() {
+    setFallback(false)
+    void write(value, link ? 'Link copied' : 'Copied to clipboard', () => setFallback(true))
   }
-  const Icon = state === 'copied' ? Check : link ? Link2 : Copy
+  const Icon = link ? Link2 : Copy
   return (
     <>
       <button
@@ -36,19 +32,9 @@ export function CopyButton({
         onClick={copy}
       >
         <Icon aria-hidden="true" />
-        {state === 'copied' ? 'Copied' : label}
+        {label}
       </button>
-      <span
-        className="sr absolute p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [border:0] size-px"
-        role="status"
-      >
-        {state === 'copied'
-          ? 'Copied to clipboard'
-          : state === 'manual'
-            ? 'Select the text below to copy it manually.'
-            : ''}
-      </span>
-      {state === 'manual' && (
+      {fallback && (
         <textarea
           ref={manual}
           aria-label="Select and copy manually"

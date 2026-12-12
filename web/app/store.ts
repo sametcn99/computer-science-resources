@@ -53,18 +53,23 @@ export const usePreferences = create<Preferences>()(
         if (at === -1) {
           set({ saved: [...saved, url] })
           get().refresh([row])
+          notify('Saved ' + row.name, 'success', 'resource:' + url)
           return
         }
         const next = { ...snapshots }
         delete next[url]
         set({ saved: saved.filter((item) => item !== url), snapshots: next })
-        notify('Removed ' + row.name, () => {
-          const current = [...get().saved]
-          if (current.includes(url)) return
-          current.splice(at, 0, url)
-          set({ saved: current })
-          get().refresh([row])
-        })
+        notify(
+          'Removed ' + row.name,
+          () => {
+            const current = [...get().saved]
+            if (current.includes(url)) return
+            current.splice(at, 0, url)
+            set({ saved: current })
+            get().refresh([row])
+          },
+          'resource:' + url
+        )
       },
       setView: (view) => set({ view })
     }),

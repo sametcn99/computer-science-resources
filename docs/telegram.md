@@ -19,10 +19,26 @@ On Home, choose **Follow on Telegram** below **Open RSS Feed** to open the confi
 | `TELEGRAM_CHANNEL` | `@CSBuddy_feed` on the official site | Public channel handle including `@`. Set this explicitly for other channels. |
 | `NEXT_PUBLIC_SITE_URL` | `https://csbuddy.dev` | Public origin for buttons and referral links. Match the web build. |
 | `TELEGRAM_CATALOG` | `false` | Enable the pinned channel index and category hashtags. Requires Post Messages and Edit Messages in the channel. |
+| `TELEGRAM_REPORTS` | Enabled for `@CSBuddy_feed` only | Set `true` or `false` to override daily and weekly Most Read reports. |
 | `TELEGRAM_SILENT` | `true` | Send without notification sound |
 | `TELEGRAM_PREVIEWS` | `false` | Enable article link previews with `true` |
 
 A missing, malformed or rejected token disables publishing for any channel. Local startup exits successfully and the Compose container stays idle with its health check running. Replace the token and restart the local publisher or recreate the container to resume. The official site links to the channel in the footer and RSS reader even while publishing is disabled. Rebuild the web image after changing the public channel handle so static footers use the new link. Other site origins show the link only with an explicit valid handle. Supplying a token alone targets the official channel.
+
+## Most Read reports
+
+The publisher reads the same public `/rss/most-read.json` endpoint as Home at `NEXT_PUBLIC_SITE_URL`. It preserves API order and uses the [anonymous outbound open counts](architecture.md#article-details-redirects-and-most-read). These can include repeat opens through tracked links. Neither channel views nor visits to Details add an open. A story can qualify even if it never appeared on Telegram.
+
+| Time in Europe/Istanbul | Window        | Articles |
+| ----------------------- | ------------- | -------- |
+| Every day at 21:00      | Last 24 hours | Up to 5  |
+| Sunday at 20:00         | Last 7 days   | Up to 10 |
+
+Each report is one unpinned message. The totals cover only the listed stories and their distinct sources. Linked titles use publisher URLs with the existing referral rules. Details points to CSBuddy and follows the same 30-day expiry as regular posts. The Most Read button opens the current ranking for the selected window. The RSS Feed button opens the reader. The catalog pin stays in place.
+
+Use `bun run telegram:report-preview` to print both reports from the current rankings without sending a message. The publisher checks once per minute while the channel is verified and delivery is available. After downtime it can recover within the scheduled local hour. Empty rankings skip that edition. Failed ranking requests and explicit Telegram rejections can retry within that hour, respecting rate limits. To avoid duplicate reports after an uncertain send, the bot leaves that edition reserved and logs the error. Check the channel manually if a send timed out.
+
+The `channel_reports` table in the publisher volume stores only the latest day and delivery status per channel and period. It contains no articles or counts. Keep the volume when restarting the service.
 
 ## Pinned channel index
 

@@ -1,3 +1,4 @@
+import { createNotifications, Notifications } from '../notice'
 import { Wordmark } from '../wordmark'
 import { backupSchema, decodeRecipe } from '../../../shared/connection-transfer'
 import { deliveryError } from '../../../shared/delivery-status'
@@ -42,6 +43,8 @@ import { storageKey, keys, remember, api, initialize, backupKeys } from './conne
 import { useConnectionTools } from './connection-webmcp'
 
 export function Connections(props: Props) {
+  const [channel] = useState(createNotifications)
+  const { notify, clear, copyText } = channel
   const focusId = useRef('')
   const hasChanges = useRef<() => boolean>(null)
   function canLeaveEditor() {
@@ -126,8 +129,10 @@ export function Connections(props: Props) {
     void run(async () => {
       const { code: token } = await api(id, 'pair', {})
       if (!token) throw Error('Import your recovery link first.')
-      await navigator.clipboard.writeText(location.origin + '/rss#pair=' + id + '.' + token)
-      setMessage('One-time pairing link copied. Valid for five minutes.')
+      await copyText(
+        location.origin + '/rss#pair=' + id + '.' + token,
+        'One-time pairing link copied. Valid for five minutes.'
+      )
     })
   }
   function restore(file: File) {
@@ -223,7 +228,7 @@ export function Connections(props: Props) {
       setSuccess(!edit ? result.id : '')
       expand(result.id)
       setCode('')
-      setMessage(edit ? 'Changes saved.' : '')
+      if (edit) notify('Changes saved.', 'success')
     })
   }
   function action(id: string, name: string, body = {}) {
@@ -235,13 +240,12 @@ export function Connections(props: Props) {
         setSuccess(id)
         return
       }
-      setMessage(
-        name === 'test'
-          ? 'Test queued. Check delivery history below.'
-          : name === 'rotate'
-            ? 'Key rotated. Download a new recovery backup.'
-            : 'Updated.'
-      )
+      if (name === 'rotate') setMessage('Key rotated. Download a new recovery backup.')
+      else
+        notify(
+          name === 'test' ? 'Test queued. Check delivery history below.' : 'Updated.',
+          'success'
+        )
     })
   }
   return (
@@ -256,6 +260,7 @@ export function Connections(props: Props) {
           setEndpoint('')
           setRequested(false)
         }
+        clear()
         show(value)
         if (value) {
           setEdit(undefined)
@@ -310,6 +315,7 @@ export function Connections(props: Props) {
               <X size={16} />
             </Dialog.Close>
           </div>
+          <Notifications channel={channel} />
           <Dialog.Description className="sr-only">
             Send RSS articles to your apps, even when this tab is closed.
           </Dialog.Description>
@@ -342,7 +348,7 @@ export function Connections(props: Props) {
                         const [id, token] = stopLink.split('.')
                         await api(id, 'unsubscribe', { token }, 'POST', '')
                         setStopLink('')
-                        setMessage('Unsubscribed. RSS deliveries have stopped.')
+                        notify('Unsubscribed. RSS deliveries have stopped.', 'success')
                       })
                     }
                   >
@@ -561,12 +567,7 @@ export function Connections(props: Props) {
                                     <button
                                       type="button"
                                       aria-label={'Copy ' + label + ' URL'}
-                                      onClick={() =>
-                                        run(async () => {
-                                          await navigator.clipboard.writeText(url)
-                                          setMessage(label + ' URL copied.')
-                                        })
-                                      }
+                                      onClick={() => copyText(url, label + ' URL copied.')}
                                     >
                                       <Copy size={13} />
                                       Copy URL
@@ -806,8 +807,9 @@ export function Connections(props: Props) {
                                       setProof('')
                                       setEndpoint('')
                                       setRequested(false)
-                                      setMessage(
-                                        'Forgotten on this device. Server settings are unchanged.'
+                                      notify(
+                                        'Forgotten on this device. Server settings are unchanged.',
+                                        'success'
                                       )
                                     })
                                 }}
@@ -816,12 +818,7 @@ export function Connections(props: Props) {
                               </button>
                               <ShareRecipe
                                 config={config}
-                                copy={(url) =>
-                                  run(async () => {
-                                    await navigator.clipboard.writeText(url)
-                                    setMessage('Recipe link copied.')
-                                  })
-                                }
+                                copy={(url) => copyText(url, 'Recipe link copied.')}
                               />
                             </div>
                           </details>
@@ -1030,7 +1027,7 @@ export function Connections(props: Props) {
                               }
                               setRecovery('')
                               setTab('My connections')
-                              setMessage('Connection imported.')
+                              notify('Connection imported.', 'success')
                             })
                           }
                         >

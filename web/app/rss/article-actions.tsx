@@ -1,10 +1,10 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { Share2, Bookmark, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, Share2, Link2, Bookmark, ArrowUpRight } from 'lucide-react'
 import type { Post } from '../../../shared/rss/posts'
 import { origin } from '../shared'
 import { useReader } from './state'
-import { notify } from '../notice'
+import { copyText } from '../notice'
 
 export function report(post: Post, via: 'reader' | 'most_read' | 'homepage' | 'view') {
   if (!post.articleId) return
@@ -16,14 +16,26 @@ export function report(post: Post, via: 'reader' | 'most_read' | 'homepage' | 'v
     /* Optional analytics. */
   }
 }
-async function copy(url: string) {
-  try {
-    await navigator.clipboard.writeText(url)
-    notify('Link copied')
-  } catch {
-    notify('Could not copy the link')
-  }
+export function ArticleDetails({ post }: { post: Post }) {
+  return (
+    <a
+      href={'/rss/post/' + post.articleId}
+      aria-label={'Details for ' + post.title}
+      className="group/details relative z-1 inline-flex shrink-0 items-center justify-center gap-[7px] min-h-[32px]! px-[11px] rounded-[9px]
+        [border:1px_solid_var(--mint-6)] bg-(--mint-3) text-(--mint-11) text-[12px] font-semibold leading-none
+        hover:border-(--mint-8) hover:bg-(--mint-4) hover:text-(--mint-12) active:bg-(--mint-5)
+        focus-visible:bg-(--mint-4) motion-safe:transition-colors motion-safe:duration-150
+        [@media(pointer:coarse)]:min-h-[36px]!"
+    >
+      Details
+      <ArrowRight
+        aria-hidden="true"
+        className="size-[14px]! stroke-[2.2]! motion-safe:transition-transform motion-safe:group-hover/details:translate-x-[2px] motion-safe:group-focus-visible/details:translate-x-[2px]"
+      />
+    </a>
+  )
 }
+
 export function Share({ post, compact = false }: { post: Post; compact?: boolean }) {
   async function share() {
     const url = origin + '/rss/post/' + post.articleId
@@ -35,7 +47,7 @@ export function Share({ post, compact = false }: { post: Post; compact?: boolean
         if (error instanceof Error && error.name === 'AbortError') return
       }
     }
-    await copy(url)
+    await copyText(url, 'Article link copied')
   }
   return (
     <button
@@ -64,13 +76,13 @@ export function Actions({ post }: { post: Post }) {
   }, [post])
   const marked = ready && saved.some((p) => p.url === post.url)
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
+    <div className="grid grid-cols-[1fr_1fr_auto] [&>a]:col-span-full [&>a]:justify-center @min-[620px]:flex @min-[620px]:flex-wrap items-center gap-2 text-[13px] font-medium [&_button]:min-h-[44px] [&_button]:px-2 @min-[620px]:[&_button]:px-3 [&_button]:rounded-lg [&_button]:[border:1px_solid_var(--line)] [&_button:hover]:bg-(--slate-3)">
       <a
         href={'/go/' + post.articleId + '?via=detail'}
         onClick={() => mark([post.url], true)}
         target="_blank"
         rel="noopener"
-        className="inline-flex items-center gap-2 rounded-lg bg-(--accent) px-4 py-3 text-(--slate-1)!"
+        className="inline-flex items-center gap-2 rounded-lg bg-(--accent) px-4 py-3 min-h-[44px] font-semibold text-(--slate-1)! hover:brightness-110"
       >
         Read original article <ArrowUpRight size={16} />
       </a>
@@ -87,10 +99,10 @@ export function Actions({ post }: { post: Post }) {
       <Share post={post} />
       <button
         type="button"
-        className="min-h-9 text-(--soft) hover:underline"
-        onClick={() => copy(post.publisherUrl ?? post.url)}
+        className="gap-2 text-(--soft) hover:text-(--accent)"
+        onClick={() => copyText(post.publisherUrl ?? post.url, 'Original link copied')}
       >
-        Copy original link
+        <Link2 size={16} /> Copy <span className="max-440:hidden">original</span> link
       </button>
     </div>
   )

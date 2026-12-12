@@ -168,7 +168,7 @@ function BackupPanel({ close }: { close: () => void }) {
       if (resources.length) usePreferences.setState({ saved: [...saved, ...resources] })
       if (posts.length) useReader.setState({ saved: [...articles, ...posts] })
       close()
-      notify('Added ' + items(added, 'item') + ' to this browser.')
+      notify('Added ' + items(added, 'item') + ' to this browser.', 'success')
     } catch {
       setError('Storage full. Check saved items before retrying.')
     }
