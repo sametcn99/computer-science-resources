@@ -12,13 +12,14 @@ export function ArticleDetails({ post }: { post: Post }) {
     <a
       href={'/rss/post/' + post.articleId}
       aria-label={'Details for ' + post.title}
+      title="Details"
       className="group/details relative z-1 inline-flex shrink-0 items-center justify-center gap-[7px] min-h-[32px]! px-[11px] rounded-[9px]
         [border:1px_solid_var(--mint-6)] bg-(--mint-3) text-(--mint-11) text-[12px] font-semibold leading-none
         hover:border-(--mint-8) hover:bg-(--mint-4) hover:text-(--mint-12) active:bg-(--mint-5)
         focus-visible:bg-(--mint-4) motion-safe:transition-colors motion-safe:duration-150
-        [@media(pointer:coarse)]:min-h-[36px]!"
+        [@media(pointer:coarse)]:min-h-[36px]! max-440:[.card_&]:size-[36px] max-440:[.card_&]:px-0"
     >
-      Details
+      <span className="max-440:[.card_&]:hidden">Details</span>
       <ArrowRight
         aria-hidden="true"
         className="size-[14px]! stroke-[2.2]! motion-safe:transition-transform motion-safe:group-hover/details:translate-x-[2px] motion-safe:group-focus-visible/details:translate-x-[2px]"

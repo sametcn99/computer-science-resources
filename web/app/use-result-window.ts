@@ -34,21 +34,13 @@ export function useResultWindow({
     const cells = container.current?.querySelectorAll<HTMLElement>(':scope > ul > li')
     if (!cells) return
     const sizes = new Map<number, number>()
-    let index = 0
-    for (const cell of cells) {
-      // A full-width insert adds height to the preceding virtual row, not another slot.
-      const extra = cell.hasAttribute('data-row-extra')
-      const position = extra ? index - 1 : index++
-      const start = slots[Math.floor(position / columns) * columns]?.start
+    for (const [index, cell] of cells.entries()) {
+      const start = slots[Math.floor(index / columns) * columns]?.start
       if (start === undefined) continue
-      const height = sizes.get(start) ?? 0
-      sizes.set(
-        start,
-        extra ? height + gap + cell.offsetHeight : Math.max(height, cell.offsetHeight)
-      )
+      sizes.set(start, Math.max(sizes.get(start) ?? 0, cell.offsetHeight))
     }
     shortRowSizes.current = sizes
-  }, [slots, ready, width, columns, archive, gap])
+  }, [slots, ready, width, columns, archive])
   const slotMap = useRef(slots)
   useLayoutEffect(() => {
     slotMap.current = slots

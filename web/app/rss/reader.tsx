@@ -549,7 +549,7 @@ export default function Reader({
                     rounded-[13px] [transition:background_0.15s,border-color_0.15s] [&:hover]:border-(--slate-7)
                     [&:hover]:[background:color-mix(in_srgb,var(--slate-2)_75%,var(--slate-3))] [&_:is(h2,h3)]:text-[16px]
                     [&_:is(h2,h3)]:leading-[1.35] [&_:is(h2,h3)]:font-[620] [&_:is(h2,h3)]:tracking-[-0.35px]
-                    [&_:is(h2,h3)]:wrap-anywhere [&_:is(h2,h3)_a]:inline [&_:is(h2,h3)_svg]:ml-[5px]
+                    [&_:is(h2,h3)]:wrap-anywhere [&_:is(h2,h3)_svg]:ml-[5px]
                     [&_:is(h2,h3)_svg]:text-[#969ca4] [&_:is(h2,h3)_svg]:align-[-2px] [&_:is(h2,h3)_svg]:size-[15px]
                     [&_:is(h2,h3)_a::after]:[content:''] [&_:is(h2,h3)_a::after]:absolute [&_:is(h2,h3)_a::after]:inset-0
                     [&_:is(h2,h3)_a::after]:rounded-[13px] [&_:is(h2,h3)_a:focus-visible]:[outline:0]
@@ -561,37 +561,33 @@ export default function Reader({
                     max-700:[&_p]:m-[12px_0_17px] max-700:[&_p]:text-[14px] max-700:[.list_&_p]:ml-0
                     max-700:[.list_&]:p-[10px_14px] [.rss_&_p]:m-[9px_0_0] [.rss_&_p]:line-clamp-2 [.rss_&]:pb-[10px]
                     [.rss_.results:not(.grid-view)_&]:grid [.rss_.results:not(.grid-view)_&]:grid-cols-[minmax(0,1fr)_auto]
-                    [.rss_.results:not(.grid-view)_&]:[grid-template-areas:'source_details'_'title_details'_'summary_details']
+                    [.results[data-view=list]_&]:[grid-template-areas:'source_source'_'title_details'_'summary_details']
+                    [.results[data-view=compact]_&]:[grid-template-areas:'source_details'_'title_details']
                     [.rss_.results:not(.grid-view)_&]:items-center [.rss_.results:not(.grid-view)_&]:gap-[5px_16px]
                     [.rss_.results:not(.grid-view)_&]:p-[12px_16px] [.rss_.results:not(.grid-view)_&_p]:[grid-area:summary]
                     [.rss_.results:not(.grid-view)_&_p]:m-0 [.rss_.results[data-view=compact]_&_h2]:text-[14px]
+                    [.rss_.results:not(.grid-view)_&_h2]:[grid-area:title]
                     max-700:[.rss_.results:not(.grid-view)_&]:grid-cols-[minmax(0,1fr)]
-                    max-700:[.rss_.results:not(.grid-view)_&]:[grid-template-areas:'source'_'title'_'summary'_'details']"
+                    max-700:[.results[data-view=list]_&]:[grid-template-areas:'source'_'title'_'summary'_'details']
+                    max-700:[.results[data-view=compact]_&]:[grid-template-areas:'source'_'title'_'details']"
                   key={url}
                   data-read={seen}
                   data-post-url={url}
                 >
                   <div
-                    className="resource flex items-center gap-[12px] mr-[31px] min-h-[34px] [.list_&]:m-0 max-950:[.list_&]:mr-[30px]
-                      [.skeleton-results[data-skeleton-feed=grid]_&]:mbe-[16px]
-                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-area:source]
-                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:min-h-[24px]
-                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:m-0 [.rss_&]:gap-[10px] [.rss_&]:mb-[16px]
-                      [.rss_&_div]:min-w-0 [.rss_&_strong]:block [.rss_&_strong]:text-[13px] [.rss_&_strong]:font-[550]
-                      [.rss_&_strong]:truncate [.rss_&_time]:block [.rss_&_time]:mt-px [.rss_&_time]:text-[12px]
-                      [.rss_&_time]:text-(--soft) [.rss_.results:not(.grid-view)_&]:[grid-area:source]
-                      [.rss_.results:not(.grid-view)_&]:m-0 [.rss_.results:not(.grid-view)_&]:min-h-[24px]
-                      [.rss_.results:not(.grid-view)_&>div]:flex [.rss_.results:not(.grid-view)_&>div]:items-baseline
-                      [.rss_.results:not(.grid-view)_&>div]:gap-[8px] [.rss_.results:not(.grid-view)_&_time]:m-0
-                      [.rss_.results:not(.grid-view)_&_time]:whitespace-nowrap
-                      [.rss_.results:not(.grid-view)_&_:is(.brand,.initial)]:text-[13px]
-                      [.rss_.results:not(.grid-view)_&_:is(.brand,.initial)]:rounded-[5px]
-                      [.rss_.results:not(.grid-view)_&_:is(.brand,.initial)]:size-[22px]
-                      [.rss_.results[data-view=compact]_&]:gap-[7px] [.rss_.results[data-view=compact]_&]:min-h-[18px]
-                      [.rss_.results[data-view=compact]_&_strong]:text-[12px]"
+                    className="resource flex min-w-0 items-center gap-[10px] [.grid-view_&]:mb-[16px]
+                      [&_strong]:block [&_strong]:text-[13px] [&_strong]:font-[550] [&_strong]:truncate
+                      [&_time]:block [&_time]:mt-px [&_time]:text-[12px] [&_time]:text-(--soft)
+                      [.results:not(.grid-view)_&]:[grid-area:source] [.results:not(.grid-view)_&>div]:flex
+                      [.results:not(.grid-view)_&>div]:items-baseline [.results:not(.grid-view)_&>div]:gap-x-[8px]
+                      [.results:not(.grid-view)_&_time]:m-0 max-700:[.results[data-view=list]_&>div]:flex-wrap
+                      [.results:not(.grid-view)_&_:is(.brand,.initial)]:text-[13px]
+                      [.results:not(.grid-view)_&_:is(.brand,.initial)]:rounded-[5px]
+                      [.results:not(.grid-view)_&_:is(.brand,.initial)]:size-[22px]
+                      [.results[data-view=compact]_&]:gap-[7px] [.results[data-view=compact]_&_strong]:text-[12px]"
                   >
                     <Mark row={source} />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <button
                         type="button"
                         className="relative z-1 min-w-0 max-w-full text-left hover:text-(--accent) min-h-6"
@@ -610,7 +606,9 @@ export default function Reader({
                             // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus also reveals the publication date.
                             tabIndex={0}
                           >
-                            {posted}
+                            <span className="[.results[data-view=compact]_&]:whitespace-nowrap">
+                              {posted}
+                            </span>
                             {tab === 'Most Read' && post.opens ? ' · ' + activity(post) : ''}
                             <span className={`sr ${srClasses}`}> · {publishedAt}</span>
                           </time>
@@ -626,9 +624,12 @@ export default function Reader({
                         </>
                       )}
                     </div>
+                    {active && view !== 'compact' && <ArticleDetails post={post} />}
                   </div>
-                  <h2>
+                  <h2 className="min-w-0 items-center before:shrink-0 max-440:flex [.results[data-view=compact]_&]:flex">
                     <a
+                      className="inline min-w-0 items-center max-440:flex [.results[data-view=compact]_&]:flex"
+                      title={title}
                       href={
                         post.kind === 'resource'
                           ? url
@@ -645,38 +646,28 @@ export default function Reader({
                         if (e.button === 1) open()
                       }}
                     >
-                      {title}
-                      <ArrowUpRight />
+                      <span className="max-440:truncate [.results[data-view=compact]_&]:truncate">
+                        {title}
+                      </span>
+                      <ArrowUpRight className="shrink-0" />
                     </a>
                   </h2>
                   {summary && view !== 'compact' && <p>{summary}</p>}
                   <div
-                    className={`details flex items-center justify-between gap-[8px] ${active && view !== 'compact' ? 'max-359:flex-wrap max-359:gap-y-1! max-359:[&>span]:basis-full' : ''} mt-auto text-[12px] text-(--soft)
-                      [&_svg]:size-[15px]
-                      [.list_&]:col-2 [.list_&]:row-[1/3] [.list_&]:m-0 [.list_&]:gap-[18px]
-                      max-950:[.list_&]:m-[8px_0_0_44px] max-700:[.list_&]:ml-0 [.skeleton-results_&]:min-h-[26px]
-                      [.skeleton-results.list_&]:min-w-[105px] [.skeleton-results[data-skeleton-feed=grid]_&]:min-h-[36px]
-                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-area:details]
-                      [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:m-0 [.rss_&]:pt-[13px]
-                      [.rss_.results:not(.grid-view)_&]:[grid-area:details] [.rss_.results:not(.grid-view)_&]:gap-[12px]
-                      [.rss_.results:not(.grid-view)_&]:m-0 [.rss_.results:not(.grid-view)_&]:p-0`}
+                    className="details flex min-w-0 items-center justify-between gap-2 text-[12px] text-(--soft)
+                      [.grid-view_&]:mt-auto [.grid-view_&]:pt-[13px] [.results:not(.grid-view)_&]:[grid-area:details]
+                      [.results[data-view=list]_&]:self-end [.results[data-view=compact]_&]:justify-end"
                   >
                     {view !== 'compact' && (
                       <span className="min-w-0 truncate" title={source.topic}>
                         {source.topic}
                       </span>
                     )}
-                    {active && <ArticleDetails post={post} />}
-                    <div className="rss-actions flex gap-[4px] [.rss_.results[data-view=compact]_&_button]:size-[32px]">
-                      {active && <Share post={post} compact />}
+                    <div className="rss-actions flex shrink-0 items-center gap-1 [&_button]:size-[36px] [.results[data-view=compact]_&_button]:size-[32px]">
                       <button
                         type="button"
-                        className="bookmark absolute top-[16px] right-[12px] text-[#a1a7ae] rounded-[7px] z-1 size-[36px]
-                          [&:hover]:text-(--accent) [&:hover]:[background:var(--slate-3)] aria-pressed:text-(--accent)
-                          aria-pressed:[background:var(--slate-3)] [&[aria-pressed=true]_svg]:fill-[currentColor]
-                          [.list_&]:top-[calc(50%-18px)] max-950:[.list_&]:top-[16px] max-700:[.list_&]:top-[9px]
-                          [.rss-actions_&_svg]:size-[18px] [.rss_.results:not(.grid-view)_&]:relative
-                          [.rss_.results:not(.grid-view)_&]:inset-auto"
+                        className="bookmark relative z-1 rounded-[7px] hover:text-(--accent) hover:bg-(--slate-3)
+                          aria-pressed:text-(--accent) aria-pressed:bg-(--slate-3) [&[aria-pressed=true]_svg]:fill-[currentColor]"
                         aria-label={'Save ' + title}
                         title={marked ? 'Remove from saved' : 'Save post'}
                         aria-pressed={marked}
@@ -687,9 +678,10 @@ export default function Reader({
                       >
                         <Bookmark />
                       </button>
+                      {active && <Share post={post} compact />}
                       <button
                         type="button"
-                        className="rss-toggle [&:hover]:text-(--accent) relative size-[36px] [.rss_.results:not(.grid-view)_&]:m-0"
+                        className="rss-toggle relative hover:text-(--accent)"
                         aria-label={action + ' — ' + title}
                         title={action}
                         onClick={(event) => {
@@ -700,6 +692,7 @@ export default function Reader({
                         {seen ? <MailOpen /> : <Mail />}
                       </button>
                     </div>
+                    {active && view === 'compact' && <ArticleDetails post={post} />}
                   </div>
                 </li>
               )

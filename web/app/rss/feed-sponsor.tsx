@@ -1,14 +1,38 @@
-import { Wordmark } from '../wordmark'
+import { brandText } from '../wordmark'
+import { usePreviewRotation } from '../source-stacks'
 import { ArrowUpRight, Megaphone, Sparkles } from 'lucide-react'
 import { SiteLink } from '../navigation'
 import { rssSponsorPath } from '../shared'
 import { SpotlightWave } from '../spotlight-wave'
 
+const slogans = [
+  'Feature your project in the CSBuddy feed.',
+  'Help developers discover your tool.',
+  'Find readers for your engineering blog.',
+  'Introduce your open source project.',
+  'Share your course with CSBuddy readers.'
+]
+
+function SponsorSlogan() {
+  const { element, active } = usePreviewRotation<HTMLParagraphElement>(slogans.length)
+  return (
+    <p ref={element} className="grid">
+      {slogans.map((text, index) => (
+        <span
+          key={text}
+          className={`[grid-area:1/1] ${index === active ? 'motion-safe:animate-stack-preview-in' : 'invisible'}`}
+        >
+          {brandText(text)}
+        </span>
+      ))}
+    </p>
+  )
+}
+
 export function FeedSponsor({ view }: { view: 'grid' | 'list' | 'compact' }) {
   return (
     <li
-      data-row-extra=""
-      className="feed-sponsor col-span-full min-[701px]:[&[data-density=grid]]:row-start-2 [--sponsor-accent:#ba9cf9] [--sponsor-ink:#f7f0ff] [--sponsor-tile:62px] [--sponsor-art-inset:15%]
+      className="feed-sponsor [--sponsor-accent:#ba9cf9] [--sponsor-ink:#f7f0ff] [--sponsor-tile:48px] [--sponsor-art-inset:12%]
         [--sponsor-clearance:74px] flex min-w-0 [&[data-density=list]]:[--sponsor-tile:55px]
         [&[data-density=list]]:[--sponsor-art-inset:24%] [&[data-density=list]]:[--sponsor-clearance:95px]
         [&[data-density=compact]]:[--sponsor-tile:29px] [&[data-density=compact]]:[--sponsor-art-inset:55px]
@@ -16,7 +40,7 @@ export function FeedSponsor({ view }: { view: 'grid' | 'list' | 'compact' }) {
       data-density={view}
     >
       <SiteLink
-        className="feed-sponsor-link relative isolate flex flex-1 items-center min-w-0 min-h-[128px] overflow-hidden
+        className="feed-sponsor-link relative isolate flex flex-1 items-center min-w-0 min-h-[188px] overflow-hidden
           p-[18px_16px_18px_20px] [border:1px_solid_#593f7f] rounded-[13px] text-(--sponsor-ink)
           [background:radial-gradient(ellipse_at_85%_38%,#6945a34f,transparent_62%),linear-gradient(115deg,#171422_24%,#231735_100%)]
           [&:is(:hover,:focus-visible)]:border-(--sponsor-accent) [&:is(:hover,:focus-visible)]:[text-decoration:none]
@@ -43,11 +67,7 @@ export function FeedSponsor({ view }: { view: 'grid' | 'list' | 'compact' }) {
             <Sparkles aria-hidden="true" /> Sponsored
           </span>
           <h2 id="feed-sponsor-title">Sponsor this spot</h2>
-          {view !== 'compact' && (
-            <p>
-              Feature your project in the <Wordmark /> feed.
-            </p>
-          )}
+          {view !== 'compact' && <SponsorSlogan />}
         </div>
         <span
           className="feed-sponsor-art absolute z-[-1] inset-[0_0_0_39%] pointer-events-none

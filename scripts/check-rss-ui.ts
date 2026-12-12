@@ -105,7 +105,26 @@ try {
       fits: true
     })
   }
-  await page.setViewportSize({ width: 1440, height: 940 })
+  // The compact preview, publisher and post count must occupy separate cells.
+  await view('Compact view').click()
+  const stack = results.locator('.source-stack summary').first()
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 940 })
+    const separate = await stack.evaluate((el) => {
+      const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect()
+      const source = rect('.stack-source')
+      const preview = rect('.stack-preview')
+      const count = rect('.stack-meta')
+      return (
+        source.bottom <= preview.top &&
+        source.right <= count.left &&
+        (preview.right <= count.left || preview.top >= count.bottom) &&
+        el.scrollWidth <= el.clientWidth
+      )
+    })
+    expect(separate, 'Compact stack at ' + width + 'px').toBe(true)
+  }
+  await view('Grid view').click()
   await stacks.click()
   const feed = await page.request.get('/rss/posts.json')
   expect(feed.ok()).toBeTruthy()
@@ -114,6 +133,27 @@ try {
   expect(await page.locator('aside a[href="/rss"] span').innerText()).toBe(String(rssCount))
   expect(await cards.count()).toBe(24)
   expect(await view('Grid view').getAttribute('aria-checked')).toBe('true')
+  const details = first.getByRole('link', { name: /^Details for/ })
+  async function checkActions(compact = false) {
+    const layout = await first.evaluate((el) => {
+      const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect()
+      const link = rect('a[href^="/rss/post/"]')
+      const save = rect('.bookmark')
+      const share = rect('button[title="Share"]')
+      const read = rect('.rss-toggle')
+      const center = (r: DOMRect) => r.top + r.height / 2
+      return {
+        aligned:
+          save.right <= share.left &&
+          share.right <= read.left &&
+          [share, read].every((r) => Math.abs(center(r) - center(save)) < 1),
+        right: el.getBoundingClientRect().right - link.right < 24,
+        top: link.bottom <= save.top && link.top < rect('h2').top,
+        last: link.left >= read.right && Math.abs(center(read) - center(link)) < 1
+      }
+    })
+    expect(layout).toEqual({ aligned: true, right: true, top: !compact, last: compact })
+  }
   const date = first.locator('time.rss-post-date')
   const timestamp = await date.getAttribute('datetime')
   if (!timestamp) throw Error('Expected a publication date in the fixture')
@@ -128,7 +168,7 @@ try {
   expect(await date.evaluate((element) => element.matches(':hover'))).toBe(true)
   expect(await date.getAttribute('title')).toBe(dateLabel)
   await page.mouse.move(0, 0)
-  await first.locator('h2 a').focus()
+  await details.focus()
   await page.keyboard.press('Shift+Tab')
   const keyboardDate = first.locator('.rss-date-tip')
   await keyboardDate.waitFor()
@@ -320,6 +360,22 @@ try {
       ['Compact view', 1]
     ] as const) {
       await view(name).click()
+      await checkActions(name === 'Compact view')
+      expect(await details.innerText()).toBe(width <= 440 ? '' : 'Details')
+      expect(await details.locator('svg').isVisible()).toBe(true)
+      if (width <= 440 || name === 'Compact view') {
+        const fits = await first.locator('h2 a span').evaluate((el) => {
+          const original = el.textContent
+          el.textContent = 'An unusually long article headline '.repeat(12)
+          const singleLine =
+            el.clientHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight))
+          const clipped =
+            el.scrollWidth > el.clientWidth && getComputedStyle(el).textOverflow === 'ellipsis'
+          el.textContent = original
+          return singleLine && clipped
+        })
+        expect(fits, name + ' title at ' + width + 'px').toBe(true)
+      }
       expect(
         await results.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)
       ).toBe(expected)
@@ -363,7 +419,6 @@ try {
   expect(new URL(page.url()).searchParams.get('window')).toBe('24h')
   await page.goto('/rss')
   await first.waitFor()
-  const details = first.getByRole('link', { name: /^Details for/ })
   const path = await details.getAttribute('href')
   if (!path?.startsWith('/rss/post/')) throw Error('Missing Details URL')
   await page.addInitScript(() => {

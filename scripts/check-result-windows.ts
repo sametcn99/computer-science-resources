@@ -244,15 +244,20 @@ async function liveCursors() {
   async function checkGrid(columns: number) {
     const layout = await p.locator('.feed-results').evaluate((feed) => {
       const cells = [...feed.querySelectorAll(':scope > ul > li:not(.feed-sponsor)')]
-      const top = cells.at(-1)!.getBoundingClientRect().top
       const sponsors = feed.querySelectorAll('.feed-sponsor')
+      const spot = sponsors[0].getBoundingClientRect()
+      const peers = cells
+        .map((cell) => cell.getBoundingClientRect())
+        .filter((box) => box.top === spot.top)
       return {
-        lastRow: cells.filter((cell) => cell.getBoundingClientRect().top === top).length,
+        peers: peers.length,
         sponsors: sponsors.length,
-        fullWidth: sponsors[0]?.getBoundingClientRect().width === feed.getBoundingClientRect().width
+        sameSize: peers.every(
+          (box) => Math.abs(box.width - spot.width) < 1 && box.height === spot.height
+        )
       }
     })
-    expect(layout).toEqual({ lastRow: columns, sponsors: 1, fullWidth: true })
+    expect(layout).toEqual({ peers: columns - 1, sponsors: 1, sameSize: true })
   }
   const cursors: number[] = []
   p.on('request', (request) => {

@@ -61,28 +61,18 @@ function StackMeta({
   )
 }
 
-function StackPreview<T extends { url: string }>({
-  rows,
-  title,
-  description,
-  noun
-}: {
-  rows: T[]
-  title: (row: T) => string
-  description: (row: T) => string
-  noun: string
-}) {
-  const element = useRef<HTMLSpanElement>(null)
+export function usePreviewRotation<T extends HTMLElement = HTMLSpanElement>(count: number) {
+  const element = useRef<T>(null)
   const [index, setIndex] = useState(0)
   // biome-ignore lint/correctness/useExhaustiveDependencies: Each new preview gets a fresh playback clock.
   useEffect(() => {
     const preview = element.current!
-    const summary = preview.closest('summary')!
-    const details = summary.parentElement as HTMLDetailsElement
+    const trigger = preview.closest('summary, a')!
+    const details = trigger.closest('details')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     // The same playback clock drives the fill and advances the preview.
     // Larger stacks keep rotating with no visible progress indicator.
-    const fill = summary.querySelector('.stack-dot-fill')
+    const fill = trigger.querySelector('.stack-dot-fill')
     const playback = new Animation(
       new KeyframeEffect(fill, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
         duration: 2200,
@@ -90,19 +80,19 @@ function StackPreview<T extends { url: string }>({
       }),
       document.timeline
     )
-    playback.onfinish = () => setIndex((current) => (current + 1) % rows.length)
+    playback.onfinish = () => setIndex((current) => (current + 1) % count)
     let visible = false
     let stopped = false
     function refresh() {
-      if (summary.matches(':focus-visible')) stopped = true
+      if (trigger.matches(':focus-visible')) stopped = true
       if (playback.playState === 'finished') return
       if (
         visible &&
         !stopped &&
         !document.hidden &&
         !motion.matches &&
-        !details.open &&
-        !summary.matches(':hover, :focus-within')
+        !details?.open &&
+        !trigger.matches(':hover, :focus-within')
       )
         playback.play()
       else playback.pause()
@@ -114,21 +104,36 @@ function StackPreview<T extends { url: string }>({
     })
     observer.observe(preview)
     const events = ['pointerenter', 'pointerleave', 'focusin', 'focusout']
-    for (const event of events) summary.addEventListener(event, refresh)
-    details.addEventListener('toggle', refresh)
+    for (const event of events) trigger.addEventListener(event, refresh)
+    details?.addEventListener('toggle', refresh)
     document.addEventListener('visibilitychange', refresh)
     motion.addEventListener('change', refresh)
     return () => {
       playback.onfinish = null
       playback.cancel()
       observer.disconnect()
-      for (const event of events) summary.removeEventListener(event, refresh)
-      details.removeEventListener('toggle', refresh)
+      for (const event of events) trigger.removeEventListener(event, refresh)
+      details?.removeEventListener('toggle', refresh)
       document.removeEventListener('visibilitychange', refresh)
       motion.removeEventListener('change', refresh)
     }
-  }, [rows.length, index])
-  const active = index % rows.length
+  }, [count, index])
+  const active = index % count
+  return { element, active }
+}
+
+function StackPreview<T extends { url: string }>({
+  rows,
+  title,
+  description,
+  noun
+}: {
+  rows: T[]
+  title: (row: T) => string
+  description: (row: T) => string
+  noun: string
+}) {
+  const { element, active } = usePreviewRotation(rows.length)
   const row = rows[active]
   return (
     <>
@@ -147,7 +152,7 @@ function StackPreview<T extends { url: string }>({
             [.rss_.results[data-view=compact]_&>strong]:tracking-[-0.35px] [.rss_.results[data-view=compact]_&>span]:h-[1.4em]
             [.rss_.results[data-view=compact]_&>span]:text-[12px]"
         >
-          <strong>
+          <strong className="max-440:[.rss_&]:block max-440:[.rss_&]:h-auto max-440:[.rss_&]:truncate">
             {title(row)}
             {'addedAt' in row && typeof row.addedAt === 'string' && (
               <NewResource addedAt={row.addedAt} />
@@ -216,6 +221,10 @@ export function SourceStacks<T extends { url: string }>({
             [&_details[open]]:contents [&_details[open]::details-content]:contents [&_details[open]_summary]:hidden
             [&:has(details[open])]:pb-0 [.rss_.results[data-view=compact]_&_details:not([open])_summary]:grid
             [.rss_.results[data-view=compact]_&_details:not([open])_summary]:grid-cols-[minmax(0,1fr)_auto]
+            [.rss_.results[data-view=compact]_&_details:not([open])_summary]:[grid-template-areas:'source_details'_'title_details']
+            max-700:[.rss_.results[data-view=compact]_&_details:not([open])_summary]:[grid-template-areas:'source_details'_'title_title']
+            [.rss_.results[data-view=compact]_&_details:not([open])_summary]:gap-[3px_16px]
+            [.rss_.results[data-view=compact]_&_details:not([open])_summary]:p-[10px_16px]
             [.rss_.results[data-view=compact]_&_details:not([open])_summary]:items-center
             [.rss_.results[data-view=compact]_&_details:not([open])_summary]:h-auto
             [.rss_.results[data-view=compact]_&_details:not([open])_summary]:min-h-0
@@ -251,10 +260,13 @@ export function SourceStacks<T extends { url: string }>({
                   [&>svg:last-child]:ml-auto [&>svg:last-child]:shrink-0 [.rss_.results[data-view=compact]_&]:[grid-area:source]
                   [.rss_.results[data-view=compact]_&]:text-(--soft) [.rss_.results[data-view=compact]_&]:gap-[7px]
                   [.rss_.results[data-view=compact]_&]:min-h-[18px] [.rss_.results[data-view=compact]_&]:text-[12px]
+                  [.rss_.results[data-view=compact]_&]:min-w-0
+                  [.rss_.results[data-view=compact]_&_:is(.brand,.initial)]:size-[22px]
+                  [.rss_.results[data-view=compact]_&_:is(.brand,.initial)]:text-[13px]
                   [.rss_.results[data-view=compact]_&>svg:last-child]:hidden"
               >
                 <Mark row={{ name, url: sourceUrl(first) }} />
-                {name}
+                <span className="[.rss_.results[data-view=compact]_&]:truncate">{name}</span>
                 <ChevronDown />
               </span>
               <StackPreview rows={members} title={title} description={description} noun={noun} />
