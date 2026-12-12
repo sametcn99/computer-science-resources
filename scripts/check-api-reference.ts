@@ -17,6 +17,14 @@ for await (const file of new Bun.Glob('web/app/**/route.ts').scan({ dot: true })
     .scan(await Bun.file(file).text())
     .exports.filter((name) => /^(GET|POST|PUT|PATCH|DELETE|HEAD)$/.test(name))
   expect(methods.length, file).toBeGreaterThan(0)
+  if (path === '/api/v2/vaults/[...path]') {
+    for (const method of methods) {
+      if (method === 'POST')
+        for (const op of ['challenge', 'lease']) expected.add(method + ' /api/v2/vaults/{id}/' + op)
+      else expected.add(method + ' /api/v2/vaults/{id}')
+    }
+    continue
+  }
   if (path === connections + '/[[...path]]') {
     expect(methods.sort()).toEqual(['DELETE', 'GET', 'PATCH', 'POST'])
     expected.add('POST ' + connections)
@@ -25,7 +33,7 @@ for await (const file of new Bun.Glob('web/app/**/route.ts').scan({ dot: true })
       expected.add(method + ' ' + connections + '/{id}')
     const service = await Bun.file('webhooks/main.ts').text()
     for (const [, action] of service.matchAll(/action\s*===\s*['"]([\w-]+)['"]/g))
-      expected.add('POST ' + connections + '/{id}/' + action)
+      if (action !== 'secure') expected.add('POST ' + connections + '/{id}/' + action)
     continue
   }
   for (const method of methods) {

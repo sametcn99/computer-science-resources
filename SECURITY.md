@@ -15,7 +15,9 @@ Remove tokens, cookies, personal data, webhook destinations, personal feed URLs 
 
 ## Browser agent permissions
 
-Connections WebMCP tools run on the RSS page and use the keys saved in that browser. Check the action and target in each confirmation. Keep secrets out of names and prompts. Report unexpected disclosure of private fields, unconfirmed writes or exposure of browser-only tools through public agent endpoints privately.
+Hosted separates database and key volumes. Privileged operators or compromised runtimes can still access credentials. Protect recovery exports as plaintext secrets and store key backups separately from databases. Private uses a separately built [local app](docs/private-connections.md). The sync server sees encrypted content and routing metadata. Report failures of these boundaries privately with synthetic examples.
+
+Connections WebMCP tools run on the RSS page and use authorized browser sessions. Check the action and target in each confirmation. Keep secrets out of names and prompts. Report unexpected disclosure of private fields, unconfirmed writes or exposure of browser-only tools through public agent endpoints privately.
 
 ## Scope and follow-up
 

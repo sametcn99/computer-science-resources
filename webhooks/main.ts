@@ -1,3 +1,4 @@
+import { authorized } from '../security/service'
 import { metrics } from './metrics'
 import { deliveryError } from '../shared/delivery-status'
 import { notificationHeaders, tooLarge } from '../shared/payloads'
@@ -6,7 +7,8 @@ import { payloadProblem } from '../shared/payloads'
 import { telegramDefaults, validThread } from '../shared/telegram'
 import { feedToken, rotateFeed, readFeed } from './feeds'
 import { randomBytes, randomInt } from 'node:crypto'
-import { challenge, schema, send, validate } from './config'
+import { remote, invoke, send, register } from './remote'
+import { challenge, schema, validate } from './config'
 import {
   activate,
   recent,
@@ -18,6 +20,9 @@ import {
   allowed,
   cleanup,
   db,
+  box,
+  management,
+  remove,
   decrypt,
   encrypt,
   latest,
@@ -36,33 +41,35 @@ async function recover(url: string, code?: string) {
   const endpoint = endpointIndex(url)
   const now = Date.now()
   if (code !== undefined) {
-    if (typeof code !== 'string' || !allowed('redeem:' + endpoint, 10, 600000))
+    if (typeof code !== 'string' || !allowed('redeem:' + endpoint, 5, 600000))
       return fail('Too many attempts. Try again later.', 429)
     const token = key()
     const row = db
-      .query<
-        { id: string },
-        [string, string, string, number]
-      >(`UPDATE connections SET hash=?,recovery_hash=NULL,recovery_until=NULL
- WHERE endpoint=? AND recovery_hash=? AND recovery_until>? AND status IN ('active','paused') RETURNING id`)
-      .get(hash('Bearer ' + token), endpoint, hash(code), now)
+      .query<{ id: string }, [string, string, number]>(
+        `SELECT id FROM connections WHERE endpoint=? AND recovery_hash=? AND recovery_until>? AND status IN ('active','paused') AND recovery_enabled=1`
+      )
+      .get(endpoint, box.mac('proof', endpoint, code), now)
     if (!row) return fail('Invalid or expired recovery code.')
+    db.run('UPDATE connections SET hash=?,recovery_hash=NULL,recovery_until=NULL WHERE id=?', [
+      management(row.id, 'Bearer ' + token),
+      row.id
+    ])
     return Response.json({ id: row.id, token })
   }
   if (!allowed('recover:global', 60) || !allowed('recover:' + endpoint, 3))
     return fail('Try again later.', 429)
   const rows = db
     .query<Row, [string]>(
-      "SELECT * FROM connections WHERE endpoint=? AND status IN ('active','paused')"
+      "SELECT * FROM connections WHERE endpoint=? AND recovery_enabled=1 AND status IN ('active','paused')"
     )
     .all(endpoint)
   for (const row of rows) {
-    const config: Config = decrypt(row.config)
+    const config: Config = decrypt(row.id, row.config)
     // A Telegram channel can be public. Never publish recovery credentials there.
     if (config.provider === 'Telegram') continue
     const proof = randomBytes(16).toString('hex')
     db.run('UPDATE connections SET recovery_hash=?,recovery_until=? WHERE id=?', [
-      hash(proof),
+      box.mac('proof', endpoint, proof),
       now + 600000,
       row.id
     ])
@@ -83,11 +90,22 @@ export async function handle(request: Request) {
   if (id === 'feeds' && method === 'GET' && action)
     return readFeed(action, request.headers.get('if-none-match'))
   const client = request.headers.get('x-csbuddy-client')
-  if (client && method === 'POST' && (!id || id === 'recover') && !allowed('client:' + client, 15))
+  if (
+    client &&
+    method === 'POST' &&
+    (!id || id === 'recover') &&
+    !allowed('client:' + box.mac('client', client), 15)
+  )
     return fail('Hourly connection request limit reached.', 429)
   const body = method === 'GET' || method === 'DELETE' ? {} : await request.json()
   if (!body || typeof body !== 'object' || Array.isArray(body)) return fail('Invalid body.')
-  if (method === 'POST' && id === 'recover' && !action) return recover(body.url, body.code)
+  if (method === 'GET' && id === 'transport' && !action)
+    return Response.json(remote ? await invoke('/transport', {}) : {})
+  if (method === 'POST' && id === 'recover' && !action) {
+    if (remote)
+      body.url = (await invoke('/index', { packet: body.packet, config: { url: body.url } })).url
+    return recover(body.url, body.code)
+  }
   if (method === 'POST' && action === 'unsubscribe') {
     if (!unsubscribe(id, body.token)) return fail('Invalid or expired unsubscribe link.', 404)
     return Response.json({ stopped: true })
@@ -95,11 +113,11 @@ export async function handle(request: Request) {
   const row = id
     ? db
         .query<Row, [string, string]>('SELECT * FROM connections WHERE id=? AND hash=?')
-        .get(id, hash(request.headers.get('authorization') ?? ''))
+        .get(id, management(id, request.headers.get('authorization') ?? ''))
     : null
   if (id && !row) return fail('Check your recovery key.', 404)
-  const current: Config = row && decrypt(row.config)
-  if (method === 'GET' && row) {
+  const current = row ? decrypt(row.id, row.config) : undefined
+  if (method === 'GET' && !action && row && current) {
     const deliveries = db
       .query(
         'SELECT id,status,code,created,due,duration,attempts,attempted FROM deliveries WHERE connection=? ORDER BY created DESC LIMIT 30'
@@ -123,29 +141,53 @@ export async function handle(request: Request) {
       count(*) FILTER(WHERE status IN ('pending','sending')) pending
       FROM deliveries WHERE connection=?`)
         .get(id),
-      config: { ...current, url: '', headers: '', secret: '' },
+      config: {
+        ...current,
+        telegramChatId: remote ? '' : current.telegramChatId,
+        url: '',
+        headers: '',
+        secret: ''
+      },
       host: current.feedOnly ? '' : new URL(current.url).hostname,
       feedToken: feedToken(id),
       deliveries
     })
   }
   if (method === 'DELETE' && row) {
-    db.run('DELETE FROM connections WHERE id=?', [id])
+    remove(id)
     return Response.json({})
   }
-  if (method === 'POST' && row && action) {
+  if (method === 'POST' && row && current && action) {
+    if (action === 'secure') {
+      db.run(
+        'UPDATE connections SET recovery_enabled=0,recovery_hash=NULL,recovery_until=NULL WHERE id=?',
+        [id]
+      )
+      return Response.json({})
+    }
     if (action === 'verify' && row.status === 'pending') {
       if (
-        !allowed('verify:' + id, 10, 600000) ||
+        !allowed('verify:' + id, 5, 600000) ||
         row.expires < Date.now() ||
-        hash(String(body.code)) !== row.challenge
+        box.mac('challenge', id, String(body.code)) !== row.challenge
       )
         return fail('Invalid or expired code. Save again for a new code.')
       db.transaction(() => activate(id, current))()
+    } else if (
+      action === 'webhook-recovery' &&
+      !current.feedOnly &&
+      current.provider !== 'Telegram' &&
+      row.status !== 'pending' &&
+      typeof body.enabled === 'boolean'
+    ) {
+      db.run(
+        'UPDATE connections SET recovery_enabled=?,recovery_hash=NULL,recovery_until=NULL WHERE id=?',
+        [Number(body.enabled), id]
+      )
     } else if (action === 'rotate') {
       const token = key()
       db.run('UPDATE connections SET hash=?,recovery_hash=NULL WHERE id=?', [
-        hash('Bearer ' + token),
+        management(id, 'Bearer ' + token),
         id
       ])
       return Response.json({ token })
@@ -180,16 +222,17 @@ export async function handle(request: Request) {
   if (action || (id ? method !== 'PATCH' : method !== 'POST')) return fail('Invalid operation')
   const parsed = schema.safeParse({
     ...body,
-    url: body.feedOnly ? '' : body.url || current?.url,
-    headers: body.headers || current?.headers || '',
-    secret: body.secret || current?.secret || ''
+    url: body.feedOnly ? '' : body.url || current?.url || '',
+    headers: body.headers || (!body.url || body.url === current?.url ? current?.headers : '') || '',
+    secret: body.secret || (!body.url || body.url === current?.url ? current?.secret : '') || ''
   })
   if (!parsed.success) return fail('Check ' + parsed.error.issues[0].path.join('.'))
-  const config = parsed.data
-  if (row && !!current.feedOnly !== config.feedOnly)
+  let config: Config = parsed.data
+  if (current && !!current.feedOnly !== config.feedOnly)
     return fail('Create a separate connection for this destination.')
   if (config.feedOnly && body.preview) return fail('Only webhooks support draft tests.')
   if (config.feedOnly) {
+    config.telegramChatId = ''
     config.headers = ''
     config.secret = ''
     const idForFeed = id || crypto.randomUUID()
@@ -197,13 +240,13 @@ export async function handle(request: Request) {
     if (!row && !allowed('new-feeds', 120)) return fail('Feed creation limit reached.', 429)
     db.transaction(() => {
       if (row) {
-        db.run('UPDATE connections SET config=? WHERE id=?', [encrypt(config), id])
+        db.run('UPDATE connections SET config=? WHERE id=?', [encrypt(id, config), id])
         db.run('UPDATE personal_feeds SET updated=? WHERE connection=?', [Date.now(), id])
       } else {
         db.run("INSERT INTO connections(id,hash,config,status,epoch) VALUES(?,?,?,'active',?)", [
           idForFeed,
-          hash('Bearer ' + token),
-          encrypt(config),
+          management(idForFeed, 'Bearer ' + token),
+          encrypt(idForFeed, config),
           crypto.randomUUID()
         ])
         rotateFeed(idForFeed)
@@ -211,10 +254,23 @@ export async function handle(request: Request) {
     })()
     return Response.json({ id: idForFeed, token: row ? undefined : token })
   }
+  const connection = id || crypto.randomUUID()
+  if (remote) {
+    try {
+      config = await register(
+        { ...config, url: body.url || '', headers: body.headers || '', secret: body.secret || '' },
+        connection,
+        current,
+        body.packet
+      )
+    } catch {
+      return fail('Check destination credentials and settings.')
+    }
+  }
   const problem = payloadProblem(config)
   if (problem) return fail(problem)
   if (!config.url) return fail('Enter a webhook URL.')
-  if (current && current.provider !== config.provider && !body.url)
+  if (!remote && current && current.provider !== config.provider && !body.url)
     return fail('Enter a new destination when switching apps.')
   try {
     if (config.provider === 'Telegram' && !config.telegram) {
@@ -222,7 +278,7 @@ export async function handle(request: Request) {
       if (!validThread(thread)) return fail('Enter a valid Telegram topic ID.')
       config.telegram = { ...telegramDefaults, layout: 'Custom JSON', thread }
     }
-    validate(config)
+    if (!remote) validate(config)
   } catch {
     if (config.provider === 'Telegram')
       return fail('Check your Telegram bot token, chat ID, JSON text and delivery settings.')
@@ -230,6 +286,7 @@ export async function handle(request: Request) {
   }
   const changed =
     !row ||
+    !current ||
     row.status === 'pending' ||
     row.status === 'stopped' ||
     config.url !== current.url ||
@@ -242,7 +299,7 @@ export async function handle(request: Request) {
         (config.telegram?.thread || '') !== (current.telegram?.thread || ''))) ||
     config.headers !== current.headers ||
     config.method !== current.method
-  if (current && (config.url !== current.url || config.provider !== current.provider)) {
+  if (!remote && current && (config.url !== current.url || config.provider !== current.provider)) {
     config.headers = body.headers || ''
     config.secret = body.secret || ''
   }
@@ -307,12 +364,12 @@ export async function handle(request: Request) {
   if (changed && !verified) {
     if (
       !allowed('create', 60) ||
-      !allowed('challenge-host:' + new URL(config.url).hostname, 20) ||
+      !allowed('challenge-host:' + box.mac('host', new URL(config.url).hostname), 20) ||
       !allowed('challenge:' + endpointIndex(config.url), 5)
     )
       return fail('Verification limit reached. Wait for the hourly limit to reset.', 429)
     if (
-      (!row || config.url !== current.url) &&
+      (!current || config.url !== current.url) &&
       db
         .query('SELECT 1 FROM connections WHERE endpoint=? LIMIT 1 OFFSET 9')
         .get(endpointIndex(config.url))
@@ -347,15 +404,16 @@ export async function handle(request: Request) {
     }
   }
   const token = key()
-  const connection = id || crypto.randomUUID()
+
   const expires = Date.now() + 600000
   const endpoint = endpointIndex(config.url)
   // Recheck after the network await, before committing concurrent creations.
   if (
-    (!row || config.url !== current.url) &&
+    (!current || config.url !== current.url) &&
     db.query('SELECT 1 FROM connections WHERE endpoint=? LIMIT 1 OFFSET 9').get(endpoint)
   )
     return fail('Destination connection limit reached.', 429)
+  if (remote) await invoke('/commit', { owner: connection, ref: config.secret })
   const pendingUntil = Date.now() + day
   if (row) {
     const updated = db.transaction(() => {
@@ -364,21 +422,23 @@ export async function handle(request: Request) {
           `UPDATE connections SET config=?,status=?,challenge=?,expires=? WHERE id=? AND hash=? AND config=? AND status=?`
         )
         .run(
-          encrypt(config),
+          encrypt(id, config),
           changed ? 'pending' : row.status,
-          hash(code),
+          box.mac('challenge', id, code),
           expires,
           id,
-          hash(request.headers.get('authorization') ?? ''),
+          management(id, request.headers.get('authorization') ?? ''),
           row.config,
           row.status
         )
       if (!update.changes) return false
       indexConnection(id, config)
       db.run('UPDATE personal_feeds SET updated=? WHERE connection=?', [Date.now(), id])
+      if (remote && current && current.secret !== config.secret)
+        db.run('INSERT OR IGNORE INTO retired VALUES(?,?)', [id, current.secret])
       if (changed) {
         db.run(
-          `UPDATE connections SET delete_at=?,pause_reason=NULL,recovery_hash=NULL,epoch=?,endpoint=? WHERE id=?`,
+          `UPDATE connections SET delete_at=?,pause_reason=NULL,recovery_hash=NULL,recovery_enabled=0,old_stop=NULL,epoch=?,endpoint=? WHERE id=?`,
           [
             row.status === 'pending' ? row.delete_at : pendingUntil,
             crypto.randomUUID(),
@@ -397,9 +457,9 @@ export async function handle(request: Request) {
       "INSERT INTO connections(id,hash,config,status,challenge,expires,cursor,delete_at,endpoint,epoch) VALUES(?,?,?,'pending',?,?,?,?,?,?)",
       [
         connection,
-        hash('Bearer ' + token),
-        encrypt(config),
-        hash(code),
+        management(connection, 'Bearer ' + token),
+        encrypt(connection, config),
+        box.mac('challenge', connection, code),
         expires,
         latest(),
         pendingUntil,
@@ -414,12 +474,26 @@ export async function handle(request: Request) {
   return Response.json({ id: connection, token: row ? undefined : token })
 }
 let heartbeat = 0
-if (import.meta.main) {
+if (import.meta.main && !Bun.env.PRIVATE_RUNTIME) {
+  if (remote)
+    setInterval(async () => {
+      const rows = db
+        .query<{ owner: string; ref: string }, []>('SELECT * FROM retired LIMIT 50')
+        .all()
+      for (const row of rows) {
+        try {
+          await invoke('/revoke', row)
+          db.run('DELETE FROM retired WHERE ref=?', [row.ref])
+        } catch {
+          // Retry this reference during the next cleanup pass.
+        }
+      }
+    }, 3000)
   cleanup()
   Bun.serve({
     hostname: Bun.env.WEBHOOK_BIND ?? '127.0.0.1',
     port: 4318,
-    maxRequestBodySize: 65536,
+    maxRequestBodySize: 300000,
     async fetch(request) {
       try {
         if (
@@ -430,6 +504,20 @@ if (import.meta.main) {
           return Response.json(metrics(db), { headers: { 'Cache-Control': 'no-store' } })
         if (new URL(request.url).pathname === '/health')
           return new Response(null, { status: Date.now() - heartbeat < 60000 ? 204 : 503 })
+        if (remote && !new URL(request.url).pathname.startsWith('/feeds/')) {
+          const { auth, client, method, input } = await authorized(db, 'auth', request)
+          return await handle(
+            new Request(request.url, {
+              method,
+              body: input || undefined,
+              headers: {
+                'x-csbuddy': 'connections',
+                authorization: auth,
+                'x-csbuddy-client': client
+              }
+            })
+          )
+        }
         return await handle(request)
       } catch {
         return fail('Unable to process connection request.')

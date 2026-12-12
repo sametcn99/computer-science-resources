@@ -1,20 +1,20 @@
 import { randomBytes } from 'node:crypto'
 import type { Article, Config } from '../shared/connections'
 import { runtime } from '../shared/runtime/database'
-import { allowed, db, decrypt, encrypt, recent, siteOrigin } from './store'
+import { allowed, db, decrypt, box, recent, siteOrigin } from './store'
 
 db.run(
   'CREATE TABLE IF NOT EXISTS personal_feeds(connection TEXT PRIMARY KEY REFERENCES connections ON DELETE CASCADE, digest TEXT UNIQUE, secret TEXT, updated INTEGER)'
 )
 function digest(token: string) {
-  return Bun.SHA256.hash(token, 'hex')
+  return box.mac('feed-digest', Bun.SHA256.hash(token, 'hex'))
 }
 export function rotateFeed(id: string) {
   const token = randomBytes(32).toString('hex')
   db.run('INSERT OR REPLACE INTO personal_feeds VALUES(?,?,?,?)', [
     id,
     digest(token),
-    encrypt(token),
+    box.encrypt(id, 'feed', id, token),
     Date.now()
   ])
 }
@@ -22,7 +22,7 @@ export function feedToken(id: string): string | null {
   const row = db
     .query<{ secret: string }, [string]>('SELECT secret FROM personal_feeds WHERE connection=?')
     .get(id)
-  return row ? decrypt(row.secret) : null
+  return row ? box.decrypt<string>(id, 'feed', id, row.secret) : null
 }
 
 // biome-ignore lint/suspicious/noControlCharactersInRegex: Strip characters forbidden in XML 1.0.
@@ -147,7 +147,7 @@ export function readFeed(filename: string, etag: string | null) {
       "SELECT version,json_extract(manifest,'$.updated') updated FROM publications ORDER BY slot DESC LIMIT 1"
     )
     .get()
-  const config: Config = decrypt(row.config)
+  const config: Config = decrypt(row.id, row.config)
   const cacheKey = digest(row.config + (version?.version ?? 'empty'))
   let entry = cache.get(cacheKey)
   if (!entry || entry.expires <= Date.now()) {

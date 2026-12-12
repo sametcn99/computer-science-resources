@@ -143,7 +143,8 @@ export function Editor({
     (!c.feedOnly &&
       (telegram
         ? !validThread(settings.thread) ||
-          !telegramChat.test(c.telegramChatId) ||
+          (!(keepEndpoint && !botToken && !c.telegramChatId) &&
+            !telegramChat.test(c.telegramChatId)) ||
           (botToken ? !telegramToken.test(botToken) : !keepEndpoint)
         : target.missing || !!payloadProblem({ ...c, payload: undefined })))
   function field(key: keyof Config, label: string, type = 'text', placeholder = '') {
@@ -340,7 +341,7 @@ export function Editor({
             {c.feedOnly ? (
               <small>
                 Copy a read-only RSS, Atom or JSON Feed URL after saving. Your reader decides when
-                to refresh. Keep your recovery link to manage this feed.
+                to refresh. Keep your recovery backup offline.
               </small>
             ) : (
               <>

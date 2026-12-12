@@ -1,35 +1,34 @@
 import { initMetrics, recordAttempt } from './metrics'
 import { notificationHeaders, perArticle, tooLarge } from '../shared/payloads'
 import { Database } from 'bun:sqlite'
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { randomBytes, createHmac, createCipheriv, createDecipheriv } from 'node:crypto'
+import { mkdirSync, existsSync } from 'node:fs'
+import { Box, equal, readKey, sha } from '../security/box'
+import { privateKey } from './local-key'
+import { randomBytes } from 'node:crypto'
 import { runtime } from '../shared/runtime/database'
 import { matches, render, sample, type Article, type Config } from '../shared/connections'
-import { send } from './config'
+import { remote, send } from './remote'
 
 const directory = Bun.env.WEBHOOK_STORAGE ?? '.storage/webhooks'
 mkdirSync(directory, { recursive: true, mode: 0o700 })
-const file = directory + '/key'
-if (!existsSync(file)) {
-  if (existsSync(directory + '/connections.sqlite'))
-    throw Error('Restore the missing webhook encryption key before startup.')
-  writeFileSync(file, randomBytes(32), { flag: 'wx', mode: 0o600 })
-}
-const key = readFileSync(file)
-if (key.length !== 32) throw Error('Invalid webhook encryption key')
-export function encrypt(value: unknown) {
-  const iv = randomBytes(12)
-  const cipher = createCipheriv('aes-256-gcm', key, iv)
-  const data = Buffer.concat([cipher.update(JSON.stringify(value)), cipher.final()])
-  return Buffer.concat([iv, cipher.getAuthTag(), data]).toString('base64')
-}
-export function decrypt(value: string) {
-  const data = Buffer.from(value, 'base64')
-  const cipher = createDecipheriv('aes-256-gcm', key, data.subarray(0, 12))
-  cipher.setAuthTag(data.subarray(12, 28))
-  return JSON.parse(Buffer.concat([cipher.update(data.subarray(28)), cipher.final()]).toString())
-}
-export const db = new Database(directory + '/connections.sqlite', { create: true })
+const file = directory + '/connections.sqlite'
+const fresh = !existsSync(file)
+const keyPath = Bun.env.CONFIG_KEY_FILE
+const kek =
+  privateKey.key ??
+  (keyPath
+    ? readKey(keyPath, directory)
+    : Bun.env.CSBUDDY_EPHEMERAL === '1' && fresh
+      ? randomBytes(32)
+      : null)
+if (!kek) throw Error('Missing CONFIG_KEY_FILE. Use the offline migration for existing volumes.')
+export const db = new Database(file, { create: fresh && !remote })
+const version = db.query<{ user_version: number }, []>('PRAGMA user_version').get()!.user_version
+if (!fresh && version !== 3) throw Error('Run the offline Connections migration before startup.')
+export const box = new Box(db, kek, 'config', fresh)
+export const encrypt = (id: string, c: Config) => box.encrypt(id, 'config', id, c)
+export const decrypt = (id: string, s: string) => box.decrypt<Config>(id, 'config', id, s)
+export const management = (id: string, bearer: string) => box.mac('access', id, sha(bearer))
 db.run(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=3000;
 CREATE TABLE IF NOT EXISTS connections(id TEXT PRIMARY KEY, hash TEXT, config TEXT, status TEXT, challenge TEXT, expires INTEGER, cursor INTEGER, failures INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS items(connection TEXT REFERENCES connections ON DELETE CASCADE,url TEXT, article TEXT, created INTEGER, PRIMARY KEY(connection,url));
@@ -38,24 +37,30 @@ CREATE INDEX IF NOT EXISTS pending_items ON items(connection,created) WHERE arti
 CREATE INDEX IF NOT EXISTS queue ON deliveries(status,due);
 CREATE INDEX IF NOT EXISTS history ON deliveries(connection,created);
 CREATE TABLE IF NOT EXISTS limits(bucket TEXT PRIMARY KEY,count INTEGER,expires INTEGER);
-UPDATE deliveries SET status='pending' WHERE status='sending';`)
+PRAGMA secure_delete=ON; PRAGMA temp_store=MEMORY;`)
 
 initMetrics(db)
-// Reject a mismatched volume key before accepting requests or pruning any rows.
-const existingConfig = db
-  .query<{ config: string }, []>('SELECT config FROM connections LIMIT 1')
-  .get()
-if (existingConfig) decrypt(existingConfig.config)
+db.run('CREATE TABLE IF NOT EXISTS retired(owner TEXT,ref TEXT PRIMARY KEY)')
+export function remove(id: string) {
+  db.transaction(() => {
+    if (remote) {
+      const row = db
+        .query<{ config: string }, [string]>(
+          'SELECT config FROM connections WHERE id=? AND endpoint IS NOT NULL'
+        )
+        .get(id)
+      if (row)
+        db.run('INSERT OR IGNORE INTO retired VALUES(?,?)', [id, decrypt(id, row.config).secret])
+    }
+    db.run('DELETE FROM connections WHERE id=?', [id])
+  })()
+}
 export const day = 86400000
 export function endpointIndex(url: string) {
-  return createHmac('sha256', key)
-    .update('endpoint:' + new URL(url).href)
-    .digest('hex')
+  return box.mac('endpoint', new URL(url).href)
 }
 function stopToken(id: string, epoch: string) {
-  return createHmac('sha256', key)
-    .update('unsubscribe:' + id + ':' + epoch)
-    .digest('hex')
+  return box.mac('unsubscribe', id, epoch)
 }
 export const siteOrigin = new URL(
   Bun.env.CSBUDDY_DEMO === '1'
@@ -63,10 +68,10 @@ export const siteOrigin = new URL(
     : (Bun.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev')
 ).origin
 export function unsubscribeUrl(id: string, epoch: string) {
+  if (privateKey.key) return ''
   return new URL('/rss#unsubscribe=' + id + '.' + stopToken(id, epoch), siteOrigin).href
 }
 
-// Old rows have no reliable pause date. Start their retention window at migration.
 db.transaction(() => {
   if (db.query<{ user_version: number }, []>('PRAGMA user_version').get()!.user_version) return
   db.run(`ALTER TABLE connections ADD COLUMN delete_at INTEGER;
@@ -75,24 +80,12 @@ db.transaction(() => {
  ALTER TABLE connections ADD COLUMN epoch TEXT;
  ALTER TABLE connections ADD COLUMN recovery_hash TEXT;
  ALTER TABLE connections ADD COLUMN recovery_until INTEGER;
+ ALTER TABLE connections ADD COLUMN recovery_enabled INTEGER NOT NULL DEFAULT 0;
+ ALTER TABLE connections ADD COLUMN old_stop TEXT;
+ CREATE TRIGGER forget_key AFTER DELETE ON connections BEGIN DELETE FROM data_keys WHERE owner=OLD.id; END;
  CREATE INDEX connection_endpoint ON connections(endpoint);
  CREATE INDEX connection_expiry ON connections(delete_at);
  PRAGMA user_version=1;`)
-  const now = Date.now()
-  for (const row of db.query<Row, []>('SELECT * FROM connections').all()) {
-    const expiry =
-      row.status === 'pending'
-        ? (row.expires || now + 600000) - 600000 + day
-        : row.status === 'paused'
-          ? now + 90 * day
-          : null
-    db.run('UPDATE connections SET endpoint=?,epoch=?,delete_at=? WHERE id=?', [
-      endpointIndex(decrypt(row.config).url),
-      crypto.randomUUID(),
-      expiry,
-      row.id
-    ])
-  }
 }).immediate()
 
 // Index the more selective dimension first. matches() still enforces the full filter.
@@ -113,29 +106,41 @@ db.transaction(() => {
   db.run(`ALTER TABLE connections ADD COLUMN first_failure INTEGER;
  UPDATE connections SET first_failure=delete_at-2592000000 WHERE delete_at IS NOT NULL AND (status='active' OR pause_reason='failure');
  UPDATE connections SET delete_at=NULL WHERE first_failure IS NOT NULL AND failures<20;
- CREATE TABLE routes(selector TEXT, connection TEXT REFERENCES connections ON DELETE CASCADE,PRIMARY KEY(selector,connection)) WITHOUT ROWID;
- CREATE INDEX routes_connection ON routes(connection);
+
  CREATE TABLE progress(id INTEGER PRIMARY KEY,sequence INTEGER,after_id TEXT);
  CREATE TABLE wakeups(connection TEXT PRIMARY KEY REFERENCES connections ON DELETE CASCADE,due INTEGER);
  CREATE INDEX wakeups_due ON wakeups(due);
  CREATE INDEX sending ON deliveries(connection) WHERE status='sending';
  INSERT INTO wakeups SELECT DISTINCT connection,0 FROM items WHERE article IS NOT NULL;
- PRAGMA user_version=2;`)
+ PRAGMA user_version=3;`)
   const start = db
     .query<{ cursor: number | null }, []>(
       "SELECT min(cursor) cursor FROM connections WHERE status='active'"
     )
     .get()!.cursor
   db.run("INSERT INTO progress VALUES(1,?,'')", [start ?? latest()])
-  for (const row of db.query<Row, []>('SELECT * FROM connections').all())
-    indexConnection(row.id, decrypt(row.config))
 }).immediate()
-
+db.run(`CREATE TEMP TABLE routes(selector TEXT,connection TEXT,PRIMARY KEY(selector,connection)) WITHOUT ROWID;
+CREATE INDEX temp.routes_connection ON routes(connection);
+CREATE TEMP TRIGGER forget_routes AFTER DELETE ON main.connections BEGIN DELETE FROM routes WHERE connection=OLD.id; END;`)
+db.transaction(() => {
+  for (const row of db.query<Row, []>('SELECT id,config FROM connections').iterate()) {
+    const c = decrypt(row.id, row.config)
+    if (!c.feedOnly) indexConnection(row.id, c)
+  }
+  db.run("UPDATE deliveries SET status='pending' WHERE status='sending'")
+}).immediate()
 db.run("CREATE INDEX IF NOT EXISTS active_cursor ON connections(cursor) WHERE status='active'")
 
 export function unsubscribe(id: string, token: string) {
   const row = db.query<Row, [string]>('SELECT * FROM connections WHERE id=?').get(id)
-  if (!row || row.status === 'pending' || stopToken(id, row.epoch) !== token) return false
+  if (
+    !row ||
+    row.status === 'pending' ||
+    (!equal(stopToken(id, row.epoch), token) &&
+      (!row.old_stop || !equal(row.old_stop, box.mac('legacy-stop', id, token))))
+  )
+    return false
   if (row.status === 'stopped') return true
   db.transaction(() => {
     db.run(
@@ -156,6 +161,8 @@ export type Row = {
   challenge: string
   expires: number
   epoch: string
+  old_stop: string | null
+  recovery_enabled: number
   delete_at: number | null
   pause_reason: string | null
 }
@@ -206,9 +213,10 @@ export function recent(c: Config, count: number) {
   return posts
 }
 function add(id: string, p: Article) {
+  const ref = box.mac('item', id, p.url)
   const insert = db
     .query('INSERT OR IGNORE INTO items VALUES(?,?,?,?)')
-    .run(id, p.url, JSON.stringify(p), Date.now())
+    .run(id, ref, box.encrypt(id, 'article', ref, p), Date.now())
   if (insert.changes) db.query('INSERT OR IGNORE INTO wakeups VALUES(?,0)').run(id)
 }
 export function activate(id: string, c: Config) {
@@ -263,7 +271,11 @@ export function queue(id: string, c: Config, posts: Article[], test = false) {
     [
       delivery,
       id,
-      encrypt({ body, format: c.format, notification: notificationHeaders(c, posts[0]) }),
+      box.encrypt(id, 'delivery', delivery, {
+        body,
+        format: c.format,
+        notification: notificationHeaders(c, posts[0])
+      }),
       now,
       now
     ]
@@ -344,7 +356,7 @@ export const ingest = db.transaction(() => {
         remaining
       )
     for (const row of candidates) {
-      if (matches(decrypt(row.config), post)) add(row.id, post)
+      if (matches(decrypt(row.id, row.config), post)) add(row.id, post)
     }
     inspected += candidates.length
     remaining -= candidates.length
@@ -364,10 +376,10 @@ export const ingest = db.transaction(() => {
 })
 
 function consume(row: Row) {
-  const c: Config = decrypt(row.config)
+  const c: Config = decrypt(row.id, row.config)
   const pending = db
-    .query<{ article: string; created: number }, [string, number]>(
-      'SELECT article,created FROM items WHERE connection=? AND article IS NOT NULL ORDER BY created LIMIT ?'
+    .query<{ url: string; article: string; created: number }, [string, number]>(
+      'SELECT url,article,created FROM items WHERE connection=? AND article IS NOT NULL ORDER BY created LIMIT ?'
     )
     .all(row.id, c.schedule === 'Instant' ? 1 : c.limit)
   if (!pending.length) {
@@ -383,9 +395,11 @@ function consume(row: Row) {
   }
   db.run('UPDATE wakeups SET due=? WHERE connection=?', [Date.now(), row.id])
   db.transaction(() => {
-    const posts: Article[] = pending.map((p) => JSON.parse(p.article))
+    const posts: Article[] = pending.map((p) =>
+      box.decrypt<Article>(row.id, 'article', p.url, p.article)
+    )
     queue(row.id, c, posts)
-    for (const post of posts)
+    for (const post of pending)
       db.run('UPDATE items SET article=NULL WHERE connection=? AND url=?', [row.id, post.url])
   })()
 }
@@ -394,7 +408,7 @@ export function reserveDelivery(c: Config, connection: string, start = Date.now(
   return db.transaction(() => {
     const limits = [
       { bucket: 'day:' + connection, max: 500, period: day },
-      { bucket: 'host:' + new URL(c.url).hostname, max: 120, period: 60000 }
+      { bucket: 'host:' + box.mac('host', new URL(c.url).hostname), max: 120, period: 60000 }
     ]
     if (c.provider === 'Slack')
       limits.push({ bucket: 'slack:' + endpointIndex(c.url), max: 1, period: 1050 })
@@ -432,14 +446,16 @@ async function dispatch() {
     .get(Date.now())
   if (!job) return false
   const start = Date.now()
-  const c: Config = decrypt(job.config)
+  const c: Config = decrypt(job.connection, job.config)
   const limitReset = reserveDelivery(c, job.connection, start)
   if (limitReset) {
     db.run('UPDATE deliveries SET due=? WHERE id=?', [limitReset, job.id])
     return true
   }
   db.run("UPDATE deliveries SET status='sending' WHERE id=?", [job.id])
-  const stored = decrypt(job.body)
+  const stored = box.decrypt<
+    string | { body: string; format: Config['format']; notification?: Record<string, string> }
+  >(job.connection, 'delivery', job.id, job.body)
   const request = typeof stored === 'string' ? { body: stored, format: c.format } : stored
   const { code, retry } = await send(
     { ...c, format: request.format },
@@ -468,6 +484,7 @@ async function dispatch() {
         job.id
       )
     if (!changed.changes) return
+    if (ok) db.run('UPDATE deliveries SET body=NULL WHERE id=?', [job.id])
     recordAttempt(db, c.provider, ok, job.attempts > 0, Date.now() - start)
     if (ok) {
       db.run(
@@ -506,7 +523,10 @@ export async function tick() {
 }
 export function cleanup(now = Date.now()) {
   db.run('DELETE FROM delivery_metrics WHERE bucket<?', [now - day])
-  db.run('DELETE FROM connections WHERE delete_at<=?', [now])
+  for (const { id } of db
+    .query<{ id: string }, [number]>('SELECT id FROM connections WHERE delete_at<=?')
+    .all(now))
+    remove(id)
   db.run("DELETE FROM deliveries WHERE created<? AND status IN ('success','failed')", [
     now - 604800000
   ])

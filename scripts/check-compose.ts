@@ -17,7 +17,7 @@ const compose = [
 ]
 try {
   await $`${compose} build`
-  await $`${compose} up -d --no-build --wait --wait-timeout 90 app webhooks`
+  await $`${compose} up -d --no-build --wait --wait-timeout 90 app webhooks connections-auth connections-delivery vault-sync`
   const address = (await $`${compose} port app 3000`.text()).trim()
   const get = (path: string) =>
     fetch('http://' + address + path, { signal: AbortSignal.timeout(5000) })

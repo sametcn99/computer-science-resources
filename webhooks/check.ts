@@ -23,12 +23,14 @@ import {
 
 const root = mkdtempSync(tmpdir() + '/csbuddy-connections-')
 Bun.env.CSBUDDY_STORAGE = root
+delete Bun.env.CONFIG_KEY_FILE
+Bun.env.CSBUDDY_EPHEMERAL = '1'
 Bun.env.WEBHOOK_STORAGE = root + '/connections'
 Bun.env.CSBUDDY_DEMO = '1'
 const { metrics } = await import('./metrics')
 const { fixture } = await import('../worker/tests/rss-fixture')
 const { publish } = await import('../worker/rss/store')
-const { db, decrypt, activate, encrypt, tick, due, day, cleanup, queue } = await import('./store')
+const { db, box, activate, encrypt, tick, due, day, cleanup, queue } = await import('./store')
 const { handle } = await import('./main')
 const { schema, demo, send, challenge, validate } = await import('./config')
 const now = Date.now()
@@ -65,7 +67,9 @@ try {
     },
     { preconnect: original.preconnect }
   )
-  db.run("INSERT INTO connections(id,config,status) VALUES('demo',?,'pending')", [encrypt(c)])
+  db.run("INSERT INTO connections(id,config,status) VALUES('demo',?,'pending')", [
+    encrypt('demo', c)
+  ])
   activate('demo', c)
   await tick()
   expect(attempts).toHaveLength(0)
@@ -222,6 +226,11 @@ try {
   const recovered = await create()
   await recovered.manage('verify')
   await postRequest('recover', { url: demo })
+  expect((await postRequest('recover', { url: demo, code })).ok).toBeFalse()
+  expect(
+    (await postRequest(recovered.id + '/webhook-recovery', { enabled: true }, recovered.token)).ok
+  ).toBeTrue()
+  await postRequest('recover', { url: demo })
   const redeem = () => postRequest('recover', { url: demo, code })
   const access = await redeem()
   expect(access.ok).toBeTrue()
@@ -354,7 +363,7 @@ try {
     ).chat_id
   ).toBe('-100123')
   db.run("INSERT INTO connections(id,config,status) VALUES('telegram',?,'paused')", [
-    encrypt(telegram)
+    encrypt('telegram', telegram)
   ])
   queue(
     'telegram',
@@ -383,11 +392,11 @@ try {
   }
   const queued = () =>
     db
-      .query<{ body: string }, []>(
-        "SELECT body FROM deliveries WHERE connection='telegram' AND status='pending'"
+      .query<{ id: string; body: string }, []>(
+        "SELECT id,body FROM deliveries WHERE connection='telegram' AND status='pending'"
       )
       .all()
-      .map((row) => decrypt(row.body))
+      .map((row) => box.decrypt<{ body: string }>('telegram', 'delivery', row.id, row.body))
   for (const provider of Object.keys(layouts) as Provider[]) {
     for (const style of layouts[provider]) {
       const payload = {

@@ -28,16 +28,18 @@ CMD ["bun", "worker.js", "--watch"]
 
 FROM catalog-inputs AS webhooks-build
 COPY worker/download.ts ./worker/download.ts
+COPY security ./security
 COPY webhooks ./webhooks
-RUN bun build webhooks/main.ts --target=bun --outfile=webhooks.js --minify
+COPY vault-sync ./vault-sync
+RUN bun build webhooks/main.ts webhooks/delivery.ts webhooks/auth.ts security/bootstrap.ts security/rewrap.ts vault-sync/server.ts --target=bun --outdir=dist --minify
 
 FROM oven/bun:1.4.5-slim AS webhooks
 WORKDIR /app
-COPY --from=webhooks-build /app/webhooks.js ./
-RUN mkdir /connections && chown bun:bun /connections
+COPY --from=webhooks-build /app/dist ./dist
+RUN mkdir -p /connections /keys /credentials /auth /vaults /srv/config /srv/auth /srv/credentials /srv/keys-engine /srv/keys-delivery /srv/keys-auth /srv/keys-rollback /srv/legacy && chown -R bun:bun /srv /connections /keys /credentials /auth /vaults
 ENV CSBUDDY_STORAGE=/storage WEBHOOK_STORAGE=/connections WEBHOOK_BIND=0.0.0.0
 USER bun
-CMD ["bun", "webhooks.js"]
+CMD ["bun", "dist/webhooks/main.js"]
 
 FROM catalog-inputs AS compiled-catalog
 COPY web/scripts/build-catalog.ts ./web/scripts/

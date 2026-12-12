@@ -124,18 +124,39 @@ export async function send(
   })
   let retry = response.headers.get('retry-after')
   if (['Telegram', 'Discord'].includes(c.provider) && response.status === 429) {
-    const result = await response.json().catch(() => null)
+    const reader = response.body?.getReader()
+    let result: { retry_after?: number; parameters?: { retry_after?: number } } | undefined
+    if (reader) {
+      try {
+        let text = ''
+        const decoder = new TextDecoder()
+        while (text.length <= 8192) {
+          const chunk = await reader.read()
+          if (chunk.done) {
+            result = JSON.parse(text)
+            break
+          }
+          text += decoder.decode(chunk.value, { stream: true })
+        }
+      } catch {
+        /* Prefer the HTTP status on invalid provider replies. */
+      } finally {
+        await reader.cancel().catch(() => {})
+      }
+    }
     const seconds = c.provider === 'Discord' ? result?.retry_after : result?.parameters?.retry_after
-    if (Number.isFinite(seconds) && seconds > 0) retry = String(seconds)
+    if (typeof seconds === 'number' && Number.isFinite(seconds) && seconds > 0)
+      retry = String(seconds)
   } else await response.body?.cancel()
   return {
     code: response.status,
-    retry: retry
-      ? Math.min(
-          86400000,
-          Math.max(0, Number.isFinite(+retry) ? +retry * 1000 : Date.parse(retry) - Date.now())
-        )
-      : 0
+    retry:
+      retry && (Number.isFinite(+retry) || Number.isFinite(Date.parse(retry)))
+        ? Math.min(
+            86400000,
+            Math.max(0, Number.isFinite(+retry) ? +retry * 1000 : Date.parse(retry) - Date.now())
+          )
+        : 0
   }
 }
 export function challenge(c: Config, code: string, recovery = false) {

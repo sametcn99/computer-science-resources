@@ -9,12 +9,14 @@ const context = await browser.newContext({
 const page = await context.newPage()
 const errors: string[] = []
 page.on('pageerror', (e) => errors.push(e.name))
-page.on('dialog', (d) => (d.message().startsWith('Remove this key') ? d.accept() : d.dismiss()))
+page.on('dialog', (d) =>
+  /^(Remove this key|Remove passkey)/.test(d.message()) ? d.accept() : d.dismiss()
+)
 page.setDefaultTimeout(15000)
 const btn = (name: string) => page.getByRole('button', { name, exact: true })
 const click = (name: string) => btn(name).click()
 const txt = (t: string) => page.getByText(t, { exact: true })
-const base = 'http://127.0.0.1:3010/rss'
+const base = 'http://localhost:3010/rss'
 const read = () => page.evaluate(() => navigator.clipboard.readText())
 const check = async () => {
   const field = page.locator('[role=dialog] fieldset')
@@ -28,7 +30,27 @@ page.on('response', async (r) => {
   }
 })
 try {
-  await page.goto(base)
+  const cdp = await context.newCDPSession(page)
+  await cdp.send('WebAuthn.enable')
+  await cdp.send('WebAuthn.addVirtualAuthenticator', {
+    options: {
+      protocol: 'ctap2',
+      transport: 'internal',
+      hasResidentKey: true,
+      hasUserVerification: true,
+      isUserVerified: true,
+      automaticPresenceSimulation: true
+    }
+  })
+  const response = await page.goto(base)
+  assert(response?.headers()['content-security-policy'].includes("'nonce-"))
+  assert.equal(await page.locator('script[data-website-id]').count(), 0)
+  await click('Connections')
+  await click('New connection')
+  await click('Continue with Private')
+  await txt('Private · Preview').waitFor()
+  assert.equal(ids.length, 0)
+  await click('Close connections')
   await click('Connections')
   await click('Messaging')
   await page.getByRole('searchbox', { name: 'Search recipes' }).fill('Telegram')
@@ -37,6 +59,7 @@ try {
   assert.equal(await page.getByRole('button', { name: /Discord Project Watch/ }).count(), 0)
   await check()
   await click('New connection')
+  await click('Continue with Hosted')
   await click('Use local receiver')
   await click('Close connections')
   assert.equal(await page.getByPlaceholder('Engineering news').inputValue(), 'Local RSS')
@@ -68,6 +91,7 @@ try {
   await click('Resume')
   await page.setViewportSize({ width: 1280, height: 900 })
   await click('New connection')
+  await click('Continue with Hosted')
   await page.getByPlaceholder('Engineering news').fill('Personal')
   await click('Personal feed')
   await click('Next')
@@ -77,6 +101,71 @@ try {
   await click('Download backup')
   const file = await (await backup).path()
   await click('Done')
+  const session = (await context.cookies()).find((c) => c.name === 'csbuddy-demo')
+  assert(session?.httpOnly && session.sameSite === 'Strict')
+  assert.equal(await page.evaluate(() => localStorage.getItem('csbuddy.connections.v1')), null)
+  await txt('Access & recovery').first().click()
+  await click('Security & devices')
+  const root = 'http://localhost:3010/api/v1/rss/connections'
+  const owner = ids[0].id
+  const headers = {
+    'x-csbuddy': 'connections',
+    'x-csbuddy-browser': '1',
+    origin: 'http://localhost:3010'
+  }
+  const csrf = (await (await context.request.get(root + '/session', { headers })).json()).csrf
+  const url = root + '/' + owner
+  assert.equal(
+    (await context.request.post(url + '/issue', { headers, data: { scopes: ['read'] } })).status(),
+    401
+  )
+  const authorized = { ...headers, 'x-csrf': csrf }
+  assert.equal(
+    (
+      await context.request.post(url + '/issue', {
+        headers: { ...authorized, origin: 'https://invalid.example' },
+        data: { scopes: ['read'] }
+      })
+    ).status(),
+    403
+  )
+  const { key } = await (
+    await context.request.post(url + '/issue', { headers: authorized, data: { scopes: ['read'] } })
+  ).json()
+  const scoped = { 'x-csbuddy': 'connections', authorization: 'Bearer ' + key }
+  const item = await (await context.request.get(url, { headers: scoped })).json()
+  assert(item.id === owner && !('feedToken' in item))
+  assert.equal(
+    (await context.request.post(url + '/pause', { headers: scoped, data: {} })).status(),
+    403
+  )
+  const { code } = await (
+    await context.request.post(url + '/pair', { headers: authorized, data: {} })
+  ).json()
+  const paired = await browser.newContext()
+  const pairCsrf = (await (await paired.request.get(root + '/session', { headers })).json()).csrf
+  const redeem = () =>
+    paired.request.post(url + '/pair-login', {
+      headers: { ...headers, 'x-csrf': pairCsrf },
+      data: { code }
+    })
+  assert.equal((await redeem()).status(), 200)
+  assert.equal((await redeem()).status(), 403)
+  await click('Add passkey')
+  await btn('Remove passkey').waitFor()
+  assert.equal((await context.request.get(url, { headers: scoped })).status(), 403)
+  assert.equal(
+    (await paired.request.get(url, { headers: { ...headers, 'x-csrf': pairCsrf } })).status(),
+    428
+  )
+  await paired.close()
+  const protectedId = ids[0]
+  const guarded = await fetch('http://127.0.0.1:3010/api/v1/rss/connections/' + protectedId.id, {
+    headers: { 'x-csbuddy': 'connections', authorization: 'Bearer ' + protectedId.token }
+  })
+  assert.equal(guarded.status, 403)
+  await click('Remove passkey')
+  await btn('Add passkey').waitFor()
   await txt('More actions').first().click()
   await click('Share recipe')
   await click('Copy recipe link')
@@ -84,6 +173,7 @@ try {
   assert(link.includes('#recipe=') && !link.includes('4319'))
   const other = await context.newPage()
   await other.goto(link)
+  await other.getByRole('button', { name: 'Continue with Hosted' }).click()
   await other.getByPlaceholder('Engineering news').waitFor({ timeout: 7000 })
   await other.close()
   await click('Forget on this device')
@@ -117,14 +207,14 @@ try {
   await check()
 } finally {
   for (const d of ids) {
-    console.log(
-      'cleanup',
+    assert.equal(
       (
         await fetch('http://127.0.0.1:3010/api/v1/rss/connections/' + d.id, {
           method: 'DELETE',
           headers: { 'x-csbuddy': 'connections', authorization: 'Bearer ' + d.token }
         })
-      ).status
+      ).status,
+      200
     )
   }
   await browser.close()

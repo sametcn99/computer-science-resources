@@ -16,10 +16,15 @@ flowchart LR
     Build --> Web["Web image"]
     Build --> Worker["Worker image"]
     Build --> Delivery["Webhooks image"]
-    Web -->|Connections and private feeds| Delivery
+    Web --> Auth["Sessions and passkeys"]
+    Auth -->|signed requests| Delivery
+    Web -->|personal feeds| Delivery
+    LocalApp["Private client"] -->|signed ciphertext via app| Relay["Vault sync"]
+    LocalApp --> Targets
     Runtime -->|read-only mount| Delivery
-    Delivery --> State["Connections database and key"]
-    Delivery --> Targets["Verified webhook destinations"]
+    Delivery --> State["Encrypted configuration and queue"]
+    Delivery -->|signed jobs| Sender["Delivery and credential storage"]
+    Sender --> Targets["Verified webhook destinations"]
     Browser["Browser"] --> Proxy["Coolify HTTPS proxy"]
     Agent["Crawler or AI agent"] --> Proxy
     Proxy --> Web
@@ -250,7 +255,7 @@ flowchart TD
 | `web/.search/resources.sqlite` | Read-only image artifact with `items`, `collections`, `membership` and resource FTS5 `terms`. Rebuilt from Git. |
 | `web/.search/catalog.zst` | Read-only image artifact with ordered collections, routes, navigation, editorial descriptions and indexes used by page renderers. |
 | `/storage/csbuddy.sqlite` | Mutable runtime database. Stores the discovered feed mapping, retained feed posts, published exports, article search, website enrichment and worker state. Survives image replacement. |
-| `/connections/connections.sqlite` and `/connections/key` | Webhook service state and encryption key. Preserve both together. |
+| Hosted data | Separate SQLite volumes for grants, encrypted configuration and provider credentials. Independent key volumes mount read-only at runtime. |
 | `cs-resources` | Browser storage for resource URLs, up to 150 recent card copies, three explicit public pins and layout preferences. |
 | `cs-resources-rss` | Browser storage for saved article copies, read URLs, display choice, infinite-scroll preference and user-created RSS views. |
 
@@ -277,10 +282,10 @@ All catalog representations use the same editorial source and search index. [The
 
 ## Security boundaries
 
-- The HTTPS proxy exposes the app. The worker and webhook service have no public domain or published host port. Docker runs all three services as the unprivileged `bun` user with read-only root filesystems, all capabilities dropped and privilege escalation disabled. All services have memory and PID limits. The app and worker also have CPU, temporary storage and log rotation limits. The worker has a dedicated discovery network in Compose. Coolify can also attach services to its project network.
+- The HTTPS proxy exposes the app. The worker and webhook service have no public domain or published host port. Docker runs the services as the unprivileged `bun` user with read-only root filesystems, all capabilities dropped and privilege escalation disabled. All services have memory and PID limits. The app and worker also have CPU, temporary storage and log rotation limits. The worker has a dedicated discovery network in Compose. Coolify can also attach services to its project network.
 - The worker downloader requires HTTPS, rejects credentials and nondefault ports, resolves and pins an allowed public IPv4 address and repeats validation across permitted redirects. Site and feed redirects stay within the registrable domain. Icon fetches can follow approved HTTPS redirects across domains. Tranco downloads reject redirects. Timeouts and input size limits bound the work.
 - Feed parsing rejects DTD declarations and bounds nesting, entries and resolved URL lengths. Publisher content becomes plain text or normalized image data. The web app reads stored enrichment rather than fetching arbitrary destinations on behalf of requests.
-- SQL filters use parameters. FTS terms are normalized and quoted. A2A and MCP limit body size, validate query input and check browser origins. The app sends CSP, HSTS, permissions, framing, referrer and MIME protections. The CSP permits inline scripts needed by the current Next.js build, the configured Umami host and the Cloudflare analytics beacon paths for the production CSBuddy origin. [Next.js configuration](../web/next.config.ts) · [Download validation](../worker/download.ts) · [Security policy](../SECURITY.md)
+- SQL filters use parameters. FTS terms are normalized and quoted. A2A and MCP limit body size, validate query input and check browser origins. The app sends CSP, HSTS, permissions, framing, referrer and MIME protections. The RSS document uses a per-response nonce and excludes analytics. Other pages permit inline scripts needed by the current Next.js build, the configured Umami host and the Cloudflare analytics beacon paths for the production CSBuddy origin. [Next.js configuration](../web/next.config.ts) · [Download validation](../worker/download.ts) · [Security policy](../SECURITY.md)
 
 ## Deployment, observability and recovery
 
@@ -298,14 +303,14 @@ flowchart TD
     Images --> Hooks["Webhook service"]
     App -->|HTTP 4318| Hooks
     Storage -->|read only| Hooks
-    Hooks -->|read and write| Connections["Connections volume"]
+    Hooks -->|read and write| Connections["Configuration volume"]
 ```
 
-Coolify builds the repository's [Compose definition](../compose.yaml) on the VPS and shares `storage` across all three services. Only the worker writes to it. Only `webhooks` mounts `connections`. The app listens on port 3000 inside the deployment. The build defaults to `https://csbuddy.dev` as the canonical origin. Build arguments cover the public origin, Umami and build concurrency. Runtime settings cover the shared storage path and worker concurrency. The production webhook can deploy in parallel with GitHub Actions. CI verifies the revision independently of Coolify.
+Coolify builds the repository's [Compose definition](../compose.yaml) on the VPS and shares `storage` across the services. Only the worker writes to it. Only the offline initializer mounts legacy `connections`. The app listens on port 3000 inside the deployment. The build defaults to `https://csbuddy.dev` as the canonical origin. Build arguments cover the public origin, Umami and build concurrency. Runtime settings cover the shared storage path and worker concurrency. The production webhook can deploy in parallel with GitHub Actions. CI verifies the revision independently of Coolify.
 
 The app health check runs a real resource FTS query, so an empty RSS store can coexist with a healthy catalog. The worker health check expects a published feed and fresh RSS and metadata heartbeats. Each long-running loop clears its previous heartbeat at startup. `/worker.json` returns 503 while readiness is incomplete. `/stats` exposes aggregate counters and job activity from the same database. The worker retains up to 1,440 recorded active batches per loop. Catalog rank publications retain recent active and historical versions for browsers already browsing results. Healthy loops can still have individual failed publishers or an older publication when the feed is unchanged.
 
-Back up both SQLite databases and the connection encryption key. Take a consistent online SQLite backup before changing the schema and verify integrity and foreign keys. Recover an incompatible schema with matching images and verified backups while all three services are stopped. Build artifacts can be rebuilt from Git. Browser preferences are outside the server backup. The [deployment runbook](maintenance.md#deployment-checks-and-recovery) covers the commands and checks.
+Back up each database and store its matching keys separately. Take a consistent online SQLite backup before changing the schema and verify integrity and foreign keys. Recover an incompatible schema with matching images and verified backups while the services are stopped. Build artifacts can be rebuilt from Git. Browser preferences are outside the server backup. The [deployment runbook](maintenance.md#deployment-checks-and-recovery) covers the commands and checks.
 
 ## Verification and performance
 
@@ -328,11 +333,11 @@ The main performance boundaries are the compiled catalog, small paginated payloa
 
 The drawer links to the [RSS Connections guide](rss-connections.md), rendered at `/docs/rss-connections` from the same Markdown file.
 
-Run `bun run dev:connections` from the project root after installing dependencies and running `bun run build:catalog`. This starts the RSS loop, Next.js on port 3010, a Bun delivery service on 4318 and an in-memory receiver on 4319. All three listeners bind to loopback. Use **RSS → Connections → New connection → Use local receiver**. Pick filters and a schedule, review the body and create the connection. Copy the six-digit code from [the local inbox](http://127.0.0.1:4319/inbox) within ten minutes. Select **Test webhook** and refresh the inbox. The receiver holds the last ten requests until the process stops.
+Run `bun run dev:connections` from the project root after installing dependencies and running `bun run build:catalog`. This starts the RSS loop, Next.js on port 3010, a Bun delivery service on 4318 and an in-memory receiver on 4319. The gateway, credential service and sync relay use ports 4321, 4320 and 4322. All listeners bind to loopback. Use **RSS → Connections → New connection → Use local receiver**. Pick filters and a schedule, review the body and create the connection. Copy the six-digit code from [the local inbox](http://127.0.0.1:4319/inbox) within ten minutes. Select **Test webhook** and refresh the inbox. The receiver holds the last ten requests until the process stops.
 
 The reader shows the panel when `WEBHOOK_SERVICE` points to the Bun service. The service accepts public HTTPS destinations on port 443. Only `CSBUDDY_DEMO=1` enables the exact local receiver URL. The RSS worker writes URL-deduplicated events in the publication transaction. The service consumes those events by sequence, skips discoveries during a pause and retains queued deliveries. Digest templates can use `{{articles}}` for the entire array. Singular variables refer to the first article. Interval timers start with the first pending match. The delivery ID is stable across retries. Optional HMAC signatures use SHA-256 over the request body in `X-CSBuddy-Signature`. Run `bun run check:connections` for the offline delivery check.
 
-Management requests use `/api/v1/rss/connections` with `X-CSBuddy: connections`. Creation returns a key once. Subsequent requests use the connection ID and a bearer key. The browser stores keys under `csbuddy.connections.v1`. Recovery links and backup files grant full management access. Key rotation revokes previous links. Keep the service directory (`WEBHOOK_STORAGE`, default `.storage/webhooks`) private and preserve its encryption key with its SQLite database. The service retains completed delivery history for seven days and limits each connection to 500 dispatch attempts per 24 hours.
+Hosted browser management uses an HttpOnly session and CSRF token. The gateway signs engine requests and the engine signs delivery operations. Both boundaries enforce path, nonce and expiry. HPKE seals browser destination fields to the delivery service. The v1 bearer API also accepts plaintext credentials over HTTPS for compatibility. End-to-end encryption applies to the [Private client](https://github.com/sametcn99/computer-science-resources/blob/main/docs/private-connections.md) and its optional vault sync.
 
 For a local Compose installation, use `docker compose up -d --build`. The default stack includes the internal delivery service with its own writable volume and read-only access to RSS data. The in-memory test receiver is exclusive to `bun run dev:connections`.
 
@@ -340,7 +345,7 @@ For a local Compose installation, use `docker compose up -d --build`. The defaul
 
 The editor sends draft tests through the same destination validation and HTTP sender as ordinary deliveries. New routing requires a code. A short-lived in-memory entry binds the challenge to a digest of connection ID, provider, URL, method, headers and routing fields. The service checks the binding again on save. Test sends consume rate limits and bypass the retry queue. Restarting the process clears draft proofs.
 
-The browser validates recovery files and checks each key via the management API. Forgetting a key changes local storage only. Public recipe links use an allowlist in [connection-transfer.ts](../shared/connection-transfer.ts) on both export and import. Recipients start from an unconnected draft.
+The browser validates recovery files and checks each key via the management API. Forgetting removes the current session grant and any local key. Public recipe links use an allowlist in [connection-transfer.ts](../shared/connection-transfer.ts) on both export and import. Recipients start from an unconnected draft.
 
 ### Production operations
 
@@ -374,6 +379,6 @@ The Connections editor maps app-specific settings to webhook URLs, headers and e
 
 Telegram connections use the bot’s encrypted `sendMessage` endpoint and a verified chat ID and optional forum topic. The editor and worker share a Telegram message renderer that uses UTF-16 entity offsets. Queued deliveries share a bot and chat rate limit across topics. The service overrides any template-supplied `chat_id`, requires fresh verification after a chat or topic change and splits long digests before dispatch. Telegram recovery uses the private management link or backup only. A public channel never receives a recovery code or a stop link in message text.
 
-**Recover with webhook** requires the original destination URL. The service sends a separate one-time code to each matching active or paused connection using the stored destination settings. Submit the URL and code within ten minutes to replace the management key. Previous keys and backups for this connection then expire. Both steps use `POST /api/v1/rss/connections/recover` with `url` and an optional `code`.
+**Recover with webhook** requires explicit prior opt-in and the original destination URL. The service sends a separate one-time code to each matching active or paused connection using the stored destination settings. Submit the URL and code within ten minutes to replace the management key. Previous keys and backups for this connection then expire. Both steps use `POST /api/v1/rss/connections/recover` with `url` and an optional `code`.
 
 Each delivery includes a stop-only link in `X-CSBuddy-Unsubscribe` and `List-Unsubscribe`. The default Discord, Slack, Gotify and ntfy messages also show it in the body. Set `NEXT_PUBLIC_SITE_URL` to the reader origin on the webhook service. Opening the link shows a confirmation. Only the confirmed `POST /api/v1/rss/connections/{id}/unsubscribe` with its scoped token cancels future deliveries. An HTTP request already sent can still arrive.
