@@ -1,5 +1,5 @@
 import { maxQuery } from '../../../shared/search'
-import { array, ref, text } from './models'
+import { array, ref, text, integer, choice } from './models'
 import { content, empty, operation, parameter, readToolBody, readToolResult } from './operations'
 
 const docs = 'Discovery and exports'
@@ -39,7 +39,58 @@ const rpcErrors = {
   413: empty('Request body too large.'),
   415: empty('Unsupported media type.')
 }
+const category = parameter('category', text, 'Category ID.', 'interactive', true, 'path')
+const topic = parameter('topic', text, 'Topic ID.', 'coding-exercises', true, 'path')
+const price = parameter(
+  'price',
+  choice('free', 'freemium', 'paid'),
+  'Price tier.',
+  'free',
+  true,
+  'path'
+)
+const page = parameter(
+  'page',
+  { ...integer, minimum: 2 },
+  'Page number. Omit /page/{page} for the first page.',
+  2,
+  true,
+  'path'
+)
+function archive(id: string, summary: string, parameters: ReturnType<typeof parameter>[]) {
+  return {
+    get: operation(docs, id, summary, text, parameters, {
+      media: 'text/markdown',
+      errors: { 404: empty('Unknown or empty collection or page.') }
+    })
+  }
+}
 export const agentPaths = {
+  '/markdown/resources/page/{page}': archive(
+    'readArchivePage',
+    'Page through the Markdown archive',
+    [page]
+  ),
+  '/markdown/resources/{category}/page/{page}': archive(
+    'readCategoryPage',
+    'Page through a Markdown category',
+    [category, page]
+  ),
+  '/markdown/resources/{category}/{topic}/page/{page}': archive(
+    'readTopicPage',
+    'Page through a Markdown topic',
+    [category, topic, page]
+  ),
+  '/markdown/resources/{category}/{topic}/{price}': archive(
+    'readPriceTopic',
+    'Read a Markdown topic by price',
+    [category, topic, price]
+  ),
+  '/markdown/resources/{category}/{topic}/{price}/page/{page}': archive(
+    'readPriceTopicPage',
+    'Page through a Markdown topic by price',
+    [category, topic, price, page]
+  ),
   '/sitemap.xml': download('getSitemap', 'List canonical site URLs', 'application/xml'),
   '/robots.txt': download('getCrawlerPolicy', 'Read crawler directives', 'text/plain'),
   '/.well-known/ai-catalog.json': download(

@@ -1,5 +1,6 @@
 'use client'
 
+import { Wordmark } from './wordmark'
 import { Pin } from './pins'
 import { Transfer } from './transfer'
 import { gridViewClasses, resultsClasses } from './result-classes'
@@ -26,7 +27,6 @@ import {
   resourcesSponsorPath,
   pageSize,
   prices,
-  siteName,
   type Entry,
   type NavigationSection
 } from './shared'
@@ -148,6 +148,7 @@ export default function Archive({
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const { query, price, sort, current, savedOnly } = state
+  const archiveBase = c.base === '/' ? '/resources' : c.base
   const main = useRef<HTMLHeadingElement>(null)
   const pendingPage = useRef<number | null>(null)
   const editing = useRef(false)
@@ -166,7 +167,11 @@ export default function Archive({
       const filtered =
         query.trim() || sort !== sorts[0] || price !== (c.price ?? 'all') || savedOnly
       const current =
-        Number.isSafeInteger(n) && n > 0 ? n : filtered || location.pathname === c.base ? 1 : page
+        Number.isSafeInteger(n) && n > 0
+          ? n
+          : filtered || location.pathname === archiveBase
+            ? 1
+            : page
       setState({ query, price, sort, current, savedOnly })
       editing.current = false
     }
@@ -178,7 +183,7 @@ export default function Archive({
       window.removeEventListener('csbuddy:archive', restore)
       window.removeEventListener('popstate', restore)
     }
-  }, [c, page])
+  }, [c, page, archiveBase])
   const term = query.trim()
   const local = !!(savedOnly || term || price !== (c.price ?? 'all') || sort !== sorts[0])
   const savedUrls = savedOnly ? saved : undefined
@@ -264,7 +269,7 @@ export default function Archive({
   const topicBase = '/resources/' + c.category + '/' + (c.topic ?? singleTopic)
   const unfiltered = singleTopic ? '/resources/' + c.category : topicBase
   const canonicalBase =
-    c.topic && (!c.price || c.availablePrices?.length === 1) ? unfiltered : c.base
+    c.topic && (!c.price || c.availablePrices?.length === 1) ? unfiltered : archiveBase
   const topicParams = new URLSearchParams()
   if (term) topicParams.set('q', term)
   if (sort !== sorts[0]) topicParams.set('sort', String(sorts.indexOf(sort)))
@@ -285,7 +290,7 @@ export default function Archive({
   const results = displayed?.rows ?? initialRows
   const continuous = infinite && count > 1 && version !== undefined
   const globalSearch =
-    '/?q=' + encodeURIComponent(term) + (price === 'all' ? '' : '&price=' + price)
+    '/resources?q=' + encodeURIComponent(term) + (price === 'all' ? '' : '&price=' + price)
   function update(patch: Partial<typeof state>, typing = false) {
     if (patch.current === undefined) pendingPage.current = null
     const next = { ...state, current: 1, ...patch }
@@ -302,7 +307,7 @@ export default function Archive({
     }
     setState(next)
     const url = new URL(location.href)
-    url.pathname = c.base
+    url.pathname = archiveBase
     url.hash = ''
     const params = url.searchParams
     for (const [key, value] of Object.entries({
@@ -356,14 +361,14 @@ export default function Archive({
   }, [waiting, version, focusResults])
   return (
     <Shell
-      collection={c}
+      collection={{ ...c, base: archiveBase }}
       sections={sections}
       total={total}
       searchForm={
         <SearchBox
           archive={{
             title: savedOnly ? 'saved resources' : c.title,
-            base: c.base,
+            base: archiveBase,
             saved: savedOnly,
             value: query,
             onChange: (value) => update({ query: value }, true),
@@ -384,7 +389,7 @@ export default function Archive({
             [&_svg]:size-[14px] [&_a]:gap-[8px] [&_span]:wrap-anywhere [&_span]:min-w-0"
           aria-label="Breadcrumb"
         >
-          <SiteLink href="/">All resources</SiteLink>
+          <SiteLink href="/resources">All resources</SiteLink>
           <ChevronRight />
           {c.topic && (
             <>
@@ -577,7 +582,9 @@ export default function Archive({
                 >
                   <Terminal aria-hidden="true" />
                 </span>
-                <span>{siteName} Labs</span>
+                <span>
+                  <Wordmark /> Labs
+                </span>
                 <span className="sponsor-label p-[2px_7px] [border:1px_solid_#534667] rounded-[4px] text-[#cabbdf] text-[10.5px] font-[550]">
                   Sponsored preview
                 </span>

@@ -5,37 +5,41 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { pages, sections } from '../catalog'
 import { origin, resourcePath } from '../shared'
+import { HomePage, homeInfo } from '../home'
 import Archive from '../archive'
 
 type Props = { params: Promise<{ path?: string[] }> }
 export const revalidate = 300
 export const dynamicParams = false
 export function generateStaticParams() {
-  return [...pages.keys()].map((path) => ({ path: path.split('/').filter(Boolean) }))
+  return ['/resources', ...pages.keys()].map((path) => ({ path: path.split('/').filter(Boolean) }))
 }
 async function resolve({ params }: Props) {
   const path = '/' + ((await params).path ?? []).join('/')
-  const entry = pages.get(path)
+  if (path === '/') return null
+  // Keep the catalog and JSON API's global collection identifier stable.
+  const entry = pages.get(path === '/resources' ? '/' : path)
   if (!entry?.collection.rows.length) notFound()
   const { collection: c, page } = entry
-  return { ...entry, path, ...collectionCopy(c, page) }
+  return {
+    ...entry,
+    canonical: entry.canonical === '/' ? '/resources' : entry.canonical,
+    path,
+    ...collectionCopy(c, page)
+  }
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const entry = await resolve(props)
-  return metadataFor(entry)
+  return metadataFor(entry ?? homeInfo)
 }
 export default async function Page(props: Props) {
-  const {
-    collection: c,
-    page,
-    path,
-    canonical,
-    name,
-    title,
-    description,
-    rows
-  } = await resolve(props)
-  const crumbs = [{ name: 'All resources', path: '/' }]
+  const entry = await resolve(props)
+  if (!entry) return <HomePage />
+  const { collection: c, page, path, canonical, name, title, description, rows } = entry
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'All resources', path: '/resources' }
+  ]
   const { rows: catalogRows, ...collection } = c
   const ranks = page === 1 && c.picks?.length ? liveRanks() : undefined
   if (ranks) {

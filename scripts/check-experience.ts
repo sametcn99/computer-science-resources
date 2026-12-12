@@ -24,6 +24,147 @@ try {
     expect(width, page.url()).toBeLessThanOrEqual(0)
   }
   await page.goto('/')
+  await noOverflow()
+  const illustration = page.getByRole('img', { name: /Personal computers evolve/ })
+  await illustration.waitFor()
+  const laptop = illustration.locator('[data-part="deck"]')
+  expect(await laptop.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
+  for (const part of ['workspaces', 'editor', 'shell', 'activity']) {
+    expect(
+      await illustration
+        .locator('[data-part="' + part + '"]')
+        .evaluate((el) => el.getBoundingClientRect().width)
+    ).toBeGreaterThan(0)
+  }
+  expect(await illustration.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await button('Pause computer evolution').click()
+  await button('Resume computer evolution').waitFor()
+  await page.waitForFunction(
+    () =>
+      document.querySelector('svg [data-part="hinge"]')?.getAnimations()[0]?.playState === 'paused'
+  )
+  const bursts = illustration.locator('[data-part^="burst-"]')
+  await bursts.first().waitFor({ state: 'attached' })
+  expect(await bursts.count()).toBe(5)
+  const silhouettes = await bursts.evaluateAll((nodes) =>
+    nodes.map((node) => node.querySelector('[data-part^="cloud-"] use')?.getAttribute('transform'))
+  )
+  expect(new Set(silhouettes).size).toBe(5)
+  const lid = await illustration.locator('[data-part="hinge"]').evaluate((el) => {
+    const track = el.getAnimations()[0]
+    const { delay = 0, duration } = track.effect!.getTiming()
+    const saved = track.currentTime
+    const poses = [0, 0.5, 1].map((progress) => {
+      track.currentTime = delay + progress * Number(duration)
+      const matrix = new DOMMatrix(getComputedStyle(el).transform)
+      return [matrix.d, matrix.e, matrix.f]
+    })
+    track.currentTime = saved
+    return poses
+  })
+  expect(lid[0][0]).toBeLessThan(0)
+  expect(lid[1][0]).toBeGreaterThan(0)
+  expect(lid[2][0]).toBeGreaterThan(1)
+  for (const [, x, y] of lid) expect([x, y]).toEqual([0, 0])
+  for (const part of ['front-edge', 'side-edge']) {
+    const thickness = await illustration.locator(`[data-part="${part}"]`).evaluate((edge) => {
+      const track = edge.getAnimations()[0]
+      const { delay = 0, duration } = track.effect!.getTiming()
+      const saved = track.currentTime
+      const samples = [0, 0.5, 1].map((progress) => {
+        track.currentTime = delay + progress * Number(duration)
+        return new DOMMatrix(getComputedStyle(edge).transform).d
+      })
+      track.currentTime = saved
+      return samples
+    })
+    expect(thickness[0]).toBeGreaterThan(thickness[1])
+    expect(thickness[1]).toBeGreaterThan(thickness[2])
+    expect(thickness[2]).toBe(1)
+  }
+  await button('Resume computer evolution').click()
+  await button('Replay computer evolution').waitFor({ timeout: 10000 })
+  expect(await laptop.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
+  const session = illustration.locator('[data-part="session"]')
+  const graph = session.locator('polyline')
+  const initialPoints = await graph.getAttribute('points')
+  await session.getByText('git status -sb', { exact: false }).waitFor()
+  expect(await graph.getAttribute('points')).not.toBe(initialPoints)
+  await button('Pause desktop animation').click()
+  await button('Resume desktop animation').waitFor()
+  const paused = await session.innerHTML()
+  await page.waitForTimeout(350)
+  expect(await session.innerHTML()).toBe(paused)
+  await button('Resume desktop animation').click()
+  await session.getByText('## main').waitFor()
+  await button('Replay computer evolution').click()
+  await session.waitFor({ state: 'detached' })
+  await button('Pause computer evolution').waitFor()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('button[aria-label$=" computer evolution"]').waitFor({ state: 'detached' })
+  expect(await illustration.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0)
+  expect(await page.getByText('Community curated').count()).toBe(0)
+  const previews = page.locator('main section [aria-live=polite]')
+  await button('Python').click()
+  expect(await previews.nth(0).locator('a[href^="/resource/"]').count()).toBe(3)
+  expect(await previews.nth(0).textContent()).toContain('Python')
+  await button('Unread').click()
+  expect(await previews.nth(1).textContent()).not.toContain('Hacker News')
+  await button('Saved').click()
+  expect(await previews.nth(1).textContent()).toContain('Hacker News')
+  await button('Discord').click()
+  expect(await previews.nth(2).textContent()).toContain('Show HN')
+  await button('Slack').click()
+  expect(await previews.nth(2).textContent()).toContain('Monday at 09:00')
+  await page.locator('a[href="#ai-agents"]').click()
+  const agentTour = page.locator('#ai-agents')
+  await agentTour.waitFor()
+  for (const [task, tool] of [
+    ['Study plan', 'get_resource_details'],
+    ['Compare courses', 'get_resource_details_batch'],
+    ['RSS brief', 'search_rss_posts'],
+    ['Telegram digest', 'draft_rss_connection']
+  ]) {
+    await button(task).click()
+    await agentTour.getByText(tool, { exact: true }).waitFor()
+    await agentTour.getByText('Full prompt').click()
+    expect(await agentTour.locator('details p').textContent()).toContain(tool)
+    await noOverflow()
+  }
+  expect(await agentTour.getByRole('link').getAttribute('href')).toBe('/agents')
+  await page.evaluate(() => history.replaceState(history.state, '', '/'))
+  expect(
+    await previews.evaluateAll(
+      (nodes) => nodes.flatMap((node) => node.getAnimations({ subtree: true })).length
+    )
+  ).toBe(0)
+  await noOverflow()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await button('Open navigation').click()
+  const links = page.locator('[role=dialog] nav a')
+  expect(await links.first().getAttribute('href')).toBe('/')
+  expect(await links.first().getAttribute('aria-current')).toBe('page')
+  await button('Close navigation').click()
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const home = page.locator('aside a[href="/"]')
+  await home.waitFor()
+  await page.getByRole('link', { name: 'Browse resources', exact: true }).first().click()
+  await first.waitFor()
+  await page.locator('aside a[href="/resources"][aria-current=page]').waitFor()
+  await home.click()
+  await page.waitForURL('**/')
+  await page.locator('aside a[href="/"][aria-current=page]').waitFor()
+  const searchBox = page.getByRole('combobox')
+  await searchBox.fill('sql')
+  await searchBox.press('Enter')
+  await page.waitForURL('**/resources?q=sql')
+  await first.waitFor()
+  await page.locator('aside a[href="/resources"]').click()
+  await page.waitForURL('**/resources')
+  await page.setViewportSize({ width: 390, height: 844 })
+  console.log('Verified mobile Home, desktop sidebar, archive navigation and global search.')
+  await page.goto('/resources')
   await first.waitFor()
   await button('Jump to results ↓').click()
   expect(await page.evaluate(() => !!document.activeElement?.closest('.results'))).toBeTrue()
@@ -65,7 +206,7 @@ try {
   const transfer = button('Import & export')
   expect(await page.locator('a[href="/saved"]').count()).toBe(0)
   await toggleSaved.click()
-  await page.waitForURL('**/?saved=1')
+  await page.waitForURL('**/resources?saved=1')
   expect(await toggleSaved.getAttribute('aria-pressed')).toBe('true')
   await first.waitFor()
   expect(
@@ -149,12 +290,12 @@ try {
   await page.locator('.saved-filter[aria-pressed=true]').waitFor()
   await first.getByRole('link', { name: 'SQLBolt', exact: true }).waitFor()
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.locator('aside a[href="/"]').click()
+  await page.locator('aside a[href="/resources"]').click()
   await page.locator('.saved-filter[aria-pressed=false]').waitFor()
   expect(new URL(page.url()).search).toBe('')
   await page.setViewportSize({ width: 320, height: 780 })
   console.log('Verified mobile detail actions, Saved filtering, history, undo and JSON merge.')
-  await page.goto('/?q=beginner+SQL+joins+lab&price=free')
+  await page.goto('/resources?q=beginner+SQL+joins+lab&price=free')
   await page.getByRole('button', { name: /Try “SQL”/ }).click()
   await first.waitFor()
   expect(new URL(page.url()).searchParams.get('price')).toBe('free')
@@ -169,7 +310,7 @@ try {
   await button('Pin for later').click()
   await page.goBack()
   await page.getByText('No matching resources').waitFor()
-  await page.goto('/')
+  await page.goto('/resources')
   await first.waitFor()
   await page.keyboard.press('Control+k')
   await page.getByText('Resume SQL', { exact: false }).waitFor()

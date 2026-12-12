@@ -61,7 +61,7 @@ async function standaloneApiReference() {
 async function agentHelp() {
   const p = await page()
   await p.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-  await p.goto('/')
+  await p.goto('/resources')
   const archive = p.getByRole('button', { name: 'Ask your AI agent' })
   await archive.click()
   const archiveGuide = p.getByRole('dialog', { name: 'Ask your AI agent' })
@@ -109,7 +109,7 @@ async function delayedKeyboardPage() {
     await gate.promise
     await route.continue()
   })
-  await p.goto('/')
+  await p.goto('/resources')
   const card = p.locator('.virtual-results .card[aria-posinset="24"]')
   const list = p.locator('.virtual-results')
   await list.locator('.card').first().waitFor()
@@ -129,7 +129,7 @@ async function delayedKeyboardPage() {
 
 async function filteredPagination() {
   const p = await page()
-  await p.goto('/?q=python&sort=1')
+  await p.goto('/resources?q=python&sort=1')
   const nav = p.getByRole('navigation', { name: 'Pages' })
   const firstLink = p.locator('.results .card h2 a').first()
   await nav.getByRole('button', { name: 'Page 1', exact: true }).waitFor()
@@ -168,21 +168,21 @@ async function numberedPageJump() {
     route.fulfill({ json: { version: null } })
   )
   await p.setViewportSize({ width: 320, height: 780 })
-  await p.goto('/')
+  await p.goto('/resources')
   const nav = p.getByRole('navigation', { name: 'Pages' })
   const field = nav.getByRole('textbox', { name: 'Go to page' })
   await field.fill('0')
   await field.press('Enter')
   await nav.getByRole('alert').waitFor()
   expect(await field.getAttribute('aria-invalid')).toBe('true')
-  expect(new URL(p.url()).pathname).toBe('/')
+  expect(new URL(p.url()).pathname).toBe('/resources')
   await field.fill('3')
   await field.press('Enter')
   await p.waitForURL('**/resources/page/3')
   await nav.locator('[aria-current=page][aria-label="Page 3"]').waitFor()
   expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 
-  await p.goto('/?q=python&sort=1')
+  await p.goto('/resources?q=python&sort=1')
   await nav.getByRole('button', { name: 'Page 1', exact: true }).waitFor()
   await field.fill('2')
   await nav.getByRole('button', { name: 'Go', exact: true }).click()
@@ -423,7 +423,7 @@ try {
     }
     localStorage.setItem('cs-resources', JSON.stringify({ version: 0, state }))
   })
-  await carousel.goto('/')
+  await carousel.goto('/resources')
   await carousel.waitForFunction(
     () => JSON.parse(localStorage.getItem('cs-resources')!).version === 2
   )
@@ -541,7 +541,7 @@ try {
       .getByRole('link', { name: 'sametcn99@gmail.com', exact: true })
       .getAttribute('href')
   ).toContain('mailto:sametcn99@gmail.com?subject=CSBuddy%20sponsorship')
-  await grouped.goto('/')
+  await grouped.goto('/resources')
   await grouped.locator('.sponsor-card').click()
   await grouped.waitForURL('**/sponsor#resources-spot')
   await grouped.getByRole('heading', { name: 'Individuals', exact: true }).waitFor()

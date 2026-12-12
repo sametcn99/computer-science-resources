@@ -37,8 +37,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       // Apply link clicks through the same URL restoration path as Back/Forward.
       if (
         url.origin === location.origin &&
-        url.pathname === '/' &&
-        location.pathname === '/' &&
+        url.pathname === '/resources' &&
+        location.pathname === '/resources' &&
         !url.hash
       ) {
         history.pushState(null, '', url)
@@ -47,6 +47,11 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
         return
       }
       rememberPosition()
+      if (url.pathname === '/') {
+        setTarget(undefined)
+        startTransition(() => router.push(href))
+        return
+      }
       setTarget({
         from: location.pathname,
         screen: url.pathname.startsWith('/resource/')

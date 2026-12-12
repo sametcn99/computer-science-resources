@@ -5,6 +5,8 @@ import {
   bad,
   content,
   empty,
+  ifNoneMatch,
+  unchanged,
   listOfPairs,
   missing,
   operation,
@@ -32,7 +34,47 @@ const ids = parameter(
   text,
   'Comma-separated positive row IDs, up to 24. Returns a rows object in the supplied order.'
 )
+function publicationExport(alias: boolean) {
+  const suffix = alias ? 'Alias' : ''
+  const note = alias ? ' (alias of /rss/posts.json)' : ''
+  const errors = { ...unchanged, 503: empty('Publication temporarily unavailable.') }
+  return {
+    get: operation(
+      'RSS reader',
+      'exportPosts' + suffix,
+      'Download the complete current article publication' + note,
+      array(ref('Post')),
+      [ifNoneMatch],
+      {
+        description:
+          'Supports gzip and conditional requests. For incremental reads use the paginated article search.',
+        errors
+      }
+    ),
+    head: {
+      tags: ['RSS reader'],
+      operationId: 'headPosts' + suffix,
+      summary: 'Check publication headers' + note,
+      parameters: [ifNoneMatch],
+      responses: { 200: empty('Current publication headers.'), ...errors }
+    }
+  }
+}
 export const dataPaths = {
+  '/about/coverage.json': {
+    get: operation(
+      'Project',
+      'getTopicCoverage',
+      'Count resources by topic and price',
+      array(object({ name: text, path: text, free: integer, freemium: integer, paid: integer }))
+    )
+  },
+  '/openapi.json': {
+    get: operation('Discovery and exports', 'getOpenApi', 'Download the OpenAPI 3.1 document', {
+      type: 'object',
+      required: ['openapi', 'info', 'paths', 'components']
+    })
+  },
   '/api/v1': {
     get: operation(
       'Project',
@@ -202,8 +244,9 @@ export const dataPaths = {
       'listRssTopics',
       'Discover topics in the current publication',
       ref('RssTopics'),
-      [],
+      [ifNoneMatch],
       {
+        errors: unchanged,
         description:
           'Returns topic names and article counts for the current snapshot. Use a name as the topics filter in the article search.'
       }
@@ -232,32 +275,8 @@ export const dataPaths = {
       { description: 'An empty feed has count 0, version "empty" and an empty updated timestamp.' }
     )
   },
-  '/rss/posts.json': {
-    get: operation(
-      'RSS reader',
-      'exportPosts',
-      'Download the complete current article publication',
-      array(ref('Post')),
-      [
-        parameter(
-          'If-None-Match',
-          text,
-          'Reuse an ETag from a previous response.',
-          undefined,
-          false,
-          'header'
-        )
-      ],
-      {
-        description:
-          'Supports gzip and conditional requests. For incremental reads use the paginated article search.',
-        errors: {
-          304: empty('Publication unchanged.'),
-          503: empty('Publication temporarily unavailable.')
-        }
-      }
-    )
-  },
+  '/rss/posts.json': publicationExport(false),
+  '/api/rss/posts': publicationExport(true),
   '/rss/search.json': {
     get: operation(
       'Archive views',
@@ -330,6 +349,7 @@ export const dataPaths = {
   '/site-icon/{host}': {
     get: {
       ...operation('Project', 'getSiteIcon', 'Get a publisher icon', {}, [
+        ifNoneMatch,
         parameter(
           'host',
           { ...text, pattern: '^[a-z0-9.-]{1,253}$' },

@@ -47,7 +47,7 @@ export default async function Detail(props: Props) {
   const section = sections.find((s) => s.id === row.category)!
   const path = resourcePath(row)
   const crumbs = [
-    { name: 'All resources', path: '/' },
+    { name: 'Home', path: '/' },
     { name: section.name, path: '/resources/' + row.category },
     ...(section.topics.length > 1 ? [{ name: topics[0].name, path: topics[0].path }] : []),
     { name: row.name, path: canonicalResourcePath(row) }

@@ -26,6 +26,19 @@ ENV CSBUDDY_STORAGE=/storage WORKER_CATALOG=/app/sites.input WORKER_RANK_CATALOG
 USER bun
 CMD ["bun", "worker.js", "--watch"]
 
+FROM catalog-inputs AS webhooks-build
+COPY worker/download.ts ./worker/download.ts
+COPY webhooks ./webhooks
+RUN bun build webhooks/main.ts --target=bun --outfile=webhooks.js --minify
+
+FROM oven/bun:1.4.5-slim AS webhooks
+WORKDIR /app
+COPY --from=webhooks-build /app/webhooks.js ./
+RUN mkdir /connections && chown bun:bun /connections
+ENV CSBUDDY_STORAGE=/storage WEBHOOK_STORAGE=/connections WEBHOOK_BIND=0.0.0.0
+USER bun
+CMD ["bun", "webhooks.js"]
+
 FROM catalog-inputs AS compiled-catalog
 COPY web/scripts/build-catalog.ts ./web/scripts/
 COPY web/app/shared.ts ./web/app/
@@ -36,6 +49,7 @@ RUN bun run validate && bun run build:catalog
 FROM catalog-inputs AS build
 COPY tsconfig.json ./
 COPY web ./web
+COPY docs ./docs
 COPY --from=compiled-catalog /app/web/.search ./web/.search
 ARG NEXT_PUBLIC_SITE_URL=https://csbuddy.dev
 ARG UMAMI_SCRIPT_URL

@@ -11,14 +11,15 @@ For a single resource, follow the [contribution guide](../CONTRIBUTING.md). This
 
 ### Routes and SEO
 
-| Example                                    | Source                                    |
-| ------------------------------------------ | ----------------------------------------- |
-| `/`, `/resources/page/2`                   | All resources and subsequent pages        |
-| `/resources/interactive`                   | Category folder                           |
-| `/resources/interactive/sql-practice`      | Topic filename within the category        |
-| `/resources/interactive/sql-practice/free` | Topic filtered by price                   |
-| `/resource/leetcode.com`                   | Detail page derived from the original URL |
-| `/?saved=1`                                | All resources filtered by local bookmarks |
+| Example | Source |
+| --- | --- |
+| `/` | Home with feature links and the current resource count |
+| `/resources`, `/resources/page/2` | All resources and subsequent pages |
+| `/resources/interactive` | Category folder |
+| `/resources/interactive/sql-practice` | Topic filename within the category |
+| `/resources/interactive/sql-practice/free` | Topic filtered by price |
+| `/resource/leetcode.com` | Detail page derived from the original URL |
+| `/resources?saved=1` | All resources filtered by local bookmarks |
 
 A plain HTTPS root URL uses the hostname as its slug. Other URLs include a digest to distinguish paths, queries and fragments. Renaming a resource keeps its detail path stable. Changing its original URL can invalidate saved links and the old detail path.
 
@@ -104,6 +105,12 @@ bun run validate
 git diff -- data/resources
 ```
 
+## Keep documentation in sync
+
+Use the repository skill `$sync-codebase-docs` under `.agents/skills/sync-codebase-docs/` to review the whole codebase or a specific feature. It traces current behavior, creates missing guides and updates existing instructions. Request an audit only to review findings before making edits.
+
+Run `bun .agents/skills/sync-codebase-docs/scripts/check-guides.ts` from the repository root to render the guides locally and check headings, diagram rendering and links between guides. Verify changed instructions against the implementation and inspect the affected pages under `/docs`.
+
 ## Run the project checks
 
 Use `bun run format` to apply the [Biome configuration](../biome.json). `bun run format:check` verifies formatting, and `bun run lint` runs Biome lint, TypeScript and Markdownlint.
@@ -151,22 +158,40 @@ bun run benchmark --profile mobile --runs 5 --output /tmp/csbuddy-mobile.json
 bun run benchmark --baseline /tmp/csbuddy-before.json --output /tmp/csbuddy-after.json
 ```
 
-The benchmark opens each page in a fresh Chromium context. It measures the home page, a category, a resource detail, RSS, search and suggestions, infinite scrolling and public data endpoints. The mobile profile uses a narrow viewport and 4× CPU throttling. The table reports medians, p95 values and percentage changes when given a baseline. The JSON output also contains the individual samples. Use the same machine, profile and production configuration for comparisons. Paint and layout-shift measurements cover initial loading. They are local measurements and do not represent field Core Web Vitals.
+The benchmark opens each page in a fresh Chromium context. It measures the home page, the full archive, a category, a resource detail, RSS, search and suggestions, infinite scrolling and public data endpoints. The mobile profile uses a narrow viewport and 4× CPU throttling. The table reports medians, p95 values and percentage changes when given a baseline. The JSON output also contains the individual samples. Use the same machine, profile and production configuration for comparisons. Paint and layout-shift measurements cover initial loading. They are local measurements and do not represent field Core Web Vitals.
 
 `SITE_URL` defaults to `http://127.0.0.1:3000`. Use `--runs` to set the sample count. With only three samples, p95 is the slowest observed run.
 
 ## Deployment
 
-1. In the DNS provider for `csbuddy.dev`, point the apex `A` record at the VPS. Add an `AAAA` record if the VPS serves public IPv6.
-2. In Coolify, create an application from this repository with the **Docker Compose** build pack. Set **Base Directory** to `/` and **Docker Compose Location** to `/compose.yaml`.
-3. Under **Domains**, assign `https://csbuddy.dev:3000` to the `web/app` service. Coolify uses `3000` as the internal port and serves the site publicly at `https://csbuddy.dev`.
-4. Deploy and check the home page, `/rss`, and `/sitemap.xml`. Keep one `worker` replica on the same host as `web/app`. The worker needs no domain, cron job or webhook. Verify that both services mount the same persistent `storage` volume and that `/rss/meta.json` reports a content hash. After verifying the new site, configure permanent, path-preserving redirects on the old Vercel deployment if it is still active.
+The root [compose.yaml](../compose.yaml) starts the complete stack, including RSS Connections. Set `NEXT_PUBLIC_SITE_URL` to the public HTTPS origin before building. Run these commands from the repository root on a Docker host with a reverse proxy.
 
-The web container health check runs a catalog search on the internal port. The worker health check verifies both loop heartbeats and a nonempty RSS publication. [Coolify Docker Compose documentation](https://coolify.io/docs/applications/builds/docker-compose) · [Automatic deployments](https://coolify.io/docs/applications/deployments/automatic-deployments)
+```sh
+docker compose config --quiet
+docker compose up -d --build
+docker compose ps
+```
 
-One Bun worker runs RSS and metadata loops on independent schedules. It writes to `/storage/csbuddy.sqlite` in WAL mode. The app mounts the same local volume read-only and opens a read-only SQLite connection. Keep the WAL and shared-memory side files together with the database. The app image holds the compiled catalog. The worker image holds the source inventory.
+| Service | Network and health check | Persistent data |
+| --- | --- | --- |
+| `app` | Proxy target on port 3000. Health checks run a catalog search. | Reads `storage` |
+| `worker` | Dedicated discovery network. Checks RSS publication and both loop heartbeats. | Writes `storage` |
+| `webhooks` | Internal port 4318. The `/health` endpoint checks the processing heartbeat. | Reads `storage` and writes `connections` |
 
-Both services run as the unprivileged Bun user with read-only root filesystems, no Linux capabilities, no privilege escalation, bounded logs and a 64 MiB temporary filesystem. The app uses an in-memory ISR cache. Only the worker writes persistent data. Compose gives the worker a dedicated bridge with outbound internet access. Check the deployed network attachments when the platform adds proxy networks. Do not attach other projects or the Docker socket. Keep the app behind the HTTPS proxy.
+**Upgrading an existing deployment.** Keep the same Compose project name and volume mappings. Remove any extra Connections file from deployment commands or `COMPOSE_FILE`. Use only the root file. A deployment that previously ran only the app and worker will gain a webhook service and a new `connections` volume. If you already use Connections, confirm both existing volumes are attached before enabling traffic. Never run `docker compose down -v` on persistent deployments.
+
+### Coolify setup
+
+1. Point the public hostname at the VPS. Add an IPv6 record only if the VPS serves public IPv6.
+2. Use the **Docker Compose** build pack with **Base Directory** set to `/` and **Docker Compose Location** set to `/compose.yaml`.
+3. Under **Domains**, assign the public hostname to the `app` service only, for example `https://csbuddy.dev:3000`. Keep `worker` and `webhooks` private. Compose sets `WEBHOOK_SERVICE` to `http://webhooks:4318` on the app. Set `CSBUDDY_CLIENT_IP_HEADER` only if the trusted proxy overwrites that header with a single client IP.
+4. Keep a single worker and a single webhook service on the same host as the app. Deploy and verify the home page, `/rss`, the **Connections** drawer, `/rss/meta.json` and `/sitemap.xml`. After verifying the new site, configure permanent, path-preserving redirects on the old Vercel deployment if still active.
+
+[Coolify Docker Compose documentation](https://coolify.io/docs/applications/builds/docker-compose) · [Automatic deployments](https://coolify.io/docs/applications/deployments/automatic-deployments)
+
+The worker runs RSS and metadata loops on independent schedules. It owns `/storage/csbuddy.sqlite` in WAL mode. Keep SQLite side files together with each database. The app image holds the compiled catalog. The worker image holds the source inventory.
+
+All three containers run as the unprivileged Bun user with read-only root filesystems, dropped Linux capabilities, no privilege escalation and memory and PID limits. The app and worker also have CPU limits, bounded logs and a 64 MiB temporary filesystem. The app uses an in-memory ISR cache. Check network attachments when the platform adds proxy networks. Do not attach other projects or the Docker socket. Keep the app behind the HTTPS proxy.
 
 The worker pins public IPv4 addresses for HTTPS requests and validates each permitted redirect. Ranking downloads reject redirects, enforce a 64 MiB ceiling and keep the last valid list on failure. Feed parsing limits resolved URLs to 4,096 characters and rejects batches above 2,048 entries. Run `bun audit`, `bun run check:rss` and `bun run check:previews` after dependency changes.
 
@@ -176,17 +201,47 @@ The worker pins public IPv4 addresses for HTTPS requests and validates each perm
 
 Docker uses up to two Next.js prerender workers by default, each rendering up to four pages concurrently. On hosts with one or two available CPUs it uses one worker. Set `CSBUDDY_BUILD_WORKERS` to change the upper limit. BuildKit reuses Bun downloads and Turbopack's compilation cache on the same builder.
 
-The default public origin is `https://csbuddy.dev`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` at build time. This sets canonical links, social images, the sitemap, agent endpoints and shared URLs. `SITE_URL` only selects the server used by verification scripts.
+The default public origin is `https://csbuddy.dev`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` before building. Compose passes it to the app build and the webhook service at runtime for unsubscribe links. This sets canonical links, social images, the sitemap, agent endpoints and shared URLs. `SITE_URL` only selects the server used by verification scripts.
 
 CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and `UMAMI_WEBSITE_ID` at build time to use a different Umami site. Set either value to an empty string to disable Umami. For production builds at `https://csbuddy.dev`, the content security policy allows the exact Cloudflare Web Analytics beacon path and its versioned subpaths. Cloudflare injects the script at the edge and collects measurements through the same origin.
 
+### Connections monitoring
+
+Read the aggregate snapshot from inside the webhook container. Keep port 4318 private. The public Connections proxy cannot read this endpoint.
+
+```sh
+docker compose exec -T webhooks bun -e 'console.log(await (await fetch("http://127.0.0.1:4318/internal/metrics")).json())'
+```
+
+The snapshot includes active connections, pending verifications, automatic pauses, queue depth, oldest queued age in milliseconds, database page bytes and webhook process resident memory. The worker reports its resident bytes with its RSS heartbeat when available. Inspect the heartbeat for stale readings.
+
+The current UTC hour and 23 preceding buckets cover queued HTTP attempts, automatic retries, errors, success and error fractions and mean duration in milliseconds, overall and by provider. Rates are null without attempts. Verification, draft previews and locally rejected oversized payloads are excluded. Counts survive service restarts and contain no connection IDs, payloads, tokens or destination URLs. Investigate growing queue age alongside provider errors and automatic pauses.
+
+### Connections browser checks
+
+Install Playwright Chromium and build the catalog. From the repository root start a dedicated demo with `WEBHOOK_STORAGE="$(mktemp -d)" bun run dev:connections`. In another terminal run `bun run check:connections:ui`. The test uses ports 3010 and 4319, sends only to the local receiver and deletes its own test connections. It covers recipe search, draft verification, unsaved changes, activation, private backups, sharing and device access. Stop the demo when finished. A separate test store avoids spending the verification limit on your normal development database.
+
+### Provider acceptance tests
+
+Run `bun run check:connections` for isolated fixtures. For a live acceptance test, use operator-owned test channels and workflows with downstream actions disabled. Supply `CSBUDDY_TEST_TARGETS` through a private environment. It is a JSON map keyed by exact provider name with a full HTTPS `url`, optional `headers` object and Telegram `chatId`. For example, the following structure uses placeholders.
+
+```json
+{
+  "Discord": { "url": "https://example.invalid/test-webhook" },
+  "Telegram": { "url": "https://api.telegram.org/botTOKEN/sendMessage", "chatId": "CHAT_ID" }
+}
+```
+
+With explicit authorization, run `CSBUDDY_ALLOW_LIVE_TESTS=1 bun run check:connections:live Discord Telegram`. Only name configured test providers. The command sends one synthetic article per selected destination and reports HTTP acceptance. Inspect the receiving apps for layout and workflow results. It never reads saved connections. Keep credentials out of Git, shell history and CI logs.
+
 ### Deployment checks and recovery
 
-- Run `bun run check:compose` with Docker Compose v2 or newer. It builds both production images in an isolated project, starts the web service on an empty volume, checks for a first RSS publication, stops the worker, verifies search and export, then restarts it and waits for both heartbeats to advance. The test mounts a simulated publisher on an internal network. Cleanup removes only that temporary project, including its volume. GitHub Actions runs this alongside Quality.
+- Run `bun run check:compose` with Docker Compose v2 or newer. It builds all three images in an isolated project, checks cold startup and the first RSS publication, verifies private feeds across a webhook restart and tests reads across a worker restart. The test mounts a simulated publisher on an internal network. Cleanup removes only that temporary project, including its two volumes. GitHub Actions runs this alongside Quality.
 - The web health check queries the compiled catalog through `/collection-search.json?q=python`. It can pass before RSS is available. Monitor `/worker.json` separately. Expect HTTP 200, the expected `schemaVersion` and a positive `posts` count. HTTP 503 means the first publication is missing or a loop has not reported within 15 minutes. The worker clears each loop's previous heartbeat at startup. Status responses can lag by ten seconds. A stopped worker can still have recent heartbeats.
+- Back up the entire `connections` volume with `webhooks` stopped, then restart it. Store `/connections/connections.sqlite`, its side files and `/connections/key` together in a protected backup. Restore the matching key with the database before starting the service. A missing key prevents startup with an existing database.
 - The worker alone migrates `csbuddy.sqlite`. Unversioned volumes start at zero. Append SQL to the ordered migrations in `worker/runtime.ts` and keep released migrations unchanged. SQLite applies pending steps and `PRAGMA user_version` in one immediate transaction. Newer schemas are rejected. Test both empty and populated volumes with `bun run check:rss` and retain a regression case for each upgrade.
-- Before deploying a schema change, use SQLite's online backup API to save a consistent copy outside the volume. Verify `PRAGMA integrity_check` returns `ok` and `PRAGMA foreign_key_check` returns no rows. Keep a separate off-host copy for host failure. After deploy, check both container health states, RSS search and the latest publication. Coolify's push webhook and GitHub Actions can run concurrently.
-- On migration failure, inspect worker logs and the version before touching storage. A failed transaction rolls back. If a rollback requires an incompatible older schema, stop both services, preserve the current database and WAL sidecars together, and restore a verified backup into an empty storage directory with the worker's ownership. Start the matching image pair and repeat the checks. Never replace a live SQLite file or delete the production volume.
+- Before deploying a schema change, use SQLite's online backup API to save a consistent copy outside the volume. Verify `PRAGMA integrity_check` returns `ok` and `PRAGMA foreign_key_check` returns no rows. Keep a separate off-host copy for host failure. After deploy, check all three container health states, RSS search and the latest publication. Coolify's push webhook and GitHub Actions can run concurrently.
+- On migration failure, inspect worker logs and the version before touching storage. A failed transaction rolls back. If a rollback requires an incompatible older schema, stop all three services, preserve the current database and WAL sidecars together, and restore a verified backup into an empty storage directory with the worker's ownership. Start the matching images and repeat the checks. Never replace a live SQLite file or delete the production volume.
 
 Run `bun run check:experience` against the unranked RSS fixture to test card returns, mobile detail actions, local backup merge, search recovery and undo. Run `bun run check:indexed-pages` with the target `CSBUDDY_STORAGE` to compare every grouped root page with SQL. For the production search file set `NODE_ENV=production CSBUDDY_CATALOG_DIR=web/.search` on this command.
 
@@ -204,6 +259,16 @@ Set `CSBUDDY_ORDER_INDEX=0` at runtime to bypass the root page cache. Set `CSBUD
 
 After `bun run build:catalog`, run `bun run benchmark:catalog` to compare source and compiled imports across 15 fresh Bun processes per mode. Run `bun run check:pagination` against a production preview with a fixed snapshot to verify ordering, counts, filters, invalid parameters and cursor traversal. The benchmark records transferred data for two RSS pages and for catalog search followed by deep scrolling. These counters cover the relevant data requests and exclude HTML and scripts.
 
+## OpenAPI and Scalar
+
+Use the repository skill `$sync-api-reference` in `.agents/skills/sync-api-reference/` when adding or auditing public operations. Edit the [OpenAPI source](../web/app/openapi.json/route.ts) and its path modules. The [Scalar page](../web/app/api-reference/route.ts) reads the generated document directly. Keep service-only health, metrics and demo inbox routes outside the public specification.
+
+Run `SITE_URL=http://127.0.0.1:3010 bun run check:api` against the local Connections demo or use the default port 3000 with a fixture server. This includes `bun run check:api-reference`, which compares route methods with the specification and opens the Scalar navigation in Playwright Chromium. When changing catch-all routing, update the expansion logic in [the reference check](../scripts/check-api-reference.ts) alongside the handler. Run `bun run check:connections` for the isolated webhook and personal feed contracts.
+
+## Check Connections WebMCP
+
+With `bun run dev:connections` running on port 3010 and Playwright Chromium installed, run `bun run check:connections:webmcp`. This exercises the native browser registry, sample payloads, local filtering, permission prompts and editor handoff. The test intercepts management requests in a fresh browser context. Run `bun run check:connections:ui` separately for the local receiver and real service. Use `SITE_URL=http://127.0.0.1:3010 bun run check:agents --browser` to verify public tool compatibility.
+
 ## RSS reader
 
 The worker image includes site URLs, names, topics and any explicit `feedUrl` values from the resource files. All categories participate. Rebuild and restart the worker after editing the catalog. On startup it reconciles the existing `csbuddy.sqlite` volume, schedules new pinned feeds immediately and preserves unchanged refresh schedules. Changing a pin replaces the previous mapping. Removing one queues automatic discovery again. The worker stores discovered mappings in SQLite. To verify a publisher after refresh, filter `/rss/search.json` by its resource URL, for example [OpenAI News](https://csbuddy.dev/rss/search.json?source=https%3A%2F%2Fopenai.com%2Fnews%2F). Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
@@ -211,6 +276,8 @@ The worker image includes site URLs, names, topics and any explicit `feedUrl` va
 Schema version 3 adds `rss_discovery` for preview hints, unsuccessful searches and error counts. The migration queues previously unmatched sources once. Preview jobs can promote a newly advertised feed to the front of the queue. RSS jobs validate candidates and reuse known feeds. The latest `/worker.json` response includes `rss.metrics.discovery`, `mapped`, `discoveryErrors` and `backlog` for the last batch. The top-level `sources` counts cover the full catalog.
 
 Each batch checks up to 100 due feeds and up to two discovery candidates per concurrency slot, capped at 32 candidates. Set `RSS_REFRESH_CONCURRENCY` from 1 to 48 (default 8). The worker selects one discovery page per hostname and processes same-host jobs sequentially. It waits five seconds with a backlog and 60 seconds otherwise. Each discovery has a 12-second budget and probes at most six feed URLs. A single-host homepage can lead to one linked publication archive. HTTPS requests validate public addresses on each redirect and limit feeds to 3 MiB. Publication frequency and age set the next interval between 10 minutes and one day. Conditional requests reuse ETag and Last-Modified. Failures retain up to 20 previously fetched entries within the 30-day window, back off from 15 minutes to one day and respect longer Retry-After values. The worker ignores undated articles and applies retention by publication date at startup and as entries expire, even if every publisher returns unchanged. Expired entries are removed from feeds, publication versions, search and the export. Saved article copies in the browser remain available. A search without a usable feed retries after six hours, then one day, three days and weekly thereafter. Temporary discovery errors retry starting at 15 minutes. A rate limit delays discovery for other pages on the same hostname. Automatic mappings become eligible for rediscovery after six consecutive refresh failures when their discovery date is due. Pinned feeds use the same retry policy and keep their configured endpoint.
+
+The RSS toolbar uses the reader’s available width so opening the sidebar keeps related controls together. At 640 CSS pixels and above, the first row holds tabs and feed actions, and the second holds reading and display controls. Below that width, feed actions and display controls each get their own row. Below 480 pixels, enabling Connections gives the four feed actions a two-column layout. Topic and applied filter buttons scroll horizontally within the reader when space runs out.
 
 The worker commits the FTS5 index, positions, source filters, manifest and compressed export in one transaction. The last two versions share unchanged articles and FTS rows. The previous version remains available for in-flight requests. The app mounts the volume read-only. The first 24 cards and JSON-LD are rendered on request. The reader uses `/rss/search.json` for subsequent pages and keeps saved articles, read state and named views in `cs-resources-rss`. Topic chips apply immediately and the filter panel applies its draft in one step. The Views panel opens recommended combinations and lets users save or delete local views. Infinite scroll is off by default and persisted in the same store when enabled. An intersection observer advances the existing cursor when the Load more button approaches the viewport. Without observer support, the button still loads the next batch. The web app serves the worker’s precompressed publication at `/rss/posts.json` with gzip and ETag support. Static catalog pages refresh the sidebar count from `/rss/meta.json` with a 60-second browser cache.
 
@@ -230,7 +297,11 @@ Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun 
 
 ### Operations
 
-Use `docker compose logs worker` to check discovery, failures, unchanged responses and publication times. A heartbeat older than 15 minutes fails the worker health check. A healthy worker can have an old publication date when no posts changed. For a consistent volume backup, stop only the worker, snapshot the entire volume including SQLite side files, then restart the worker. Restore with both services stopped. Keep the volume across deployments. Removing the volume loses feed history. The worker will start fetching again from the known addresses.
+Use `docker compose logs worker` to check discovery, failures, unchanged responses and publication times. A heartbeat older than 15 minutes fails the worker health check. A healthy worker can have an old publication date when no posts changed. For a consistent volume backup, stop only the worker, snapshot the entire volume including SQLite side files, then restart the worker. Restore with all three services stopped. Keep the volume across deployments. Removing the volume loses feed history. The worker will start fetching again from the known addresses.
+
+### Updating RSS Connections integrations
+
+Use the repository skill `$update-rss-integrations` in `.agents/skills/update-rss-integrations/` for provider compatibility reviews. For example, ask “Use $update-rss-integrations to compare all RSS destinations with their current official documentation, implement supported changes and test locally.” Name a provider to narrow the review or request an audit only to get findings without edits. Keep the [RSS Connections guide](rss-connections.md) aligned with verified behavior.
 
 ## Resource listing order
 

@@ -29,7 +29,7 @@ export default async function Page() {
       : undefined
   const schema = {
     ...schemaPage('/rss', '/rss', title, description, [
-      { name: 'All resources', path: '/' },
+      { name: 'Home', path: '/' },
       { name: 'RSS Feed', path: '/rss' }
     ]),
     '@type': 'CollectionPage',
@@ -51,6 +51,9 @@ export default async function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
       <Reader
+        connections={
+          process.env.WEBHOOK_SERVICE ? (process.env.CSBUDDY_DEMO === '1' ? 'demo' : 'enabled') : ''
+        }
         initial={initial}
         seed={seed}
         sourceCount={sourceCount}

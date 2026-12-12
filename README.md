@@ -1,10 +1,12 @@
 # CSBuddy
 
-[Browse the archive](https://csbuddy.dev/) · [About CSBuddy](https://csbuddy.dev/about) · [API reference](https://csbuddy.dev/api-reference) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) · [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml)
+[Home](https://csbuddy.dev/) · [Browse the archive](https://csbuddy.dev/resources) · [About CSBuddy](https://csbuddy.dev/about) · [API reference](https://csbuddy.dev/api-reference) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) · [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml)
 
 CSBuddy is a community-maintained archive of computer science courses, coding exercises, labs, interview practice, projects and [written articles and research](https://csbuddy.dev/resources/articles-research). Each resource has a page with a summary, pricing, topics and related resources.
 
-Public catalog, RSS and project data are also available as JSON. [Explore the API in Scalar](https://csbuddy.dev/api-reference) or [download the OpenAPI document](https://csbuddy.dev/openapi.json).
+On the RSS page, [Connections WebMCP tools](docs/agent-access.md#browser-tools-for-rss-connections) can preview recipes, prepare drafts and diagnose delivery failures with your permission.
+
+Public catalog, RSS and project data are also available as JSON. The API reference includes [account-free webhook management and private feeds](docs/rss-connections.md#management-api). [Explore the API in Scalar](https://csbuddy.dev/api-reference) or [download the OpenAPI document](https://csbuddy.dev/openapi.json).
 
 ## Find a resource
 
@@ -13,8 +15,9 @@ Public catalog, RSS and project data are also available as JSON. [Explore the AP
 - **Search within a collection.** Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a site URL. Choose **Search all resources** to carry a query beyond the current category, topic or saved list.
 - **Choose how to browse.** Numbered pages keep up to 24 resources in editorial order. Choose **Popularity** for the latest available ranking. Filtered and ranked lists can group consecutive results into 24 slots per page. Turn on **Infinite scroll** beside the sorting controls for a continuous list. Resources and RSS group consecutive cards from the same source by default. Stacks show the total number of items. In groups of two to five, dots show which card is visible. The active dot fills until the next card appears and pauses with the preview. Select a stack to see its cards, or turn off **Stack by source** in either toolbar. The browser remembers your choices.
 - **Explore resources.** Filter by price, switch between grid and list views, or open a card to read the summary and explore similar resources. Choose **Load more similar resources** for up to six more suggestions. Expand **Source preview** when available to read the publisher’s own wording without leaving the page. **Visit website** opens the original site in a new tab.
-- **Ask your AI agent.** Open the robot button in the header. Copy the archive URL or [copy a ready-to-use prompt](docs/agent-access.md#share-the-archive) and paste it into your agent.
+- **Ask your AI agent.** [Preview four agent tasks](https://csbuddy.dev/#ai-agents) and copy a browser prompt, or open the robot button in the header. Copy the archive URL or [copy a ready-to-use prompt](docs/agent-access.md#share-the-archive) and paste it into your agent.
 - **[Follow the RSS feed](https://csbuddy.dev/rss).** Search article titles, summaries, topics and publishers. Combine topic, source and date filters, then use **Views** to open a recommended view like Hacker News today or Security this week, or save your current selection. Enable **Infinite scroll** to fetch the next batch as you reach the end, or use **Load more**. Long feeds render the rows around your scroll position in grid, list and compact views. The worker checks for RSS and Atom feeds across all resource categories. The reader shows up to 20 dated posts per feed from the last 30 days. Read status, saved posts and saved views stay in this browser.
+- **Try [RSS Connections](docs/rss-connections.md).** Run `bun run dev:connections` after setting up the catalog. Open [the local RSS reader](http://127.0.0.1:3010/rss) and choose **Connections** to start from a recipe, create a personal RSS, Atom or JSON Feed subscription, or send matching articles to a webhook without an account. Share a [recipe](docs/rss-connections.md#share-a-recipe) or transfer private keys through **Import**. Use **Import → Recover with webhook** to replace a lost key or follow the unsubscribe link on a delivery to stop it.
 - **Save a resource.** Bookmarks and view preferences stay in the current browser. Turn on **Saved** in **All resources** to filter your bookmarks by search or price. Open **Import & export** there to download links and saved RSS articles as Markdown or JSON, or preview and merge a JSON backup. Undo a removal from the notification.
 - **Return to a search.** Pin up to three topics or searches, then press Ctrl+K or ⌘K with the search field empty to resume or forget them. The browser does not automatically record search history in the pin list.
 - **Focus on one publisher.** Choose its name in an article card, then open **Views** to save the filter. Undo a bulk read action without resetting previously read posts. **Stop after this batch** pauses automatic loading for the current visit.
@@ -35,14 +38,15 @@ For example, [SQL & Database Practice](data/resources/interactive/topics/sql-pra
 | --- | --- |
 | [`web/`](web) | Next.js pages, API routes, frontend components, public assets and the catalog compiler |
 | [`worker/`](worker) | RSS and metadata jobs, runtime schema migrations and worker tests |
-| [`shared/`](shared) | Catalog model, search primitives and read-only runtime access used by both services |
+| [`webhooks/`](webhooks) | RSS Connections, personal feeds and webhook delivery |
+| [`shared/`](shared) | Catalog model, search primitives, connection settings and read-only runtime access |
 | [`data/`](data) | Editorial resources, pricing and JSON schemas |
 | [`scripts/`](scripts) | Repository checks, imports, benchmarks and the Compose smoke test |
 | [`docs/`](docs) | Architecture, maintenance and agent access guides |
 
 ## Run locally
 
-Use Bun 1.4.5 or later, matching [CI](.github/workflows/ci.yml). Install dependencies and run both services from the repository root.
+Use Bun 1.4.5 or later, matching [CI](.github/workflows/ci.yml). Install dependencies and start the development app from the repository root.
 
 ```sh
 bun install --frozen-lockfile
@@ -52,19 +56,33 @@ bun run dev
 
 Open [localhost:3000](http://localhost:3000). Stop the development server before running `bun run build` and `bun run start` for a production preview.
 
-To run the production container on your machine:
+Start all three production services with [compose.yaml](compose.yaml). RSS Connections is enabled by default.
 
 ```sh
+docker compose up -d --build
+docker compose ps
+```
+
+Route your reverse proxy to `app:3000`. Compose keeps all ports internal. For a local Docker preview without a proxy, use the following commands instead.
+
+```sh
+export NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3000
+docker compose up -d --build worker webhooks
 docker compose run --build --rm -p 127.0.0.1:3000:3000 app
 ```
+
+Open [the local reader](http://127.0.0.1:3000/rss). After stopping the preview, run `docker compose down` to stop the background services and preserve both volumes. Unset `NEXT_PUBLIC_SITE_URL` before building for a different origin.
 
 See the [Coolify deployment steps](docs/maintenance.md#deployment) to publish on `csbuddy.dev`.
 
 ## Project guides
 
+Browse the [documentation homepage](https://csbuddy.dev/docs) or open `/docs` on a local build. Each Markdown file under `docs/` becomes a static page on the next build.
+
 | Guide | What it covers |
 | --- | --- |
 | [Contributing](CONTRIBUTING.md) | Add or correct a resource, topic or category on GitHub |
+| [RSS Connections](docs/rss-connections.md) | Webhook setup, filters, payloads, delivery history, access recovery and expiry |
 | [Architecture](docs/architecture.md) | System boundaries, build and runtime data flows, public interfaces and deployment |
 | [Maintenance](docs/maintenance.md) | Next.js routes, SEO, previews, popularity rankings, checks and deployment |
 | [Performance tests](docs/performance.md) | Reproduce navigation, API and agent measurements on a local production build |

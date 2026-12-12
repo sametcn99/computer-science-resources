@@ -17,6 +17,7 @@ if (buildWorkers !== undefined && (!Number.isSafeInteger(buildWorkers) || buildW
 }
 
 export default {
+  devIndicators: Bun.env.CSBUDDY_DEMO === '1' ? false : undefined,
   env: { CSBUDDY_LOGO_PATH: logo, CSBUDDY_BRANDS_PATH: brands },
   output: Bun.env.CSBUDDY_STANDALONE === '1' ? 'standalone' : undefined,
   turbopack: { root: resolve(__dirname, '..') },
@@ -175,8 +176,7 @@ export default {
         destination: '/resource/' + toSlug,
         permanent: true
       })),
-      { source: '/saved', destination: '/?saved=1', permanent: true },
-      { source: '/resources', destination: '/', permanent: true },
+      { source: '/saved', destination: '/resources?saved=1', permanent: true },
       { source: '/index.html', destination: '/', permanent: true },
       {
         source: '/.well-known/agent-skills/search-cs-resources/SKILL.md',

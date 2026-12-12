@@ -30,7 +30,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   if (!entry?.collection.rows.length) return new Response('Not found', { status: 404 })
   const { collection: c, page } = entry
   const root = entry.canonical.replace(/\/page\/\d+$/, '')
-  const base = root === '/resources' ? '/' : root
+  const base = root === '/' ? '/resources' : root
   const parts = [
     frontMatter(),
     '# ' + plain(c.title),

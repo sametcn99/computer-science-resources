@@ -1,4 +1,5 @@
 'use client'
+import { Wordmark } from './wordmark'
 import { focusAfterRemoval } from './archive-position'
 import { UndoNotice, notify } from './notice'
 
@@ -15,6 +16,7 @@ import {
   FolderCode,
   Gamepad2,
   GraduationCap,
+  House,
   LibraryBig,
   Menu,
   Network,
@@ -122,6 +124,13 @@ function Sidebar({
     <nav aria-label="Resource library">
       <h2>Library</h2>
       <SiteLink href="/" aria-current={c.base === '/' ? 'page' : undefined} beforeNavigate={close}>
+        <House /> Home
+      </SiteLink>
+      <SiteLink
+        href="/resources"
+        aria-current={c.base === '/resources' ? 'page' : undefined}
+        beforeNavigate={close}
+      >
         <LibraryBig />
         All resources<span>{total}</span>
       </SiteLink>
@@ -295,7 +304,7 @@ export function Card({
         onClick={(event) => {
           if (
             marked &&
-            location.pathname === '/' &&
+            location.pathname === '/resources' &&
             new URLSearchParams(location.search).get('saved') === '1'
           )
             focusAfterRemoval(event.currentTarget)
@@ -418,13 +427,13 @@ export function Shell({
             </Dialog.Portal>
           </Dialog.Root>
           <SiteLink
-            className="logo w-(--side) pl-[30px] gap-[11px] flex-none text-[19px] tracking-[-0.75px] font-[680] max-1200:pl-[22px]
-              max-950:w-auto max-950:p-0 max-950:mr-[10px] max-700:text-[17px] max-700:m-0
-              max-700:gap-[8px] max-700:[&_img]:size-[25px]"
+            className="logo w-(--side) pl-[30px] gap-[8px] flex-none text-[23px] max-1200:pl-[22px]
+              max-950:w-auto max-950:p-0 max-950:mr-[10px] max-700:text-[19px] max-700:m-0
+              max-700:gap-[8px] max-700:[&_img]:size-[27px]"
             href="/"
           >
-            <img alt="" width="30" height="30" src={siteLogoPath} />
-            {siteName}
+            <img alt="" width="32" height="32" src={siteLogoPath} />
+            <Wordmark />
           </SiteLink>
 
           <div className="header-search flex items-center flex-1 min-w-0 gap-[8px] max-700:order-4 max-700:flex-[1_0_100%]">

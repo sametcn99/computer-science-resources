@@ -10,10 +10,13 @@ import {
   List,
   Mail,
   MailOpen,
+  Pause,
+  Play,
   Rss,
   Search,
   X
 } from 'lucide-react'
+import { Connections } from './connections'
 import { Shell } from '../library'
 import { AgentCard } from '../agent-card'
 import { BrowsingSwitches } from '../browsing-switches'
@@ -63,6 +66,7 @@ function orderPosts(posts: Post[], oldest: boolean) {
 }
 
 export default function Reader({
+  connections,
   initial,
   seed,
   sourceCount,
@@ -73,6 +77,7 @@ export default function Reader({
   total,
   rssCount
 }: {
+  connections?: string
   initial: Post[]
   seed?: { extra: Post[]; next: number | null }
   sourceCount: number
@@ -326,18 +331,17 @@ export default function Reader({
             ' · Waiting for the first feed update'
           )}
         </p>
-        <div className="toolbar @container flex flex-wrap items-center gap-x-4 gap-y-2.5 mt-[18px] mb-4">
+        <div className="toolbar @container grid grid-cols-1 gap-2.5 mt-[18px] mb-4">
           <div
-            className="flex flex-auto flex-wrap items-center gap-x-3 gap-y-2 [&_.rss-agent-control]:ms-auto
-            @max-[600px]:[&_.rss-options]:order-last @max-[600px]:[&_.rss-options]:w-full
-            @max-[360px]:[&_.rss-control]:px-1.5"
+            className="grid grid-cols-[1fr_auto] items-center gap-2 @min-[640px]:grid-cols-[auto_1fr_auto] @min-[760px]:gap-3
+              [&_.rss-agent-control]:col-start-2 [&_.rss-agent-control]:row-start-1 @min-[640px]:[&_.rss-agent-control]:col-start-3"
           >
             <div
               className="filters flex items-center gap-0.5 [&>*:hover]:bg-(--slate-3) [&>*:hover]:text-(--slate-12)
               [&>*]:h-[34px] [&>*]:px-2.5 [&>*]:rounded-[7px] [&>*]:text-[13px] [&>*]:font-[520] [&>*]:text-(--soft)
               [&>[aria-pressed=true]]:bg-(--slate-4) [&>[aria-pressed=true]]:text-(--slate-12)
               [&>[aria-pressed=true]]:[box-shadow:inset_0_0_0_1px_var(--slate-6)]
-              max-440:gap-0 max-440:[&>*]:text-xs max-440:[&>*]:px-2"
+              @max-[760px]:gap-0 @max-[760px]:[&>*]:text-xs @max-[760px]:[&>*]:px-2"
             >
               {tabs.map((label) => (
                 <button
@@ -350,20 +354,34 @@ export default function Reader({
                 </button>
               ))}
             </div>
-            <FeedControls
-              {...controls}
-              topics={[
-                ...new Set([
-                  ...topics,
-                  ...(feed.facets?.topics.map(({ name }) => name) ?? []),
-                  ...saved.map((post) => post.source.topic),
-                  ...selectedTopics
-                ])
-              ]}
-            />
+            <div
+              className={`rss-options grid gap-1.5 col-span-full @min-[480px]:grid-flow-col @min-[480px]:auto-cols-fr
+                @min-[640px]:col-span-1 @min-[640px]:flex @max-[760px]:[&>button]:px-1.5 @max-[760px]:[&>button]:text-xs
+                ${connections ? '@max-[480px]:grid-cols-2' : '@max-[480px]:grid-cols-[1fr_auto_auto]'}`}
+            >
+              <FeedControls
+                {...controls}
+                topics={[
+                  ...new Set([
+                    ...topics,
+                    ...(feed.facets?.topics.map(({ name }) => name) ?? []),
+                    ...saved.map((post) => post.source.topic),
+                    ...selectedTopics
+                  ])
+                ]}
+              />
+              {connections && (
+                <Connections
+                  demo={connections === 'demo'}
+                  {...controls}
+                  topics={feed.facets?.topics.map((t) => t.name) ?? topics}
+                  posts={visiblePosts}
+                />
+              )}
+            </div>
             <AgentCard area="rss" />
           </div>
-          <div className="flex flex-auto flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col gap-2 @min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:justify-between @max-[640px]:[&_.scroll-mode]:flex-1">
             <BrowsingSwitches
               infinite={infinite}
               setInfinite={(value) => {
@@ -374,17 +392,17 @@ export default function Reader({
               {infinite && (
                 <button
                   type="button"
-                  className="text-xs text-(--accent) min-h-9"
+                  className="text-xs text-(--accent) min-h-9 min-w-8"
                   aria-label={paused ? 'Resume scrolling' : 'Stop after this batch'}
                   title={paused ? 'Resume scrolling' : 'Stop after this batch'}
                   aria-pressed={paused}
                   onClick={() => setPaused(!paused)}
                 >
-                  <span className="@min-[640px]:@max-[800px]:hidden">
+                  <span className="@max-[800px]:hidden">
                     {paused ? 'Resume scrolling' : 'Stop after this batch'}
                   </span>
-                  <span className="hidden @min-[640px]:@max-[800px]:inline">
-                    {paused ? 'Resume' : 'Stop'}
+                  <span className="hidden @max-[800px]:inline-flex">
+                    {paused ? <Play size={16} /> : <Pause size={16} />}
                   </span>
                 </button>
               )}
@@ -416,11 +434,7 @@ export default function Reader({
                 Mark all as read{' '}
                 <span
                   aria-hidden="true"
-                  className={
-                    infinite
-                      ? 'text-xs max-440:hidden @min-[640px]:@max-[690px]:hidden'
-                      : 'text-xs max-440:hidden'
-                  }
+                  className="text-xs @max-[340px]:hidden @min-[640px]:@max-[700px]:hidden"
                 >
                   ({matches})
                 </span>
@@ -430,7 +444,7 @@ export default function Reader({
                 text-[13px] font-medium p-[3px] gap-[2px] [&_button:hover]:[background:var(--slate-3)]
                 [&_button:hover]:text-(--slate-12) [&_button]:h-[28px] [&_button]:w-[32px] [&_button]:rounded-[5px]
                 [&_button[data-state=on]]:[background:var(--slate-5)] [&_button[data-state=on]]:text-(--slate-12)
-                max-440:[&_button]:w-[27px] max-440:gap-0 max-440:p-[2px]"
+                @max-[340px]:[&_button]:w-[27px] @max-[340px]:gap-0 @max-[340px]:p-[2px]"
                 type="single"
                 aria-label="Display"
                 value={view}

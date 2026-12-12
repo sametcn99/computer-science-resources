@@ -1,5 +1,6 @@
+import { Wordmark, brandText } from '../wordmark'
 import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, Terminal } from 'lucide-react'
-import { agentGuides } from '../agent-guidance'
+import { agentGuides, connectionGuide, connectionPrompts } from '../agent-guidance'
 import Image from 'next/image'
 import { EditorialPage, action, heading, overline } from '../editorial/frame'
 import { metadataFor } from '../seo'
@@ -32,9 +33,9 @@ const links = 'flex flex-wrap gap-x-5 gap-y-2 text-(--violet-11) [&_a:hover]:und
 const paths = [
   [
     'Browser agent',
-    'Open the archive or RSS reader in a WebMCP-capable browser. In the browser’s agent panel, paste a prompt below and let the agent call the registered tools. All eight tools read public data. Bookmarks and read history stay in your browser.',
+    'Open the archive or RSS reader in a WebMCP-capable browser. In the browser’s agent panel, paste a prompt below and let the agent call the registered tools. The eight site-wide tools read public data. The RSS page also offers browser-only Connections tools when enabled. Bookmarks and read history stay in your browser.',
     'Open the archive',
-    '/'
+    '/resources'
   ],
   [
     'Remote MCP client',
@@ -72,8 +73,8 @@ export default function Agents() {
               </em>
             </h1>
             <p className="mt-6! max-w-[43ch] text-[clamp(16px,1.5vw,20px)] leading-relaxed text-[#d7cfdf]">
-              Give your agent a topic, a budget and a goal. Turn CSBuddy’s catalog and RSS feed into
-              a reading brief or a hands-on study plan.
+              Give your agent a topic, a budget and a goal. Turn <Wordmark />
+              ’s catalog and RSS feed into a reading brief or a hands-on study plan.
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
               <a href="#connect" className={action + ' bg-[#d2b5ff] text-[#20152d]!'}>
@@ -182,6 +183,40 @@ export default function Agents() {
             milliseconds for since.
           </p>
         </section>
+        <section id="connections">
+          <h2 className={heading}>RSS Connections · Browser only</h2>
+          <p className="my-4! max-w-[75ch] text-(--soft)">
+            Open <a href="/rss">RSS Feed</a> on an instance with Connections enabled. These tools
+            run in a WebMCP browser. Review drafts in the drawer. Approve private reads and actions
+            individually. Never paste management keys, destination URLs or verification codes into
+            prompts.
+          </p>
+          <dl className={panel}>
+            {Object.entries(connectionGuide).map(([name, [description, example]]) => (
+              <div
+                key={name}
+                className="grid min-w-0 gap-2 py-3 border-0 border-b border-solid border-[#34303a] sm:grid-cols-[minmax(0,1fr)_1.6fr]"
+              >
+                <dt className="font-mono wrap-anywhere text-(--violet-11)">{name}</dt>
+                <dd className="m-0">
+                  {description}
+                  <code className="mt-2 block wrap-anywhere text-xs text-(--soft)">
+                    {JSON.stringify(example)}
+                  </code>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {connectionPrompts.map(({ label, text }) => (
+              <article key={label} className={panel}>
+                <h3>{label}</h3>
+                <p className="my-4!">{brandText(text)}</p>
+                <CopyButton value={text} label="Copy Connections prompt" />
+              </article>
+            ))}
+          </div>
+        </section>
         <section id="prompts">
           <h2 className={heading}>Prompts and working plans</h2>
           <p className="my-4! max-w-[75ch] text-(--soft)">
@@ -194,7 +229,7 @@ export default function Agents() {
                 <article key={label} className={panel + ' flex flex-col items-start'}>
                   <h3>{label}</h3>
                   <p className="my-4! grow border-0 border-l-2 border-solid border-(--violet-8) pl-4!">
-                    {text}
+                    {brandText(text)}
                   </p>
                   <p className="my-4! max-w-[75ch] text-(--soft)">
                     {

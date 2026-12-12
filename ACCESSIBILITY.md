@@ -7,6 +7,8 @@ We aim for [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) across the archive
 | Task | Controls |
 | --- | --- |
 | Skip navigation | Press `Tab` at the start of the page and activate **Skip to resources**. |
+| Control the home illustration | Use the button above the computer to pause, resume or replay the sequence. Reduced motion displays the final laptop without playback controls. |
+| Explore Home | Use Tab and Enter or Space to select a topic, sample feed view, delivery recipe or AI agent task. Expand **Full prompt** to review the text before copying. The selected button stays focused and the preview announces its contents. Reduced motion skips the entrance and delivery animations. |
 | Browse topics | Press Enter or Space on a category’s disclosure to expand or collapse its topics. Reduced motion makes this transition instant. On mobile, choose **Open navigation** and press `Escape` to close the drawer. |
 | Search a collection | Press `Ctrl+K` or `⌘K` to focus search. Type a query and press `Enter` or `↓` to focus the first match. **Search all resources** expands a scoped search. |
 | Search from a detail page | Use `↑` and `↓` to select a suggestion, then `Enter` to open it. Press `Enter` without a selection for all results. `Escape` dismisses suggestions. |

@@ -42,7 +42,9 @@ try {
   expect(await stacks.getAttribute('aria-checked')).toBe('true')
   // Opening the sidebar at 951px reduces the space available to the toolbar.
   // Keep the reading switches together and the bulk action aligned with the view picker.
-  for (const width of [768, 820, 950, 951, 1024, 1100, 1180, 1280, 1366, 1440, 1680]) {
+  for (const width of [
+    320, 390, 511, 512, 671, 672, 768, 820, 950, 951, 1024, 1100, 1180, 1280, 1366, 1440, 1680, 1920
+  ]) {
     await page.setViewportSize({ width, height: 850 })
     const toolbar = page.locator('.rss .toolbar')
     const bounds = await toolbar.evaluate((bar) => {
@@ -50,18 +52,34 @@ try {
       const center = (box: DOMRect) => box.y + box.height / 2
       const mark = rect('.rss-mark')
       const views = rect('.views')
-      const switches = Array.from(bar.querySelectorAll('.scroll-mode'))
+      const switches = Array.from(bar.querySelectorAll('.scroll-mode'), (el) =>
+        el.getBoundingClientRect()
+      )
+      const tabs = rect('.filters')
+      const options = rect('.rss-options')
+      const assistant = rect('.rss-agent-control')
+      const wide = bar.clientWidth >= 640
+      const sameRow = (a: DOMRect, b: DOMRect) => Math.abs(center(a) - center(b)) < 2
       return {
-        aligned: [views, ...switches.map((item) => item.getBoundingClientRect())].every(
-          (box) => Math.abs(center(box) - center(mark)) < 2
-        ),
+        actions:
+          sameRow(tabs, assistant) && (wide ? sameRow(tabs, options) : options.top > tabs.bottom),
+        aligned: sameRow(mark, views) && sameRow(switches[0], switches[1]),
         separated:
-          switches.at(-1)!.getBoundingClientRect().right < mark.left && mark.right < views.left,
+          options.bottom < switches[0].top &&
+          mark.right < views.left &&
+          (wide
+            ? sameRow(switches[0], mark) && switches[1].right < mark.left
+            : switches[0].bottom < mark.top),
         end: Math.abs(views.right - bar.getBoundingClientRect().right) < 2,
-        fits: bar.scrollWidth <= bar.clientWidth
+        fits:
+          bar.scrollWidth <= bar.clientWidth &&
+          Array.from(bar.querySelectorAll('.rss-options button')).every(
+            (button) => button.clientHeight <= 36 && button.scrollWidth <= button.clientWidth + 1
+          )
       }
     })
     expect(bounds, 'RSS toolbar at ' + width + 'px').toEqual({
+      actions: true,
       aligned: true,
       separated: true,
       end: true,

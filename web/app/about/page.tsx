@@ -1,3 +1,4 @@
+import { Wordmark, brandText } from '../wordmark'
 import { counts } from './counts'
 import { Coverage } from './coverage'
 import Image from 'next/image'
@@ -23,7 +24,9 @@ export default function About() {
     <EditorialPage path="/about" title={title} description={description}>
       <header className="overflow-hidden rounded-[22px] border border-solid border-[#534531] bg-[#1a1714] text-[#f2e3c7]">
         <div className="mx-[clamp(22px,4vw,64px)] flex flex-wrap items-center justify-between gap-2 border-0 border-b border-solid border-[#574838] py-4">
-          <p className={overline}>About CSBuddy</p>
+          <p className={overline}>
+            About <Wordmark />
+          </p>
           <a href="#catalog" className="gap-2 font-mono text-xs hover:underline">
             Subject index <ArrowDown />
           </a>
@@ -36,8 +39,8 @@ export default function About() {
               <em className="text-[#dfb477]">index.</em>
             </h1>
             <p className="mt-6! max-w-[42ch] text-[clamp(16px,1.55vw,21px)] leading-relaxed text-[#e0d0b6]">
-              CSBuddy is an open-source collection for people learning computer science. Follow a
-              question from its first explanation to an exercise you can try yourself.
+              <Wordmark /> is an open-source collection for people learning computer science. Follow
+              a question from its first explanation to an exercise you can try yourself.
             </p>
           </div>
           <Image
@@ -77,7 +80,7 @@ export default function About() {
             requirements before choosing a lesson.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <a href="/" className={action + ' bg-[#ecdfc9] text-[#32291c]!'}>
+            <a href="/resources" className={action + ' bg-[#ecdfc9] text-[#32291c]!'}>
               Browse resources <ArrowUpRight />
             </a>
             <a href={repo + '/tree/main/data/resources'} className="gap-2 hover:underline">
@@ -146,7 +149,7 @@ export default function About() {
               className="group grid! items-start! gap-3 border-0 border-t-2 border-solid border-[#806d50] pt-4"
             >
               <strong className="flex items-center justify-between gap-3 text-xl">
-                {label}
+                <span>{brandText(label)}</span>
                 <ArrowUpRight className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-1" />
               </strong>
               <span className="max-w-[40ch] text-(--soft)">{body}</span>

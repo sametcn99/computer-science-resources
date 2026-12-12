@@ -393,7 +393,7 @@ function TopicChips({
     return (
       <button
         type="button"
-        className={`rss-chip rss-topic-chip max-700:[.rss-filter-strip>&[aria-pressed=false]]:hidden ${rssChipClasses}`}
+        className={`rss-chip rss-topic-chip ${rssChipClasses}`}
         key={topic}
         disabled={!active && selected.length >= maxTopics}
         aria-pressed={active}
@@ -414,7 +414,7 @@ function TopicChips({
 export function FeedControls(props: Props) {
   const { filters, apply } = props
   return (
-    <div className="rss-options flex flex-wrap items-center gap-[6px] min-w-0">
+    <>
       <FilterPanel {...props} />
       <ViewsPanel filters={filters} sources={props.sources} apply={apply} />
       <button
@@ -426,7 +426,7 @@ export function FeedControls(props: Props) {
         <ArrowDownUp aria-hidden="true" />
         {filters.oldest ? 'Oldest first' : 'Newest first'}
       </button>
-    </div>
+    </>
   )
 }
 
@@ -443,34 +443,36 @@ export function ActiveFilters({ filters, topics, sources, apply }: Props) {
   const hasFilters = filters.topics.length > 0 || chips.length > 0
   return (
     <fieldset
-      className={`rss-chips rss-filter-strip min-inline-0 m-[0_0_16px] p-0 [border:0] max-700:[&:not(:has(.rss-clear))]:hidden ${rssChipsClasses}`}
+      className="rss-chips rss-filter-strip @container min-inline-0 m-[0_0_16px] p-0 [border:0]"
       aria-label="Feed filters"
     >
-      <TopicChips
-        topics={visibleTopics}
-        selected={filters.topics}
-        onChange={(topic) => apply({ topics: toggle(filters.topics, topic) })}
-      />
-      {chips.map(({ id, label, remove }) => (
-        <button
-          type="button"
-          className={`rss-chip rss-applied border-(--mint-8) [background:var(--mint-3)] text-(--mint-12) ${rssChipClasses}`}
-          key={id}
-          aria-label={'Remove filter ' + label}
-          onClick={remove}
-        >
-          {label} <X aria-hidden="true" />
-        </button>
-      ))}
-      {hasFilters && (
-        <button
-          type="button"
-          className="rss-clear text-(--accent) p-[4px_8px] text-[13px]"
-          onClick={() => apply({ topics: [], sources: [], days: '' })}
-        >
-          Clear filters
-        </button>
-      )}
+      <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain @max-[800px]:[&>button]:text-xs @max-[800px]:[&>button]:px-1.5 [scrollbar-width:thin] [&>button]:shrink-0 [&>button:focus-visible]:outline-offset-[-3px]">
+        <TopicChips
+          topics={visibleTopics}
+          selected={filters.topics}
+          onChange={(topic) => apply({ topics: toggle(filters.topics, topic) })}
+        />
+        {chips.map(({ id, label, remove }) => (
+          <button
+            type="button"
+            className={`rss-chip rss-applied border-(--mint-8) [background:var(--mint-3)] text-(--mint-12) ${rssChipClasses}`}
+            key={id}
+            aria-label={'Remove filter ' + label}
+            onClick={remove}
+          >
+            {label} <X aria-hidden="true" />
+          </button>
+        ))}
+        {hasFilters && (
+          <button
+            type="button"
+            className="rss-clear text-(--accent) p-[4px_8px] text-[13px]"
+            onClick={() => apply({ topics: [], sources: [], days: '' })}
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
     </fieldset>
   )
 }

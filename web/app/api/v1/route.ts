@@ -13,6 +13,8 @@ export function GET() {
       resources: origin + '/api/v1/resources',
       facets: origin + '/api/v1/rss/facets',
       batch: origin + '/api/v1/resources/batch',
+      connections: origin + '/api/v1/rss/connections',
+      connectionsGuide: origin + '/docs/rss-connections',
       rss: origin + '/api/v1/rss/posts',
       stats: origin + '/api/v1/stats',
       sponsors: origin + '/api/v1/sponsors',

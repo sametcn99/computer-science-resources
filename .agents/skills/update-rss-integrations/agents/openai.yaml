@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Update CSBuddy RSS Integrations'
+  short_description: 'Verify and update RSS webhooks against official API docs'
+  default_prompt: 'Use $update-rss-integrations to check every CSBuddy RSS destination against current official documentation, implement supported changes, and verify them locally.'

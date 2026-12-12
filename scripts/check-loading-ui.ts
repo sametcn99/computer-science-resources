@@ -46,7 +46,7 @@ try {
     await savePreview(name)
   }
 
-  await page.goto('/')
+  await page.goto('/resources')
   const category = '/resources/interactive'
   const releaseCategory = await hold(page, category)
   await page.locator('aside a[href="' + category + '"]').click()
@@ -95,7 +95,7 @@ try {
   await results.waitFor({ state: 'detached' })
   await page.locator('.rss .card[data-post-url]').first().waitFor()
 
-  await page.goto('/')
+  await page.goto('/resources')
   await page.getByRole('radio', { name: 'List view' }).click()
   const releaseSearch = await hold(page, '/collection-search.json')
   await page.getByRole('searchbox').fill('python')
@@ -105,11 +105,11 @@ try {
   await results.waitFor({ state: 'detached' })
   await page.locator('main .results .card:visible').first().waitFor()
 
-  await page.goto('/')
+  await page.goto('/resources')
   await page.locator('main .results .card:visible .bookmark').first().click()
   const releaseSaved = await hold(page, '/collection-search.json')
   await page.getByRole('button', { name: 'Saved', exact: true }).click()
-  await page.waitForURL('**/?saved=1')
+  await page.waitForURL('**/resources?saved=1')
   await page.locator('.results .bookmark[aria-pressed=true]').waitFor()
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('cs-resources')!)
@@ -124,7 +124,7 @@ try {
   await page.locator('.results .bookmark[aria-pressed=true]').waitFor()
 
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/')
+  await page.goto('/resources')
   const releaseAbandoned = await hold(page, category)
   await page.locator('aside a[href="' + category + '"]').click()
   await screen('archive').waitFor()

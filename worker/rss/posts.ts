@@ -15,7 +15,14 @@ export function collectPosts(
   for (const [feed, items] of Object.entries(entries)) {
     const source = sources.get(feed)
     if (!source) continue
+    const wikibooks = source.url.startsWith('https://en.wikibooks.org/')
     for (const item of items) {
+      if (
+        wikibooks &&
+        /^User:/i.test(item.title) &&
+        /^User account .+ was (?:automatically )?created\b/i.test(item.summary)
+      )
+        continue
       // An aggregator can share a publisher's permalink before its own feed refreshes.
       const key = /[?#]/.test(item.url) ? item.url : item.url.replace(/\/$/, '')
       const previous = unique.get(key)

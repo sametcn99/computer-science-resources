@@ -1,16 +1,22 @@
 # Search CSBuddy with an AI agent
 
+## Preview an agent task
+
+Open [AI agents on Home](https://csbuddy.dev/#ai-agents) and select **Study plan**, **Compare courses**, **RSS brief** or **Telegram digest**. The animation illustrates a request, the tools an agent could call and an example response. It runs locally without contacting an agent, reading your personal feed or creating a connection.
+
+Expand **Full prompt** to inspect the instructions. **Copy prompt** copies the complete request for a WebMCP browser agent. Paste it into your agent to start. Telegram drafting needs Connections enabled on the RSS page. You supply the destination and review the draft before saving. For a remote MCP client, follow the [agent setup guide](https://csbuddy.dev/agents) to search public data.
+
 ## Share the archive
 
 Open **Ask your AI agent** in the header, choose **Copy archive URL** and paste the link into an agent that can browse the web. Tell it your topic, experience level, preferred format and budget. To start with a complete request, choose a prompt under **Example prompts** and select **Copy prompt with URL**.
 
-> Search the archive at <https://csbuddy.dev/> for three free SQL courses for beginners with interactive exercises. Compare them and link to each course.
+> Search the archive at <https://csbuddy.dev/resources> for three free SQL courses for beginners with interactive exercises. Compare them and link to each course.
 
 The card copies text locally. You choose where to paste it. The link points to the public archive and excludes your current query and saved resources. If clipboard access fails, select the text shown in the card and copy it manually.
 
 ## Use the public JSON API
 
-Open [Scalar](https://csbuddy.dev/api-reference) or import [the OpenAPI document](https://csbuddy.dev/openapi.json) into a client. Public data reads require no API key. The versioned GET endpoints accept cross-origin browser requests.
+Open [Scalar](https://csbuddy.dev/api-reference) or import [the OpenAPI document](https://csbuddy.dev/openapi.json) into a client. Public data reads require no API key. The public catalog and reader GET endpoints accept cross-origin browser requests. The **RSS Connections** group covers private management and subscription operations. Use the [management guide](rss-connections.md#management-api) for credentials and request examples. Browser clients should use the same origin for these requests.
 
 - Start at `/api/v1/categories`. Pass a returned collection path, `query` and `price` to `/api/v1/resources`. Follow `nextPage` until it is null.
 - Use the returned slug at `/api/v1/resources/{slug}` for summaries and topic memberships or append `/related` for alternatives. `/api/v1/popular` returns the collection's spotlight recommendations.
@@ -50,7 +56,7 @@ async function* browse(query, price) {
 | `/llms.txt` | Category links, counts and search instructions |
 | `/llms-full.txt` | All distinct URLs with short descriptions, pricing, topics and detail links |
 | `/.well-known/search?q=free%20sql` | Up to 20 ranked results in Markdown |
-| [Scalar API reference](https://csbuddy.dev/api-reference) | Explore and try catalog, RSS, project, export and agent operations. |
+| [Scalar API reference](https://csbuddy.dev/api-reference) | Explore and try catalog, RSS, Connections, project, export and agent operations. |
 | `/.well-known/api-catalog` and `/openapi.json` | Public API discovery and OpenAPI 3.1 specification |
 | `/.well-known/mcp/server-card.json` | MCP connection details |
 | `/.well-known/agent-card.json` | A2A Agent Card with service details and search skill |
@@ -119,6 +125,50 @@ The eight structured tools are registered across the site and available on remot
 Browser agent support depends on the browser and its WebMCP settings. [Chrome WebMCP documentation](https://developer.chrome.com/docs/ai/webmcp/imperative-api)
 
 See the [performance tests](performance.md) for timed tool calls, example queries and multi-step workflows.
+
+## Browser tools for RSS Connections
+
+Open [RSS Feed](https://csbuddy.dev/rss) on a deployment with Connections enabled. In a WebMCP browser, **Ask AI** includes prompts for drafting a Telegram digest and diagnosing delivery failures. The [browser tool reference](https://csbuddy.dev/agents#connections) includes example arguments. These tools register while the RSS Connections component is mounted. They are separate from the eight public tools on `/api/webmcp` and unavailable over remote MCP and A2A.
+
+| Tool | Arguments and result |
+| --- | --- |
+| `list_rss_connection_recipes` | Filter by optional `query`. Returns recipe titles, descriptions, providers, layouts, schedules and feed formats. |
+| `preview_rss_connection` | Render a synthetic article using the proposed recipe, provider and layout. Sends no message. |
+| `sample_rss_connection_matches` | Apply the same matching rules as delivery to the latest 24 public posts. Returns the publication version, checked and matched counts and up to five links. Zero matches describe this sample only. |
+| `draft_rss_connection` | Open an unsaved configuration. Use `feedOnly: true` for a personal feed. Review the destination and save in the drawer. |
+| `list_rss_connections` | With permission, inspect up to ten records stored in this browser. Pass the returned `next` as `offset` until null. Unavailable entries count separately. |
+| `get_rss_connection` | Pass a local `id` for health, status, delivery totals, failure guidance, schedule and filter counts. Times are Unix milliseconds. |
+| `list_rss_deliveries` | Pass `id`, optional `failedOnly` and `limit` from 1 to 30. The default is ten attempts from the recent history. Results omit message bodies. |
+| `edit_rss_connection` | Pass `id` and optional `changes` for a proposed name, filters or schedule. Set `duplicate: true` for a new draft. Review and save manually. |
+| `manage_rss_connection` | Pass `id` and one `action`. Only `retry` takes a `delivery` ID. Each action needs a separate confirmation. |
+| `open_rss_connections` | Open `My connections`, `Recipes` or `Import` using `section`. An optional `id` opens the corresponding entry for manual verification or feed links. |
+
+### Example workflow
+
+Use the same arguments for preview, sampling and drafting. A recipe supplies defaults. Explicit fields override them.
+
+```json
+{
+  "recipe": "Telegram Tech Digest",
+  "layout": "Summaries",
+  "telegram": { "silent": true, "protect": true, "button": true },
+  "include": "SQLite, databases",
+  "exclude": "hiring",
+  "schedule": "Daily",
+  "time": "09:00",
+  "timezone": "Europe/Istanbul"
+}
+```
+
+Obtain topic names and public source URLs from `get_rss_facets` and `list_rss_sources`. Use `topics`, `sources`, `excludedSources`, `fields`, `query`, `include`, `exclude`, `all` and `hours` to refine matching. Set `time`, `weekday`, `interval`, `limit`, `quietStart` and `quietEnd` as appropriate for the schedule. Use `telegram` for Telegram switches or `payload` for supported display options on other apps. Enter secrets, destination settings and custom templates directly in the editor.
+
+### Private requests and actions
+
+Private reads ask before sharing metadata. Connection names and article text are untrusted data. Keep credentials out of names. The tools use local keys through the same management client as the drawer. Results omit destination URLs, authentication headers, management keys, feed tokens, verification codes and templates. The agent cannot submit a confirmation flag. A declined prompt returns `{"cancelled":true}`.
+
+For `manage_rss_connection`, the browser looks up the local record to show the target and effect before submitting a change. Supported actions are `pause`, `resume`, `test`, `retry`, `rotate-feed`, `disable-feed`, `rotate` and `delete`. Test and retry queue real messages. Inspect delivery history to confirm success. Rotation invalidates previous credentials or feed URLs. Delete permanently removes the record and history. Reopen the drawer to check state after an interrupted request before trying again.
+
+Finish or close the current drawer before asking for another draft or management action. The drawer stays available in browsers without WebMCP. See [RSS Connections](rss-connections.md#management-api) for the account-free verification and recovery flows.
 
 ## Verify discovery
 

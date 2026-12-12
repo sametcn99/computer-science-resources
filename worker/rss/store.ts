@@ -50,6 +50,13 @@ export function openStore(root: string, rows: CatalogSource[], now = Date.now())
   const db = openRuntime(root)
   const store = Object.assign(db, { rows, single: singleHost(rows), expiresAt: Infinity })
   db.transaction(() => {
+    db.run(`CREATE TABLE IF NOT EXISTS rss_events(
+      sequence INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT UNIQUE, payload TEXT, discovered INTEGER)`)
+    db.run('CREATE INDEX IF NOT EXISTS event_age ON rss_events(discovered)')
+    db.run(
+      'INSERT OR IGNORE INTO rss_events(url,payload,discovered) SELECT url,payload,? FROM articles',
+      [now]
+    )
     const active = new Set(rows.map((row) => row.url))
     for (const { url } of db.query<{ url: string }, []>('SELECT url FROM sources').all())
       if (!active.has(url)) db.run('DELETE FROM sources WHERE url=?', [url])
@@ -83,6 +90,10 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
   const upper = new Date(now).toISOString()
   const { expiresAt, manifest } = db
     .transaction(() => {
+      db.run(
+        'DELETE FROM rss_events WHERE discovered < ? AND url NOT IN (SELECT url FROM articles)',
+        [now - retention]
+      )
       const links = Object.fromEntries(
         db
           .query<Source, []>('SELECT url,feed FROM sources')
@@ -151,6 +162,12 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
           db.run('DELETE FROM publications WHERE slot<?', [slot - 1])
           db.run('DELETE FROM positions WHERE slot<?', [slot - 1])
           buildFeed(db, posts, slot)
+          db.run(
+            `INSERT OR IGNORE INTO rss_events(url,payload,discovered)
+            SELECT a.url,a.payload,? FROM positions p JOIN articles a ON a.id=p.article
+            WHERE p.slot=? AND NOT EXISTS(SELECT 1 FROM rss_events e WHERE e.url=a.url)`,
+            [now, slot]
+          )
           const facets = db
             .query(`
           SELECT DISTINCT a.source,a.name FROM positions i JOIN articles a ON a.id=i.article

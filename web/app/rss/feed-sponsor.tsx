@@ -1,3 +1,4 @@
+import { Wordmark } from '../wordmark'
 import { ArrowUpRight, Megaphone, Sparkles } from 'lucide-react'
 import { SiteLink } from '../navigation'
 import { rssSponsorPath } from '../shared'
@@ -42,7 +43,11 @@ export function FeedSponsor({ view }: { view: 'grid' | 'list' | 'compact' }) {
             <Sparkles aria-hidden="true" /> Sponsored
           </span>
           <h2 id="feed-sponsor-title">Sponsor this spot</h2>
-          {view !== 'compact' && <p>Feature your project in the CSBuddy feed.</p>}
+          {view !== 'compact' && (
+            <p>
+              Feature your project in the <Wordmark /> feed.
+            </p>
+          )}
         </div>
         <span
           className="feed-sponsor-art absolute z-[-1] inset-[0_0_0_39%] pointer-events-none

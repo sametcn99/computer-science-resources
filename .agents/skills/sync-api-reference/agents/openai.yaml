@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Sync CSBuddy API Reference'
+  short_description: 'Audit routes, OpenAPI contracts and Scalar rendering'
+  default_prompt: 'Use $sync-api-reference to reconcile CSBuddy routes with OpenAPI and verify the rendered API reference.'

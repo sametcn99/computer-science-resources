@@ -148,17 +148,17 @@ async function run(page: Page) {
       .first()
     await step(name, goal, () => link.click())
   }
-  await step('initial.home', route('/'))
+  await step('initial.home', { path: '/', selector: 'main h1' })
   const category = '/resources/interactive'
   const topic = category + '/sql-practice'
   await nav('home.category', category)
   await nav('category.topic', topic)
-  await nav('topic.home', '/')
+  await nav('topic.resources', '/resources')
   const pageNumber = (n: number): Goal => ({
     selector: '.pagination [aria-current=page][aria-label="Page ' + n + '"]',
     path: '/resources/page/' + n
   })
-  await step('home.next', pageNumber(2), () => page.getByLabel('Next page').click())
+  await step('resources.next', pageNumber(2), () => page.getByLabel('Next page').click())
   const input = page.getByLabel('Go to page')
   await input.fill('100')
   await step('next.jump100', pageNumber(100), () => input.press('Enter'), 'keydown')
@@ -177,7 +177,7 @@ async function run(page: Page) {
   await step(
     'bookmark.saved',
     {
-      path: '/',
+      path: '/resources',
       param: ['saved', '1'],
       selector: 'main .results[aria-busy=false] .bookmark[aria-pressed=true]'
     },
@@ -194,10 +194,10 @@ async function run(page: Page) {
   await step('rss.compact', { selector: '.feed-results[data-view=compact] .results' }, () =>
     page.getByRole('radio', { name: 'Compact view' }).click()
   )
-  await nav('rss.home', '/')
+  await nav('rss.resources', '/resources')
   const search = page.getByRole('searchbox')
   await step(
-    'home.search',
+    'resources.search',
     { selector: archive, param: ['q', 'python'], data: 'q=python' },
     () => search.fill('python'),
     'input'

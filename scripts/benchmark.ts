@@ -145,7 +145,8 @@ try {
   expect(manifest.name, 'Start the production server and check SITE_URL').toBeTruthy()
   for (let run = 0; run < runs; run++) {
     console.error(`Benchmark ${run + 1}/${runs} (${profileName})`)
-    await scenario('home', '/', async (page) => {
+    await scenario('home', '/')
+    await scenario('resources', '/resources', async (page) => {
       const cold = await timed(() => search(page, 'leetcode', '/resource/leetcode.com'))
       const warm = await timed(() => search(page, 'coursera', '/resource/www.coursera.org'))
       await page.getByRole('searchbox').fill('')

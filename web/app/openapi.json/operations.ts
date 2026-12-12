@@ -39,6 +39,15 @@ export function operation(
     responses: { 200: content('Successful response', schema, options.media), ...options.errors }
   }
 }
+export const ifNoneMatch = parameter(
+  'If-None-Match',
+  { type: 'string' },
+  'Reuse the ETag from a previous response.',
+  undefined,
+  false,
+  'header'
+)
+export const unchanged = { 304: empty('ETag matches. No response body.') }
 export const bad = { 400: empty('Invalid parameter or combination of filters.') }
 export const missing = { 404: empty('No matching resource or collection.') }
 export const stale = { 409: empty('Snapshot expired. Restart without the cursor and version.') }
@@ -160,12 +169,15 @@ export function resourceOperations() {
         key === 'slug' ? 'path' : 'query'
       )
     )
+    const cached = item.name === 'list_resource_categories' || item.name === 'get_rss_facets'
+    if (cached) parameters.push(ifNoneMatch)
     paths[path] = {
       get: operation(tag, item.name, summary, ref(model), parameters, {
         description: item.description,
-        errors: Object.fromEntries(
-          statuses.map((s) => [s, toolErrors[s as keyof typeof toolErrors]])
-        )
+        errors: {
+          ...(cached ? unchanged : {}),
+          ...Object.fromEntries(statuses.map((s) => [s, toolErrors[s as keyof typeof toolErrors]]))
+        }
       })
     }
   }

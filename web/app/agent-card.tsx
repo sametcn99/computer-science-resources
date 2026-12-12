@@ -1,11 +1,12 @@
 'use client'
 
+import { brandText } from './wordmark'
 import { useRef, useState } from 'react'
 import { useRegistration } from './webmcp/register'
 import { CopyButton } from './copy-button'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowUpRight, Bot, ChevronRight, X } from 'lucide-react'
-import { agentGuides, type AgentArea } from './agent-guidance'
+import { agentGuides, connectionPrompts, type AgentArea } from './agent-guidance'
 
 const overlayClasses = `fixed inset-0 z-4 [background:#0009] motion-safe:[&[data-state=open]]:animate-overlay-enter
     motion-safe:[&[data-state=closed]]:animate-overlay-exit [.agent-rss-overlay&]:z-24`
@@ -34,6 +35,7 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   const status = useRegistration((state) => state.status)
+  const connectionStatus = useRegistration((state) => state.connections)
   const registration = {
     ready: 'WebMCP registered here.',
     pending: 'Checking browser tools…',
@@ -92,6 +94,9 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
             [&_details>p]:[border:1px_solid_var(--line)] [&_details>p]:rounded-[8px] [&_details>p]:[background:var(--slate-1)]
             [&_details>p]:text-(--slate-11) [&_details>p]:leading-[1.55] [&_details>p]:wrap-anywhere"
         >
+          {rss && connectionStatus === 'failed' && (
+            <p>Connections tools failed to load. Use the Connections drawer or reload.</p>
+          )}
           <h3>{rss ? 'Example prompt' : 'Example prompts'}</h3>
           {guide.prompts.map(({ label, text: prompt }, i) => (
             <details key={label} open={i === 0}>
@@ -101,13 +106,35 @@ export function AgentCard({ area = 'archive' }: { area?: AgentArea }) {
               </summary>
               <CopyButton value={prompt + (include ? context : '')} label="Copy prompt with URL" />
               <p>
-                {prompt}
+                {brandText(prompt)}
                 {include && context}
               </p>
             </details>
           ))}
+          {rss && connectionStatus === 'ready' && (
+            <>
+              <h3>RSS Connections · Browser only</h3>
+              <p>
+                Approve private reads and actions in this browser. Enter credentials yourself in the
+                drawer.
+              </p>
+              {connectionPrompts.map(({ label, text }) => (
+                <details key={label}>
+                  <summary>
+                    <ChevronRight aria-hidden="true" />
+                    {label}
+                  </summary>
+                  <CopyButton value={text} label={'Copy prompt: ' + label} />
+                  <p>{brandText(text)}</p>
+                </details>
+              ))}
+              <a href="/agents#connections" className="text-(--mint-11)">
+                Explore Connections tools <ArrowUpRight aria-hidden="true" />
+              </a>
+            </>
+          )}
         </section>
-        <p>{guide.description}</p>
+        <p>{brandText(guide.description)}</p>
         <a
           className="my-3 gap-2 font-semibold text-(--violet-11) hover:underline"
           href={'/agents#' + area}

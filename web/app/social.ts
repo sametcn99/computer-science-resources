@@ -17,7 +17,7 @@ const files = new Map<string, string>()
 
 function register(path: string, card: SocialCard) {
   // Version the design and card content so each change gets a fresh share URL.
-  const id = Bun.SHA256.hash(JSON.stringify([3, path, card]), 'hex').slice(0, 24) + '.png'
+  const id = Bun.SHA256.hash(JSON.stringify([4, path, card]), 'hex').slice(0, 24) + '.png'
   cards.set(id, card)
   files.set(path, id)
 }
@@ -49,7 +49,7 @@ for (const [path, { collection: c, page }] of pages) {
         .map((row) => row.name)
         .join(' · ') || 'No resources match this filter yet.'
   }
-  register(path, {
+  register(path === '/' ? '/resources' : path, {
     title: home ? 'Computer Science Resources' : c.title,
     label,
     category: c.category,
@@ -58,6 +58,13 @@ for (const [path, { collection: c, page }] of pages) {
     badge
   })
 }
+register('/', {
+  title: 'Computer science, all in one place.',
+  label: 'CSBuddy',
+  description: 'Explore learning resources, follow research and automate your reading list.',
+  footer: all.length + ' resources',
+  badge: 'Home'
+})
 register('/rss', {
   title: 'RSS Feed',
   label: 'Articles & Research',
@@ -66,6 +73,21 @@ register('/rss', {
   category: 'articles-research',
   footer: siteName,
   badge: 'Latest posts'
+})
+register('/docs', {
+  title: 'CSBuddy Documentation',
+  label: 'Guides',
+  description: 'RSS, AI agents, catalog analytics and project maintenance.',
+  footer: siteName,
+  badge: 'Documentation'
+})
+register('/docs/rss-connections', {
+  title: 'RSS Connections',
+  label: 'RSS guide',
+  description: 'Filter articles, schedule webhook deliveries and manage your connections.',
+  category: 'articles-research',
+  footer: siteName,
+  badge: 'Webhooks'
 })
 register('/about', {
   title: 'About CSBuddy',
@@ -104,7 +126,7 @@ for (const row of all) {
 }
 
 export function socialImages(path: string, alt: string) {
-  const file = files.get(path)
+  const file = files.get(path) ?? (path.startsWith('/docs/') ? files.get('/docs') : undefined)
   if (!file) throw new Error('No social image for ' + path)
   return [{ url: origin + '/og/' + file, width: 1200, height: 630, type: 'image/png', alt }]
 }

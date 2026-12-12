@@ -1,3 +1,4 @@
+import { Wordmark, brandText } from './wordmark'
 import { useEffect, useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import {
@@ -182,7 +183,7 @@ function BackupPanel({ close }: { close: () => void }) {
           </Dialog.Title>
           <Dialog.Description className="mt-1">
             {empty
-              ? 'Restore saved items from a CSBuddy backup.'
+              ? brandText('Restore saved items from a CSBuddy backup.')
               : items(saved.length, 'resource') + ' · ' + items(articles.length, 'saved article')}
           </Dialog.Description>
         </div>
@@ -223,7 +224,7 @@ function BackupPanel({ close }: { close: () => void }) {
               </span>
               <span className="flex-1">
                 <strong className="block text-(--slate-12) font-semibold">{name}</strong>
-                <span className="text-[12px]">{detail}</span>
+                <span className="text-[12px]">{brandText(detail)}</span>
               </span>
               <Download aria-hidden="true" className="group-hover:text-(--accent)" />
             </button>
@@ -322,13 +323,15 @@ function BackupPanel({ close }: { close: () => void }) {
                   </>
                 )}
               </span>
-              <span className="text-[12px]">CSBuddy backup · Up to 5 MB</span>
+              <span className="text-[12px]">
+                <Wordmark /> backup · Up to 5 MB
+              </span>
             </button>
           </div>
         )}
         {error && (
           <p role="alert" className="mt-3 text-(--amber-11)">
-            {error}
+            {brandText(error)}
           </p>
         )}
       </div>

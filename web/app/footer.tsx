@@ -1,16 +1,10 @@
+import { Wordmark } from './wordmark'
 import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake } from 'lucide-react'
 import { all, sections } from './catalog'
 import { SiteLink } from './navigation'
 import { SponsorDirectory } from './sponsor/directory'
 import sponsorSnapshot from './sponsor/github-sponsors.json'
-import {
-  brandSpritePath,
-  githubSponsorsUrl,
-  repo,
-  siteLogoPath,
-  siteName,
-  sponsorPath
-} from './shared'
+import { brandSpritePath, githubSponsorsUrl, repo, siteLogoPath, sponsorPath } from './shared'
 
 // Single-topic collections already have a link in the category list.
 const topics = sections
@@ -81,12 +75,9 @@ export default function Footer() {
               max-1050:items-center max-1050:gap-[22px] max-1050:flex-wrap max-1050:[&_p]:max-w-[45ch]
               max-1050:[&_p]:flex-1 max-1050:[&_p]:m-0 max-730:block max-730:[&_p]:m-[10px_0_6px]"
           >
-            <SiteLink
-              href="/"
-              className="footer-brand text-(--slate-12) gap-[10px] text-[18px] font-[660] tracking-[-0.7px]"
-            >
-              <img src={siteLogoPath} width="28" height="28" alt="" />
-              {siteName}
+            <SiteLink href="/" className="footer-brand text-(--slate-12) gap-[8px] text-[21px]">
+              <img src={siteLogoPath} width="29" height="29" alt="" />
+              <Wordmark />
             </SiteLink>
             <p>
               A community-maintained archive of computer science courses, coding exercises, labs and
@@ -94,7 +85,7 @@ export default function Footer() {
             </p>
             <SiteLink
               className="footer-browse text-(--mint-11) font-[570] gap-[8px] max-1050:ml-auto max-730:m-0"
-              href="/"
+              href="/resources"
             >
               Browse all {all.length} resources <ArrowRight aria-hidden="true" />
             </SiteLink>
@@ -148,9 +139,14 @@ export default function Footer() {
           <a href={repo + '/blob/main/LICENSE'}>AGPL 3.0</a>
           <a href="/sitemap.xml">Sitemap</a>
           <div className="flex items-center gap-x-[inherit]">
-            <a href="/about">About CSBuddy</a>
+            <a href="/about">
+              <span>
+                About <Wordmark />
+              </span>
+            </a>
             <a href={sponsorPath}>Sponsor</a>
           </div>
+          <a href="/docs">Documentation</a>
           <a href="/agents">AI agent guide</a>
           <a href="/api-reference">API reference</a>
           <a href="/llms.txt">Markdown index</a>

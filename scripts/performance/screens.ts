@@ -12,10 +12,11 @@ try {
     })
     page.setDefaultTimeout(10000)
     for (const [name, path, selector] of [
-      ['home', '/', '.pagination input'],
-      ['empty', '/?q=beginner+SQL+joins+lab', '.empty'],
+      ['home', '/', 'main h1'],
+      ['resources', '/resources', '.pagination input'],
+      ['empty', '/resources?q=beginner+SQL+joins+lab', '.empty'],
       ['detail', '/resource/leetcode.com', '.profile h1'],
-      ['saved', '/?saved=1', '.empty'],
+      ['saved', '/resources?saved=1', '.empty'],
       ['rss', '/rss', '.rss-more'],
       ['agents', '/agents', '#tools']
     ]) {
@@ -42,7 +43,7 @@ try {
         await page.screenshot({ path: output + '/' + width + '-import.png' })
         await page.keyboard.press('Escape')
       }
-      if (name === 'home') {
+      if (name === 'resources') {
         await page.getByRole('button', { name: 'Ask your AI agent' }).click()
         await page.getByRole('dialog').waitFor()
         await page.screenshot({ path: output + '/' + width + '-prompt.png' })

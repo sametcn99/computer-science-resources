@@ -1,3 +1,4 @@
+import { documents } from './docs/catalog'
 import type { MetadataRoute } from 'next'
 import updates from '../../data/page-updates.json'
 import { revisions } from '../../shared/page-revisions'
@@ -14,9 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   const collections = [...pages]
     .filter(([path, { collection: c, canonical }]) => path === canonical && c.rows.length)
-    .map(([path]) => item(path))
-  return collections.concat(
+    .map(([path]) => (path === '/' ? { ...item(path), url: origin + '/resources' } : item(path)))
+  return [{ url: origin + '/' }].concat(
+    collections,
     { url: origin + '/rss' },
+    item('/docs'),
+    documents().map((doc) => item(doc.path)),
     { url: origin + '/about' },
     { url: origin + '/agents' },
     { url: origin + '/api-reference' },

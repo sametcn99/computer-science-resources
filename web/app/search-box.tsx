@@ -96,7 +96,7 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
     if (archive) archive.onSubmit()
     else {
       setOpen(false)
-      go(selected ? resourcePath(selected) : '/?q=' + encodeURIComponent(term))
+      go(selected ? resourcePath(selected) : '/resources?q=' + encodeURIComponent(term))
     }
   }
   return (
@@ -107,7 +107,7 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
         [&_input::placeholder]:text-(--soft) [&_button]:min-w-[28px] [&_button]:h-[32px]
         [&_input::-webkit-search-cancel-button]:hidden max-700:max-w-none max-700:[&_input]:text-[16px]"
       role="search"
-      action={archive?.base ?? '/'}
+      action={archive?.base ?? '/resources'}
       method="get"
       onSubmit={submit}
       onBlur={(e) => {
@@ -139,7 +139,7 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
         {...{ toolparamdescription: 'A keyword, topic, or platform name' }}
         aria-label={'Search ' + (archive?.title ?? 'all resources')}
         placeholder={
-          archive && (archive.saved || archive.base !== '/')
+          archive && (archive.saved || archive.base !== '/resources')
             ? 'Search ' + archive.title + '…'
             : 'Search resources…'
         }
@@ -276,7 +276,10 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
               </li>
             ))}
           </ul>
-          <SiteLink href={'/?q=' + encodeURIComponent(term)} beforeNavigate={() => setOpen(false)}>
+          <SiteLink
+            href={'/resources?q=' + encodeURIComponent(term)}
+            beforeNavigate={() => setOpen(false)}
+          >
             Search all resources <ArrowRight />
           </SiteLink>
         </div>

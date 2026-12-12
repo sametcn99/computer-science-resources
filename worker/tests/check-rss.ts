@@ -70,6 +70,19 @@ expect(
     { hn: [duplicate], [feedUrl]: [post] }
   )
 ).toEqual([{ ...post, source: publisher }])
+const wiki = { ...publisher, url: 'https://en.wikibooks.org/wiki/Bash_Shell_Scripting' }
+const account = { ...post, title: 'User:94Adri', summary: 'User account 94Adri was created' }
+const edit = { ...account, url: wiki.url + '/edit', summary: 'Updated profile' }
+expect(
+  collectPosts(
+    [wiki, publisher],
+    { [wiki.url]: 'wiki', [publisher.url]: feedUrl },
+    { wiki: [account, edit], [feedUrl]: [account] }
+  )
+).toEqual([
+  { ...edit, source: wiki },
+  { ...account, source: publisher }
+])
 const atom =
   '<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom</title><link rel="self" href="/self"/><link href="entry"/><summary>Abstract</summary></entry></feed>'
 expect(parseFeed(atom, base)).toStrictEqual([

@@ -1,5 +1,6 @@
 import { $ } from 'bun'
 import { expect } from 'bun:test'
+import { initial as connectionDefaults } from '../shared/connections'
 import type { WorkerStatus } from '../shared/runtime/worker-status'
 
 // Always isolate volumes, networks and images from any running Compose project.
@@ -16,7 +17,7 @@ const compose = [
 ]
 try {
   await $`${compose} build`
-  await $`${compose} up -d --no-build --wait --wait-timeout 90 app`
+  await $`${compose} up -d --no-build --wait --wait-timeout 90 app webhooks`
   const address = (await $`${compose} port app 3000`.text()).trim()
   const get = (path: string) =>
     fetch('http://' + address + path, { signal: AbortSignal.timeout(5000) })
@@ -55,11 +56,42 @@ try {
   }
   await $`${compose} up -d --no-build --wait --wait-timeout 120 worker`
   const initial = await ready()
+  const operational =
+    await $`${compose} exec -T webhooks bun -e 'console.log(JSON.stringify(await (await fetch("http://127.0.0.1:4318/internal/metrics")).json()))'`.json()
+  expect(operational.worker.workerRssBytes).toBeGreaterThan(0)
+  expect(operational.webhookProcessRssBytes).toBeGreaterThan(0)
+  expect(operational.queue.depth).toBe(0)
+  expect(
+    (
+      await fetch('http://' + address + '/api/v1/rss/connections/internal/metrics', {
+        headers: { 'X-CSBuddy': 'connections' }
+      })
+    ).ok
+  ).toBeFalse()
   expect(initial.schemaVersion).toBeGreaterThanOrEqual(1)
   const version = await read()
   const { version: ranking } = await (await get('/collection-search.json?mode=ranking')).json()
   expect(ranking).toMatch(/^[a-f0-9]{64}$/)
   expect((await (await get('/collection-search.json?rank=' + ranking)).json()).rows.length).toBe(24)
+  const management = 'http://' + address + '/api/v1/rss/connections'
+  const headers = { 'X-CSBuddy': 'connections', 'Content-Type': 'application/json' }
+  const created = await fetch(management, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ ...connectionDefaults, name: 'Canary', feedOnly: true, query: 'canary' })
+  })
+  expect(created.status).toBe(200)
+  const { id, token } = await created.json()
+  const access = { ...headers, Authorization: 'Bearer ' + token }
+  const { feedToken } = await (await fetch(management + '/' + id, { headers: access })).json()
+  const root = '/feeds/' + feedToken
+  expect((await (await get(root + '.json')).json()).items[0].title).toBe('Deployment canary')
+  await $`${compose} restart webhooks`
+  await $`${compose} up -d --no-build --wait --wait-timeout 60 webhooks`
+  for (const suffix of ['.xml', '.atom'])
+    expect(await (await get(root + suffix)).text()).toContain('Deployment canary')
+  expect((await fetch(management + '/' + id, { method: 'DELETE', headers: access })).ok).toBeTrue()
+  expect((await get(root + '.json')).status).toBe(404)
   await $`${compose} stop worker`
   expect(await read()).toBe(version)
   await $`${compose} up -d --no-build --wait --wait-timeout 120 worker`

@@ -110,7 +110,7 @@ export function metadataFor({
   const pagination =
     collection && !noindex
       ? {
-          previous: page > 1 ? pagePath(base === '/resources' ? '/' : base, page - 1) : undefined,
+          previous: page > 1 ? pagePath(base, page - 1) : undefined,
           next: page * pageSize < collection.rows.length ? pagePath(base, page + 1) : undefined
         }
       : undefined

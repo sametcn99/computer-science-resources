@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Sync CSBuddy Documentation'
+  short_description: 'Create and refresh guides from verified code behavior'
+  default_prompt: 'Use $sync-codebase-docs to analyze the current CSBuddy codebase, create missing guides, update outdated details and verify the rendered documentation.'

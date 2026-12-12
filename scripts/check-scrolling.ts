@@ -103,7 +103,7 @@ try {
   }
 
   const staticPage = await browser.newPage({ baseURL, javaScriptEnabled: false })
-  await staticPage.goto('/')
+  await staticPage.goto('/resources')
   expect(await staticPage.locator('.results .card').count()).toBe(24)
   expect(await staticPage.getByLabel('Next page').getAttribute('href')).toBe('/resources/page/2')
   await staticPage.close()
@@ -114,7 +114,7 @@ try {
     viewport: { width: 1400, height: 800 },
     reducedMotion: 'reduce'
   })
-  await agentPage.goto('/')
+  await agentPage.goto('/resources')
   const agent = agentPage.getByRole('button', { name: 'Ask your AI agent' })
   const dialog = agentPage.getByRole('dialog', { name: 'Ask your AI agent' })
   async function clickInPlace(target: Locator) {
@@ -159,7 +159,7 @@ try {
 
   const filterPage = await browser.newPage({ baseURL, viewport: { width: 1400, height: 800 } })
   for (const pathname of [
-    '/',
+    '/resources',
     '/resources/interactive',
     '/resources/interactive/coding-exercises'
   ]) {
@@ -191,7 +191,7 @@ try {
   }
   await filterPage.close()
 
-  await page.goto('/?q=github')
+  await page.goto('/resources?q=github')
   const stacks = page.getByRole('switch', { name: 'Stack by source' })
   expect(await stacks.getAttribute('aria-checked')).toBe('true')
   const stack = page.locator('.source-stack').first()
@@ -206,7 +206,7 @@ try {
       .evaluate((link) => link === document.activeElement)
   ).toBe(true)
   await stacks.click()
-  await page.goto('/')
+  await page.goto('/resources')
   await page
     .locator('.scroll-mode[aria-checked="false"]')
     .filter({ hasText: 'Stack by source' })

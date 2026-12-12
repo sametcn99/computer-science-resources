@@ -19,6 +19,10 @@ function prefersMarkdown(accept: string) {
 }
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
+  const legacyArchive =
+    url.pathname === '/' &&
+    ['q', 'price', 'saved', 'sort', 'page'].some((key) => url.searchParams.has(key))
+  if (legacyArchive) url.pathname = '/resources'
   // Older unfiltered links used a query even when a numbered document exists.
   const page = url.searchParams.get('page')
   if (
@@ -31,18 +35,20 @@ export function proxy(request: NextRequest) {
     url.searchParams.delete('page')
     if (page !== '1')
       url.pathname = (url.pathname === '/' ? '/resources' : url.pathname) + '/page/' + page
-    const publicSite = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev')
-    if (request.headers.get('host') === publicSite.host) {
-      publicSite.pathname = url.pathname
-      publicSite.search = url.search
-      return NextResponse.redirect(publicSite, 308)
+  } else if (!legacyArchive) {
+    if (prefersMarkdown(request.headers.get('accept') ?? '') && !request.headers.has('rsc')) {
+      url.pathname =
+        '/markdown' + (url.pathname === '/' || url.pathname === '/resources' ? '' : url.pathname)
+      return NextResponse.rewrite(url)
     }
-    return NextResponse.redirect(url, 308)
+    return NextResponse.next()
   }
-  if (prefersMarkdown(request.headers.get('accept') ?? '') && !request.headers.has('rsc')) {
-    url.pathname = '/markdown' + (url.pathname === '/' ? '' : url.pathname)
-    return NextResponse.rewrite(url)
+  const publicSite = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev')
+  if (request.headers.get('host') === publicSite.host) {
+    publicSite.pathname = url.pathname
+    publicSite.search = url.search
+    return NextResponse.redirect(publicSite, 308)
   }
-  return NextResponse.next()
+  return NextResponse.redirect(url, 308)
 }
 export const config = { matcher: ['/', '/resources/:path*', '/resource/:slug'] }

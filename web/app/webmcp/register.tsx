@@ -4,15 +4,20 @@ import { useEffect } from 'react'
 import type { definitions } from './schema'
 
 import { create } from 'zustand'
-export const useRegistration = create<{ status: 'pending' | 'unsupported' | 'failed' | 'ready' }>(
-  () => ({ status: 'pending' })
-)
+export const useRegistration = create<{
+  connections: 'ready' | 'off' | 'failed'
+  status: 'pending' | 'unsupported' | 'failed' | 'ready'
+}>(() => ({ status: 'pending', connections: 'off' }))
 const endpoint = '/api/webmcp'
 
 type Definition = (typeof definitions)[number]
 type Registry = {
   registerTool: (
-    tool: Definition & {
+    tool: {
+      name: string
+      description: string
+      inputSchema: object
+      annotations: { readOnlyHint: boolean; untrustedContentHint: boolean }
       execute: (input: unknown, options?: { signal?: AbortSignal }) => Promise<unknown>
     },
     options: { signal: AbortSignal }
@@ -20,9 +25,13 @@ type Registry = {
   waitForToolsUntil?: (ready: Promise<unknown>) => void
 }
 
+export function browserRegistry() {
+  return (document as Document & { modelContext?: Registry }).modelContext
+}
+
 export function WebMcpTools() {
   useEffect(() => {
-    const registry = (document as Document & { modelContext?: Registry }).modelContext
+    const registry = browserRegistry()
     if (!registry) {
       useRegistration.setState({ status: 'unsupported' })
       return

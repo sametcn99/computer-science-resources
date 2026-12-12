@@ -7,16 +7,29 @@ const externalOrigin = 'https://reader.example'
 const spec = await (await fetch(new URL('/openapi.json', base))).json()
 const ajv = new Ajv2020({ strict: false, validateFormats: false })
 const ids = new Set<string>()
-for (const item of Object.values(spec.paths) as Record<string, { operationId: string }>[]) {
+type Operation = {
+  operationId: string
+  requestBody?: { content: Record<string, { schema: Schema; example?: unknown }> }
+}
+for (const item of Object.values(spec.paths) as Record<string, Operation>[]) {
   for (const op of Object.values(item)) {
     expect(ids.has(op.operationId), op.operationId).toBeFalse()
+    expect(op.operationId).toBeTruthy()
     ids.add(op.operationId)
+    const body = op.requestBody?.content['application/json']
+    if (body?.example !== undefined) {
+      const validate = ajv.compile({ components: spec.components, ...body.schema })
+      expect(
+        validate(body.example),
+        op.operationId + ' ' + ajv.errorsText(validate.errors)
+      ).toBeTrue()
+    }
   }
 }
-async function read(template: string, url = template, status = 200) {
+async function read(template: string, url = template, status = 200, cors = true) {
   const response = await fetch(new URL(url, base), { headers: { Origin: externalOrigin } })
   expect(response.status, url).toBe(status)
-  expect(response.headers.get('access-control-allow-origin'), url).toBe('*')
+  if (cors) expect(response.headers.get('access-control-allow-origin'), url).toBe('*')
   const data = await response.json()
   const schema: Schema =
     spec.paths[template].get.responses[status].content['application/json'].schema
@@ -27,6 +40,31 @@ async function read(template: string, url = template, status = 200) {
 }
 
 await read('/api/v1')
+await read('/about/coverage.json', '/about/coverage.json', 200, false)
+for (const path of ['/api/v1/categories', '/api/v1/rss/facets', '/api/v1/rss/topics']) {
+  expect(spec.paths[path].get.responses[304]).toBeDefined()
+  expect(spec.paths[path].get.parameters).toContainEqual(
+    expect.objectContaining({ name: 'If-None-Match', in: 'header' })
+  )
+}
+for (const path of ['/rss/posts.json', '/api/rss/posts']) {
+  const head = await fetch(new URL(path, base), { method: 'HEAD' })
+  expect(head.status, path).toBe(200)
+  expect(await head.text()).toBe('')
+}
+for (const [path, methods] of Object.entries(spec.paths) as [
+  string,
+  Record<string, { parameters?: { name: string; example?: string }[] }>
+][]) {
+  if (!path.startsWith('/markdown/')) continue
+  const url = path.replace(/\{(\w+)\}/g, (_, key) =>
+    String(methods.get.parameters?.find((p) => p.name === key)?.example)
+  )
+  const response = await fetch(new URL(url, base))
+  expect(response.status, url).toBe(200)
+  expect(response.headers.get('content-type')).toContain('text/markdown')
+}
+
 const categories = await read('/api/v1/categories')
 const category = categories.categories[0]
 expect(await read('/api/v1/categories/{category}', '/api/v1/categories/' + category.id)).toEqual(

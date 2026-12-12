@@ -1,3 +1,4 @@
+import { Wordmark } from '../wordmark'
 import { ArrowDown, ArrowUpRight, Database, Heart, Mail, Rss } from 'lucide-react'
 import Image from 'next/image'
 import { EditorialPage, action, heading, overline } from '../editorial/frame'
@@ -21,7 +22,7 @@ export default function Sponsor() {
         <div className="flex flex-col items-start justify-between gap-8 p-[clamp(24px,4.5vw,72px)]">
           <p className={overline + ' flex items-center gap-2'}>
             <span aria-hidden="true" className="size-2 rounded-full bg-current" />
-            CSBuddy sponsorship
+            <Wordmark /> sponsorship
           </p>
           <div>
             <h1 className="text-[clamp(56px,7.3vw,110px)]! leading-[.9]! tracking-[-.082em]!">
@@ -90,7 +91,7 @@ export default function Sponsor() {
               <p className="leading-relaxed">
                 A database course could send readers straight to its first free practice lab.
               </p>
-              <a href="/" className="mt-5 w-fit gap-2 text-(--mint-11)! hover:underline">
+              <a href="/resources" className="mt-5 w-fit gap-2 text-(--mint-11)! hover:underline">
                 View the resource archive <ArrowUpRight />
               </a>
             </div>

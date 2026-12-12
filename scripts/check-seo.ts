@@ -26,7 +26,7 @@ for (const [path, entry] of pages) {
   const html = await (await get(path)).text()
   expect(html, path).toContain('rel="canonical" href="' + origin + entry.canonical + '"')
 }
-for (const path of ['/', '/resource/leetcode.com']) {
+for (const path of ['/', '/resources', '/resource/leetcode.com']) {
   for (const accept of ['text/html', 'text/markdown', 'text/html', 'text/markdown']) {
     const response = await get(path, accept)
     expect(response.headers.get('content-type')).toStartWith(accept)
@@ -48,12 +48,18 @@ const target = new URL(oldPage.headers.get('location')!, baseURL)
 expect(target.pathname + target.search).toBe(
   '/resources/interactive/sql-practice/page/3?utm_source=test'
 )
-expect((await get('/?q=sql&page=2')).status).toBe(200)
+const filtered = await get('/?q=sql&page=2')
+expect(filtered.status).toBe(308)
+const archive = new URL(filtered.headers.get('location')!, baseURL)
+expect(archive.pathname + archive.search).toBe('/resources?q=sql&page=2')
+expect((await get('/resources?q=sql&page=2')).status).toBe(200)
 const xml = await (await get('/sitemap.xml')).text()
 const hashes = revisions(all, pages, summaries, searchTitles)
 for (const [path, record] of Object.entries(updates)) {
   if (record.hash !== hashes.get(path)) continue
-  const item = xml.split('<loc>' + origin + path + '</loc>')[1]?.split('</url>')[0]
+  const item = xml
+    .split('<loc>' + origin + (path === '/' ? '/resources' : path) + '</loc>')[1]
+    ?.split('</url>')[0]
   expect(item, path).toContain('<lastmod>' + record.date)
 }
 const guide = await (await get('/resource/sqlbolt.com')).text()
@@ -80,7 +86,7 @@ try {
   async function verify(path: string) {
     await p.waitForURL((url) => url.pathname === path && !url.search)
     await p.locator('.results[aria-busy=false]').waitFor()
-    const { collection, page } = pages.get(path)!
+    const { collection, page } = pages.get(path === '/resources' ? '/' : path)!
     const expected = collection.rows
       .slice((page - 1) * pageSize, page * pageSize)
       .map((r) => '/resource/' + r.slug)
@@ -110,7 +116,7 @@ try {
       expect(await p.title()).toContain('Page ' + page)
       expect(data.heading).toContain('Page ' + page)
       expect(await p.getByLabel('Previous page').getAttribute('href')).toBe(
-        pagePath(collection.base, page - 1)
+        pagePath(collection.base === '/' ? '/resources' : collection.base, page - 1)
       )
     }
     if (page * pageSize < collection.rows.length)
@@ -120,7 +126,8 @@ try {
   }
   const last = Math.ceil(all.length / pageSize)
   for (const path of [
-    '/',
+    '/resources',
+    '/resources/page/2',
     '/resources/page/207',
     pagePath('/', last),
     '/resources/articles-research/research-archives',

@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 430" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Personal computers through the decades</title>
+  <defs>
+    <linearGradient id="face" x2=".9" y2="1"><stop stop-color="#baf7df"/><stop offset="1" stop-color="#59b9ac"/></linearGradient>
+    <linearGradient id="side" x2="1" y2=".5"><stop stop-color="#357e78"/><stop offset="1" stop-color="#225457"/></linearGradient>
+    <radialGradient id="phosphor"><stop stop-color="#23534c"/><stop offset=".78" stop-color="#10312e"/><stop offset="1" stop-color="#081a1c"/></radialGradient>
+    <pattern id="scan" width="3" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H3" stroke="#050e14" opacity=".55" stroke-width="2"/></pattern>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#001920" opacity=".49"/></pattern>
+    <!-- A 15-unit staggered keyboard, drawn in the plane of the key tops. -->
+    <linearGradient id="key-sheen" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".28"/><stop offset=".52" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#001820" stop-opacity=".2"/>
+    </linearGradient>
+    <g id="cap" stroke="none">
+      <rect x=".8" y=".8" width="13.6" height="10" rx="2" fill="#051922"/>
+      <rect x=".8" y=".2" width="13.6" height="8.4" rx="1.8" fill="currentColor"/>
+      <rect x=".8" y=".2" width="13.6" height="8.4" rx="1.8" fill="url(#key-sheen)"/>
+      <path d="M2 1.1H13" stroke="#fff" stroke-opacity=".38" stroke-width=".7"/>
+    </g>
+    <g id="three"><use href="#cap"/><use href="#cap" x="15"/><use href="#cap" x="30"/></g>
+    <g id="nine"><use href="#three"/><use href="#three" x="45"/><use href="#three" x="90"/></g>
+    <g id="dozen"><use href="#nine"/><use href="#three" x="135"/></g>
+    <g id="typing" stroke="none" font-family="monospace" font-size="6.3" font-weight="bold" text-anchor="middle">
+      <rect x="-2" y="-2" width="229" height="59" rx="4" fill="#0a2028"/>
+      <use href="#dozen"/><use href="#cap" x="180"/><use href="#cap" transform="translate(195) scale(2 1)" color="#719b99"/>
+      <g transform="translate(0 11)">
+        <use href="#cap" transform="scale(1.5 1)"/><use href="#dozen" x="22.5"/><use href="#cap" transform="translate(202.5) scale(1.5 1)"/>
+      </g>
+      <g transform="translate(0 22)">
+        <use href="#cap" transform="scale(1.75 1)"/><use href="#nine" x="26.25"/><use href="#cap" x="161.25"/><use href="#cap" x="176.25"/><use href="#cap" transform="translate(191.25) scale(2.25 1)" color="#b7a2f5"/>
+      </g>
+      <g transform="translate(0 33)">
+        <use href="#cap" transform="scale(2.25 1)"/><use href="#three" x="33.75"/><use href="#three" x="78.75"/><use href="#three" x="123.75"/><use href="#cap" x="168.75"/><use href="#cap" transform="translate(183.75) scale(2.75 1)"/>
+      </g>
+      <g transform="translate(0 44)">
+        <use href="#three"/><use href="#cap" x="45"/><use href="#cap" transform="translate(60) scale(6 1)"/><use href="#three" x="150"/><use href="#cap" x="195"/><use href="#cap" x="210"/>
+        <path d="M72 6h66M185 5h5m10-1 2-2 2 2m-4 2 2 2 2-2m11-1h5" stroke-width=".8" stroke="#9ed6c8"/>
+      </g>
+      <text x="7 22 37 52 67 82 97 112 127 142 157 172 187" y="6.8">`1234567890-=</text>
+      <text x="30 45 60 75 90 105 120 135 150 165 180 195" y="17.8">QWERTYUIOP[]</text>
+      <text x="34 49 64 79 94 109 124 139 154 169 184" y="28.8">ASDFGHJKL;'</text>
+      <text x="41 56 71 86 101 116 131 146 161 176" y="39.8">ZXCVBNM,./</text>
+      <path d="M214 24v3h-10l2-2m-2 2 2 2M214 4h-9l2-2m-2 2 2 2" stroke="#192d3c" stroke-width="1" fill="none"/>
+      <path d="M5 15h11m-9 11h12m-6 14v-4l-3 2m3-2 3 2m186 2v-4l-3 2m3-2 3 2" stroke="#72acaa" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="notebook" color="#284652" fill="#d2f5e8" stroke="none">
+      <rect x="-2" y="-2" width="229" height="15" rx="3" fill="#0a2028"/>
+      <use href="#dozen"/><use href="#three" x="180"/><use href="#cap" color="#639b90"/>
+      <path d="M7 4h2m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4m11 0h4" stroke="#aad1c8" stroke-width="1.5"/>
+      <circle cx="217" cy="4.5" r="2.6" stroke-width="1" stroke="#95ffe0" fill="none"/>
+      <use href="#typing" y="11"/>
+    </g>
+    <path id="star" d="M0-14Q1-1 11 0Q1 1 0 14Q-1 1-11 0Q-1-1 0-14" fill="currentColor"/>
+    <path id="vent" d="M0 0v42" stroke="#0a3436" stroke-width="5"/>
+    <path id="glass" d="M34 33Q94 24 173 33Q186 35 187 47Q192 93 186 133Q185 145 173 147Q105 155 35 147Q23 146 22 133Q16 90 22 47Q23 35 34 33Z"/>
+    <filter id="glow" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+    <g id="puff">
+      <path d="M-65 25C-98 14-90-28-55-31C-51-54-18-67 5-48C32-70 72-50 69-19C103-3 88 43 51 38C38 64 4 64-15 49C-37 68-71 52-65 25Z" fill="#65baac" stroke="#0d3438" stroke-width="5"/>
+      <path d="M-65 22C-94 10-85-25-54-28C-49-51-17-63 5-45C34-68 71-46 66-17C98-2 74 30 47 17Q22 47-8 28Q-41 51-65 22" fill="#b6f2dc"/>
+      <path d="M-67-15Q-78-9-77 1M-43-32Q-31-48-13-44" stroke="#effff1" stroke-width="7"/>
+      <path d="M-56-29Q-42-31-34-21M4-47L10-40M68-18L65-9M-65 25L-55 28" stroke="#0d3438" stroke-width="4"/>
+    </g>
+  <g id="background">
+  <g stroke="#428b80" stroke-width="1" opacity=".42">
+    <path d="M6 278l437 95M2 311l435 95M44 354l297 65M64 255l442 96M107 229l410 89M63 379l342-175M119 397l338-173M189 407l331-169M263 415l272-140M32 347l246-126M15 317l220-112"/>
+  </g>
+  <path fill="#041317" opacity=".65" d="M79 337L340 395L479 314L220 252Z"/>
+  </g>
+  <g id="stars">
+  <g color="#89fae1">
+    <use href="#star" x="65" y="113"/><use href="#star" transform="translate(486 136) scale(1.2)"/>
+    <use href="#star" transform="translate(93 237) scale(.56)"/><use href="#star" x="477" y="79"/>
+    <use href="#star" transform="translate(151 38) scale(.65)"/>
+  </g>
+  <g color="#c1affd"><use href="#star" x="507" y="206"/><use href="#star" transform="translate(38 201) scale(.65)"/><use href="#star" transform="translate(366 30) scale(.6)"/></g>
+  <g fill="#87dacb"><circle cx="400" cy="67" r="3"/><circle cx="81" cy="162" r="2.5"/><circle cx="108" cy="74" r="2"/><circle cx="514" cy="168" r="2"/></g>
+  </g>
+  <g id="foot" stroke="#091e21" stroke-width="3">
+    <path d="M171 244v30l160 34 64-34v-35" fill="#357573"/>
+    <path d="M162 253l151 32 84-44v23l-84 44-151-32Z" fill="#4b9a8d"/>
+    <path d="M313 285v23l84-44v-23Z" fill="#173f40"/>
+  </g>
+  <g id="compact" stroke="#091e21" stroke-width="3">
+    <path d="M125 76L225 26Q231 23 243 25L407 61Q426 65 426 83V236Q426 250 414 256L323 301Z" fill="url(#side)"/>
+    <path d="M125 76L225 26Q231 23 243 25L407 61Q419 64 421 69L324 119Z" fill="#baf4dc"/>
+    <path d="M157 68L325 104L399 66L231 31Z" fill="url(#dots)" stroke="none"/>
+    <path d="M340 117L340 287M350 112L350 282" stroke="#122f33" stroke-width="2"/>
+    <path d="M353 114L353 278" stroke="#67aa98" stroke-width="1.5"/>
+    <path d="M354 196l68-35v77q0 10-10 15l-58 28Z" fill="url(#dots)" stroke="none"/>
+    <g transform="translate(363 126) skewY(-27)">
+      <use href="#vent"/><use href="#vent" x="9"/><use href="#vent" x="18"/><use href="#vent" x="27"/><use href="#vent" x="36"/><use href="#vent" x="45"/>
+    </g>
+  </g>
+  <g id="crt" stroke="#091e21" stroke-width="3">
+    <path d="M138 73L312 111Q331 115 331 133V283Q331 306 311 302L139 265Q120 261 120 243V90Q120 71 138 73Z" fill="url(#face)"/>
+    <path d="M125 239V91Q125 75 140 79L311 116Q322 118 325 126" stroke="#e0fff1" stroke-width="2"/>
+    <g transform="matrix(1 .216 0 1 120 66)">
+      <rect x="12" y="18" width="187" height="122" rx="16" fill="#459188" stroke="#34736e"/>
+      <path d="M14 121Q14 140 34 140H181Q199 140 199 121" stroke="#cbf8e5" stroke-width="2"/>
+      <g transform="translate(0 1) scale(1 .87)">
+        <use href="#glass" fill="url(#phosphor)"/>
+        <use href="#glass" fill="url(#scan)" stroke-width="2"/>
+        <path d="M32 70L32 51Q32 41 44 41L76 39" stroke="#74b9a5" opacity=".34" stroke-width="4"/>
+        <path d="M70 66l25 23-25 23m40 0h32" stroke="#78ffe0" stroke-width="13" filter="url(#glow)"/>
+        <path d="M70 66l25 23-25 23" stroke="#94ffde" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+
+      </g>
+      <path d="M15 153H195" stroke="#a1e2cd" stroke-width="1.5"/>
+      <rect x="20" y="164" width="22" height="12" rx="3" fill="#226360" stroke-width="2"/>
+      <path d="M26 170h8" stroke="#b9ffe0" stroke-width="4"/>
+      <path d="M112 168H186" stroke="#183c40" stroke-width="8"/>
+      <path d="M113 166H185" stroke="#061a21" stroke-width="3"/>
+      <path d="M163 179h18" stroke="#376a64" stroke-width="6"/><path d="M163 178h17" stroke="#93d4bf" stroke-width="3"/><path d="M57 166v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke="#28504e" stroke-width="2"/>
+    </g>
+  </g>
+  <g id="cables" stroke="#091e21" stroke-width="3">
+    <path d="M136 253C69 237 45 269 100 285M370 273C460 302 292 318 337 349" stroke="#76b8a8" stroke-width="4"/>
+  </g>
+  <use id="keyboard" href="#peripherals" y="-8"/>
+  <use id="desktop-mouse" href="#mouse" y="-8"/>
+  <g id="peripherals" stroke="#091e21" stroke-width="3">
+    <path d="M43 328l68-45 193 41v12l-69 48-192-42Z" fill="#306563"/>
+    <path d="M43 328l68-45 193 41-69 47Z" fill="#84c8b8"/>
+    <path d="M43 328l192 43v13L43 342Z" fill="#67a99e"/>
+    <g transform="matrix(1 .216 -1.13 .78 113 289)">
+      <use href="#typing" transform="scale(.79 .84)" color="#c1efdc" fill="#1c4746"/>
+    </g>
+  </g>
+  <g id="mouse" stroke="#091e21" stroke-width="3">
+    <path d="M317 351q8-10 26-5l14 7q7 8-2 16l-17 13q-17 13-38-2q-8-10 3-18Z" fill="#478d86"/>
+    <path d="M317 348q8-8 25-4l12 6q9 5 0 12l-19 14q-12 9-32 0q-9-5-2-13Z" fill="url(#face)"/>
+    <path d="M308 357l39 9m-18-5 15-14" stroke-width="2"/>
+  </g>
+  <pattern id="ribs" width="9" height="36" patternUnits="userSpaceOnUse"><path d="M4 4v26" stroke="#164246" stroke-width="4" stroke-linecap="round"/></pattern>
+  <pattern id="switches" width="18" height="38" patternUnits="userSpaceOnUse">
+    <circle cx="9" cy="6" r="5.7" fill="#06171e"/><circle cx="9" cy="6" r="3.8" fill="#f8a467"/><circle cx="8" cy="5" r="1.6" fill="#ffefcc"/><path d="M5 15h8" stroke="#8dc3ba" stroke-width="2"/>
+    <circle cx="9" cy="28" r="6" fill="#050e15"/><path d="M9 28l-3 6" stroke="#59898e" stroke-width="6"/><path d="M8 27l-3 6" stroke="#dbfff4" stroke-width="3"/>
+  </pattern>
+  <linearGradient id="night" x2=".3" y2="1">
+    <stop stop-color="#0b182b"/><stop offset=".56" stop-color="#333767"/><stop offset="1" stop-color="#b699f6"/>
+  </linearGradient>
+  <g id="micro" stroke="#091e21" stroke-width="3">
+    <path d="M56 151L194 77 439 130V267L301 344 56 290Z" fill="url(#side)"/>
+    <path d="M319 205V324M416 148V272" stroke="#70ae9d" stroke-width="2"/>
+    <path d="M326 257l83-46v57l-83 46Z" fill="url(#dots)" stroke="none"/>
+  </g>
+  <g id="cover" stroke="#091e21" stroke-width="3">
+    <path d="M56 151L194 77 439 130 301 206Z" fill="#abf0d9"/>
+    <path d="M77 147L196 84 416 132" stroke="#e2fff3"/>
+    <g transform="matrix(1 .216 -1 .54 194 94)" stroke="none">
+      <rect width="153" height="36" fill="url(#ribs)"/><rect y="44" width="153" height="36" fill="url(#ribs)"/>
+      <path d="M174 0h34v92h-34z" fill="url(#dots)"/>
+    </g>
+  </g>
+  <g id="panel" stroke="#091e21" stroke-width="3">
+    <g transform="matrix(1 .216 0 1 55 150)">
+      <rect width="250" height="145" rx="6" fill="url(#face)"/>
+      <rect x="10" y="11" width="230" height="123" rx="4" fill="#16363d"/>
+      <text x="21" y="33" font-family="monospace" font-size="11" font-weight="bold" fill="#aff5df" stroke="none">MICRO 80</text>
+      <g stroke="none" fill="#aad7c8" font-family="monospace" font-size="6">
+        <text x="90" y="39">ADDRESS</text><text x="151" y="39">DATA</text><text x="200" y="39">POWER</text>
+      </g>
+      <path d="M87 26h131m-197 21h207" stroke="#5d9589" stroke-width="2"/>
+      <g transform="translate(21 53)" stroke="none">
+        <rect width="162" height="38" fill="url(#switches)"/>
+        <rect y="38" width="162" height="38" fill="url(#switches)"/>
+        <rect x="176" y="4" width="27" height="25" rx="3" fill="#0c2028"/>
+        <rect x="181" y="7" width="17" height="14" rx="2" fill="#bba3ff"/>
+        <circle cx="190" cy="54" r="13" fill="#5b998a"/><circle cx="190" cy="51" r="11" fill="#b4e5d0"/>
+        <path d="M182 9h15M189 11v6" stroke="#ebdcff" stroke-width="2"/>
+        <path d="M174 53h-3m5-10-3-2m9-4-1-3m9 1v-3m7 5 2-3m5 9 3-2m-2 12h3" stroke="#b8dbc7" stroke-width="1.7"/>
+        <path d="M190 51l5-6" stroke="#153940" stroke-width="3"/>
+      </g>
+      <path d="M4 5V138M245 5V138" stroke="#d4ffea"/>
+    </g>
+  </g>
+  <g id="lights" transform="matrix(1 .216 0 1 76 208)" fill="#9effde">
+    <path d="M9 6h.1M45 6h.1M63 6h.1M117 6h.1M27 44h.1M81 44h.1M99 44h.1M153 44h.1" stroke="#9effde" stroke-width="7"/>
+  </g>
+  <g id="home" stroke="#091e21" stroke-width="3">
+    <path d="M120 92L219 39 424 83 424 218 327 271 120 227Z" fill="url(#side)"/>
+    <path d="M120 92L219 39 424 83 327 135Z" fill="#b6f4dd"/>
+    <path d="M160 85L224 51 397 87 331 122Z" fill="url(#dots)" stroke="none"/>
+    <g transform="translate(348 144) skewY(-28)">
+      <rect width="63" height="36" fill="url(#ribs)" stroke="none"/>
+      <circle cx="44" cy="90" r="14" fill="#23615d"/><path d="M44 84v12" stroke="#93cebb"/>
+    </g>
+  </g>
+  <g id="tube" stroke="#091e21" stroke-width="3">
+    <g transform="matrix(1 .216 0 1 117 87)">
+      <rect width="215" height="148" rx="9" fill="url(#face)"/>
+      <rect x="10" y="10" width="195" height="128" rx="9" fill="#396f69"/>
+      <g transform="translate(2 -14) scale(1 .96)">
+        <use href="#glass" fill="url(#phosphor)"/><use href="#glass" fill="url(#scan)"/>
+        <path d="M42 58h18m9 0h58M42 74h78m8 0h25M42 90h39m7 0h47" stroke="#86ebba" stroke-width="6"/>
+        <path d="M42 110h15" stroke="#adffcf" stroke-width="10"/>
+      </g>
+    </g>
+  </g>
+  <g id="wedge" stroke="#091e21" stroke-width="3">
+    <path d="M151 236L116 229 29 305V334L248 382 352 307V269L313 260Z" fill="#46877f"/>
+    <path d="M29 305L122 229 352 269 248 354Z" fill="#b2f3d8"/>
+    <path d="M29 305L248 354V382L29 334Z" fill="url(#face)"/>
+    <path d="M47 321l46 10" stroke="#216360" stroke-width="6"/>
+    <path d="M212 358l17 4" stroke="#ffe3a3" stroke-width="6"/>
+    <path d="M277 345l60-47" stroke="#142930" stroke-width="7"/>
+  </g>
+  <g id="wedge-keys" stroke="#091e21" stroke-width="3">
+    <g transform="matrix(1 .216 -1 .8 135 240)">
+      <path d="M2 4H139M2 9H139" stroke="#49897b" stroke-width="2"/>
+      <rect x="158" y="2" width="29" height="7" rx="2" fill="#22494a" stroke-width="1"/>
+      <circle cx="181" cy="5" r="2" fill="#ffbf8c" stroke="none"/>
+      <use href="#typing" transform="translate(0 14) scale(.85 1.1)" color="#385962" fill="#f6edcb"/>
+    </g>
+  </g>
+  <g id="desktop" stroke="#091e21" stroke-width="3">
+    <g transform="translate(297 59)">
+      <path d="M0 33L65 0 151 18V204L84 241 0 222Z" fill="url(#side)"/>
+      <path d="M0 33L65 0 151 18 85 52Z" fill="#b6f4dd"/>
+      <path d="M85 52l66-34v186l-66 37Z" fill="url(#dots)"/>
+      <g transform="matrix(1 .216 0 1 0 32)">
+        <rect width="86" height="192" rx="5" fill="url(#face)"/>
+        <rect x="8" y="12" width="70" height="23" rx="2" fill="#468880" stroke-width="2"/>
+        <path d="M16 22h55M21 49h46" stroke="#0d3441" stroke-width="5"/>
+        <rect x="10" y="42" width="67" height="19" rx="2" stroke-width="1.4" fill="#5b9992"/><path d="M16 48h55M52 55h10" stroke-width="4"/><path d="M62 29h8M14 29h4" stroke="#9effde" stroke-width="2"/>
+        <circle cx="60" cy="87" r="12" fill="#3b696b" stroke-width="1.8"/><circle cx="60" cy="86" r="9" fill="#192f3c" stroke="#beaeff" stroke-width="2"/><path d="M56 83a5 5 0 1 0 8 0m-4-2v5" stroke="#c7afff" stroke-width="1.6"/>
+        <path d="M21 75h9m-9 9h9" stroke-width="5"/><path d="M21 74h9m-9 9h9" stroke="#558483" stroke-width="1.5"/><circle cx="38" cy="87" r="3" fill="#b3ffd9"/>
+        <rect x="10" y="112" width="66" height="67" fill="url(#dots)" stroke="none"/>
+      </g>
+    </g>
+  </g>
+  <g id="stand" stroke="#091e21" stroke-width="3">
+    <path d="M120 263l111 25 51-26-111-25Z" fill="#91cbbb"/>
+    <path d="M179 205v52l41 9 13-6v-54" fill="#508d83"/>
+  </g>
+  <g id="monitor" stroke="#091e21" stroke-width="3">
+    <path d="M84 68l15-8 226 49 2 147-14 8-229-46Z" fill="#448481"/>
+    <g transform="matrix(1 .216 0 1 79 65)">
+      <rect width="235" height="151" rx="7" fill="url(#face)"/>
+      <rect x="10" y="10" width="215" height="123" rx="2" fill="#203b52"/>
+      <path d="M12 120Q77 76 136 99T223 92V130H12" fill="#559e96" stroke="none"/>
+      <rect x="53" y="27" width="128" height="87" rx="3" fill="#bba3ff"/>
+      <rect x="54" y="43" width="126" height="70" fill="#153031" stroke-width="2"/>
+      <path d="M66 62l10 9-10 9m20 0h16" stroke="#90ffce" stroke-width="5"/>
+      <path d="M22 29h10m-10 19h10m-10 19h10" stroke="#9eeddb" stroke-width="9"/>
+
+      <path d="M159 142h5m6 0h5m6 0h5m6 0h5" stroke="#255052" stroke-width="3"/><circle cx="214" cy="142" r="5" fill="#142d37" stroke-width="1.4"/><path d="M213 142h2" stroke="#92ffd5" stroke-width="2"/>
+    </g>
+  </g>
+  <g id="portable" stroke="#081e24" stroke-width="3">
+    <path d="M13 307L134 230 377 284V319L267 399 13 344Z" fill="#315e62"/>
+    <path d="M13 307L267 363V399L13 344Z" fill="#71afa1"/>
+    <path d="M13 307L127 228 377 284 267 363Z" fill="#a5dfc8"/>
+    <path d="M295 360l60-43" stroke="#0a1d2f" stroke-width="9"/>
+    <path d="M42 327l59 13M188 359l54 12" stroke="#163740" stroke-width="9"/><path d="M42 325l58 13M188 357l54 12" stroke="#48847e" stroke-width="4"/><path d="M132 346l16 3" stroke="#8effce" stroke-width="3"/>
+  </g>
+  <g id="portable-keys" stroke="#091e21" stroke-width="3">
+    <g transform="matrix(1 .216 -1 .72 126 239)">
+      <use href="#notebook" transform="scale(.98 1)"/>
+      <circle cx="107" cy="34" r="4.5" fill="#da6843" stroke-width="1.5"/><circle cx="106" cy="33" r="2.5" fill="#ffa582" stroke="none"/>
+      <path d="M79 73h21m7 0h21" stroke="#1a3c46" stroke-width="8"/><path d="M79 71h21m7 0h21" stroke="#527479" stroke-width="5"/>
+    </g>
+  </g>
+  <g id="portable-screen" stroke="#091e21" stroke-width="3">
+    <g transform="matrix(1 .216 -.09 1 140 48)">
+      <path d="M1 0L16-9H260L266-2V173L249 184Z" fill="#4e8887"/>
+      <rect width="250" height="185" rx="9" fill="#84c4b1"/>
+      <rect x="18" y="14" width="214" height="145" rx="6" fill="#487873"/>
+      <rect x="26" y="22" width="198" height="129" rx="3" fill="#252d53"/>
+      <path d="M32 29H218V42H32Z" fill="#998cde" stroke="none"/>
+      <path d="M42 58h36m9 0h58M52 74h63M52 90h28m12 0h89M42 106h36m7 0h19M42 125h10" stroke="#bdebd9" stroke-width="6"/>
+      <path d="M190 172h26M34 171h14" stroke-width="5"/>
+    </g>
+  </g>
+  <!-- Laptop deck. The display has its own local origin on the rear hinge. -->
+  <!-- Local y is thickness. Each edge follows its own deck axis. -->
+  <g id="front-edge">
+    <path d="M0-1H268V4Q265 4.5 257 4.5L9 3.6Q0 3.6 0 0Z" fill="#6fafaa" stroke="#061923" stroke-width="1.5"/>
+    <path d="M106 0l4 1.9h48l4-1.9" fill="#275350"/>
+  </g>
+  <g id="side-edge">
+    <path d="M0-1H102V5.7L4 4.5H0Z" fill="#326866" stroke="#061923" stroke-width="1.5"/>
+    <path d="M67 2.7h10m6 0h10" stroke="#061923" stroke-width="1.9"/>
+  </g>
+  <g id="deck" stroke="#061923" stroke-width="1.7">
+    <path d="M12 320Q11 317 17 313L112 248 382 306 286 375Q282 378 276 377L19 322Q13 321 12 320Z" fill="url(#face)"/>
+    <path d="M18 319L273 374Q279 376 284 373" stroke="#dcfff1" stroke-width="1.5"/>
+  </g>
+  <g id="deck-keys" stroke="#091e21" stroke-width="3">
+    <g transform="matrix(1 .216 -.87 .59 112 248)">
+      <rect x="19" y="12" width="232" height="69" fill="#1a3a41" rx="6" stroke-width="1.6"/>
+      <use href="#notebook" transform="translate(22 14) scale(1 .97)"/>
+      <path d="M14 5h242" stroke="#112b36" stroke-width="6"/><path d="M24 4h37m148 0h37" stroke="#6ea69c" stroke-width="3"/>
+      <path d="M94 115h82" stroke="#c9ffef" stroke-width="2"/>
+      <rect x="91" y="85" width="88" height="29" rx="4" fill="#9bdbc9" stroke="#427b75" stroke-width="1.5"/>
+      <path d="M10 17v58M259 17v58" stroke="#448d81" stroke-width="5" stroke-dasharray="1 4"/>
+    </g>
+  </g>
+  <g id="lid-back" stroke="#091e26" stroke-width="3">
+    <rect y="-189" width="274" height="191" rx="10" fill="url(#side)"/>
+    <rect y="-183" width="274" height="188" rx="10" fill="url(#face)"/>
+    <path d="M6-172V-9Q6 0 16 0H259" stroke="#d5fff1" stroke-width="2"/>
+    <path d="M114-105v32m14-32v32m14-32 13 32" stroke="#296360" stroke-width="9"/>
+  </g>
+  <rect id="lid-edge" x="2" y="-187" width="272" height="187" rx="10" fill="#508b88" stroke="#061923" stroke-width="2"/>
+  <g id="lid" stroke="#061923" stroke-width="2">
+    <rect x="1" y="-186" width="271" height="185" rx="9" fill="#153037" stroke="#214346" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    <rect y="-186" width="272" height="187" rx="10" fill="#122b32" stroke="#86cdbc"/>
+    <rect x="5" y="-181" width="262" height="175" rx="5" fill="url(#night)"/>
+    <path d="M111-180h50l-2 6q-1 3-6 3h-34q-5 0-6-3Z" fill="#102831" stroke="none"/>
+    <circle cx="136" cy="-176" r="1.8" fill="#61b6b0" stroke="none"/>
+    <g stroke="none">
+      <circle cx="198" cy="-101" r="39" fill="#d8c2ff" opacity=".15" filter="url(#glow)"/>
+      <circle cx="198" cy="-101" r="32" fill="#d9c1ff"/>
+      <path d="M163-99h70m-70 7h70m-70 8h70" stroke="#7662aa"/>
+      <path d="M9-70l38-24 32 19 25-15 55 27 46-27 22 11 36-26v92H9Z" fill="#785ba8"/>
+      <path d="M9-55l60-26 77 30 28-14 26 8 63-38v83H9Z" fill="#34476c"/>
+      <path d="M9-49l50-18 45 18 33-7 44 17 82-37v63H9Z" fill="#225661"/>
+      <path d="M6-36l61-16 45 14 42-7 37 12 75-22v43q0 5-5 5H11q-5 0-5-5Z" fill="#0c353d"/>
+      <path d="M121-42l44 11-26 4 91 20h-43l-61-20 28-4Z" fill="#69c6bb"/>
+      <path d="M26-150h.1M80-164h.1M211-152h.1M247-121h.1M170-133h.1M54-113h.1" stroke="#c7e2ff" stroke-width="3"/>
+      <path d="M173-151v10m-5-5h10M238-146v6m-3-3h6" stroke="#e6dbff" stroke-width="2"/>
+    </g>
+  </g>
+  <!-- A slim workspace bar, modal editor, shell and activity monitor. -->
+  <g id="workspaces" stroke="none">
+    <rect x="16" y="-166" width="78" height="16" rx="8" fill="#071422"/>
+    <path d="M22-153l6-11 6 11-6-4Z" fill="#8ddcff"/>
+    <rect x="37" y="-164" width="11" height="12" rx="5" fill="#92f8de"/>
+    <g font-family="monospace" font-size="9" font-weight="bold" fill="#bfd3f5">
+      <text x="40" y="-155" fill="#071422">1</text>
+      <text x="51 62 73 84" y="-155">2345</text>
+      <rect x="111" y="-166" width="50" height="16" rx="8" fill="#071422"/>
+      <text x="136" y="-154.5" text-anchor="middle" font-size="11" fill="#e6fff8">13:37</text>
+    </g>
+    <rect x="201" y="-166" width="55" height="16" rx="8" fill="#071422"/>
+    <path d="M208-160q6-5 12 0m-10 3q4-3 8 0m-4 3h.1" stroke="#91f4d9" stroke-width="2"/>
+    <path d="M225-160h3l4-3v10l-4-3h-3Z" fill="#bba3ff"/>
+    <path d="M238-162h11v8h-11zM251-159v2" stroke="#91f4d9" stroke-width="1.6"/>
+    <path d="M240-160h6v4h-6z" fill="#91f4d9"/>
+  </g>
+  <rect id="editor-frame" width="124" height="108" rx="6" fill="#0c1626" fill-opacity=".96" stroke="#85ebd4" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <g id="code" font-family="monospace" font-size="7.2" fill="#d8e2f8">
+    <path d="M4 15H120M15 18V92" stroke="#394b67" stroke-width="1"/>
+    <path d="M7 12V4l7 8V4" fill="none" stroke="#8df7cf" stroke-width="2"/>
+    <text x="20" y="11" font-weight="bold">feeds.ts</text>
+    <text x="73" y="11" fill="#8999bb">api.ts</text>
+    <path d="M6 15H58" stroke="#88f4cc" stroke-width="1.5"/>
+    <rect x="16" y="64" width="106" height="10" fill="#28364e"/>
+    <text x="6" y="24" fill="#7889aa">1<tspan x="6" dy="10">2</tspan><tspan x="6" dy="10">3</tspan><tspan x="6" dy="10">4</tspan><tspan x="6" dy="10">5</tspan><tspan x="6" dy="10" fill="#92f7de">6</tspan><tspan x="6" dy="10">7</tspan></text>
+    <text x="20" y="24"><tspan fill="#d8a9ff">import</tspan> { rss } <tspan fill="#d8a9ff">from</tspan></text>
+    <text x="28" y="34" fill="#97f1be">'./csbuddy'</text>
+    <text x="20" y="54"><tspan fill="#d8a9ff">const</tspan> feed = <tspan fill="#84dfff">rss</tspan>({</text>
+    <text x="28" y="64">topic: <tspan fill="#97f1be">'linux'</tspan>,</text>
+    <text x="28" y="72">limit: <tspan fill="#ffb58b">24</tspan></text>
+    <rect x="68" y="65" width="4" height="8" fill="#f5e4b6"/>
+    <text x="20" y="84">})</text>
+    <rect x="4" y="93" width="116" height="11" rx="2" fill="#2e405a"/>
+    <path d="M4 93H36L42 98.5 36 104H4Z" fill="#8bf1d4"/>
+    <text x="7" y="101" font-weight="bold" fill="#112733">NORMAL</text>
+    <text x="47" y="101" fill="#cbb0ff">git:main</text><text x="96" y="101">6:12</text>
+  </g>
+  <rect id="shell-frame" width="101" height="55" rx="6" fill="#100f25" fill-opacity=".87" stroke="#bba3ff" stroke-width="1.7" vector-effect="non-scaling-stroke"/>
+  <g id="fastfetch" font-family="monospace" font-size="7" fill="#d7e8ff">
+    <text x="6" y="10"><tspan fill="#8affe2">❯</tspan> fastfetch</text>
+    <path d="M6 40L20 14L24 23L19 21L25 26L33 40L23 35Q20 24 17 35Z" fill="#76cafa"/>
+    <path d="M11 36L18 24L15 34Z" fill="#ade6ff"/>
+    <text x="38" y="20" fill="#92f8de" font-weight="bold">dev@arch</text>
+    <text x="38" y="29"><tspan fill="#c4a4ff">WM</tspan> Hyprland</text>
+    <text x="38" y="38"><tspan fill="#c4a4ff">SH</tspan> zsh</text>
+  </g>
+  <g id="shell" font-family="monospace" font-size="7">
+    <use href="#fastfetch"/>
+    <text x="6" y="50" fill="#91f7d7">❯</text>
+    <rect x="14" y="43" width="4" height="8" fill="#dcf6ff"/>
+  </g>
+  <g id="monitor-base" font-family="monospace" font-size="6.8">
+    <rect width="101" height="45" rx="6" fill="#081825" fill-opacity=".94" stroke="#a79cdb" stroke-width="1.7"/>
+    <text x="6" y="10" fill="#95f5d7">CPU</text>
+    <path d="M6 17H95M6 24H95M6 30H95" stroke="#264057" stroke-width=".8" stroke-dasharray="2 2"/>
+    <text x="6" y="40" fill="#c5adff">MEM</text>
+    <path d="M23 37H76" stroke="#36455a" stroke-width="5" stroke-dasharray="1 4"/>
+  </g>
+  <g id="activity" font-family="monospace" font-size="6.8">
+    <use href="#monitor-base"/>
+    <text x="81" y="10" fill="#def1ff">24%</text>
+    <path d="M6 28l8-2 3-5 3 5 6-2 3-11 3 13 4-5 3 3 4-2 6 3 5-10 3 8 4-4 4 4 4-12 3 10 5-4 4 9 4-3 3 2 7-4V30H6Z" fill="#255e5c" stroke="#86ead4" stroke-width="1.4"/>
+    <text x="81" y="40" fill="#def1ff">48%</text>
+    <path d="M23 37H47" stroke="#bcabff" stroke-width="5" stroke-dasharray="1 4"/>
+  </g>
+  <g id="cursor" transform="matrix(1 .216 0 1 120 67)">
+    <path d="M110 97h32" stroke="#94ffde" stroke-width="9" stroke-linecap="square"/>
+  </g>
+  <path id="pointer" transform="matrix(1 .216 0 1 79 65)" d="M157 89v27l7-7 5 10 6-3-6-10 10-1Z" fill="#fff" stroke="#091e21" stroke-width="2"/>
+  </defs>
+  <use href="#background"/>
+  <use href="#stars"/>
+  <g transform="translate(70 -6)">
+    <use href="#front-edge" transform="matrix(1 .216 0 1 12 320)"/>
+    <use href="#side-edge" transform="matrix(1 -.706 0 1 280 378)"/>
+    <use href="#deck"/>
+    <use href="#deck-keys"/>
+    <g transform="matrix(1 .216 -.13 1 112 248)">
+      <use href="#lid-edge"/>
+      <use href="#lid"/>
+      <use href="#workspaces"/>
+      <use href="#editor-frame" x="19" y="-142"/>
+      <use href="#code" x="19" y="-142"/>
+      <use href="#shell-frame" x="151" y="-142"/>
+      <use href="#shell" x="151" y="-142"/>
+      <use href="#activity" x="151" y="-79"/>
+    </g>
+  </g>
+</svg>

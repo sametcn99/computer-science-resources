@@ -88,7 +88,7 @@ export function record(
     db.query('INSERT OR REPLACE INTO worker_state VALUES(?,?,?)').run(
       kind,
       now,
-      JSON.stringify(metrics)
+      JSON.stringify({ ...metrics, workerRssBytes: process.memoryUsage().rss })
     )
     if (attempts) {
       db.query(

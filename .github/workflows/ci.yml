@@ -51,6 +51,9 @@ jobs:
       - name: Verify RSS discovery, persistence and worker scheduling
         run: bun run check:rss
 
+      - name: Verify webhook deliveries, lifecycle and personal feeds
+        run: bun run check:connections
+
       - name: Verify site previews and favicon files
         run: bun run check:previews
 

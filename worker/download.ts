@@ -30,21 +30,7 @@ export async function publicFetch(
 ) {
   const feed = mode === 'feed'
   const image = mode === true
-  if (
-    url.href.length > maxUrlLength ||
-    url.protocol !== 'https:' ||
-    url.username ||
-    url.password ||
-    url.port ||
-    !domain(url)
-  )
-    throw Error('Invalid destination')
-
-  signal.throwIfAborted()
-  const [resolved] = await Bun.dns.lookup(url.hostname, { family: 4, backend: 'system' })
-  if (!resolved || !publicAddress(resolved.address)) throw Error('Non-public address')
-  const address = new URL(url)
-  address.hostname = resolved.address
+  const address = await publicDestination(url, signal)
   return fetch(address, {
     signal,
     redirect: 'manual',
@@ -139,4 +125,23 @@ export async function download(
     linkHeader: response.headers.get('link')?.slice(0, 8192),
     bytes: new Uint8Array(Bun.concatArrayBuffers(chunks)).subarray(0, limit)
   }
+}
+
+export async function publicDestination(url: URL, signal: AbortSignal) {
+  if (
+    url.href.length > maxUrlLength ||
+    url.protocol !== 'https:' ||
+    url.username ||
+    url.password ||
+    url.port ||
+    !domain(url)
+  )
+    throw Error('Invalid destination')
+
+  signal.throwIfAborted()
+  const [resolved] = await Bun.dns.lookup(url.hostname, { family: 4, backend: 'system' })
+  if (!resolved || !publicAddress(resolved.address)) throw Error('Non-public address')
+  const address = new URL(url)
+  address.hostname = resolved.address
+  return address
 }

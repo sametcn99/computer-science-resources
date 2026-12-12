@@ -15,6 +15,11 @@ flowchart LR
     Report --> Git
     Build --> Web["Web image"]
     Build --> Worker["Worker image"]
+    Build --> Delivery["Webhooks image"]
+    Web -->|Connections and private feeds| Delivery
+    Runtime -->|read-only mount| Delivery
+    Delivery --> State["Connections database and key"]
+    Delivery --> Targets["Verified webhook destinations"]
     Browser["Browser"] --> Proxy["Coolify HTTPS proxy"]
     Agent["Crawler or AI agent"] --> Proxy
     Proxy --> Web
@@ -32,9 +37,10 @@ flowchart LR
 | --- | --- | --- |
 | Source catalog | Categories, topics, resource facts, editorial summaries, price and schema validation | [Catalog reader](../data/catalog.ts), [resource data](../data/resources), [schemas](../data/schemas) |
 | Catalog analytics | Count unique pages, domains, categories, pricing and ranking coverage from Git | [Report generator](../scripts/catalog-analytics.ts), [catalog report](catalog-analytics.md) |
-| Build | Construct the page map and search index, compile the catalog and produce the standalone web and worker images | [Catalog compiler](../web/scripts/build-catalog.ts), [Dockerfile](../Dockerfile) |
+| Build | Construct the page map and search index, compile the catalog and produce the app, worker and webhook images | [Catalog compiler](../web/scripts/build-catalog.ts), [Dockerfile](../Dockerfile) |
 | Web application | HTML and JSON routes, search, RSS reads, recommendations, icons, agent discovery, A2A and MCP | [App Router](../web/app), [Next.js configuration](../web/next.config.ts) |
 | Worker | RSS discovery and refresh, preview and favicon enrichment, ranking data refresh, versioned catalog ordering, scheduling and publication | [Worker entry point](../worker/main.ts), [RSS loop](../worker/rss/loop.ts), [metadata loop](../worker/metadata/loop.ts) |
+| Webhooks | Connection management, private feeds, matching, delivery and retries | [API](../webhooks/main.ts), [Queue](../webhooks/store.ts) |
 | Persistent runtime storage | Feed data, two publication versions, runtime FTS5, enrichment and worker health | [Runtime schema](../worker/runtime.ts), [read connection](../shared/runtime/database.ts) |
 | Browser | Resource bookmarks, article bookmarks, read history, RSS views and display preferences | [Catalog store](../web/app/store.ts), [RSS store](../web/app/rss/state.ts) |
 
@@ -45,13 +51,14 @@ The application uses TypeScript, Next.js App Router and React on Bun. Radix UI s
 ```text
 web/             Next.js project, route handlers, UI, assets and the catalog compiler
 worker/          Bun entry point, RSS and metadata loops, database writes and tests
+webhooks/        RSS Connections API, private feeds and delivery queue
 shared/          Shared catalog, resource types, search primitives and SQLite readers
 data/            Editorial JSON, ranking snapshots, schemas and catalog file loading
 scripts/         Repository checks, benchmarks, import tools and Compose test fixtures
 docs/            Architecture, maintenance, agent access and generated catalog analytics
 ```
 
-The web and worker builds consume the editorial model and read contracts from `shared/`. Neither service imports the other service's implementation. The single root Bun lockfile and package manifest keep common versions and commands centralized. The Next.js launcher runs from `web/` while resolving the local storage and editorial input from the repository root. The two images use a common Dockerfile with separate build stages. Build outputs live in `web/.next` and `web/.search`. Local worker state stays in the existing root `.storage` directory.
+The web and worker builds consume the editorial model and read contracts from `shared/`. Neither service imports the other service's implementation. The single root Bun lockfile and package manifest keep common versions and commands centralized. The Next.js launcher runs from `web/` while resolving the local storage and editorial input from the repository root. The three images use a common Dockerfile with separate build stages. Build outputs live in `web/.next` and `web/.search`. Local worker state stays in the existing root `.storage` directory.
 
 ## Catalog source and build
 
@@ -98,12 +105,13 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 
 | Route | Purpose and rendering |
 | --- | --- |
-| `/` and `/resources/…` | All resources, category, topic, price and numbered collection routes. The build generates route parameters. Static HTML includes the initial cards, links and structured data. |
+| `/` | The landing page introduces the archive, RSS reader, Connections, docs, agent tools and API. The interactive tour links to free catalog entries and previews sample posts, delivery recipes and AI agent tool calls. The prompts come from the shared agent guide. Switching examples changes only local component state. The tour closes with an Enter key illustration, a short invitation to explore challenges and courses, and a link to the full library at `/resources`. Home is the first sidebar link. The mobile menu follows the same order. |
+| `/resources` and `/resources/…` | The catalog and API keep `/` as the full collection key. Legacy root URLs with `q`, `price`, `saved`, `sort` or `page` redirect to the archive. All resources, category, topic, price and numbered collection routes. The build generates route parameters. Static HTML includes the initial cards, links and structured data. |
 | `/resource/[slug]` | Editorial summary, price, topic memberships, publisher link and similar resources. The first request renders optional publisher text into the HTML from runtime SQLite. Next.js caches the page and revalidates it on demand after 300 seconds. |
-| `/?saved=1` | All resources with the local Saved filter. The legacy `/saved` path redirects here. The URL holds only a filter flag and public query settings. |
+| `/resources?saved=1` | All resources with the local Saved filter. The legacy `/saved` path redirects here. The URL holds only a filter flag and public query settings. |
 | `/rss` | Dynamically renders the latest available publication and its first 24 articles. The reader handles article search, filters, views and later pages. |
 | `/api/v1/…` | JSON catalog, detail, recommendation, RSS, sponsor and statistics endpoints. Resource and RSS reads share the validated browser-tool queries. |
-| `/api-reference` | Standalone Scalar HTML with a monochrome theme and a self-hosted renderer. Loads the published OpenAPI document and sends requests to the current deployment. |
+| `/api-reference` | Standalone Scalar page with its own navigation and a self-hosted renderer. The route adds metadata in the document head. Loads the published OpenAPI document and sends requests to the current deployment. |
 | `/about` | Project background, subject index and a filterable price table with its [JSON export](../web/app/about/coverage.json/route.ts). |
 | `/sponsor` | Sponsorship options, example placements, GitHub Sponsors and contact details. Static HTML. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |
@@ -117,7 +125,15 @@ Resources within an active virtual window trigger page requests as needed. The b
 
 Related resources are ranked using topic overlap, category, text signals and price. The list avoids repeating the current publisher and returns results in groups of six. Popular picks use an editorial fallback in the compiled catalog. First-page price filters keep the sponsored preview visible and display picks from the selected price tier when available. When a collection render has access to runtime ranks, it can incorporate Tranco and source diversity. Because collection routes are prerendered, a database write does not invalidate published HTML. [Recommendations](../web/app/recommendations.ts) · [Popular picks](../shared/popular.ts)
 
-Canonical paths, metadata, JSON-LD, navigation labels and social card descriptors derive from the catalog. Social cards use local fonts, category graphics and cached icons where available. The production app keeps Next.js ISR output in memory because its root filesystem is read-only. [SEO](../web/app/seo.ts) · [Social cards](../web/app/social.ts)
+Canonical paths, metadata, JSON-LD, navigation labels and social card descriptors derive from the catalog. The navigation, footer and browser tab share the bookshelf in `web/public/logo.svg`. The home hero uses six computer drawings from `web/public/editorial/home-computer.svg`. The Web Animations API scales each model as a single unit. Five differently shaped smoke bursts mask the transitions between models. The keyboards share staggered SVG key rows. The laptop lid rotates around its rear edge using a projected angle. The front, side and display edges thin as the lid opens, while the keyboard and hinge stay fixed. The display lights up after the back rotates out of view, revealing a Hyprland-inspired Linux desktop. An editor makes room for a terminal, then a system monitor tiles below it. The hardware sequence plays once. The desktop then loops simulated shell commands and CPU and memory readings while visible. The graph adds one sample per second, independently of the typing speed. The animation runs no commands and reads no device metrics. Users can pause the desktop or replay the hardware sequence. The standalone SVG, JavaScript-free page and reduced-motion view show a static desktop. Regenerate the PNG and ICO variants and bump the manifest and Apple icon versions when changing the mark. The shared wordmark uses the local six-glyph CSBuddy Display font, also used for the brand on social cards. Inter remains the interface font. Social cards use local fonts, category graphics and cached icons where available. The production app keeps Next.js ISR output in memory because its root filesystem is read-only. [SEO](../web/app/seo.ts) · [Social cards](../web/app/social.ts)
+
+Missing pages return HTTP 404 and use the [shared error page](../web/app/not-found.tsx). Visitors can search the catalog from the header or follow links to the archive, subject index, RSS reader and documentation.
+
+### Static documentation
+
+The build scans Markdown files under `docs/` and generates the documentation homepage and one static page per file, preserving subdirectories. The title comes from the first level-one heading. Bun renders Markdown with raw HTML disabled. The renderer maps links between guides to local routes, links repository files to GitHub and generates SVG diagrams from Mermaid blocks. Each diagram has independent zoom, pan and fit controls. Drag a zoomed diagram, pinch on touchscreens or hold Ctrl or Command while scrolling. With the diagram focused, use + and - to zoom, arrow keys to pan and 0 to fit. Fullscreen is available on supported browsers. The static SVG and source remain readable without JavaScript.
+
+The sitemap includes all guides. Add an optional summary and icon in `web/app/docs/` to customize a new guide’s listing.
 
 ## Search contracts
 
@@ -175,7 +191,7 @@ flowchart LR
 2. A verified `feedUrl` enters the refresh queue immediately. For other resources, discovery recognizes direct XML feeds and checks the first 512 KiB of HTML for same-domain links. Preview jobs queue feed hints in SQLite. Discovery checks hints, HTTP Link headers, HTML alternatives and labeled anchors. A standalone homepage can lead to one linked publication archive. Common paths rotate across attempts and stay scoped to the collection on shared hosts. The worker reuses verified mappings and accepts new feeds only after parsing dated entries.
 3. It downloads feeds with ETag and Last-Modified validators where available. Parsing removes markup from display text and validates article URLs. Legacy HTTP permalinks on the feed host are upgraded to HTTPS. When multiple pages advertise one feed, the explicitly mapped source gets credit. A publisher’s own entry takes precedence over a duplicate Hacker News link. It retains up to 20 entries per feed with a publication date in the last 30 days. Conditional responses avoid reparsing.
 4. Successful feeds receive a new interval based on publication cadence and age, from 10 minutes to one day. Failures retain cached articles, use increasing retry delays and respect a longer `Retry-After`. Unmatched sources retry after six hours, one day, three days and then weekly. Transient network failures use the shorter feed retry schedule.
-5. When content changes or a post expires, it trims cached feeds, deduplicates posts by article URL, orders by publication time, hashes the JSON and atomically publishes the manifest, positions, search rows, source facets and gzip export. An unchanged hash leaves the current version intact.
+5. When content changes or a post expires, it trims cached feeds, excludes English Wikibooks account creation notices, deduplicates posts by article URL, orders by publication time, hashes the JSON and atomically publishes the manifest, positions, search rows, source facets and gzip export. An unchanged hash leaves the current version intact.
 
 [Feed parser and discovery](../worker/rss/feeds.ts) · [Scheduling and publication](../worker/rss/store.ts) · [Hostname scheduling](../worker/rss/hosts.ts)
 
@@ -232,6 +248,7 @@ flowchart TD
 | `web/.search/resources.sqlite` | Read-only image artifact with `items`, `collections`, `membership` and resource FTS5 `terms`. Rebuilt from Git. |
 | `web/.search/catalog.zst` | Read-only image artifact with ordered collections, routes, navigation, editorial descriptions and indexes used by page renderers. |
 | `/storage/csbuddy.sqlite` | Mutable runtime database. Stores the discovered feed mapping, retained feed posts, published exports, article search, website enrichment and worker state. Survives image replacement. |
+| `/connections/connections.sqlite` and `/connections/key` | Webhook service state and encryption key. Preserve both together. |
 | `cs-resources` | Browser storage for resource URLs, up to 150 recent card copies, three explicit public pins and layout preferences. |
 | `cs-resources-rss` | Browser storage for saved article copies, read URLs, display choice, infinite-scroll preference and user-created RSS views. |
 
@@ -248,16 +265,17 @@ The public `/agents` guide documents connection options, browser tools, prompts 
 All catalog representations use the same editorial source and search index. [The request proxy](../web/proxy.ts) serves Markdown for matching archive and resource routes when the client prefers `text/markdown`. HTML and Markdown share the same collection and detail identities. The site advertises discovery links and exposes these surfaces.
 
 - `/llms.txt` outlines the archive and lists search entry points. `/llms-full.txt` enumerates distinct resources with short descriptions and links.
-- `/.well-known/search?q=…` returns up to 20 ranked Markdown results. `/openapi.json` describes the public catalog, RSS, project, export and agent operations. The API catalog links to the specification and standalone Scalar explorer.
+- `/.well-known/search?q=…` returns up to 20 ranked Markdown results. `/openapi.json` describes the catalog, RSS reader, Connections management, private feed formats, project data, exports and agent protocols. The webhook service and OpenAPI generator share [the connection schema](../shared/connection-schema.ts). The API catalog links to the specification and standalone Scalar explorer.
 - The A2A Agent Card at `/.well-known/agent-card.json` declares a A2A 1.0 interface using JSON-RPC 2.0 at `/a2a`. A `SendMessage` call with text search terms returns a direct response from the same full-text query used by Markdown and MCP. DNS-AID uses `_index._agents.csbuddy.dev` as the discovery entry point. [Agent access guide](agent-access.md)
 - Remote MCP shares the eight structured tools and also returns Markdown through `search_resources`. Immutable tool schemas are shared across requests. Each request has its own server and transport. The MCP server card, agent skill index and checksum, ARD and AI catalog documents help clients discover the service.
 - `/mcp` exposes one stateless, public Streamable HTTP tool named `search_resources`. It validates a query and uses the same search function as the public Markdown endpoint.
 - The search form exposes `search_resources` declaratively where catalog search is available. The root layout registers eight structured WebMCP tools for category discovery, filtered catalog browsing, single and batch profiles, recommendations, RSS source discovery, facets and post search. Browsers with WebMCP load the tool definitions from `GET /api/webmcp`. The browser sends bounded, validated arguments to `POST /api/webmcp`. The handler uses the compiled catalog, its SQLite search index and the same runtime RSS query as the reader. The tools read public data without cookies or access to browser storage. [Tool definitions](../web/app/webmcp/schema.ts) · [Agent access guide](agent-access.md)
+- The RSS drawer registers a separate set of [browser-only tools](../web/app/rss/connection-actions.ts) on Connections-enabled instances. They share the drawer's API client and recipe builder, request user approval for private results and management actions, and unregister on unmount. They never enter the public REST tool dispatcher, remote MCP registry or A2A. [Connection tool guide](agent-access.md#browser-tools-for-rss-connections)
 - The sidebar's agent card copies the public URL or a sample prompt.
 
 ## Security boundaries
 
-- The HTTPS proxy exposes the app. The worker has no public domain or published host port. Docker runs both services as the unprivileged `bun` user with read-only root filesystems, all capabilities dropped and privilege escalation disabled. Temporary storage, CPU, memory, PIDs and log rotation are bounded per service. The worker has a dedicated discovery network in Compose. Coolify can also attach services to its project network.
+- The HTTPS proxy exposes the app. The worker and webhook service have no public domain or published host port. Docker runs all three services as the unprivileged `bun` user with read-only root filesystems, all capabilities dropped and privilege escalation disabled. All services have memory and PID limits. The app and worker also have CPU, temporary storage and log rotation limits. The worker has a dedicated discovery network in Compose. Coolify can also attach services to its project network.
 - The worker downloader requires HTTPS, rejects credentials and nondefault ports, resolves and pins an allowed public IPv4 address and repeats validation across permitted redirects. Site and feed redirects stay within the registrable domain. Icon fetches can follow approved HTTPS redirects across domains. Tranco downloads reject redirects. Timeouts and input size limits bound the work.
 - Feed parsing rejects DTD declarations and bounds nesting, entries and resolved URL lengths. Publisher content becomes plain text or normalized image data. The web app reads stored enrichment rather than fetching arbitrary destinations on behalf of requests.
 - SQL filters use parameters. FTS terms are normalized and quoted. A2A and MCP limit body size, validate query input and check browser origins. The app sends CSP, HSTS, permissions, framing, referrer and MIME protections. The CSP permits inline scripts needed by the current Next.js build, the configured Umami host and the Cloudflare analytics beacon paths for the production CSBuddy origin. [Next.js configuration](../web/next.config.ts) · [Download validation](../worker/download.ts) · [Security policy](../SECURITY.md)
@@ -270,18 +288,22 @@ flowchart TD
     Push --> Coolify["Coolify webhook"]
     CI --> Quality["Quality checks"]
     CI --> Smoke["Production Compose smoke test"]
-    Coolify --> Images["Build app and worker images"]
+    Coolify --> Images["Build app, worker and webhook images"]
     Images --> App["App behind the HTTPS proxy"]
     Images --> Worker["Worker with no public route"]
     Worker -->|read and write| Storage["Existing storage volume"]
     Storage -->|read only| App
+    Images --> Hooks["Webhook service"]
+    App -->|HTTP 4318| Hooks
+    Storage -->|read only| Hooks
+    Hooks -->|read and write| Connections["Connections volume"]
 ```
 
-Coolify builds the repository's [Compose definition](../compose.yaml) on the VPS and attaches `storage` to the app and one worker replica. The app listens on port 3000 inside the deployment. The build defaults to `https://csbuddy.dev` as the canonical origin. Build arguments cover the public origin, Umami and build concurrency. Runtime settings cover the shared storage path and worker concurrency. The production webhook can deploy in parallel with GitHub Actions. CI verifies the revision independently of Coolify.
+Coolify builds the repository's [Compose definition](../compose.yaml) on the VPS and shares `storage` across all three services. Only the worker writes to it. Only `webhooks` mounts `connections`. The app listens on port 3000 inside the deployment. The build defaults to `https://csbuddy.dev` as the canonical origin. Build arguments cover the public origin, Umami and build concurrency. Runtime settings cover the shared storage path and worker concurrency. The production webhook can deploy in parallel with GitHub Actions. CI verifies the revision independently of Coolify.
 
 The app health check runs a real resource FTS query, so an empty RSS store can coexist with a healthy catalog. The worker health check expects a published feed and fresh RSS and metadata heartbeats. Each long-running loop clears its previous heartbeat at startup. `/worker.json` returns 503 while readiness is incomplete. `/stats` exposes aggregate counters and job activity from the same database. The worker retains up to 1,440 recorded active batches per loop. Catalog rank publications retain recent active and historical versions for browsers already browsing results. Healthy loops can still have individual failed publishers or an older publication when the feed is unchanged.
 
-Treat the persistent SQLite file as the deployment state that requires backup. Take a consistent online SQLite backup before changing the schema and verify integrity and foreign keys. Recover an incompatible schema with the appropriate image pair and a verified backup while both services are stopped. Build artifacts can be rebuilt from Git. Browser preferences are outside the server backup. The [deployment runbook](maintenance.md#deployment-checks-and-recovery) covers the commands and checks.
+Back up both SQLite databases and the connection encryption key. Take a consistent online SQLite backup before changing the schema and verify integrity and foreign keys. Recover an incompatible schema with matching images and verified backups while all three services are stopped. Build artifacts can be rebuilt from Git. Browser preferences are outside the server backup. The [deployment runbook](maintenance.md#deployment-checks-and-recovery) covers the commands and checks.
 
 ## Verification and performance
 
@@ -292,10 +314,64 @@ Treat the persistent SQLite file as the deployment state that requires backup. T
 | `bun run check:preview-ui` | Inline publisher text, browser requests, conditional responses and versioned SVGs against the offline server fixture |
 | `bun run check:rss` and `bun run check:previews` | Feed parsing, scheduling, persistence, migrations, preview parsing, image handling and fetch restrictions |
 | `bun run check:site`, `bun run check:pagination`, `bun run check:agents` and `bun run check:api` | Production routes, metadata, full-text queries, cursor traversal, catalog discovery, A2A, WebMCP and remote MCP |
-| `bun run check:compose` | Production images on an empty volume, first RSS publication and continued web reads while the worker restarts |
+| `bun run check:compose` | Cold start, RSS publication, private feed persistence across a webhook restart and reads during a worker restart |
 | `bun run check:scrolling`, `bun run check:rss-ui` and `bun run check:loading-ui` | Browser navigation, focus, result windows, filter and view persistence, responsive layouts and loading states |
 | `bun run benchmark`, `bun run benchmark:catalog` and `bun run benchmark:runtime` | Browser scenarios, compiled catalog load and SQLite-backed runtime route costs |
 
 The [Quality and Production smoke jobs](../.github/workflows/ci.yml) use an offline fixture and simulated publishers for repeatability. The [overlap workflow](../.github/workflows/open-pr-overlap.yml) checks for colliding topic edits and duplicate submissions across open pull requests. It reads GitHub data without running pull request code.
 
 The main performance boundaries are the compiled catalog, small paginated payloads, bounded virtual windows, cached enrichment and versioned RSS snapshots. Preserve those boundaries when adding a new route, facet or worker job. See the [benchmark workflow](maintenance.md#performance-benchmarks) for repeatable comparisons.
+
+## Local RSS Connections
+
+The drawer links to the [RSS Connections guide](rss-connections.md), rendered at `/docs/rss-connections` from the same Markdown file.
+
+Run `bun run dev:connections` from the project root after installing dependencies and running `bun run build:catalog`. This starts the RSS loop, Next.js on port 3010, a Bun delivery service on 4318 and an in-memory receiver on 4319. All three listeners bind to loopback. Use **RSS → Connections → New connection → Use local receiver**. Pick filters and a schedule, review the body and create the connection. Copy the six-digit code from [the local inbox](http://127.0.0.1:4319/inbox) within ten minutes. Select **Test webhook** and refresh the inbox. The receiver holds the last ten requests until the process stops.
+
+The reader shows the panel when `WEBHOOK_SERVICE` points to the Bun service. The service accepts public HTTPS destinations on port 443. Only `CSBUDDY_DEMO=1` enables the exact local receiver URL. The RSS worker writes URL-deduplicated events in the publication transaction. The service consumes those events by sequence, skips discoveries during a pause and retains queued deliveries. Digest templates can use `{{articles}}` for the entire array. Singular variables refer to the first article. Interval timers start with the first pending match. The delivery ID is stable across retries. Optional HMAC signatures use SHA-256 over the request body in `X-CSBuddy-Signature`. Run `bun run check:connections` for the offline delivery check.
+
+Management requests use `/api/v1/rss/connections` with `X-CSBuddy: connections`. Creation returns a key once. Subsequent requests use the connection ID and a bearer key. The browser stores keys under `csbuddy.connections.v1`. Recovery links and backup files grant full management access. Key rotation revokes previous links. Keep the service directory (`WEBHOOK_STORAGE`, default `.storage/webhooks`) private and preserve its encryption key with its SQLite database. The service retains completed delivery history for seven days and limits each connection to 500 dispatch attempts per 24 hours.
+
+For a local Compose installation, use `docker compose up -d --build`. The default stack includes the internal delivery service with its own writable volume and read-only access to RSS data. The in-memory test receiver is exclusive to `bun run dev:connections`.
+
+### Drafts and transfers
+
+The editor sends draft tests through the same destination validation and HTTP sender as ordinary deliveries. New routing requires a code. A short-lived in-memory entry binds the challenge to a digest of connection ID, provider, URL, method, headers and routing fields. The service checks the binding again on save. Test sends consume rate limits and bypass the retry queue. Restarting the process clears draft proofs.
+
+The browser validates recovery files and checks each key via the management API. Forgetting a key changes local storage only. Public recipe links use an allowlist in [connection-transfer.ts](../shared/connection-transfer.ts) on both export and import. Recipients start from an unconnected draft.
+
+### Production operations
+
+Use one webhook service replica per connections volume. Compose exposes the UI through the app and keeps port 4318 internal. Set `NEXT_PUBLIC_SITE_URL` to the public origin. Leave demo mode off. The internal `/health` check requires a recent processing heartbeat. Back up the volume with the service stopped or use a consistent SQLite snapshot together with its key. Startup rejects a missing key for an existing database. Redact `/feeds/*` paths in proxy logs because the URL grants read access.
+
+Anonymous creation has global hourly budgets of 120 personal feeds and 60 webhook verification attempts. Verification also limits each hostname to 20 and each destination to five attempts per hour. A destination supports up to ten connections. To enforce 15 creation or recovery requests per client per hour, set `CSBUDDY_CLIENT_IP_HEADER` to a single IP header that the trusted reverse proxy always overwrites. Missing or malformed values then fail closed. The default empty setting uses the service-wide and destination limits.
+
+The worker publishes URL-deduplicated events. A single durable cursor tracks both sequence and the last processed connection in a large event. The matcher selects candidates by source, topic or the unrestricted group, then evaluates remaining predicates. Each transaction processes at most 50 events and 500 candidates. The progress marker and matched articles commit together. Scheduled work uses an indexed wakeup table. Four delivery slots preserve one in-flight request per connection. Rate-limited jobs defer to the current quota reset. Restarting requeues interrupted requests with the same delivery ID.
+
+Standalone personal feeds bypass webhook routing. Each subscription has a read token stored encrypted with a separate digest for lookup. Reads check status and token before consulting an in-memory cache bounded to 128 selections. A change in publication or configuration invalidates the cached selection. Read links support RSS 2.0, Atom and JSON Feed 1.1.
+
+Run `bun run benchmark:connections` to compare 100, 1,000 and 10,000 connections on local SQLite. It measures idle matching, 100 articles spread across 100 topics and a single article matching every connection. Measurements exclude network delivery. The Compose smoke check creates a private feed, restarts the service and checks link persistence and revocation.
+
+### Connection lifecycle
+
+The delivery service checks deadlines on startup and once a minute. Deleting a connection also removes its queued articles and delivery history. The management panel displays the next removal time in the browser’s local time.
+
+| State | Retention |
+| --- | --- |
+| Pending verification | 24 hours from creation or destination change. Resending the ten-minute verification code keeps the original deadline. |
+| Delivery failing | Removal requires 20 consecutive failed attempts and 30 days from their first failure. Success resets both conditions. Twenty consecutive failed HTTP attempts pause delivery. HTTP 401, 403, 404 and 410 pause it immediately. |
+| Manually paused | 90 days from pause. Resuming clears this deadline. |
+| Stopped by recipient | 90 days from unsubscribe. Pending work is cancelled. Saving and verifying the destination again starts a new subscription. |
+| Healthy | No deadline, including periods with no matching articles. |
+
+Existing paused records have no reliable pause date and receive 90 days from migration. Resuming clears the old failure window. An early pause below the threshold has no failure-based removal date.
+
+The Connections editor and delivery worker share preset rendering and validation in `shared/payloads.ts`. Existing connections without a preset use the template renderer. The worker splits per-article requests before rendering, then splits oversized chat digests and enforces per-endpoint Slack pacing. Encrypted queue entries retain the rendered body, format and generated ntfy headers for retries. Legacy string entries remain readable. Thread and forum changes require a new challenge.
+
+The Connections editor maps app-specific settings to webhook URLs, headers and editable templates. Gotify uses an application key header. Make uses its API key header. n8n and ntfy support bearer tokens. The service adds ntfy priority and tags and accounts for unsubscribe text when splitting Discord and ntfy digests. App changes require fresh verification even when the URL stays the same.
+
+Telegram connections use the bot’s encrypted `sendMessage` endpoint and a verified chat ID and optional forum topic. The editor and worker share a Telegram message renderer that uses UTF-16 entity offsets. Queued deliveries share a bot and chat rate limit across topics. The service overrides any template-supplied `chat_id`, requires fresh verification after a chat or topic change and splits long digests before dispatch. Telegram recovery uses the private management link or backup only. A public channel never receives a recovery code or a stop link in message text.
+
+**Recover with webhook** requires the original destination URL. The service sends a separate one-time code to each matching active or paused connection using the stored destination settings. Submit the URL and code within ten minutes to replace the management key. Previous keys and backups for this connection then expire. Both steps use `POST /api/v1/rss/connections/recover` with `url` and an optional `code`.
+
+Each delivery includes a stop-only link in `X-CSBuddy-Unsubscribe` and `List-Unsubscribe`. The default Discord, Slack, Gotify and ntfy messages also show it in the body. Set `NEXT_PUBLIC_SITE_URL` to the reader origin on the webhook service. Opening the link shows a confirmation. Only the confirmed `POST /api/v1/rss/connections/{id}/unsubscribe` with its scoped token cancels future deliveries. An HTTP request already sent can still arrive.

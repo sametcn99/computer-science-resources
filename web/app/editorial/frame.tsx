@@ -20,34 +20,20 @@ export function EditorialPage({
 }) {
   const schema = {
     ...schemaPage(path, path, title, description, [
-      { name: 'All resources', path: '/' },
+      { name: 'Home', path: '/' },
+      ...(path.startsWith('/docs/') ? [{ name: 'Documentation', path: '/docs' }] : []),
       { name: title, path }
     ]),
     '@type': path === '/about' ? 'AboutPage' : 'WebPage'
   }
   return (
     <Shell fullWidth collection={{ base: path }} sections={sections} total={all.length}>
-      <div className="mx-auto max-w-[1440px] px-[clamp(16px,4.5vw,72px)] pb-16 [&_[id]]:scroll-mt-[145px]">
+      <div className="mx-auto max-w-[1440px] px-[clamp(16px,4.5vw,72px)] pt-5 pb-16 [&_[id]]:scroll-mt-[145px]">
         <script
           type="application/ld+json"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Escaped JSON-LD.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
         />
-        <nav
-          aria-label="Project pages"
-          className="flex gap-5 py-4 font-mono text-xs text-(--soft) [&_a]:py-1 [&_a:hover]:text-white [&_[aria-current]]:text-(--slate-12)"
-        >
-          {[
-            ['/about', 'About'],
-            ['/agents', 'Agent guide'],
-            ['/api-reference', 'API reference'],
-            ['/sponsor', 'Sponsorship']
-          ].map(([href, label]) => (
-            <a key={href} href={href} aria-current={path === href ? 'page' : undefined}>
-              {label}
-            </a>
-          ))}
-        </nav>
         {children}
       </div>
     </Shell>

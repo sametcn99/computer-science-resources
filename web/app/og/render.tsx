@@ -7,6 +7,7 @@ import { siteName } from '../shared'
 const siteMark = Bun.file('public/logo.svg')
   .bytes()
   .then((bytes) => 'data:image/svg+xml;base64,' + bytes.toBase64())
+const wordmark = Bun.file('public/csbuddy-display.ttf').arrayBuffer()
 const fonts = Promise.all(
   ([500, 700] as const).map(async (weight) => ({
     name: 'Inter',
@@ -183,7 +184,11 @@ export async function renderCard(card: SocialCard) {
         }}
       >
         <img src={mark} width={40} height={40} alt="" />
-        <span style={{ marginLeft: 16 }}>{siteName}</span>
+        <span
+          style={{ marginLeft: 12, fontFamily: 'CSBuddy Display', letterSpacing: 0, fontSize: 34 }}
+        >
+          {siteName}
+        </span>
       </div>
       <div
         style={{
@@ -297,6 +302,10 @@ export async function renderCard(card: SocialCard) {
         <span style={{ color: accent }}>{card.badge}</span>
       </div>
     </div>,
-    { width: 1200, height: 630, fonts: await fonts }
+    {
+      width: 1200,
+      height: 630,
+      fonts: [...(await fonts), { name: 'CSBuddy Display', weight: 700, data: await wordmark }]
+    }
   )
 }

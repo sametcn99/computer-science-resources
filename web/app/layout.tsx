@@ -12,6 +12,12 @@ import '@radix-ui/colors/amber-dark.css'
 import '@radix-ui/colors/violet-dark.css'
 import '../.tailwind/csbuddy-tailwind.css'
 
+const display = localFont({
+  src: '../public/csbuddy-display.ttf',
+  weight: '700',
+  variable: '--csbuddy-display',
+  adjustFontFallback: false
+})
 const inter = localFont({
   src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
   weight: '100 900',
@@ -24,7 +30,7 @@ export const metadata: Metadata = {
     Object.entries(agentSearch).map(([key, value]) => ['agent:' + key, value])
   ),
   manifest: '/site.webmanifest',
-  icons: { icon: siteLogoPath, apple: '/apple-touch-icon.png?v=2' }
+  icons: { icon: siteLogoPath, apple: '/apple-touch-icon.png?v=3' }
 }
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#111113' }
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -55,7 +61,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         [:where(&)_svg]:stroke-[1.8] [:where(&)_svg]:size-[18px] [:where(&)_:focus-visible]:[outline:2px_solid_var(--accent)]
         [:where(&)_:focus-visible]:outline-offset-[3px] max-1200:[--side:252px] max-1200:[--gap:24px]
         max-700:[--gap:16px] max-700:scroll-pt-[130px] max-700:[:where(&)_h1]:text-[24px]
-        motion-reduce:[transition:none]! motion-reduce:[:where(&)_*]:[transition:none]! dark ${inter.variable}`}
+        motion-reduce:[transition:none]! motion-reduce:[:where(&)_*]:[transition:none]! dark ${inter.variable} ${display.variable}`}
     >
       <body id="top" data-catalog={catalogOrderId}>
         <WebMcpTools />

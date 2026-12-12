@@ -48,7 +48,7 @@ try {
       (response.url().includes('rank=' + first) ||
         (response.url().includes('rank=latest') && response.headers()['x-catalog-rank'] === first))
   )
-  await page.goto('/?sort=3')
+  await page.goto('/resources?sort=3')
   await ranked
   const links = page.locator('.results h2 a')
   const displayed = () =>
@@ -102,7 +102,7 @@ try {
     else await route.continue()
   })
   // Popularity pins the current publication, including after expiry.
-  await expired.goto('/?sort=3')
+  await expired.goto('/resources?sort=3')
   await expired
     .locator('main .results[aria-busy=false] .card')
     .first()

@@ -1,4 +1,5 @@
 'use client'
+import { Wordmark } from '../wordmark'
 import { useEffect, useState } from 'react'
 import type { WorkerStatus } from '../../../shared/runtime/worker-status'
 
@@ -48,7 +49,11 @@ export default function Monitor({ initial }: { initial?: WorkerStatus }) {
       id="main"
     >
       <nav>
-        <a href="/">← CSBuddy</a>
+        <a href="/">
+          <span>
+            ← <Wordmark />
+          </span>
+        </a>
         <a href="/worker.json">View JSON ↗</a>
       </nav>
       <h1>Worker status</h1>

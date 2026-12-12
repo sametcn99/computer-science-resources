@@ -96,7 +96,8 @@ async function checkPage(url: URL) {
     })
     .transform(html)
   if (url.pathname === '/api-reference') {
-    expect(html).toContain('<h1>CSBuddy Public API Reference</h1>')
+    expect(html).not.toContain('<header')
+    expect(html).toContain('application/ld+json')
     expect(html).toContain('name="description"')
     expect(html).toContain('<title>CSBuddy Public API Reference</title>')
     expect(html).toContain('src="/api-reference/scalar.js"')
@@ -143,6 +144,21 @@ async function checkPage(url: URL) {
     const crumbs = schema.breadcrumb.itemListElement
     expect(crumbs.at(-1)?.item, url.pathname).toBe(target)
     for (const [i, crumb] of crumbs.entries()) expect(crumb.position).toBe(i + 1)
+  }
+  if (url.pathname === '/') {
+    expect(schema['@type']).toBe('WebPage')
+    for (const href of ['/resources', '/rss', '/agents']) expect(edges.has(href), href).toBeTrue()
+    return
+  }
+  if (url.pathname === '/docs') {
+    for (const path of paths.keys())
+      if (path.startsWith('/docs/')) expect(edges.has(path), path).toBeTrue()
+    return
+  }
+  if (url.pathname.startsWith('/docs/')) {
+    expect(edges.has('/docs')).toBeTrue()
+    expect(html).toContain('<article')
+    return
   }
   if (url.pathname === '/about') {
     expect(schema['@type']).toBe('AboutPage')
@@ -242,7 +258,7 @@ async function checkPage(url: URL) {
   expect(links, url.pathname).toStrictEqual(
     schema.mainEntity.itemListElement.map((item) => item.url)
   )
-  if (url.pathname === '/' || url.pathname.startsWith('/resources/page/')) {
+  if (url.pathname === '/resources' || url.pathname.startsWith('/resources/page/')) {
     for (const item of schema.mainEntity.itemListElement) {
       expect(!listed.has(item.url), item.url).toBeTruthy()
       listed.add(item.url)
@@ -312,6 +328,7 @@ new HTMLRewriter()
     }
   })
   .transform(home)
+expect([...sidebarLinks].slice(0, 3)).toEqual(['/', '/resources', '/rss'])
 expect(hasSuggestion, 'Missing navigation suggestion link').toBeTruthy()
 expect(hasGitHubShortcut, 'Unexpected navigation GitHub link').toBeFalse()
 expect(
@@ -356,7 +373,7 @@ for (const category of categories) {
     }
   }
 }
-expect((await checkPicks('/', expected)) > 0, 'Missing popular picks').toBeTruthy()
+expect((await checkPicks('/resources', expected)) > 0, 'Missing popular picks').toBeTruthy()
 const distance = new Map([['/', 0]])
 for (const [path, depth] of distance) {
   for (const link of graph.get(path) ?? []) {
@@ -380,15 +397,25 @@ for (const [page, links] of related) {
   const hosts = [page, ...links].map((link) => host(details.get(link)!))
   expect(new Set(hosts).size, page).toBe(hosts.length)
 }
-expect((await fetch(new URL('/resource/nonexistent-for-test', base))).status).toBe(404)
+for (const path of [
+  '/resource/nonexistent-for-test',
+  '/docs/missing-for-test',
+  '/resources/unknown-category-for-test',
+  '/missing-for-test'
+]) {
+  const response = await fetch(new URL(path, base))
+  expect(response.status, path).toBe(404)
+  const html = await response.text()
+  expect(html, path).toContain('Page not found')
+  expect(html, path).toContain('content="noindex"')
+}
 const legacySaved = await fetch(new URL('/saved?q=sql&price=free', base), { redirect: 'manual' })
 expect(legacySaved.status).toBe(308)
 const savedTarget = new URL(legacySaved.headers.get('location')!, base)
-expect(savedTarget.pathname).toBe('/')
+expect(savedTarget.pathname).toBe('/resources')
 expect(savedTarget.searchParams.get('saved')).toBe('1')
 expect(savedTarget.searchParams.get('q')).toBe('sql')
 expect(savedTarget.searchParams.get('price')).toBe('free')
-expect((await fetch(new URL('/resources/unknown-category-for-test', base))).status).toBe(404)
 console.log(
   `Verified ${urls.length} sitemap pages, ${listed.size} unique links, popular picks and legacy routes.`
 )
