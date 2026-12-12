@@ -24,8 +24,8 @@ Category URL counts are unique within each category. A resource can appear in mu
 
 | Category                     | Topics | Unique URLs |
 | ---------------------------- | -----: | ----------: |
-| Interactive Coding Platforms |      5 |       1,475 |
-| Online Learning Platforms    |      2 |         637 |
+| Interactive Coding Platforms |      5 |       1,474 |
+| Online Learning Platforms    |      2 |         638 |
 | Interview Preparation        |      3 |         524 |
 | Linux &amp; DevOps Labs      |      4 |         979 |
 | Networking                   |      3 |         414 |
