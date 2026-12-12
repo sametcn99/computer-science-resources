@@ -59,6 +59,7 @@ COPY web/scripts/build-catalog.ts ./web/scripts/
 COPY web/app/shared.ts ./web/app/
 COPY web/app/search-db/build.ts web/app/search-db/common.ts ./web/app/search-db/
 COPY scripts/validate.ts scripts/catalog-validation.ts scripts/catalog-validation.test.ts ./scripts/
+COPY scripts/merge_resources.ts scripts/cli-options.ts ./scripts/
 RUN bun run validate && bun run build:catalog
 
 FROM catalog-inputs AS build
