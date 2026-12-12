@@ -11,7 +11,7 @@ process.env.CSBUDDY_STORAGE = root
 process.env.CSBUDDY_OUTBOUND_DB = root + '/outbound.sqlite'
 const { openStore, publish } = await import('../worker/rss/store')
 const { relatedPosts, publisherPosts, learningResources } = await import('../web/app/rss/article')
-const { resourcePosts } = await import('../web/app/rss/resource-posts')
+const { resourcePosts, resourcePublishers } = await import('../web/app/rss/resource-posts')
 const { buildFeed } = await import('../worker/rss/search-index')
 const { identify } = await import('../worker/rss/permalinks')
 const { current } = await import('../shared/rss/publication')
@@ -36,6 +36,9 @@ try {
   db.run('UPDATE feeds SET posts=?', [JSON.stringify([post])])
   publish(db, now)
   const item = current(db).initial[0]
+  const version = current(db).version
+  expect(resourcePublishers(version, db, now)).toEqual([[url]])
+  expect(resourcePublishers(version, db, item.expiresAt)).toEqual([])
   const id = item.articleId!
   const catalog = new Database(':memory:')
   catalog.run(
@@ -171,6 +174,12 @@ try {
     alias,
     url
   ])
+  db.run("UPDATE publications SET facets=? WHERE version='latest'", [
+    JSON.stringify(
+      [item, candidates[6], candidates[7]].map(({ source }) => [source.url, source.name])
+    )
+  ])
+  expect(resourcePublishers('latest', db, now)).toEqual([[url, alias]])
   const selected = resourcePosts(
     alias,
     [item.source, candidates[1].source, candidates[6].source, candidates[7].source],

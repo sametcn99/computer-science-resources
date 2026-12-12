@@ -16,6 +16,25 @@ try {
   await page.goto('/resource/leetcode.com')
   await page.getByRole('button', { name: 'Load more similar resources' }).click()
   await page.locator('.results .card').nth(11).waitFor()
+  // The fixture publishes only a few catalog sources. Follow one card with
+  // stacking enabled and verify that the reader opens on individual articles.
+  const { resources } = await (await page.request.get('/rss/meta.json?resources=1')).json()
+  const publisher = resources[0][0]
+  await page.goto('/resources?' + new URLSearchParams({ q: publisher }))
+  const filter = new URLSearchParams({ source: publisher })
+  const rssLink = page.locator('.card a[href="/rss?' + filter + '"]').first()
+  await rssLink.waitFor({ state: 'attached' })
+  if (!(await rssLink.isVisible()))
+    await page.locator('.source-stack').filter({ has: rssLink }).locator('summary').click()
+  expect(await rssLink.getAttribute('aria-label')).toStartWith('View RSS posts from ')
+  await rssLink.click()
+  await page.waitForURL('**/rss?source=*')
+  const articles = page.locator('.rss .card[data-post-url]')
+  await articles.first().waitFor()
+  const { rows } = await (await page.request.get('/rss/search.json?' + filter)).json()
+  expect(
+    await articles.evaluateAll((cards) => cards.map((card) => card.getAttribute('data-post-url')))
+  ).toEqual(rows.map((row: { url: string }) => row.url))
   const extraSources = Array.from({ length: 45 }, (_, i) => [
     `https://fixture-publisher-${i + 1}.example/`,
     `Fixture publisher ${i + 1}`

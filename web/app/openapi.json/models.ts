@@ -109,7 +109,15 @@ export const schemas = {
     ['title', 'url', 'summary', 'published', 'source']
   ),
   PostPage: object({ version: text, total: integer, rows: array(ref('Post')), next: nullableInt }),
-  Publication: object({ count: integer, updated: text, version: text }),
+  Publication: object(
+    {
+      count: integer,
+      updated: text,
+      version: text,
+      resources: array({ ...array(url), minItems: 1 })
+    },
+    ['count', 'updated', 'version']
+  ),
   RssTopics: object({ version: text, topics: array(object({ name: text, count: integer })) }),
   Preset: object({ id: text, name: text, filters }),
   Preview: {

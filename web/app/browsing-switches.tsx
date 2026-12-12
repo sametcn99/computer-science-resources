@@ -48,11 +48,13 @@ function Switch({
 
 export function BrowsingSwitches({
   infinite,
+  showStack = true,
   setInfinite,
   children
 }: {
   children?: ReactNode
   infinite: boolean
+  showStack?: boolean
   setInfinite: (value: boolean) => void
 }) {
   const { stacked, setStacked } = usePreferences()
@@ -62,7 +64,7 @@ export function BrowsingSwitches({
               @max-[340px]:[&_.scroll-mode]:text-xs @max-[340px]:[&_.switch-track]:w-[18px] @max-[340px]:[&_.switch-thumb]:transform-none!"
     >
       <Switch label="Infinite scroll" checked={infinite} onChange={setInfinite} />
-      <Switch label="Stack by source" checked={stacked} onChange={setStacked} />
+      {showStack && <Switch label="Stack by source" checked={stacked} onChange={setStacked} />}
       {children}
     </div>
   )

@@ -3,7 +3,6 @@ import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'reac
 import type { Post } from '../../../shared/rss/posts'
 import { pageSize } from '../shared'
 import { FeedSponsor } from './feed-sponsor'
-import { usePreferences } from '../store'
 import { SourceStacks } from '../source-stacks'
 import { useResultWindow } from '../use-result-window'
 
@@ -11,11 +10,11 @@ type Props = {
   posts: Post[]
   view: 'grid' | 'list' | 'compact'
   sponsor: boolean
+  stacked: boolean
   children: (post: Post) => ReactNode
 }
 
-export function FeedResults({ posts, view, sponsor, children }: Props) {
-  const stacked = usePreferences((state) => state.stacked)
+export function FeedResults({ posts, view, sponsor, stacked, children }: Props) {
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
   const [hydrated, setHydrated] = useState(false)
   useLayoutEffect(() => setHydrated(true), [])

@@ -3227,6 +3227,15 @@
       "description": "Written articles and engineering notes on Linux and operating-system engineering.",
       "summary": "Hayden James Engineering Blog publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
+    },
+    {
+      "name": "Samet Can Cıncık’s Blog",
+      "url": "https://sametcc.me/blog",
+      "addedAt": "2026-12-12T17:46:58Z",
+      "feedUrl": "https://sametcc.me/rss.xml",
+      "description": "Explore React and TypeScript architecture and how to evaluate AI model benchmarks.",
+      "summary": "Samet Can Cıncık’s English engineering posts compare a server-rendered Next.js inbox with a live Vite dashboard. Follow how each application loads data, handles forms and tests components. A separate essay examines how benchmark design shapes claims about new AI models.",
+      "price": "free"
     }
   ]
 }

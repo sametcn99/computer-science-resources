@@ -1,5 +1,6 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import * as Toggle from '@radix-ui/react-toggle-group'
 import {
   AlignJustify,
@@ -68,6 +69,15 @@ function orderPosts(posts: Post[], oldest: boolean) {
   )
 }
 
+function filtersFromUrl(params: URLSearchParams) {
+  const parsed = readFilters(params)
+  while (filterParams(parsed).toString().length > maxFilterLength) {
+    if (parsed.sources.length) parsed.sources.pop()
+    else parsed.topics.pop()
+  }
+  return parsed
+}
+
 export default function Reader({
   connections,
   telegram,
@@ -94,13 +104,17 @@ export default function Reader({
   rssCount: number
 }) {
   const [now, setNow] = useState(Date.parse(initialUpdated) || 0)
-  const [filters, setFilters] = useState(defaults)
+  const paramsFromUrl = useSearchParams()
+  const [filters, setFilters] = useState(() =>
+    filtersFromUrl(paramsFromUrl ?? new URLSearchParams())
+  )
   const { tab, query, topics: selectedTopics, sources: selectedSources, oldest } = filters
   const stackPreference = usePreferences((state) => state.stacked)
   const [needSources, setNeedSources] = useState(false)
   const [paused, setPaused] = useState(false)
   const [mounted, setMounted] = useState(false)
-  const stacked = mounted && stackPreference
+  // A single publisher filter should open directly on its articles.
+  const stacked = mounted && stackPreference && selectedSources.length !== 1
   const [limit, setLimit] = useState(pageSize)
   const input = useRef<HTMLInputElement>(null)
   const nextPage = useRef<HTMLButtonElement>(null)
@@ -110,15 +124,9 @@ export default function Reader({
     setMounted(true)
     useReader.persist?.rehydrate()
     function restoreFilters() {
-      const parsed = readFilters(new URLSearchParams(location.search))
-      while (filterParams(parsed).toString().length > maxFilterLength) {
-        if (parsed.sources.length) parsed.sources.pop()
-        else parsed.topics.pop()
-      }
-      setFilters(parsed)
+      setFilters(filtersFromUrl(new URLSearchParams(location.search)))
       setLimit(pageSize)
     }
-    restoreFilters()
     window.addEventListener('popstate', restoreFilters)
     setNow(Date.now())
     const timer = setInterval(() => setNow(Date.now()), 60000)
@@ -400,6 +408,7 @@ export default function Reader({
           </div>
           <div className="flex flex-col gap-2 @min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:justify-between @max-[640px]:[&_.scroll-mode]:flex-1">
             <BrowsingSwitches
+              showStack={selectedSources.length !== 1}
               infinite={infinite}
               setInfinite={(value) => {
                 setPaused(false)
@@ -518,6 +527,7 @@ export default function Reader({
           <FeedResults
             key={JSON.stringify([tab, params.toString(), feed.latest.version])}
             posts={visiblePosts}
+            stacked={stacked}
             sponsor={tab === 'All'}
             view={view}
           >

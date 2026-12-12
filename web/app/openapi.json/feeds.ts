@@ -284,7 +284,13 @@ export const dataPaths = {
       'getPublication',
       'Get the RSS version and article count',
       ref('Publication'),
-      [],
+      [
+        parameter(
+          'resources',
+          choice('1'),
+          'Include groups of resource URLs with active posts. The first URL is the RSS source filter, followed by aliases sharing its feed.'
+        )
+      ],
       { description: 'An empty feed has count 0, version "empty" and an empty updated timestamp.' }
     )
   },

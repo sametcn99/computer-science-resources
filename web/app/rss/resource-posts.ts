@@ -10,6 +10,29 @@ export type PostLink = Pick<Post, 'title' | 'source'> & {
   expiresAt: number
 }
 
+// Each group starts with the URL the reader filters on, followed by catalog
+// aliases of the same feed. Only inspect articles until one live post matches.
+export function resourcePublishers(version: string, db = runtime(), now = Date.now()) {
+  if (!db) return []
+  const groups = new Map<string, string[]>()
+  const rows = db.query<{ publisher: string; alias: string | null }, [string, number]>(`
+    SELECT f.value ->> 0 AS publisher, alias.url AS alias
+    FROM publications p, json_each(p.facets) f
+    LEFT JOIN sources s ON s.url=(f.value ->> 0)
+    LEFT JOIN sources alias ON alias.feed=s.feed AND alias.url<>s.url
+    WHERE p.version=? AND EXISTS (
+      SELECT 1 FROM articles a CROSS JOIN positions i ON i.article=a.id AND i.slot=p.slot
+      WHERE a.source=(f.value ->> 0) AND json_extract(a.payload,'$.expiresAt')>?
+        AND json_extract(a.payload,'$.kind') IS NULL
+    )`)
+  for (const { publisher, alias } of rows.iterate(version, now)) {
+    const group = groups.get(publisher) ?? [publisher]
+    if (alias) group.push(alias)
+    groups.set(publisher, group)
+  }
+  return [...groups.values()]
+}
+
 export function resourcePosts(
   url: string,
   related: Pick<Entry, 'url'>[],

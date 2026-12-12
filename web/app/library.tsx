@@ -4,7 +4,7 @@ import { Wordmark } from './wordmark'
 import { focusAfterRemoval } from './archive-position'
 import { copyText, notify } from './notice'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
 import { priceLabels } from '../../data/pricing.json'
 import * as Dialog from '@radix-ui/react-dialog'
 import {
@@ -90,17 +90,29 @@ const icons: Record<string, LucideIcon> = {
   'practice-projects': FolderCode,
   'articles-research': Newspaper
 }
-let metadata: { until: number; value: Promise<{ count: number } | null> } | undefined
-function feedCount() {
-  if (!metadata || metadata.until < Date.now())
-    metadata = {
-      until: Date.now() + 60000,
-      value: fetch('/rss/meta.json')
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null)
-    }
-  return metadata.value
+const ResourcePublishers = createContext<Map<string, string> | undefined>(undefined)
+type FeedMetadata = { count: number; publishers: Map<string, string> }
+const metadata = new Map<boolean, { until: number; value: Promise<FeedMetadata | null> }>()
+
+function feedMetadata(resources: boolean) {
+  const cached = metadata.get(resources)
+  if (cached && cached.until > Date.now()) return cached.value
+  const value = fetch(resources ? '/rss/meta.json?resources=1' : '/rss/meta.json')
+    .then(async (response) => {
+      if (!response.ok) return null
+      const { count, resources: groups = [] }: { count: number; resources?: string[][] } =
+        await response.json()
+      const publishers = new Map<string, string>()
+      for (const group of groups) {
+        for (const url of group) publishers.set(url, group[0])
+      }
+      return { count, publishers }
+    })
+    .catch(() => null)
+  metadata.set(resources, { until: Date.now() + 60000, value })
+  return value
 }
+
 function Sidebar({
   collection: c,
   sections,
@@ -109,17 +121,6 @@ function Sidebar({
   close
 }: Navigation & { close?: () => void }) {
   const categoryGroup = useId()
-  const [liveCount, setLiveCount] = useState(rssCount)
-  useEffect(() => {
-    if (c.base === '/rss') return
-    let current = true
-    feedCount().then((meta) => {
-      if (current && meta && Number.isSafeInteger(meta.count)) setLiveCount(meta.count)
-    })
-    return () => {
-      current = false
-    }
-  }, [c.base])
   return (
     <nav aria-label="Resource library">
       <h2>Library</h2>
@@ -139,7 +140,7 @@ function Sidebar({
         aria-current={c.base === '/rss' ? 'page' : undefined}
         beforeNavigate={close}
       >
-        <Rss /> RSS Feed<span>{c.base === '/rss' ? rssCount : liveCount}</span>
+        <Rss /> RSS Feed<span>{rssCount}</span>
       </SiteLink>
       <h2>Categories</h2>
       {sections.map((s) => {
@@ -231,11 +232,13 @@ export function Card({
 }) {
   const { saved, toggle } = usePreferences()
   const marked = saved.includes(r.url)
+  const publisher = useContext(ResourcePublishers)?.get(r.url)
   const Icon = icons[r.category] ?? FolderCode
   const Heading = related ? 'h3' : 'h2'
   return (
     <li
-      className="card data-[returned=true]:border-(--mint-8) flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
+      data-has-rss={publisher ? true : undefined}
+      className="card min-[951px]:[.list_&]:data-has-rss:pr-[96px] data-[returned=true]:border-(--mint-8) flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
         [transition:background_0.15s,border-color_0.15s] [&:hover]:border-(--slate-7)
         [&:hover]:[background:color-mix(in_srgb,var(--slate-2)_75%,var(--slate-3))] [&_:is(h2,h3)]:text-[16px]
         [&_:is(h2,h3)]:leading-[1.35] [&_:is(h2,h3)]:font-[620] [&_:is(h2,h3)]:tracking-[-0.35px] [&_:is(h2,h3)]:wrap-anywhere
@@ -261,7 +264,7 @@ export function Card({
       aria-setsize={size}
     >
       <div
-        className="resource flex items-center gap-[12px] mr-[31px] min-h-[34px] [.list_&]:m-0 max-950:[.list_&]:mr-[30px]
+        className="resource [[data-has-rss]_&]:pr-[44px] min-[951px]:[.list_[data-has-rss]_&]:pr-0 flex items-center gap-[12px] mr-[31px] min-h-[34px] [.list_&]:m-0 max-950:[.list_&]:mr-[30px]
           [.skeleton-results[data-skeleton-feed=grid]_&]:mbe-[16px]
           [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-area:source]
           [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:min-h-[24px]
@@ -292,28 +295,41 @@ export function Card({
           {!related && <NewResource addedAt={r.addedAt} />}
         </Heading>
       </div>
-      <button
-        type="button"
-        className="bookmark absolute top-[16px] right-[12px] text-[#a1a7ae] rounded-[7px] z-1 size-[36px] [&:hover]:text-(--accent)
-          [&:hover]:[background:var(--slate-3)] aria-pressed:text-(--accent) aria-pressed:[background:var(--slate-3)]
-          [&[aria-pressed=true]_svg]:fill-[currentColor] [.list_&]:top-[calc(50%-18px)] max-950:[.list_&]:top-[16px]
-          max-700:[.list_&]:top-[9px] [.rss-actions_&_svg]:size-[18px] [.rss_.results:not(.grid-view)_&]:relative
-          [.rss_.results:not(.grid-view)_&]:inset-auto"
-        aria-label={'Save ' + r.name}
-        title={marked ? 'Remove from saved' : 'Save resource'}
-        aria-pressed={marked}
-        onClick={(event) => {
-          if (
-            marked &&
-            location.pathname === '/resources' &&
-            new URLSearchParams(location.search).get('saved') === '1'
-          )
-            focusAfterRemoval(event.currentTarget)
-          toggle(r)
-        }}
+      <div
+        className="absolute top-[16px] right-[12px] z-1 flex text-[#a1a7ae] [&>*]:size-[36px] [&>*]:rounded-[7px]
+          [&>*:hover]:text-(--accent) [&>*:hover]:bg-(--slate-3) [.list_&]:top-[calc(50%-18px)]
+          max-950:[.list_&]:top-[16px] max-700:[.list_&]:top-[9px]"
       >
-        <Bookmark />
-      </button>
+        {publisher && (
+          <SiteLink
+            href={'/rss?' + new URLSearchParams({ source: publisher })}
+            aria-label={'View RSS posts from ' + r.name}
+            title={'View RSS posts from ' + r.name}
+            className="justify-center"
+          >
+            <Rss aria-hidden="true" />
+          </SiteLink>
+        )}
+        <button
+          type="button"
+          className="bookmark aria-pressed:text-(--accent) aria-pressed:[background:var(--slate-3)]
+          [&[aria-pressed=true]_svg]:fill-[currentColor]"
+          aria-label={'Save ' + r.name}
+          title={marked ? 'Remove from saved' : 'Save resource'}
+          aria-pressed={marked}
+          onClick={(event) => {
+            if (
+              marked &&
+              location.pathname === '/resources' &&
+              new URLSearchParams(location.search).get('saved') === '1'
+            )
+              focusAfterRemoval(event.currentTarget)
+            toggle(r)
+          }}
+        >
+          <Bookmark />
+        </button>
+      </div>
       <p>
         {reason && <span className="text-(--accent) text-xs">{reason} · </span>}
         {r.accessCheck?.status === 'unconfirmed' && <strong>Access unconfirmed · </strong>}
@@ -361,6 +377,18 @@ export function Shell({
   children
 }: Navigation & { fullWidth?: boolean; searchForm?: React.ReactNode; children: React.ReactNode }) {
   const [drawer, setDrawer] = useState(false)
+  const [feed, setFeed] = useState<FeedMetadata | null>(null)
+  const showSidebar = !fullWidth || drawer
+  useEffect(() => {
+    if (!showSidebar || c.base === '/rss') return
+    let active = true
+    feedMetadata(c.base.startsWith('/resource')).then((meta) => {
+      if (active) setFeed(meta)
+    })
+    return () => {
+      active = false
+    }
+  }, [c.base, showSidebar])
 
   useEffect(() => {
     if (!usePreferences.persist?.hasHydrated()) usePreferences.persist?.rehydrate()
@@ -420,7 +448,7 @@ export function Shell({
                   collection={c}
                   sections={sections}
                   total={total}
-                  rssCount={rssCount}
+                  rssCount={rssCount ?? feed?.count}
                   close={() => setDrawer(false)}
                 />
               </Dialog.Content>
@@ -499,9 +527,16 @@ export function Shell({
             [aside:where(&)_a+h2]:[border-top:1px_solid_var(--line)] max-1200:[aside:where(&)_nav]:px-[10px]
             max-950:[aside:where(&)]:hidden"
           >
-            <Sidebar collection={c} sections={sections} total={total} rssCount={rssCount} />
+            <Sidebar
+              collection={c}
+              sections={sections}
+              total={total}
+              rssCount={rssCount ?? feed?.count}
+            />
           </aside>
-          <PageContent>{children}</PageContent>
+          <ResourcePublishers.Provider value={feed?.publishers}>
+            <PageContent>{children}</PageContent>
+          </ResourcePublishers.Provider>
         </div>
       )}
     </>
