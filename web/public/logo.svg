@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <title>CSBuddy</title>
-  <rect x="3" y="11" width="10" height="27" rx="2.8" fill="#56c8b4"/>
-  <rect x="16" y="3" width="11" height="35" rx="3" fill="#91f4d9"/>
-  <path d="M6 17h4M6 32h4M19 10h5M19 14h5" stroke="#15423e" stroke-width="2.1" stroke-linecap="round"/>
-  <circle cx="21.5" cy="31.5" r="2" fill="#15423e"/>
-  <g transform="rotate(-16 37 24)">
+  <g id="book-teal">
+    <rect x="3" y="11" width="10" height="27" rx="2.8" fill="#56c8b4"/>
+    <path d="M6 17h4M6 32h4" stroke="#15423e" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+  <g id="book-mint">
+    <rect x="16" y="3" width="11" height="35" rx="3" fill="#91f4d9"/>
+    <path d="M19 10h5M19 14h5" stroke="#15423e" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="21.5" cy="31.5" r="2" fill="#15423e"/>
+  </g>
+  <g id="book-violet" transform="rotate(-16 37 24)">
     <rect x="32" y="10" width="10" height="28" rx="2.8" fill="#bba3ff"/>
     <path d="M35 16h4M35 32h4" stroke="#412e6d" stroke-width="2.1" stroke-linecap="round"/>
   </g>
-  <rect x="1" y="41" width="46" height="4.5" rx="2.25" fill="#86ead4"/>
+  <rect id="shelf" x="1" y="41" width="46" height="4.5" rx="2.25" fill="#86ead4"/>
 </svg>

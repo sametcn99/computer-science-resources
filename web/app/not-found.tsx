@@ -2,7 +2,7 @@ import { ArrowRight, BookOpen, LibraryBig, Rss } from 'lucide-react'
 import { all, sections } from './catalog'
 import { Shell } from './library'
 import { SiteLink } from './navigation'
-import { siteName } from './shared'
+import { siteLogoPath, siteName } from './shared'
 
 export const metadata = {
   title: 'Page not found | ' + siteName,
@@ -70,11 +70,17 @@ function MissingIllustration() {
           fill="none"
           opacity=".5"
         />
-        <g fill="#8cebd5">
-          <rect x="233" y="100" width="10" height="30" rx="1.5" />
-          <rect x="247" y="90" width="10" height="40" rx="1.5" />
-          <rect x="261" y="97" width="11" height="34" rx="1.5" transform="rotate(-16 261 97)" />
-          <path d="M232 137h52" stroke="#8cebd5" strokeWidth="4" />
+        <g transform="translate(219.6 74.6) scale(1.6)">
+          <use href={siteLogoPath + '#shelf'} />
+          <g transform="translate(23 36) rotate(-90)" className="motion-safe:animate-book-teal">
+            <use href={siteLogoPath + '#book-teal'} x="-8" y="-24.5" />
+          </g>
+          <g transform="translate(24 25.5) rotate(-90)" className="motion-safe:animate-book-mint">
+            <use href={siteLogoPath + '#book-mint'} x="-21.5" y="-20.5" />
+          </g>
+          <g transform="translate(26 15) rotate(-74)" className="motion-safe:animate-book-violet">
+            <use href={siteLogoPath + '#book-violet'} x="-37" y="-24" />
+          </g>
         </g>
       </g>
       <g fill="#f2c786">
