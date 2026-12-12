@@ -2,7 +2,8 @@ import { ArrowRight, BookOpen, LibraryBig, Rss } from 'lucide-react'
 import { all, sections } from './catalog'
 import { Shell } from './library'
 import { SiteLink } from './navigation'
-import { siteLogoPath, siteName } from './shared'
+import { MissingBooks } from './missing-books'
+import { siteName } from './shared'
 
 export const metadata = {
   title: 'Page not found | ' + siteName,
@@ -15,7 +16,7 @@ function MissingIllustration() {
     <svg
       aria-hidden="true"
       viewBox="0 0 520 230"
-      className="w-full! max-w-[480px] h-auto! stroke-none! motion-safe:animate-art-arrive"
+      className="w-full! max-w-[480px] h-auto! stroke-none!"
     >
       <defs>
         <radialGradient id="missing-glow">
@@ -70,18 +71,7 @@ function MissingIllustration() {
           fill="none"
           opacity=".5"
         />
-        <g transform="translate(219.6 74.6) scale(1.6)">
-          <use href={siteLogoPath + '#shelf'} />
-          <g transform="translate(23 36) rotate(-90)" className="motion-safe:animate-book-teal">
-            <use href={siteLogoPath + '#book-teal'} x="-8" y="-24.5" />
-          </g>
-          <g transform="translate(24 25.5) rotate(-90)" className="motion-safe:animate-book-mint">
-            <use href={siteLogoPath + '#book-mint'} x="-21.5" y="-20.5" />
-          </g>
-          <g transform="translate(26 15) rotate(-74)" className="motion-safe:animate-book-violet">
-            <use href={siteLogoPath + '#book-violet'} x="-37" y="-24" />
-          </g>
-        </g>
+        <MissingBooks />
       </g>
       <g fill="#f2c786">
         <use href="#missing-star" transform="translate(73 64) scale(1.35)" />
