@@ -1,3 +1,5 @@
+import { discordInvite } from '../../shared/discord-bot'
+import { DiscordIcon } from './discord-preview'
 import { publicChannel } from '../../shared/telegram-channel'
 import { origin } from './shared'
 import { Wordmark } from './wordmark'
@@ -117,6 +119,7 @@ function Illustration({ index }: { index: number }) {
   )
 }
 export function HomePage() {
+  const discord = discordInvite()
   const { title, description } = homeInfo
   const schema = {
     ...schemaPage('/', '/', title, description, []),
@@ -196,9 +199,19 @@ export function HomePage() {
             </SiteLink>
           ))}
         </div>
-        <div className="my-5 grid @min-[690px]:grid-cols-2 gap-4">
+        <div className="my-5 grid @min-[690px]:grid-cols-2 @min-[950px]:has-[a:nth-child(3)]:grid-cols-3 gap-4">
           {(
             [
+              ...(discord
+                ? [
+                    [
+                      DiscordIcon,
+                      'Discord bot',
+                      'Follow topics in dedicated Discord channels.',
+                      '#discord-bot'
+                    ] as const
+                  ]
+                : []),
               [Bot, 'AI agents', 'Preview agent tasks and copy a WebMCP prompt.', '#ai-agents'],
               [Braces, 'Public API', 'Build with the catalog and RSS data.', '/api-reference']
             ] as const
@@ -221,7 +234,7 @@ export function HomePage() {
             </a>
           ))}
         </div>
-        <FeatureTour examples={examples} telegram={publicChannel(origin)} />
+        <FeatureTour discord={discord} examples={examples} telegram={publicChannel(origin)} />
         <section className="flex flex-col items-start gap-5 border-0 border-t border-solid border-(--line) py-[clamp(32px,4cqw,56px)] @min-[700px]:flex-row @min-[700px]:items-center @min-[700px]:gap-8">
           <svg
             aria-hidden="true"

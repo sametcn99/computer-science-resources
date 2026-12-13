@@ -25,6 +25,9 @@ flowchart LR
     Git -->|compact category index at build time| Telegram
     Telegram --> Outbox["Private SQLite queue and history"]
     Telegram --> Channel["Official Telegram channel"]
+    Runtime -->|read-only events| Discord["Discord bot"]
+    Discord --> Subscriptions["Private subscriptions and delivery references"]
+    Discord <-->|Gateway and REST| Guilds["Discord servers"]
     Runtime -->|read-only mount| Delivery
     Delivery --> State["Encrypted configuration and queue"]
     Delivery -->|signed jobs| Sender["Delivery and credential storage"]
@@ -51,6 +54,7 @@ flowchart LR
 | Catalog analytics | Count unique pages, domains, categories, pricing and ranking coverage from Git | [Report generator](../scripts/catalog-analytics.ts), [catalog report](catalog-analytics.md) |
 | Build | Construct the page map and search index, compile the catalog and produce the app, worker and webhook images | [Catalog compiler](../web/scripts/build-catalog.ts), [Dockerfile](../Dockerfile) |
 | Web application | HTML and JSON routes, search, RSS reads, recommendations, icons, agent discovery, A2A and MCP | [App Router](../web/app), [Next.js configuration](../web/next.config.ts) |
+| Discord | Optional Guild Install bot with channel-specific filters, editable groups and reports | [Publisher](../discord/main.ts), [setup](discord.md) |
 | Telegram | Independent, optional channel publisher with a persistent cursor, URL deduplication and editable groups of queued articles by publisher | [Publisher](../telegram/main.ts), [operations](telegram.md) |
 | Worker | RSS discovery and refresh, preview and favicon enrichment, ranking data refresh, versioned catalog ordering, scheduling and publication | [Worker entry point](../worker/main.ts), [RSS loop](../worker/rss/loop.ts), [metadata loop](../worker/metadata/loop.ts) |
 | Webhooks | Connection management, private feeds, matching, delivery and retries | [API](../webhooks/main.ts), [Queue](../webhooks/store.ts) |
@@ -219,6 +223,10 @@ flowchart LR
 
 The [RSS worker](../worker/rss/announcements.ts) records the first inventory without sending announcements. It maintains a persistent URL history in SQLite independently of the active catalog and 30-day feed retention. Subsequent new entries become `kind: "resource"` posts linked to their CSBuddy detail pages. The worker combines these with external posts before indexing, sorting and publishing. History and RSS events commit in one transaction. The Telegram publisher and matching Connections consume the same events. The client calculates **NEW** from the editorial `addedAt` timestamp for 168 hours, including initial inventory entries.
 
+### Discord delivery
+
+The publisher evaluates categories from the build-time catalog and uses the same keyword matching and ranking snapshots as Connections. It reads the worker and outbound databases without writing to them. Its private volume stores subscriptions, references to worker events and the last editable message per channel. The bot rereads the current event before delivery so removed items and reader-only excerpts stay out of the message. The Gateway handles commands with the Guilds intent. Only the Discord service receives its token.
+
 ### RSS discovery and refresh
 
 1. Each cycle selects up to 100 due feeds and one discovery candidate per hostname, up to twice the configured concurrency (16 by default, capped at 32). Jobs for a hostname run sequentially. The worker waits five seconds between batches while work remains due and one minute otherwise.
@@ -242,7 +250,7 @@ Schema 6 indexes the existing event payload. Active events gain IDs in place wit
 | Route | Behavior |
 | --- | --- |
 | `GET /rss/post/{articleId}` | Non-indexed summary with social metadata and related links |
-| `GET /go/{articleId}?via=telegram` | 302 to the stored destination. Detail buttons use `via=detail`. |
+| `GET /go/{articleId}?via=telegram` | 302 to the stored destination. Discord uses `via=discord`. Detail buttons use `via=detail`. |
 | `POST /api/rss/events?id={articleId}&via=reader` | Same-origin browser notification. Other accepted values are `homepage`, `most_read`, `view`, `share` and `save`. |
 | `GET /rss/most-read.json?window=7d` | Ranked rows with `opens`, `outboundOpens`, `detailViews`, `shares` and `saves`, total and next offset. Defaults to `24h`. Supports reader search, topic and source filters. |
 

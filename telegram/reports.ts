@@ -6,33 +6,14 @@ import { activity, type Post } from '../shared/rss/posts'
 import { clip, type message } from './message'
 import { TelegramError, type publisher } from './publisher'
 
-export type Period = '24h' | '7d'
-const zone = 'Europe/Istanbul'
-const local = new Intl.DateTimeFormat('en-GB', {
-  timeZone: zone,
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  weekday: 'short',
-  hour: '2-digit',
-  hourCycle: 'h23'
-})
+import { scheduled, zone, type Period } from '../shared/rss/schedule'
+export { scheduled, type Period }
 const dateLabel = new Intl.DateTimeFormat('en-GB', {
   timeZone: zone,
   year: 'numeric',
   month: 'short',
   day: 'numeric'
 })
-
-// Allow recovery within the scheduled hour, never replay historical reports.
-export function scheduled(now: number) {
-  const { year, month, day, weekday, hour } = Object.fromEntries(
-    local.formatToParts(now).map((p) => [p.type, p.value])
-  )
-  const period: Period | undefined =
-    hour === '21' ? '24h' : weekday === 'Sun' && hour === '20' ? '7d' : undefined
-  return period && { period, day: year + '-' + month + '-' + day }
-}
 
 export async function loadRanking(period: Period, request: typeof fetch = fetch): Promise<Post[]> {
   const response = await request(webOrigin + '/rss/most-read.json?window=' + period, {

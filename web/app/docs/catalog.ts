@@ -5,6 +5,10 @@ export const description =
   'Connect your RSS reader, search with AI agents and explore how CSBuddy builds and maintains its catalog.'
 const summaries = new Map([
   [
+    'discord',
+    'Add CSBuddy to Discord and choose articles, resources and Most Read reports for each channel.'
+  ],
+  [
     'rss-connections',
     'Build a personal feed or send new articles to your apps with scheduled webhooks.'
   ],

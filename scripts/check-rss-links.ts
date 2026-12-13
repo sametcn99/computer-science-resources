@@ -133,6 +133,13 @@ try {
   expect(result.headers.get('location')).toEndWith(
     'utm_campaign=telegram&utm_content=read_article#heading'
   )
+  const discord = await GET(
+    new Request(webOrigin + '/go/' + id + '?via=discord', {
+      headers: { 'User-Agent': 'Discordbot' }
+    }),
+    { params: Promise.resolve({ id }) }
+  )
+  expect(discord.headers.get('location')).toContain('utm_campaign=discord&utm_content=read_article')
   await go(id, { method: 'HEAD' })
   await go(id, { headers: { 'User-Agent': 'TelegramBot' } })
   await go(id, { headers: { 'Sec-Purpose': 'prefetch' } })

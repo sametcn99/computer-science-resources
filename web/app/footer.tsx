@@ -1,3 +1,5 @@
+import { Invite } from './discord-preview'
+import { discordInvite } from '../../shared/discord-bot'
 import { policies, policyNames } from './editorial/policies'
 import { publicChannel } from '../../shared/telegram-channel'
 import { Wordmark } from './wordmark'
@@ -116,17 +118,24 @@ export default function Footer() {
                 </a>
                 <a href={repo + '/blob/main/LICENSE'}>AGPL 3.0</a>
               </div>
-              {telegram && (
-                <a
-                  href={'https://t.me/' + telegram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Follow CSBuddy on Telegram"
+              <div className="flex flex-wrap gap-x-4">
+                {telegram && (
+                  <a
+                    href={'https://t.me/' + telegram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow CSBuddy on Telegram"
+                    className="text-(--mint-11) font-[570]"
+                  >
+                    <Send aria-hidden="true" /> Telegram channel <ArrowUpRight aria-hidden="true" />
+                  </a>
+                )}
+                <Invite
+                  url={discordInvite()}
+                  label="Discord bot"
                   className="text-(--mint-11) font-[570]"
-                >
-                  <Send aria-hidden="true" /> Telegram channel <ArrowUpRight aria-hidden="true" />
-                </a>
-              )}
+                />
+              </div>
             </div>
           </div>
           <nav

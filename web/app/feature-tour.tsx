@@ -1,5 +1,6 @@
 'use client'
 
+import { Invite, channels, DiscordPreview } from './discord-preview'
 import { MostRead } from './rss/most-read'
 import { agentGuides, connectionPrompts, type connectionGuide } from './agent-guidance'
 import type { ToolName } from './webmcp/schema'
@@ -177,6 +178,7 @@ function TourSection({
   choose,
   href,
   action,
+  invite,
   secondaryAction,
   reverse = false,
   color,
@@ -191,6 +193,7 @@ function TourSection({
   choose: (index: number) => void
   href: string
   action: string
+  invite?: string
   secondaryAction?: ReactNode
   reverse?: boolean
   color: string
@@ -248,6 +251,14 @@ function TourSection({
             </button>
           ))}
         </fieldset>
+        {id === 'discord-bot' && (
+          <div className="mt-6">
+            <Invite
+              url={invite}
+              className="w-fit px-4 py-3 rounded-[10px] font-semibold bg-[#4752c4] hover:bg-[#5865f2] text-white! gap-2"
+            />
+          </div>
+        )}
         <SiteLink
           href={href}
           className="mt-6 gap-2 text-inherit! font-semibold hover:underline underline-offset-4"
@@ -282,10 +293,19 @@ function TourSection({
   )
 }
 
-export function FeatureTour({ examples, telegram }: { examples: Example[]; telegram?: string }) {
+export function FeatureTour({
+  examples,
+  telegram,
+  discord
+}: {
+  discord?: string
+  examples: Example[]
+  telegram?: string
+}) {
   const [topic, setTopic] = useState(0)
   const [view, setView] = useState(0)
   const [task, setTask] = useState(0)
+  const [channel, setChannel] = useState(0)
   const [app, setApp] = useState(0)
   const example = examples[topic]
   const TopicIcon = [Database, Terminal, GitBranch][topic]
@@ -338,16 +358,22 @@ export function FeatureTour({ examples, telegram }: { examples: Example[]; teleg
         href="/rss"
         action="Open RSS Feed"
         secondaryAction={
-          telegram && (
-            <div className="mt-3">
-              <a
-                href={'https://t.me/' + telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gap-2 text-inherit! font-semibold hover:underline underline-offset-4"
-              >
-                <Send aria-hidden="true" /> Follow on Telegram <ArrowUpRight aria-hidden="true" />
-              </a>
+          (telegram || discord) && (
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+              {telegram && (
+                <a
+                  href={'https://t.me/' + telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gap-2 text-inherit! font-semibold hover:underline underline-offset-4"
+                >
+                  <Send aria-hidden="true" /> Follow on Telegram <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+              <Invite
+                url={discord}
+                className="gap-2 font-semibold text-[#b7bdff]! hover:underline underline-offset-4"
+              />
             </div>
           )
         }
@@ -392,6 +418,23 @@ export function FeatureTour({ examples, telegram }: { examples: Example[]; teleg
         </div>
       </TourSection>
       <MostRead />
+      {discord && (
+        <TourSection
+          id="discord-bot"
+          invite={discord}
+          label="Discord bot"
+          color="text-[#adb6ff]"
+          heading="Bring CSBuddy to your Discord server."
+          description="Send database articles to your backend channel and research to your AI channel. Choose topics, publishers and keywords for each channel, then add daily or weekly Most Read reports."
+          choices={channels}
+          selected={channel}
+          choose={setChannel}
+          action="Read the setup guide"
+          href="/docs/discord"
+        >
+          <DiscordPreview selected={channel} />
+        </TourSection>
+      )}
       <TourSection
         label="Connections"
         color="text-[#c1a5ff]"

@@ -6,6 +6,8 @@ When multiple resource announcements are waiting, the channel receives one messa
 
 On Home, choose **Follow on Telegram** below **Open RSS Feed** to open the configured public channel in a new tab. The link appears when a public channel is available.
 
+For per-channel subscriptions on Discord, see the [Discord bot guide](discord.md).
+
 ## Queued articles by publisher
 
 The oldest pending article determines which publisher goes first. Each dispatch gathers articles with the same RSS source URL from across the queue in arrival order, including articles separated by other publishers or resource announcements. It sends as many as fit in one [rich message](https://core.telegram.org/bots/api#rich-message-limits). The publisher counts up to 32,768 Unicode characters of visible and collapsed text and 500 blocks, including nested paragraphs. There is no fixed article count. The newest arrival is expanded at the top. Each section keeps its own date and links, including **Original** for the direct publisher URL. The footer and reader shortcut use the latest article's tags and topic.

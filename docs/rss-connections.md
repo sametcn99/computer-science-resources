@@ -79,6 +79,8 @@ Open **Payload** to see an example using the current filters. Sample previews wo
 
 #### Discord
 
+For server-managed channel subscriptions, [add the CSBuddy bot](discord.md). Use a personal webhook for custom schedules and templates.
+
 Choose **Embeds** for linked article cards. Set a color, thumbnail, image and footer. Toggle source, topic, date, summaries, heading, silent delivery and text to speech. A single article with a URL up to 512 characters can have a link button. **Text** includes the URL in the message and can suppress automatic embeds. Presets disable mentions. Large requests split at [Discord message limits](https://docs.discord.com/developers/resources/message) including ten embeds or 6,000 combined embed characters.
 
 Under **Destination** use an existing thread ID, or set a new forum post name and optional comma-separated tag IDs. The latter creates a new post on every request including verification and recovery. Use a private channel. A change of thread or forum settings requires verification. Under **Poll**, enter a question and 2–10 answers, one per line. Set a duration and optionally allow multiple choices. The question and forum name accept `{{title}}` for the first article. Each part of a split digest gets its own [poll](https://docs.discord.com/developers/resources/poll).

@@ -1,4 +1,5 @@
 'use client'
+import { Invite } from '../discord-preview'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import * as Toggle from '@radix-ui/react-toggle-group'
@@ -83,6 +84,7 @@ function filtersFromUrl(params: URLSearchParams) {
 export default function Reader({
   schema,
   connections,
+  discord,
   telegram,
   initial,
   seed,
@@ -96,6 +98,7 @@ export default function Reader({
 }: {
   schema: Record<string, unknown>
   connections?: string
+  discord?: string
   telegram?: string
   initial: Post[]
   seed?: { extra: Post[]; next: number | null }
@@ -365,7 +368,7 @@ export default function Reader({
             )}
           </span>
         </div>
-        <p className="collection-intro flex flex-wrap items-center gap-x-3 text-(--soft) max-w-[82ch] mt-[8px]">
+        <p className="collection-intro @container flex flex-wrap items-center gap-x-3 text-(--soft) max-w-[82ch] mt-[8px]">
           <span className="w-full min-h-6">
             Browse the last 30 days of articles and research. Filter by topic or source and open the
             original at the publisher.
@@ -392,7 +395,7 @@ export default function Reader({
               ' · Waiting for the first feed update'
             )}
           </span>
-          <span className="flex items-center gap-3">
+          <span className="flex items-center flex-wrap gap-x-3 gap-y-1 @max-[710px]:text-[13px] @max-[710px]:gap-x-2 @max-[710px]:[&_svg:last-child]:hidden @max-[710px]:[&_svg]:size-[14px]">
             <a href="/publishers" className="text-(--accent) hover:underline">
               For publishers
             </a>
@@ -408,6 +411,11 @@ export default function Reader({
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             )}
+            <Invite
+              url={discord}
+              label="Discord"
+              className="gap-1 text-(--accent) hover:underline"
+            />
           </span>
         </p>
         <div className="toolbar @container grid grid-cols-1 gap-2.5 mt-[18px] mb-4">

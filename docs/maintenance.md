@@ -222,6 +222,10 @@ docker compose ps
 
 **Upgrading an existing deployment.** Preserve the Compose project name and volumes. Stop the old sender before cutover. Back up and verify the v2 database and key separately. The initializer stages v3 stores, checks record counts and integrity, then archives the old key in `keys-rollback/legacy` before unlinking its verified original. It leaves the old database in `connections`. Keep that volume offline. Old snapshots can include plaintext article data and the old key. Pending challenges must be requested again. Webhook recovery starts disabled. Never use `down -v` on persistent deployments.
 
+### Discord publisher
+
+Follow the [Discord setup guide](discord.md#self-hosting). Set the public application ID at build and runtime and keep the bot token in a runtime secret. One publisher owns the discord-data volume. Preserve it during redeployment. Check the Gateway connection with `bun run discord:check` and run the offline suite with `bun run check:discord`.
+
 ### Coolify setup
 
 1. Point the public hostname at the VPS. Add an IPv6 record only if the VPS serves public IPv6.

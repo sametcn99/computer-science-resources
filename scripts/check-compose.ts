@@ -17,14 +17,21 @@ const compose = [
 ]
 try {
   await $`${compose} build`
-  await $`${compose} up -d --no-build --wait --wait-timeout 90 app webhooks connections-auth connections-delivery vault-sync telegram`
+  await $`${compose} up -d --no-build --wait --wait-timeout 90 app webhooks connections-auth connections-delivery vault-sync telegram discord`
   const address = (await $`${compose} port app 3000`.text()).trim()
   const get = (path: string) =>
     fetch('http://' + address + path, { signal: AbortSignal.timeout(5000) })
   // Validate that the standalone layout contains the app assets and the OG font files.
   const home = await get('/')
   expect(home.ok).toBe(true)
-  const image = (await home.text()).match(/property="og:image" content="([^"]+)"/)?.[1]
+  const html = await home.text()
+  expect(html).toContain('https://discord.com/oauth2/authorize?client_id=123456789123456789')
+  await $`${compose} exec -T discord bun -e ${`
+    import {Database} from 'bun:sqlite'
+    const db=new Database('/data/discord.sqlite',{readonly:true})
+    if(db.query('SELECT count(*) n FROM subscriptions').get().n)process.exit(1)
+  `}`
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1]
   if (!image) throw Error('Missing home Open Graph image')
   const preview = await get(new URL(image).pathname)
   expect(preview.headers.get('content-type')).toBe('image/png')

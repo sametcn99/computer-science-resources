@@ -1,7 +1,7 @@
 import { forumFields, compose, type Payload } from './payloads'
 import { telegramPost, telegramTarget, type TelegramSettings } from './telegram'
 import { matchesTopic, type Post } from './rss/posts'
-import { normalize, wholeWord } from './search'
+import { keywords } from './rss/keywords'
 
 export const templates = {
   Custom: { event: '{{event}}', deliveryId: '{{deliveryId}}', articles: '{{articles}}' },
@@ -68,21 +68,7 @@ export function matches(c: Config, p: Post, now = Date.now()) {
   if (!matchesTopic(c.topics, p.source)) return false
   if (c.sources.length && !c.sources.includes(p.source.url)) return false
   if (c.excludedSources.includes(p.source.url)) return false
-  const fields: Record<string, string> = {
-    title: p.title,
-    summary: p.summary,
-    source: p.source.name,
-    topic: p.source.topic
-  }
-  const text = ' ' + normalize(c.fields.map((k) => fields[k]).join(' ')) + ' '
-  const contains = (word: string) => text.includes(wholeWord(word) ? ' ' + word + ' ' : word)
-  const words = (value: string) => value.split(',').map(normalize).filter(Boolean)
-  const include = words(c.include)
-  return (
-    normalize(c.query).split(' ').filter(Boolean).every(contains) &&
-    !words(c.exclude).some(contains) &&
-    (!include.length || (c.all ? include.every(contains) : include.some(contains)))
-  )
+  return keywords(c, p)
 }
 
 export function render(

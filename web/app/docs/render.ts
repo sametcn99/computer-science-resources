@@ -28,7 +28,9 @@ export function renderGuide(doc: DocumentEntry, guides: DocumentEntry[]) {
     noHtmlBlocks: true,
     noHtmlSpans: true
   })
+  // Keep large catalog tables within the HTML budget, including the RSC copy.
   const html = raw
+    .replace(/<(td|th) align="right">/g, '<$1 class="r">')
     .replace(/<a href="([^"]+)"/g, (_match, href: string) => {
       const target = new URL(unescapeText(href), base)
       if (!['https:', 'http:', 'mailto:'].includes(target.protocol)) return '<a'

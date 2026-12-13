@@ -27,6 +27,10 @@ The maintainer can ask follow-up questions and coordinate a fix in the private r
 
 For a vulnerability on an external learning platform, contact that platform’s security team. If an archived link now points to harmful content, report the archive entry privately so the maintainer can review it. For ordinary broken links, inaccurate summaries, preview errors and pricing changes, use the [resource correction form](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml).
 
+## Discord bot
+
+Protect the [Discord publisher](docs/discord.md) token and its private volume. Grant only View Channel, Send Messages and Embed Links. Never include bot tokens, channel IDs or filter settings in public reports. Rotate leaked tokens in the Discord Developer Portal and restart the publisher.
+
 ## Official Telegram channel
 
 Keep the [publisher token](docs/telegram.md) in the deployment secret store and grant only channel posting permission. Compose passes the token only to the Telegram service. Its private volume holds public article data, channel IDs and delivery state. Restrict write access to that service. Rotate a leaked token through BotFather and redeploy the publisher.

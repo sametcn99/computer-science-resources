@@ -28,6 +28,19 @@ ENV CSBUDDY_STORAGE=/storage WORKER_CATALOG=/app/sites.input WORKER_RANK_CATALOG
 USER bun
 CMD ["bun", "worker.js", "--watch"]
 
+FROM catalog-inputs AS discord-build
+COPY discord ./discord
+RUN bun discord/inventory.ts && bun build discord/main.ts discord/check.ts --target=bun --outdir=dist --minify
+
+FROM oven/bun:1.4.5-slim AS discord
+WORKDIR /app
+COPY --from=discord-build /app/dist ./dist
+COPY discord/emojis ./discord/emojis
+RUN mkdir /data && chown bun:bun /data
+ENV CSBUDDY_STORAGE=/storage CSBUDDY_OUTBOUND_DB=/outbound/outbound.sqlite DISCORD_STORAGE=/data DISCORD_CATALOG=/app/dist/discord-catalog.json
+USER bun
+CMD ["bun", "dist/main.js", "--container"]
+
 FROM catalog-inputs AS telegram-build
 COPY telegram ./telegram
 RUN bun telegram/inventory.ts && bun build telegram/main.ts telegram/check.ts --target=bun --outdir=dist --minify
@@ -70,6 +83,7 @@ COPY docs ./docs
 COPY --from=compiled-catalog /app/web/.search ./web/.search
 ARG NEXT_PUBLIC_SITE_URL=https://csbuddy.dev
 ARG TELEGRAM_CHANNEL
+ARG DISCORD_APPLICATION_ID
 ARG UMAMI_SCRIPT_URL
 ARG UMAMI_WEBSITE_ID
 ARG CSBUDDY_BUILD_WORKERS=2

@@ -1,3 +1,5 @@
+import { Invite } from '../../../discord-preview'
+import { discordInvite } from '../../../../../shared/discord-bot'
 import { PostContext } from '../../post-context'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Rss, Send, Library, Newspaper } from 'lucide-react'
 import { notFound } from 'next/navigation'
@@ -222,6 +224,7 @@ export default async function Page({ params }: Props) {
               Follow on Telegram
             </a>
           )}
+          <Invite url={discordInvite()} />
         </div>
       </div>
     </Shell>

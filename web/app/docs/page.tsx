@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Bot,
+  MessagesSquare,
   ChartColumn,
   Gauge,
   Network,
@@ -23,6 +24,7 @@ export const metadata = metadataFor({
   description
 })
 const styles: Record<string, [LucideIcon, string]> = {
+  discord: [MessagesSquare, 'bg-(--indigo-3) text-(--indigo-11)'],
   'rss-connections': [Rss, 'bg-(--amber-3) text-(--amber-11)'],
   'agent-access': [Bot, 'bg-(--violet-3) text-(--violet-11)'],
   'catalog-analytics': [ChartColumn, 'bg-(--mint-3) text-(--mint-11)'],

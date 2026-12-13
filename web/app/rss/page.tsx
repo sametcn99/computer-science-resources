@@ -1,3 +1,4 @@
+import { discordInvite } from '../../../shared/discord-bot'
 import publications from '../../../data/catalog-settings/publications.json'
 import { publisherCount, searchFeed } from './query'
 import { topicLabel, type Post } from '../../../shared/rss/posts'
@@ -45,6 +46,7 @@ export default async function Page() {
     <Reader
       schema={schema}
       telegram={publicChannel(origin)}
+      discord={discordInvite()}
       connections={
         process.env.WEBHOOK_SERVICE ? (process.env.CSBUDDY_DEMO === '1' ? 'demo' : 'enabled') : ''
       }

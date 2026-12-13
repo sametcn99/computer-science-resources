@@ -52,7 +52,11 @@ export function purge(now = Date.now()) {
     console.warn('RSS counter cleanup unavailable')
   }
 }
-export function count(request: Request, post: Post, via: 'telegram' | 'detail' | BrowserEvent) {
+export function count(
+  request: Request,
+  post: Post,
+  via: 'discord' | 'telegram' | 'detail' | BrowserEvent
+) {
   const headers = request.headers
   if (
     !post.articleId ||

@@ -1,3 +1,5 @@
+import { Invite } from '../../discord-preview'
+import { discordInvite } from '../../../../shared/discord-bot'
 import { brandText } from '../../wordmark'
 import { Contents } from '../contents'
 import { Diagram } from '../diagram'
@@ -39,6 +41,7 @@ export default async function Guide(props: Props) {
           <a href="/docs">
             <ArrowLeft size={16} /> Documentation
           </a>
+          {doc.slug === 'discord' && <Invite url={discordInvite()} />}
           {doc.slug === 'rss-connections' && (
             <a href="/rss">
               <Rss size={16} /> RSS Feed
@@ -61,7 +64,7 @@ export default async function Guide(props: Props) {
           [&_h1]:text-4xl [&_h2]:mt-12 [&_h2]:text-2xl [&_h3]:mt-8 [&_h3]:text-lg
           [&_a]:inline! [&_a]:p-0! [&_p]:my-4 [&_a]:text-(--mint-11) [&_a:hover]:underline [&_li]:my-2 [&_:is(ol,ul)]:pl-6
           [&_code]:text-[.9em] [&_code]:text-(--slate-12) [&_pre]:whitespace-pre-wrap [&_pre]:overflow-auto [&_pre]:rounded-xl [&_pre]:bg-(--slate-3) [&_pre]:p-4
-          [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_table]:text-sm [&_th]:bg-(--slate-3)
+          [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_table_.r]:text-right [&_table]:text-sm [&_th]:bg-(--slate-3)
           [&_:is(th,td)]:p-3 [&_:is(th,td)]:align-top [&_:is(th,td)]:[border:1px_solid_var(--slate-6)] [&_td:first-child]:w-1/3"
             >
               {blocks.map((block) =>

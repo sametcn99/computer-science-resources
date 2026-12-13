@@ -113,10 +113,28 @@ try {
   expect(await previews.nth(1).textContent()).not.toContain('Hacker News')
   await button('Saved').click()
   expect(await previews.nth(1).textContent()).toContain('Hacker News')
+  const bot = page.locator('#discord-bot')
+  if (await bot.count()) {
+    for (const [channel, sample] of [
+      ['#frontend', 'React'],
+      ['#ai-news', 'transformer'],
+      ['#weekly', 'Weekly Most Read'],
+      ['#backend', 'PostgreSQL']
+    ]) {
+      await bot.getByRole('button', { name: channel }).click()
+      expect(await bot.locator('[aria-live]').textContent()).toContain(sample)
+      await noOverflow()
+    }
+    expect(await bot.locator('a[href^="https://discord.com/oauth2/authorize"]').count()).toBe(1)
+  }
   await button('Discord').click()
-  expect(await previews.nth(2).textContent()).toContain('Show HN')
+  expect(
+    await page.getByRole('region', { name: 'Connections' }).locator('[aria-live]').textContent()
+  ).toContain('Show HN')
   await button('Slack').click()
-  expect(await previews.nth(2).textContent()).toContain('Monday at 09:00')
+  expect(
+    await page.getByRole('region', { name: 'Connections' }).locator('[aria-live]').textContent()
+  ).toContain('Monday at 09:00')
   await page.locator('a[href="#ai-agents"]').click()
   const agentTour = page.locator('#ai-agents')
   await agentTour.waitFor()

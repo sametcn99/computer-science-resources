@@ -6,15 +6,16 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const { id } = await params
   const post = article(id)
   if (!post) return expired(id) ?? new Response(null, { status: 404 })
-  const telegram = new URL(request.url).searchParams.get('via') === 'telegram'
-  count(request, post, telegram ? 'telegram' : 'detail')
+  const via = new URL(request.url).searchParams.get('via')
+  const channel = via === 'discord' || via === 'telegram' ? via : undefined
+  count(request, post, channel ?? 'detail')
   return new Response(null, {
     status: 302,
     headers: {
       Location: referralUrl(
         post.publisherUrl ?? post.url,
-        telegram ? 'telegram' : 'rss',
-        telegram ? 'read_article' : 'article_detail'
+        channel ?? 'rss',
+        channel ? 'read_article' : 'article_detail'
       ),
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex',

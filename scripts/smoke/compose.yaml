@@ -1,4 +1,8 @@
 services:
+  discord:
+    environment:
+      DISCORD_APPLICATION_ID: '123456789123456789'
+      DISCORD_BOT_TOKEN: ''
   telegram:
     command: [bun, --preload, /telegram.ts, dist/main.js]
     environment:
@@ -9,7 +13,11 @@ services:
     volumes:
       - ./scripts/smoke/telegram.ts:/telegram.ts:ro
   app:
+    build:
+      args:
+        DISCORD_APPLICATION_ID: '123456789123456789'
     environment:
+      DISCORD_APPLICATION_ID: '123456789123456789'
       TELEGRAM_CHANNEL: '@csbuddy_smoke'
     ports: ['127.0.0.1::3000']
   worker:
@@ -18,6 +26,8 @@ services:
       - ./scripts/smoke/publishers.ts:/smoke.ts:ro
 
 networks:
+  discord-egress:
+    internal: true
   telegram-egress:
     internal: true
   discovery:
