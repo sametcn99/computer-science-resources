@@ -184,12 +184,15 @@ export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPo
   function add(chunk: string) {
     if (!item || stack.length <= depth) return
     const field = stack[depth].name
+    if (field === 'author' && stack[depth + 1] && stack[depth + 1].name !== 'name') return
     if (
       [
         'title',
         'link',
         'description',
         'abstract',
+        'author',
+        'dc:creator',
         'comments',
         'category',
         'summary',
@@ -214,6 +217,12 @@ export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPo
       categories.length < 64
     )
       categories.push(item.category.trim().slice(0, 128))
+    if (
+      stack.length === depth &&
+      (node.name === 'author' || node.name === 'dc:creator') &&
+      item[node.name]
+    )
+      item[node.name] += ', '
     if (stack.length !== depth - 1) return
     const title = plain(literal ? item.title?.replace(literal, '&lt;') : item.title, 300)
     const url = articleUrl(
@@ -222,6 +231,14 @@ export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPo
     )
     const date = Date.parse(item.pubdate || item.published || item.updated || item['dc:date'] || '')
     const description = item.summary || item.abstract || item.description
+    // RSS author often embeds a mailbox. Keep the display name only.
+    const author = plain(
+      (item['dc:creator'] || item.author || '')
+        .replace(/[^\s<>()]+@[^\s<>()]+/g, '')
+        .replace(/[()]/g, ' ')
+        .replace(/[,\s]+$/, ''),
+      120
+    )
     const comments = item.comments
     item = undefined
     if (!title || !url || url.href === base.href || date > Date.now()) return
@@ -250,6 +267,7 @@ export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPo
       url: url.href,
       published,
       summary: plain(description, 8192),
+      ...(author && !/@|https?:|mailto:/i.test(author) ? { author } : {}),
       ...(publisherUrl !== url.href ? { publisherUrl } : {})
     }
     cleanSummary(record, base.hostname, comments)

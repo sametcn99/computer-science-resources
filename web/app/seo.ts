@@ -2,7 +2,7 @@ import type { CatalogPage } from '../../shared/catalog'
 import type { Metadata } from 'next'
 import { priceLabels } from '../../data/pricing.json'
 import { searchTitles, type Collection } from './catalog'
-import { origin, pagePath, pageSize, siteName, type Entry } from './shared'
+import { origin, pagePath, siteName, type Entry } from './shared'
 import { socialImages } from './social'
 
 const fullName = 'Computer Science Resources'
@@ -61,12 +61,10 @@ export function collectionCopy(c: Collection, page: number, window: CatalogPage[
   if (!rows.length)
     description = 'No results for ' + subject + '. Browse all price options for ' + c.title + '.'
   else if (page > 1 || c.price) {
-    const total = window.slots
     const group = home
       ? 'computer science resources'
       : price.toLowerCase() + (c.searchTitle ?? c.title)
-    const range =
-      page > 1 ? 'Page ' + page + ' of ' + Math.ceil(total / pageSize) + ' for ' : 'Browse '
+    const range = page > 1 ? 'Page ' + page + ' of ' + window.pageCount + ' for ' : 'Browse '
     const intro = range + group
     const examples: string[] = []
     for (const r of rows) {

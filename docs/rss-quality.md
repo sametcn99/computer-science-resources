@@ -4,6 +4,8 @@ Found a problem in the [public RSS reader](https://csbuddy.dev/rss)? Choose the 
 
 For a change that also affects a course, lab, video, topic or saved resource, follow the [editorial workflow](editorial-workflow.md). It explains how catalog updates affect [announcements and feed discovery](editorial-workflow.md#follow-a-resource-into-rss).
 
+For copyright, byline or distribution requests, [contact the maintainer privately](https://csbuddy.dev/copyright). See the [publisher guide](https://csbuddy.dev/publishers) and [operator workflow](publisher-requests.md). Keep private correspondence out of issues.
+
 ## Choose a report
 
 | What you noticed | GitHub issue form |

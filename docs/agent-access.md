@@ -179,3 +179,7 @@ See the [agent and crawler architecture](architecture.md#agent-and-crawler-inter
 The SVCB discovery record at `_index._agents.csbuddy.dev` points to the HTTPS origin. The agent catalog is available at `/.well-known/ard.json`. Cloudflare hosts the DNS zone and signs its records. Publish the matching delegation signer (DS) entry through GoDaddy to complete the DNSSEC chain. Verify the chain after any DNS change by resolving the SVCB record through a validating resolver and checking the authenticated data (AD) flag.
 
 The [robots policy](../web/app/robots.txt/route.ts) allows search and AI input and opts out of training.
+
+## Third-party content
+
+API, MCP and WebMCP access confers no additional reuse rights. Keep author, publisher and original link with excerpts. The optional `author` field comes from feed metadata. A publisher may restrict `summary` or withdraw an entry. Refresh local copies and consult [copyright](https://csbuddy.dev/copyright) and [terms](https://csbuddy.dev/terms).

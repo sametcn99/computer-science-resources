@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written articles about developer tools, systems software and software design.",
       "summary": "The archive covers topics such as terminals, infrastructure and maintaining tools people use daily. Posts describe decisions made while implementing systems and what the author learned from those choices.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Sketch terminal feedback for a running build, a completed build and a process whose progress is unknown."
     },
     {
       "name": "Rasmus Andersson's Writing",
@@ -49,9 +50,10 @@
       "name": "Automate attention",
       "url": "https://blog.brujordet.no",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Automate attention on Claude and git.",
-      "summary": "Read “How Claude and I 3D print these days” alongside “Let your path configure git”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Developers who use Git for both work and personal projects can use this walkthrough to choose an author identity by repository location.",
+      "summary": "Developers who use Git for both work and personal projects can use this walkthrough to choose an author identity by repository location. The examples separate directory rules from the settings they load.",
+      "price": "free",
+      "exercise": "Create two scratch repositories in different directories. Run git config --show-origin user.email in each and check which rule selected the identity."
     },
     {
       "name": "World of Reel",
@@ -187,14 +189,6 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "description": "Read Marco Cecconi – Sklivvz on open-source, coding and Claude.",
       "summary": "For developers refining their workflow, the archive pairs “Introducing Positron Flux” with “I finally emulated my childhood”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
-      "price": "free"
-    },
-    {
-      "name": "Wietze Beukema",
-      "url": "https://www.wietzebeukema.nl",
-      "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Wietze Beukema on prompt, Windows and command-line.",
-      "summary": "Read “Trust Me, I’m a Shortcut” alongside “Why bother with argv[0]?”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
     },
     {
@@ -1340,6 +1334,416 @@
       "description": "Explore developer tools and systems programming through “Trying Ty for my LSP in Emacs” and other articles.",
       "summary": "In “Trying Ty for my LSP in Emacs”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Auto-Commit Your Orgmode Files with Just and fswatch on macOS” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
+    },
+    {
+      "name": "Christina Emilie Sørensen",
+      "url": "https://point.free",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from Christina Emilie Sørensen.",
+      "summary": "Developers refining their workflow can use “Terminology beyond the NixOS Trademark” and “Grok Git Repos” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "James Cherti",
+      "url": "https://www.jamescherti.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Optimizing Emacs startup - Guide to deferred package loading with use-package” and related posts.",
+      "summary": "Developers refining their workflow can use “Optimizing Emacs startup - Guide to deferred package loading with use-package” and “org-ibullets.el - Display Emacs org-mode heading stars as UTF-8 bullets” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Spencer Dixon",
+      "url": "https://spencer.wtf/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Rendering beautiful markdown in the terminal” and other articles on developer tools.",
+      "summary": "In this archive, developers refining their workflow can explore “Rendering beautiful markdown in the terminal” alongside “Cleaning up merged git branches: a one-liner from the CIA’s leaked dev docs”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Nesbitt",
+      "url": "https://nesbitt.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Package Management Devroom at FOSDEM 2027: Schedule Announced” and related posts.",
+      "summary": "Developers refining their workflow can start with “Package Management Devroom at FOSDEM 2027: Schedule Announced” and compare the approach with “PURL and VERS in Practice”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ian Henry",
+      "url": "https://ianthehenry.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ian Henry for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can start with “How to Learn Nix, Part 49: nix-direnv is a huge quality of life improvement” and compare the approach with “How to Learn Nix, Part 48: Installing (single-user) Nix on macOS”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Nelson Figueroa",
+      "url": "https://nelson.cloud/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “How to Install a Specific Version of a Homebrew Package with brew extract” and related posts.",
+      "summary": "Developers refining their workflow can use “How to Install a Specific Version of a Homebrew Package with brew extract” and “You Can Hide Languages From GitHub's Languages Bar” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "nvie.com",
+      "url": "https://nvie.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from nvie.com.",
+      "summary": "Developers refining their workflow can start with “Git power tools for daily use” and compare the approach with “Writing a Command-Line Tool in Python”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "The Cat House",
+      "url": "https://www.scd31.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse The Cat House for practical perspectives on developer tools.",
+      "summary": "In this archive, developers refining their workflow can explore “My Nix Config Is Intimate” alongside “Improving My Hardware Workflow With CI and Nix”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Sebastiano Tronto",
+      "url": "https://sebastiano.tronto.net/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Shell scripting in C” and other articles on developer tools.",
+      "summary": "Developers refining their workflow can start with “Shell scripting in C” and compare the approach with “tmux trick #1: battery status indicator”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jiacai Liu",
+      "url": "https://en.liujiacai.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jiacai Liu for practical perspectives on developer tools.",
+      "summary": "Start with “Embed git commit in Zig programs” and follow it with “My Thoughts on Bun's Rust Rewrite”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Ajitem Sahasrabuddhe",
+      "url": "https://ajitem.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ajitem Sahasrabuddhe for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can start with “Attaching Build Metadata with `git notes`” and compare the approach with “`.gitignore` vs `.git/info/exclude` vs Global Excludes”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Alan Norbauer",
+      "url": "https://alan.norbauer.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “GitHub Stacks in Jujutsu” and other articles on developer tools.",
+      "summary": "In this archive, developers refining their workflow can explore “GitHub Stacks in Jujutsu” alongside “67 Weird Debugging Tricks Your Browser Doesn't Want You to Know”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Arthur",
+      "url": "https://blog.aheymans.xyz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Arthur for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can use “My first emacs package: lsp-cargo-feature-switcher” and “Talking to Org Mode from an AI Agent” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Arthur A. Gleckler",
+      "url": "https://speechcode.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “DREI: WYSIWYG Emacs for HTML” and related posts.",
+      "summary": "Developers refining their workflow can start with “DREI: WYSIWYG Emacs for HTML” and compare the approach with “mode-line-path”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Bicycle For Your Mind",
+      "url": "https://bicycleforyourmind.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Much Ado About Emacs 014” and related posts.",
+      "summary": "In this archive, developers refining their workflow can explore “Much Ado About Emacs 014” alongside “Much Ado About Emacs 015”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "chainsawriot",
+      "url": "https://chainsawriot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “The tool situation 2023 Q4: shell, dirvish, expand-region, iPhone SE” and related posts.",
+      "summary": "Developers refining their workflow can use “The tool situation 2023 Q4: shell, dirvish, expand-region, iPhone SE” and “Advent of emacs #25: How I write a postscript in emacs” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "davep",
+      "url": "https://blog.davep.org",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from davep.",
+      "summary": "For developers refining their workflow, “make-phony.el v1.4.0” offers a second perspective on the ideas in “become.el v1.4.0”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Dror Nir",
+      "url": "https://drornir.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from Dror Nir.",
+      "summary": "Developers refining their workflow can use “GitHub Actions Deployments with Dynamic Environments” and “I migrated out of GitHub Actions” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Emacs",
+      "url": "https://mentat.za.net/blog/tags/emacs/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from Emacs.",
+      "summary": "For developers refining their workflow, “Using Gemini for Code Patches in Emacs” offers a second perspective on the ideas in “Emacs package management”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Emacs on Jiewawa",
+      "url": "https://jiewawa.me/tags/emacs/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Emacs on Jiewawa for practical perspectives on developer tools.",
+      "summary": "In this archive, developers refining their workflow can explore “Tools for Studying Chinese with Emacs” alongside “A DWIM fullscreen function for Emacs and Sway”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Erethon's Corner",
+      "url": "https://blog.erethon.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Automatic sleep and wake up for my local nix builder” and other articles on developer tools.",
+      "summary": "Start with “Automatic sleep and wake up for my local nix builder” and follow it with “How NixOS is built”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Eric Holmes",
+      "url": "https://ejholmes.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Eric Holmes for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can start with “How I gained commit access to Homebrew in 30 minutes” and compare the approach with “MCP is dead. Long live the CLI”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Graham Stevens",
+      "url": "https://grh.am/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Graham Stevens for practical perspectives on developer tools.",
+      "summary": "For developers refining their workflow, “A look at the Compromised Gitea Release” offers a second perspective on the ideas in “Deploying a Hugo Static Site Using GitLab, CI/CD, & SSH”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "IncludeIf: A digital space written in pencil",
+      "url": "https://wesley.schwengle.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse IncludeIf: A digital space written in pencil for practical perspectives on developer tools.",
+      "summary": "Start with “Bash-ing on nodejs: build your first CLI tool with Bash (or Zsh)” and follow it with “zsh: drop sed for regexp-replace and use zstyle to avoid hardcoding things in a script”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Irreal",
+      "url": "https://irreal.org/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “The Emacs Extension Process” and related posts.",
+      "summary": "Start with “The Emacs Extension Process” and follow it with “Another Look At Emacs’ Fiftieth Birthday”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jakub Nowak",
+      "url": "https://www.cyan.sh/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Response to Human Fear in Emacs” and related posts.",
+      "summary": "Developers refining their workflow can use “Response to Human Fear in Emacs” and “New Package: Gomuks.el” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jerry Ng",
+      "url": "https://jerrynsh.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “How I Saved Scraped Data in an SQLite Database on GitHub” and related posts.",
+      "summary": "Developers refining their workflow can start with “How I Saved Scraped Data in an SQLite Database on GitHub” and compare the approach with “I Explored My Z Shell History. Here’s What I Found”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "John Jarvis",
+      "url": "https://jarv.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse John Jarvis for practical perspectives on developer tools.",
+      "summary": "For developers refining their workflow, “One huge shell script” offers a second perspective on the ideas in “Monitor a single file on GitHub/GitLab with RSS”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Join the Free World",
+      "url": "https://jointhefreeworld.org",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How I develop inside Emacs” and other articles on developer tools.",
+      "summary": "In this archive, developers refining their workflow can explore “How I develop inside Emacs” alongside “Emacs Eglot for Scala and Kotlin (JVM)”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Arns",
+      "url": "https://notpeerreviewed.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from Jonathan Arns.",
+      "summary": "Start with “Love in the Terminal: Kitty and (Neo)Vim” and follow it with “Full Text Search Shenanigans”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Krystian Safjan",
+      "url": "https://safjan.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Publishing a Python CLI Tool to Homebrew” and related posts.",
+      "summary": "For developers refining their workflow, “Keeping performance results in a separate Git branch using `git checkout --orphan`” offers a second perspective on the ideas in “Publishing a Python CLI Tool to Homebrew”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Hostetler",
+      "url": "https://mike.hostetlerhome.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “How Emacs Uses Nix” and related posts.",
+      "summary": "For developers refining their workflow, “Emacs Obscure Package: transient” offers a second perspective on the ideas in “How Emacs Uses Nix”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "MIND MAP",
+      "url": "https://blog.lorenzano.eu/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse MIND MAP for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can use “Git Rivera graph in Pulsar” and “Pulsar at ESUG 2026” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Nicolas Cavigneaux",
+      "url": "https://www.bounga.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from Nicolas Cavigneaux.",
+      "summary": "For developers refining their workflow, “Not Quite Vim: Switching to Evil in Doom Emacs” offers a second perspective on the ideas in “emacs-mailto: Open macOS mailto: Links in Emacs”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Notes from the Library",
+      "url": "https://spwhitton.name/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Notes from the Library for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can start with “Always running Emacs under gdb” and compare the approach with “dgit-as-a-service retrospective”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Oleksandr Koval",
+      "url": "https://oleksandrkvl.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Oleksandr Koval for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can use “Reducing CMake heap usage part 2: Know your tools” and “Multi-version Doxygen documentation with GitHub Pages” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Quan Nguyen",
+      "url": "https://www.qu8n.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Quan Nguyen for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can start with “Configuring Neovim tree-sitter from scratch from first principles” and compare the approach with “Tree-sitter migration guide for Neovim 0.12”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "rebecca®",
+      "url": "https://becca.ooo",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from rebecca®.",
+      "summary": "For developers refining their workflow, “macOS dotfiles should not go in ~/Library/Application Support” offers a second perspective on the ideas in “So You Want to Ship a Command-Line Tool for macOS”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "refp.se",
+      "url": "https://refp.se",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse refp.se for practical perspectives on developer tools.",
+      "summary": "In this archive, developers refining their workflow can explore “A shell colon does nothing. Use it anyway.” alongside “A shell exclamation mark is not for yelling. Be lazy.”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Robin Schroer",
+      "url": "https://blog.sulami.xyz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from Robin Schroer.",
+      "summary": "Start with “jj is the better Git CLI” and follow it with “Synchronous Core, Asynchronous Shell”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "shankhs",
+      "url": "https://shankhs.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Use CMake to build and run cross-platform (WIN32 and LINUX) code. (Part 1)” and related posts.",
+      "summary": "Developers refining their workflow can use “Use CMake to build and run cross-platform (WIN32 and LINUX) code. (Part 1)” and “How to Remap Ctrl+C to Copy in Alacritty (Without Losing SIGINT)” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Srijan Choudhary",
+      "url": "https://srijan.ch/feed/all/tag:emacs",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Emacs: desktop-save-mode without the automatic restore” and related posts.",
+      "summary": "Developers refining their workflow can use “Emacs: desktop-save-mode without the automatic restore” and “Emacs 30.1 highlight - intuitive tab line” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Stefan Schüller",
+      "url": "https://stefan.schueller.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Updated CI/CD for KiCad 9 and Gitlab” and related posts.",
+      "summary": "Start with “Updated CI/CD for KiCad 9 and Gitlab” and follow it with “CI/CD with KiCad and Gitlab”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "The one thing necessary",
+      "url": "https://eamonnsullivan.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “A well-honed tool” and other articles on developer tools.",
+      "summary": "Developers refining their workflow can start with “A well-honed tool” and compare the approach with “Home automation adventures”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Tim Chase",
+      "url": "https://blog.thechases.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study developer tools with examples from Tim Chase.",
+      "summary": "In this archive, developers refining their workflow can explore “Vim Knowledge Management” alongside “Vim Carnival: Motion”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Tinkering",
+      "url": "https://tinkering.xyz",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore developer tools through “Nix journey part 1: My grand unified theory of Nix documentation” and related posts.",
+      "summary": "Start with “Nix journey part 1: My grand unified theory of Nix documentation” and follow it with “Nix journey part 0: Learning and reference materials”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Tomodachi94's Musings",
+      "url": "https://tomodachi94.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Setting up a development environment with Neovim and ComputerCraft” and other articles on developer tools.",
+      "summary": "Start with “Setting up a development environment with Neovim and ComputerCraft” and follow it with “Nix quickstart guide”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Tony Zorman ·",
+      "url": "https://tony-zorman.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Tony Zorman · for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can start with “Integrating Zsh's History Into Eshell” and compare the approach with “Using XMonad with NixOS”. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "trofi",
+      "url": "https://trofi.github.io",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse trofi for practical perspectives on developer tools.",
+      "summary": "Developers refining their workflow can use “nix-build in tmpfs” and “Five years on NixOS” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
+      "price": "free"
+    },
+    {
+      "name": "Vijeth P H",
+      "url": "https://vijethph.github.io/ruminations/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Vijeth P H for practical perspectives on developer tools.",
+      "summary": "For developers refining their workflow, “Git Stuff” offers a second perspective on the ideas in “Consuming a private Python package in GitHub”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
+      "price": "free",
+      "exercise": "Draw how a version tag moves through two release workflows. Mark the point where a failed build stops publication."
+    },
+    {
+      "name": "Gunwant Jain",
+      "url": "https://wantguns.dev",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Gunwant Jain writes about configuring workstations and keeping development environments reproducible.",
+      "summary": "Gunwant Jain writes about configuring workstations and keeping development environments reproducible. The Git example shows why the location of an ignore rule matters in a repository with nested directories.",
+      "price": "free",
+      "exercise": "Create root and nested build folders in a scratch project. Compare the files Git lists before and after anchoring the rule."
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { redistribute } from '../../../shared/rss/rights'
 import { rankedArticles } from '../../../shared/rss/ranking'
 import type { Database } from 'bun:sqlite'
 import { ranking } from './metrics'
@@ -17,7 +18,8 @@ export function ranked(
   since: string,
   after: number,
   limit: number,
-  stacked: boolean
+  stacked: boolean,
+  reader = false
 ) {
   const words = normalize(term).split(' ')
   const rows: Post[] = []
@@ -34,7 +36,7 @@ export function ranked(
       )
       if (!words.every((word) => text.includes(word))) continue
     }
-    rows.push(post)
+    rows.push(reader ? post : redistribute(post))
   }
   if (mode === 'keys') return json(rows.map((p, i) => [i + 1, p.url, p.source.url]))
   const take = stacked ? groupedLength(rows.slice(after), limit, (p) => p.source.url) : limit

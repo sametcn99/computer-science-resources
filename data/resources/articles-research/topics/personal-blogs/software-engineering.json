@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse written explanations of computer science research papers with links to the originals.",
       "summary": "Adrian Colyer's archive summarizes papers on distributed systems, software engineering, databases and related areas. It helps readers discover work beyond their own specialty and decide which papers to read in full.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Create two slightly different records for the same author. List the fields that could cause a false match."
     },
     {
       "name": "Hillel Wayne – Articles",
@@ -1308,6 +1309,2553 @@
       "description": "Explore software engineering and programming through “Bugs Block Blogs” and other articles.",
       "summary": "Read “Bugs Block Blogs” alongside “Why have lower bounds on generics?”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
+    },
+    {
+      "name": "Erik Bernhardsson",
+      "url": "https://erikbern.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study how software vendors, their ecosystems and human readers influence design.",
+      "summary": "Erik Bernhardsson examines software purchasing and the difficulty of writing code for human readers. Engineers choosing a dependency can use his examples to separate technical requirements from ecosystem effects.",
+      "price": "free"
+    },
+    {
+      "name": "Jared Palmer",
+      "url": "https://jaredpalmer.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Examine how generated code shifts work toward testing and integration.",
+      "summary": "Jared Palmer connects the experience of maintaining code written by others with limits on continuous integration. Developers can use the two essays to locate review and testing bottlenecks in their own delivery process.",
+      "price": "free"
+    },
+    {
+      "name": "Gregor Hohpe – The Architect Elevator",
+      "url": "https://architectelevator.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Learn how architects explain technical decisions to senior leaders.",
+      "summary": "Gregor Hohpe discusses influence, political capital and the roles of logic and emotion in executive communication. Architects can use these essays to review how they present a proposed system change.",
+      "price": "free"
+    },
+    {
+      "name": "Avery Pennarun – apenwarr",
+      "url": "https://apenwarr.ca/log/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read an engineering founder’s account of how the software industry changes.",
+      "summary": "Avery Pennarun uses annealing as a model for change in software. Compare that analogy with his writing on open source and AI to identify which incentives shape the way developers collaborate.",
+      "price": "free"
+    },
+    {
+      "name": "Jacob Kaplan-Moss",
+      "url": "https://jacobian.org",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore engineering management and the use of language models in development.",
+      "summary": "Jacob Kaplan-Moss writes about the limits of a manager’s influence and recommendations for using generative AI. Team leads can compare the decisions an individual controls with those that need a team policy.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Lopp – Rands in Repose",
+      "url": "https://randsinrepose.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read Michael Lopp’s observations on how engineering teams work together.",
+      "summary": "Rands in Repose uses workplace stories to examine communication and team habits. Start with “Not Where, But Who” and ask which relationships a new engineer would need to build to work effectively.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Bosworth",
+      "url": "https://boz.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Examine how teams define interfaces and decide which projects deserve attention.",
+      "summary": "In “Good Interfaces Make Good Neighbors,” Andrew Bosworth treats interfaces as a way to coordinate work. Engineering leads can pair it with “Prioritize Relatively” to decide which commitments two teams should make explicit.",
+      "price": "free"
+    },
+    {
+      "name": "Charity Majors",
+      "url": "https://charity.wtf",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore engineering leadership, observability and the adoption of AI tools.",
+      "summary": "Charity Majors writes about AI mandates and the role of ClickHouse in observability. Engineering leads can compare the organizational reasons for adopting a tool with the technical evidence for choosing it.",
+      "price": "free"
+    },
+    {
+      "name": "Camille Fournier – Elided Branches",
+      "url": "https://www.elidedbranches.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore engineering strategy, manager communication and expectations for AI use.",
+      "summary": "Camille Fournier revisits manager READMEs and describes guidelines for using AI respectfully. New managers can compare the two essays to decide which expectations belong in a team agreement.",
+      "price": "free"
+    },
+    {
+      "name": "John O’Nolan",
+      "url": "https://john.onolan.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Follow experiments with a command-line client for Ghost and an RSS reader.",
+      "summary": "John O’Nolan describes building a CLI for Ghost and reflects on how AI changes open-source development. Developers can compare the interface choices in the CLI and RSS reader projects.",
+      "price": "free"
+    },
+    {
+      "name": "Boris Cherny",
+      "url": "https://borischerny.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore engineering judgment and the usability of JavaScript tooling.",
+      "summary": "Boris Cherny writes about revising his own assumptions and the friction of using ES modules with Node.js and npm. Developers can use the examples to distinguish a tooling problem from a gap in documentation.",
+      "price": "free"
+    },
+    {
+      "name": "klinger.io",
+      "url": "https://klinger.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from klinger.io.",
+      "summary": "In this archive, developers and technical leads can explore “#fyi: How founders can avoid drive-by-management” alongside “Why Lean Startup sucks for startups.”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Dylan Beattie",
+      "url": "https://dylanbeattie.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Dylan Beattie for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Visual Studio 2026 can’t create Angular projects if fnm is installed” alongside “Learning Claude Code, Part 1”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Justin Duke",
+      "url": "https://www.jmduke.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Engineering produces wisdom” and other articles on software engineering.",
+      "summary": "Start with “Engineering produces wisdom” and follow it with “Slack workflows as duct tape”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Seán Barry",
+      "url": "https://seanbarry.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Presentation: Building a High Volume Data Processing Pipeline in JavaScript” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Using Git Bisect to Find Code Regressions” offers a second perspective on the ideas in “Presentation: Building a High Volume Data Processing Pipeline in JavaScript”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Zoechling",
+      "url": "https://thomas.zoechling.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Thomas Zoechling for practical perspectives on software engineering.",
+      "summary": "Start with “Automating App Store Screenshots with Shortcuts” and follow it with “Implementing Support for Continuity Camera”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ludicity",
+      "url": "https://ludic.mataroa.blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Does A Software Engineer Have Scorpion Nature?” and related posts.",
+      "summary": "Developers and technical leads can use “Does A Software Engineer Have Scorpion Nature?” and “Why I Will Always Be Angry About Software Engineering” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Vadim Drobinin",
+      "url": "https://drobinin.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Vadim Drobinin.",
+      "summary": "For developers and technical leads, “My Phone Replaced a Brass Plug” offers a second perspective on the ideas in “The Whole App is a Blob”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jason Cohen – A Smart Bear",
+      "url": "https://longform.asmartbear.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jason Cohen – A Smart Bear for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “What is the value of one hour of a startup founder's time?” alongside “When customers buy your competitor's product… and then buy yours”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "poolp.org",
+      "url": "https://poolp.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from poolp.org.",
+      "summary": "Developers and technical leads can start with “Preventive software maintenance” and compare the approach with “Building my own guitar, part 1”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "shubs",
+      "url": "https://shubs.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “do we still enjoy software engineering in the age of AI?” and other articles on software engineering.",
+      "summary": "Start with “do we still enjoy software engineering in the age of AI?” and follow it with “High frequency security bug hunting: 120 days, 120 bugs”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Askins",
+      "url": "https://www.andrewaskins.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Andrew Askins.",
+      "summary": "Developers and technical leads can use “Market size heuristics for indie SaaS founders” and “Validating my indie SaaS (enough to invest in an MVP)” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Alex Wauters",
+      "url": "https://scalex.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Alex Wauters for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “How to make software architecture trade-off decisions” and compare the approach with “On building high performing teams, resilient systems and micro-frontends”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Articles • Hrvoje Šimić",
+      "url": "https://shime.sh/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Thoughts on debugging” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Thoughts on debugging” alongside “Writing before programming”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ayman Nadeem",
+      "url": "https://www.aymannadeem.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Ayman Nadeem.",
+      "summary": "Start with “I am hospitalized with a high-risk pregnancy. Here’s how running a startup is going.” and follow it with “Vibe coding to Chomksy: will linguistics pop off in a world full of prompting?”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Charles AZAM",
+      "url": "https://charlesazam.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Charles AZAM for practical perspectives on software engineering.",
+      "summary": "Start with “Code is the future of hardware engineering.” and follow it with “I benchmarked 4 CLI coding agents on an NP-hard optimization problem I solved by hand 8 years ago.”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Christian Ekrem",
+      "url": "https://cekrem.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Christian Ekrem for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Explaining Functional Programming to Non-Programmers (It's Just Excel)” alongside “A batch job, in The Elm Architecture”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Drew Lyton",
+      "url": "https://www.drewlyton.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Drew Lyton.",
+      "summary": "Developers and technical leads can start with “Get Smart With Stupid Models” and compare the approach with “Introducing ebb”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Elia Freedman",
+      "url": "https://eliainsider.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Elia Freedman for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Software-in-the-Middle: When Software Becomes the Customer” offers a second perspective on the ideas in “What Claude Code Changed — and Didn’t Change — in My Development Process”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Graham Helton",
+      "url": "https://grahamhelton.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Testing out Crush, a TUI based coding agent (in neovim btw)” and other articles on software engineering.",
+      "summary": "Start with “Testing out Crush, a TUI based coding agent (in neovim btw)” and follow it with “Building A Custom Obsidian Publishing Pipeline”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jacob Young",
+      "url": "https://jry.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Jacob Young.",
+      "summary": "Developers and technical leads can use “Is all software converging” and “Recurse 2 - Connections, Challenges, Creative Coding” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "jae kaplan",
+      "url": "https://jkap.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse jae kaplan for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “building an auto-recording setup for WACCA” and compare the approach with “‘token anxiety’; or, a slot machine by any other name”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Marcus Blankenship",
+      "url": "https://marcusblankenship.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “No Fighting In This (Agile) Dojo with M. David Green” and related posts.",
+      "summary": "Developers and technical leads can start with “No Fighting In This (Agile) Dojo with M. David Green” and compare the approach with “Are your engineer’s bees or chickens?”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Maxim Menshikov",
+      "url": "https://menshikov.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “CMake to Microchip Studio project file generation” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Cognitive load reduction as a debugging aid” offers a second perspective on the ideas in “CMake to Microchip Studio project file generation”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Karnjanaprakorn",
+      "url": "https://mikekarnj.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Michael Karnjanaprakorn.",
+      "summary": "In this archive, developers and technical leads can explore “How to Get Hired at a Startup” alongside “Is Software Dead?”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Street",
+      "url": "https://www.mikestreety.co.uk",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Code review - 3 AIs are better than none” and related posts.",
+      "summary": "Developers and technical leads can use “Code review - 3 AIs are better than none” and “Setting up Claude Code” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Oliver Gilan",
+      "url": "https://olivergilan.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Is software getting better?” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “Is software getting better?” and compare the approach with “Is Tech Losing Its Leverage?”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "oliverio.dev",
+      "url": "https://www.oliverio.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from oliverio.dev.",
+      "summary": "For developers and technical leads, “Why AWS Service Connect May Not Be Your Friend for SSE: A Debugging Adventure” offers a second perspective on the ideas in “The worst job interview I ever had”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Pawel Brodzinski",
+      "url": "https://brodzinski.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “We 3.5x’d Our Pull Requests with AI: Now We Catch Fewer Bugs” and related posts.",
+      "summary": "Start with “We 3.5x’d Our Pull Requests with AI: Now We Catch Fewer Bugs” and follow it with “Conway’s Law Teaches a Grim Lesson About AI in Product Development”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Roman Kudryashov",
+      "url": "https://sharedphysics.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Roman Kudryashov for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Product Chats: Building Teams and Products from Scratch” offers a second perspective on the ideas in “Building and Running Software for Non-Technical Folks”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Savraj Singh",
+      "url": "https://www.savraj.co/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Mowzilla: My Self Driving Lawnmower Project” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Mowzilla: My Self Driving Lawnmower Project” alongside “What Nucleus Actually Does: An Engineer’s Guide to Whole Genome Sequencing”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Stephane Moreau",
+      "url": "https://www.blog4ems.com/archive",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Managers are building software without their teams now” and other articles on software engineering.",
+      "summary": "Start with “Managers are building software without their teams now” and follow it with “How Toxic Tech Startups Give Themselves Away in Interviews”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "teideal glic deisbhéalach",
+      "url": "https://www.serpentine.com/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from teideal glic deisbhéalach.",
+      "summary": "Developers and technical leads can use “Announcing jj-musubi: live sync for Jujutsu” and “Announcing jj-stack: stacked GitHub pull requests for Jujutsu” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "zaksa",
+      "url": "https://zaksa.zip/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse zaksa for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “The new golden age of software development has arrived” and compare the approach with “The Silicon Valley Founder Meat Grinder”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Things Of Interest",
+      "url": "https://qntm.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Developer philosophy” and related posts.",
+      "summary": "For developers and technical leads, “The Assist” offers a second perspective on the ideas in “Developer philosophy”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "James Vaughan",
+      "url": "https://jamesbvaughan.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from James Vaughan.",
+      "summary": "Start with “Reverse-engineering my speakers' API to get reasonable volume control” and follow it with “Building the Open Task Light”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Burke",
+      "url": "https://kevin.burke.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Kevin Burke.",
+      "summary": "In this archive, developers and technical leads can explore “Speeding up Javascript Test Time 1000x” alongside “Why Can’t Walnut Creek Build 3 Bedroom Apartments with a Playground?”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "I Code 4 Coffee",
+      "url": "https://icode4.coffee/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse I Code 4 Coffee for practical perspectives on software engineering.",
+      "summary": "Start with “Fixing Rendering Bugs in Dead Rising PC” and follow it with “Hacking the Xbox 360 Hypervisor Part 2: The Bad Update Exploit”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mihai Parparita",
+      "url": "https://blog.persistent.info/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Computer History Museum Apple and NeXT Oral Histories” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Computer History Museum Apple and NeXT Oral Histories” and “Gardening Week: Evergreen Engineering” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Sam Henri Gold: The",
+      "url": "https://samhenri.gold/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Sam Henri Gold: The.",
+      "summary": "Developers and technical leads can start with “Thoughts and Feelings around Claude Design” and compare the approach with “How I QA iOS Apps”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "thesephist",
+      "url": "https://thesephist.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse thesephist for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Compose tasks, not implementations” offers a second perspective on the ideas in “Design with materials, not features”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Estévez",
+      "url": "https://destevez.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “X-engine correlator on a Ryzen NPU” and other articles on software engineering.",
+      "summary": "Start with “X-engine correlator on a Ryzen NPU” and follow it with “A high-sensitivity ADS-B receiver”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "corte.si",
+      "url": "https://corte.si/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “mitmproxy: release v0.12 and some project news” and related posts.",
+      "summary": "For developers and technical leads, “devd: a web daemon for developers” offers a second perspective on the ideas in “mitmproxy: release v0.12 and some project news”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Alarming Development",
+      "url": "https://alarmingdevelopment.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Alarming Development for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Schema Evolution in Interactive Programming Systems” and “Operational Version Control” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Can.ac",
+      "url": "https://blog.can.ac/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Reverse Engineering Hyperliquid ft. SetYesterdayUserVlm” and related posts.",
+      "summary": "Developers and technical leads can start with “Reverse Engineering Hyperliquid ft. SetYesterdayUserVlm” and compare the approach with “Splitting Data from Code, Forgotten x86 Feature: Segmentation”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Sriram Krishnan",
+      "url": "https://sriramk.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Sriram Krishnan.",
+      "summary": "In this archive, developers and technical leads can explore “Open source models are having a moment” alongside “Exoskeleton teams”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "WerWolv",
+      "url": "https://werwolv.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “USB for Software Developers: An introduction to writing userspace USB drivers” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “USB for Software Developers: An introduction to writing userspace USB drivers” alongside “Reverse Engineering Unknown File Formats with ImHex”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jay Conrod",
+      "url": "https://jayconrod.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jay Conrod for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Integration tests are best tests” and compare the approach with “Open source is like a second job”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Glyphack",
+      "url": "https://glyphack.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Running Python Tests in Ty” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Running Python Tests in Ty” alongside “Devlog 7: I made a code review tool”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "The Gospel According to Graybeard",
+      "url": "https://graybeard.ing/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from The Gospel According to Graybeard.",
+      "summary": "Start with “Software Drives People Insane” and follow it with “Software drove me insane”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Alok",
+      "url": "https://alok.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Apps are undergoing a phase transition” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Apps are undergoing a phase transition” and “Don't Be Such a Perfectionist” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ammar",
+      "url": "https://blog.ammaraskar.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ammar for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “1-Click GitHub Token Stealing via a VSCode Bug” offers a second perspective on the ideas in “VSCode Remote Code Execution advisory”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Quinn",
+      "url": "https://andrew-quinn.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “We should use prediction markets for long term software maintenance” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “We should use prediction markets for long term software maintenance” alongside “Reflecting on 5 years of making free tooling for learning a niche foreign language”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Arseniy Shestakov",
+      "url": "https://arseniyshestakov.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “VCMI Project” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “VCMI Project” alongside “Yandex Services Source Code Leak”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ayooluwa Isaiah",
+      "url": "https://freshman.tech/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Book Summary: A Philosophy of Software Design” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Learn Node.js and MongoDB by Building a URL Shortener App” offers a second perspective on the ideas in “Book Summary: A Philosophy of Software Design”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Stone",
+      "url": "https://benstoneonline.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ben Stone for practical perspectives on software engineering.",
+      "summary": "Start with “Reverse engineering 3D Movie Maker - Part 2” and follow it with “Reverse engineering 3D Movie Maker - Part 5”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Chiamaka Ikeanyi",
+      "url": "https://chiamakaikeanyi.dev",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How to Create Code Snippets in VS Code” and other articles on software engineering.",
+      "summary": "Start with “How to Create Code Snippets in VS Code” and follow it with “How to copy text with ease in JavaScript using the Clipboard API”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Corentin Trebaol",
+      "url": "https://corentin.trebaol.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Corentin Trebaol for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Juniors build, seniors glue, staff engineers architect.” and compare the approach with “Parsing 500 startups for interesting AI use cases”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Dave Martin",
+      "url": "https://davemart.in/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Dave Martin for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Helpful – A simple, open source support tour JS library” and “It’s not a family or a sports team” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Didier Stevens",
+      "url": "https://blog.didierstevens.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Didier Stevens for practical perspectives on software engineering.",
+      "summary": "Start with “Quickpost: Rad Pro” and follow it with “Overview of Content Published in October”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Elliot Bonneville",
+      "url": "https://elliotbonneville.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Elliot Bonneville for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Programmers Aren't People” alongside “Claude Code Is All You Need”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Federico Ponzi",
+      "url": "https://blog.fponzi.me",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “My 8-bit breadboard computer” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “My 8-bit breadboard computer” alongside “Distributed Snapshots: Chandy-Lamport protocol”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jerry Orr",
+      "url": "https://sundry.jerryorr.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jerry Orr for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “The development pipeline is a production system” alongside “Find a needle in a haystack with git bisect”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jimmy Bogard",
+      "url": "https://www.jimmybogard.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “AutoMapper 15.1 and MediatR 13.1 Released” and related posts.",
+      "summary": "Start with “AutoMapper 15.1 and MediatR 13.1 Released” and follow it with “AutoMapper 17.0 and MediatR 15.0 Released”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Bossenger",
+      "url": "https://jonathanbossenger.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Jonathan Bossenger.",
+      "summary": "Developers and technical leads can use “WordCamp Athens 2026” and “Home ownership and the world wide web” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Josh McKinney",
+      "url": "https://www.joshka.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Josh McKinney.",
+      "summary": "Start with “app.config and Dev Prod Test databases” and follow it with “Detecting and Preventing Corrupt Software Downloads”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jurgens du Toit",
+      "url": "https://jrgns.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Good Developers Think like a Startup” and related posts.",
+      "summary": "Developers and technical leads can start with “Good Developers Think like a Startup” and compare the approach with “Building PHP Projects with Jenkins”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Karl Matthias",
+      "url": "https://relistan.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Calling Go from Elixir with a CNode (in Crystal!)” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Parsing Protobuf Definitions with Tree-sitter” offers a second perspective on the ideas in “Calling Go from Elixir with a CNode (in Crystal!)”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Lasse Laursen",
+      "url": "https://www.lasselaursen.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Lasse Laursen.",
+      "summary": "For developers and technical leads, “I wish Xcode was more like Visual Studio when coding C++” offers a second perspective on the ideas in “What 5 years of interviewing software engineers taught me”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Leon Bambrick",
+      "url": "https://secretgeek.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Desert Skies - exclusive inside information from the developers” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Desert Skies - exclusive inside information from the developers” and “The SOLID Principles” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "let's talk about Java",
+      "url": "https://letstalkaboutjava.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from let's talk about Java.",
+      "summary": "Developers and technical leads can start with “So… Which Part of Your System Is Actually Worth Building?” and compare the approach with “Mind the Architecture”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "liamg",
+      "url": "https://lia.mg/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse liamg for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Writing Go Linters” offers a second perspective on the ideas in “Despair-Driven Development: Harnessing Malaise for Effective Software Engineering”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Max Stoiber's Essays",
+      "url": "https://mxstbr.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How we foster deeper connections in our remote team” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “How we foster deeper connections in our remote team” alongside “Tech Choices I Regret at Spectrum”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Milan Cvitkovic",
+      "url": "https://milan.cvitkovic.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Milan Cvitkovic.",
+      "summary": "In this archive, developers and technical leads can explore “You Can't Build a New Machine Learning Product with Old DevOps” alongside “Differential Neurotechnology Development”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Minid.net",
+      "url": "https://www.minid.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Minid.net for practical perspectives on software engineering.",
+      "summary": "Start with “You’re Not a Better Engineer Because You Type Git Commands by Hand” and follow it with “The Interview Starts Before the First Question”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "mo.io",
+      "url": "https://mo.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from mo.io.",
+      "summary": "For developers and technical leads, “There is no team” offers a second perspective on the ideas in “Zen coding”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Nemil Dalal",
+      "url": "https://nemil.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Don’t Write Code” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Don’t Write Code” alongside “Beware Engineering Media”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Nikolaos Papadopoulos",
+      "url": "https://www.4rknova.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Nikolaos Papadopoulos.",
+      "summary": "Developers and technical leads can use “Triple Buffering in Rendering APIs” and “Building a Hamiltonian path puzzle” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Pedro Tavares",
+      "url": "https://ordep.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Pedro Tavares for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Surviving Long-Running Projects” and “Writing Code Was Never The Bottleneck” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Radan Skorić",
+      "url": "https://radan.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Make the change easy, then make the easy change\" is a great way to code with AI” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “Make the change easy, then make the easy change\" is a great way to code with AI” and compare the approach with “Practical CSS: simplifying UI code with pseudo-classes”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Raymond P. Burkholder",
+      "url": "https://blog.raymond.burkholder.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “SSMS 22 Offline Installation - SQL Server Management Studio 22” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “SSMS 22 Offline Installation - SQL Server Management Studio 22” and “Cognitive Systems Engineering (CSE)” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Sam Estep",
+      "url": "https://samestep.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Parameters and binding forms should be mutually recursive” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Parameters and binding forms should be mutually recursive” alongside “How much slower is random access, really?”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Swapnil Chauhan",
+      "url": "https://swapnilchauhan.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Swapnil Chauhan for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Lessons from three years as a software engineer in London” and “Guidelines, Roadmap and Resources for beginner to advanced iOS app development using Swift” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "tig.log",
+      "url": "https://blog.kindel.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse tig.log for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Tig’s Toolbox for Product Management” alongside “Principal Engineer Tenets”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "vectorian",
+      "url": "https://www.vectorian.be/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse vectorian for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Supervising Coding Agents: Notes from a Live Debugging Session” offers a second perspective on the ideas in “Agentic Project Management: Why Vibe Coding Fails and How to Fix It”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Unix Digest",
+      "url": "https://unixdigest.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Unix Digest for practical perspectives on software engineering.",
+      "summary": "Start with “With \"AI\" coding the future of software development looks more grim than ever before!” and follow it with “Hypocrisy and politics in free and open source software projects”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Neil Panchal",
+      "url": "https://neil.computer/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Chart of Accounts for Startups and SaaS Companies” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “Chart of Accounts for Startups and SaaS Companies” and compare the approach with “Teaching how to code is broken”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Lucas F. Costa",
+      "url": "https://www.lucasfcosta.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Lucas' Laws of Project Management” and related posts.",
+      "summary": "Start with “Lucas' Laws of Project Management” and follow it with “Design docs considered harmful”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Refactoring English",
+      "url": "https://refactoringenglish.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Refactoring English for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Anti-Patterns in Software Blogging” offers a second perspective on the ideas in “How to Write an Effective Software Design Document”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Riccardo Mori",
+      "url": "https://morrick.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Developers keep sending me apps to review (Part 2)” and related posts.",
+      "summary": "For developers and technical leads, “Developers keep sending me apps to review” offers a second perspective on the ideas in “Developers keep sending me apps to review (Part 2)”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Dropsafe",
+      "url": "https://alecmuffett.com/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “40 Years Ago Today: I Launched My First Messenger App & Instantly Learned About Trust & Safety” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Re: VPN Detection, an informed professional viewpoint” offers a second perspective on the ideas in “40 Years Ago Today: I Launched My First Messenger App & Instantly Learned About Trust & Safety”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Andre Alves Garzia",
+      "url": "https://andregarzia.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “We need to own our computing experience” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “We need to own our computing experience” and compare the approach with “Experimenting with no-build Web Applications”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ally Piechowski",
+      "url": "https://piechowski.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Ally Piechowski.",
+      "summary": "Developers and technical leads can start with “Why Your Engineering Team Is Slow (It's the Codebase, Not the People)” and compare the approach with “Principal Software Engineer & Fractional CTO | Ally Piechowski”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ariadne's Space",
+      "url": "https://ariadne.space/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “So you've decided to start a free software consultancy...” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “So you've decided to start a free software consultancy...” alongside “Free software grows as a function of social utility”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Alice GG",
+      "url": "https://alicegg.tech/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Alice GG for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Tyding up my side projects” and compare the approach with “Protecting Godot games against reverse engineering”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jan Miksovsky",
+      "url": "https://jan.miksovsky.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Jan Miksovsky.",
+      "summary": "Start with “Promoting a design and development tool through comics” and follow it with “Code is more concise than configuration: comparing a sample blog in Web Origami and Eleventy”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Renner",
+      "url": "https://tomrenner.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Tom Renner for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Cull your dependencies” and “Setting up a bottom-end Chromebook for development” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "JJ Maxwell",
+      "url": "https://jjmaxwell4.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from JJ Maxwell.",
+      "summary": "In this archive, developers and technical leads can explore “Charter: Instant Building Approvals and Inspections” alongside “The Short List: Public Test Kitchen”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Sky Schubert",
+      "url": "https://overengineer.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Building boring webthings for lazy maintainers” and other articles on software engineering.",
+      "summary": "Start with “Building boring webthings for lazy maintainers” and follow it with “Thread - the tech we can't use or teach”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Derek Jones",
+      "url": "https://shape-of-code.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Derek Jones for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Coding agents as developer tool or tool front end?” and compare the approach with “The future is a personal menagerie of bespoke apps”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Zach Manson",
+      "url": "https://notes.zachmanson.com/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Zach Manson.",
+      "summary": "Start with “Spite Driven Development” and follow it with “Spotify Design Decisions”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "MMapped",
+      "url": "https://mmapped.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse MMapped for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Effective design docs” and “Programming avant-garde” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "moddedbear.com",
+      "url": "https://moddedbear.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Everything Is a Computer. Nothing Is a Computer.” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “My Website Finally Has Personality” offers a second perspective on the ideas in “Everything Is a Computer. Nothing Is a Computer.”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Go Make Things",
+      "url": "https://gomakethings.com/articles/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Life after coding” and other articles on software engineering.",
+      "summary": "Start with “Life after coding” and follow it with “Gardening updates for November 2026”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ken Kantzer",
+      "url": "https://kenkantzer.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Ken Kantzer.",
+      "summary": "Developers and technical leads can use “Learnings from 5 years of tech startup code audits” and “You Don’t Need Hundreds of Engineers to Build a Great Product” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Hold The Robot",
+      "url": "https://holdtherobot.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Hold The Robot for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “An AI Agent Progresses Towards Idiocy, Not Expertise” and compare the approach with “In Software, One Thing is Better Than Two Things”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Leo Polovets",
+      "url": "https://www.codingvc.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Leo Polovets.",
+      "summary": "In this archive, developers and technical leads can explore “Cash Management for Early Stage Startups” alongside “Humba Ventures Deep Tech Office Hours (Dec 2025)”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "David Foster",
+      "url": "https://dafoster.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from David Foster.",
+      "summary": "For developers and technical leads, “Database clamps: Deterministic performance tests for database-dependent code” offers a second perspective on the ideas in “Building web apps with Vue and Django (2024) - The Ultimate Guide”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Plotkin",
+      "url": "https://blog.zarfhome.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Andrew Plotkin.",
+      "summary": "Developers and technical leads can use “More details on Cyan's Project Anglerfish” and “Infidel goes wild” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Patrick Dubroy",
+      "url": "https://dubroy.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Five coding hats” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Five coding hats” alongside “Playing to win”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Copyleft Currents",
+      "url": "https://heathermeeker.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Copyleft Currents for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Wash Your Agents Before You Code” and “Puter’s ‘Everything’ Project Changes Everything” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Alok Menghrajani",
+      "url": "https://www.quaxio.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Alok Menghrajani.",
+      "summary": "In this archive, developers and technical leads can explore “On Building Crossabble” alongside “Sphere Spiral in Blender: a tutorial”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Hendrik Mans",
+      "url": "https://hmans.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “AI Makes Better Software” and related posts.",
+      "summary": "Start with “AI Makes Better Software” and follow it with “Chatto is now Open Source!”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "P.C. Maffey",
+      "url": "https://pcmaffey.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse P.C. Maffey for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Origins of Agile in Japanese Stone Masonry” and “How Programming Shapes the Mind” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ryan Bigg",
+      "url": "https://ryanbigg.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Ryan Bigg.",
+      "summary": "Developers and technical leads can start with “Triaging bugs” and compare the approach with “Hanami for Rails Developers: Part 4: Associations”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Scott Lawson",
+      "url": "https://scottlawsonbc.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Scott Lawson for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “I Am a Cross-Cutting Concern” offers a second perspective on the ideas in “Audio Reactive LED Strips Are Diabolically Hard”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "David Tate",
+      "url": "https://blog.davidtate.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from David Tate.",
+      "summary": "Developers and technical leads can use “Shop Talk: A new version of the technical interview” and “I Can't Let My Team Work from Home, for Stupid Reasons” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "5snb.club",
+      "url": "https://www.5snb.club",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “using system agenix inside home-manager” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “using system agenix inside home-manager” alongside “C# puzzles”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Nick vs Networking",
+      "url": "https://nickvsnetworking.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Nick vs Networking for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Telecom Advent Calendar – Day 4 – Exchange Test Desk” and “Telecom Advent Calendar – iNQ Chat 3G” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "nns.ee",
+      "url": "https://blog.nns.ee",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Chaining multiple vulnerabilities in Project Zomboid to execute code on a multiplayer client” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Getting root on OnePlus 15 from an untrusted app, via an audio debug service and a vendor HAL” offers a second perspective on the ideas in “Chaining multiple vulnerabilities in Project Zomboid to execute code on a multiplayer client”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Chad Whitacre",
+      "url": "https://openpath.quest/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Chad Whitacre.",
+      "summary": "For developers and technical leads, “OSI Really Did Initiate Open Source” offers a second perspective on the ideas in “Fueling Open Source with Vibes & Money”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Joshfonseca",
+      "url": "https://joshfonseca.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Side Projects as a Software Engineer” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Side Projects as a Software Engineer” and “Fine-Tuning vs RAG vs Prompt Engineering” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Nuttall",
+      "url": "https://bennuttall.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Ben Nuttall.",
+      "summary": "Developers and technical leads can start with “Getting Claude to extract data from a 1997 football manager game” and compare the approach with “gpiozero flow”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Pranav Desai",
+      "url": "https://godobject.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “A Vim User's Answer to Tab Management Nightmare” and other articles on software engineering.",
+      "summary": "Start with “A Vim User's Answer to Tab Management Nightmare” and follow it with “October: Bad Software Month”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "It's not about code",
+      "url": "https://david.newgas.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse It's not about code for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Project Debrief: ELO Foosball” and compare the approach with “Project Debrief: Filter Feed”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Bowler",
+      "url": "https://blog.mikebowler.ca/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Mike Bowler for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Effective leadership and finding a better way” and “Test driving prime factors in Smalltalk / SUnit” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "David Singleton",
+      "url": "https://blog.singleton.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “The joy of building a ray tracer, for fun, in Rust.” and related posts.",
+      "summary": "Developers and technical leads can start with “The joy of building a ray tracer, for fun, in Rust.” and compare the approach with “Berth – a home for the apps my agents build”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "BorisTheBrave.Com",
+      "url": "https://www.boristhebrave.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Chain of Thought For Humans” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “Chain of Thought For Humans” and compare the approach with “Oatmeal Spice”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Swanson",
+      "url": "https://blog.mikeswanson.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Mike Swanson.",
+      "summary": "For developers and technical leads, “Activision’s Faulty Anti-Cheat Software” offers a second perspective on the ideas in “Backseat Software”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Creatures of Thought",
+      "url": "https://technicshistory.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Creatures of Thought.",
+      "summary": "Developers and technical leads can start with “The Home Computer War” and compare the approach with “The Rise of Computer Games, Part I: Adventure”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "A Pencil of Rays",
+      "url": "https://www.pencilofrays.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How to apply logic to your optical lens design process.” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “The Hidden Engineering of Smartphone Cameras” offers a second perspective on the ideas in “How to apply logic to your optical lens design process.”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Abu Ashraf Masnun",
+      "url": "https://masnun.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Building Which-Fuji: A Side Project for Fujifilm Camera Enthusiasts” and related posts.",
+      "summary": "Developers and technical leads can use “Building Which-Fuji: A Side Project for Fujifilm Camera Enthusiasts” and “API Star: Python 3 API Framework” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Adam Chalmers",
+      "url": "https://blog.adamchalmers.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Adam Chalmers.",
+      "summary": "For developers and technical leads, “EuroRust 2024 talk: Code as contract as code” offers a second perspective on the ideas in “RustConf 2024 talk: Building a programming language for CAD”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Adam Wespiser",
+      "url": "https://wespiser.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Adam Wespiser for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “A Day In the Life of an AI Software Engineer” alongside “Startups As Reality Contact Machines”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Alain Di Chiappari",
+      "url": "https://blog.alaindichiappari.dev",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Software Engineering is back” and related posts.",
+      "summary": "For developers and technical leads, “Beyond Snippets: Where Are AI's Software Masterpieces?” offers a second perspective on the ideas in “Software Engineering is back”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Alexander",
+      "url": "https://www.alexanderlolis.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Authorization in a microservices world” and related posts.",
+      "summary": "Developers and technical leads can start with “Authorization in a microservices world” and compare the approach with “How to pass the first round of my interviews”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Alexxcon's Software Development",
+      "url": "https://alexxcons.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Alexxcon's Software Development.",
+      "summary": "In this archive, developers and technical leads can explore “Xfce accepted to Google Summer of Code 2022” alongside “Xfce 4.20 Released”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Algorithms, Blockchain and Cloud",
+      "url": "https://helloacm.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Algorithms, Blockchain and Cloud for practical perspectives on software engineering.",
+      "summary": "Start with “From Drag-and-Drop to Directing AI: Faster Coding, but Are We Growing as Developers?” and follow it with “Code Is Becoming Cheaper: What Really Matters for Programmers in the AI Era”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Andrea Pivetta",
+      "url": "https://andreapivetta.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “All the bugs they found” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “All the bugs they found” alongside “Bring Your Own Harness”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Murphy",
+      "url": "https://andrewmurphy.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Andrew Murphy for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “From Code to Conversations: A New Engineering Managers' Guide to Influencing Non-Tech Individuals” and “7 tips for Engineering Managers who also have to write code now” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew's WebLog",
+      "url": "https://blog.yaros.ae/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “LisaGUI: move/copy code refactoring, and modal blocker information” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “A better way to install new software within LisaGUI” offers a second perspective on the ideas in “LisaGUI: move/copy code refactoring, and modal blocker information”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Andy G",
+      "url": "https://gieseanw.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Andy G for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Pull requests are dead, long live pull requests” alongside “Minimum Reviewable Unit”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "anonymoushash.vmbrasseur.com",
+      "url": "https://anonymoushash.vmbrasseur.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “📖 Open Source Contributions and the Risk of IP Exposure” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “📖 Open Source Contributions and the Risk of IP Exposure” and “Let’s Open Ag-Tech” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Antonio Cangiano",
+      "url": "https://programmingzen.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Antonio Cangiano for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Prompt Engineering for Everyone: My New Course” offers a second perspective on the ideas in “I Ask Basic Questions During Technical Interviews”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Aquila Macedo",
+      "url": "https://aquilamacedo.xyz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Aquila Macedo.",
+      "summary": "Developers and technical leads can use “Testing library transitions before they reach unstable” and “GSoC 2025 Enhancing Salsa CI – Final Report” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "ArcaneNibble's site",
+      "url": "https://arcanenibble.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse ArcaneNibble's site for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Notes on Wine architecture and process startup” and compare the approach with “A history of \"Web\" tech, from a \"non-Web\" developer”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Articles, Games and so on from How to Make an RPG",
+      "url": "https://howtomakeanrpg.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Adventure Game Design Patterns” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “CRPGs of the 1970s” offers a second perspective on the ideas in “Adventure Game Design Patterns”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Avinash Meetoo",
+      "url": "https://www.noulakaz.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Avinash Meetoo for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “My early video gaming history” alongside “Some of the secrets of Marta Salogni”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Axol",
+      "url": "https://theaxolot.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “A Refreshing Philosophy of Software Design” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “A Refreshing Philosophy of Software Design” and “Test Driven Development: Bad Example” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "backnotprop",
+      "url": "https://backnotprop.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Please Do Not A/B Test My Workflow” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Please Do Not A/B Test My Workflow” alongside “File System as Claude Code's Memory”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Badar Jahangir Kayani",
+      "url": "https://badar.tech/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Iridium – Autonomous Mobile Robot” and other articles on software engineering.",
+      "summary": "Start with “Iridium – Autonomous Mobile Robot” and follow it with “RGB Cylinder Lamp”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Barış Özmen",
+      "url": "https://bozmen.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Barış Özmen for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Software Design for Flexibility (book) by Hanson and Sussman” and compare the approach with “TIL - VS Code Extension Bisect”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Benjamin Cane",
+      "url": "https://bencane.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Benjamin Cane for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Microservices can work for low-latency workloads—if you design for it” alongside “Production bugs happen. Fix the gap, not just the bug.”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Bill Wadge",
+      "url": "https://billwadge.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Bill Wadge.",
+      "summary": "Developers and technical leads can use “‘Computers are Useless’ and Other Sayings [540 views]” and “The Yin and Yang of Programming [3100 views]” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "blog dot information dash superhighway dot net",
+      "url": "https://blog.information-superhighway.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Data is code” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Data is code” alongside “An obscure game for Michael's birthday”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "blog.dahl.dev",
+      "url": "https://blog.dahl.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from blog.dahl.dev.",
+      "summary": "Start with “Data Engineering job market in Stockholm” and follow it with “A startup copied my landing page (and then gave me great feedback on it)”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Brennen Puth",
+      "url": "https://brennenputh.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Brennen Puth.",
+      "summary": "For developers and technical leads, “A Thought On LLM Pair Programming” offers a second perspective on the ideas in “Programmer Things That Aren't Building The Project”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Bug's Entrypoint on Ricardo",
+      "url": "https://rgsilva.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Reverse engineering and fixing a streaming app” and other articles on software engineering.",
+      "summary": "Start with “Reverse engineering and fixing a streaming app” and follow it with “Reverse engineering Positivo's smart home app”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Cameron Eagans",
+      "url": "https://www.cweagans.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “25 Years of Drupal” and related posts.",
+      "summary": "Developers and technical leads can start with “25 Years of Drupal” and compare the approach with “The Only Four GitHub PR Filters You Need”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "cartesian product … stuff about computing mostly",
+      "url": "https://cartesianproduct.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Does ‘coding’ have a future?” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Write-only? A simple program translated from C to Forth” offers a second perspective on the ideas in “Does ‘coding’ have a future?”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Charles Eckman",
+      "url": "https://cceckman.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Charles Eckman.",
+      "summary": "For developers and technical leads, “Blind D20 Tests” offers a second perspective on the ideas in “The Test Game”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Claude Code Camp",
+      "url": "https://www.claudecodecamp.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “How Code Mode works in Claude Code” and related posts.",
+      "summary": "For developers and technical leads, “How to Use Claude Code and Still Understand Your Own Code” offers a second perspective on the ideas in “How Code Mode works in Claude Code”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Code and Cake",
+      "url": "https://codeandcake.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Code and Cake.",
+      "summary": "Start with “What do you do when your favorite programming language has a fascism problem?” and follow it with “Write the code that only you can write”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Dan Quach",
+      "url": "https://www.dquach.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Half Vibe Coding” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Half Vibe Coding” and “A Data Engineering Perspective of LLMs” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Rothmann",
+      "url": "https://blog.42futures.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Daniel Rothmann for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “From order to chaos: Anti-patterns in Unity software design” and “The Overlooked Benefits of Range in Software Engineering” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Danny Sullivan",
+      "url": "https://dannysullivan.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Danny Sullivan.",
+      "summary": "In this archive, developers and technical leads can explore “How I vibe coded a TV show & movie watchlist web app with no coding experience” alongside “WTWN – my simple TV & movie watchlist app – now available for iOS”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "David Edmundson's Web Log",
+      "url": "https://blog.davidedmundson.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “What’s Happening In KDE Remote Desktop – Improved Unattended Mode and More” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “What’s Happening In KDE Remote Desktop – Improved Unattended Mode and More” alongside “Wayland pain points – kgamma”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "davidvgalbraith",
+      "url": "https://davidvgalbraith.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “How does Bluebird promisify work?” and related posts.",
+      "summary": "For developers and technical leads, “Object Hash Set” offers a second perspective on the ideas in “How does Bluebird promisify work?”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Davis Haupt",
+      "url": "https://davi.sh/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Reviewing The Manager's Path by Camille Fournier” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Reviewing The Manager's Path by Camille Fournier” alongside “Ideas for an Agent-Oriented Programming Language”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "dcreager.net",
+      "url": "https://dcreager.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from dcreager.net.",
+      "summary": "Start with “‘Imperative’ property testing and the `arbtest` crate” and follow it with “[Reading log] ‘Programming with Union, Intersection, and Negation Types’”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Don Williamson",
+      "url": "https://donw.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “An RPC Debugging Framework with Visual Studio” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “An RPC Debugging Framework with Visual Studio” alongside “Compact C++ Maths APIs without copy-paste”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Drew's Dev",
+      "url": "https://drew.silcock.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Hunting a production-only proxy bug in SvelteKit” and other articles on software engineering.",
+      "summary": "Start with “Hunting a production-only proxy bug in SvelteKit” and follow it with “Coding cheatsheet”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ed Crewe",
+      "url": "https://edcrewe.blogspot.com/search/label/python",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Software Development with Generative AI - 2024 Update” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Software Development with Generative AI - 2024 Update” alongside “Software development with Generative AI”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Eddie Atkinson",
+      "url": "https://eddie.codes/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Eddie Atkinson for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Useful Code Comments” and “Use the Form, Luke” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Elegant Chaos",
+      "url": "https://elegantchaos.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Localizable String Catalogues in Swift Packages” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “App Storage” offers a second perspective on the ideas in “Localizable String Catalogues in Swift Packages”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Emil Burzo",
+      "url": "https://blog.emilburzo.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Reverse engineering the Nest home/away API” and related posts.",
+      "summary": "Start with “Reverse engineering the Nest home/away API” and follow it with “Running Claude Code dangerously (safely)”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ethan Rosenthal",
+      "url": "https://www.ethanrosenthal.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Hedging Academia and Liberalizing Physics PhD Programs” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Hedging Academia and Liberalizing Physics PhD Programs” alongside “Quick and Dirty Serverless Integer Programming”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Fastidious Elegance",
+      "url": "https://www.sacrideo.us/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Fastidious Elegance for practical perspectives on software engineering.",
+      "summary": "Start with “Advent of Code 2024” and follow it with “Testing low-end, affordable pens”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Florian Bellmann",
+      "url": "https://www.florianbellmann.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Florian Bellmann for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Every product needs an architecture vision” alongside “How to strategically approach technical improvements”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Georges Stavracas",
+      "url": "https://feaneron.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Fancy Titlebars” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Marks and counters in Sysprof” offers a second perspective on the ideas in “Fancy Titlebars”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Gergely Imreh",
+      "url": "https://gergely.imreh.net/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Software Engineering when AI seems Everywhere” and related posts.",
+      "summary": "Developers and technical leads can use “Software Engineering when AI seems Everywhere” and “Refreshing Airplane Tracking Software With and Without AI” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "German Velasco",
+      "url": "https://www.germanvelasco.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Turn your software app into a platform” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “Turn your software app into a platform” and compare the approach with “Extensible, personal software is the sweet spot for LLMs”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "grep.be",
+      "url": "https://grep.be/blog//pd/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Agentic coding and Free Software” and other articles on software engineering.",
+      "summary": "Start with “Agentic coding and Free Software” and follow it with “Programming and GR 2026 002”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Guillermo Garron",
+      "url": "https://www.garron.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Guillermo Garron for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Inside GarronPress: Architecture, Templates, and Where Things Stand” and compare the approach with “Testing site to start blogging again”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "gyptazy",
+      "url": "https://gyptazy.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Coding After AI - Are Humans Still Good Enough for Software Development?” and related posts.",
+      "summary": "For developers and technical leads, “FOSDEM 2026: Open Source and Digital Sovereignty” offers a second perspective on the ideas in “Coding After AI - Are Humans Still Good Enough for Software Development?”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Göran Krampe",
+      "url": "https://goran.krampe.se/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Göran Krampe.",
+      "summary": "Start with “Ni design decisions!” and follow it with “Nim meets Arduino”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Hadi Hariri",
+      "url": "https://hadihariri.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “More code was never the goal” and related posts.",
+      "summary": "Developers and technical leads can start with “More code was never the goal” and compare the approach with “The confidence trap”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Henri Bergius",
+      "url": "https://bergie.iki.fi",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Henri Bergius.",
+      "summary": "For developers and technical leads, “Flow-Based Programming, a way for AI and humans to develop together” offers a second perspective on the ideas in “Development dependencies considered harmful”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "High Caffeine Content",
+      "url": "https://www.highcaffeinecontent.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “MPW, Carbon and building Classic Mac OS apps in OS X” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “MPW, Carbon and building Classic Mac OS apps in OS X” and “Bringing iOS Apps to macOS Using Marzipanify” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Hugues Johnson",
+      "url": "https://www.huguesjohnson.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Sega Genesis programming sidebar: A better understanding of planes” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Sega Genesis programming sidebar: A better understanding of planes” alongside “Sega Genesis Programming Part 26: A less than optimal gradient background fill”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "huy.rocks",
+      "url": "https://www.huy.rocks/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from huy.rocks.",
+      "summary": "Developers and technical leads can use “Claude Code Notifications on macOS” and “Code organization when using Nx” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "i hate the future",
+      "url": "https://www.ihatethefuture.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse i hate the future for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Robots talking out loud to each other: Adventures with the Assistant API” and compare the approach with “Interfacing with the real world”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Imran",
+      "url": "https://blog.imraniqbal.org",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Software Should Work 2026” and related posts.",
+      "summary": "Developers and technical leads can start with “Software Should Work 2026” and compare the approach with “Thankful for offline documentation”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Infinite Diaries",
+      "url": "https://infinitediaries.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “A stroll in Warsaw with my A7R II and 35 mm f/1.8 testing a Sony → Leica Lightroom profile” and related posts.",
+      "summary": "Developers and technical leads can use “A stroll in Warsaw with my A7R II and 35 mm f/1.8 testing a Sony → Leica Lightroom profile” and “iOS 14, iPadOS 14, tvOS 14, and watchOS 7 IPSW Direct Download Links” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Invidious Musings",
+      "url": "https://raheeljunaid.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Invidious Musings.",
+      "summary": "For developers and technical leads, “[PSA] Staying Creative with Wallet-Optimized UI Design” offers a second perspective on the ideas in “[PSA] Advice I Wish I Knew as a Junior Developer”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Jake Coppinger",
+      "url": "https://jakecoppinger.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jake Coppinger for practical perspectives on software engineering.",
+      "summary": "Start with “Unpublished WestConnex zombie project docs demand ministerial intervention” and follow it with “Just one more lane: TfNSW revives WestConnex zombie Alexandria to Moore Park road project”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "James Bowen",
+      "url": "https://mmhaskell.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Dynamic Programming Primer” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “Dynamic Programming Primer” and compare the approach with “Spatial DP: Finding the Largest Square”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "James Garbutt",
+      "url": "https://43081j.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from James Garbutt.",
+      "summary": "For developers and technical leads, “Travels & open source” offers a second perspective on the ideas in “Humanity in Open Source”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "james mckay dot net",
+      "url": "https://jamesmckay.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Finding bugs in your code quickly using git bisect” and related posts.",
+      "summary": "Start with “Finding bugs in your code quickly using git bisect” and follow it with “The time I forgot about the speed of light”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "jodal.dev",
+      "url": "https://jodal.dev",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse jodal.dev for practical perspectives on software engineering.",
+      "summary": "Start with “Log from the debugging of a segfault” and follow it with “Speeding up a Django web site without touching the code”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "jodavaho.io",
+      "url": "https://jodavaho.io/index.html",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Statement on my AI useage for software development” and related posts.",
+      "summary": "Developers and technical leads can use “Statement on my AI useage for software development” and “So you want to move from backend code to robotics systems” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Joe Pantuso · Writing",
+      "url": "https://pantuso.com/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “What do we know about HomeView apps so far?” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “What do we know about HomeView apps so far?” and compare the approach with “Still Getting Your App Ready for iPhone Duo?”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Joel Auterson",
+      "url": "https://www.joelotter.com/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Joel Auterson.",
+      "summary": "For developers and technical leads, “Reverse-engineering Daylio backups” offers a second perspective on the ideas in “COVID-19 app incompatibility points at a larger issue in tech”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "John MacKintosh",
+      "url": "https://johnmackintosh.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “new programming with data.table” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “new programming with data.table” alongside “checks and {tiny}testing - a quick primer”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "John Peebles",
+      "url": "https://peebs.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from John Peebles.",
+      "summary": "Developers and technical leads can use “Building GREMLIN's Lair” and “Startups, Take the Pledge for Your Community” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Josh Brown",
+      "url": "https://roadfiresoftware.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “A path into AI safety for software engineers” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “A path into AI safety for software engineers” and compare the approach with “How to Create a 30-Day Personal Action Plan for AI Safety”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Josh Karamuth",
+      "url": "https://joshkaramuth.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Josh Karamuth.",
+      "summary": "For developers and technical leads, “Stop Trusting Your API: How to Build a Bulletproof Frontend with Zod and React Query” offers a second perspective on the ideas in “Manual Code Review is Dead”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Justin James",
+      "url": "https://digitaldrummerj.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Justin James for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “T3 Code: One Home for All of Your AI Coding Agents (and All of Your Machines)” and compare the approach with “VS Code - Favorite Extension - Github Pull Request and Issues”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Karl Tryggvason",
+      "url": "https://dev.karltryggvason.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Building software is building a collaborative understanding” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Building software is building a collaborative understanding” alongside “Your project should have .http files”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Katelyn Lesse",
+      "url": "https://www.katelynlesse.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “What the CPU shortage means for software teams” and related posts.",
+      "summary": "Developers and technical leads can start with “What the CPU shortage means for software teams” and compare the approach with “The human + agent software team wins”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Boone",
+      "url": "https://kevinboone.me",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “First steps in bare-metal programming using UEFI -- part 4” and related posts.",
+      "summary": "Start with “First steps in bare-metal programming using UEFI -- part 4” and follow it with “First steps in bare-metal programming using UEFI -- part 6”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Kofi Gumbs",
+      "url": "https://kofi.sexy/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Zero-downtime deploys for Render apps with disk storage” and other articles on software engineering.",
+      "summary": "Start with “Zero-downtime deploys for Render apps with disk storage” and follow it with “Starting a brick & mortar community space”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Konrad Hinsen",
+      "url": "https://blog.khinsen.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Konrad Hinsen.",
+      "summary": "Developers and technical leads can use “An open letter to software engineers criticizing Neil Ferguson's epidemics simulation code” and “The dependency hubs in Open Source software” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "kyrofa",
+      "url": "https://kyrofa.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from kyrofa.",
+      "summary": "Start with “A better way to review GitHub pull requests for snaps” and follow it with “Google Code-in 2017”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "lander",
+      "url": "https://landaire.net",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Reverse Engineering Binaries With AI” and related posts.",
+      "summary": "Developers and technical leads can start with “Reverse Engineering Binaries With AI” and compare the approach with “One Weird Trick to Improve Bug Finding With ASAN”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Lincoln Quirk",
+      "url": "https://www.lincolnquirk.com/index.html",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Lincoln Quirk.",
+      "summary": "Developers and technical leads can start with “Product in the age of AI” and compare the approach with “My startup advice”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Machiel Reyneke",
+      "url": "https://machielreyneke.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Machiel Reyneke for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Why Killing Epstein Was a Catastrophic Engineering Failure” and “What happens when you build a todo app for you and your AI assistant” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Making Software on Tales about Software Engineering",
+      "url": "https://beny23.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Making Software on Tales about Software Engineering.",
+      "summary": "In this archive, developers and technical leads can explore “From engineer to head of engineering” alongside “Agile on the Beach 2026: Field of princes”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Marc Carson",
+      "url": "https://www.friendlyskies.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Super Dicey Action Hour! (Pascal Dice Roller Source Code)” and related posts.",
+      "summary": "Developers and technical leads can use “Super Dicey Action Hour! (Pascal Dice Roller Source Code)” and “Just some random stuff.” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mark Oliver",
+      "url": "https://blog.markoliver.website/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Mark Oliver for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “How To Make A QR Code Out Of Lego” alongside “Bournemouth Tech Meetup Rebirth”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mark White",
+      "url": "https://www.markhw.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Quickly Making an R Shiny Bingo App” and related posts.",
+      "summary": "Start with “Quickly Making an R Shiny Bingo App” and follow it with “A Function for Calculating Tidy Summaries of Multiple t-tests”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Martin",
+      "url": "https://martin.sh/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Martin.",
+      "summary": "Developers and technical leads can start with “How I make OKRs more playful for my team using Hill-Charts” and compare the approach with “It is easy to blame the code of people who left, until you’re the one who leaves”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Martin Hafskjold Thoresen",
+      "url": "https://mht.wtf/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Martin Hafskjold Thoresen for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Code Generation and Merge Sort” offers a second perspective on the ideas in “Building Zig structs at Compile Time”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Matt Cole",
+      "url": "https://www.bahjeez.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The Great MicroSD Card Survey: Two Years Later” and other articles on software engineering.",
+      "summary": "Start with “The Great MicroSD Card Survey: Two Years Later” and follow it with “Dear SanDisk, Please Do Better: An Open Letter”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Matthew C Dev",
+      "url": "https://matthewc.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Matthew C Dev.",
+      "summary": "Developers and technical leads can use “Fighting Distraction With Unit Tests” and “Nintendo 64: Architecture and History” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Matthew Sackman",
+      "url": "https://wellquite.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Let's build! A distributed, concurrent editor: Part 6 - Testing” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Let's build! A distributed, concurrent editor: Part 6 - Testing” alongside “Complexity and software engineering”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Chadwick",
+      "url": "https://michaelchadwick.info/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Michael Chadwick for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “The Binge-Purge Tech Cycle” alongside “Defolding My Love For 2D Gamedev”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Ian Lewis",
+      "url": "https://michael-lewis.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “searchmysite.net: Building a simple search for non-commercial websites” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “searchmysite.net: Building a simple search for non-commercial websites” and “Building a Raspberry Pi media server for multichannel audio” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Michał Ciesielski",
+      "url": "https://ciesie.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Michał Ciesielski for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “Well, it seems you just don't like programming” offers a second perspective on the ideas in “My terminal, coding workflow - i3, Kakoune, nnn”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mike",
+      "url": "https://mikewarot.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Mike.",
+      "summary": "Developers and technical leads can use “On \"Software Engineering\" circa 2023” and “Arrogant programmers and Enshittification - A New Understanding” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Elliott",
+      "url": "https://elliotec.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Mike Elliott for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “How I Got a Job in Web Development” and compare the approach with “Building This Site in Middleman”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Irving",
+      "url": "https://www.mike-irving.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “VS Code - Reconnecting GitHub Copilot” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “VS Code - Reconnecting GitHub Copilot” alongside “MS SQL with VS Code + GitHub Copilot”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mitrapunk: Engineering Game",
+      "url": "https://mitrapunk.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Engineering the Infinite: Why Game Development is the Ultimate Frontier for Engineers” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “Leadership vs Management in Software Dev” offers a second perspective on the ideas in “Engineering the Infinite: Why Game Development is the Ultimate Frontier for Engineers”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Mustapha Hadid",
+      "url": "https://hadid.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Live coding sucks” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Live coding sucks” and “Averages lie” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "namvdo",
+      "url": "https://namvdo.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “From Data to Display: How Computers Present Images” and other articles on software engineering.",
+      "summary": "Start with “From Data to Display: How Computers Present Images” and follow it with “Yes, we need some math for coding”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Neel Krishnaswami",
+      "url": "https://semantic-domain.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “CN: Verifying Systems C Code with Separation-Logic Refinement Types” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “CN: Verifying Systems C Code with Separation-Logic Refinement Types” alongside “Design Benchmarks”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "neuviemeporte’s journal",
+      "url": "https://neuviemeporte.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse neuviemeporte’s journal for practical perspectives on software engineering.",
+      "summary": "Start with “The dust settles” and follow it with “Eagle EX airborne”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "nklein software",
+      "url": "https://nklein.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse nklein software for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “The Bowling Game Kata in Functional Common Lisp” offers a second perspective on the ideas in “Nomic Coding Game”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Noteflakes",
+      "url": "https://noteflakes.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Noteflakes.",
+      "summary": "Developers and technical leads can use “Rethinking modularity in Ruby applications” and “Introducing Project Steadfast” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Olivia's silly",
+      "url": "https://lunarwatcher.codeberg.page/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “It just works” and related posts.",
+      "summary": "Developers and technical leads can start with “It just works” and compare the approach with “Half a year of violet”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "On Games And Design",
+      "url": "https://urflow.bearblog.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from On Games And Design.",
+      "summary": "In this archive, developers and technical leads can explore “The Rise of Software Clickbait” alongside “Big Walk and Little AI”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "One Happy Fellow",
+      "url": "https://blog.happyfellow.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse One Happy Fellow for practical perspectives on software engineering.",
+      "summary": "Start with “The Subprime Technical Debt Crisis” and follow it with “Programming Language Theory has a public relations problem”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "one mikro2nd",
+      "url": "https://one.mikro2nd.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “What Apple Teaches Us About Web and Product Design” and related posts.",
+      "summary": "Developers and technical leads can use “What Apple Teaches Us About Web and Product Design” and “Personal Computing” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Online Home of Rajkumar",
+      "url": "https://rajkumaar.co.in/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Building a J2EE app using IntelliJ Idea and deploying on Heroku” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “Building a J2EE app using IntelliJ Idea and deploying on Heroku” and compare the approach with “Interview experience at a competitive programming platform - CodeChef”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Oscar Bonilla",
+      "url": "https://oscarbonilla.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Oscar Bonilla for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “The Artisan and the Engineer” alongside “How to Choose a Programming Font”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "pamoutaf",
+      "url": "https://p0pcycle.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Reverse engineering structures for beginners” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Reverse engineering structures for beginners” alongside “Reverse engineering C++ classes”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Paolo Amoroso's Journal",
+      "url": "https://journal.paoloamoroso.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The origins of my computing journey” and other articles on software engineering.",
+      "summary": "Start with “The origins of my computing journey” and follow it with “GravityLoops, a gravity simulator in Interlisp and LOOPS”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Patterns in Functional Programming",
+      "url": "https://patternsinfp.wordpress.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Patterns in Functional Programming for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “How to design co-programs” and “Arithmetic Coding” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Paul Hubbard",
+      "url": "https://ultracrepidarian.phfactor.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “There is no market for this: LLM coding” and related posts.",
+      "summary": "Developers and technical leads can start with “There is no market for this: LLM coding” and compare the approach with “Design your own toolbox on the cheap”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Paul's Notes",
+      "url": "https://notes.pault.ag/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Paul's Notes.",
+      "summary": "In this archive, developers and technical leads can explore “The Open Source License API” alongside “Hello, InfluxDB”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "paulefou site",
+      "url": "https://paulefou.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse paulefou site for practical perspectives on software engineering.",
+      "summary": "Start with “Pass: The Standard Unix Password Manager - (Convenient Open Source)” and follow it with “Rust Traits Design Trade-offs”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Pete's Points",
+      "url": "https://peterlyons.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Paginaton for Product Managers” and related posts.",
+      "summary": "Start with “Paginaton for Product Managers” and follow it with “Focus Retreat Center Programming Retreat”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Philippe PERET",
+      "url": "https://thekangaroofactory.github.io/the-kangaroo-factory-blog/#category=R",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Philippe PERET.",
+      "summary": "Developers and technical leads can use “Manage JavaScript dependencies from within R packages” and “Smart Cache & Communication Architecture” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Photons, Electrons, and Dirt",
+      "url": "https://bikerglen.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Photons, Electrons, and Dirt for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “A W.O.P.R. of a Project” and compare the approach with “What if Hayes Wasn’t the Only Tech Company to Build a Clock?”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Pinecoder",
+      "url": "https://www.pinecoder.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Staff Engineer: Leadership beyond the management track” and related posts.",
+      "summary": "Developers and technical leads can start with “Staff Engineer: Leadership beyond the management track” and compare the approach with “The code was my memory”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "pscanf.com",
+      "url": "https://pscanf.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse pscanf.com for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Can We Measure Software Slop? An Experiment” alongside “Improvised Software”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Python for Engineers",
+      "url": "https://pythonforengineers.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Contact Book Manager” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Contact Book Manager” alongside “Clipboard History Manager”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Rachit Singh",
+      "url": "https://rachitsingh.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Rachit Singh for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Software to make Macs friendlier to Windows people” and “Claude Code to (my) exhaustion: a DP worklog” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Rafal Cymerys",
+      "url": "https://cymerys.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Let Your Software Write Its Own Code” and related posts.",
+      "summary": "Developers and technical leads can start with “Let Your Software Write Its Own Code” and compare the approach with “Why Agentic Engineering Is Slower on Legacy Codebases”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ramkumar Ramachandra",
+      "url": "https://artagnon.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Ramkumar Ramachandra.",
+      "summary": "In this archive, developers and technical leads can explore “An opinionated history of programming languages” alongside “An ABI-mismatch bug”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Retro Game Coders",
+      "url": "https://retrogamecoders.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Buying 4:3 Monitors in the 21c: CCTV Monitor for Retro Computers?” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Buying 4:3 Monitors in the 21c: CCTV Monitor for Retro Computers?” and “C64 Ultimate – 16 Colours on Every Hires Pixel (and Atari ST Pictures)” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Reverse Engineering",
+      "url": "https://reverse.put.as/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Reverse Engineering for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “It's a pre-auth, stupid!” offers a second perspective on the ideas in “Armory Sandbox – Building a USB analyzer with USB armory”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Reversemode",
+      "url": "https://www.reversemode.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Spain's blackout: Cyber or Not? An unbiased technical analysis” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Spain's blackout: Cyber or Not? An unbiased technical analysis” alongside “Reversing 'France Identité': the new French digital ID.”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "robey.lag.net",
+      "url": "https://robey.lag.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Running the Gauntlet” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “Running the Gauntlet” alongside “My Watchy OS”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Rohit Gupta",
+      "url": "https://rohitgupta.xyz/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “The Agentic Stack: MCP, Skills, Hooks, and Context Engineering” and related posts.",
+      "summary": "Developers and technical leads can start with “The Agentic Stack: MCP, Skills, Hooks, and Context Engineering” and compare the approach with “Keeping python code clean with pre-commit hooks: black, flake8 and isort”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Ryan Madden",
+      "url": "https://ryanmadden.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Software engineering and AI questions” and related posts.",
+      "summary": "Start with “Software engineering and AI questions” and follow it with “How to build closed-source software”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Saineshwar Bageri",
+      "url": "https://tutexchange.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Open Source Relational Databases for Enterprise Applications” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Open Source Relational Databases for Enterprise Applications” and “Gym Management Software | OneFitness” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Sand, software and sound",
+      "url": "https://sandsoftwaresound.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Sand, software and sound.",
+      "summary": "Developers and technical leads can start with “Waldorf Crema, Akai/Behringer open source” and compare the approach with “Review: TE EP-127 K.O. Pedal”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Scott Goci",
+      "url": "https://www.scottgoci.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “We have no moat, and neither does open source” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “We have no moat, and neither does open source” alongside “The Idea Fitness Framework”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Scramblings",
+      "url": "https://pankajpipada.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Scramblings.",
+      "summary": "Developers and technical leads can use “Refining the Flow: A Streamlined Markdown/Git-Based Task Management System for Solo Developers” and “The Nature of Lisp, Code Generation and Wieldable Programming Power” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Sledgeworx Software",
+      "url": "https://blog.sledgeworx.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Sledgeworx Software.",
+      "summary": "Developers and technical leads can use “The Software Engineering Industry has seized up” and “Code Without Learning to Code” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "So Raven",
+      "url": "https://soraven.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse So Raven for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Apple Vision Pro: the MVP for AR” and “Learnings From Remote Work” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Sophia Willows",
+      "url": "https://sophiabits.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Great GraphQL APIs are behavior-oriented” and related posts.",
+      "summary": "Developers and technical leads can start with “Great GraphQL APIs are behavior-oriented” and compare the approach with “Shuffle-shard everything”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Stay Caffeinated",
+      "url": "https://www.staycaffeinated.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Stay Caffeinated for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “software is dead, personalized software is not” alongside “git blame, but for conversations”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Stephen Waits",
+      "url": "https://swaits.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Stephen Waits.",
+      "summary": "Developers and technical leads can start with “Debugging careers: why I'm opening up The SWaits Code” and compare the approach with “The fable of the fumbling founders”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "SteveStreeting.com",
+      "url": "https://www.stevestreeting.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse SteveStreeting.com for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “Unreal Source Builds in 2026 (with Rider)” and compare the approach with “UE 5.5 Skeletal Animation / LastRenderTime bug”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Sumner Evans",
+      "url": "https://sumnerevans.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Sumner Evans.",
+      "summary": "In this archive, developers and technical leads can explore “Building a Software Career in an LLM World” alongside “7 Things I've Learned After 7 Years as a Software Engineer”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Tao Bojlén",
+      "url": "https://btao.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Tao Bojlén.",
+      "summary": "For developers and technical leads, “Just one more prompt” offers a second perspective on the ideas in “How to get hired at a startup”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "tasuki",
+      "url": "https://blog.tasuki.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Coding agents for old people” and other articles on software engineering.",
+      "summary": "Developers and technical leads can use “Coding agents for old people” and “Iso-maze” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Tech insights",
+      "url": "https://lifeofpenguin.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Tech insights.",
+      "summary": "Developers and technical leads can start with “Plan 9: Window Management” and compare the approach with “Plan 9: Code Assist (Rio)”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Technomancy",
+      "url": "https://technomancy.us/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “in which more paths are charted towards code independence” and other articles on software engineering.",
+      "summary": "Start with “in which more paths are charted towards code independence” and follow it with “in which an escape route is discovered”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Terms and Truth-Conditions",
+      "url": "https://www.michaelpj.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Why doesn’t software project management handle risk better?” and related posts.",
+      "summary": "For developers and technical leads, “On Commenting Code” offers a second perspective on the ideas in “Why doesn’t software project management handle risk better?”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "The No Title® Tech",
+      "url": "https://no-title.victordomingos.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “There are new applications translated to Portuguese, and it feels so good!” and related posts.",
+      "summary": "Developers and technical leads can use “There are new applications translated to Portuguese, and it feels so good!” and “npk-bar: a Claude Code mod for context, limits and progress” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "The Scribbler of the Rueful Countenance",
+      "url": "https://jordi.inversethought.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from The Scribbler of the Rueful Countenance.",
+      "summary": "Developers and technical leads can start with “5 Things We Have Forgotten About Open Source” and compare the approach with “Octave code sprint 2015”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "TheExceptionCatcher",
+      "url": "https://theexceptioncatcher.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Is This the Future of Software Development? (2026 Predictions)” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “Is This the Future of Software Development? (2026 Predictions)” alongside “Open Source Contributions in 2026”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "things from the room in the back",
+      "url": "https://soup.agnescameron.info/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from things from the room in the back.",
+      "summary": "Developers and technical leads can use “kniterate notes 10” and “kniterate notes 9” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Depierre",
+      "url": "https://www.softwaremaxims.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “We Need More Process Engineering in Software” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “We Need More Process Engineering in Software” alongside “Reviewing AI Code Is Not A Viable Argument”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Fuchs",
+      "url": "https://mir.aculo.us/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Thomas Fuchs for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “How to actually ship software that actually works” and “What do you need to make a successful web app?” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Thoughts by Thomas Derflinger",
+      "url": "https://tderflinger.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Analyzing Open Source Projects with the SWOT Framework” and other articles on software engineering.",
+      "summary": "For developers and technical leads, “From Text to Talk: Analyzing Open Source TTS Alternatives” offers a second perspective on the ideas in “Analyzing Open Source Projects with the SWOT Framework”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Dalling",
+      "url": "https://www.tomdalling.com/?utm_source=rss&utm_medium=rss",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Tom Dalling.",
+      "summary": "Developers and technical leads can start with “Tom's Philosophy Of Project Management For Software Development” and compare the approach with “The Difference Between Management And Leadership”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Phillips",
+      "url": "https://www.tomwphillips.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “AGI fantasy is a blocker to actual engineering” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “AGI fantasy is a blocker to actual engineering” alongside “Staging is a wasteful lie: the case for the mono-environment”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Tynemouth Software",
+      "url": "https://blog.tynemouthsoftware.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Tynemouth Software.",
+      "summary": "In this archive, developers and technical leads can explore “Timebomb Part 2 - Bug Fixes and Code Optimisation” alongside “Cosmic Snake - Writing Code Without Using Zero”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Uwe Friedrichsen",
+      "url": "https://www.ufried.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “Thoughts on AI and software development - Part 2” and related posts.",
+      "summary": "Start with “Thoughts on AI and software development - Part 2” and follow it with “Thoughts on AI and software development - Part 1”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Vladimir Klepov as a Coder",
+      "url": "https://thoughtspile.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “From engineer to manager: what I love, what I hate” and related posts.",
+      "summary": "In this archive, developers and technical leads can explore “From engineer to manager: what I love, what I hate” alongside “5 coding interview questions I hate”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Waldo Jaquith",
+      "url": "https://waldo.jaquith.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “NYC can improve service delivery through better software procurement.” and related posts.",
+      "summary": "For developers and technical leads, “A ‘public interest test’ for government insourcing.” offers a second perspective on the ideas in “NYC can improve service delivery through better software procurement.”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Will Kahn-Greene",
+      "url": "https://bluesock.org/~willkg/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Will Kahn-Greene for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can use “Open Source Project Maintenance 2025” and “Tecken/Socorro: Code info lookup: retrospective (2023)” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Wolfgang Ziegler",
+      "url": "https://wolfgang-ziegler.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “AI and \"Code Quality” and related posts.",
+      "summary": "Developers and technical leads can use “AI and \"Code Quality” and “Advent of Code 2025” to compare the author’s decisions in two different settings. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Writing is clarifying",
+      "url": "https://www.subbu.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Leadership Fundamentals and Tech” and other articles on software engineering.",
+      "summary": "Developers and technical leads can start with “Leadership Fundamentals and Tech” and compare the approach with “Five More Leadership Lessons”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Writing on Trisha Gee",
+      "url": "https://trishagee.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from Writing on Trisha Gee.",
+      "summary": "For developers and technical leads, “Reading Code Is Hard, and tips to improve” offers a second perspective on the ideas in “Are Developer Productivity and Developer Joy opposites?”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "www.mikenikles.com",
+      "url": "https://www.mikenikles.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse www.mikenikles.com for practical perspectives on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “A smart guide for your career as a software engineer” alongside “How I wrote 214 pages for a web development book with 19 pull requests in 3 months”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "xd009642",
+      "url": "https://xd009642.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore software engineering through “How to Build Streaming Audio APIs” and related posts.",
+      "summary": "Start with “How to Build Streaming Audio APIs” and follow it with “Snapshot Testing Neural Networks”. For developers and technical leads, the two posts raise a practical question. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "XtoF’s Lair",
+      "url": "https://www.xtof.info/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study software engineering with examples from XtoF’s Lair.",
+      "summary": "Developers and technical leads can start with “How software AV1 video decoding affects battery consumption on Macbook Pro” and compare the approach with “A 2026 late review of the Analogue Pocket”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Yash Garg",
+      "url": "https://yashgarg.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Yash Garg for practical perspectives on software engineering.",
+      "summary": "For developers and technical leads, “TIL: Bambu Lab Developer Mode” offers a second perspective on the ideas in “Apps I Use (2026)”. Read the two together with this question in mind. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Zac Bentley",
+      "url": "https://blog.zacbentley.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Zac Bentley for practical perspectives on software engineering.",
+      "summary": "Developers and technical leads can start with “On Documentation” and compare the approach with “Poison wheels: a Klaviyo continuous integration fire-fighting story”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Zak El Fassi",
+      "url": "https://zakelfassi.com/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “32 Tests, Zero Dollars: Visual E2E Testing with a VLM Running on My Laptop” and other articles on software engineering.",
+      "summary": "In this archive, developers and technical leads can explore “32 Tests, Zero Dollars: Visual E2E Testing with a VLM Running on My Laptop” alongside “How Do You Want to Remember?”. Which decisions would still make sense for a team with different constraints?",
+      "price": "free"
+    },
+    {
+      "name": "Dodgy Coder",
+      "url": "https://www.dodgycoder.net/",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Dodgy Coder applies satire to consulting and software delivery.",
+      "summary": "Dodgy Coder applies satire to consulting and software delivery. The essay about AI and client billing gives developers a starting point for discussing how teams explain the value of their work.",
+      "price": "free",
+      "exercise": "Rewrite a sample project estimate around outcomes and acceptance tests."
+    },
+    {
+      "name": "Tom Dickson's blog",
+      "url": "https://tom-dickson.com",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Tom Dickson writes about breaking large engineering tasks into work that can be checked independently.",
+      "summary": "Tom Dickson writes about breaking large engineering tasks into work that can be checked independently. Compare his planning pattern with the account of building a project management tool on Cloudflare.",
+      "price": "free",
+      "exercise": "Split a feature into three independently testable tasks and write a stopping condition for each."
+    },
+    {
+      "name": "Greenman.org",
+      "url": "https://greenman.org",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Greenman’s essays discuss software quality, team incentives and the reasoning behind tests.",
+      "summary": "Greenman’s essays discuss software quality, team incentives and the reasoning behind tests. The testing essay is useful for engineers deciding which kinds of evidence justify a release.",
+      "price": "free",
+      "exercise": "For a date parser, write a boundary case and a general property that many dates should satisfy."
     }
   ]
 }

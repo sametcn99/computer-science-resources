@@ -8,10 +8,13 @@ These modules define data formats and behavior used across CSBuddy services. Kee
 
 [editorial-catalog.ts](editorial-catalog.ts) shares resource entries between a parent topic and its subtopics. [catalog.ts](catalog.ts) creates separate paginated collections for each level. The [RSS topic helpers](rss/posts.ts) match either a parent label or a qualified subject such as `Personal Blogs / Databases`.
 
-- [source-runs.ts](source-runs.ts) groups the ordered catalog before pagination. Static pages, indexed search and saved selections use the same visible positions.
+- [source-runs.ts](source-runs.ts) groups the ordered catalog before pagination. Static pages, indexed search and saved selections use the same visible positions. Stop at 24 groups or 96 resources and navigate by the returned page count. Continuous lists use full runs.
+- [reading.ts](reading.ts) supplies permanent publisher article links for resource pages, Markdown and revision fingerprints.
 - [runtime/](runtime/) reads worker state, page dates and catalog order. Schema changes belong in [worker/runtime.ts](../worker/runtime.ts).
 - [rss/](rss/) contains article, link, ranking and publication helpers. Feed fetching and publishing live in [worker/rss/](../worker/rss/README.md).
 - [connection-schema.ts](connection-schema.ts), [destinations.ts](destinations.ts) and [payloads.ts](payloads.ts) support connection configuration and delivery.
 - [vault-protocol.ts](vault-protocol.ts) defines operations shared by the [Private client](../connections/README.md) and [relay](../vault-sync/README.md).
 
 Run checks from the repository root for the consumers you changed. Start with `bun run check:rss` for publication changes or `bun run check:connections` for delivery changes.
+
+[RSS rights](rss/rights.ts) compiles publisher settings, computes suppression fingerprints and projects display posts for external distribution.

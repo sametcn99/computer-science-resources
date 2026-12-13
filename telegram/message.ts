@@ -84,7 +84,10 @@ export function article(post: Post, category?: string) {
   return {
     title: clip(post.title, 500),
     href: title,
-    summary: clip(post.summary, 300),
+    summary: clip(
+      [post.author && 'By ' + post.author, post.summary].filter(Boolean).join(' · '),
+      300
+    ),
     read,
     details,
     tags: footer,

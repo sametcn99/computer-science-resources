@@ -52,6 +52,13 @@ try {
       'SELECT gzip FROM publications WHERE version=?'
     )
     .get(next.version)!.gzip
+  const snapshot = db
+    .query<{ payload: string }, []>(
+      'SELECT a.payload FROM positions p JOIN articles a ON a.id=p.article WHERE p.slot=(SELECT max(slot) FROM publications) ORDER BY p.id'
+    )
+    .all()
+    .map((row) => JSON.parse(row.payload))
+  expect(Bun.SHA256.hash(JSON.stringify(snapshot), 'hex')).toBe(next.version)
   expect(Bun.SHA256.hash(Bun.gunzipSync(gzip), 'hex')).toBe(next.version)
   due()
   const hit = await poll(db, 2, now, async (url, prior) => {

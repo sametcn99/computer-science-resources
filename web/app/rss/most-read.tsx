@@ -172,7 +172,7 @@ export function MostRead() {
                 </h3>
                 {lead.summary && (
                   <p className="mt-3! max-w-[64ch] text-[14px] leading-relaxed text-(--soft) line-clamp-3 wrap-anywhere">
-                    {lead.summary}
+                    Publisher excerpt · {lead.summary}
                   </p>
                 )}
                 <div className="mt-auto pt-6">

@@ -1,9 +1,9 @@
 import { Wordmark, brandText } from '../wordmark'
-import { counts } from './counts'
+import { counts, groups } from './counts'
 import { Coverage } from './coverage'
 import Image from 'next/image'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { all, sections } from '../catalog'
+import { all } from '../catalog'
 import { EditorialPage, action, heading, overline } from '../editorial/frame'
 import { metadataFor } from '../seo'
 import { repo } from '../shared'
@@ -14,11 +14,11 @@ const description =
 export const metadata = metadataFor({ title, description, path: '/about', canonical: '/about' })
 
 export default function About() {
-  const largest = Math.max(...sections.map((section) => section.count))
+  const largest = Math.max(...groups.map((section) => section.count))
   const totals = [
     [all.length, 'Resources'],
-    [sections.reduce((sum, section) => sum + section.topics.length, 0), 'Topics'],
-    [sections.length, 'Categories']
+    [counts.length, 'Topics'],
+    [groups.length, 'Categories']
   ] as const
   return (
     <EditorialPage path="/about" title={title} description={description}>
@@ -109,10 +109,10 @@ export default function About() {
             Subject index
           </h2>
           <ul className="list-none">
-            {sections.map((s) => (
-              <li key={s.id} className="border-0 border-t border-solid border-[#b5a891]">
+            {groups.map((s) => (
+              <li key={s.path} className="border-0 border-t border-solid border-[#b5a891]">
                 <a
-                  href={'/resources/' + s.id}
+                  href={s.path}
                   className="group grid! grid-cols-[1fr_auto_auto] gap-x-3 gap-y-1.5 py-3 hover:text-[#704315]!"
                 >
                   <span className="font-semibold">{s.name}</span>
@@ -131,12 +131,47 @@ export default function About() {
                     />
                   </span>
                 </a>
+                <details className="pb-3 text-sm">
+                  <summary className="cursor-pointer hover:underline">
+                    {s.rows.length} {s.rows.length === 1 ? 'topic' : 'topics'}
+                  </summary>
+                  <ul className="mt-2 list-none">
+                    {s.rows.map((row) => (
+                      <li key={row.path}>
+                        <a
+                          href={row.path}
+                          className="flex! justify-between gap-2 py-1 hover:underline"
+                        >
+                          {row.name}
+                          <span className="font-mono tabular-nums">
+                            {row.free + row.freemium + row.paid}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </li>
             ))}
           </ul>
         </section>
       </div>
       <section className="border-0 border-t border-solid border-(--line) pt-8">
+        <h2 className={heading}>How we select resources</h2>
+        <p className="my-4 max-w-[72ch] leading-relaxed text-(--soft)">
+          We look for English material that teaches a specific skill. We check the publisher, topic
+          and access terms, and flag entries when we can’t confirm access. Automated checks catch
+          duplicates and feed errors. Editors review corrections and decide which resources to
+          include. Sponsors have separate, labelled placements and cannot buy an editorial
+          recommendation.{' '}
+          <a
+            className="text-(--accent) hover:underline"
+            href={repo + '/blob/main/docs/editorial-workflow.md'}
+          >
+            Read the editorial workflow
+          </a>
+          .
+        </p>
         <h2 className={heading}>Take part</h2>
         <p className="mt-4! max-w-[68ch] leading-relaxed text-(--soft)">
           The{' '}
@@ -185,7 +220,7 @@ export default function About() {
           ))}
         </div>
       </section>
-      <Coverage rows={counts} />
+      <Coverage groups={groups} />
     </EditorialPage>
   )
 }

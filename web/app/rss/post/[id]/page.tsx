@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
     path: '/rss',
     canonical: '/rss/post/' + id,
     title: post.title + ' — ' + post.source.name + ' | CSBuddy',
-    description: post.summary || post.source.name,
+    description: (!post.webOnly && post.summary) || post.source.name,
     noindex: true
   })
 }
@@ -106,11 +106,16 @@ export default async function Page({ params }: Props) {
             <h1 className="mt-6! mb-5! text-[clamp(26px,4.7cqw,44px)]! leading-[1.15]! tracking-[-0.035em]! text-balance">
               {post.title}
             </h1>
+            {post.author && <p className="mb-3! text-sm text-(--soft)">By {post.author}</p>}
             {post.summary && (
               <p className="max-w-[68ch] text-[clamp(16px,2cqw,18px)] leading-[1.7] text-(--slate-12) opacity-85">
+                <span className="text-(--mint-11) font-medium">Publisher excerpt · </span>
                 {post.summary}
               </p>
             )}
+            <a className="mt-4 text-sm text-(--soft) hover:underline" href="/copyright">
+              Request a correction or removal
+            </a>
             <div className="mt-7 pt-5 [border-top:1px_solid_var(--line)]">
               <Actions
                 key={post.articleId}
@@ -167,7 +172,9 @@ export default async function Page({ params }: Props) {
                     {item.title}
                   </h3>
                   {item.summary && (
-                    <p className="mt-2! text-(--soft) line-clamp-2">{item.summary}</p>
+                    <p className="mt-2! text-(--soft) line-clamp-2">
+                      Publisher excerpt · {item.summary}
+                    </p>
                   )}
                 </a>
               ))}

@@ -1,6 +1,7 @@
+import { policies, policyNames } from './editorial/policies'
 import publications from '../../data/catalog-settings/publications.json'
 import { all, categories, pages } from './catalog'
-import { origin, pageSize, resourcePath, siteName, sponsorPath } from './shared'
+import { origin, resourcePath, siteName, sponsorPath } from './shared'
 import { priceLabels } from '../../data/pricing.json'
 
 export type SocialCard = {
@@ -26,7 +27,7 @@ function register(path: string, card: SocialCard) {
 for (const [path, { collection: c, page, window }] of pages) {
   const category = categories.find((item) => item.id === c.category)
   const count = c.rows.length
-  const pageCount = Math.ceil(window.slots / pageSize)
+  const pageCount = window.pageCount
   const home = c.base === '/'
   let label = c.topic ? category!.label : 'Category'
   let description = c.description
@@ -113,6 +114,13 @@ register(sponsorPath, {
   footer: siteName,
   badge: 'GitHub Sponsors'
 })
+for (const key of policyNames)
+  register('/' + key, {
+    ...policies[key],
+    label: 'Site policies',
+    footer: siteName,
+    badge: 'CSBuddy'
+  })
 for (const row of all) {
   const host = new URL(row.url).hostname.replace(/^www\./, '')
   register(resourcePath(row), {

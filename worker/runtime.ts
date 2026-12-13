@@ -89,6 +89,10 @@ const runtimeV8 = `
     feed TEXT PRIMARY KEY REFERENCES feeds(url) ON DELETE CASCADE, digest TEXT NOT NULL
   ) WITHOUT ROWID;
 `
+const runtimeV9 = `
+  CREATE TABLE IF NOT EXISTS rss_removals(kind TEXT, target TEXT, PRIMARY KEY(kind,target)) WITHOUT ROWID;
+  CREATE TABLE IF NOT EXISTS rss_policy(id INTEGER PRIMARY KEY CHECK(id=1), version TEXT NOT NULL, config TEXT NOT NULL);
+`
 const migrations = [
   runtimeV1,
   runtimeV2,
@@ -97,7 +101,8 @@ const migrations = [
   runtimeV5,
   runtimeV6,
   runtimeV7,
-  runtimeV8
+  runtimeV8,
+  runtimeV9
 ]
 
 function migrate(db: Database) {

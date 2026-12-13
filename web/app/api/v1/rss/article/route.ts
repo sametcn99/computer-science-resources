@@ -1,3 +1,4 @@
+import { redistribute } from '../../../../../../shared/rss/rights'
 import { current } from '../../../../../../shared/rss/publication'
 import { runtime } from '../../../../../../shared/runtime/database'
 export function GET(request: Request) {
@@ -26,6 +27,6 @@ export function GET(request: Request) {
         'SELECT a.payload FROM publications p JOIN positions i ON i.slot=p.slot JOIN articles a ON a.id=i.article WHERE p.version=? AND a.url=? LIMIT 1'
       )
       .get(version, url)
-    return article ? Response.json(JSON.parse(article.payload)) : missing()
+    return article ? Response.json(redistribute(JSON.parse(article.payload))) : missing()
   })()
 }

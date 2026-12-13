@@ -105,9 +105,10 @@
       "name": "Michael Tsai",
       "url": "https://mjtsai.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Michael Tsai on AI, Cryptography and Bugs.",
-      "summary": "For developers evaluating AI tools, the archive pairs “NSA Restrictions on AI Cryptography Work” with “Golden Gate Bugs”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Michael Tsai collects developer commentary on the Apple ecosystem.",
+      "summary": "Michael Tsai collects developer commentary on the Apple ecosystem. The discussion of messaging and child protection offers a way to compare platform policy with the technical guarantees a user expects.",
+      "price": "free",
+      "exercise": "Separate the policy goal, the proposed product behavior and the open questions in a three-column note."
     },
     {
       "name": "UNMITIGATED RISK",
@@ -137,17 +138,19 @@
       "name": "evilsocket",
       "url": "https://www.evilsocket.net/",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read evilsocket on AI, Engineering and Agent.",
-      "summary": "For developers evaluating AI tools, the archive pairs “TP-Link Tapo C200: Hardcoded Keys, Buffer Overflows and Privacy in the Era of AI Assisted Reverse Engineering” with “How to Write an Agent”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "The evilsocket archive includes engineering notes on connected devices and software agents.",
+      "summary": "The evilsocket archive includes engineering notes on connected devices and software agents. Readers following product maintenance can compare how the author communicates the scope of work across projects.",
+      "price": "free",
+      "exercise": "Compare two project descriptions and identify the assumptions each makes about its platform."
     },
     {
       "name": "Cloudberry Engineering",
       "url": "https://cloudberry.engineering",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Cloudberry Engineering on Agents, Security and Agentic.",
-      "summary": "Read “Security as Backpressure for Coding Agents” alongside “Agentic Security Engineering”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Cloudberry Engineering looks at the review work that accompanies automated software changes.",
+      "summary": "Cloudberry Engineering looks at the review work that accompanies automated software changes. Its discussion of coding agents is useful for maintainers deciding which checks belong inside a development loop.",
+      "price": "free",
+      "exercise": "Sketch a team review process and mark which steps need a human decision."
     },
     {
       "name": "Ben Nadel",
@@ -169,17 +172,19 @@
       "name": "Nithin Bekal",
       "url": "https://nithinbekal.com",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Nithin Bekal on AI, Rails and authentication.",
-      "summary": "Start with “How I Use AI (Nov 2026)” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Migrate from Devise to Rails authentication generator”. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Rails developers maintaining an existing application can follow Nithin Bekal’s comparison of Devise with the Rails authentication generator.",
+      "summary": "Rails developers maintaining an existing application can follow Nithin Bekal’s comparison of Devise with the Rails authentication generator. The migration is a concrete way to inventory framework dependencies.",
+      "price": "free",
+      "exercise": "List the sign-in and account recovery behaviors existing users would expect to keep after a migration."
     },
     {
       "name": "Miloslav Homer",
       "url": "https://blog.miloslavhomer.cz",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Miloslav Homer on AI and Security.",
-      "summary": "Start with “Overwhelmed by AI Bots” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Security Is A Political Problem”. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Miloslav Homer writes from the perspective of a site operator dealing with automated traffic.",
+      "summary": "Miloslav Homer writes from the perspective of a site operator dealing with automated traffic. Read the account of bot activity alongside the post on how a search engine sees a page.",
+      "price": "free",
+      "exercise": "Make a chart that distinguishes useful indexing requests from unexplained changes in server load."
     },
     {
       "name": "ty-porter",
@@ -193,9 +198,10 @@
       "name": "cendyne.dev",
       "url": "https://cendyne.dev/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read cendyne.dev on LLMs, infrastructure and function.",
-      "summary": "For developers evaluating AI tools, the archive pairs “Fable took my jorb” with “Can you even \"own\" a passkey?”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Cendyne examines what ownership means for people using passkeys.",
+      "summary": "Cendyne examines what ownership means for people using passkeys. The discussion gives product teams a way to reason about device changes, account recovery and the role of a credential provider.",
+      "price": "free",
+      "exercise": "Draw the recovery choices a user should see when replacing a phone."
     },
     {
       "name": "BrixIT Blog",
@@ -217,9 +223,10 @@
       "name": "Chuck Carroll",
       "url": "https://chuck.is/writing/",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Chuck Carroll on LLMs, Self Hosting and Passwords.",
-      "summary": "Read “Are LLMs 'Other Minds'?” alongside “Self Hosting Passwords”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Chuck Carroll documents decisions involved in running personal services.",
+      "summary": "Chuck Carroll documents decisions involved in running personal services. The backup article gives self-hosters a way to reason about how many copies of their data would survive a single device failure.",
+      "price": "free",
+      "exercise": "Draw three copies of a sample album and describe how to check a restored photo."
     },
     {
       "name": "Ethan Hawksley",
@@ -233,9 +240,10 @@
       "name": "a terrible device",
       "url": "https://wretched.computer",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read a terrible device on AI and Engineering.",
-      "summary": "Start with “I don't use generative AI” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Reverse Engineering Crazy Taxi, Part 3”. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "The author of a terrible device writes about game internals and programming practice.",
+      "summary": "The author of a terrible device writes about game internals and programming practice. Compare the essay on generative tools with the Crazy Taxi series to see which aspects of learning through investigation the author values.",
+      "price": "free",
+      "exercise": "Choose one observation from the game series and explain how you would document its uncertainty."
     },
     {
       "name": "text/plain",
@@ -270,14 +278,6 @@
       "price": "free"
     },
     {
-      "name": "Greenman.org",
-      "url": "https://greenman.org",
-      "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Greenman.org on AI and Testing.",
-      "summary": "For developers evaluating AI tools, the archive pairs “Hyperbolic Headlines and AI security” with “Testing is Engineering”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
-    },
-    {
       "name": "Evan Todd",
       "url": "https://etodd.io",
       "addedAt": "2026-12-12T22:58:44Z",
@@ -297,9 +297,10 @@
       "name": "Satyam Kapoor",
       "url": "https://satyamkapoor.com/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Satyam Kapoor on AI and Authentication.",
-      "summary": "Start with “AI Generated Experiments – European Driving Resources” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Germany's Unique User Authentication”. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Satyam Kapoor writes about European digital services and the user experience of proving identity.",
+      "summary": "Satyam Kapoor writes about European digital services and the user experience of proving identity. The authentication article is a concrete example for readers comparing sign-in interfaces across services.",
+      "price": "free",
+      "exercise": "Sketch the steps a new user has to complete and identify where the service explains the purpose of each step."
     },
     {
       "name": "Elliot Blackburn",
@@ -329,9 +330,10 @@
       "name": "Andrea Fortuna",
       "url": "https://andreafortuna.org/",
       "addedAt": "2026-12-12T23:12:53Z",
-      "description": "Explore AI systems and web development through “AI, quantum computers and the encryption panic: what actually happened” and other articles.",
-      "summary": "For developers evaluating AI tools, “AI, quantum computers and the encryption panic: what actually happened” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “The folder your browser keeps after you clear your history” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Andrea Fortuna’s technical commentary examines how public claims about computing reach the headlines.",
+      "summary": "Andrea Fortuna’s technical commentary examines how public claims about computing reach the headlines. The encryption article gives readers an example of separating a research result from projections about its future use.",
+      "price": "free",
+      "exercise": "Make a timeline separating the experiment date, the announcement and any forecasts."
     },
     {
       "name": "etbe",
@@ -444,6 +446,287 @@
       "description": "Explore systems programming through “Determining Current Arm Cortex-M Security State with GDB” and other articles.",
       "summary": "For systems programmers, “Determining Current Arm Cortex-M Security State with GDB” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “How Immutable is Your Immutable Root of Trust?” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
+    },
+    {
+      "name": "Troy Hunt",
+      "url": "https://www.troyhunt.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study the practical challenges of notifying people about data breaches.",
+      "summary": "Troy Hunt explains why breach disclosure can be difficult and documents decisions behind Have I Been Pwned. Readers responsible for incident communication can trace how the needs of affected people shape a response.",
+      "price": "free"
+    },
+    {
+      "name": "Mehmet Ince",
+      "url": "https://mehmetince.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore security and privacy through “CVE-2021-3825 | LiderAhenk 0day – All your PARDUS Clients Belongs To Me” and related posts.",
+      "summary": "For developers protecting user data, “CVE-2021-3806 | Pardus 21 Linux Distro – Remote Code Execution 0day” offers a second perspective on the ideas in “CVE-2021-3825 | LiderAhenk 0day – All your PARDUS Clients Belongs To Me”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Jamie Tanna",
+      "url": "https://www.jvt.me",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore security and privacy through “Finding usages of SSH and GPG keys, and their algorithms, on GitLab” and related posts.",
+      "summary": "Start with “Finding usages of SSH and GPG keys, and their algorithms, on GitLab” and follow it with “Finding usages of SSH and GPG keys, and their algorithms, on GitHub”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Closure on David Adrian",
+      "url": "https://dadrian.io/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore security and privacy through “Building a security product is not the same thing as security engineering” and related posts.",
+      "summary": "Start with “Building a security product is not the same thing as security engineering” and follow it with “Everybody is losing their minds about cryptography because of AI”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Seth Larson",
+      "url": "https://sethmlarson.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How to find and upgrade SSH and PGP keys using P-256, ED25519, and Curve25519” and other articles on security and privacy.",
+      "summary": "In this archive, developers protecting user data can explore “How to find and upgrade SSH and PGP keys using P-256, ED25519, and Curve25519” alongside “GitHub’s new ‘Security Advisory Permissions’ feature is a massive win for OSS security sustainability”. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Conduition",
+      "url": "https://conduition.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Conduition for practical perspectives on security and privacy.",
+      "summary": "Developers protecting user data can use “Vulnerabilities in the Cashu ECash Protocol” and “Mercury Layer Vulnerability Disclosures Report” to compare the author’s decisions in two different settings. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Jerry Gamblin",
+      "url": "https://jerrygamblin.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “RBP Tracker: Counting the CVE IDs the CVE List Cannot See” and other articles on security and privacy.",
+      "summary": "For developers protecting user data, “Prioritizing What Matters: Bringing CVE Intelligence to Splunk” offers a second perspective on the ideas in “RBP Tracker: Counting the CVE IDs the CVE List Cannot See”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Ikkaro",
+      "url": "https://www.ikkaro.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How to share Passwords with your family using Google Password Manager: The ultimate guide” and other articles on security and privacy.",
+      "summary": "In this archive, developers protecting user data can explore “How to share Passwords with your family using Google Password Manager: The ultimate guide” alongside “Comprehensive Guide to RAID Configuration in Windows 11: Software and Hardware Mirroring Explained”. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "int08h",
+      "url": "https://www.int08h.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study security and privacy with examples from int08h.",
+      "summary": "Start with “P-256, Workhorse Elliptic Curve, Dies at 29” and follow it with “Roughtime on ECDSA P-384”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Mickey’s Blogs",
+      "url": "https://jhftss.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “CVE-2024-54527: MediaLibraryService Full TCC Bypass, Dive Deep into AMFI” and other articles on security and privacy.",
+      "summary": "For developers protecting user data, “CVE-2025-43530: Exploiting a private API for VoiceOver” offers a second perspective on the ideas in “CVE-2024-54527: MediaLibraryService Full TCC Bypass, Dive Deep into AMFI”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Thoughts on Security",
+      "url": "https://scriptjunkie.us",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Tracking Signal Identifiers” and other articles on security and privacy.",
+      "summary": "Developers protecting user data can start with “Tracking Signal Identifiers” and compare the approach with “Should there be restrictions on the release of hacking tools?”. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Francis Regrets This Already",
+      "url": "https://www.pentadact.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “We’re Looking For Someone To Make A Tactical Breach Wizards Trailer” and other articles on security and privacy.",
+      "summary": "Developers protecting user data can use “We’re Looking For Someone To Make A Tactical Breach Wizards Trailer” and “Seeking A Composer For Tactical Breach Wizards” to compare the author’s decisions in two different settings. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "David Schütz",
+      "url": "https://bugs.xdavidhu.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Accidental $70k Google Pixel Lock Screen Bypass” and other articles on security and privacy.",
+      "summary": "For developers protecting user data, “Running Tesla Model 3’s Computer on My Desk Using Parts From Crashed Cars” offers a second perspective on the ideas in “Accidental $70k Google Pixel Lock Screen Bypass”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "MrBruh's Epic",
+      "url": "https://mrbruh.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study security and privacy with examples from MrBruh's Epic.",
+      "summary": "Developers protecting user data can use “All vulnerability reports to MSI are bouncing due to a full mailbox” and “Dismantling a Shoddy Malware Operation” to compare the author’s decisions in two different settings. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Eaton Works",
+      "url": "https://eaton-works.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study security and privacy with examples from Eaton Works.",
+      "summary": "Developers protecting user data can use “CVE-2023-6483: Improper/missing API authentication in ADiTaaS v5.1” and “Inside an AI coal mine security camera network powered by plaintext passwords” to compare the author’s decisions in two different settings. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Andy Wang",
+      "url": "https://an.dywa.ng/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study security and privacy with examples from Andy Wang.",
+      "summary": "For developers protecting user data, “Stop publishing your elliptic curve public keys on GitHub” offers a second perspective on the ideas in “Did AI rediscover a cryptographic attack NSA had known since 2015?”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Heather Burns",
+      "url": "https://heatherburns.tech/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Burns on cybersecurity” and other articles on security and privacy.",
+      "summary": "Start with “Burns on cybersecurity” and follow it with “The Nerve of this woman”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "niconiconi",
+      "url": "https://niconiconi.neocities.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Override OpenSSL Ciphersuites for Uncooperative Applications” and other articles on security and privacy.",
+      "summary": "Start with “Override OpenSSL Ciphersuites for Uncooperative Applications” and follow it with “The Great Escape from 256-bit Elliptic Curve Cryptography - a New 2^80 Cube Root Attack?”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Lolware",
+      "url": "https://lolware.net",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Lolware for practical perspectives on security and privacy.",
+      "summary": "Developers protecting user data can start with “Reverse engineering GoDaddy's tracking script” and compare the approach with “Exploit for many Wordpress themes - CVE-2022-0316”. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "appsec & stuff",
+      "url": "https://appsec.space/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Security Theatre? More like Security Circus” and other articles on security and privacy.",
+      "summary": "Start with “Security Theatre? More like Security Circus” and follow it with “The xz backdoor from a Security Engineer persepective”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Dimitri John Ledkov",
+      "url": "https://blog.surgut.co.uk/search/label/debian-planet",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study security and privacy with examples from Dimitri John Ledkov.",
+      "summary": "Developers protecting user data can start with “Security-only OpenSSL tarball releases for CVE-2026-2673” and compare the approach with “How to disable TLS 1.0 and TLS 1.1 on Ubuntu”. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "er4hn",
+      "url": "https://er4hn.info/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse er4hn for practical perspectives on security and privacy.",
+      "summary": "For developers protecting user data, “Load Balancing TLS Connections: Tradeoffs” offers a second perspective on the ideas in “🔥 Take - Analysis of Security in Popular Messaging Apps”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Hartwork",
+      "url": "https://blog.hartwork.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Hartwork for practical perspectives on security and privacy.",
+      "summary": "Start with “Expat 2.8.3 released, fixes vulnerability CVE-2026-72522” and follow it with “Expat 2.8.5 released, fixes vulnerability CVE-2026-93990”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Kennedn",
+      "url": "https://kennedn.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study security and privacy with examples from Kennedn.",
+      "summary": "For developers protecting user data, “Wanted to spy on my dog, ended up spying on TP-Link” offers a second perspective on the ideas in “It took me nine years to hack my Xbox 360”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Little Man In My Head",
+      "url": "https://littlemaninmyhead.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore security and privacy through “If you copied any of these popular StackOverflow encryption code snippets, then you coded it wrong” and related posts.",
+      "summary": "In this archive, developers protecting user data can explore “If you copied any of these popular StackOverflow encryption code snippets, then you coded it wrong” alongside “Why We Shouldn’t Commit Secrets into Source Code Repositories”. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "muffin.ink",
+      "url": "https://muffin.ink/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse muffin.ink for practical perspectives on security and privacy.",
+      "summary": "In this archive, developers protecting user data can explore “Bananatron and the disappointing state of Electron app security” alongside “The Blocklive malware incident (2024)”. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "netjeff.com",
+      "url": "https://www.netjeff.com/wp/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Password advice” and other articles on security and privacy.",
+      "summary": "For developers protecting user data, “Attack to get into victim’s bank account” offers a second perspective on the ideas in “Password advice”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Paul Moore",
+      "url": "https://paul.reviews/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “PwnPhone: Default passwords allow covert surveillance.” and other articles on security and privacy.",
+      "summary": "For developers protecting user data, “Don't let them paste passwords...” offers a second perspective on the ideas in “PwnPhone: Default passwords allow covert surveillance.”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Rick Wesson",
+      "url": "https://cyberwarhead.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “From PCAP to Fingerprint: Structural Malware Detection with Arkime + Holloman3” and other articles on security and privacy.",
+      "summary": "Start with “From PCAP to Fingerprint: Structural Malware Detection with Arkime + Holloman3” and follow it with “Extending yara, clamav and zeek with instant holloman fingerprints”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Sean Coates blogs about technology and the web",
+      "url": "https://seancoates.com/blogs",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore security and privacy through “Vendor Security” and related posts.",
+      "summary": "For developers protecting user data, “SSH: jump servers, MFA, Salt, and advanced configuration” offers a second perspective on the ideas in “Vendor Security”. Read the two together with this question in mind. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Sjoerd Langkemper",
+      "url": "https://www.sjoerdlangkemper.nl/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “CVE-2025-25200: this Koa ReDoS is not a serious vulnerability” and other articles on security and privacy.",
+      "summary": "Start with “CVE-2025-25200: this Koa ReDoS is not a serious vulnerability” and follow it with “Passwords are always short, but bcrypt's limit can still be problematic”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "That Privacy Guy!",
+      "url": "https://www.thatprivacyguy.com/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study security and privacy with examples from That Privacy Guy!.",
+      "summary": "Start with “Using Claude to reclaim privacy by replacing mobile apps” and follow it with “The Opt-Out Illusion - Why US Privacy Law Cannot Technically Work”. For developers protecting user data, the two posts raise a practical question. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "utf9k",
+      "url": "https://utf9k.net/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse utf9k for practical perspectives on security and privacy.",
+      "summary": "In this archive, developers protecting user data can explore “Another recap of the ManageMyHealth data breach so far” alongside “A fascinating attempt at Steam phishing”. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "ZwClose",
+      "url": "https://zwclose.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse ZwClose for practical perspectives on security and privacy.",
+      "summary": "Developers protecting user data can use “Vulnerabilities of Realtek SD card reader driver, part2” and “Vulnerabilities of Realtek SD card reader driver, part 1” to compare the author’s decisions in two different settings. What does the system need to protect, and which assumptions does it rely on?",
+      "price": "free"
+    },
+    {
+      "name": "Wietze Beukema",
+      "url": "https://www.wietzebeukema.nl",
+      "addedAt": "2026-12-12T22:58:44Z",
+      "description": "Wietze Beukema writes about the behavior of Windows applications and command-line conventions.",
+      "summary": "Wietze Beukema writes about the behavior of Windows applications and command-line conventions. His discussion of program names offers developers a starting point for comparing how different runtimes describe a process.",
+      "price": "free",
+      "exercise": "Compare how two language manuals describe the name of a running program."
     }
   ]
 }

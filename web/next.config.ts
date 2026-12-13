@@ -133,6 +133,16 @@ export default {
           { key: 'Access-Control-Allow-Headers', value: 'Content-Type, Accept' }
         ]
       },
+      ...[
+        '/llms.txt',
+        '/llms-full.txt',
+        '/openapi.json',
+        '/.well-known/:path*',
+        '/api/v1/:path*'
+      ].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
+      })),
       ...[logo, brands].map((source) => ({
         source,
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]

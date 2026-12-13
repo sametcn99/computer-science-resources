@@ -1,3 +1,4 @@
+import { activePolicy, policyVersion, redistribute } from '../shared/rss/rights'
 import { mostRead } from './most-read'
 import { initMetrics, recordAttempt } from './metrics'
 import { notificationHeaders, perArticle, tooLarge } from '../shared/payloads'
@@ -273,7 +274,11 @@ export function latest() {
   )
 }
 function article(row: Event): Article {
-  return { ...JSON.parse(row.payload), discoveredAt: new Date(row.discovered).toISOString() }
+  const post = JSON.parse(row.payload)
+  return {
+    ...(Bun.env.PRIVATE_RUNTIME ? post : redistribute(post)),
+    discoveredAt: new Date(row.discovered).toISOString()
+  }
 }
 export function recent(c: Config, count: number) {
   if (c.mostRead) return mostRead(c, count) ?? []
@@ -356,7 +361,11 @@ export function queue(id: string, c: Config, posts: Article[], test = false) {
       box.encrypt(id, 'delivery', delivery, {
         body,
         format: c.format,
-        notification: notificationHeaders(c, posts[0])
+        notification: notificationHeaders(c, posts[0]),
+        // Keep source data inside the existing encrypted envelope. It permits
+        // selective redaction even if the template omitted all original URLs.
+        posts,
+        test
       }),
       now,
       now,
@@ -615,7 +624,85 @@ async function dispatch() {
   })()
   return true
 }
+db.run('CREATE TABLE IF NOT EXISTS applied_policy(id INTEGER PRIMARY KEY,version TEXT)')
+export function reconcileRights() {
+  const source = runtime()
+  if (!source) return
+  const version = policyVersion(source)
+  if (
+    !version ||
+    version ===
+      db.query<{ version: string }, []>('SELECT version FROM applied_policy WHERE id=1').get()
+        ?.version
+  )
+    return
+  const policy = activePolicy(source)
+  const allowedPost = (p: Article) => {
+    const next = policy.apply(p)
+    return next && redistribute(next)
+  }
+  db.transaction(() => {
+    if (policy.restricted) {
+      for (const row of db
+        .query<{ connection: string; url: string; article: string }, []>(
+          'SELECT connection,url,article FROM items WHERE article IS NOT NULL'
+        )
+        .all()) {
+        const { connection: id, url } = row
+        const post = allowedPost(box.decrypt<Article>(id, 'article', url, row.article))
+        if (!post) db.run('DELETE FROM items WHERE connection=? AND url=?', [id, url])
+        else
+          db.run('UPDATE items SET article=? WHERE connection=? AND url=?', [
+            box.encrypt(id, 'article', url, post),
+            id,
+            url
+          ])
+      }
+      for (const row of db
+        .query<
+          { id: string; connection: string; body: string; config: string; created: number },
+          []
+        >(
+          `SELECT d.id,d.connection,d.body,c.config,d.created FROM deliveries d JOIN connections c ON c.id=d.connection WHERE d.body IS NOT NULL`
+        )
+        .all()) {
+        const { connection: id, body } = row
+        const envelope = box.decrypt<{ posts?: Article[]; test?: boolean }>(
+          id,
+          'delivery',
+          row.id,
+          body
+        )
+        const posts = envelope.posts?.flatMap((p) => allowedPost(p) ?? [])
+        // Legacy rendered requests cannot be traced reliably. Never send a stale copy.
+        if (!posts?.length) {
+          db.run('DELETE FROM deliveries WHERE id=?', [row.id])
+          continue
+        }
+        if (JSON.stringify(posts) === JSON.stringify(envelope.posts)) continue
+        const c = decrypt(id, row.config)
+        const event = envelope.test
+          ? 'rss.test'
+          : c.schedule === 'Instant'
+            ? 'rss.article.created'
+            : 'rss.digest'
+        const updated = {
+          ...envelope,
+          posts,
+          body: render(c, posts, row.id, event, new Date(row.created).toISOString()),
+          notification: notificationHeaders(c, posts[0])
+        }
+        db.run('UPDATE deliveries SET body=? WHERE id=?', [
+          box.encrypt(id, 'delivery', row.id, updated),
+          row.id
+        ])
+      }
+    }
+    db.run('INSERT OR REPLACE INTO applied_policy VALUES(1,?)', [version])
+  })()
+}
 export async function tick() {
+  reconcileRights()
   const { backlog } = ingest()
   const ready = db
     .query<

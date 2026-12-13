@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
 import { all, legacyPages, pages } from '../web/app/catalog'
 import { pageSize, type Entry } from '../web/app/shared'
-import { sourcePage, sourceRuns } from '../shared/source-runs'
+import { maxPageRows, sourcePage, sourceRuns } from '../shared/source-runs'
 import type { Post } from '../shared/rss/posts'
 
 const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
@@ -12,32 +12,34 @@ async function get(path: string, status = 200) {
 }
 const catalog = '/collection-search.json?'
 const feed = '/rss/search.json?'
-// Both a full page and a longer single-host collection must produce just one stack.
-for (const length of [2, pageSize - 1, pageSize, pageSize * 6]) {
-  const urls = Array.from({ length }, (_, i) => 'https://example.org/' + i)
-  expect(sourcePage(urls, 1, pageSize)).toEqual({
-    page: 1,
-    slots: 1,
-    start: 0,
-    end: length,
-    stacks: { 0: length }
-  })
-  const prefix = Array.from({ length: pageSize - 1 }, (_, i) => 'https://' + i + '.example.org/')
-  const mixed = [...prefix, ...urls, 'https://other.example.org/']
-  const first = sourcePage(mixed, 1, pageSize)
-  expect(first.stacks).toEqual({ [pageSize - 1]: length })
-  expect(first.end).toBe(mixed.length - 1)
-  expect(sourcePage(mixed, 2, pageSize).start).toBe(first.end)
+// Crossing either limit keeps the exact raw order, including a split run.
+for (const length of [2, pageSize - 1, pageSize, 95, 96, 97, 288, 665]) {
+  for (const prefix of [0, pageSize - 1, pageSize]) {
+    const urls = Array.from({ length: prefix }, (_, i) => 'https://' + i + '.example.org/')
+    urls.push(...Array.from({ length }, (_, i) => 'https://example.org/' + i))
+    let offset = 0
+    for (let page = 1; ; page++) {
+      const win = sourcePage(urls, page, pageSize)
+      expect(win.start).toBe(offset)
+      expect(win.end - win.start).toBeLessThanOrEqual(maxPageRows)
+      if (!prefix) expect(win.pageCount).toBe(Math.ceil(length / maxPageRows))
+      offset = win.end
+      if (page === win.pageCount) break
+    }
+    expect(offset).toBe(urls.length)
+  }
 }
 // Verify every public collection, including topic, price and alias routes.
 const offsets = new Map<string, number>()
-for (const [path, { collection, page, window }] of pages) {
-  const { start, end, stacks, slots } = window
+for (const [path, { collection, window }] of pages) {
+  const { start, end, stacks } = window
   expect(start, path).toBe(offsets.get(collection.base) ?? 0)
   offsets.set(collection.base, end)
   const hidden = Object.values(stacks).reduce((sum, n) => sum + n - 1, 0)
-  expect(end - start - hidden, path).toBe(Math.min(pageSize, slots - (page - 1) * pageSize))
-  if (end < collection.rows.length) expect(end - start - hidden, path).toBe(pageSize)
+  expect(end - start, path).toBeLessThanOrEqual(maxPageRows)
+  expect(end - start - hidden, path).toBeLessThanOrEqual(pageSize)
+  if (end < collection.rows.length && end - start < maxPageRows)
+    expect(end - start - hidden, path).toBe(pageSize)
 }
 for (const [path, end] of offsets) expect(end, path).toBe(pages.get(path)!.collection.rows.length)
 for (const [oldPath, destination] of legacyPages) {
@@ -53,7 +55,7 @@ for (const [path, { collection, page }] of pages) {
   expect(data.total).toBe(collection.rows.length)
   expect(data.rows).toEqual(collection.rows.slice(offset, offset + pageSize))
 }
-// Every run stays together, including runs longer than a page.
+// Virtual runs remain whole. Numbered stacks use page-local run lengths.
 for (const scope of [
   '/resources/interactive/coding-exercises',
   '/resources/courses/video-courses'
@@ -65,22 +67,24 @@ for (const scope of [
     const runs = sourceRuns(urls)
     expect(await get(query + '&mode=runs')).toEqual(runs)
     if (sort === '0') expect(urls).toEqual(pages.get(scope)!.collection.rows.map(({ url }) => url))
-    const collapsed = new Map(runs)
     const seen: string[] = []
     for (let page = 1; ; page++) {
       const data = await get(query + '&mode=stacked&page=' + page)
+      const collapsed = new Map(sourceRuns(data.rows.map((r: Entry) => r.url)))
+      expect(data.rows.length).toBeLessThanOrEqual(maxPageRows)
       let visible = 0
       for (let i = 0; i < data.rows.length; ) {
-        const length = collapsed.get(seen.length + i)
+        const length = collapsed.get(i)
         expect(data.stacks[i]).toBe(length)
         i += length ?? 1
         expect(i).toBeLessThanOrEqual(data.rows.length)
         visible++
       }
       seen.push(...data.rows.map((r: Entry) => r.url))
-      expect(visible).toBe(Math.min(pageSize, data.slots - (page - 1) * pageSize))
-      if (seen.length < urls.length) expect(visible).toBe(pageSize)
-      if (page * pageSize >= data.slots) break
+      expect(visible).toBeLessThanOrEqual(pageSize)
+      if (seen.length < urls.length && data.rows.length < maxPageRows)
+        expect(visible).toBe(pageSize)
+      if (page === data.pageCount) break
     }
     expect(seen).toEqual(urls)
   }

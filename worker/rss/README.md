@@ -13,3 +13,5 @@ Keep source-specific settings in [data/rss](../../data/rss/README.md). [rules.ts
 3. Compare the resulting [publication](../../shared/rss/publication.ts) with what the [web reader](../../web/app/rss/) displays.
 
 From the repository root, run `bun run check:rss` for regression checks. To poll one batch against live sources, run `bun run refresh:rss`. This writes to the configured worker store. Use the [fixture](../tests/README.md) for offline reader testing.
+
+[rights.ts](rights.ts) reconciles current and historical entries. [remove.ts](remove.ts) previews or applies persistent RSS suppressions. See [operator steps](../../docs/publisher-requests.md) before changing a live store.

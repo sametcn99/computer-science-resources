@@ -81,7 +81,7 @@ export function GET() {
         title: siteName + ' Public API',
         version: '1.0.0',
         description:
-          'Browse the public computer science catalog, follow RSS publishers and build clients for CSBuddy. Start with the category directory, search its collection paths, then use a returned slug for full details and related resources. RSS pagination returns a version and a next cursor. RSS Connections supports account-free webhook delivery and private feeds when enabled. Bookmarks, read history and custom views are stored in each browser.'
+          'Third-party titles, excerpts and metadata remain subject to their owners’ rights. API access grants no additional reuse license. Keep attribution and original links. Publisher summaries may be empty. See [Copyright](/copyright) and [Terms](/terms).\n\nBrowse the public computer science catalog, follow RSS publishers and build clients for CSBuddy. Start with the category directory, search its collection paths, then use a returned slug for full details and related resources. RSS pagination returns a version and a next cursor. RSS Connections supports account-free webhook delivery and private feeds when enabled. Bookmarks, read history and custom views are stored in each browser.'
       },
       externalDocs: { description: 'CSBuddy agent guide', url: origin + '/agents' },
       servers: [{ url: origin }],

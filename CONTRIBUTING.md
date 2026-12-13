@@ -161,3 +161,7 @@ bun run dev
 ```
 
 Open [localhost:3000](http://localhost:3000), find the entry in its topic and through search, open its detail page and check **Visit website**. For interface changes, also follow the [accessibility checks](ACCESSIBILITY.md#check-an-interface-change). See [maintenance](docs/maintenance.md) for the full CI sequence and batch imports.
+
+## Publisher requests
+
+Send rights and removal requests through [private email](https://csbuddy.dev/copyright). Keep evidence out of issues. Editors should use the [publisher workflow](docs/publisher-requests.md).

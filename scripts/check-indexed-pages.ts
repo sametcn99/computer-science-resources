@@ -23,12 +23,13 @@ function test(db: Database, rank?: string) {
       page: expected.page,
       total: expected.total,
       slots: expected.slots,
+      pageCount: expected.pageCount,
       stacks: expected.stacks
     })
     return result
   }
   const first = read(1, true)
-  const pages = Math.ceil(first.slots! / 24)
+  const pages = first.pageCount!
   for (let p = 2; p <= pages; p++) read(p, true)
   read(pages + 100, true)
   for (const p of [1, 2, 100, 10000]) read(p, false)

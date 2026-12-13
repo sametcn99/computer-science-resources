@@ -9,7 +9,7 @@ Follow the [editorial workflow](../docs/editorial-workflow.md) to review a candi
 - [RSS quality reports](../docs/rss-quality.md) explain how to choose an issue form and verify an editorial change.
 - [RSS settings](rss/README.md) control feed selection, publisher names, filters, article cleanup, reader views and Connections recipes.
 - [Resource moves](resource-moves.json) keep detail redirects, saved links and announcement history consistent.
-- [Catalog settings](catalog-settings/) control [editorial priority](catalog-settings/editorial-priority.json), the preferred publication category, shared ranking hosts, brand names, preview rules, video platforms, study guides and learning formats. Rebuild the affected web or worker image after editing these files.
+- [Catalog settings](catalog-settings/) control [editorial priority](catalog-settings/editorial-priority.json), the preferred publication category, shared ranking hosts, brand names, preview rules, video platforms, study guides, [publisher reading links](catalog-settings/reading.json) and learning formats. Rebuild the affected web or worker image after editing these files.
 
 ## Edit a resource
 
@@ -20,3 +20,5 @@ Follow the [editorial workflow](../docs/editorial-workflow.md) to review a candi
 3. Run `bun run validate` from the repository root, then `bun run build:catalog` to regenerate the web catalog.
 
 For new categories, see the [category schema](schemas/category.json). Check [paused.json](paused.json) for the original topic and removal reason before restoring an entry.
+
+[Publisher settings](rss/rights.json) control excerpts and redistribution. See [RSS rights](rss/README.md#publisher-rights) for the modes.

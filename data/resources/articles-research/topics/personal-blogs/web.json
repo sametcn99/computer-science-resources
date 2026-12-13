@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:35:38Z",
       "description": "CSS layout and responsive interface design.",
       "summary": "Browse Ahmad Shadeed – Articles for articles about CSS layout and responsive interface design. Its posts cover illustrated breakdowns of how browser layout techniques behave in practice.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Place one card in two differently sized columns. Keep the viewport fixed and find the width at which the layout changes."
     },
     {
       "name": "CSS in Real Life",
@@ -2692,6 +2693,519 @@
       "description": "Explore hardware and graphics and web development through “Native Instruments Kontrol S MK3 Firmware Update Windows Driver” and other articles.",
       "summary": "Start with “Native Instruments Kontrol S MK3 Firmware Update Windows Driver” and relate an implementation decision to the limits of a device. For developers exploring hardware or graphics, the archive also includes “WhatsApp Web and Messenger Accessibility Fixes”. Which constraints come from the device and which come from the software?",
       "price": "free"
+    },
+    {
+      "name": "Andy Bell",
+      "url": "https://bell.bz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “An RSS feed for a daily album recommendation” and related posts.",
+      "summary": "For web developers, “In response to ‘The death of web development education’” offers a second perspective on the ideas in “An RSS feed for a daily album recommendation”. Read the two together with this question in mind. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Masnick",
+      "url": "https://masnick.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Mike Masnick for practical perspectives on web development.",
+      "summary": "Start with “The Atmosphere Is Rebuilding The Web, But Better” and follow it with “Is this thing on?!?”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Richard Rutter",
+      "url": "https://clagnut.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Richard Rutter.",
+      "summary": "Web developers can start with “What’s new in web typography?” and compare the approach with “Glyphfinder web app”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Shell",
+      "url": "https://andrewshell.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “11ty Starter for the Web of Markdown” and other articles on web development.",
+      "summary": "Start with “11ty Starter for the Web of Markdown” and follow it with “Markdown Feed Browser”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Taylor",
+      "url": "https://www.andrewt.net",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Andrew Taylor.",
+      "summary": "Web developers can use “eslint-no-javascript” and “CSS Crimes in the Public Sector” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Arun Ravindran",
+      "url": "https://arunrocks.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Arun Ravindran.",
+      "summary": "Start with “3 Effective Examples of Django Async Views without Sleeping” and follow it with “Fitting a Django Application in One File”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Kaspars",
+      "url": "https://kaspars.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Kaspars.",
+      "summary": "In this archive, web developers can explore “How to Allow Unfiltered HTML to Editors on WordPress Multisite” alongside “The Potential of WordPress Comments”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Louis Lazaris",
+      "url": "https://www.impressivewebs.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “CSS Rules vs. CSS Rulesets” and other articles on web development.",
+      "summary": "Start with “CSS Rules vs. CSS Rulesets” and follow it with “How to Disable JavaScript in Almost Any Browser”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Tapas Adhikary",
+      "url": "https://blog.greenroots.info",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “JavaScript Explained From Scratch: How the Web Becomes Interactive” and related posts.",
+      "summary": "Web developers can start with “JavaScript Explained From Scratch: How the Web Becomes Interactive” and compare the approach with “Exploring Advanced JavaScript Features: A Deep Dive into ECMAScript 2023 Updates”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "David Bushell",
+      "url": "https://dbushell.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from David Bushell.",
+      "summary": "In this archive, web developers can explore “Tangled, hire a front-end accessibility expert” alongside “The year the web industry gave up”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "danielwirtz.com",
+      "url": "https://danielwirtz.com/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “Notion Web Clipper, but better” and related posts.",
+      "summary": "Web developers can use “Notion Web Clipper, but better” and “Creating a Personal URL Shortener with Dub and Raycast” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Coyier",
+      "url": "https://chriscoyier.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “Got Them Little Side Projects Moved to CodePen Hosting” and related posts.",
+      "summary": "In this archive, web developers can explore “Got Them Little Side Projects Moved to CodePen Hosting” alongside “I Think I Want Closing Any Main Application Window To Be A Meaningless Action”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Nicolas Bouliane",
+      "url": "https://nicolasbouliane.com/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Nicolas Bouliane.",
+      "summary": "Web developers can use “Man, the web sucks nowadays” and “AI is killing All About Berlin” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "lina",
+      "url": "https://lina.sh",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Fully automatic updating Spotify status... without JavaScript?” and other articles on web development.",
+      "summary": "In this archive, web developers can explore “Fully automatic updating Spotify status... without JavaScript?” alongside “A German ISP tampered with their DNS - specifically to sabotage my website”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Taras'",
+      "url": "https://taras.glek.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “GPT-ARIA: Integrating GPT-3 with Browser Using Accessibility API” and related posts.",
+      "summary": "Web developers can start with “GPT-ARIA: Integrating GPT-3 with Browser Using Accessibility API” and compare the approach with “Create Missing RSS Feeds With LLMs”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Manuel Moreale",
+      "url": "https://manuelmoreale.com/thoughts/the-website-s-maintenance-post",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The web, RSS, and the illusion of control” and other articles on web development.",
+      "summary": "Web developers can start with “The web, RSS, and the illusion of control” and compare the approach with “The website’s maintenance post”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "moh_kohn",
+      "url": "https://mohkohn.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How building an HTML-first site doubled our users overnight” and other articles on web development.",
+      "summary": "In this archive, web developers can explore “How building an HTML-first site doubled our users overnight” alongside “Picking Up a Buzz”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "James Doyle",
+      "url": "https://ohdoylerules.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from James Doyle.",
+      "summary": "Web developers can start with “a11y Accessibility Checker (2025 update)” and compare the approach with “Super Webhooks Chrome Extension”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Burnell",
+      "url": "https://chrisburnell.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Chris Burnell.",
+      "summary": "Start with “RSVP to State of the Browser 2026” and follow it with “Fresh pixels”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Leonora Tindall on Nora Codes",
+      "url": "https://nora.codes/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Manually Restoring Scroll Position on Reload with JavaScript” and other articles on web development.",
+      "summary": "Web developers can use “Manually Restoring Scroll Position on Reload with JavaScript” and “Adding Full Post Content to my RSS Feed” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Mere Civilian",
+      "url": "https://merecivilian.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “My RSS Workflow in 2026” and related posts.",
+      "summary": "In this archive, web developers can explore “My RSS Workflow in 2026” alongside “MereCivilian website update”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Stuart Breckenridge",
+      "url": "https://stuartbreckenridge.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “Astro 6.1” and related posts.",
+      "summary": "For web developers, “'Someone Bought 30 WordPress Plugins and Planted a Backdoor in All of Them'” offers a second perspective on the ideas in “Astro 6.1”. Read the two together with this question in mind. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "meiert.com",
+      "url": "https://meiert.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse meiert.com for practical perspectives on web development.",
+      "summary": "Start with “How to Switch From HTML Minifier Next 9 to HTML Minifier 5” and follow it with “How to Set Up Web Page Minification With Jekyll”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "cole-k",
+      "url": "https://www.cole-k.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “This website's purpose” and related posts.",
+      "summary": "In this archive, web developers can explore “This website's purpose” alongside “So Reddit has decided that plain HTML is unsafe”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Austin Gil",
+      "url": "https://austingil.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Austin Gil.",
+      "summary": "Web developers can use “Animating Element with Only CSS” and “Every CSS Named Color Organized by Palette” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "A Day In The Life Of...",
+      "url": "https://adayinthelifeof.nl/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from A Day In The Life Of....",
+      "summary": "Start with “Building a browser in 12,858 easy steps” and follow it with “Moving to Jekyll”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Acquire and Release",
+      "url": "https://blog.perryizgr8.com//",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Building Turnstile, a browser selector for Windows” and other articles on web development.",
+      "summary": "Web developers can start with “Building Turnstile, a browser selector for Windows” and compare the approach with “Cookiecutter: making repetition easy”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Alex MacArthur",
+      "url": "https://macarthur.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Alex MacArthur.",
+      "summary": "Start with “Collect All Requested Images on a Website Using Puppeteer” and follow it with “Looking Forward to (Hopefully) Not Needing Responsive Images One Day”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Amadou Sall",
+      "url": "https://www.amadousall.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “How to Add Tailwind CSS to Your Angular Application” and related posts.",
+      "summary": "Start with “How to Add Tailwind CSS to Your Angular Application” and follow it with “How to Use Tailwind's Just-in-Time Mode in Angular”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "An Antenna Website",
+      "url": "https://rsdoiel.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Rethinking static site search for the Markdown Web” and other articles on web development.",
+      "summary": "Web developers can use “Rethinking static site search for the Markdown Web” and “Rethinking static site search for the Markdown Web, Part 2” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Andreas Farre",
+      "url": "https://blog.farre.se/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How to make Firefox builds1 17% faster2” and other articles on web development.",
+      "summary": "Start with “How to make Firefox builds1 17% faster2” and follow it with “Tracing algorithms through web specifications”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Angus Cheng",
+      "url": "https://anguscheng.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “Fixing a Chrome + Windows Game Bug” and related posts.",
+      "summary": "Start with “Fixing a Chrome + Windows Game Bug” and follow it with “Building a Web Game in C”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Arul John",
+      "url": "https://aruljohn.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Arul John.",
+      "summary": "In this archive, web developers can explore “List of websites using Mobfox advertising” alongside “List of websites using Verve advertising”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Frain",
+      "url": "https://benfrain.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ben Frain for practical perspectives on web development.",
+      "summary": "Start with “New Book: Responsive Web Design with HTML5 and CSS, 5th Edition” and follow it with “NEW VIDEO COURSE: Responsive Web Design with HTML5 and CSS”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Holmen",
+      "url": "https://benholmen.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “Running Laravel Horizon in a multi-server environment with Laravel Forge and Envoyer” and related posts.",
+      "summary": "Web developers can use “Running Laravel Horizon in a multi-server environment with Laravel Forge and Envoyer” and “Timezone Management in Laravel - for Laravel News” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Christopher Tran",
+      "url": "https://jsmanifest.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “JavaScript `Promise.try()` Is Now Baseline 2025: Replacing the Async IIFE Pattern for Good” and other articles on web development.",
+      "summary": "Start with “JavaScript `Promise.try()` Is Now Baseline 2025: Replacing the Async IIFE Pattern for Good” and follow it with “TypeScript Lazy Evaluation With `infer extends`: The Pattern That Defers Heavy Union Computation”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "davepeck.org",
+      "url": "https://davepeck.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse davepeck.org for practical perspectives on web development.",
+      "summary": "In this archive, web developers can explore “Introducing tdom: HTML templating with t‑strings” alongside “Unsheltered Seattle”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Developing Opinions",
+      "url": "https://www.breck-mckye.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Developing Opinions for practical perspectives on web development.",
+      "summary": "In this archive, web developers can explore “Setting up a static site and personal email - without paying for hosting” alongside “Modern JavaScript features you may have missed”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Frank M Taylor",
+      "url": "https://blog.frankmtaylor.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Frank M Taylor.",
+      "summary": "Web developers can start with “How to Manage CSS Performance for Websites” and compare the approach with “How Front-end Developers Can Participate in Content Management and Architecture”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Geoff Graham",
+      "url": "https://geoffgraham.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “The Front-End Community is Still Alive and Beautiful” and related posts.",
+      "summary": "Web developers can start with “The Front-End Community is Still Alive and Beautiful” and compare the approach with “I’ve never been as nervous to publish on CSS-Tricks since my first article in 2015.”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "GreenAsh",
+      "url": "https://greenash.net.au/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “Getting MapLibre working for both native and web in Expo” and related posts.",
+      "summary": "In this archive, web developers can explore “Getting MapLibre working for both native and web in Expo” alongside “On Hugo”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Patel",
+      "url": "https://kevinpatel.xyz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Kevin Patel.",
+      "summary": "Web developers can start with “Intro to CSP report-to and report-uri HTTP headers” and compare the approach with “What Is Content Security Policy”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Ky Decker",
+      "url": "https://ky.fyi/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “My Interop 2027 Ranking” and other articles on web development.",
+      "summary": "In this archive, web developers can explore “My Interop 2027 Ranking” alongside “Building data-driven design systems”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "LakTEK",
+      "url": "https://www.laktek.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse LakTEK for practical perspectives on web development.",
+      "summary": "Web developers can use “Modal dialogs without React (or JavaScript)” and “Back to Personal Website” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "leanrada.com notes",
+      "url": "https://leanrada.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Editing my website directly in the browser” and other articles on web development.",
+      "summary": "Web developers can start with “Editing my website directly in the browser” and compare the approach with “Baking physics in CSS via linear() abuse”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "lyra's epic",
+      "url": "https://lyra.horse/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “You no longer need JavaScript” and other articles on web development.",
+      "summary": "In this archive, web developers can explore “You no longer need JavaScript” alongside “SVG clickjacking”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Léonie Watson",
+      "url": "https://tink.uk",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Léonie Watson.",
+      "summary": "Start with “Addressing concerns about CSS Speech” and follow it with “Why we need CSS Speech”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Altfield",
+      "url": "https://tech.michaelaltfield.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Michael Altfield.",
+      "summary": "For web developers, “Check if Tor Onion Service is alive (python stem get_hidden_service_descriptor)” offers a second perspective on the ideas in “Persistent, Sandboxed, Single-Site Browser (firejail and proxychains)”. Read the two together with this question in mind. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Nabraj",
+      "url": "https://nabraj.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Nabraj for practical perspectives on web development.",
+      "summary": "For web developers, “Setting up react with Typescript from scratch” offers a second perspective on the ideas in “React and TypeScript cheatsheet”. Read the two together with this question in mind. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Nicolas Magand",
+      "url": "https://thejollyteapot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “Lazy websites” and related posts.",
+      "summary": "Start with “Lazy websites” and follow it with “November 2026 blend of links”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "nray.dev",
+      "url": "https://www.nray.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “Astro vs. Next.js: Why I Prefer Astro For Static Sites” and related posts.",
+      "summary": "For web developers, “How to Build Tailwind CSS Dark Mode” offers a second perspective on the ideas in “Astro vs. Next.js: Why I Prefer Astro For Static Sites”. Read the two together with this question in mind. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Tibo Beijen – Python",
+      "url": "https://www.tibobeijen.nl/tags/python/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Tibo Beijen – Python.",
+      "summary": "Web developers can use “Generating https urls in Django using CloudFront” and “Taming PYTHONPATH in PyCharm and IntelliJ” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Scott Cooper",
+      "url": "https://sigh.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Scott Cooper for practical perspectives on web development.",
+      "summary": "For web developers, “Making React Testing Library Tests 43% Faster” offers a second perspective on the ideas in “React Testing Library is faster when it's part of the DOM”. Read the two together with this question in mind. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Smoking on a Bike",
+      "url": "https://www.smokingonabike.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Web browsers have stopped blocking pop-ups” and other articles on web development.",
+      "summary": "In this archive, web developers can explore “Web browsers have stopped blocking pop-ups” alongside “Take back your web browser screen space with Kill Sticky”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Steven Garrity",
+      "url": "https://actsofvolition.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study web development with examples from Steven Garrity.",
+      "summary": "Web developers can use “The Web is a Guitar Amp Now (Literally)” and “Shipping a button in 2026” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Stéphanie Walter",
+      "url": "https://stephaniewalter.design/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Stéphanie Walter for practical perspectives on web development.",
+      "summary": "Web developers can use “Pixels of the Week – November 29, 2026” and “Pixels of the Week – October 4, 2026” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Terry Godier",
+      "url": "https://blog.terrygodier.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Browsers have standards, the App Store has judgment” and other articles on web development.",
+      "summary": "In this archive, web developers can explore “Browsers have standards, the App Store has judgment” alongside “My plan with RSS”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "The Spicy Web",
+      "url": "https://www.spicyweb.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse The Spicy Web for practical perspectives on web development.",
+      "summary": "For web developers, “Action Web Components Which Span the Server-Client Divide” offers a second perspective on the ideas in “Sunsetting The Spicy Web, and What Comes Next”. Read the two together with this question in mind. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Tim Schilling",
+      "url": "https://www.better-simple.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Django’s Brightest Timeline” and other articles on web development.",
+      "summary": "Web developers can start with “Django’s Brightest Timeline” and compare the approach with “Start thinking about running for the Django Steering Council”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "tmctmt",
+      "url": "https://tmctmt.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “HTTP desync in Discord's media proxy (2022)” and other articles on web development.",
+      "summary": "Web developers can use “HTTP desync in Discord's media proxy (2022)” and “A (somewhat underwhelming) prototype pollution in Tampermonkey” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "TTTThis",
+      "url": "https://tttthis.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore web development through “How to Make a Sparkely Metal with CSS — with shine” and related posts.",
+      "summary": "Web developers can start with “How to Make a Sparkely Metal with CSS — with shine” and compare the approach with “How to Make a Sparkely Metal with CSS”. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Variables and Observations",
+      "url": "https://czep.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Stasis - a simple static site generator” and other articles on web development.",
+      "summary": "Web developers can use “Stasis - a simple static site generator” and “A Front-end for EDA” to compare the author’s decisions in two different settings. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "with words, wonder",
+      "url": "https://jamesg.blog/longform-feed",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse with words, wonder for practical perspectives on web development.",
+      "summary": "Start with “December Adventure (Day 11): Tiny Page of Website Challenges” and follow it with “Indie Web Crossword”. For web developers, the two posts raise a practical question. Which choices affect the people browsing the site, and which affect the people maintaining it?",
+      "price": "free"
+    },
+    {
+      "name": "Kristaps Grinbergs",
+      "url": "https://kristaps.me",
+      "addedAt": "2026-12-12T23:12:53Z",
+      "description": "Kristaps Grinbergs documents an API experiment in which a software client requests weather data.",
+      "summary": "Kristaps Grinbergs documents an API experiment in which a software client requests weather data. The example gives application developers a way to study how an extra protocol step changes the client’s control flow.",
+      "price": "free",
+      "exercise": "Draw a request sequence and mark the point where the client must decide whether to continue."
     }
   ]
 }

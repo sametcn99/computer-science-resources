@@ -1,7 +1,7 @@
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { expect, test } from 'bun:test'
-import { validateFile, validateSummaries } from './catalog-validation'
+import { editorialWarnings, validateFile, validateSummaries } from './catalog-validation'
 
 function topic(url: string, id = 'video-courses') {
   validateFile(
@@ -152,4 +152,16 @@ test('grouped imports write only to the selected leaf and reject URL conflicts',
   } finally {
     rmSync(temp, { recursive: true, force: true })
   }
+})
+
+test('editorial triage counts unique URLs without rejecting claims', () => {
+  const rows = Array.from({ length: 5 }, (_, i) => ({
+    url: 'https://example.org/' + i,
+    summary: 'An example. Which assumptions would change in a different environment?',
+    description: i ? 'A lesson' : 'The latest version with 100 lessons for $12.'
+  }))
+  const warnings = editorialWarnings([...rows, rows[0]])
+  expect(warnings.claims).toEqual([rows[0].url])
+  expect(warnings.repeated[0].urls.length).toBe(5)
+  expect(editorialWarnings([...rows.slice(1), rows[1]]).repeated).toHaveLength(0)
 })

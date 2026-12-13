@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { $ } from 'bun'
 import { legacyDates, legacyCommit } from '../worker/legacy-dates'
 import { catalogRevisions, syncRevisions } from '../worker/page-revisions'
+import { startingArticles } from '../shared/reading'
 import { openRuntime } from '../worker/runtime'
 
 // Reconstruct the last editorial state of each day before the SQLite cutover.
@@ -23,6 +24,9 @@ const dates = legacyDates(
 )
 console.log('Matched', dates.size, 'legacy sitemap records.')
 const remaining = new Map(current)
+const { all } = await import('../shared/catalog')
+for (const row of all)
+  if (startingArticles(row.url).length) remaining.delete('/resource/' + row.slug)
 for (const path of dates.keys()) remaining.delete(path)
 for (const [date, commit] of daily) {
   const dir = mkdtempSync(tmpdir() + '/csbuddy-history-')
@@ -41,7 +45,11 @@ for (const [date, commit] of daily) {
         const tasks=await file.json()
         for(const row of all) row.exercise=tasks[row.url]
       }
-      console.log(JSON.stringify([...revisions(all,pages,summaries,searchTitles)]))
+      // Historical JSON cannot prove when a current guide or reading list was added.
+      const hashes = revisions(all,pages,summaries,searchTitles)
+      for(const [path,entry] of pages)
+        if(entry.page===1 && entry.collection.guide) hashes.delete(path)
+      console.log(JSON.stringify([...hashes]))
     `
     const rows = await $`CSBUDDY_RESOURCE_ROOT=${dir + '/data/resources'} bun -e ${script}`.json()
     const previous = new Map<string, string>(rows)

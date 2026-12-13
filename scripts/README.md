@@ -9,6 +9,8 @@ For batch imports, target an existing topic file or subtopic file by its full pa
 | Validate editorial data, RSS settings and generated schemas | `bun run validate` | Local [catalog](../data/README.md) |
 | Regenerate RSS editor schemas | `bun run schemas:rss` | [RSS format definitions](../data/rss/README.md) |
 | Check feed processing and storage | `bun run check:rss` | [Worker checks](../worker/tests/README.md) |
+| Prepare the Search Console sample or read the verified property | `bun run seo:console` or `bun run seo:console --run` | [Search diagnostics](../docs/maintenance.md#search-diagnostics) |
+| Export review candidates | `bun scripts/validate.ts --review` | Local catalog |
 | Check grouped pages, expansion and navigation | `bun run check:pagination` and `bun run check:result-windows` | Running site with the [RSS fixture](../worker/tests/README.md) |
 | Check public routes and API reference | `bun run check:api` | Running site with `SITE_URL` set to its origin |
 | Test the container stack | `bun run check:compose` | Docker with Compose and the [smoke fixtures](smoke/README.md) |

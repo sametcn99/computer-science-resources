@@ -1,11 +1,23 @@
+import { schemas } from '../data/rss-config'
+import { compilePolicy, redistribute, policyVersion, fingerprint } from '../shared/rss/rights'
 import { cacheRanking, type Period } from '../webhooks/most-read'
 import type { Article } from '../shared/connections'
 import { Database } from 'bun:sqlite'
 import { z } from 'zod'
+const rights = schemas.rights.extend({
+  removals: z.array(
+    z.strictObject({
+      kind: z.enum(['article', 'publisher']),
+      target: z.string().regex(/^[0-9a-f]{64}$/)
+    })
+  )
+})
 const post = z.object({
+  kind: z.literal('resource').optional(),
   url: z.url().max(4096),
   title: z.string(),
   summary: z.string(),
+  author: z.string().max(120).optional(),
   published: z.string().nullable(),
   source: z.object({ name: z.string(), topic: z.string(), url: z.string() })
 })
@@ -21,6 +33,7 @@ const rankedPost = post.extend({
 export function publicFeed(root: string, origin: string) {
   const db = new Database(root + '/csbuddy.sqlite')
   db.run(`PRAGMA journal_mode=WAL;
+ CREATE TABLE IF NOT EXISTS rss_policy(id INTEGER PRIMARY KEY,version TEXT,config TEXT);
  CREATE TABLE IF NOT EXISTS rss_events(sequence INTEGER PRIMARY KEY AUTOINCREMENT,url TEXT UNIQUE,payload TEXT,discovered INTEGER);
  CREATE TABLE IF NOT EXISTS publications(slot INTEGER PRIMARY KEY, version TEXT,manifest TEXT);
  CREATE VIEW IF NOT EXISTS articles AS SELECT sequence id,payload FROM rss_events;
@@ -67,7 +80,12 @@ export function publicFeed(root: string, origin: string) {
       [new Date(Date.now() - 2592000000).toISOString()]
     )
     const last = db.query<{ version: string }, []>('SELECT version FROM publications').get()
-    const page = await read('/api/v1/rss/events' + (last ? '?after=' + last.version : ''))
+    const page = await read(
+      '/api/v1/rss/events?policy=' +
+        (policyVersion(db) ?? 'initial') +
+        (last ? '&after=' + last.version : '')
+    )
+    const policy = page.policy && rights.parse(page.policy)
     const reset = !last || page.reset
     const records = reset
       ? (await read('/rss/posts.json')).reverse().map((payload: unknown) => ({
@@ -75,8 +93,24 @@ export function publicFeed(root: string, origin: string) {
           discovered: Date.now()
         }))
       : page.events
-    if (!reset && !records.length) return
+    if (!reset && !records.length && !policy) return
     db.transaction(() => {
+      if (policy) {
+        const config = JSON.stringify(policy)
+        const rules = compilePolicy(policy)
+        for (const row of db
+          .query<{ url: string; payload: string }, []>('SELECT url,payload FROM rss_events')
+          .all()) {
+          const article = rules.apply(JSON.parse(row.payload) as Article)
+          if (!article) db.run('DELETE FROM rss_events WHERE url=?', [row.url])
+          else
+            db.run('UPDATE rss_events SET payload=? WHERE url=?', [
+              JSON.stringify(redistribute(article)),
+              row.url
+            ])
+        }
+        db.run('INSERT OR REPLACE INTO rss_policy VALUES(1,?,?)', [fingerprint(config), config])
+      }
       const insert = db.query(
         'INSERT OR IGNORE INTO rss_events(url,payload,discovered) VALUES(?,?,?)'
       )
@@ -87,7 +121,7 @@ export function publicFeed(root: string, origin: string) {
       }
 
       db.run('INSERT OR REPLACE INTO publications VALUES(1,?,?)', [
-        String(reset ? page.latest : records.at(-1).sequence),
+        String(reset ? page.latest : (records.at(-1)?.sequence ?? last?.version)),
         JSON.stringify({ updated: new Date().toISOString() })
       ])
     })()

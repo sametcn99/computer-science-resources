@@ -68,7 +68,24 @@ export function proxy(request: NextRequest) {
         '/markdown' + (url.pathname === '/' || url.pathname === '/resources' ? '' : url.pathname)
       return NextResponse.rewrite(url)
     }
-    return NextResponse.next()
+    if (url.pathname === '/resources' || url.pathname.startsWith('/resources/')) {
+      const params = url.searchParams
+      const personal =
+        !!params.get('q')?.trim() ||
+        (params.get('saved') === '1' && /^\/resources(?:\/page\/\d+)?$/.test(url.pathname))
+      if (personal || ['1', '2', '3'].includes(params.get('sort') ?? '') || params.get('price')) {
+        url.pathname = '/filtered' + url.pathname
+        params.set('__private', personal ? '1' : '0')
+        const response = NextResponse.rewrite(url)
+        if (personal) response.headers.set('X-Robots-Tag', 'noindex, follow')
+        response.headers.set('Cache-Control', 'private, no-store')
+        return response
+      }
+    }
+    const response = NextResponse.next()
+    response.headers.set('CDN-Cache-Control', 'no-store')
+    response.headers.append('Vary', 'Accept')
+    return response
   }
   const publicSite = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://csbuddy.dev')
   if (request.headers.get('host') === publicSite.host) {

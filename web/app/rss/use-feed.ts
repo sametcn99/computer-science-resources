@@ -16,7 +16,7 @@ const endpoint = '/rss/search.json?'
 
 class Expired extends Error {}
 async function request<T>(params: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(endpoint + params, { signal })
+  const response = await fetch(endpoint + params, { signal, headers: { 'X-CSBuddy-Reader': '1' } })
   if (response.status === 409) throw new Expired()
   if (!response.ok) throw Error('Could not load feed')
   return response.json()

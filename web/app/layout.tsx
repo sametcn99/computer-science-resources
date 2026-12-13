@@ -5,7 +5,7 @@ import { Notifications } from './notice'
 import Footer from './footer'
 import { NavigationProvider } from './navigation'
 import { WebMcpTools } from './webmcp/register'
-import { agentSearch, origin, siteLogoPath, siteName } from './shared'
+import { agentSearch, origin, siteName } from './shared'
 import '@radix-ui/colors/slate-dark.css'
 import '@radix-ui/colors/mint-dark.css'
 import '@radix-ui/colors/green-dark.css'
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     Object.entries(agentSearch).map(([key, value]) => ['agent:' + key, value])
   ),
   manifest: '/site.webmanifest',
-  icons: { icon: siteLogoPath, apple: '/apple-touch-icon.png?v=3' }
+  icons: { icon: '/logo.svg', apple: '/apple-touch-icon.png?v=3' }
 }
 import { Analytics } from './analytics'
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#111113' }

@@ -1,3 +1,5 @@
+import { policyVersion, activePolicy, redistribute } from '../shared/rss/rights'
+import type { Post } from '../shared/rss/posts'
 import { Database } from 'bun:sqlite'
 
 import type { Active, Stack } from './stack'
@@ -19,6 +21,7 @@ END`
 export function store(path: string, channel: string, clock = Date.now) {
   const db = new Database(path, { create: true, strict: true })
   db.run(`PRAGMA busy_timeout=3000;PRAGMA secure_delete=ON;
+    CREATE TABLE IF NOT EXISTS applied_policy(id INTEGER PRIMARY KEY,version TEXT);
     CREATE TABLE IF NOT EXISTS channel_stack(channel TEXT PRIMARY KEY,message INTEGER,body TEXT,expires INTEGER);
     CREATE TABLE IF NOT EXISTS progress(channel TEXT PRIMARY KEY, cursor INTEGER, chat INTEGER, resume INTEGER DEFAULT 0);
     CREATE TABLE IF NOT EXISTS queue(id INTEGER PRIMARY KEY, channel TEXT, url TEXT, payload TEXT,
@@ -76,11 +79,48 @@ export function store(path: string, channel: string, clock = Date.now) {
   const enqueue = db.query(
     'INSERT OR IGNORE INTO queue(channel,url,payload,expires) VALUES(?,?,?,?)'
   )
+  function reconcile(source: Database) {
+    const version = policyVersion(source)
+    if (
+      !version ||
+      version ===
+        db.query<{ version: string }, []>('SELECT version FROM applied_policy WHERE id=1').get()
+          ?.version
+    )
+      return
+    const policy = activePolicy(source)
+    db.transaction(() => {
+      // An editable tail can contain revoked excerpts even after acknowledgment.
+      if (policy.restricted) {
+        db.run('DELETE FROM channel_stack')
+        const exists = source.query('SELECT 1 FROM rss_events WHERE url=?')
+        for (const row of db
+          .query<{ id: number; url: string; message: number | null }, []>(
+            'SELECT id,url,message FROM queue WHERE payload IS NULL'
+          )
+          .all()) {
+          if (exists.get(row.url)) continue
+          if (row.message) console.warn('Review previously sent Telegram message', row.message)
+          db.run('DELETE FROM queue WHERE id=?', [row.id])
+        }
+      }
+      for (const { id, payload } of db
+        .query<Pending, []>('SELECT id,payload FROM queue WHERE payload IS NOT NULL')
+        .all()) {
+        const post = policy.apply(JSON.parse(payload) as Post)
+        if (!post) db.run('DELETE FROM queue WHERE id=?', [id])
+        else
+          db.run('UPDATE queue SET payload=? WHERE id=?', [JSON.stringify(redistribute(post)), id])
+      }
+      db.run('INSERT OR REPLACE INTO applied_policy VALUES(1,?)', [version])
+    })()
+  }
   const save = db.transaction((events: Event[], cursor: number) => {
     for (const event of events) {
       let expires = clock() + 86400000
       try {
         const post = JSON.parse(event.payload)
+        event.payload = JSON.stringify(redistribute(post))
         expires = post.expiresAt ?? Date.parse(post.published) + 2592000000
       } catch {
         /* Invalid events are handled by the publisher. */
@@ -99,8 +139,10 @@ export function store(path: string, channel: string, clock = Date.now) {
       db.run('UPDATE progress SET chat=? WHERE channel=?', [chat, channel])
       return true
     },
+    reconcile,
     ingest(source: Database) {
       purge()
+      reconcile(source)
       const { cursor } = progress()
       const latest =
         source

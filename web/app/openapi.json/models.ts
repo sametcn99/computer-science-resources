@@ -100,6 +100,7 @@ export const schemas = {
       articleId: text,
       expiresAt: integer,
       publisherUrl: url,
+      author: text,
       opens: {
         ...integer,
         description: 'Detail views plus outbound opens in the selected period.'
@@ -157,6 +158,7 @@ export const schemas = {
       total: integer,
       page: integer,
       slots: integer,
+      pageCount: integer,
       stacks: {
         type: 'object',
         additionalProperties: integer,

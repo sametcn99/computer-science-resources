@@ -81,6 +81,7 @@ function filtersFromUrl(params: URLSearchParams) {
 }
 
 export default function Reader({
+  schema,
   connections,
   telegram,
   initial,
@@ -93,6 +94,7 @@ export default function Reader({
   total,
   rssCount
 }: {
+  schema: Record<string, unknown>
   connections?: string
   telegram?: string
   initial: Post[]
@@ -116,7 +118,8 @@ export default function Reader({
   const [paused, setPaused] = useState(false)
   const [mounted, setMounted] = useState(false)
   // A single publisher filter should open directly on its articles.
-  const stacked = mounted && stackPreference && selectedSources.length !== 1
+  // Match the first grouped client layout whenever a complete bounded seed is available.
+  const stacked = (mounted || !!seed) && stackPreference && selectedSources.length !== 1
   const [limit, setLimit] = useState(pageSize)
   const input = useRef<HTMLInputElement>(null)
   const nextPage = useRef<HTMLButtonElement>(null)
@@ -210,6 +213,34 @@ export default function Reader({
     const end = stacked ? groupedLength(filtered, limit, (post) => post.source.url) : limit
     return filtered.slice(0, end)
   }, [filtered, limit, isSaved, stacked, now, sponsoredLimit])
+  const listed =
+    tab === 'All' &&
+    !oldest &&
+    !since &&
+    !query &&
+    !selectedTopics.length &&
+    !selectedSources.length &&
+    visiblePosts.length > 0 &&
+    visiblePosts.length <= 96 &&
+    !(
+      mounted &&
+      stacked &&
+      visiblePosts.some((post, i) => post.source.url === visiblePosts[i - 1]?.source.url)
+    )
+  const structured = listed
+    ? {
+        ...schema,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: visiblePosts.map((post, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: post.title,
+            url: post.url
+          }))
+        }
+      }
+    : schema
   const matches = isSaved ? local.length : (feed.page?.total ?? 0)
   const status = isSaved ? 'ready' : feed.error ? 'error' : feed.loading ? 'loading' : 'ready'
   const waitingForFilter = status === 'loading' && !feed.page
@@ -302,6 +333,11 @@ export default function Reader({
         </div>
       }
     >
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: Escape data for the script context.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }}
+      />
       <div
         className="rss [&_[data-read=true]_h2]:text-(--soft) [&_[data-read=false]_h2::before]:[content:'']
           [&_[data-read=false]_h2::before]:inline-block [&_[data-read=false]_h2::before]:m-[0_8px_2px_0]
@@ -330,6 +366,10 @@ export default function Reader({
           </span>
         </div>
         <p className="collection-intro text-(--soft) max-w-[82ch] mt-[8px]">
+          <span className="block min-h-6">
+            Browse the last 30 days of articles and research. Filter by topic or source and open the
+            original at the publisher.
+          </span>
           Articles &amp; Research
           {status === 'ready' ? (
             <> · {active} sources</>
@@ -343,13 +383,16 @@ export default function Reader({
             <>
               {' '}
               · Updated{' '}
-              <time dateTime={updated} title={updated}>
+              <time className="inline-block min-w-[10ch]" dateTime={updated} title={updated}>
                 {age(updated, now)}
               </time>
             </>
           ) : (
             ' · Waiting for the first feed update'
           )}
+          <a href="/publishers" className="ml-3 text-(--accent) hover:underline">
+            For publishers
+          </a>
           {telegram && (
             <a
               href={'https://t.me/' + telegram}
@@ -666,7 +709,20 @@ export default function Reader({
                       <ArrowUpRight className="shrink-0" />
                     </a>
                   </h2>
-                  {summary && view !== 'compact' && <p>{summary}</p>}
+                  {view !== 'compact' && (summary || post.author) && (
+                    <p>
+                      {post.author && (
+                        <span className="font-medium text-(--slate-12)">
+                          By {post.author}
+                          {summary ? ' · ' : ''}
+                        </span>
+                      )}
+                      {summary && !post.kind && (
+                        <span className="font-medium text-(--mint-11)">Publisher excerpt · </span>
+                      )}
+                      {summary}
+                    </p>
+                  )}
                   <div
                     className="details flex min-w-0 items-center justify-between gap-2 text-[12px] text-(--soft)
                       [.grid-view_&]:mt-auto [.grid-view_&]:pt-[13px] [.results:not(.grid-view)_&]:[grid-area:details]

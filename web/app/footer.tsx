@@ -1,3 +1,4 @@
+import { policies, policyNames } from './editorial/policies'
 import { publicChannel } from '../../shared/telegram-channel'
 import { Wordmark } from './wordmark'
 import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake, Send } from 'lucide-react'
@@ -181,6 +182,16 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+          </nav>
+          <nav
+            aria-label="Policies"
+            className="col-span-full flex flex-wrap items-center justify-center gap-x-6 border-t border-(--line) pt-3"
+          >
+            {policyNames.map((key) => (
+              <a key={key} href={'/' + key}>
+                {policies[key].title}
+              </a>
+            ))}
           </nav>
           <a className="footer-top col-span-full justify-self-center" href="#top">
             Back to top <ArrowUp aria-hidden="true" />

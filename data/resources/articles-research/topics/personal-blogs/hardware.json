@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read interactive written articles about algorithms for games, maps and graphics.",
       "summary": "Amit Patel's archive explains topics such as hex grids, pathfinding and procedural generation. Diagrams and interactive examples let readers vary inputs and connect explanations of an algorithm to its behavior.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Use the same obstacles for two searches. Compare the path length and the number of cells visited."
     },
     {
       "name": "Bartosz Ciechanowski – Article Archives",
@@ -225,9 +226,10 @@
       "name": "Electronics etc…",
       "url": "https://tomverbeure.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Electronics etc… on AI, API and thread.",
-      "summary": "Start with “Creating Tektronix TDS Knobs that Look Like the Real Thing” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Tektronix TDS3000(B) Rotary Encoder Repair”. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Tom Verbeure documents electronics projects and the physical details of test equipment.",
+      "summary": "Tom Verbeure documents electronics projects and the physical details of test equipment. The series on Tektronix instruments pairs a replacement knob design with notes on displays and rotary encoders.",
+      "price": "free",
+      "exercise": "List the dimensions and tactile properties you would compare on two knob prototypes."
     },
     {
       "name": "Small Things Retro",
@@ -241,9 +243,10 @@
       "name": "The Blog of Rick Carlino",
       "url": "https://rickcarlino.com",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read The Blog of Rick Carlino on LLMs, test and AI.",
-      "summary": "Read “(Video) Introduction to Decision Models” alongside “2025 Year in Review”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Rick Carlino’s notes connect peer-to-peer networking with small computing projects.",
+      "summary": "Rick Carlino’s notes connect peer-to-peer networking with small computing projects. His Gnutella explanation follows the path of a query and makes duplicate work visible as a network grows.",
+      "price": "free",
+      "exercise": "Draw a five-peer graph. Count the number of times a query reaches the same node."
     },
     {
       "name": "bret.dk",
@@ -257,9 +260,10 @@
       "name": "keepitwiel",
       "url": "https://keepitwiel.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read keepitwiel on Inference, Raspberry Pi and Neural.",
-      "summary": "Read “Local Inference On A Raspberry Pi” alongside “More fun with Recurrent Neural Networks - The Big Lebowski”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "The keepitwiel archive pairs small-device inference experiments with generative music projects.",
+      "summary": "The keepitwiel archive pairs small-device inference experiments with generative music projects. Start with the Raspberry Pi setup to see how hardware limits affect the choice of workload.",
+      "price": "free",
+      "exercise": "Record memory use and elapsed time for repeated runs of a fixed input."
     },
     {
       "name": "blog.notmyhostna.me",
@@ -867,6 +871,342 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "description": "Explore web development through “WebGL Shaders with Three.js in Nuxt” and other articles.",
       "summary": "Read “WebGL Shaders with Three.js in Nuxt” alongside “On Automating Image Compression”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Eric Migicovsky",
+      "url": "https://ericmigi.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Follow the relaunch of Pebble watches and the opening of their software stack.",
+      "summary": "Eric Migicovsky documents the first year of bringing Pebble back and the move to open-source watch software. Hardware developers can use the timeline to trace how software availability affects a device’s useful life.",
+      "price": "free"
+    },
+    {
+      "name": "Richard Geldreich",
+      "url": "https://richg42.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “ASTC Pixel Shader Deblocking with Mipmapping” and related posts.",
+      "summary": "Developers working with devices or graphics can start with “ASTC Pixel Shader Deblocking with Mipmapping” and compare the approach with “Independent verification of bc7f's analytical encoding equations by shader.jp”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Caleb Leak",
+      "url": "https://www.calebleak.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from Caleb Leak.",
+      "summary": "Start with “I Taught My Dog to Vibe Code Games” and follow it with “Quads All the Way Down: Simple Voxel Rendering”. For developers working with devices or graphics, the two posts raise a practical question. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Abdelhadi",
+      "url": "https://thegeeko.me",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Vulkan Foliage rendering using GPU Instancing” and other articles on hardware and graphics.",
+      "summary": "For developers working with devices or graphics, “AMD GPU-Initiated I/O” offers a second perspective on the ideas in “Vulkan Foliage rendering using GPU Instancing”. Read the two together with this question in mind. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Brian Enigma",
+      "url": "https://netninja.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Minimum Viable Arduino Project: Aeropress Timer” and other articles on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can use “Minimum Viable Arduino Project: Aeropress Timer” and “Reviving the Unfiction Forums” to compare the author’s decisions in two different settings. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "ivanursul",
+      "url": "https://ivanursul.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Advancing Fall Detection: Crafting a Custom PCB for the Raspberry Pi Zero 2W” and other articles on hardware and graphics.",
+      "summary": "For developers working with devices or graphics, “Developing a High-Accuracy Fall Detection Device Using Raspberry Pi and Transformer Models” offers a second perspective on the ideas in “Advancing Fall Detection: Crafting a Custom PCB for the Raspberry Pi Zero 2W”. Read the two together with this question in mind. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "James Mackenzie",
+      "url": "https://www.jamesfmackenzie.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Where to Shop for Retro Games in Akihabara (and Shinjuku)” and other articles on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can start with “Where to Shop for Retro Games in Akihabara (and Shinjuku)” and compare the approach with “I Got a Modern Radeon GPU Running on a Raspberry Pi 5”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "retrohax.net",
+      "url": "https://retrohax.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from retrohax.net.",
+      "summary": "Developers working with devices or graphics can start with “Amiga 1000 – just another casual repair” and compare the approach with “#marchindore Commodore CBM 3032”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Dmitry Grinberg",
+      "url": "https://dmitry.gr/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Dmitry Grinberg for practical perspectives on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can use “Cortex-M0 emulator on an ATTiny85” and “Reverse Engineering an Unknown Microcontroller” to compare the author’s decisions in two different settings. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Nicole Express",
+      "url": "https://nicole.express/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from Nicole Express.",
+      "summary": "For developers working with devices or graphics, “Idol Mahjong Final Romance: A Slideshow Disguised as a Video Game” offers a second perspective on the ideas in “The TV Mahjong Game: Straight and to the Point”. Read the two together with this question in mind. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Henrik Forstén",
+      "url": "https://hforsten.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Fixing incorrectly wired SD card connector with interposer PCB” and other articles on hardware and graphics.",
+      "summary": "In this archive, developers working with devices or graphics can explore “Fixing incorrectly wired SD card connector with interposer PCB” alongside “Making embedded Linux computer”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Engineers Need Art",
+      "url": "https://www.engineersneedart.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “3D Printing in 2025” and related posts.",
+      "summary": "Developers working with devices or graphics can start with “3D Printing in 2025” and compare the approach with “Op-Amp Helper PCB”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Richard WM Jones",
+      "url": "https://rwmj.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Heads up! Lichee Pi 4A vs VisionFive 2 vs HiFive Unmatched vs Raspberry Pi 4B” and other articles on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can start with “Heads up! Lichee Pi 4A vs VisionFive 2 vs HiFive Unmatched vs Raspberry Pi 4B” and compare the approach with “Benchmarking RISC-V SpaceMIT X60 and others”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Blake Patterson",
+      "url": "https://bytecellar.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from Blake Patterson.",
+      "summary": "In this archive, developers working with devices or graphics can explore “Vibing With Some Tunes and a Retro Wave Slideshow on the Apple IIe” alongside “Q&D: Enjoying Some Demos on the Amiga 2000”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Coding and administration articles by ttsiodras",
+      "url": "https://www.thanassis.space/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Coding and administration articles by ttsiodras for practical perspectives on hardware and graphics.",
+      "summary": "In this archive, developers working with devices or graphics can explore “Electronics Anthem” alongside “A circuit to charge a LiPo and drive a load at the same time”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Big Mess o' Wires",
+      "url": "https://www.bigmessowires.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Big Mess o' Wires for practical perspectives on hardware and graphics.",
+      "summary": "Start with “Auction of ESP32 and Pi Pico Kits, iFixit Gear, Computer History Museum Private Tour, and More” and follow it with “Wombat Game Controller Support – Call for Testers”. For developers working with devices or graphics, the two posts raise a practical question. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "RevK®'s ramblings",
+      "url": "https://www.revk.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “PCB mechanical fit testing” and related posts.",
+      "summary": "Developers working with devices or graphics can start with “PCB mechanical fit testing” and compare the approach with “Some simple Eufymake tips 3D print over print”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "k10s devlog",
+      "url": "https://blog.k10s.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse k10s devlog for practical perspectives on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can start with “Understanding GPU Straggler Ranks and NCCL Basics - p1” and compare the approach with “Designing k10s”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Arnaud Carré",
+      "url": "https://arnaud-carre.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “Playing ATARI music on Amiga for free!” and related posts.",
+      "summary": "Start with “Playing ATARI music on Amiga for free!” and follow it with “Graphics Tricks from Boomers”. For developers working with devices or graphics, the two posts raise a practical question. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "A Graphics Guy's Note",
+      "url": "https://agraphicsguynotes.com/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “Basic Color Science For Graphics Engineer” and related posts.",
+      "summary": "Developers working with devices or graphics can start with “Basic Color Science For Graphics Engineer” and compare the approach with “Practical Tips for Implementing Subsurface Scattering in a Ray Tracer”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Austin Morlan",
+      "url": "https://austinmorlan.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from Austin Morlan.",
+      "summary": "For developers working with devices or graphics, “Building an 8-Bit CPU on a Game Boy” offers a second perspective on the ideas in “Building an 8-Bit CPU on an FPGA”. Read the two together with this question in mind. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Azeem Bande-Ali",
+      "url": "https://azeemba.com/posts.html",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Azeem Bande-Ali for practical perspectives on hardware and graphics.",
+      "summary": "For developers working with devices or graphics, “Understanding 3D Graphics” offers a second perspective on the ideas in “Graphics UI: Moving Objects in 3D”. Read the two together with this question in mind. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "controlpaths.com",
+      "url": "https://www.controlpaths.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from controlpaths.com.",
+      "summary": "In this archive, developers working with devices or graphics can explore “Including Local AI in FPGA Development Workflow” alongside “Reconfiguring the Agilex 3 FPGA fabric from Linux without rebooting”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Dan TheMan",
+      "url": "https://bigdanzblog.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Dan TheMan for practical perspectives on hardware and graphics.",
+      "summary": "For developers working with devices or graphics, “Playing Adventure (a.k.a. Colossal Cave) on the HP 1000 Computer System” offers a second perspective on the ideas in “Transferring Files INTO/OUT OF a SIMH HP 1000”. Read the two together with this question in mind. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Dennis Gustafsson",
+      "url": "https://blog.voxagon.se/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Dennis Gustafsson for practical perspectives on hardware and graphics.",
+      "summary": "Start with “My journey into game development” and follow it with “Year summary”. For developers working with devices or graphics, the two posts raise a practical question. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Eddie Abbondanzio",
+      "url": "https://eddieabbondanz.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from Eddie Abbondanzio.",
+      "summary": "Start with “Introducing HWDB: A Hardware Database of Used PCs” and follow it with “How To Set Up a Rollo Thermal Printer With Linux”. For developers working with devices or graphics, the two posts raise a practical question. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Eric Jiang",
+      "url": "https://notes.ericjiang.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from Eric Jiang.",
+      "summary": "Developers working with devices or graphics can use “What I 3D printed in 2025” and “Visualizing LUT data in Blender” to compare the author’s decisions in two different settings. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas ten Cate – Frozen Fractal",
+      "url": "https://frozenfractal.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “Around The World, Part 33: Clouds” and related posts.",
+      "summary": "In this archive, developers working with devices or graphics can explore “Around The World, Part 33: Clouds” alongside “Around The World, Part 32: It's full of stars”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Games by Mason",
+      "url": "https://gamesbymason.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study hardware and graphics with examples from Games by Mason.",
+      "summary": "Developers working with devices or graphics can use “🍏 I ported my Vulkan game engine to macOS in one day” and “👀 It's Not About the API - Fast, Flexible, and Simple Rendering in Vulkan” to compare the author’s decisions in two different settings. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "jaeblog",
+      "url": "https://justanotherelectronicsblog.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “A vector graphics workstation from the 70s” and related posts.",
+      "summary": "Developers working with devices or graphics can start with “A vector graphics workstation from the 70s” and compare the approach with “A Pi Pico 2 PC for Varvara!”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Joonas Javanainen",
+      "url": "https://gekkio.fi",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “Game Boy cartridge PCB photos” and related posts.",
+      "summary": "Developers working with devices or graphics can use “Game Boy cartridge PCB photos” and “Errata for \"Reverse engineering fine details of Game Boy hardware” to compare the author’s decisions in two different settings. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin",
+      "url": "https://emalliab.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Kevin for practical perspectives on hardware and graphics.",
+      "summary": "In this archive, developers working with devices or graphics can explore “Using AI for Retro Computing” alongside “ZX Spectrum Compatible Video on Pico DVI (HDMI)”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Kian Ryan",
+      "url": "https://www.kianryan.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Kian Ryan for practical perspectives on hardware and graphics.",
+      "summary": "For developers working with devices or graphics, “Building PrusaSlicer on Debian Sid for OpenGL ES” offers a second perspective on the ideas in “Open Hardware is critially important in 2026”. Read the two together with this question in mind. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Leaded Solder",
+      "url": "https://www.leadedsolder.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Leaded Solder for practical perspectives on hardware and graphics.",
+      "summary": "Start with “Live by the Sord…” and follow it with “No longer a theoretical Camel”. For developers working with devices or graphics, the two posts raise a practical question. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Les Orchard",
+      "url": "https://blog.lmorchard.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “Perfboard promises and turkey smoke (Weeks 48–49)” and related posts.",
+      "summary": "Start with “Perfboard promises and turkey smoke (Weeks 48–49)” and follow it with “Giving a Turtle Magnetic Attraction”. For developers working with devices or graphics, the two posts raise a practical question. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Metal by Example",
+      "url": "https://metalbyexample.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Mesh Shaders and Meshlet Culling in Metal 3” and other articles on hardware and graphics.",
+      "summary": "For developers working with devices or graphics, “Rendering HDR Video with AVFoundation and Metal” offers a second perspective on the ideas in “Mesh Shaders and Meshlet Culling in Metal 3”. Read the two together with this question in mind. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Nathan Rooy",
+      "url": "https://nry.me/?utm_medium=rss",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Nathan Rooy for practical perspectives on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can start with “Pen plotting with a 3D printer” and compare the approach with “Circumnavigating Manhattan with a 3D printed kayak”. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Pimp my retro handheld",
+      "url": "https://www.pimyretro.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Pimp my retro handheld for practical perspectives on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can use “Ultimate Amiga 1200: PiStorm, CD32 Mode and Full Hardware Expansion” and “Pimped Amiga 500” to compare the author’s decisions in two different settings. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Rune Skovbo Johansen",
+      "url": "https://blog.runevision.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore hardware and graphics through “I made a hair shader” and related posts.",
+      "summary": "Developers working with devices or graphics can use “I made a hair shader” and “Procedural game progression dependency graphs” to compare the author’s decisions in two different settings. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Shot97 Retro",
+      "url": "https://shot97retro.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Flight Simulator II - In-depth Amiga Written Review With Pics” and other articles on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can use “Flight Simulator II - In-depth Amiga Written Review With Pics” and “Jumpman - In-depth Written Commodore 64 Review With Pics” to compare the author’s decisions in two different settings. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "There Oughta Be",
+      "url": "https://there.oughta.be/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “There oughta be a hood full of pixels” and other articles on hardware and graphics.",
+      "summary": "Start with “There oughta be a hood full of pixels” and follow it with “There oughta be a wooden Game Boy.”. For developers working with devices or graphics, the two posts raise a practical question. Which physical or rendering limits matter most to the design?",
+      "price": "free"
+    },
+    {
+      "name": "Uptime Lab",
+      "url": "https://uplab.pro/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “PoE+ HAT from Raspberry Pi 4 on Raspberry Pi 5” and other articles on hardware and graphics.",
+      "summary": "Developers working with devices or graphics can start with “PoE+ HAT from Raspberry Pi 4 on Raspberry Pi 5” and compare the approach with “Firmware update Raspberry Pi CM5 (Compute Module 5)”. Which physical or rendering limits matter most to the design?",
       "price": "free"
     }
   ]

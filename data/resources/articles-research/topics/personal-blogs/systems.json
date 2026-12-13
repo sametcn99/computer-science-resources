@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read technical articles on systems performance, profiling and observability.",
       "summary": "The archive explains how to investigate Linux and application performance using measurement techniques and diagnostic tools. Readers can learn to formulate hypotheses, read profiler output and interpret diagrams that summarize where time is spent.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Draw a request timeline with running and blocked intervals. Which intervals could be missing from a CPU profile?"
     },
     {
       "name": "Julia Evans' Blog",
@@ -19,7 +20,8 @@
       "addedAt": "2026-12-10T00:09:41Z",
       "description": "Read illustrated explanations of Linux, networks, Git and software debugging.",
       "summary": "The written archive covers practical questions about development tools and operating systems. Many articles reconstruct a confusing observation and show how a small experiment or diagram can make the behavior understandable.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Take one dig example and annotate the question, answer and timing fields. Write down which result might change on a second lookup."
     },
     {
       "name": "Dan Luu's Writing",
@@ -27,7 +29,8 @@
       "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse essays on software performance, hardware, reliability and engineering practice.",
       "summary": "The archive contains long-form analyses that draw on measurements and published sources to examine common engineering claims. It is useful for readers who want to compare what a system actually does with how it is usually described.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Choose two equivalent programs. List the tokenizer, libraries and task requirements you would hold constant in a comparison."
     },
     {
       "name": "Fabien Sanglard's Website",
@@ -1915,6 +1918,654 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "description": "Explore web development and programming through “My package management cheatsheet” and other articles.",
       "summary": "Read “My package management cheatsheet” alongside “Fast Interception of a Path of Geodesic Segments on the Earth Spheroid”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
+      "price": "free"
+    },
+    {
+      "name": "Bryan Cantrill – The Observation Deck",
+      "url": "https://bcantrill.dtrace.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study systems engineering decisions through first-person accounts of industry history.",
+      "summary": "Bryan Cantrill revisits Sun Microsystems in “What Sun got wrong.” Systems engineers can follow his retrospective and distinguish decisions about technology from decisions about the organization building it.",
+      "price": "free"
+    },
+    {
+      "name": "Hal's (Im)Perfect Vision",
+      "url": "https://hal2020.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The Death of Windows Subsystem for Android (WSA)” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can use “The Death of Windows Subsystem for Android (WSA)” and “Windows XP’s Twentieth Anniversary” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Ritesh Oedayrajsingh Varma",
+      "url": "https://rovarma.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “A tale about fixing eBPF spinlock issues in the Linux kernel” and related posts.",
+      "summary": "Systems programmers can start with “A tale about fixing eBPF spinlock issues in the Linux kernel” and compare the approach with “From profiling to kernel patch: the journey to an eBPF performance fix”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "ptrchm",
+      "url": "https://ptrchm.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Switching to Linux After 19 Years on macOS” and other articles on operating systems and performance.",
+      "summary": "In this archive, systems programmers can explore “Switching to Linux After 19 Years on macOS” alongside “Docker on macOS Without Performance Problems”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Down",
+      "url": "https://chrisdown.name",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Chris Down for practical perspectives on operating systems and performance.",
+      "summary": "Start with “psi-notify: Alerting before CPU/memory/IO becomes oversaturated” and follow it with “Creating controllable D state (uninterruptible sleep) processes”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Adepts of 0xCC",
+      "url": "https://adepts.of0x.cc/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Adepts of 0xCC.",
+      "summary": "In this archive, systems programmers can explore “A story of wifi secrets, UART lockdowns and a damaged flash memory chip” alongside “VBA: overwriting R/W/X memory in a reliable way”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Adrian's Security Research",
+      "url": "https://s4dbrd.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Adrian's Security Research for practical perspectives on operating systems and performance.",
+      "summary": "Start with “Windows Runtime Attestation Reports: How the Secure Kernel Vouches for Your Drivers” and follow it with “Reversing BEDaisy.sys: Static Analysis of BattlEye's Kernel Anti-Cheat Driver”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Alan Pope",
+      "url": "https://blog.popey.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Alan Pope for practical perspectives on operating systems and performance.",
+      "summary": "In this archive, systems programmers can explore “Running RISC-V in a VM to test my snaps” alongside “The Threads Algorithm Loves Rage Bait”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Bits, Math and Performance(?)",
+      "url": "https://bitmath.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Bits, Math and Performance(?) for practical perspectives on operating systems and performance.",
+      "summary": "In this archive, systems programmers can explore “From Boolean logic to bitmath and SIMD: transitive closure of tiny graphs” alongside “Integer promotion does not help performance”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Caius Theory",
+      "url": "https://caiustheory.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Caius Theory for practical perspectives on operating systems and performance.",
+      "summary": "For systems programmers, “iLO 4 Firmware Upgrade” offers a second perspective on the ideas in “Opening Streetka Boot without Key”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Erik Schamper",
+      "url": "https://schamper.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Dissecting Apple's Sparse Image Format (ASIF)” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can use “Dissecting Apple's Sparse Image Format (ASIF)” and “Memory Scanning for the Masses” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Johnny's Software Lab",
+      "url": "https://johnnysswlab.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Performance Debugging with llvm-mca: Simulating the CPU!” and other articles on operating systems and performance.",
+      "summary": "Start with “Performance Debugging with llvm-mca: Simulating the CPU!” and follow it with “9 Things Every Fresh Graduate Should Know About Software Performance”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Mr. Macintosh",
+      "url": "https://mrmacintosh.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “macOS Golden Gate 27.2 Update! Everything you need to know.” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can use “macOS Golden Gate 27.2 Update! Everything you need to know.” and “macOS Golden Gate 27.0.1 Update! Everything you need to know.” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Nick Price",
+      "url": "https://spun.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Changing Block Size to 512 bytes on SAS and SCSI disks under Ubuntu Linux” and other articles on operating systems and performance.",
+      "summary": "Start with “Changing Block Size to 512 bytes on SAS and SCSI disks under Ubuntu Linux” and follow it with “Running Claude Code on FreeBSD via the Linuxulator”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Raphaël Hertzog",
+      "url": "https://raphaelhertzog.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “How to choose your SSH agent with Wayland and systemd” and related posts.",
+      "summary": "Start with “How to choose your SSH agent with Wayland and systemd” and follow it with “Debian’s General Resolution on AI and LLM”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "semicomplete",
+      "url": "https://www.semicomplete.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from semicomplete.",
+      "summary": "Systems programmers can use “Debian 13 boot loop on qemu” and “newpsm framework - A new mouse driver framework for FreeBSD 7.x” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Tinyhack.com",
+      "url": "https://tinyhack.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Using U-Boot to extract Boot Image from Pritom P7” and related posts.",
+      "summary": "Start with “Using U-Boot to extract Boot Image from Pritom P7” and follow it with “Reverse Engineering RG35XX Stock Firmware”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "vulns.xyz",
+      "url": "https://vulns.xyz",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Writing a Linux executable from scratch with x86_64-unknown-none and Rust” and other articles on operating systems and performance.",
+      "summary": "Start with “Writing a Linux executable from scratch with x86_64-unknown-none and Rust” and follow it with “Reproducible Builds: Debian and the case of the missing version string”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "The Eclectic Light Company",
+      "url": "https://eclecticlight.co/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from The Eclectic Light Company.",
+      "summary": "Start with “Last Week on My Mac: The metadata war is lost” and follow it with “How to get XProtect Remediator to scan your Mac”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Anish Athalye",
+      "url": "https://anishathalye.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Anish Athalye for practical perspectives on operating systems and performance.",
+      "summary": "In this archive, systems programmers can explore “Running an Optimal Trace” alongside “Organizing Data Through the Lens of Deduplication”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Solène Rapenne",
+      "url": "https://dataswamp.org/~solene/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Get more memory with zram or zswap” and other articles on operating systems and performance.",
+      "summary": "Start with “Get more memory with zram or zswap” and follow it with “Managing Ubuntu desktops \"as code”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Hopefully Useful",
+      "url": "https://blog.hopefullyuseful.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “macOS Needs Its Grid Back” and related posts.",
+      "summary": "Systems programmers can start with “macOS Needs Its Grid Back” and compare the approach with “I Couldnt Wait for the New Mac Pro”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Silent",
+      "url": "https://silentsblog.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Silent.",
+      "summary": "In this archive, systems programmers can explore “How a 20 year old bug in GTA San Andreas surfaced in Windows 11 24H2” alongside “Discovering BLACKWOOD: Ambitious game on a smaller scale”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "catskull.net",
+      "url": "https://catskull.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Using a GameCube controller on macOS (with rumble!)” and related posts.",
+      "summary": "Systems programmers can use “Using a GameCube controller on macOS (with rumble!)” and “Quantum Fiber with OpenWrt on a GMKtec NucBoxG9” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "The HFT Guy",
+      "url": "https://thehftguy.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse The HFT Guy for practical perspectives on operating systems and performance.",
+      "summary": "Systems programmers can start with “Buggy animation in Atlassian BitBucket is wasting half a CPU core at all times” and compare the approach with “The Linux kernel scheduler has been accidentally hardcoded to a maximum of 8 cores for the past 15 years and nobody noticed”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Taylor's Notes",
+      "url": "https://eth0fox.net/notes/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Apple, apparently, lets you write macOS ObjC code in JavaScript.” and other articles on operating systems and performance.",
+      "summary": "For systems programmers, “How to fix \"Copying x has paused\"/greyed out folders on macOS Finder.” offers a second perspective on the ideas in “Apple, apparently, lets you write macOS ObjC code in JavaScript.”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "F/OSS Comics",
+      "url": "https://fosscomics.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “13. BSD Unix, Part 3 - The Beginning of BSD Unix” and other articles on operating systems and performance.",
+      "summary": "For systems programmers, “11. BSD Unix, Part 1 - Unix Code Goes to UC Berkeley” offers a second perspective on the ideas in “13. BSD Unix, Part 3 - The Beginning of BSD Unix”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Talospace",
+      "url": "https://www.talospace.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “CHRP support gone from Linux kernel” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can use “CHRP support gone from Linux kernel” and “FreeBSD considering end of ppc64 support” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Aditya Ravi Shankar",
+      "url": "https://www.adityaravishankar.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Guided Keys: A Gentle Piano Game for Listening, Memory, and Musical Discovery” and related posts.",
+      "summary": "Start with “Guided Keys: A Gentle Piano Game for Listening, Memory, and Musical Discovery” and follow it with “Color of Sound: A Small Meditation on Hearing, Memory and Light”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Adventures in PC Emulation",
+      "url": "https://martypc.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Adventures in PC Emulation for practical perspectives on operating systems and performance.",
+      "summary": "For systems programmers, “Emulator Debugging: Halt During Boot” offers a second perspective on the ideas in “PC Floppy Copy Protection: Formaster Copy-Lock”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Alexander Gromnitsky",
+      "url": "https://sigwait.org/~alex/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Making Debian or Fedora persistent live images” and other articles on operating systems and performance.",
+      "summary": "For systems programmers, “Emacs on Windows” offers a second perspective on the ideas in “Making Debian or Fedora persistent live images”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Andrii",
+      "url": "https://blog.andr2i.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Notes on how I was creating lvm cache volume” and related posts.",
+      "summary": "Systems programmers can use “Notes on how I was creating lvm cache volume” and “Notes from Optimizing CPU-Bound Go Hot Paths” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Aurélien Jarno",
+      "url": "https://blog.aurel32.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “UEFI Unified Kernel Image for Debian Installer on riscv64” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can start with “UEFI Unified Kernel Image for Debian Installer on riscv64” and compare the approach with “Debian is switching (back) to GLIBC”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "BattlePenguin",
+      "url": "https://battlepenguin.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Installing Gentoo on a 2019 T2 Mac Pro with ZFS” and related posts.",
+      "summary": "For systems programmers, “When was the last time RAM was this expensive?” offers a second perspective on the ideas in “Installing Gentoo on a 2019 T2 Mac Pro with ZFS”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "bayindirh",
+      "url": "https://blog.bayindirh.io",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “I decided to trust cloud storage” and other articles on operating systems and performance.",
+      "summary": "In this archive, systems programmers can explore “I decided to trust cloud storage” alongside “Brain & Background Processes”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "blog.vrplumber.com",
+      "url": "https://blog.vrplumber.com/b/categories/snaking/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Interesting Memory Leak with Python 3.12 for PyOpenGL-accelerate” and other articles on operating systems and performance.",
+      "summary": "For systems programmers, “Ubuntu 22.04 Python 3.12 pip is broken” offers a second perspective on the ideas in “Interesting Memory Leak with Python 3.12 for PyOpenGL-accelerate”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Break Into Program",
+      "url": "https://www.breakintoprogram.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Sega Megadrive Music Driver: Bytecode Processing” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can start with “Sega Megadrive Music Driver: Bytecode Processing” and compare the approach with “Sega Megadrive Music Driver: The Z80 Co-Processor”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Brian Moses",
+      "url": "https://blog.briancmoses.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Texas Linux Fest: After the Fact” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can use “Texas Linux Fest: After the Fact” and “DIY NAS: 2025 Texas Linux Fest Edition” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Cadence's Weblog",
+      "url": "https://cadence.moe/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Cadence's Weblog for practical perspectives on operating systems and performance.",
+      "summary": "Systems programmers can use “Linux kernel 6.9 didn't boot until I turned on SVM” and “Run Ren'py games on Switch Linux (ARM)” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "crescentrose",
+      "url": "https://crescentro.se/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Writing a basic Linux device driver when you know nothing about Linux drivers or USB” and related posts.",
+      "summary": "Systems programmers can use “Writing a basic Linux device driver when you know nothing about Linux drivers or USB” and “The least painful way to set up a Windows VM on NixOS” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Csaba Fitzl",
+      "url": "https://theevilbit.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How a single PostScript file leaks your Mac's memory” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can start with “How a single PostScript file leaks your Mac's memory” and compare the approach with “macOS LPE via the .localized directory”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel P. Gross",
+      "url": "https://dgross.ca/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Linux-based Time Machine backup server using Netatalk and ZFS” and related posts.",
+      "summary": "For systems programmers, “Making a Linux home server sleep on idle and wake on demand — the simple way” offers a second perspective on the ideas in “Linux-based Time Machine backup server using Netatalk and ZFS”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "datalars",
+      "url": "https://datalars.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Fixing macOS' defective sleep mode with a Hammer (...Spoon)” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can start with “Fixing macOS' defective sleep mode with a Hammer (...Spoon)” and compare the approach with “Using a Mac Mini as a bedroom PC for Kodi, Moonlight and YouTube”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Eloy's website",
+      "url": "https://eloydegen.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Using QEMU on x86_64 macOS” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can start with “Using QEMU on x86_64 macOS” and compare the approach with “The Apple TV and Crystal HD with Linux”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Fox Ellison-Taylor",
+      "url": "https://foxmoss.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Bedrock Linux Is Cool but You Probably Shouldn’t Use It” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can use “Bedrock Linux Is Cool but You Probably Shouldn’t Use It” and “Replacing My Linux Desktop With Google Chrome” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Geek Blight",
+      "url": "https://rg3.name",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Geek Blight.",
+      "summary": "Start with “Grub no longer detected my Windows installation” and follow it with “Delay loading amdgpu to get to the LUKS prompt faster”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Here be dragons",
+      "url": "https://err.no/personal/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Here be dragons for practical perspectives on operating systems and performance.",
+      "summary": "In this archive, systems programmers can explore “FOSDEM talk: systemd in Debian” alongside “Resigning as a Debian systemd maintainer”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "HisVirusness",
+      "url": "https://hisvirusness.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from HisVirusness.",
+      "summary": "Systems programmers can start with “Linux Now Has 10% Marketshare!?!” and compare the approach with “The Third Way of Using Linux”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Ivan Molodetskikh’s Webpage",
+      "url": "https://bxt.rs/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Using Fedora Silverblue for Compositor Development” and other articles on operating systems and performance.",
+      "summary": "Start with “Using Fedora Silverblue for Compositor Development” and follow it with “Just How Much Faster Are the GNOME 46 Terminals?”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Jan Bambas",
+      "url": "https://www.janbambas.cz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Jan Bambas.",
+      "summary": "Systems programmers can start with “Intel Rapid Storage Technology disappears on Windows 10 and more” and compare the approach with “Automatically attaching child and test-spawned Firefox processes in Visual Studio IDE”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Joshua Liu",
+      "url": "https://pilledtexts.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Script for Instantly Adding Images to a Hugo Webpage (macOS)” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can use “Script for Instantly Adding Images to a Hugo Webpage (macOS)” and “Script to Automate Deploying Open WebUI on macOS” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "JT Olio",
+      "url": "https://www.jtolio.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Python 3, Pygame, and Debian Bookworm on the Miyoo A30” and other articles on operating systems and performance.",
+      "summary": "Start with “Python 3, Pygame, and Debian Bookworm on the Miyoo A30” and follow it with “A \"Pure Go\" Linux environment, ported by Claude, inspired by Fabrice Bellard”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Kostya's Boring Codec World",
+      "url": "https://codecs.multimedia.cx/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Kostya's Boring Codec World for practical perspectives on operating systems and performance.",
+      "summary": "Systems programmers can start with “A bit about really ancient format” and compare the approach with “An unexpected distraction”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Louis-Philippe Véronneau",
+      "url": "https://veronneau.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Louis-Philippe Véronneau.",
+      "summary": "Systems programmers can use “Reducing the size of initramfs kernel images” and “Montreal's Debian & Stuff - February 2024” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Maestro",
+      "url": "https://blog.lenot.re/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Page Cache: avoiding unnecessary disk I/O” and other articles on operating systems and performance.",
+      "summary": "For systems programmers, “Optimisation: CPU profiling” offers a second perspective on the ideas in “Page Cache: avoiding unnecessary disk I/O”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Matthew McPherrin",
+      "url": "https://mcpherrin.ca/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Building mkosi images on macOS” and related posts.",
+      "summary": "For systems programmers, “CT: Managing uptime as a CA” offers a second perspective on the ideas in “Building mkosi images on macOS”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "mejo roaming",
+      "url": "https://blog.freesources.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “debian lts report 2019.10” and related posts.",
+      "summary": "Systems programmers can start with “debian lts report 2019.10” and compare the approach with “debian lts report 2019.09”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "MJ Pooladkhay",
+      "url": "https://pooladkhay.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from MJ Pooladkhay.",
+      "summary": "In this archive, systems programmers can explore “my first patch to the linux kernel” alongside “it’s all about memory”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Modestas Valauskas",
+      "url": "https://modulovalue.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Modestas Valauskas for practical perspectives on operating systems and performance.",
+      "summary": "Start with “Benchmarking my parser generator against LLVM: I have a new target” and follow it with “I failed to run Dart on the web (but FYI you can run Linux on the web)”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Noodles' Emptiness",
+      "url": "https://www.earth.li/~noodles/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “What do I want in a Linux distribution?” and other articles on operating systems and performance.",
+      "summary": "Start with “What do I want in a Linux distribution?” and follow it with “My CPU died”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Paperstack",
+      "url": "https://paperstack.com/post/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Paperstack.",
+      "summary": "Systems programmers can use “PXE Booting Debian with an NFS Root Filesystem” and “Getting a clean boot” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Peter Cai",
+      "url": "https://typeblog.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Arch Linux ARM on ClockworkPi uConsole w/ RPi CM5 and SwayWM” and other articles on operating systems and performance.",
+      "summary": "Systems programmers can use “Arch Linux ARM on ClockworkPi uConsole w/ RPi CM5 and SwayWM” and “pass-gocrypt: Yet Another Metadata Encryption Extension for Pass” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "pwning.systems",
+      "url": "https://pwning.systems/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse pwning.systems for practical perspectives on operating systems and performance.",
+      "summary": "For systems programmers, “Setting Up a Kernel Debugging Environment” offers a second perspective on the ideas in “A tale of a simple Apple kernel bug”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "segments: Yifei Zhan",
+      "url": "https://segments.zhan.science/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse segments: Yifei Zhan for practical perspectives on operating systems and performance.",
+      "summary": "Systems programmers can use “OpenBSD on PinePhone Pro: First Impression” and “Monitor Upstream Updates for OpenBSD Packages” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Sleeping Robots",
+      "url": "https://sleepingrobots.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Sleeping Robots for practical perspectives on operating systems and performance.",
+      "summary": "Systems programmers can start with “Optimizing Echo-TTS: CPU Beats GPU” and compare the approach with “Benchmarking Echo-TTS on Strix Halo”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "SMYCK",
+      "url": "https://smyck.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from SMYCK.",
+      "summary": "Start with “How to burn 100 GB M-Disc Blu-rays on macOS” and follow it with “How to Add Caching to Your Website”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "sunweaver",
+      "url": "https://sunweavers.net/blog/blog/1",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse sunweaver for practical perspectives on operating systems and performance.",
+      "summary": "Start with “Debian Edu 13 - Call for Testing” and follow it with “Commenting on the recent Ubuntu Touch review done by @SwitchandClickOfficial on Youtube”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "supakeen's homepage weblog",
+      "url": "https://supakeen.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Introducing TeamSBC Linux” and related posts.",
+      "summary": "Systems programmers can use “Introducing TeamSBC Linux” and “Cohesive Linux” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "taricorp.net",
+      "url": "https://www.taricorp.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “A few CPU hardware bugs” and related posts.",
+      "summary": "Start with “A few CPU hardware bugs” and follow it with “Cross-compiling CMake projects for Windows”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "TenFourFox Development",
+      "url": "https://tenfourfox.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse TenFourFox Development for practical perspectives on operating systems and performance.",
+      "summary": "Systems programmers can start with “Mac history echoes in current Mac operating systems” and compare the approach with “CHRP removal shouldn't affect Linux Power Macs”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "The Cool",
+      "url": "https://lilysthings.org/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Daily Driving FreeBSD” and related posts.",
+      "summary": "Systems programmers can start with “Daily Driving FreeBSD” and compare the approach with “Tiling Window Management on macOS”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "The Mech",
+      "url": "https://themech.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse The Mech for practical perspectives on operating systems and performance.",
+      "summary": "Start with “Struggling with MySQL performance problems under Linux” and follow it with “Eclipse eating the CPU”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas",
+      "url": "https://thomasw.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Dissecting killbutmakeitlooklikeanaccident.sh and porting it to ARM64” and related posts.",
+      "summary": "For systems programmers, “KFENCE - Detecting memory bugs in production kernels” offers a second perspective on the ideas in “Dissecting killbutmakeitlooklikeanaccident.sh and porting it to ARM64”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Tim Mastny",
+      "url": "https://timmastny.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Tim Mastny for practical perspectives on operating systems and performance.",
+      "summary": "Start with “Tuning B+ Trees for Memory Performance” and follow it with “Debugging MIT 6.824: Distributed Systems”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "TimDbg",
+      "url": "https://www.timdbg.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from TimDbg.",
+      "summary": "For systems programmers, “Weird things I learned while writing an x86 emulator” offers a second perspective on the ideas in “The faker's guide to reading (x86) assembly language”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Unixism",
+      "url": "https://unixism.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Windows NT vs. Unix: A design comparison” and related posts.",
+      "summary": "Systems programmers can use “Windows NT vs. Unix: A design comparison” and “Real-time Linux is officially part of the kernel after decades of debate” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Venam",
+      "url": "https://venam.net/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Venam.",
+      "summary": "Systems programmers can start with “A Compendium of Access Control on Unix-Like OSes” and compare the approach with “The Input Stack on Linux An End-To-End Architecture Overview”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Volker Krause",
+      "url": "https://www.volkerkrause.eu/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Volker Krause.",
+      "summary": "Systems programmers can use “KDE Akademy 2026” and “XDG Desktop Portal Location API for KDE applications” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Will Warren",
+      "url": "https://willwarren.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Building My Own CPU - Part 3: Just Like the Simulations (It Was Not Just Like The Simulations)” and related posts.",
+      "summary": "Systems programmers can start with “Building My Own CPU - Part 3: Just Like the Simulations (It Was Not Just Like The Simulations)” and compare the approach with “Install and Use Multiple JDKs with jenv and Homebrew on macOS”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Willy Tarreau",
+      "url": "https://wtarreau.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study operating systems and performance with examples from Willy Tarreau.",
+      "summary": "In this archive, systems programmers can explore “Performance comparison of EB trees and CEB trees” alongside “Real-world performance comparison of ebtree/cebtree/rbtree”. What would you measure to distinguish a software bottleneck from a hardware limit?",
+      "price": "free"
+    },
+    {
+      "name": "Zack Bartel",
+      "url": "https://zackbartel.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore operating systems and performance through “Tether: Linux + iPhone” and related posts.",
+      "summary": "For systems programmers, “fenriz: A fast, stable tiling Wayland compositor” offers a second perspective on the ideas in “Tether: Linux + iPhone”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
     }
   ]

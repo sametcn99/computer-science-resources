@@ -9,12 +9,21 @@
     ]
   },
   "/resources/interactive/sql-practice/free": {
-    "title": "Free SQL Practice Sites for SELECT, JOINs and Window Functions",
-    "description": "Start with guided SQL lessons, practise joins on sample tables, then try window functions with free exercises from SQLBolt, SQLZoo and PostgreSQL Exercises.",
+    "title": "Which Free SQL Exercise Should I Try First?",
+    "description": "Start with the public SQLBolt lesson on movies. Move to SQLZoo for joins and PostgreSQL Exercises for booking totals. Check each result against the sample rows.",
     "steps": [
-      ["https://sqlbolt.com/", "Write a SELECT query and explain why each row matches."],
-      ["https://sqlzoo.net/", "Predict the row count before joining two tables."],
-      ["https://pgexercises.com/", "Keep each booking visible while computing totals."]
+      [
+        "https://sqlbolt.com/",
+        "Open Lesson 1 without signing in. Select just the title column and check each returned movie."
+      ],
+      [
+        "https://sqlzoo.net/",
+        "Join games to cities. Predict how many rows London contributes before running the query."
+      ],
+      [
+        "https://pgexercises.com/",
+        "Total the slots per facility. Use a window sum to keep every booking visible and compare totals."
+      ]
     ]
   },
   "/resources/interview/system-design": {
@@ -41,6 +50,132 @@
       [
         "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
         "Use a running cluster to deploy and scale an app."
+      ]
+    ]
+  },
+  "/resources/articles-research/personal-blogs": {
+    "title": "Personal Programming Blogs by Topic",
+    "description": "Choose a subject below. For a slow service, compare the evidence a performance engineer collects with the examples a tool author writes. For a visual problem, change one component at a time.",
+    "steps": [
+      [
+        "https://www.brendangregg.com/blog/",
+        "Start with Off-CPU Analysis. Separate waiting time from CPU time."
+      ],
+      ["https://jvns.ca/", "Read the manual examples and write a small, reproducible observation."],
+      ["https://ishadeed.com/articles/", "Resize a container and sketch two layouts for one card."]
+    ]
+  },
+  "/resources/articles-research/personal-blogs/systems": {
+    "title": "Where to Start with Linux Performance Blogs",
+    "description": "Is the program computing, waiting or simply measuring the wrong thing? Pick the question that matches your debugging task.",
+    "steps": [
+      [
+        "https://www.brendangregg.com/blog/",
+        "Profiling a service? Draw a timeline of runnable, running and blocked work."
+      ],
+      [
+        "https://jvns.ca/",
+        "Debugging name resolution? Turn one dig example into a small test with expected output."
+      ],
+      [
+        "https://danluu.com/",
+        "Designing a benchmark? Compare two languages using the same task and list the variables that changed."
+      ]
+    ]
+  },
+  "/resources/articles-research/personal-blogs/tools": {
+    "title": "Developer Tools for a Team Workflow",
+    "description": "Turn a local project into a repeatable release. Keep the author identity, feedback during a build and release decision separate.",
+    "steps": [
+      ["https://blog.brujordet.no", "Compare the author selected in two scratch Git repositories."],
+      ["https://mitchellh.com/writing", "Sketch how a terminal might show a long-running build."],
+      [
+        "https://vijethph.github.io/ruminations/",
+        "Decide what happens to a version tag when a test fails."
+      ]
+    ]
+  },
+  "/resources/articles-research/personal-blogs/infrastructure": {
+    "title": "From DNS Resolution to Service Reliability",
+    "description": "Trace an application request from its first lookup through a traffic spike to a machine failure. Record one observation at each boundary.",
+    "steps": [
+      ["https://jpetazzo.github.io/", "Draw a DNS lookup on Linux and in a Kubernetes pod."],
+      ["https://ryansouthgate.com", "Estimate how many requests could be served from cache."],
+      [
+        "https://www.micahlerner.com/",
+        "Explain how one machine failure affects the rest of a training job."
+      ]
+    ]
+  },
+  "/resources/articles-research/personal-blogs/mobile": {
+    "title": "Swift App Design and Performance",
+    "description": "Use a single screen to explore state, concurrency and module boundaries. Start with a diagram before changing Swift code.",
+    "steps": [
+      ["https://shadowfacts.net", "Trace a child view reporting its width to a parent."],
+      [
+        "https://ivanmagda.dev",
+        "Compare two ways to protect a shared counter and record device and workload."
+      ],
+      [
+        "https://swiftandmemes.com/",
+        "Extract a screen behind a small interface. Identify its dependencies."
+      ]
+    ]
+  },
+  "/resources/articles-research/personal-blogs/databases": {
+    "title": "How to Check a Data System",
+    "description": "Explore three ways a database result can be misleading. Check a measurement, describe an invariant and inspect how records are matched.",
+    "steps": [
+      ["https://aphyr.com/posts", "Draw a timeline showing how repeated errors affect a total."],
+      [
+        "https://martin.kleppmann.com/archive.html",
+        "Write an invariant that two replicas must eventually satisfy."
+      ],
+      ["https://techgoeasy.com/", "Choose one Oracle query and record a baseline before tuning it."]
+    ]
+  },
+  "/resources/articles-research/personal-blogs/hardware": {
+    "title": "Simulations and Small Hardware Projects",
+    "description": "Work within a resource limit. Count steps on a map, estimate query traffic between peers or measure inference on a small device.",
+    "steps": [
+      ["https://www.redblobgames.com/", "Compare the cells visited by two pathfinding strategies."],
+      ["https://rickcarlino.com", "Count duplicate requests in a drawing of five peers."],
+      ["https://keepitwiel.github.io", "Record latency and memory for one fixed input."]
+    ]
+  },
+  "/resources/practice-projects/build-projects": {
+    "title": "Pick a Project You Can Finish",
+    "description": "Pick one deliverable before opening a long tutorial series. Start with a browser for layout, add a local runtime for an application or use a C compiler for an interpreter.",
+    "steps": [
+      [
+        "https://www.frontendmentor.io/",
+        "With HTML and CSS, reproduce one card. Test a narrow screen and a long heading."
+      ],
+      [
+        "https://realworld.io/",
+        "Choose one stack and implement an article list. Check the empty result and a second page."
+      ],
+      [
+        "https://buildyourownlisp.com/",
+        "Compile a calculator that reads expressions. Test one nested expression and one syntax error."
+      ]
+    ]
+  },
+  "/resources/network/network-labs": {
+    "title": "Networking Labs from Diagrams to Traces",
+    "description": "Build a small topology, predict a message sequence and compare it with a teaching trace. Record the first difference.",
+    "steps": [
+      [
+        "https://www.netacad.com/learning-collections/cisco-packet-tracer",
+        "Draw two simulated hosts and label their subnet."
+      ],
+      [
+        "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+        "Use the course trace to match a DNS question to its answer."
+      ],
+      [
+        "https://networkdirection.net/labsandquizzes/labs/",
+        "Choose a compatible simulator and compare two routes to the same destination."
       ]
     ]
   }

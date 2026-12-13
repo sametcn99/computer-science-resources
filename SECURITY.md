@@ -30,3 +30,7 @@ For a vulnerability on an external learning platform, contact that platform’s 
 ## Official Telegram channel
 
 Keep the [publisher token](docs/telegram.md) in the deployment secret store and grant only channel posting permission. Compose passes the token only to the Telegram service. Its private volume holds public article data, channel IDs and delivery state. Restrict write access to that service. Rotate a leaked token through BotFather and redeploy the publisher.
+
+## Copyright contact
+
+Use the [private copyright channel](https://csbuddy.dev/copyright) for publisher requests. Reserve security advisories for vulnerabilities and sensitive safety reports.

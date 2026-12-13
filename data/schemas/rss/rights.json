@@ -1,0 +1,52 @@
+{
+  "title": "CSBuddy RSS rights",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "../schemas/rss/rights.json"
+    },
+    "defaultMode": {
+      "type": "string",
+      "enum": ["links-only", "web-only", "excerpts"]
+    },
+    "publishers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hosts": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["excluded", "links-only", "web-only", "excerpts"]
+          },
+          "maxExcerptLength": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "policyUrl": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "^https:\\/\\/[^\\s@#/?]+(?:[/?][^\\s#]*)?$",
+            "format": "uri"
+          }
+        },
+        "required": ["hosts", "mode"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["$schema", "defaultMode", "publishers"],
+  "additionalProperties": false
+}

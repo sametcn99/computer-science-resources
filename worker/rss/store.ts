@@ -1,3 +1,5 @@
+import { publicationPolicy } from './rights'
+import { redistribute, type Removal, activePolicy } from '../../shared/rss/rights'
 import { parserPolicy, rules } from './rules'
 import { revisionTarget } from './quality'
 import { publicationFor } from './publishers'
@@ -26,22 +28,25 @@ function recentPosts(
   db: ReturnType<typeof openRuntime>,
   posts: FeedPosts,
   now: number,
-  feed: string
+  feed: string,
+  policy = activePolicy(db)
 ) {
   const existing = db.query<{ published: string }, [string]>(
     "SELECT json_extract(payload,'$.published') published FROM rss_events WHERE url=?"
   )
-  return posts.filter((post) => {
-    const previous = existing.get(post.url)
-    // A date from an article index supersedes the former site-wide update time.
-    if (
-      previous &&
-      (!rules.adapters.get(feed)?.datedIndex || previous.published < (post.published ?? ''))
-    )
-      post.published = previous.published
-    const date = Date.parse(post.published ?? '')
-    return date > now - retention
-  })
+  return posts
+    .filter((post) => {
+      const previous = existing.get(post.url)
+      // A date from an article index supersedes the former site-wide update time.
+      if (
+        previous &&
+        (!rules.adapters.get(feed)?.datedIndex || previous.published < (post.published ?? ''))
+      )
+        post.published = previous.published
+      const date = Date.parse(post.published ?? '')
+      return date > now - retention
+    })
+    .flatMap((post) => policy.apply(post, feed) ?? [])
 }
 type Feed = Validators & { url: string; failures: number; interval: number }
 type Source = { url: string; feed: string | null }
@@ -71,7 +76,8 @@ export function openStore(
   root: string,
   rows: CatalogSource[],
   now = Date.now(),
-  inventory?: Site[]
+  inventory?: Site[],
+  removal?: Removal
 ) {
   if (!rows.length) throw Error('Missing RSS catalog')
   const db = openRuntime(root)
@@ -83,6 +89,8 @@ export function openStore(
   })
   try {
     db.transaction(() => {
+      if (removal)
+        db.run('INSERT OR IGNORE INTO rss_removals VALUES(?,?)', [removal.kind, removal.target])
       if (inventory) store.announcements = resourceAnnouncements(db, inventory, now, retention)
       db.run(
         'INSERT OR IGNORE INTO rss_events(url,payload,discovered) SELECT url,payload,? FROM articles WHERE url NOT IN (SELECT url FROM rss_events)',
@@ -184,6 +192,16 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
   const upper = new Date(now).toISOString()
   const { expiresAt, manifest } = db
     .transaction(() => {
+      const policy = publicationPolicy(db)
+      if (policy.restricted)
+        for (const row of db.query<Source, []>('SELECT url,feed FROM sources').all()) {
+          if (
+            policy.excluded(new URL(row.url).hostname) ||
+            (row.feed && policy.excluded(new URL(row.feed).hostname))
+          )
+            db.run('DELETE FROM sources WHERE url=?', [row.url])
+        }
+      db.run('DELETE FROM feeds WHERE NOT EXISTS(SELECT 1 FROM sources WHERE feed=feeds.url)')
       const links = Object.fromEntries(
         db
           .query<Source, []>('SELECT url,feed FROM sources')
@@ -199,7 +217,7 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
         )
         .all()) {
         const cached: FeedPosts = JSON.parse(feed.posts)
-        const retained = recentPosts(db, cached, now, feed.url)
+        const retained = recentPosts(db, cached, now, feed.url, policy)
         const data = JSON.stringify(retained)
         if (data !== feed.posts) update.run(data, feed.url)
         for (const post of retained) oldest = Math.min(oldest, Date.parse(post.published!))
@@ -237,7 +255,12 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
         db.run('DELETE FROM publications WHERE slot=?', [slot])
       }
 
-      const posts = collectPosts(db.rows, links, Object.fromEntries(entries), announcements)
+      const posts = collectPosts(
+        db.rows,
+        links,
+        Object.fromEntries(entries),
+        announcements
+      ).flatMap((post) => policy.apply(post) ?? [])
       identify(db, posts, now)
       const previous = current(db)
       let manifest: Publication | undefined
@@ -287,7 +310,10 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
             slot,
             version,
             JSON.stringify(manifest),
-            Bun.gzipSync(full, { level: 6 }),
+            Bun.gzipSync(
+              posts.some((p) => p.webOnly) ? JSON.stringify(posts.map(redistribute)) : full,
+              { level: 6 }
+            ),
             JSON.stringify(facets)
           ])
         }
@@ -439,6 +465,12 @@ export async function poll(
         return
       }
       db.transaction(() => {
+        if (
+          found &&
+          (!db.query('SELECT 1 FROM sources WHERE url=?').get(source.url) ||
+            activePolicy(db).excluded(new URL(found.link).hostname))
+        )
+          return
         if (found) {
           const { link } = found
           if ('posts' in found) {

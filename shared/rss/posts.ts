@@ -8,6 +8,8 @@ export function matchesTopic(topics: string[], source: Source) {
   return !topics.length || topics.includes(source.topic) || topics.includes(topicLabel(source))
 }
 export type Post = {
+  author?: string
+  webOnly?: boolean
   publisherUrl?: string
   discussion?: { id: number; url: string; label: string; points?: number; comments?: number }
   tag?: string

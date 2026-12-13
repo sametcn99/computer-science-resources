@@ -200,6 +200,7 @@ export function queryCatalog(
     total,
     page: window?.page ?? page,
     slots: window?.slots,
+    pageCount: window?.pageCount,
     stacks: window?.stacks,
     suggestion
   }

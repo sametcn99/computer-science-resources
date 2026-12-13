@@ -1,6 +1,6 @@
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
-import { pages, legacyPages, all, summaries, searchTitles } from '../shared/catalog'
+import { sections, pages, legacyPages, all, summaries, searchTitles } from '../shared/catalog'
 import { pageSize, pagePath } from '../shared/resources'
 import moves from '../data/resource-moves.json'
 import { revisions } from '../shared/page-revisions'
@@ -36,6 +36,7 @@ for (const path of ['/', '/resources', '/resource/leetcode.com']) {
       expect(response.headers.get('x-robots-tag')).toBe('noindex')
     } else {
       expect(response.headers.get('x-robots-tag')).toBeNull()
+      expect(response.headers.get('cdn-cache-control'), path).toContain('no-store')
       expect(
         new URL((await response.text()).match(/rel="canonical" href="([^"]+)"/)![1]).href
       ).toBe(origin + path)
@@ -53,6 +54,30 @@ expect(filtered.status).toBe(308)
 const archive = new URL(filtered.headers.get('location')!, baseURL)
 expect(archive.pathname + archive.search).toBe('/resources?q=sql&page=2')
 expect((await get('/resources?q=sql&page=2')).status).toBe(200)
+for (const path of ['/llms.txt', '/llms-full.txt', '/openapi.json']) {
+  expect((await get(path)).headers.get('x-robots-tag'), path).toContain('noindex')
+}
+for (const [path, personal, listed] of [
+  ['/resources?q=sql', true, false],
+  ['/resources?saved=1', true, false],
+  ['/resources/interactive/sql-practice?q=joins', true, false],
+  ['/resources?sort=3', false, false],
+  ['/rss?view=most-read', false, false],
+  ['/resources?utm_source=check', false, true],
+  ['/resources?saved=0&q=%20', false, true],
+  ['/resources', false, true]
+] as const) {
+  const response = await get(path)
+  expect(response.status, path).toBe(200)
+  const html = await response.text()
+  expect(response.headers.get('x-robots-tag')?.includes('noindex') ?? false, path).toBe(personal)
+  expect(html.includes('rel="canonical"'), path).toBe(!personal)
+  const data = JSON.parse(
+    html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] ?? 'null'
+  )
+  expect(data?.['@type'], path).toBe('CollectionPage')
+  expect(!!data.mainEntity, path).toBe(listed)
+}
 const xml = await (await get('/sitemap.xml')).text()
 const hashes = revisions(all, pages, summaries, searchTitles)
 const expected = pageDates(hashes)
@@ -72,8 +97,13 @@ expect(guide).toContain(
   'name="csbuddy-revision" content="' + hashes.get('/resource/sqlbolt.com') + '"'
 )
 const coverage = await (await get('/about/coverage.json')).json()
-expect(coverage.length).toBeGreaterThan(0)
+const expectedTopics = sections.flatMap((section) =>
+  section.topics.flatMap((topic) => [topic, ...(topic.subtopics ?? [])])
+)
+expect(coverage.length).toBe(expectedTopics.length)
+const about = await (await get('/about')).text()
 for (const row of coverage) {
+  expect(about.split('href="' + row.path + '"').length).toBeGreaterThanOrEqual(3)
   expect(row.free + row.freemium + row.paid).toBe(pages.get(row.path)!.collection.rows.length)
 }
 const browser = await chromium.launch()
@@ -110,7 +140,7 @@ try {
     }))
     expect(data.cards, path).toEqual(expected)
     expect(await p.locator('.results > li').count(), path).toBe(
-      Math.min(pageSize, window.slots - (page - 1) * pageSize)
+      expected.length - Object.values(window.stacks).reduce((sum, n) => sum + n - 1, 0)
     )
     expect(data.schema.url).toBe(canonical)
     expect(
@@ -129,13 +159,14 @@ try {
         pagePath(collection.base, page + 1)
       )
   }
-  const last = Math.ceil(pages.get('/')!.window.slots / pageSize)
+  const last = pages.get('/')!.window.pageCount
   for (const path of [
     '/resources',
     '/resources/page/2',
     pagePath('/', Math.ceil(last / 2)),
     pagePath('/', last),
     '/resources/articles-research/research-archives',
+    '/resources/articles-research/research-archives/page/8',
     sql,
     sql + '/free',
     sql + '/page/2'
@@ -157,6 +188,39 @@ try {
   await verify(sql + '/page/3')
   await p.getByLabel('Previous page').click()
   await verify(sql + '/page/2')
+  await p.goto('/resources/articles-research/research-archives/page/8')
+  const group = p.locator('details:has([data-compact-member])').first()
+  const firstMember = await group.locator('h2 a').first().getAttribute('href')
+  expect(firstMember).toStartWith('/resource/')
+  await group.locator('summary').click()
+  await p.locator('.results details[open] .card:not([data-compact-member]) h2 a').first().waitFor()
+  expect(await p.locator('.results details[open] .card h2 a').first().getAttribute('href')).toBe(
+    firstMember
+  )
+  await p.goto('/resources?q=sql')
+  const search = p.locator('input[type=search]').first()
+  async function checkState(privateList: boolean) {
+    await p.waitForFunction((personal) => {
+      const data = JSON.parse(
+        document.querySelector('script[type="application/ld+json"]')!.textContent!
+      )
+      return (
+        document.querySelectorAll('meta[name=robots]').length === 1 &&
+        document
+          .querySelector<HTMLMetaElement>('meta[name=robots]')!
+          .content.includes('noindex') === personal &&
+        document.querySelectorAll('link[rel=canonical]').length === Number(!personal) &&
+        !!data.mainEntity !== personal
+      )
+    }, privateList)
+  }
+  await checkState(true)
+  await search.fill('')
+  await checkState(false)
+  await search.fill('python')
+  await checkState(true)
+  await p.goBack()
+  await checkState(false)
   console.log(
     'Verified canonical pagination, hydration, schema, redirects and content negotiation.'
   )

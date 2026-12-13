@@ -91,3 +91,35 @@ export function validateSummaries(
   }
   return summaries
 }
+
+// Triage signals for editors. Legitimate claims and teaching prompts need context.
+export function editorialWarnings(
+  entries: Iterable<{ url: string; summary: string; description: string }>
+) {
+  const endings = new Map<string, Set<string>>()
+  const claims = new Set<string>()
+  for (const { url, summary, description } of entries) {
+    const ending = summary
+      .trim()
+      .split(/(?<=[.!?])\s+/)
+      .at(-1)!
+      .toLowerCase()
+    if (ending.length >= 45) {
+      const pages = endings.get(ending) ?? new Set<string>()
+      pages.add(url)
+      endings.set(ending, pages)
+    }
+    if (
+      /\b(best|cheapest|fastest|largest|number one|latest|currently|today|version\s+\d+|v\d+\.\d+|\d[\d,]*\+?\s+(courses|exercises|problems|lessons|users|hours))\b|[$€£]\s*\d|\d+%/i.test(
+        description + ' ' + summary
+      )
+    )
+      claims.add(url)
+  }
+  return {
+    repeated: [...endings]
+      .filter(([, urls]) => urls.size >= 5)
+      .map(([sentence, urls]) => ({ sentence, urls: [...urls] })),
+    claims: [...claims]
+  }
+}

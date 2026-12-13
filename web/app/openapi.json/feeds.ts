@@ -243,7 +243,7 @@ export const dataPaths = {
         parameter(
           'mode',
           choice('ranking', 'stacked', 'keys', 'runs'),
-          'Omit for a flat page. stacked returns up to 24 visible positions, with slots for the total position count and stacks for collapsed groups. ranking returns the current ranking version, keys returns ID/URL pairs and runs gives the start index and length of each source group.'
+          'Omit for a flat page. stacked returns up to 24 positions and 96 resources per page. Use pageCount for navigation, slots for total group count and stacks for collapsed groups. ranking returns the current ranking version, keys returns ID/URL pairs and runs gives the start index and length of each source group.'
         ),
         parameter(
           'rank',

@@ -1,3 +1,4 @@
+import { policyNames } from './editorial/policies'
 import { documents } from './docs/catalog'
 import type { MetadataRoute } from 'next'
 import { pageDates } from '../../shared/runtime/page-dates'
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     item('/docs'),
     documents().map((doc) => item(doc.path)),
     { url: origin + '/about' },
+    policyNames.map((key) => ({ url: origin + '/' + key })),
     { url: origin + '/agents' },
     { url: origin + '/api-reference' },
     { url: origin + sponsorPath },

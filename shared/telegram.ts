@@ -31,7 +31,7 @@ export function telegramPost(name: string, posts: Post[], settings: TelegramSett
     append(post.title.trim() || post.url, 'text_link', post.url)
     if (post.source.name) {
       text += '\n'
-      append(post.source.name, 'italic')
+      append([post.source.name, post.author].filter(Boolean).join(' · '), 'italic')
     }
     if (post.opens) text += ' · ' + post.opens + (post.opens === 1 ? ' open' : ' opens')
     const summary = post.summary.trim()

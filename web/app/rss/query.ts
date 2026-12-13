@@ -1,3 +1,4 @@
+import { redistribute } from '../../../shared/rss/rights'
 import { ranked } from './ranked'
 import type { Database } from 'bun:sqlite'
 import { runtime } from '../../../shared/runtime/database'
@@ -22,11 +23,13 @@ export function publisherCount(version: string) {
   )
 }
 
-export function searchFeed(params: URLSearchParams, limit = pageSize) {
+export function searchFeed(params: URLSearchParams, limit = pageSize, reader = false) {
   const db = runtime()
-  return db ? db.transaction(() => search(params, limit, db))() : search(params, limit)
+  return db ? db.transaction(() => search(params, limit, db, reader))() : search(params, limit)
 }
-function search(params: URLSearchParams, limit: number, db?: Database) {
+function search(params: URLSearchParams, limit: number, db?: Database, reader = false) {
+  const decode = (payload: string) =>
+    reader ? JSON.parse(payload) : redistribute(JSON.parse(payload))
   const term = params.get('q')?.trim() ?? ''
   const sources = params.getAll('source').filter(Boolean)
   const topics = params.getAll('topic').filter(Boolean)
@@ -54,11 +57,27 @@ function search(params: URLSearchParams, limit: number, db?: Database) {
   const window = params.get('window')
   if (window !== null && !['7d', '24h'].includes(window)) return invalid()
   const publication = current(db)
-  if (mode === 'initial') return json(publication)
+  if (mode === 'initial')
+    return json(
+      reader ? publication : { ...publication, initial: publication.initial.map(redistribute) }
+    )
   const version = params.get('version') ?? publication.version
   if (version !== publication.version && version !== publication.previous) return invalid(409)
   if (db && window && (mode === 'page' || mode === 'keys'))
-    return ranked(db, window, version, mode, term, sources, topics, since, after, limit, stacked)
+    return ranked(
+      db,
+      window,
+      version,
+      mode,
+      term,
+      sources,
+      topics,
+      since,
+      after,
+      limit,
+      stacked,
+      reader
+    )
   if (!db || !publication.count) {
     if (mode === 'facets') return json({ version, sources: [], topics: [] })
     if (mode === 'sources') return json({ version, sources: [] })
@@ -109,7 +128,7 @@ function search(params: URLSearchParams, limit: number, db?: Database) {
         'SELECT a.payload FROM json_each(?) k JOIN positions i ON i.id=k.value JOIN articles a ON a.id=i.article WHERE i.slot=? ORDER BY k.key'
       )
       .all(JSON.stringify(ids), slot)
-    return json({ rows: rows.map((row) => JSON.parse(row.payload)) })
+    return json({ rows: rows.map((row) => decode(row.payload)) })
   }
   const column = sort === 'old' ? 'i.oldest' : 'i.id'
   // Drive selective searches from the FTS index, never scan the page order for a rare term.
@@ -195,7 +214,7 @@ function search(params: URLSearchParams, limit: number, db?: Database) {
   return json({
     version,
     total,
-    rows: batch.map((row) => JSON.parse(row.payload)),
+    rows: batch.map((row) => decode(row.payload)),
     next: more ? batch.at(-1)!.position : null
   })
 }

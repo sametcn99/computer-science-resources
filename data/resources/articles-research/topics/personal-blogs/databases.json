@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:22:00Z",
       "description": "Browse written articles about distributed systems, consistency and reliability.",
       "summary": "The archive contains accounts of testing how systems behave when nodes or networks fail, plus explanations of distributed computing concepts. The write-ups connect observed results with the guarantees a system claims.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Compare the sum of ten rounded measurements with the rounded sum of their original values."
     },
     {
       "name": "Martin Kleppmann's Writing Archive",
@@ -19,7 +20,8 @@
       "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written articles about distributed data systems, replication and collaboration.",
       "summary": "The archive combines technical essays with research-oriented writing, including how shared data is synchronized. Readers can follow discussions of consistency and local-first software through examples and references to papers.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Describe a replica invariant in ordinary English. Give one short history of operations that would violate it."
     },
     {
       "name": "Antirez's Blog",
@@ -731,6 +733,62 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "description": "Explore data storage through “Happy New Year: Lisp interpreter in SQL” and other articles.",
       "summary": "For developers working with persistent data, “Happy New Year: Lisp interpreter in SQL” is a starting point to compare the cost of reading data with the cost of maintaining it. Follow it with “Happy New Year: Diffusion Model image generator in about 700 lines of pure SQL” and compare the two accounts. How would a different data volume or access pattern affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Jordi Villar",
+      "url": "https://jordivillar.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Building a Serverless ClickHouse” and other articles on databases and storage.",
+      "summary": "In this archive, database developers can explore “Building a Serverless ClickHouse” alongside “WAL Git”. How would changes in data volume or access patterns affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Launch by Lunch",
+      "url": "https://launchbylunch.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Launch by Lunch for practical perspectives on databases and storage.",
+      "summary": "In this archive, database developers can explore “Introducing pg-java, a new PostgreSQL driver for the JVM” alongside “Postgres password encryption without leaking credentials”. How would changes in data volume or access patterns affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Paul Gross",
+      "url": "https://www.pgrs.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study databases and storage with examples from Paul Gross.",
+      "summary": "Start with “PostgreSQL Scripting Tips” and follow it with “A Ledger In PostgreSQL Is Fast!”. For database developers, the two posts raise a practical question. How would changes in data volume or access patterns affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "tontinton",
+      "url": "https://tontinton.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse tontinton for practical perspectives on databases and storage.",
+      "summary": "Database developers can start with “Database Fundamentals” and compare the approach with “Lance table format explained simply”. How would changes in data volume or access patterns affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "analytics.fixelsmith.com",
+      "url": "https://analytics.fixelsmith.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study databases and storage with examples from analytics.fixelsmith.com.",
+      "summary": "Database developers can start with “Six SQL patterns I use to catch transaction fraud” and compare the approach with “Detecting fraud rings: the social-graph problem in disguise”. How would changes in data volume or access patterns affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "PV;WTF!",
+      "url": "https://pv.wtf",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study databases and storage with examples from PV;WTF!.",
+      "summary": "Database developers can start with “Generating a GraphQL API for Calibre (or any SQLite database)” and compare the approach with “Steeping through data and brewing a database”. How would changes in data volume or access patterns affect the design?",
+      "price": "free"
+    },
+    {
+      "name": "Techgoeasy",
+      "url": "https://techgoeasy.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Techgoeasy for practical perspectives on databases and storage.",
+      "summary": "For database developers, “How to check RMAN backup status in sql” offers a second perspective on the ideas in “how to check timezone in oracle database: DST level, TSTZ & TSLTZ columns”. Read the two together with this question in mind. How would changes in data volume or access patterns affect the design?",
       "price": "free"
     }
   ]

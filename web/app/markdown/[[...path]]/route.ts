@@ -1,3 +1,4 @@
+import { startingArticles } from '../../../../shared/reading'
 import { resourcePosts, type PostLink } from '../../rss/resource-posts'
 import { resources, similarResources } from '../../recommendations'
 import { legacyPages, pages } from '../../catalog'
@@ -43,6 +44,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
           ? ['Access unconfirmed on ' + row.accessCheck.date + '.']
           : []),
         plain(resource.summary),
+        ...startingArticles(row.url).map(
+          (article) => '[' + plain(article.title) + '](<' + article.url + '>)'
+        ),
         ...(row.exercise ? ['## Try this exercise', plain(row.exercise)] : []),
         '[' + plain(row.name) + '](<' + new URL(row.url).href + '>) · ' + row.price,
         topics.map((t) => '[' + plain(t.name) + '](' + origin + t.path + ')').join(' · '),
@@ -62,6 +66,23 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
     frontMatter(),
     '# ' + plain(c.title),
     plain(c.description),
+    ...(page === 1 && c.guide
+      ? [
+          '## ' + plain(c.guide.title),
+          plain(c.guide.description),
+          ...c.guide.steps.map(
+            (step) =>
+              '[' +
+              plain(step.name) +
+              '](' +
+              origin +
+              '/resource/' +
+              step.slug +
+              ') — ' +
+              plain(step.task)
+          )
+        ]
+      : []),
     ...(c.topics
       ?.find((t) => t.id === c.topic)
       ?.subtopics?.map(

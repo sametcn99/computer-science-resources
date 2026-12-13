@@ -1,0 +1,24 @@
+export const policies = {
+  publishers: {
+    title: 'For publishers',
+    description:
+      'How CSBuddy discovers feeds, credits your work and shares excerpts. Choose how your publication appears or request removal.'
+  },
+  copyright: {
+    title: 'Copyright and removal',
+    description:
+      'Report a copyright concern privately, correct a byline or ask CSBuddy to remove a post, excerpt, feed or catalog listing.'
+  },
+  privacy: {
+    title: 'Privacy',
+    description:
+      'Learn what stays in your browser, what CSBuddy processes for RSS and Connections, and how to manage or delete your data.'
+  },
+  terms: {
+    title: 'Terms of use',
+    description:
+      'Guidelines for using CSBuddy, its public API and Connections, including attribution, third-party rights and responsible access.'
+  }
+}
+export type PolicyName = keyof typeof policies
+export const policyNames = Object.keys(policies) as PolicyName[]

@@ -65,9 +65,26 @@ export async function GET() {
     url,
     description
   }).replaceAll('<', '\\u003c')
-  const html = (await response.text()).replace(
-    '</head>',
-    `<meta name="description" content="${description}"><link rel="canonical" href="${url}"><script type="application/ld+json">${schema}</script></head>`
-  )
+  const intro = `<section id="api-intro"><h1>CSBuddy Public API Reference</h1>
+    <p>Browse the resource catalog and RSS feeds. Try <a href="/api/v1/categories"><code>GET /api/v1/categories</code></a>
+    or download the <a href="/openapi.json">OpenAPI specification</a>.</p></section><script>
+    const intro = document.getElementById('api-intro')
+    const ready = new MutationObserver(() => {
+      if (!document.querySelector('h1:not(#api-intro *)')) return
+      ready.disconnect()
+      requestAnimationFrame(() => requestAnimationFrame(() => intro.remove()))
+    })
+    ready.observe(document.body, {childList:true,subtree:true})
+    setTimeout(() => {
+      ready.disconnect()
+      if (document.querySelector('#app a, #app button')) intro.remove()
+    }, 5000)
+  </script>`
+  const html = (await response.text())
+    .replace(/<body[^>]*>/, '$&' + intro)
+    .replace(
+      '</head>',
+      `<style>html{background:#101010;color:#eee;color-scheme:dark}body{margin:0}body:has(#api-intro)>:not(#api-intro){visibility:hidden}#api-intro{position:absolute;inset:0;box-sizing:border-box;padding:clamp(1rem,6vw,4rem);font:1rem/1.6 system-ui}#api-intro a{color:#84ebd4}</style><meta name="description" content="${description}"><link rel="canonical" href="${url}"><script type="application/ld+json">${schema}</script></head>`
+    )
   return new Response(html, { headers: response.headers })
 }

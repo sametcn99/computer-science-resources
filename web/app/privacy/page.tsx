@@ -1,0 +1,95 @@
+import { Contact, PolicyPage, policyMetadata } from '../editorial/policy'
+export const metadata = policyMetadata('privacy')
+export default function Privacy() {
+  return (
+    <PolicyPage
+      name="privacy"
+      sections={[
+        [
+          'browser',
+          'Reading and saved items',
+          <p key="browser">
+            Bookmarks, read history, saved views and display settings stay in your browser. Clearing
+            site data removes local state. Save any connection recovery files first. Search terms
+            and selected filters travel to the server to retrieve results. Visiting an external link
+            sends a request to that site and may include CSBuddy referral parameters.
+          </p>
+        ],
+        [
+          'metrics',
+          'Traffic and article activity',
+          <>
+            <p>
+              Our servers and network providers process requests including IP addresses, paths and
+              browser information to serve pages and manage abuse. When configured, an IP-based rate
+              limit protects connection creation and recovery. Infrastructure logs have separate
+              retention settings.
+            </p>
+            <p>
+              We count article opens, detail views, saves and shares in hourly groups to show
+              activity. The counter table records the article ID, time bucket, event, route and
+              totals without IP addresses or account identifiers. Counts expire with the article
+              within 30 days. Outside RSS pages, Umami and Cloudflare analytics may process page
+              visits and device information.
+            </p>
+          </>
+        ],
+        [
+          'publishers',
+          'Public bylines',
+          <p key="publishers">
+            We process publisher names, author display names, links and feed excerpts for discovery
+            and attribution. The RSS window is 30 days. Catalog entries can remain longer. Use{' '}
+            <a href="/copyright">copyright and removal</a> for corrections or exclusions.
+          </p>
+        ],
+        [
+          'hosted',
+          'Hosted Connections',
+          <>
+            <p>
+              Hosted stores filters, schedules, delivery history and encrypted destination
+              credentials. The delivery service can decrypt credentials to contact your chosen
+              provider. We use session cookies, access keys and optional passkey information to
+              manage access. A personal feed URL grants access to its contents. Keep it private.
+            </p>
+            <p>
+              Completed delivery history lasts up to seven days, subject to article expiry.
+              Unverified connections expire after 24 hours. Healthy connections remain until
+              deleted. Manually paused or recipient-stopped connections expire after 90 days. See
+              the <a href="/docs/rss-connections#connection-lifecycle">lifecycle rules</a> for
+              failure deadlines. Delete a Hosted connection in Connections to remove its settings,
+              queue and history. Clearing your browser alone leaves it active.
+            </p>
+          </>
+        ],
+        [
+          'private',
+          'Private Connections and recipients',
+          <p key="private">
+            Private keeps settings and credentials on your device. Optional sync stores the latest
+            encrypted snapshot on the relay. Follow the{' '}
+            <a href="/docs/private-connections">Private guide</a> to erase it. Your providers,
+            webhook recipients, email service and sites you visit may process data in other
+            countries and apply their own retention policies.
+          </p>
+        ],
+        [
+          'contact',
+          'Requests and questions',
+          <>
+            <p>
+              CSBuddy is maintained by <a href="https://github.com/sametcn99">sametcn99</a>. Contact
+              the maintainer about access, correction, deletion or objections. We use your email
+              address, message and relevant links to review and answer requests, and may retain
+              correspondence to document the outcome or resolve disputes. Do not send secrets.
+            </p>
+            <p>
+              <Contact privacy />
+            </p>
+          </>
+        ]
+      ]}
+    />
+  )
+}

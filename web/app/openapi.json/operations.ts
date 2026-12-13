@@ -121,7 +121,7 @@ const hints: Record<string, string> = {
   collection: 'Collection path from the category directory.',
   price: 'Access price filter.',
   sort: 'Result order.',
-  page: 'One-based page number. Pages contain up to 24 results.',
+  page: 'One-based page number. Flat pages contain up to 24 results. Stacked catalog pages contain up to 24 groups and 96 resources.',
   slug: 'Resource slug returned by a catalog search.',
   include: 'Optional related resources, preview or both, separated by a comma.',
   limit: 'Maximum number of entries.',

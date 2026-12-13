@@ -1,3 +1,4 @@
+import reading from '../data/catalog-settings/reading.json'
 import priority from '../data/catalog-settings/editorial-priority.json'
 import moved from '../data/resource-moves.json'
 import publications from '../data/catalog-settings/publications.json'
@@ -7,12 +8,42 @@ import { readRules, validateSources } from '../data/rss-config'
 import { topicLabel } from '../shared/rss/posts'
 import { resourceTimestamp } from '../shared/resources'
 import { readCatalog } from '../data/catalog'
-import { validateFile, validateSummaries } from './catalog-validation'
+import { editorialWarnings, validateFile, validateSummaries } from './catalog-validation'
 
 const categories = await readCatalog(validateFile)
 const topics = categories.flatMap((c) => c.subcategories)
 const entries = topics.flatMap((t) => t.resources)
 const summaries = validateSummaries(entries)
+for (const [url, articles] of Object.entries(reading)) {
+  if (!summaries.has(url) || !articles.length) throw Error('Unknown reading source ' + url)
+  const seen = new Set<string>()
+  for (const article of articles) {
+    const target = new URL(article.url)
+    if (
+      !article.title.trim() ||
+      target.protocol !== 'https:' ||
+      target.username ||
+      target.password ||
+      target.hostname !== new URL(url).hostname ||
+      target.href === new URL(url).href ||
+      seen.has(target.href)
+    )
+      throw Error('Invalid publisher article for ' + url)
+    seen.add(target.href)
+  }
+}
+const warnings = editorialWarnings(entries)
+if (warnings.repeated.length || warnings.claims.length)
+  console.warn(
+    'Editorial review recommended for',
+    warnings.repeated.length,
+    'repeated endings and',
+    warnings.claims.length,
+    'URLs with time-sensitive or comparative claims. Use --review to export candidates.'
+  )
+if (Bun.argv.includes('--review')) {
+  await Bun.write('.performance/seo/editorial-review.json', JSON.stringify(warnings, null, 2))
+}
 if (!Array.isArray(priority) || new Set(priority).size !== priority.length)
   throw Error('Expected a list of unique URLs in editorial-priority.json')
 for (const url of priority) {

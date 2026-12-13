@@ -171,7 +171,22 @@ function index<T>(rows: T[], keys: (row: T) => string[], label: string) {
     }
   return map
 }
+const rights = z.strictObject({
+  $schema: z.literal(schemaPath('rights')),
+  defaultMode: z.enum(['links-only', 'web-only', 'excerpts']),
+  publishers: z.array(
+    z
+      .strictObject({
+        hosts,
+        mode: z.enum(['excluded', 'links-only', 'web-only', 'excerpts']),
+        maxExcerptLength: z.number().int().min(1).max(240).optional(),
+        policyUrl: url.optional()
+      })
+      .refine((r) => r.mode !== 'excerpts' || r.policyUrl, 'Document redistribution permission')
+  )
+})
 export const schemas = {
+  rights,
   sources,
   publishers: z.strictObject({
     $schema: z.literal(schemaPath('publishers')),
@@ -193,6 +208,8 @@ export function readRules(root = 'data/rss', previousVersion?: string) {
       throw Error(root + '/' + name + '.json: ' + String(e))
     }
   }
+  const policy = parse('rights', schemas.rights)
+  index(policy.publishers, (r) => r.hosts, 'publisher rights')
   const sources = parse('sources', schemas.sources)
   const filters = parse('filters', schemas.filters)
   const normalization = parse('normalization', schemas.normalization)
@@ -218,6 +235,7 @@ export function readRules(root = 'data/rss', previousVersion?: string) {
     if (blocked(p.feedUrl) || catalogOnly.has(p.url)) throw Error('Excluded RSS pin ' + p.url)
   return {
     version,
+    policy,
     sources,
     pins,
     blocked,

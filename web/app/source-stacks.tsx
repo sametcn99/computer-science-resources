@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { ChevronDown, Layers } from 'lucide-react'
 import { sourceHost } from '../../shared/source-runs'
 import { NewResource } from './new-resource'
@@ -174,6 +175,7 @@ export function SourceStacks<T extends { url: string }>({
   description,
   noun,
   children,
+  compact,
   stacks,
   offset,
   onExpand,
@@ -185,6 +187,7 @@ export function SourceStacks<T extends { url: string }>({
   title: (row: T) => string
   description: (row: T) => string
   noun: string
+  compact?: (row: T) => ReactNode
   children: (row: T, index: number) => ReactNode
   sourceUrl?: (row: T) => string
   onExpand?: (position: number) => void
@@ -192,6 +195,7 @@ export function SourceStacks<T extends { url: string }>({
   offset?: number
 }) {
   const stacked = usePreferences((state) => state.stacked)
+  const [opened, setOpened] = useState<Set<string>>(() => new Set())
   if (!stacked) return rows.map(children)
   const items: ReactNode[] = []
   for (let start = 0; start < rows.length; ) {
@@ -206,6 +210,7 @@ export function SourceStacks<T extends { url: string }>({
       const name = label(first)
       const groupStart = start
       const members = rows.slice(start, end)
+      const summaryOnly = compact && members.length > 5 && !opened.has(first.url)
       items.push(
         <li
           className="source-stack min-w-0 [list-style:none] pb-[8px] [&_details]:h-full [&_summary]:relative [&_summary]:flex
@@ -231,6 +236,8 @@ export function SourceStacks<T extends { url: string }>({
         >
           <details
             onToggle={({ currentTarget }) => {
+              if (summaryOnly && currentTarget.open)
+                flushSync(() => setOpened((previous) => new Set(previous).add(first.url)))
               if (currentTarget.dataset.restore) {
                 delete currentTarget.dataset.restore
                 return
@@ -273,7 +280,7 @@ export function SourceStacks<T extends { url: string }>({
                   grid-cols-[repeat(var(--columns,1),minmax(0,1fr))] gap-[12px] mt-[12px]
                   [.rss_.results[data-view=compact]_&]:gap-[5px] [.rss_.results[data-view=compact]_&]:m-0"
               >
-                {members.map((row, i) => children(row, start + i))}
+                {members.map((row, i) => (summaryOnly ? compact(row) : children(row, start + i)))}
               </ul>
             )}
           </details>

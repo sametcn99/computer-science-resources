@@ -20,17 +20,25 @@ const db = new Database('web/.search/resources.sqlite', { readonly: true })
 try {
   const start = performance.now()
   const urls: string[] = JSON.parse(order)
-  const starts = sourceSlots(urls)
-  const pageCount = Math.ceil(starts.length / pageSize)
+  const starts = sourceSlots(urls, pageSize)
+  const pageCount = starts.offsets.length
   const setupMs = performance.now() - start
   const statement = db.query<{ payload: string }, [string]>(
     `SELECT i.payload FROM json_each(?) k ${join} items i ON i.url=k.value ${join} membership m ON m.id=i.id AND m.base='/' ORDER BY k.key`
   )
   function cached(page: number) {
-    const { start, end, stacks } = slotWindow(starts, urls.length, page, pageSize)
+    const { start, end, stacks } = slotWindow(starts, urls.length, page)
     const slice = urls.slice(start, end)
     const rows = statement.all(JSON.stringify(slice)).map((r) => JSON.parse(r.payload))
-    return { rows, total: urls.length, slots: starts.length, stacks, page, suggestion: undefined }
+    return {
+      rows,
+      total: urls.length,
+      slots: starts.starts.length,
+      stacks,
+      page,
+      pageCount,
+      suggestion: undefined
+    }
   }
   const current = (page: number) =>
     queryCatalog(db, '', '/', 'all', '0', page, false, false, true, order)
@@ -64,7 +72,7 @@ try {
         join,
         setupMs,
         urls: urls.length,
-        slots: starts.length,
+        slots: starts.starts.length,
         pages: pageCount,
         results
       },

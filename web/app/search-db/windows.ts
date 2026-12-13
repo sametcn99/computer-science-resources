@@ -2,7 +2,7 @@ import type { Database } from 'bun:sqlite'
 import { slotWindow, sourceSlots } from '../../../shared/source-runs'
 import { pageSize, type Entry } from '../shared'
 
-type Index = { keys: [number, string][]; starts: number[] }
+type Index = { keys: [number, string][]; starts: ReturnType<typeof sourceSlots> }
 const databases = new WeakMap<Database, Map<string, Index>>()
 
 // Build from the authoritative SQL order. Partial publications and editorial ties
@@ -23,14 +23,17 @@ export function indexedPage(
   const hit = !!index
   if (!index) {
     const keys = build()
-    const starts = sourceSlots(keys.map(([, url]) => url))
+    const starts = sourceSlots(
+      keys.map(([, url]) => url),
+      pageSize
+    )
     index = { keys, starts }
     if (cache.size >= 2) cache.delete(cache.keys().next().value!)
     cache.set(version, index)
   }
   const { keys, starts } = index
   const total = keys.length
-  const window = grouped ? slotWindow(starts, total, requested, pageSize) : undefined
+  const window = grouped ? slotWindow(starts, total, requested) : undefined
   const page = window?.page ?? Math.min(requested, Math.max(1, Math.ceil(total / pageSize)))
   const start = window?.start ?? (page - 1) * pageSize
   const end = window?.end ?? start + pageSize
@@ -41,5 +44,15 @@ export function indexedPage(
     )
     .all(JSON.stringify(ids))
     .map(({ payload }) => JSON.parse(payload) as Entry)
-  return { hit, result: { rows, total, page, slots: window?.slots, stacks: window?.stacks } }
+  return {
+    hit,
+    result: {
+      rows,
+      total,
+      page,
+      slots: window?.slots,
+      pageCount: window?.pageCount,
+      stacks: window?.stacks
+    }
+  }
 }

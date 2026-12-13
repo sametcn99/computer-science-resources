@@ -1,3 +1,4 @@
+import { startingArticles } from './reading'
 import type { CatalogPage } from './catalog'
 import type { Entry } from './resources'
 
@@ -15,6 +16,7 @@ export function detailRevision(row: Entry, summary?: string, title?: string) {
     summary,
     title,
     row.exercise,
+    ...startingArticles(row.url),
     ...(row.subtopic ? [row.subtopic] : [])
   ])
 }

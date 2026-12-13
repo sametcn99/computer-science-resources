@@ -454,5 +454,21 @@
       "summary": "omegaUp supports competitive programming learning through a Spanish language community, training problems, and contest activity. Students can solve judged exercises and use the platform’s materials to prepare for informatics competitions. Its community and language context make it especially relevant to Spanish speaking learners and educators organizing programming practice.",
       "price": "free"
     }
+  },
+  {
+    "topic": "practice-projects/build-projects",
+    "reason": "Retired bootcamp redirects to workforce training without the original curriculum.",
+    "entry": {
+      "name": "Thinkful",
+      "url": "https://www.thinkful.com/",
+      "addedAt": "2026-06-18T16:22:28Z",
+      "description": "Mentor-driven bootcamp with project portfolio building and career-focused curriculum.",
+      "summary": "Thinkful offered mentor-led technology bootcamps with project work and career preparation. Its former address now redirects to Chegg Skills, which focuses on workforce training. The page does not directly provide the original Thinkful project curriculum or bootcamp enrollment.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-12"
+      }
+    }
   }
 ]

@@ -126,6 +126,8 @@ function disabled() {
     const maintenance = store(stateDir + '/telegram.sqlite', 'disabled')
     setInterval(() => {
       maintenance.purge()
+      const source = runtime()
+      if (source) maintenance.reconcile(source)
       heartbeat()
     }, 30000)
   }
@@ -233,6 +235,12 @@ async function start() {
       }
       heartbeat()
     }
+    const current = runtime()
+    if (!current) {
+      await Bun.sleep(1500)
+      continue
+    }
+    queue.reconcile(current)
     if ((await deliver()) === 'disabled') {
       queue.db.close()
       lock.close()

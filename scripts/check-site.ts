@@ -1,3 +1,4 @@
+import { groupedLength } from '../shared/source-runs'
 import { signed } from '../shared/rss/links'
 import { expect } from 'bun:test'
 import { validateSummaries } from './catalog-validation'
@@ -34,7 +35,11 @@ const sitemap = await get('/sitemap.xml')
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => new URL(match[1]))
 expect(urls.length > 0).toBeTruthy()
 expect(new Set(urls.map((u) => u.href)).size).toBe(urls.length)
-expect((await get('/robots.txt')).includes(urls[0].origin + '/sitemap.xml')).toBeTruthy()
+const robots = await get('/robots.txt')
+expect(robots.includes(urls[0].origin + '/sitemap.xml')).toBeTruthy()
+const rules = (agent: string) => robots.split('User-agent: ' + agent + '\n')[1]?.split('\n\n')[0]
+expect(rules('Googlebot')).toContain('Allow: /')
+expect(rules('Googlebot')).toBe(rules('*'))
 const summaries = validateSummaries(
   categories.flatMap((category) => category.subcategories.flatMap((topic) => topic.resources))
 )
@@ -95,8 +100,17 @@ for (const row of searchIndex.filter((r) => r.canonicalSlug)) {
   expect(!sitemapUrls.has(from) && sitemapUrls.has(to), from).toBeTruthy()
   aliases.set(from, to)
 }
+let maxBytes = 0
+let largest = ''
 async function checkPage(url: URL) {
   const html = await get(url.pathname)
+  const bytes = Buffer.byteLength(html, 'utf8')
+  if (bytes > maxBytes) {
+    maxBytes = bytes
+    largest = url.pathname
+  }
+  // Requiring the entire document to fit also proves the graphs at 1.5 and 2 MB are identical.
+  expect(bytes, url.pathname).toBeLessThanOrEqual(1_500_000)
   const edges = new Set<string>()
   graph.set(url.pathname, edges)
   new HTMLRewriter()
@@ -112,6 +126,8 @@ async function checkPage(url: URL) {
     })
     .transform(html)
   if (url.pathname === '/api-reference') {
+    expect(html).toContain('<h1>CSBuddy Public API Reference</h1>')
+    expect(html).toContain('href="/openapi.json"')
     expect(html).not.toContain('<header')
     expect(html).toContain('application/ld+json')
     expect(html).toContain('name="description"')
@@ -176,6 +192,13 @@ async function checkPage(url: URL) {
     expect(html).toContain('<article')
     return
   }
+  if (['/copyright', '/publishers', '/privacy', '/terms'].includes(url.pathname)) {
+    expect(schema['@type']).toBe('WebPage')
+    expect(html).toContain('aria-label="Site policies"')
+    if (['/copyright', '/publishers'].includes(url.pathname))
+      expect(html).toContain('mailto:sametcn99+csbuddy-copyright@gmail.com?')
+    return
+  }
   if (url.pathname === '/about') {
     expect(schema['@type']).toBe('AboutPage')
     for (const category of categories)
@@ -216,8 +239,17 @@ async function checkPage(url: URL) {
       expect((await fetch(url, { headers: { 'If-None-Match': etag! } })).status).toBe(304)
     }
     expect(new Set(posts.map((post) => post.url)).size === posts.length).toBeTruthy()
-    expect(schema.mainEntity.itemListElement.map((item) => item.url)).toStrictEqual(
-      posts.slice(0, posts.length > 24 ? 23 : 24).map((post) => post.url)
+    const grouped = groupedLength(posts, 24, (p) => p.source.url)
+    const first =
+      grouped <= 96 && Bun.env.CSBUDDY_RSS_SEED !== '0' ? grouped : Math.min(24, posts.length)
+    const shown =
+      first === posts.length
+        ? first
+        : first > 24
+          ? groupedLength(posts, 23, (p) => p.source.url)
+          : 23
+    expect((schema.mainEntity?.itemListElement ?? []).map((item) => item.url)).toStrictEqual(
+      posts.slice(0, shown).map((post) => post.url)
     )
     const outbound: string[] = []
     new HTMLRewriter()
@@ -229,7 +261,7 @@ async function checkPage(url: URL) {
         }
       })
       .transform(html)
-    expect(outbound.length).toBe(schema.mainEntity.itemListElement.length)
+    expect(outbound.length).toBe(shown)
     outbound.forEach((href, i) => {
       checkReferral(
         href,
@@ -282,6 +314,16 @@ async function checkPage(url: URL) {
   }
   expect(schema['@type']).toBe('CollectionPage')
   expect(schema.mainEntity.itemListElement.length > 0).toBeTruthy()
+  const next = head.match(/<link rel="next" href="([^"]+)"/)?.[1]
+  if (next) {
+    const before = html.split('<ul class="results')[0]
+    expect(before, url.pathname).toContain('aria-label="Browse results"')
+    expect(
+      before.split('aria-label="Browse results"')[1].split('</nav>')[0],
+      url.pathname
+    ).toContain('href="' + new URL(next, url.origin).pathname + '"')
+  }
+  expect(links.length, url.pathname).toBeLessThanOrEqual(96)
   expect(links, url.pathname).toStrictEqual(
     schema.mainEntity.itemListElement.map((item) => item.url)
   )
@@ -410,6 +452,11 @@ for (const [path, depth] of distance) {
 const depths = urls
   .filter((url) => url.pathname.startsWith('/resource/'))
   .map((url) => distance.get(url.pathname) ?? Infinity)
+console.log('Largest decoded HTML document', largest, maxBytes, 'bytes')
+for (const url of urls)
+  if (/^\/resources?\//.test(url.pathname))
+    expect(distance.has(url.pathname), url.pathname).toBeTrue()
+expect(Math.max(...depths)).toBeLessThanOrEqual(10)
 expect(depths.every(Number.isFinite)).toBeTrue()
 console.log(
   'Detail links more than ten clicks away:',

@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:09:41Z",
       "description": "Browse Russ Cox's articles on programming languages, algorithms and software development.",
       "summary": "The archive includes long-form explanations of implementation techniques and the history of computing ideas, including regular expressions and programming tools. It connects design ideas to code and traces how different approaches behave.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Choose one passing input next to a failing one. Highlight the branches that only the failing test executes."
     },
     {
       "name": "Fred Hébert's Blog",
@@ -2387,6 +2388,830 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "description": "Explore systems programming through “Handy Macros for usage in Z88dk or any C compiler” and other articles.",
       "summary": "For systems programmers, “Handy Macros for usage in Z88dk or any C compiler” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “128k Programming basics using Z88DK and the SCCZ80 compiler Lesson 13” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
+      "price": "free"
+    },
+    {
+      "name": "Nikita Popov",
+      "url": "https://www.npopov.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Trace changes in LLVM through the perspective of a compiler developer.",
+      "summary": "Nikita Popov reviews successive years of LLVM development and discusses limitations of the compiler infrastructure. Readers familiar with compilers can follow one optimization across releases and examine its trade-offs.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Kennedy",
+      "url": "https://mkennedy.codes/tags/python/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Michael Kennedy.",
+      "summary": "Start with “Your GitHub language bar is lying (how to fix it)” and follow it with “Fire and forget (or never) with Python’s asyncio”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Fallin",
+      "url": "https://cfallin.org",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Compilation of JavaScript to Wasm, Part 3: Partial Evaluation” and other articles on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Compilation of JavaScript to Wasm, Part 3: Partial Evaluation” and compare the approach with “Path Generics in Rust: A Sketch Proposal for Simplicity and Generality”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Gregori",
+      "url": "https://www.chrisgregori.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Chris Gregori.",
+      "summary": "For programmers comparing implementations, “Erlang/OTP 26 Highlights” offers a second perspective on the ideas in “Parsing PDFs (and more) in Elixir using Rust”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "James Cash",
+      "url": "https://occasionallycogent.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “ClojureScript contra Rust” and related posts.",
+      "summary": "For programmers comparing implementations, “Prolog Projects Tips” offers a second perspective on the ideas in “ClojureScript contra Rust”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "John A De Goes",
+      "url": "https://degoes.net",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse John A De Goes for practical perspectives on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “A Splendid Scala Journey” alongside “New Scala Build Tool”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "It's all about the bit",
+      "url": "https://itsallaboutthebit.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “JAWSM - a JavaScript to WASM compiler” and related posts.",
+      "summary": "Programmers comparing implementations can use “JAWSM - a JavaScript to WASM compiler” and “Crows, a Rust and WASM based load testing tool” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Anthony Giretti",
+      "url": "https://anthonygiretti.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Anthony Giretti for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “C# 14: Modifiers on simple lambda parameters without explicit parameter types” and compare the approach with “.NET 10: Post-Quantum Cryptography Comes to .NET”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Carl Mastrangelo",
+      "url": "https://carlmastrangelo.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “First Thoughts On Java's Valhalla” and related posts.",
+      "summary": "In this archive, programmers comparing implementations can explore “First Thoughts On Java's Valhalla” alongside “Accidental Class Loading in Java”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Roy Greenfeld",
+      "url": "https://daniel.feldroy.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Adding Type Hints to my Blog” and related posts.",
+      "summary": "For programmers comparing implementations, “TIL: Default code block languages for mkdocs” offers a second perspective on the ideas in “Adding Type Hints to my Blog”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Dima Mikielewicz",
+      "url": "https://www.dimamik.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “How memory is managed in Elixir/Erlang” and related posts.",
+      "summary": "Programmers comparing implementations can use “How memory is managed in Elixir/Erlang” and “Elixir Conf EU 2026 - Links” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "ForrestTheWoods",
+      "url": "https://www.forrestthewoods.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Things I Like about Python” and other articles on programming languages and libraries.",
+      "summary": "Start with “Things I Like about Python” and follow it with “Language Server Protocol from Debug Symbols”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Jack Simpson",
+      "url": "https://jacksimpson.co/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jack Simpson for practical perspectives on programming languages and libraries.",
+      "summary": "Start with “Solving the knapsack problem with Python and Gurobi” and follow it with “Optimisation and Energy Modelling Talks From JuliaCon 2021”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Kiran Gopinathan",
+      "url": "https://kirancodes.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Functional vs Data-Driven development: a Case-Study in Clojure & OCaml” and related posts.",
+      "summary": "Programmers comparing implementations can use “Functional vs Data-Driven development: a Case-Study in Clojure & OCaml” and “Why Lean 4 replaced OCaml as my Primary Language” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Martijn Arts",
+      "url": "https://blog.martijnarts.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Typescript lets you spread an array into an object” and related posts.",
+      "summary": "For programmers comparing implementations, “Experiments in recreating Rust's try operator in Typescript” offers a second perspective on the ideas in “Typescript lets you spread an array into an object”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Bacarella",
+      "url": "https://michael.bacarella.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Michael Bacarella for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can use “OCaml Compiler Implemented in C++: It’s Not Just Faster—It Also Increases Trust” and “Will superintelligent AGI even care about OCaml?” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Michi",
+      "url": "https://blog.lohr.dev",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Embedded Rust in Production ..?” and related posts.",
+      "summary": "Programmers comparing implementations can start with “Embedded Rust in Production ..?” and compare the approach with “After a day of programming in Zig”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "My Point of View",
+      "url": "https://mpov.timmorgan.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from My Point of View.",
+      "summary": "Programmers comparing implementations can start with “I Built a Ruby Compiler” and compare the approach with “I Built a Lisp Compiler”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Only Python",
+      "url": "https://aroberge.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Natural syntax for units in Python” and related posts.",
+      "summary": "For programmers comparing implementations, “Python 101: enabling a restricted subset of Python” offers a second perspective on the ideas in “Natural syntax for units in Python”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Orestis Markou",
+      "url": "https://orestis.gr/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Clojure: Unlocking incremental automation” and other articles on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “Clojure: Unlocking incremental automation” alongside “Your first Clojure code”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Unknown",
+      "url": "https://jack.wrenn.fyi",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Unknown.",
+      "summary": "Programmers comparing implementations can start with “`repr(C)`: Clear, Simple and (Sometimes) Wrong” and compare the approach with “Private Methods on a Public Trait”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Weblog on marginalia.nu",
+      "url": "https://www.marginalia.nu/log/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Weblog on marginalia.nu.",
+      "summary": "For programmers comparing implementations, “Language Support for Marginalia Search” offers a second perspective on the ideas in “Marginalia Search, Money, C++, Rust, AI, stuff”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Jens Gustedt",
+      "url": "https://gustedt.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Make C string literals const?” and related posts.",
+      "summary": "Start with “Make C string literals const?” and follow it with “A diagram of C23 basic types”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "The Pasture",
+      "url": "https://thephd.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Why Not Just Do Simple C++ RAII in C?” and related posts.",
+      "summary": "For programmers comparing implementations, “Results! - The Big Array Size Survey for C” offers a second perspective on the ideas in “Why Not Just Do Simple C++ RAII in C?”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "JP Camara",
+      "url": "https://jpcamara.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from JP Camara.",
+      "summary": "Programmers comparing implementations can start with “The Ruby Syntax Holy Grail: adding `opt_respond_to` to the Ruby VM, part 3” and compare the approach with “Speeding up Ruby by rewriting C… in Ruby”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Alexandru Nedelcu",
+      "url": "https://alexn.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Alexandru Nedelcu for practical perspectives on programming languages and libraries.",
+      "summary": "Start with “Scala vs F#” and follow it with “Scala 3 / Match Types”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Joe Antognini",
+      "url": "https://joe-antognini.github.io",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Joe Antognini for practical perspectives on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “Building a static Tensorflow C++ library on Windows” alongside “Building a standalone C++ Tensorflow program on Windows”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "uvdn7.github.io",
+      "url": "https://uvdn7.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Access a function’s return value in C++ scope guard” and other articles on programming languages and libraries.",
+      "summary": "Start with “Access a function’s return value in C++ scope guard” and follow it with “A Mental Model for C++ Coroutine”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Banterly",
+      "url": "https://www.banterly.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Banterly for practical perspectives on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “5 features I wish TypeScript had” alongside “The \"readonly\" lie of Typescript”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Wojcik",
+      "url": "https://tomwojcik.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “A primer on creating custom types in Python” and related posts.",
+      "summary": "In this archive, programmers comparing implementations can explore “A primer on creating custom types in Python” alongside “I have analyzed all the Python user groups”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Mahmoud Hashemi",
+      "url": "https://sedimental.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Mahmoud Hashemi for practical perspectives on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “Enterprise Software with Python” offers a second perspective on the ideas in “Managing Python Ecosystems”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "386s.org",
+      "url": "https://386s.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “On C extensions, portability, and alternative compilers” and other articles on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “On C extensions, portability, and alternative compilers” alongside “C99 doesn't need function bodies, or 'VLAs are Turing complete'”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Agentultra",
+      "url": "https://agentultra.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Why Array Arguments Decay To Pointers In C” and other articles on programming languages and libraries.",
+      "summary": "Start with “Why Array Arguments Decay To Pointers In C” and follow it with “Scripting Haskell Applications with Lua”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Aiono",
+      "url": "https://blog.aiono.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Aiono.",
+      "summary": "Programmers comparing implementations can use “Understanding C++ Ownership System” and “Algebraic Types are not Scary, Actually” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Andrej Shadura",
+      "url": "https://blog.shadura.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Andrej Shadura for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Rust-like enums in Kotlin” and compare the approach with “Vendoring Rust dependencies for a Debian derivative”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Brookins",
+      "url": "https://andrewbrookins.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Building Implicit Interfaces in Python with Protocol Classes” and other articles on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “Building Implicit Interfaces in Python with Protocol Classes” alongside “Why Does Python Have a len() Function?”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Odendaal",
+      "url": "https://andrewodendaal.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Programming Puzzle Solutions: JS, Java, Python, Go” and related posts.",
+      "summary": "Programmers comparing implementations can start with “Programming Puzzle Solutions: JS, Java, Python, Go” and compare the approach with “Why I Built Wyn: A Programming Language That Compiles to C”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Around IT in 256 seconds",
+      "url": "https://nurkiewicz.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Around IT in 256 seconds.",
+      "summary": "Start with “Native binary with LLVM: Write yourself a compiler, Part VII” and follow it with “Interoperability with Java: Write yourself a compiler, Part VI”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Audrey M. Roy Greenfeld",
+      "url": "https://audrey.feldroy.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Introducing AirDragon: A Component Library Born on an Airplane” and related posts.",
+      "summary": "Programmers comparing implementations can use “Introducing AirDragon: A Component Library Born on an Airplane” and “Run Any Python CLI Instantly — No Install, No Virtualenv (uvx)” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "BD103",
+      "url": "https://bd103.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from BD103.",
+      "summary": "Start with “C for Rust Programmers” and follow it with “Rust Pointer Metadata”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Kettle",
+      "url": "https://benkettle.xyz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Building a Safer FIDO2 Key with Privilege Separation and WebAssembly” and other articles on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Building a Safer FIDO2 Key with Privilege Separation and WebAssembly” and compare the approach with “Photos from Darktable to my blog in one click”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Bob Belderbos",
+      "url": "https://belderbos.dev/tags/python/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Bob Belderbos.",
+      "summary": "In this archive, programmers comparing implementations can explore “How Libraries Run Rust Inside Python (with PyO3)” alongside “Why Rust makes you import a trait to use its methods”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Bugsik",
+      "url": "https://blog.bugsiki.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Bugsik.",
+      "summary": "Programmers comparing implementations can use “The best type checker for Python” and “Zig profiling on Apple Silicon” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "C++ Senioreas",
+      "url": "https://cppsenioreas.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “C++ Help your compiler to help you” and other articles on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “C++ Help your compiler to help you” alongside “C++ Compiler Secrets: Pragma”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "C++ Tips",
+      "url": "https://cpp.tips/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from C++ Tips.",
+      "summary": "Start with “Safely interfacing with C-style factories” and follow it with “Your compiler complains you're not in template context?”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Cetra's Thoughts",
+      "url": "https://cetra3.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Cetra's Thoughts for practical perspectives on programming languages and libraries.",
+      "summary": "Start with “Publishing Rust types to a TypeScript frontend” and follow it with “Lessons learnt updating a library to std::future”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "chreke.com",
+      "url": "https://chreke.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from chreke.com.",
+      "summary": "Programmers comparing implementations can start with “Python Tips & Tricks” and compare the approach with “Little Languages Are The Future Of Programming”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Chris Dickinson",
+      "url": "https://www.neversaw.us",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Understanding Wasm, Part 2: Whence Wasm” and related posts.",
+      "summary": "In this archive, programmers comparing implementations can explore “Understanding Wasm, Part 2: Whence Wasm” alongside “understanding wasm pt 2: whence wasm”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel",
+      "url": "https://danieltan.weblog.lol/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “CXC Devblog: CXC is an immutable, typed, object-oriented language.” and related posts.",
+      "summary": "In this archive, programmers comparing implementations can explore “CXC Devblog: CXC is an immutable, typed, object-oriented language.” alongside “Matter currents are the pointer observables of quantum field theory”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Little Dev",
+      "url": "https://www.daniellittle.dev",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Daniel Little Dev for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Type-Safe Hypermedia Controls” and compare the approach with “Dynamically calling a Function in FSharp”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Pocock's personal",
+      "url": "https://danielpocock.com/en/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Daniel Pocock's personal.",
+      "summary": "Start with “Nigel Farage crisis: Taylor Swift & Jeffrey Epstein both shunned cryptocurrency bosses” and follow it with “Notorious Gem of Tanzania (Wrekin Ruby) & Nigel Farage's mega-donations”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "DavidsBlog",
+      "url": "https://www.davidpriver.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse DavidsBlog for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “C in WASM” and compare the approach with “_Generic for Type Reification in C”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Dystroy – Canop",
+      "url": "https://dystroy.org/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “String oriented serialization in Rust with Serde” and related posts.",
+      "summary": "For programmers comparing implementations, “Fearless Embedded Rust: Driving a Lego Car with a Pico W” offers a second perspective on the ideas in “String oriented serialization in Rust with Serde”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Evan Ovadia",
+      "url": "https://verdagon.dev/home",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Evan Ovadia for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can use “Exploring Seamless Rust Interop for Newer Languages, Part 1” and “The Link Between Generics, Compile Times, Type-Erasure, Cloud Building, and Hot-Code Reloading” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Exploring the digital universe",
+      "url": "https://blog.osm-ai.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Struct of Arrays (SoA) vs Array of Structs (AoS) in Python” and other articles on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “Weird issue with multiprocessing in python…at scale” offers a second perspective on the ideas in “Struct of Arrays (SoA) vs Array of Structs (AoS) in Python”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "fried-blog",
+      "url": "https://friedkeenan.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse fried-blog for practical perspectives on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “Implementing Constexpr Parameters Using C++26 Reflection (Kind Of)” offers a second perspective on the ideas in “Exploring Mutable Consteval State in C++26”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Geo’s Notepad",
+      "url": "https://geo-ant.github.io/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Geo’s Notepad for practical perspectives on programming languages and libraries.",
+      "summary": "Start with “Cursed Linear Types In Rust” and follow it with “A Tale of Testability and Sending Non-Send Types in Rust”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Giampaolo Rodola",
+      "url": "https://gmpy.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Giampaolo Rodola.",
+      "summary": "For programmers comparing implementations, “Detecting memory leaks in C extensions with psutil and psleak” offers a second perspective on the ideas in “How to always execute exit functions in Python”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Gigapotential",
+      "url": "https://gigapotential.dev/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Gigapotential for practical perspectives on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “Song search in Rust using OpenAI” alongside “A minimal VMM in Rust with Apple Hypervisor”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Guillaume Endignoux",
+      "url": "https://gendignoux.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Guillaume Endignoux.",
+      "summary": "Programmers comparing implementations can use “Making a const version of Rust's array::from_fn - How hard can it be?” and “Detecting SIMD support on ARM with Android (and patching the Rust compiler for it)” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Gérald Barré",
+      "url": "https://www.meziantou.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Fuzzing .NET libraries with SharpFuzz and libFuzzer” and other articles on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “Fuzzing .NET libraries with SharpFuzz and libFuzzer” alongside “Rendering HTML to images and PDF with a headless browser written in .NET”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Hacking with Swift",
+      "url": "https://www.hackingwithswift.com/articles",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Hacking with Swift for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can use “Teach your AI to write Swift the Hacking with Swift way” and “What to fix in AI-generated Swift code” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "House Absolute(ly Pointless)",
+      "url": "https://blog.urth.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse House Absolute(ly Pointless) for practical perspectives on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “actions-rust-release v1 Released” offers a second perspective on the ideas in “My Perl and Raku Conference 2022 Write-Up”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "injuly.in",
+      "url": "https://injuly.in/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Functional TypeScript #1: Algebraic Data Types” and other articles on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Functional TypeScript #1: Algebraic Data Types” and compare the approach with “Of Phantoms, witches, and type driven design in Haskell”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Jabba Laci",
+      "url": "https://pythonadventures.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jabba Laci for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Compile Python module to C extension” and compare the approach with “Autoformat your Python code with Ruff”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Jacco",
+      "url": "https://jacco.ompf2.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Ray Tracing with Voxels in C++ Series – Part 6” and related posts.",
+      "summary": "For programmers comparing implementations, “Ray Tracing with Voxels in C++ Series – Part 5” offers a second perspective on the ideas in “Ray Tracing with Voxels in C++ Series – Part 6”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Jamie Chang",
+      "url": "https://blog.changs.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Python 3.15: features that didn't make the headlines” and other articles on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can use “Python 3.15: features that didn't make the headlines” and “Python 3.14: 3 Asyncio Changes” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Jeang3nie",
+      "url": "https://jeang3nie.codeberg.page/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Rust Criticism - from a Rustacean” and other articles on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “Rust Criticism - from a Rustacean” alongside “Rust Build Systems”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Johan Larsson",
+      "url": "https://jolars.co/blog/#category=R",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Eunoia: Euler and Venn Diagrams in Five Languages” and other articles on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can use “Eunoia: Euler and Venn Diagrams in Five Languages” and “SLOPE 0.2.0” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Vogel",
+      "url": "https://jvogel.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Jonathan Vogel.",
+      "summary": "In this archive, programmers comparing implementations can explore “Java Is Fast. Your Code Might Not Be.” alongside “One Method Was Using 71% of CPU. Here's the Flame Graph.”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Laurent Egbakou",
+      "url": "https://lioncoding.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Calculate a file size from Base64 string” and other articles on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “Domain name ownership verification in .NET” offers a second perspective on the ideas in “Calculate a file size from Base64 string”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "leah blogs",
+      "url": "https://leahneukirchen.org/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Advent of Swift” and related posts.",
+      "summary": "Programmers comparing implementations can use “Advent of Swift” and “Definitions with shared hidden variables in Gerbil Scheme” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "LeoNerd's programming thoughts",
+      "url": "https://leonerds-code.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse LeoNerd's programming thoughts for practical perspectives on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “Writing a Perl Core Feature - part 7: Support functions” alongside “Perl in 2022 - A Yearly Update”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "LNATION",
+      "url": "https://lnation.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Learning XS - Sharing Reusable C Headers Between Perl XS Distributions” and other articles on programming languages and libraries.",
+      "summary": "Start with “Learning XS - Sharing Reusable C Headers Between Perl XS Distributions” and follow it with “Horus, Apophis, and Sekhmet: An C/XS Identifier Stack for Perl”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Lucas Sifoni",
+      "url": "https://lucassifoni.info/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Lucas Sifoni for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “The Elixir Telescope -- Part 5 : Porting the depth of field simulation to Elixir + Rust” and compare the approach with “Fastfish, Elixir + Rust 2D poisson disc sampling”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Manuel Chakravarty",
+      "url": "https://justtesting.org?bridge_completed=1",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Manuel Chakravarty for practical perspectives on programming languages and libraries.",
+      "summary": "Start with “Functional data structures in Swift” and follow it with “Functional Programming in Swift”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Marc-André Lemburg",
+      "url": "https://malemburg.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Introduction to PyRun - Python in 3.5MB” and other articles on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Introduction to PyRun - Python in 3.5MB” and compare the approach with “Simplifying print() string formatting”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Michael Eaton",
+      "url": "https://samestuffdifferentday.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “2026 C# Advent - A Christmas Countdown” and related posts.",
+      "summary": "Start with “2026 C# Advent - A Christmas Countdown” and follow it with “2025 C# Advent - A Christmas Trivia Game”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Nicolas Chagnet",
+      "url": "https://nchagnet.eu",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Nicolas Chagnet for practical perspectives on programming languages and libraries.",
+      "summary": "In this archive, programmers comparing implementations can explore “Climbing the functional ladder” alongside “Is it an OCaml or Drom'à faire?”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "NO Complexity",
+      "url": "https://nocomplexity.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “The State of Python SAST tools in 2027” and related posts.",
+      "summary": "In this archive, programmers comparing implementations can explore “The State of Python SAST tools in 2027” alongside “Taint Analysis vs AST: Which SAST Approach Wins for Python Security?”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "owen.cafe",
+      "url": "https://owen.cafe/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse owen.cafe for practical perspectives on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “{n} times faster than C - part two” offers a second perspective on the ideas in “Speeding up tree-sitter-haskell 50x”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Peter Foot",
+      "url": "https://inthehand.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Peter Foot.",
+      "summary": "Programmers comparing implementations can start with “.NET MAUI, Matter and Swift” and compare the approach with “IOBluetooth for .NET Refreshed”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Peter Hoffmann",
+      "url": "https://peter-hoffmann.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Peter Hoffmann for practical perspectives on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “Exploring Mountain Huts with SPARQL and Wikidata” offers a second perspective on the ideas in “Local macOS Dev Setup: dnsmasq + caddy-snake for python projects”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Phil Pearl",
+      "url": "https://philpearl.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “What is a Go function variable?” and other articles on programming languages and libraries.",
+      "summary": "Start with “What is a Go function variable?” and follow it with “Bad Go: pointer returns”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Phronemophobic",
+      "url": "https://blog.phronemophobic.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Implementing a Functional UI Model” and related posts.",
+      "summary": "For programmers comparing implementations, “Clojure Plays Mario” offers a second perspective on the ideas in “Implementing a Functional UI Model”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Python GUIs",
+      "url": "https://www.pythonguis.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How to Check if a QLineEdit is Empty in Python — Empty strings are falsey in Python” and other articles on programming languages and libraries.",
+      "summary": "Start with “How to Check if a QLineEdit is Empty in Python — Empty strings are falsey in Python” and follow it with “Changing Ticks in PyQtGraph Objects to Strings — How to replace numeric axis ticks with custom labels like month names or dates in PyQtGraph”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Random Thoughts on Java Programming",
+      "url": "https://randomthoughtsonjavaprogramming.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Random Thoughts on Java Programming for practical perspectives on programming languages and libraries.",
+      "summary": "Start with “Kotlin: lots of functions” and follow it with “Kotlin: Redundant SAM constructor”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Reilly Tucker Siemens",
+      "url": "https://tuckersiemens.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Stateful Callbacks in Python” and related posts.",
+      "summary": "Start with “Stateful Callbacks in Python” and follow it with “Parsing TFTP in Rust”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "reublog",
+      "url": "https://reubenbond.github.io",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from reublog.",
+      "summary": "Programmers comparing implementations can start with “Performance Tuning for .NET Core” and compare the approach with “.NET IL Generation - Writing DeepCopy”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "rohan ganapavarapu",
+      "url": "https://rohan.ga/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse rohan ganapavarapu for practical perspectives on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can use “Java Is an Amazing Language (Better Than Rust)” and “Building a Real-Time Voice Assistant in Rust” to compare the author’s decisions in two different settings. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Ruminations of a Programmer",
+      "url": "https://debasishg.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ruminations of a Programmer for practical perspectives on programming languages and libraries.",
+      "summary": "Start with “Niche Optimization in Rust: How `Option` can Get to Be Free” and follow it with “Scalar Replacement of Aggregates: How \"Copy to Locals\" Unlocks the Compiler”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Rust Glancer",
+      "url": "https://rust-glancer.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Rust Glancer 0.5.0: Matching rust-analyzer performance” and other articles on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Rust Glancer 0.5.0: Matching rust-analyzer performance” and compare the approach with “Rust Glancer v0.3.0: new trait solver and other goodies”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Segfaulty Deduction",
+      "url": "https://blog.cdleary.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Segfaulty Deduction.",
+      "summary": "Start with “PICing on JavaScript for fun and profit” and follow it with “Learning Python by example: RC4”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Serhii Potapov",
+      "url": "https://www.greyblake.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Serhii Potapov.",
+      "summary": "In this archive, programmers comparing implementations can explore “Kinded 0.5.0 - Generate Rust Enum Kind Types Without Boilerplate” alongside “Alternative Blanket Implementations for a Single Rust Trait”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "seri.tools",
+      "url": "https://seri.tools",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse seri.tools for practical perspectives on programming languages and libraries.",
+      "summary": "Start with “Rust9x update: Rust 1.93.0-beta” and follow it with “Rust9x update: Rust 1.84.0-beta”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Shed Skin",
+      "url": "https://shed-skin.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Shed Skin restricted-Python-to-C++ compiler v0.9.13 released” and other articles on programming languages and libraries.",
+      "summary": "Programmers comparing implementations can start with “Shed Skin restricted-Python-to-C++ compiler v0.9.13 released” and compare the approach with “Shed Skin restricted-Python-to-C++ compiler v0.9.11”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Simon Dobson",
+      "url": "https://simondobson.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Simon Dobson for practical perspectives on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “A road to Lisp -- Which Lisp?” offers a second perspective on the ideas in “Beautiful Racket: An introduction to language-oriented programming using Racket”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Simon Sapin",
+      "url": "https://exyr.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “tinycss: a new CSS parser for Python” and related posts.",
+      "summary": "In this archive, programmers comparing implementations can explore “tinycss: a new CSS parser for Python” alongside “DST-aware clock with Embedded Rust and Teensy”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Speed matters",
+      "url": "https://brmmm3.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Speed matters.",
+      "summary": "In this archive, programmers comparing implementations can explore “Python and Lua” alongside “fastlogging-rs”. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Steve Losh",
+      "url": "https://stevelosh.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Playing With Syntax” and other articles on programming languages and libraries.",
+      "summary": "Start with “Playing With Syntax” and follow it with “August 2016 Lisp Game Jam Postmortem”. For programmers comparing implementations, the two posts raise a practical question. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Substitution Failure",
+      "url": "https://sub.fail/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “A Brief History of Metaprogramming” and other articles on programming languages and libraries.",
+      "summary": "For programmers comparing implementations, “What is an evaluated concept?” offers a second perspective on the ideas in “A Brief History of Metaprogramming”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Useful code",
+      "url": "https://www.vitoshacademy.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study programming languages and libraries with examples from Useful code.",
+      "summary": "For programmers comparing implementations, “The Perfect Hash Function” offers a second perspective on the ideas in “Python – LLM Quantization with Qwen3”. Read the two together with this question in mind. How does the language influence the way a programmer expresses the solution?",
+      "price": "free"
+    },
+    {
+      "name": "Yash Mehrotra",
+      "url": "https://yashmehrotra.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore programming languages and libraries through “Overcoming Go's memory constraints with Rust FFI” and related posts.",
+      "summary": "In this archive, programmers comparing implementations can explore “Overcoming Go's memory constraints with Rust FFI” alongside “Building minimal docker images using multi-stage builds”. How does the language influence the way a programmer expresses the solution?",
       "price": "free"
     }
   ]

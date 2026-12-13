@@ -1,0 +1,51 @@
+# Handle a publisher request
+
+Publishers can use [the private copyright contact](https://csbuddy.dev/copyright) without a GitHub account. Explain [discovery and distribution](https://csbuddy.dev/publishers) before recommending an exclusion. Keep correspondence, addresses, proofs, private feed URLs and tokens out of Git, public issues and screenshots.
+
+## Triage a request
+
+1. Monitor the project mailbox for the `+csbuddy-copyright` tag and the publisher request subject. Check spam and ordinary mail too. Record receipt time and the requested scope privately. Review urgent notices on receipt. Escalate uncertain ownership, deadlines or disputed claims promptly.
+2. Match the public original URL, the CSBuddy detail URL, source page, feed and any official channel message. Ask for the minimum evidence needed to establish authority. A reply from the publishing domain or a public contact listed there may help.
+3. Separate an attribution correction, an excerpt restriction, a single article, an entire publisher and the catalog itself. Identify affected aliases and unaffected examples. Never block a whole shared host for one author. When needed, pause delivery services while reviewing and applying an urgent change. An in-flight network request cannot be recalled.
+4. Record the action, time, affected channels, remaining external copies and follow-up privately. Reply with the result and a way to contest it. Send a correction or restoration through the same review.
+
+## Choose a control
+
+| Requested change | Action |
+| --- | --- |
+| Correct publisher or article metadata | Follow [RSS quality](rss-quality.md) and verify the next refresh. Check feed-supplied bylines separately. |
+| Limit excerpts or keep them on the website | Set the exact publisher hosts in [rights.json](../data/rss/rights.json). See [modes and validation](../data/rss/README.md#publisher-rights). |
+| Stop a particular feed or catalog page | Use [source rules](../data/rss/README.md#change-one-source). Check for other pages sharing the feed. Remove affected historical posts separately. |
+| Suppress a public article or an entire publisher immediately | Run the worker command below against the correct volume. |
+| Remove the catalog listing as well | Follow [the editorial workflow](editorial-workflow.md) and rebuild. Review catalog previews, icons and resource announcements separately. |
+
+## Remove RSS articles
+
+Use the same worker release, inventory, RSS settings and storage as the running instance. Make a consistent backup before a schema upgrade. Use the original public article URL from the feed, without credentials or signed parameters. Never supply a personal feed link. The default is read-only. Counts of indexed versions, events and feed entries can overlap.
+
+```sh
+bun run rss:remove --article https://example.org/post --dry-run
+bun run rss:remove --article https://example.org/post --apply
+bun run rss:remove --publisher blog.example.org --dry-run
+bun run rss:remove --publisher blog.example.org --apply
+```
+
+For Compose, use the compiled command in the worker. For example, preview a single article with this command and replace `--dry-run` with `--apply` after checking the scope.
+
+```sh
+docker compose exec worker bun rss-remove.js --article https://example.org/post --dry-run
+```
+
+A publisher selector matches an exact hostname. Check www, subdomain, feed and article host variants independently. An article selector ignores fragments, common referral fields and a trailing slash on paths without a query. A valid selector can suppress future matches even if the current count is zero. The worker stores SHA-256 fingerprints in `rss_removals` until explicitly removed. Treat them as linkable identifiers. Backups and restored volumes may contain earlier data. Reapply restrictions before bringing a restored instance online.
+
+## Verify across channels
+
+- Confirm that a second dry run finds no matching events, indexed articles or feed entries. Confirm that unrelated posts still work. Inspect the reader, detail link, related posts, Most Read, public export, event API and any affected personal feed. Resource announcements have a separate lifecycle.
+- Check that the refreshed publication invalidated the old cursor and that the app cleared orphan counters on its next minute sweep. Purge any independently configured CDN caches and verify the public origin. A saved copy in a browser is outside the worker.
+- If possible, drain unrelated legacy webhook jobs before applying a restriction. The sender cancels older rendered jobs without article references because it cannot verify their contents. Resume updated delivery services. Each reads the policy before dispatch. Check worker logs, queue state, failed retries and mixed digests. Allow the updated Private client to refresh while online. Older clients and disconnected devices may retain independent copies.
+- Review already sent official Telegram messages manually. Use the message link or recorded message IDs, preserve unrelated entries in shared stacks and edit or remove the affected content where possible. Check previously posted digests separately. No command here deletes a remote message. Recipients control copies already delivered elsewhere.
+- If a removal was mistaken, verify the original selector and authority before lifting the matching suppression. Keep a rollback copy. A later refresh can recover only content still offered by the publisher. Never replay historical notifications to compensate.
+
+## Publisher terms reviewed
+
+On 13 December 2026 we reviewed the [DEV Community general terms](https://dev.to/terms) and [The New Stack general terms](https://thenewstack.io/terms-of-use/). DEV describes personal, noncommercial use with public display restrictions. The New Stack discusses limited use of extracts under fair use. Neither review established a blanket license for automated syndication. Check the applicable feed terms, original author and specific rights before relying on either general page. Preserve current excerpt behavior unless an editor applies a restriction. An enabled setting records a product decision and does not certify permission.

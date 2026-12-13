@@ -1,0 +1,258 @@
+{
+  "https://www.brendangregg.com/blog/": [
+    {
+      "title": "Off-CPU Analysis",
+      "url": "https://www.brendangregg.com/offcpuanalysis.html"
+    }
+  ],
+  "https://jvns.ca/": [
+    {
+      "title": "Examples for the tcpdump and dig man pages",
+      "url": "https://jvns.ca/blog/2026/03/10/examples-for-the-tcpdump-and-dig-man-pages/"
+    }
+  ],
+  "https://danluu.com/": [
+    {
+      "title": "Programming language and token costs",
+      "url": "https://danluu.com/pl-tokens/"
+    }
+  ],
+  "https://jpetazzo.github.io/": [
+    {
+      "title": "Understanding DNS resolution on Linux and Kubernetes",
+      "url": "https://jpetazzo.github.io/2024/05/12/understanding-kubernetes-dns-hostnetwork-dnspolicy-dnsconfigforming/"
+    }
+  ],
+  "https://www.micahlerner.com/": [
+    {
+      "title": "Resiliency at Scale",
+      "url": "https://www.micahlerner.com/2025/01/03/resiliency-at-scale-managing-googles-tpuv4-machine-learning-supercomputer.html"
+    }
+  ],
+  "https://aphyr.com/posts": [
+    {
+      "title": "Cumulative Measurement Error",
+      "url": "https://aphyr.com/posts/431-cumulative-measurement-error"
+    }
+  ],
+  "https://martin.kleppmann.com/archive.html": [
+    {
+      "title": "Verifying distributed systems with Isabelle/HOL",
+      "url": "https://martin.kleppmann.com/2022/10/12/verifying-distributed-systems-isabelle.html"
+    }
+  ],
+  "https://mitchellh.com/writing": [
+    {
+      "title": "A Terminal Protocol for Program Status",
+      "url": "https://mitchellh.com/writing/program-status-osc7501"
+    }
+  ],
+  "https://vijethph.github.io/ruminations/": [
+    {
+      "title": "Comparing release strategies with GitHub Actions",
+      "url": "https://vijethph.github.io/ruminations/github-actions-release-strategies/"
+    }
+  ],
+  "https://www.redblobgames.com/": [
+    {
+      "title": "Introduction to the A* Algorithm",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
+    }
+  ],
+  "https://jakewharton.com/blog/": [
+    {
+      "title": "Let’s defuse the Compose BOM",
+      "url": "https://jakewharton.com/defuse-the-compose-bom/"
+    }
+  ],
+  "https://research.swtch.com/": [
+    {
+      "title": "Differential Coverage for Debugging",
+      "url": "https://research.swtch.com/diffcover"
+    }
+  ],
+  "https://blog.acolyer.org/": [
+    {
+      "title": "End-to-end entity resolution for big data",
+      "url": "https://blog.acolyer.org/2020/12/14/entity-resolution/"
+    }
+  ],
+  "https://ishadeed.com/articles/": [
+    {
+      "title": "An Interactive Guide to CSS Container Queries",
+      "url": "https://ishadeed.com/article/css-container-query-guide/"
+    }
+  ],
+  "https://blog.brujordet.no": [
+    {
+      "title": "Let your path configure git",
+      "url": "https://blog.brujordet.no/post/productivity/let_your_path_configure_git/"
+    }
+  ],
+  "https://shadowfacts.net": [
+    {
+      "title": "Custom Property Wrappers in SwiftUI",
+      "url": "https://shadowfacts.net/2025/swiftui-property-wrappers/"
+    },
+    {
+      "title": "SwiftUI Preferences",
+      "url": "https://shadowfacts.net/2025/swiftui-preferences/"
+    }
+  ],
+  "https://atha.io": [
+    {
+      "title": "The more confident the machine looks",
+      "url": "https://atha.io/blog/2026-04-17-the-more-confident-the-machine-looks"
+    }
+  ],
+  "https://mjtsai.com/blog/": [
+    {
+      "title": "UK child protections and messaging",
+      "url": "https://mjtsai.com/blog/2026/01/13/uk-child-protections-and-messaging-backdoor/"
+    }
+  ],
+  "https://cloudberry.engineering": [
+    {
+      "title": "Security as Backpressure for Coding Agents",
+      "url": "https://cloudberry.engineering/article/security-as-backpressure-for-coding-agents/"
+    }
+  ],
+  "https://wantguns.dev": [
+    {
+      "title": "Anchor your .gitignore entries",
+      "url": "https://wantguns.dev/blog/anchor-your-gitignore-entries/"
+    }
+  ],
+  "https://nithinbekal.com": [
+    {
+      "title": "Migrating from Devise to Rails authentication",
+      "url": "https://nithinbekal.com/posts/devise-to-rails-auth/"
+    }
+  ],
+  "https://www.dodgycoder.net/": [
+    {
+      "title": "The Great AI Arbitrage",
+      "url": "https://www.dodgycoder.net/2026/03/the-great-ai-arbitrage.html"
+    }
+  ],
+  "https://blog.miloslavhomer.cz": [
+    {
+      "title": "Overwhelmed by AI Bots",
+      "url": "https://blog.miloslavhomer.cz/overwhelmed-by-ai-bots/"
+    }
+  ],
+  "https://cendyne.dev/posts/": [
+    {
+      "title": "Can you even own a passkey?",
+      "url": "https://cendyne.dev/posts/2026-09-06-can-you-even-own-a-passkey.html"
+    }
+  ],
+  "https://fatbobman.com/en/": [
+    {
+      "title": "Swift Weekly issue 165",
+      "url": "https://fatbobman.com/en/weekly/issue-165/"
+    }
+  ],
+  "https://chuck.is/writing/": [
+    {
+      "title": "3-2-1 Backup Strategy",
+      "url": "https://chuck.is/paranoid/"
+    }
+  ],
+  "https://tomverbeure.github.io": [
+    {
+      "title": "Making replacement Tektronix knobs",
+      "url": "https://tomverbeure.github.io/2026/12/06/Tektronix-TDS-Replacement-Knobs.html"
+    }
+  ],
+  "https://wretched.computer": [
+    {
+      "title": "A developer’s position on generative AI",
+      "url": "https://wretched.computer/post/gen-ai"
+    }
+  ],
+  "https://rickcarlino.com": [
+    {
+      "title": "How Gnutella scaled query traffic",
+      "url": "https://rickcarlino.com/notes/p2p/how-gnutella-scaled-to-handle-query-traffic.html"
+    }
+  ],
+  "https://www.allendowney.com/blog/": [
+    {
+      "title": "Estimating abundance is hard",
+      "url": "https://www.allendowney.com/blog/2026/12/12/estimating-abundance-is-hard/"
+    }
+  ],
+  "https://keepitwiel.github.io": [
+    {
+      "title": "Local inference on a Raspberry Pi",
+      "url": "https://keepitwiel.github.io/2026/10/24/local-inference-on-a-raspberry-pi.html"
+    }
+  ],
+  "https://ivanmagda.dev": [
+    {
+      "title": "Swift synchronization benchmarks",
+      "url": "https://ivanmagda.dev/posts/swift-synchronization-benchmarks/"
+    }
+  ],
+  "https://sathyasays.com": [
+    {
+      "title": "Debugging a home server outage",
+      "url": "https://sathyasays.com/e1000e-hardware-unit-hang/"
+    }
+  ],
+  "https://greenman.org": [
+    {
+      "title": "Testing is Engineering",
+      "url": "https://greenman.org/posts/testing-is-engineering/"
+    }
+  ],
+  "https://blog.alexellis.io": [
+    {
+      "title": "Building a code review bot",
+      "url": "https://blog.alexellis.io/ai-code-review-bot/"
+    }
+  ],
+  "https://ryansouthgate.com": [
+    {
+      "title": "Self-hosting through a traffic spike",
+      "url": "https://ryansouthgate.com/surviving-front-page-hacker-news/"
+    }
+  ],
+  "https://blog.tanyakhovanova.com": [
+    {
+      "title": "Sleeping Beauty and ChatGPT",
+      "url": "https://blog.tanyakhovanova.com/2026/10/sleeping-beauty-and-chatgpt/"
+    }
+  ],
+  "https://satyamkapoor.com/posts/": [
+    {
+      "title": "User authentication in Germany",
+      "url": "https://satyamkapoor.com/posts/germanys-unique-user-authentication/"
+    }
+  ],
+  "https://kristaps.me": [
+    {
+      "title": "A weather API using x402",
+      "url": "https://kristaps.me/blog/x402-ai-agent-stablecoin-payments/"
+    }
+  ],
+  "https://swiftandmemes.com/": [
+    {
+      "title": "Refactoring an RxSwift monolith",
+      "url": "https://swiftandmemes.com/how-to-refactor-rxswift-monolith-into-modular-swift-app/"
+    }
+  ],
+  "https://tom-dickson.com": [
+    {
+      "title": "A prompt pattern for completing an epic",
+      "url": "https://tom-dickson.com/blog/epic-goal-prompt-pattern/"
+    }
+  ],
+  "https://andreafortuna.org/": [
+    {
+      "title": "AI, quantum computing and encryption",
+      "url": "https://andreafortuna.org/2026/12/09/ai-quantum-cryptography/"
+    }
+  ]
+}

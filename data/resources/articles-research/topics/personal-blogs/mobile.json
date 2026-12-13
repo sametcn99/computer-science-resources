@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:35:38Z",
       "description": "Android, Kotlin and library engineering.",
       "summary": "Browse Jake Wharton's Posts for articles about Android, Kotlin and library engineering. Its posts cover developer explanations of how language and platform features influence mobile code.",
-      "price": "free"
+      "price": "free",
+      "exercise": "List the Compose dependencies in a sample project and mark which versions the bill of materials supplies."
     },
     {
       "name": "Mike Ash's NSBlog",
@@ -89,9 +90,10 @@
       "name": "The Ian Atha Museum of Internet Curiosities",
       "url": "https://atha.io",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Explore AI systems and programming through “The LLM Said 'You're Absolutely Right.' She Quit Treatment, Pressed Charges.” and related posts.",
-      "summary": "Read “The LLM Said 'You're Absolutely Right.' She Quit Treatment, Pressed Charges.” alongside “Introducing BabaBASIC: QBasic 4.5 on Android”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Product designers can use Ian Atha’s writing on the apparent confidence of machine responses to think about trust.",
+      "summary": "Product designers can use Ian Atha’s writing on the apparent confidence of machine responses to think about trust. His BabaBASIC project offers a second example of a user interface built around a familiar interaction.",
+      "price": "free",
+      "exercise": "Sketch a result screen that separates a generated claim from the evidence a reader can check."
     },
     {
       "name": "Birchtree",
@@ -137,9 +139,10 @@
       "name": "Shadowfacts",
       "url": "https://shadowfacts.net",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Shadowfacts on ai, software and key-value.",
-      "summary": "For developers evaluating AI tools, the archive pairs “They Don't Have to Be Horrible” with “Custom Property Wrappers in SwiftUI”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Trace SwiftUI view state with custom property wrappers and preferences.",
+      "summary": "Building a SwiftUI component that needs access to view state? Shadowfacts explains how a custom property wrapper can package that access. The companion article on preferences shows how a child can pass information up the view hierarchy.",
+      "price": "free",
+      "exercise": "Sketch which view owns a value and which views read it. Contrast that with a child reporting its width to an ancestor."
     },
     {
       "name": "Digital Bunker",
@@ -147,14 +150,6 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "description": "Read Digital Bunker on iOS, APIs and macOS.",
       "summary": "For programmers familiar with basic syntax, the archive pairs “I Built a Run in iOS Simulator Button for Pull Requests” with “Building SimTag: A Deep Dive Through macOS Window APIs, CoreSimulator, DerivedData, and Git”. Use the first article to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
-      "price": "free"
-    },
-    {
-      "name": "Gunwant Jain",
-      "url": "https://wantguns.dev",
-      "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Gunwant Jain on AI, GPU and infrastructure.",
-      "summary": "For developers evaluating AI tools, the archive pairs “Weeknote #3: Sunday, 5th July 2026” with “Anchor your .gitignore entries”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
     },
     {
@@ -171,14 +166,6 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "description": "Read I'm Konstantin on website and Concurrency.",
       "summary": "Read “Meet Inlay, a Gleam library to embed common urls on your website” alongside “My (Concurrency) Wishlist for Xcode 27”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
-      "price": "free"
-    },
-    {
-      "name": "Dodgy Coder",
-      "url": "https://www.dodgycoder.net/",
-      "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Dodgy Coder on AI and Server.",
-      "summary": "Read “The Great AI Arbitrage: making a killing before your client wises up” alongside “Dark IT Patterns: The Rainy Day Server Pool”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
     },
     {
@@ -201,9 +188,10 @@
       "name": "Fatbobman",
       "url": "https://fatbobman.com/en/",
       "addedAt": "2026-12-12T23:12:53Z",
-      "description": "Explore AI systems through “A Few Reflections on Learning and Building with AI Agents Over the Past Few Months” and other articles.",
-      "summary": "Read “A Few Reflections on Learning and Building with AI Agents Over the Past Few Months” alongside “AI-Friendly Frameworks: As Abstraction Moves Up, How Can Verification Keep Pace?”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Fatbobman’s English Swift newsletter connects SwiftUI framework decisions with day-to-day app development.",
+      "summary": "Fatbobman’s English Swift newsletter connects SwiftUI framework decisions with day-to-day app development. Issue 165 looks back at the discussion around opening the framework’s source.",
+      "price": "free",
+      "exercise": "Choose a SwiftUI behavior and separate the documented guarantee from what you observed in one release."
     },
     {
       "name": "Mihaela Mihaljević Jakić",
@@ -265,9 +253,10 @@
       "name": "Ivan Magda",
       "url": "https://ivanmagda.dev",
       "addedAt": "2026-12-12T23:12:53Z",
-      "description": "Explore AI systems and programming through “An Agent Framework Hiding Inside a Session: Dynamic Profiles in Foundation Models” and other articles.",
-      "summary": "For developers evaluating AI tools, “An Agent Framework Hiding Inside a Session: Dynamic Profiles in Foundation Models” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Swift synchronization benchmarks: Mutex, locks, queues, atomics, and actors on real iPhones” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Ivan Magda compares Swift synchronization strategies on iPhones.",
+      "summary": "Ivan Magda compares Swift synchronization strategies on iPhones. Developers choosing how to share state can examine the benchmark workload before applying a result to an app with different contention.",
+      "price": "free",
+      "exercise": "Describe a counter with one writer and then several writers. Predict which timings would change."
     },
     {
       "name": "Majid Jabrayilov",
@@ -302,20 +291,13 @@
       "price": "free"
     },
     {
-      "name": "Kristaps Grinbergs",
-      "url": "https://kristaps.me",
-      "addedAt": "2026-12-12T23:12:53Z",
-      "description": "Explore AI systems and programming through “What is x402? How I charged a weather API in stablecoins so an AI agent could pay” and other articles.",
-      "summary": "In “What is x402? How I charged a weather API in stablecoins so an AI agent could pay”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Creating Interactive Maps with Custom Markers Using SwiftUI in iOS 17” next. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
-    },
-    {
       "name": "Pawel Kozielecki",
       "url": "https://swiftandmemes.com/",
       "addedAt": "2026-12-12T23:12:53Z",
-      "description": "Explore AI systems through “Developer Skills After AI: Survival of the Valuable” and other articles.",
-      "summary": "In “Developer Skills After AI: Survival of the Valuable”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “AI Broke Code Review. Here’s How to Rebuild It” next. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Swift and Memes explains iOS architecture through changes to existing code.",
+      "summary": "Swift and Memes explains iOS architecture through changes to existing code. The RxSwift walkthrough gives maintainers a starting point for isolating a feature before reorganizing an entire application.",
+      "price": "free",
+      "exercise": "Choose one screen and draw its dependencies before and after moving it into a module."
     },
     {
       "name": "Alex Zhuk",
@@ -1019,6 +1001,110 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "description": "Explore developer tools through “10× faster Xcode CI builds with slot caching” and other articles.",
       "summary": "Start with “10× faster Xcode CI builds with slot caching” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Saving $4000+/month with self-hosted runners”. Which steps are specific to one environment and which could you reuse?",
+      "price": "free"
+    },
+    {
+      "name": "Benjamin Scholtysik",
+      "url": "https://benjaminscholtysik.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore mobile app development through “The impact of the App Center SDK for iOS on your app’s binary size” and related posts.",
+      "summary": "Mobile developers can use “The impact of the App Center SDK for iOS on your app’s binary size” and “Distributing your iOS app with an arm64e slice” to compare the author’s decisions in two different settings. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "iOSTutorialJunction",
+      "url": "https://iostutorialjunction.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse iOSTutorialJunction for practical perspectives on mobile app development.",
+      "summary": "Mobile developers can use “Asking user to rate or review app in iOS – Swift Tutorial” and “Integrate Google Firebase Crashlytics in iOS app using swift” to compare the author’s decisions in two different settings. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Jordan Morgan",
+      "url": "https://www.swiftjectivec.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore mobile app development through “iPhone Duo: First Developer Good-to-Knows” and related posts.",
+      "summary": "For mobile developers, “Early Design Explorations for iPhone Duo Layouts” offers a second perspective on the ideas in “iPhone Duo: First Developer Good-to-Knows”. Read the two together with this question in mind. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Craig Hockenberry",
+      "url": "https://furbo.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study mobile app development with examples from Craig Hockenberry.",
+      "summary": "Start with “UIKit from SwiftUI on the iPhone Duo” and follow it with “SimBuddy 2 – A Better BFF”. For mobile developers, the two posts raise a practical question. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "William Woody",
+      "url": "https://chaosinmotion.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore mobile app development through “SwiftUI style recomposition in AppKit/UIKit” and related posts.",
+      "summary": "Mobile developers can use “SwiftUI style recomposition in AppKit/UIKit” and “I hate Swift.” to compare the author’s decisions in two different settings. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Becky Hansmeyer",
+      "url": "https://www.beckyhansmeyer.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore mobile app development through “Adding a Gradient to Large Title Text in SwiftUI or UIKit” and related posts.",
+      "summary": "Mobile developers can start with “Adding a Gradient to Large Title Text in SwiftUI or UIKit” and compare the approach with “A Few Thoughts on the Eve of WWDC”. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Benjamin Mayo",
+      "url": "https://bzamayo.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “App Icons Should Be Iconic” and other articles on mobile app development.",
+      "summary": "Mobile developers can use “App Icons Should Be Iconic” and “iPhone Duo” to compare the author’s decisions in two different settings. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Bryce Bostwick",
+      "url": "https://bryce.co/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore mobile app development through “Tricking iOS Into Animating App Icons” and related posts.",
+      "summary": "In this archive, mobile developers can explore “Tricking iOS Into Animating App Icons” alongside “Non-Numeric App Badges on iOS”. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Codakuma",
+      "url": "https://codakuma.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Making your iOS app more accessible with dynamic type” and other articles on mobile app development.",
+      "summary": "In this archive, mobile developers can explore “Making your iOS app more accessible with dynamic type” alongside “Why I returned my iPhone Duo”. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Darryl Bayliss",
+      "url": "https://darrylbayliss.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore mobile app development through “Protecting Backends using Firebase App Check for Android” and related posts.",
+      "summary": "Mobile developers can use “Protecting Backends using Firebase App Check for Android” and “Six App Store Rejections Later, Buildhorn Is Live: Shipaton at Week Eight” to compare the author’s decisions in two different settings. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Hesham Abd-Elmegid",
+      "url": "https://hesh.am/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore mobile app development through “Exploring iOS 14: Crash Reporting using MetricKit” and related posts.",
+      "summary": "Start with “Exploring iOS 14: Crash Reporting using MetricKit” and follow it with “Free Mentorship for iOS Developers”. For mobile developers, the two posts raise a practical question. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Contagious – iOS",
+      "url": "https://contagious.dev/blog/category/ios/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Contagious – iOS for practical perspectives on mobile app development.",
+      "summary": "In this archive, mobile developers can explore “Getting the owner identity and name from CloudKit’s CKShare in iOS 26” alongside “CloudKit Sharing: Five Tips and Tricks”. Which parts of the implementation depend on a specific device or platform?",
+      "price": "free"
+    },
+    {
+      "name": "Keith Harrison",
+      "url": "https://useyourloaf.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Keith Harrison for practical perspectives on mobile app development.",
+      "summary": "Start with “Format Swift with a Git Commit Hook” and follow it with “SwiftUI Custom URL Schemes”. For mobile developers, the two posts raise a practical question. Which parts of the implementation depend on a specific device or platform?",
       "price": "free"
     }
   ]

@@ -1,3 +1,4 @@
+import { startingArticles } from '../../../../shared/reading'
 import { detailRevision } from '../../../../shared/page-revisions'
 import { SourcePreview } from '../../source-preview'
 import { metadataFor, resourceCopy, schemaPage } from '../../seo'
@@ -136,6 +137,27 @@ export default async function Detail(props: Props) {
           <DetailActions row={row} />
         </div>
         <p>{summary}</p>
+        {startingArticles(row.url).length > 0 && (
+          <section aria-label="Reading suggestions" className="mt-4">
+            <h2 className="text-base font-semibold">Start with the original writing</h2>
+            <ul className="mt-2 grid gap-2">
+              {startingArticles(row.url).map((article) => (
+                <li key={article.url}>
+                  <a
+                    className="text-(--accent) underline underline-offset-4"
+                    data-umami-event="source_visit"
+                    data-umami-event-placement="reading"
+                    data-umami-event-topic={row.topic}
+                    data-umami-event-price={row.price}
+                    href={article.url}
+                  >
+                    {article.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {task && (
           <section className="my-4 rounded-xl bg-(--slate-3) p-4">
             <h2 className="text-base font-semibold">Try this exercise</h2>

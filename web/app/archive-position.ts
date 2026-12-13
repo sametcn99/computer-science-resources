@@ -24,6 +24,7 @@ export function trackResource(event: MouseEvent) {
     return
   const link = event.target.closest<HTMLAnchorElement>('.results .resource a')
   if (!link) return
+  if (link.closest('[data-compact-member]')) return
   const card = link.closest('li')!
   history.replaceState(
     {
@@ -55,7 +56,7 @@ export function restoreResource() {
   if (!link) return
   if (!exact) notify('The list changed. Showing a nearby result.')
   const details = link.closest('details')
-  if (details) {
+  if (details && !details.open) {
     details.dataset.restore = 'true'
     details.open = true
   }

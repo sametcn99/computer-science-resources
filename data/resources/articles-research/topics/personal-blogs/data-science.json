@@ -249,9 +249,10 @@
       "name": "Probably Overthinking It",
       "url": "https://www.allendowney.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Probably Overthinking It on Agentic, Data Science and Java.",
-      "summary": "Read “An Agentic Data Science Story” alongside “Think Java, but interactive”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Allen Downey’s statistics essays start from concrete questions about incomplete observations.",
+      "summary": "Allen Downey’s statistics essays start from concrete questions about incomplete observations. The abundance example is useful for readers trying to infer a population size from a sample.",
+      "price": "free",
+      "exercise": "Sketch two populations of different sizes that could plausibly produce the same observations."
     },
     {
       "name": "Michael R. Bock",
@@ -297,9 +298,10 @@
       "name": "Tanya Khovanova's Math Blog",
       "url": "https://blog.tanyakhovanova.com",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Explore AI systems and software engineering through “Sleeping Beauty and ChatGPT” and related posts.",
-      "summary": "Start with “Sleeping Beauty and ChatGPT” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Immensely Questionable Tests”. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Tanya Khovanova uses mathematical puzzles to explore how assumptions affect an answer.",
+      "summary": "Tanya Khovanova uses mathematical puzzles to explore how assumptions affect an answer. Compare her Sleeping Beauty articles with the discussion of ChatGPT’s reasoning about the same probability problem.",
+      "price": "free",
+      "exercise": "Write down what counts as one observation before assigning a probability."
     },
     {
       "name": "yurichev.com",
@@ -315,14 +317,6 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "description": "Explore software engineering through “Anatomy of a Test” and related posts.",
       "summary": "Read “Anatomy of a Test” alongside “Pushing and Pulling: Three Reactivity Algorithms”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
-      "price": "free"
-    },
-    {
-      "name": "Tom Dickson's blog",
-      "url": "https://tom-dickson.com",
-      "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Explore AI systems through “A prompt pattern for working an epic to completion” and related posts.",
-      "summary": "For developers evaluating AI tools, the archive pairs “A prompt pattern for working an epic to completion” with “Building My Own AI-Native Cloudflare Hosted Project Management Tool”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
     },
     {
@@ -491,6 +485,214 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "description": "Explore AI systems and data storage through “AI Reproduction of Lin’s Busy Beaver Proof” and other articles.",
       "summary": "In “AI Reproduction of Lin’s Busy Beaver Proof”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Blanking Beavers: Results and Open Problems” next. Which claims rest on observed results, and which would need a controlled test?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Joffe",
+      "url": "https://www.benjoffe.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study algorithms and data analysis with examples from Ben Joffe.",
+      "summary": "Programmers studying data can use “An 8x Faster Hebrew Date Algorithm” and “A Very Fast 64–Bit Date Algorithm: 30-40% faster” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Deeply Trivial",
+      "url": "https://www.deeplytrivial.com/search/label/R%20code",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Flying Saucers and Bright Lights: A Data Visualization” and other articles on algorithms and data analysis.",
+      "summary": "For programmers studying data, “Statistics Sunday: My 2019 Reading” offers a second perspective on the ideas in “Flying Saucers and Bright Lights: A Data Visualization”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Ethan N. Epperly",
+      "url": "https://www.ethanepperly.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ethan N. Epperly for practical perspectives on algorithms and data analysis.",
+      "summary": "For programmers studying data, “A Neat Not-Randomized Algorithm: Polar Express” offers a second perspective on the ideas in “Note to Self: Trace Estimation with Tensor Products”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Minireference",
+      "url": "https://minireference.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “Sales pitch about why you should learn statistics” and related posts.",
+      "summary": "Programmers studying data can use “Sales pitch about why you should learn statistics” and “No Bullshit Guide to Statistics prerelease” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "R Psychologist",
+      "url": "https://rpsychologist.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “Why linear mixed-effects models are probably not the solution to your missing data problems” and related posts.",
+      "summary": "Programmers studying data can use “Why linear mixed-effects models are probably not the solution to your missing data problems” and “New paper: The consequences of ignoring therapist effects in longitudinal data analysis” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Pravesh Koirala",
+      "url": "https://praveshkoirala.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “Manifesto: Code as an alternative to Mathematics” and related posts.",
+      "summary": "Programmers studying data can start with “Manifesto: Code as an alternative to Mathematics” and compare the approach with “Personal cryptography: the return of security via obscurity”. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Jon Keegan",
+      "url": "https://www.beautifulpublicdata.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Visualizing Ship Movements with AIS Data” and other articles on algorithms and data analysis.",
+      "summary": "In this archive, programmers studying data can explore “Visualizing Ship Movements with AIS Data” alongside “50,000 boat names”. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Alex Molas",
+      "url": "https://www.alexmolas.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Alex Molas for practical perspectives on algorithms and data analysis.",
+      "summary": "Programmers studying data can use “Bayesian A/B testing is not immune to peeking” and “Three symmetric math riddles” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Bjarke Hautop Kristensen",
+      "url": "https://bjarkehautop.github.io/Website/blog.html#category=R",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “Data wrangling in R, Python, and Julia” and related posts.",
+      "summary": "For programmers studying data, “A new take on documentation sites for R packages” offers a second perspective on the ideas in “Data wrangling in R, Python, and Julia”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Litt",
+      "url": "https://www.daniellitt.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study algorithms and data analysis with examples from Daniel Litt.",
+      "summary": "Programmers studying data can use “A beginning for mathematics” and “The End of Mathematics” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Danielle Navarro",
+      "url": "https://blog.djnavarro.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Markdown styling in R plots and tables” and other articles on algorithms and data analysis.",
+      "summary": "For programmers studying data, “Bayesian Emax regression using brms” offers a second perspective on the ideas in “Markdown styling in R plots and tables”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Eran Raviv",
+      "url": "https://eranraviv.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “Statistical Shrinkage (3)” and related posts.",
+      "summary": "In this archive, programmers studying data can explore “Statistical Shrinkage (3)” alongside “Rython tips and tricks – Snippets”. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "GAMbler",
+      "url": "https://ecogambler.netlify.app/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Simulating data for model exploration in R” and other articles on algorithms and data analysis.",
+      "summary": "Start with “Simulating data for model exploration in R” and follow it with “Compositional modeling of plant communities with Dirichlet regression”. For programmers studying data, the two posts raise a practical question. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Graham Shawcross",
+      "url": "https://grahamshawcross.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study algorithms and data analysis with examples from Graham Shawcross.",
+      "summary": "Programmers studying data can start with “Twelve Tone Algorithm” and compare the approach with “Königsberg Bridges”. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Ji-Ha",
+      "url": "https://jiha-kim.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Autoregression vs Diffusion - Understanding Sampling via Optimal Transport” and other articles on algorithms and data analysis.",
+      "summary": "For programmers studying data, “Fast Tight Spectral-Norm Bounds” offers a second perspective on the ideas in “Autoregression vs Diffusion - Understanding Sampling via Optimal Transport”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "JoshJers' Ramblings",
+      "url": "https://drilian.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “FFTs Part 6: The FFT-20XX Real-Input Algorithm(s)” and related posts.",
+      "summary": "Start with “FFTs Part 6: The FFT-20XX Real-Input Algorithm(s)” and follow it with “FFTs Part 5: The FFT-20XX Complex-Input Algorithm”. For programmers studying data, the two posts raise a practical question. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "modTools",
+      "url": "https://modtools.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “Getting continent, mainland and island maps in R” and related posts.",
+      "summary": "Programmers studying data can use “Getting continent, mainland and island maps in R” and “Getting marine polygon maps in R” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "R / Notes",
+      "url": "https://f.briatte.org/r/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “Tutorials in Applied Statistics with R (and RStudio)” and related posts.",
+      "summary": "For programmers studying data, “Data Science with R (and RStudio)” offers a second perspective on the ideas in “Tutorials in Applied Statistics with R (and RStudio)”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Everyday Is A School Day – R",
+      "url": "https://www.kenkoonwong.com/categories/r/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study algorithms and data analysis with examples from Everyday Is A School Day – R.",
+      "summary": "Start with “AIPW -> DML -> calibrated DML: My Scratchpad -> Messy Notes” and follow it with “My Messy Notes of Learning MICE From Scratch”. For programmers studying data, the two posts raise a practical question. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Rverse Analytics",
+      "url": "https://rverseanalytics.com/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study algorithms and data analysis with examples from Rverse Analytics.",
+      "summary": "For programmers studying data, “Building a Traceability Matrix for Statistical Programming (Without Maintaining It by Hand)” offers a second perspective on the ideas in “How to Install R and RStudio (2026): Step-by-Step with Screenshots”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian Pölsterl",
+      "url": "https://k-d-w.org/tags/python/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “scikit-survival 0.28.0 released” and other articles on algorithms and data analysis.",
+      "summary": "In this archive, programmers studying data can explore “scikit-survival 0.28.0 released” alongside “scikit-survival 0.26.0 released”. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Speculative Branches",
+      "url": "https://specbranch.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Returning to Perfect Randomness” and other articles on algorithms and data analysis.",
+      "summary": "For programmers studying data, “Contemplating Randomness” offers a second perspective on the ideas in “Returning to Perfect Randomness”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Stephen Royle",
+      "url": "https://quantixed.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Running Around: an R package to analyse Garmin running data” and other articles on algorithms and data analysis.",
+      "summary": "Programmers studying data can use “Running Around: an R package to analyse Garmin running data” and “Get Better: loading multiple csv files in R” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Sandmann",
+      "url": "https://tomsing1.github.io/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore algorithms and data analysis through “anndataR: converting single-cell data, from R to python and back” and related posts.",
+      "summary": "Programmers studying data can start with “anndataR: converting single-cell data, from R to python and back” and compare the approach with “Dipping my toes into the ducklake: Exploring gene expression data with R and python”. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Timothée Giraud",
+      "url": "https://rcarto.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Timothée Giraud for practical perspectives on algorithms and data analysis.",
+      "summary": "In this archive, programmers studying data can explore “mapsf.gui: a shiny app to make maps with R” alongside “Using OpenStreetMap with R :: CHEAT SHEET”. What assumptions about the data would you check before applying a similar method?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Palmer",
+      "url": "https://remlapmot.github.io/tag/r/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Tom Palmer for practical perspectives on algorithms and data analysis.",
+      "summary": "For programmers studying data, “Launch RStudio, Positron, and other Data Science apps from your Finder Toolbar” offers a second perspective on the ideas in “Investigating running R on RISC-V thanks to r-base on Ubuntu”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
     }
   ]

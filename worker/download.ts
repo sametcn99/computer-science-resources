@@ -40,7 +40,7 @@ export async function publicFetch(
       ...(validators?.etag ? { 'If-None-Match': validators.etag } : {}),
       ...(validators?.modified ? { 'If-Modified-Since': validators.modified } : {}),
       host: url.hostname,
-      'user-agent': 'CSBuddyPreview/1.0 (+https://github.com/sametcn99/computer-science-resources)',
+      'user-agent': 'CSBuddyPreview/1.0 (+https://csbuddy.dev/publishers)',
       accept:
         mode === 'ranks'
           ? 'text/plain, text/csv'

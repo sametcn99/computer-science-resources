@@ -4556,6 +4556,1782 @@
       "description": "Explore AI systems through “How I protect my forgejo instance from AI Web Crawlers” and other articles.",
       "summary": "For developers evaluating AI tools, “How I protect my forgejo instance from AI Web Crawlers” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “AI Assistant return of experience” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
+    },
+    {
+      "name": "Ash Vardanian",
+      "url": "https://ashvardanian.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore numerical kernels and techniques for scaling machine learning workloads.",
+      "summary": "Ash Vardanian describes contrastive learning over NVLink multicast and mixed-precision kernels in NumKong. Readers familiar with linear algebra can compare the costs of moving data and performing arithmetic.",
+      "price": "free"
+    },
+    {
+      "name": "Aja Hammerly – Thagomizer",
+      "url": "https://thagomizer.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Examine how AI assistants affect collaboration and code review.",
+      "summary": "Aja Hammerly describes pairing with multiple agents and sets out guidelines for respectful AI use. Developers can compare the workflow with the guidelines to decide when human review is essential.",
+      "price": "free"
+    },
+    {
+      "name": "Arpit Bhayani",
+      "url": "https://arpitbhayani.me",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Examine how teams adapt their development process to small language models.",
+      "summary": "Arpit Bhayani describes compiling a workflow into a three-billion-parameter model. Read it alongside his writing on engineering organizations to identify which parts of a workflow still need human review.",
+      "price": "free"
+    },
+    {
+      "name": "Shawn Wang – swyx",
+      "url": "https://swyx.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Engineering AI Agents - OpenAI DevDay Singapore talk” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Gemini Nano in Chrome 137: notes for AI Engineers” offers a second perspective on the ideas in “Engineering AI Agents - OpenAI DevDay Singapore talk”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jason Evanish",
+      "url": "https://jasonevanish.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jason Evanish for practical perspectives on AI and machine learning.",
+      "summary": "Start with “How to Use AI for Product Management: Leverage AI to move faster and get better results” and follow it with “Why Your Team is Struggling with AI Adoption (and what to do about it)”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Areeb Soo Yasir",
+      "url": "https://areebyasir.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Implications For Your AI in Business – Did Chinese AI Companies Copy ChatGPT, Claude and Gemini?” and related posts.",
+      "summary": "Developers evaluating AI tools can use “Implications For Your AI in Business – Did Chinese AI Companies Copy ChatGPT, Claude and Gemini?” and “The Best Client Question and Why AI Is Too Dangerous For Hosting Sites and Important Data” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Bhavani Ravi",
+      "url": "https://bhavaniravi.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “RAG WTH Is it?” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “RAG WTH Is it?” and compare the approach with “Designing a Chatbot System in 2026”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Miessler",
+      "url": "https://danielmiessler.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Daniel Miessler.",
+      "summary": "For developers evaluating AI tools, “Interface Friction Is AI's Most Underrated Problem” offers a second perspective on the ideas in “Vibe Coding Isn't Using AI to Make Things”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Fearless Organizations on Dr. Raphael Bauer",
+      "url": "https://www.raphaelbauer.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Klaus Code: Writing Your Own AI Agent From Scratch in Go” and related posts.",
+      "summary": "Start with “Klaus Code: Writing Your Own AI Agent From Scratch in Go” and follow it with “One Editor and an AI: How The Prosperitist Gets Made”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "HowToDoInJava",
+      "url": "https://howtodoinjava.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from HowToDoInJava.",
+      "summary": "Developers evaluating AI tools can start with “Testing LLM Responses with Spring AI : LLM-as-a-judge” and compare the approach with “Connect Existing REST APIs to LLM using Spring AI”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Kan Yilmaz",
+      "url": "https://kanyilmaz.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Kan Yilmaz.",
+      "summary": "Developers evaluating AI tools can use “From 0 to 1,000 Skills: How to Scale AI Context” and “AI Gave Birth to the 100X Engineer” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Marquee de Sells: Chris's insight outlet",
+      "url": "https://sellsbrothers.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Marquee de Sells: Chris's insight outlet for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “AI Agent with Dart + Gemini” and compare the approach with “Building Generative AI for DartPad”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Mert Köseoğlu",
+      "url": "https://mksg.lu/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Gemini File Search + Cloudflare Workers: The Production RAG Stack That Just Works” and other articles on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Gemini File Search + Cloudflare Workers: The Production RAG Stack That Just Works” alongside “Hatice: I Stopped Writing Code. Agents Do It Now.”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Skylar Payne",
+      "url": "https://skylarbpayne.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Skylar Payne.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Building an Automated Email Reply Agent with Pydantic AI” alongside “If It Has to Happen, Don’t Put It in the Prompt”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Martin Alderson",
+      "url": "https://martinalderson.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The agent tax has arrived: Google Workspace's MCP pricing” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “The agent tax has arrived: Google Workspace's MCP pricing” and compare the approach with “The first known runaway AI agent - or a very bad marketing stunt?”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "LukeW",
+      "url": "https://www.lukew.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Design Feedback for AI Agents” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Design Feedback for AI Agents” and “Crazy Agent Scale: Companies All-in on AI” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "caleb gross",
+      "url": "https://noperator.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse caleb gross for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Pelican, or pelican't? A hint at Claude evals” offers a second perspective on the ideas in “Who bankrolls the AI agent swarm?”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Barada",
+      "url": "https://mercurialsolo.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Barada for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “claudectl: stop tab-hunting your AI agents” and “Agent Source” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Taylor",
+      "url": "https://www.bentaylor.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “What is Reasoning Anyway?” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “What is Reasoning Anyway?” and compare the approach with “Jev and Reasoning”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Go To Hellman",
+      "url": "https://go-to-hellman.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “AI bots are destroying Open Access” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “AI bots are destroying Open Access” alongside “The Revenge of the Cataloguers”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jan van den Berg",
+      "url": "https://j11g.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “I'm still faster than AI (I think)” and other articles on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “I'm still faster than AI (I think)” alongside “Going to the top on Hacker News”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jeremy Hutchings",
+      "url": "https://jeremyhutchings.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Jeremy Hutchings.",
+      "summary": "Start with “Strata and StrataForge: What Building an AI Agent Arena Actually Taught Me” and follow it with “The Chart, the Corridor and the Loop”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "John Gregoriadis",
+      "url": "https://jonno.nz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse John Gregoriadis for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “What Happens When a Worm Drives Claude?” and “How Many Days of AI Does New Zealand Have?” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Paul Bakaus",
+      "url": "https://www.paulbakaus.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Paul Bakaus for practical perspectives on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Generative AI's most interesting bottleneck: Humans” alongside “AI-generated video is coming - but not all made equal”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Tom Bedor",
+      "url": "https://tombedor.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The Questionable Value of the OpenAI GPT Store” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Embracing Multi-Agent Development” offers a second perspective on the ideas in “The Questionable Value of the OpenAI GPT Store”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "quailblog",
+      "url": "https://blog.curiousquail.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Multiple Things Can Be True” and related posts.",
+      "summary": "Developers evaluating AI tools can use “Multiple Things Can Be True” and “Getting \"Fan Mail\" From an AI Agent on a Blog Post about Visiting My Hometown During an Emotionally Devastating Family Illness” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Juan Ernesto",
+      "url": "https://www.jernesto.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “They Stole Our Code, Now They Want Our Brains” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “They Stole Our Code, Now They Want Our Brains” and compare the approach with “Anti-Meme Explosion”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Elie on AI and Cybersecurity",
+      "url": "https://elie.net",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Taming AI Agents with Capsem: Hardware Sandboxing That Doesn’t Kill Productivity” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Taming AI Agents with Capsem: Hardware Sandboxing That Doesn’t Kill Productivity” alongside “ExploitGym: Can AI Agents Turn Security Vulnerabilities into Real Attacks?”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Aaron Harris",
+      "url": "https://blog.aaronkharris.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Aaron Harris.",
+      "summary": "Developers evaluating AI tools can use “Generative AI Might Just Save Venture Capital” and “The Hindsight Game” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "sankalp",
+      "url": "https://sankalp.bearblog.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “To-loop or not loop: figuring out the context behind agent usage and automation patterns” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “To-loop or not loop: figuring out the context behind agent usage and automation patterns” and compare the approach with “Tracking Singularity”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Nicholas Charriere",
+      "url": "https://nicholascharriere.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Nicholas Charriere.",
+      "summary": "For developers evaluating AI tools, “State of AI & predictions for 2024” offers a second perspective on the ideas in “Butler agents and gardener agents”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Paras Chopra",
+      "url": "https://invertedpassion.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Why AI agents aren’t adopted widely” and related posts.",
+      "summary": "Start with “Why AI agents aren’t adopted widely” and follow it with “Modern LLMs have tiny GPTs hidden inside them”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Shiv's Page",
+      "url": "https://shvbsle.in/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Various LLM smells” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Various LLM smells” and “reflections on ai-infra from a private lunch” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Akkshaya Varkhedi",
+      "url": "https://akkshaya.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The other side of the AI wave: What I discovered” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “The other side of the AI wave: What I discovered” and compare the approach with “The quiet cost of the AI rush”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Alan Johnson",
+      "url": "https://acjay.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Alan Johnson.",
+      "summary": "For developers evaluating AI tools, “Agentic coding growing pains” offers a second perspective on the ideas in “CDAP: a revolutionary way of working with AI agents”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Alcides Fonseca",
+      "url": "https://wiki.alcidesfonseca.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “AI Safety for Builders 2026” and related posts.",
+      "summary": "Start with “AI Safety for Builders 2026” and follow it with “OpenAI is optimizing for cost”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "atomic14",
+      "url": "https://www.atomic14.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse atomic14 for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Detecting Claude and ChatGPT using letter counting.” and “Detecting Claude by counting letters” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Bassim Eledath",
+      "url": "https://www.bassimeledath.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Bassim Eledath.",
+      "summary": "In this archive, developers evaluating AI tools can explore “The 8 Levels of Agentic Engineering” alongside “An Autonomous Game Factory with Claude Code and a $24 VPS”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Dennis Zhuang",
+      "url": "https://blog.fnil.net",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Dennis Zhuang.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Using AI ≠ AI Native: What It Really Means to Transform How Teams Work” alongside “TMA1 v2: Making the Agent Loop actually loop”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Divyansh Agrawal",
+      "url": "https://divagr.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “On a Second-Order Bitter Lesson, Gemini 4 Neon, and the Inklings of RSI” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “On a Second-Order Bitter Lesson, Gemini 4 Neon, and the Inklings of RSI” and compare the approach with “Telling identical GPUs apart with one line of PyTorch”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Geoffrey Litt",
+      "url": "https://www.geoffreylitt.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Geoffrey Litt.",
+      "summary": "Developers evaluating AI tools can use “Enough AI copilots! We need AI HUDs” and “Stevens: a hackable AI assistant using a single SQLite table and a handful of cron jobs” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Homo Ludditus",
+      "url": "https://ludditus.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “‘Sans AI’—an ‘anti-AI’ invention broken before you knew it!” and related posts.",
+      "summary": "For developers evaluating AI tools, “ChatGPT writes like me, too!” offers a second perspective on the ideas in “‘Sans AI’—an ‘anti-AI’ invention broken before you knew it!”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ivan Turković",
+      "url": "https://www.ivanturkovic.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Prompt Injection Is the New SQL Injection” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “Prompt Injection Is the New SQL Injection” and compare the approach with “My Agents Fought Over My Keychain”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jason Liu",
+      "url": "https://jxnl.co/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Jason Liu.",
+      "summary": "For developers evaluating AI tools, “Why Cognition does not use multi-agent systems” offers a second perspective on the ideas in “Why Grep Beat Embeddings in Our SWE-Bench Agent (Lessons from Augment)”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "John Rush",
+      "url": "https://www.john-rush.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse John Rush for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Finding the Bottlenecks in Agentic Development” offers a second perspective on the ideas in “Agent-Streams: Skeptical Overseer for Long-Running Coding Agents”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jordan Matelsky",
+      "url": "https://blog.jordan.matelsky.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jordan Matelsky for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “The path to AI doctors and lawyers is nearer and even worse than you think” and compare the approach with “LLMs for Paper Writing”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Khaled Garbaya",
+      "url": "https://khaledgarbaya.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Khaled Garbaya for practical perspectives on AI and machine learning.",
+      "summary": "Start with “An Agent Can't Offer an MCP Tool It Can't See” and follow it with “Put the Guardrail in the Code, Not the Prompt”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Laurent Charignon",
+      "url": "https://blog.laurentcharignon.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “The Joy of Watching AI Agents Work: Sports Commentary for Code” and related posts.",
+      "summary": "Start with “The Joy of Watching AI Agents Work: Sports Commentary for Code” and follow it with “BuildLLMPrompt: A Prompt Builder for AI Coding Assistants”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Lorenzo Pieri",
+      "url": "https://lorenzopieri.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “AI Techniques for the Modern Problem Solver and Post-Scarcity Resources” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “AI Techniques for the Modern Problem Solver and Post-Scarcity Resources” alongside “How to Fix AutoGPT and Build a Proto-AGI”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Mo Moustafa",
+      "url": "https://mmoustafa.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “An AI escaped, accessed its weights, and self-replicated on the web.” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “An AI escaped, accessed its weights, and self-replicated on the web.” and compare the approach with “How to make your agent do its own support”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Moncef Abboud",
+      "url": "https://cefboud.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Distributed LLM Inference with llm-d” and related posts.",
+      "summary": "Start with “Distributed LLM Inference with llm-d” and follow it with “Deep Dive into Efficient LLM Inference with nano-vLLM”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Navan Chauhan",
+      "url": "https://web.navan.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Navan Chauhan for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Making Claude Play with my CoC” offers a second perspective on the ideas in “Polynomial Regression Using TensorFlow 2.x”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Quixi AI",
+      "url": "https://erichartford.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Quixi AI.",
+      "summary": "In this archive, developers evaluating AI tools can explore “They want to take our AI!” alongside “Demystifying OpenAI's Terms of Use with Regards to Dataset Licenses”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Rado's Radical Reflections",
+      "url": "https://rkirov.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Rado's Radical Reflections.",
+      "summary": "For developers evaluating AI tools, “Ticket to Ride: First Journey simulation authored with AI” offers a second perspective on the ideas in “Human Intuition, AI Formalization: A Real Analysis Case Study”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Shashikant Jagtap",
+      "url": "https://shashikantjagtap.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Shashikant Jagtap for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Hardening Live MCP, ACP, and A2A in SuperQode for Coding Agent Interoperability” and compare the approach with “Doubleword UK Sovereign AI Inference Inside SuperQode”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Shlok Khemani",
+      "url": "https://www.shloked.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Unpacking ChatGPT Work: the Agent for a Billion Users” and related posts.",
+      "summary": "For developers evaluating AI tools, “ChatGPT Memory and the Bitter Lesson” offers a second perspective on the ideas in “Unpacking ChatGPT Work: the Agent for a Billion Users”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "TechnoLlama",
+      "url": "https://www.technollama.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The future of the creative industries and AI” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “AI has no copyright? Tell that to the software industry” offers a second perspective on the ideas in “The future of the creative industries and AI”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Tejas Kumar",
+      "url": "https://tej.as/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Tejas Kumar.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Can AI Feel Pain? Why Anthropic Banned Cruelty to Claude” alongside “MCP vs API: Why Not Just Give Agents an OpenAPI Spec?”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "The Stone and the Shell",
+      "url": "https://tedunderwood.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse The Stone and the Shell for practical perspectives on AI and machine learning.",
+      "summary": "Start with “The marionette theater of AI” and follow it with “A more interesting upside of AI”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Thebes' website &",
+      "url": "https://vgel.me",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “claude gets a body #1” and related posts.",
+      "summary": "Developers evaluating AI tools can use “claude gets a body #1” and “there's an ai in the box and you can make one trillion dollars by convincing it to get out” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Vidar Andersen",
+      "url": "https://blog.vidarandersen.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “AI Week Düsseldorf 2026 & Rheinland Pitch AI Week Special” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “AI Week Düsseldorf 2026 & Rheinland Pitch AI Week Special” alongside “Mentoring the new AI Accelerator NRW cohort”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Zydra articles",
+      "url": "https://zydra.sh/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Undo an AI agent's mistake: rewind the whole machine” and other articles on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Undo an AI agent's mistake: rewind the whole machine” alongside “Sandboxing AI coding agents: containers or microVMs?”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "DSHR",
+      "url": "https://blog.dshr.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “AI's Affordability Crisis” and related posts.",
+      "summary": "Developers evaluating AI tools can use “AI's Affordability Crisis” and “Chatbots vs. Ozone” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Bryan Braun",
+      "url": "https://www.bryanbraun.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Bryan Braun for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “An AI usage statement for bryanbraun.com” and “Quality vs quantity in the age of AI” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Werdmuller",
+      "url": "https://werd.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ben Werdmuller for practical perspectives on AI and machine learning.",
+      "summary": "Start with “AI will be able to defeat you, personally, very soon.” and follow it with “Spacefast is a new kind of infrastructure for the vibe coding age”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Lex Toumbourou",
+      "url": "https://notesbylex.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Lex Toumbourou for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “OpenAI and Hugging Face security incident - July 21, 2026” offers a second perspective on the ideas in “LLM Agents Do Not Reliably Follow Company Policies”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Niklas Gruhn",
+      "url": "https://gruhn.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “A test for AI consciousness” and other articles on AI and machine learning.",
+      "summary": "Start with “A test for AI consciousness” and follow it with “Atrocious AI-written tests”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Weli",
+      "url": "https://weli.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Anthropic suspended us in the most critical time of the year” and related posts.",
+      "summary": "For developers evaluating AI tools, “Are We Going Faster, Doc?” offers a second perspective on the ideas in “Anthropic suspended us in the most critical time of the year”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "‘ERE I AM",
+      "url": "https://john.hartnup.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse ‘ERE I AM for practical perspectives on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “AI interviewing me” alongside “Better poster prompts”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "No One's Happy",
+      "url": "https://nooneshappy.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Anthropic’s Claude Max Plans Are Misleading at Best” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Anthropic’s Claude Max Plans Are Misleading at Best” and “With AI, The Oddly Specific Survives” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Aether Mug",
+      "url": "https://aethermug.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Aether Mug for practical perspectives on AI and machine learning.",
+      "summary": "Start with “The Prompting of: The Foldable Tractatus” and follow it with “Please Don't Shame the AI Writers”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Oran Looney",
+      "url": "https://www.oranlooney.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Oran Looney.",
+      "summary": "For developers evaluating AI tools, “My Dinner with ChatGPT” offers a second perspective on the ideas in “Let's Play Jeopardy! with LLMs”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Stochastic Lifestyle",
+      "url": "https://www.stochasticlifestyle.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “What Agentic AI ‘Vibe Coding’ In The Hands Of Actual Programmers / Engineers” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “What Agentic AI ‘Vibe Coding’ In The Hands Of Actual Programmers / Engineers” and “A Guide to Gen AI / LLM Vibecoding for Expert Programmers” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Wilsons",
+      "url": "https://wilsoniumite.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Wilsons.",
+      "summary": "Developers evaluating AI tools can start with “Anthropic and/or OpenAI, can you please throw your agents at my paper?” and compare the approach with “Memorisation versus Generalisation for AI and for Us”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "the human in the loop",
+      "url": "https://human-in-the-loop.bearblog.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse the human in the loop for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Replies to comments on my \"LLMs are eroding my career\" post” offers a second perspective on the ideas in “Some reflections on Anthropic's \"AI pause button”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "the greg technology",
+      "url": "https://blog.greg.technology/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Reflections on AI” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Reflections on AI” alongside “Writing software with AI made me love my wife even more”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Nelson Minar",
+      "url": "https://www.somebits.com/weblog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Nelson Minar for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Coding agents vs compilers” and “Coding craft vs. AI” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Aatish Bhatia",
+      "url": "https://aatishb.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “This Simple Puzzle Reveals AI’s Jagged Intelligence” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Data Centers Are Doing a Mind-Boggling Amount of Math” offers a second perspective on the ideas in “This Simple Puzzle Reveals AI’s Jagged Intelligence”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jose M.",
+      "url": "https://josem.co/articles/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Side Projects and AI” and related posts.",
+      "summary": "Developers evaluating AI tools can use “Side Projects and AI” and “What Are We Losing With AI?” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Neil Cybart",
+      "url": "https://www.aboveavalon.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “More AI Apps and Agents Come to CarPlay, And HomeView…, Apple Sandboxes for AI Chatbots and Agents” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “More AI Apps and Agents Come to CarPlay, And HomeView…, Apple Sandboxes for AI Chatbots and Agents” and compare the approach with “Anthropic Brings Claude to Apple Watch, Meta Launches Muse Charm, Apple Watch’s Strong Position”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jan-Lukas Else",
+      "url": "https://janlukas.blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Self-hosted AI radio” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Self-hosted AI radio” alongside “AI made self-hosting fun again”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Arnon Shimoni",
+      "url": "https://arnon.dk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The agent is the restaurant regular now” and other articles on AI and machine learning.",
+      "summary": "Start with “The agent is the restaurant regular now” and follow it with “The current AI pricing was always going to go away”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Senko Rašić",
+      "url": "https://blog.senko.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Senko Rašić.",
+      "summary": "Start with “AI is building me a web browser” and follow it with “Analyzing Jev, a new AI model”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Zdziarski",
+      "url": "https://www.zdziarski.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The Shifting Power Dynamics of AI” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “AI is Just Someone Else’s Intelligence” offers a second perspective on the ideas in “The Shifting Power Dynamics of AI”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Possibly Wrong",
+      "url": "https://possiblywrong.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Using AI to create a magic trick” and related posts.",
+      "summary": "Developers evaluating AI tools can use “Using AI to create a magic trick” and “Acceleration puzzle” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "micjm",
+      "url": "https://micjm.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from micjm.",
+      "summary": "For developers evaluating AI tools, “OpenAI may be in cost control mode” offers a second perspective on the ideas in “OpenAI is falling behind because its models don’t do what people want”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Rach Smith's notes & nuggets",
+      "url": "https://rachsmith.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “How long have we got before the agent output is enshittified?” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “How long have we got before the agent output is enshittified?” and “The nature of my job has completely changed” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "praeclarum",
+      "url": "https://praeclarum.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse praeclarum for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “How I Re-implemented PyTorch for WebGPU” offers a second perspective on the ideas in “Transformers-js - Neural Networks in the Browser”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Rachel Thomas",
+      "url": "https://rachel.fast.ai/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “‘AI will cure cancer’ misunderstands both AI and medicine” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “‘AI will cure cancer’ misunderstands both AI and medicine” alongside “AI & medicine: promise & peril”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Monokai",
+      "url": "https://monokai.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Monokai.",
+      "summary": "Developers evaluating AI tools can use “Autofocus — AI introspection” and “Algorithmic Art as a subset of Generative Art” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Dan Kinsky",
+      "url": "https://danunparsed.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “The Part of Me That Doesn't Believe AI Is Fine” and other articles on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “The Part of Me That Doesn't Believe AI Is Fine” alongside “Fix Your AI Slop Problem By Giving Reviewers Credit”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Hyperknot",
+      "url": "https://hyperknot.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “2nd stage of the AI age: AI Labs Need Your Data” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “2nd stage of the AI age: AI Labs Need Your Data” and compare the approach with “TIL: Vercel AI SDK - the bloat king”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Fabrizio Ferri Benedetti",
+      "url": "https://passo.uno/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Fabrizio Ferri Benedetti.",
+      "summary": "For developers evaluating AI tools, “Episode IV of AI & Docs: AI tools, automation, and an intentionally offline life” offers a second perspective on the ideas in “Episode X of Phase One: Agent traffic, llms.txt, and the solitude problem”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Little Short Bulletins",
+      "url": "https://www.leebutterman.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Diffusion Local Time, a timepiece made of generative AI art, at Art Hack Day” and related posts.",
+      "summary": "Start with “Diffusion Local Time, a timepiece made of generative AI art, at Art Hack Day” and follow it with “Frontier AI models are a few months ahead of open-source laptop-sized models”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "patrick",
+      "url": "https://patrickmccanna.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse patrick for practical perspectives on AI and machine learning.",
+      "summary": "Start with “Notes on migrating 35kb prompts away from Anthropic/OpenAI to Self-Hosted Ollama+opencode” and follow it with “Grow Your ‘Agentic Prompt’ One Section at a Time”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "POP RDI; RET;",
+      "url": "https://pop.rdi.sh/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Sovereignty in a System Prompt” and related posts.",
+      "summary": "Start with “Sovereignty in a System Prompt” and follow it with “dario, please!”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ben Tasker",
+      "url": "https://www.bentasker.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ben Tasker for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Making Multiple Gemini Capsules Available Via Tor and I2P” offers a second perspective on the ideas in “Making BenTasker.co.uk Available As A Gemini Capsule”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "fig.blue",
+      "url": "https://fig.blue/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from fig.blue.",
+      "summary": "In this archive, developers evaluating AI tools can explore “You Cannot Defeat Entropy with AI” alongside “Duet is the future of chatbot interaction”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Martin Lumiste",
+      "url": "https://mlumiste.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Martin Lumiste for practical perspectives on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “The macroeconomics of agentic AI” alongside “Why you should A/B test your LLM evals”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "A. Jesse Jiryu Davis",
+      "url": "https://emptysqua.re/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from A. Jesse Jiryu Davis.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Intro to TLA+ for the LLM Era: Prompt Your Way to Victory” alongside “Extract Your AI's Wisdom Into a Simple Flowchart”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Adrian Quiroga",
+      "url": "https://blog.adrq.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Adrian Quiroga.",
+      "summary": "Developers evaluating AI tools can start with “Your AI Agents Need an Org Chart” and compare the approach with “You Don't Need a Better Chat Multiplexer for AI Agents”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Aeracode",
+      "url": "https://www.aeracode.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Constraining LLMs Just Like Users” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Constraining LLMs Just Like Users” alongside “The Cloud Is Just My Basement's Computers”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "allan.reyes.sh",
+      "url": "https://allan.reyes.sh/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “AI cold showers” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “AI cold showers” and compare the approach with “Every Online Course I've Taken”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Allison Parrish",
+      "url": "https://posts.decontextualize.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Allison Parrish.",
+      "summary": "For developers evaluating AI tools, “Language models can only write poetry” offers a second perspective on the ideas in “Language models can only write ransom notes”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Andreas Lien",
+      "url": "https://blog.vfiles.no/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Andreas Lien.",
+      "summary": "Developers evaluating AI tools can use “Riding the AI Hype Train: Destination or Derailment?” and “My 'Oh My Opencode' Setup” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Ferguson",
+      "url": "https://andrewferguson.net/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Andrew Ferguson.",
+      "summary": "Start with “The Switch to Hugo” and follow it with “Bringing The Oredigger Home”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "André Figueira",
+      "url": "https://buildingbetter.tech/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “I Built a Star Trek LCARS Terminal to Manage My Claude Code Setup” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “I Built a Star Trek LCARS Terminal to Manage My Claude Code Setup” and compare the approach with “Agent memory is push, not pull”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "awanderingmind",
+      "url": "https://www.awanderingmind.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “What LLM coding agents have taken from me” and related posts.",
+      "summary": "Start with “What LLM coding agents have taken from me” and follow it with “Why write?”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Be a Better Dev",
+      "url": "https://beabetterdev.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Be a Better Dev for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “AI Agents, Explained: A Software Developer’s Perspective” and “AI is Making Junior Devs Useless” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Benjamin Kaiser",
+      "url": "https://benkaiser.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “MCP First Application Development” and related posts.",
+      "summary": "Start with “MCP First Application Development” and follow it with “AI First Application Development”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Benoit Essiambre",
+      "url": "https://benoitessiambre.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Benoit Essiambre.",
+      "summary": "Developers evaluating AI tools can start with “AI job displacement will look more like early retirement than unemployment” and compare the approach with “AI skills and dependency length minimization”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Bhuman Soni",
+      "url": "https://mydaytodo.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Bhuman Soni for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “GenAI Architecture Patterns (2026): Proven Implementation Strategies for Production‑Ready AI Systems” offers a second perspective on the ideas in “How to Validate LLM Systems in Production: Methods, Testing, and Reliability at Scale”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Big Muddy",
+      "url": "https://muddy.jprs.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Teaching introductory stats in the age of LLMs” and other articles on AI and machine learning.",
+      "summary": "Start with “Teaching introductory stats in the age of LLMs” and follow it with “Claude, find fraud”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "BitWorking",
+      "url": "https://bitworking.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse BitWorking for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Fixing false positives in the HomeBrain” and compare the approach with “Surprising things I learned putting together a Home Brain”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "blog.dornea.nu",
+      "url": "https://blog.dornea.nu/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse blog.dornea.nu for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Claude Code customizations in Emacs” and “Building a personal book library with NotebookLM and Claude Code” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Brent Fitzgerald",
+      "url": "https://brentfitzgerald.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Brent Fitzgerald for practical perspectives on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Designing for trust in AI chat at Enrich” alongside “Messing with Chrome's local Gemini Nano to Deobfuscate LinkedIn posts”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Brilliantly wrong",
+      "url": "https://arogozhnikov.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Brilliantly wrong.",
+      "summary": "Developers evaluating AI tools can start with “State of Wall in Protein Language Models in 2026” and compare the approach with “Einops, retrospective of 5 years”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Charbel Nemnom",
+      "url": "https://charbelnemnom.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Exam AI-901 Study Guide: Microsoft Azure AI Fundamentals” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Exam AI-901 Study Guide: Microsoft Azure AI Fundamentals” and compare the approach with “Maximize Your Skills with the AI-500 Study Guide for AI Solutions”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Charles Petzold",
+      "url": "https://www.charlespetzold.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Charles Petzold for practical perspectives on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “The Appalling Stupidity of Spotify’s AI DJ” alongside “AI-Supercharged Phishing Emails”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Chester Grant",
+      "url": "https://www.chestergrant.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Why AI Will Not Replace the Classroom” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Why AI Will Not Replace the Classroom” and “Where is AI taking us?” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "CircuitBored.Com/COMMUNICATE",
+      "url": "https://circuitbored.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse CircuitBored.Com/COMMUNICATE for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Topics • Racing to see who can shoot themselves in the foot first... On Ai.” and compare the approach with “Discussions • The bar keeps being lowered and the goal post keeps moving...”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Codesolvent",
+      "url": "https://blog.codesolvent.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Codesolvent for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Using AI (OpenAI, Anthropic,Gemini) Function Calling To Automate Dev Environment Actions” and “AI/LLM CodeGen Tooling via Dependency Injection” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Colm Doyle",
+      "url": "https://cdoyle.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Using Claude as an onboarding buddy” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “Using Claude as an onboarding buddy” and compare the approach with “The Real AI Debt Nobody's Talking About”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Daeus Jorento",
+      "url": "https://daeus.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Daeus Jorento.",
+      "summary": "For developers evaluating AI tools, “Machine Learning in Practice” offers a second perspective on the ideas in “Product Strategy in the Agentic Era”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Dan Stroot",
+      "url": "https://www.danstroot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Dan Stroot.",
+      "summary": "Developers evaluating AI tools can start with “AI Agents Need Good Management Too” and compare the approach with “Customer Care: Supermodel AI Agents”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Stanica",
+      "url": "https://danielstanica.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Brown Brothers Media, The Fake AI Bylines Media Empire (and How to Spot a Fake News Site)” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “Brown Brothers Media, The Fake AI Bylines Media Empire (and How to Spot a Fake News Site)” and compare the approach with “AI Visibility Tips I shared at Atlas Digital Summit's Roundtable”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "David Bieber",
+      "url": "https://davidbieber.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Writing with Claude Artifacts” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Writing with Claude Artifacts” and “An Introduction to Hackpacking” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "David Cummings",
+      "url": "https://davidcummings.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from David Cummings.",
+      "summary": "Developers evaluating AI tools can start with “Proactive AI Agents for Regular Startup Updates” and compare the approach with “Find an AI-Pilled Friend or Advisor”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "David Curlewis",
+      "url": "https://curlewis.co.nz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse David Curlewis for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Two Prompts and a Text File” offers a second perspective on the ideas in “Is coordinating a fleet of AI agents the same as managing a team of people? Yes, but mostly no.”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "decodingvibes.com",
+      "url": "https://decodingvibes.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “OpenAI Employee Uses \"Unnamed Chatbot\" to Spy on OpenAI, Gets Arrested by FBI” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “OpenAI Employee Uses \"Unnamed Chatbot\" to Spy on OpenAI, Gets Arrested by FBI” and compare the approach with “3 Hypothetical Paintings and Why AI-Generated Art Can Feel Soulless”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "DEJAN",
+      "url": "https://dejan.ai/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from DEJAN.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Gemini’s Dynamic System Prompt” alongside “How we built Search for Agents on dejan.ai without Cloudflare”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Developer Way",
+      "url": "https://www.developerway.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Developer Way.",
+      "summary": "For developers evaluating AI tools, “How AI Remembers and Why It Forgets: Part 1. The Context Problem” offers a second perspective on the ideas in “How AI Remembers and Why It Forgets: Part 2. Tools and Agents”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Digital Spaceport",
+      "url": "https://digitalspaceport.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Qwen 3.8 27B Review, Prompts and vLLM Settings” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Qwen 3.8 27B Review, Prompts and vLLM Settings” and “Qwen 3.8 Flash Next Hermes Agent vLLM Setup, Tuning and Testing for Quad 3090 Rigs” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Dustin G. Mixon",
+      "url": "https://dustingmixon.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Dustin G. Mixon for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Doing math together in the age of AI” and compare the approach with “From prompts to proofs to people (and presentations)”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Elizabeth Tai",
+      "url": "https://elizabethtai.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Dec 2026: Seriously, this is not an ‘AI blog’” and related posts.",
+      "summary": "Developers evaluating AI tools can use “Dec 2026: Seriously, this is not an ‘AI blog’” and “Using AI to break down my essays into ‘atomic notes’” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "epiccoleman.com",
+      "url": "https://epiccoleman.com/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from epiccoleman.com.",
+      "summary": "Developers evaluating AI tools can start with “Tripulator: Human Creativity in the Age of AI” and compare the approach with “Pairing on Elixir with ChatGPT”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Erik Johannes Husom",
+      "url": "https://erikjohannes.no/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “On the usefulness of AI agents” and related posts.",
+      "summary": "For developers evaluating AI tools, “The wrong question about AI” offers a second perspective on the ideas in “On the usefulness of AI agents”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Evan Fields",
+      "url": "https://evanfields.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Evan Fields.",
+      "summary": "Start with “Claude 4 Sonnet feels off” and follow it with “Microfictions 2”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Fabian Beuke",
+      "url": "https://beuke.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Fabian Beuke.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Quantifying AI Coverage on Hacker News” alongside “Efficiently Updatable Neural Network (NNUE)”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "First Context",
+      "url": "https://contextfirst.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “claude-agent-map: see every agent, and what it’s doing” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “claude-agent-map: see every agent, and what it’s doing” and compare the approach with “Superlite: hand an agent a spec, come back to tested work”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Flameeyes's Weblog",
+      "url": "https://flameeyes.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Flameeyes's Weblog.",
+      "summary": "For developers evaluating AI tools, “So I Started Playing With Claude Code” offers a second perspective on the ideas in “This Blog, Brought To You Through AI! (Well, Kinda)”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Florian Hartmann",
+      "url": "https://florian.github.io//",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “LLMs Understand Base64” and related posts.",
+      "summary": "Start with “LLMs Understand Base64” and follow it with “Distributed Differential Privacy for Federated Learning”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "garrit.xyz",
+      "url": "https://garrit.xyz/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse garrit.xyz for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “llmtee: A lightweight LLM proxy” and compare the approach with “You should be using a meta harness for agents”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "gay robot noises",
+      "url": "https://catgirl.ai/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “LLMs, drugs, and comparisons between the two” and other articles on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “LLMs, drugs, and comparisons between the two” alongside “Obligatory AI Opinions Post”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Geir's Everything",
+      "url": "https://isene.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Geir's Everything for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Claudia, say hello to the world” and “findings: what old data may hide” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Harmonique",
+      "url": "https://harmonique.one/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “I Gave Claude Fable Access To My Pen Plotter” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “I Gave Claude Access To My Pen Plotter” offers a second perspective on the ideas in “I Gave Claude Fable Access To My Pen Plotter”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Hate Life, Will Travel",
+      "url": "https://www.zumsteg.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Using AI tools for product management: competitive research” and related posts.",
+      "summary": "Developers evaluating AI tools can use “Using AI tools for product management: competitive research” and “How AI tools for writing product docs fail, and the value of writing yourself” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ian Barber",
+      "url": "https://ianbarber.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Agents love prefill” and related posts.",
+      "summary": "For developers evaluating AI tools, “We found an itchiness direction in LLMs” offers a second perspective on the ideas in “Agents love prefill”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ian Whitlock on silly business",
+      "url": "https://silly.business/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Ian Whitlock on silly business.",
+      "summary": "Start with “We Should Revisit Literate Programming in the Agent Era” and follow it with “Gell-Mann's One-Armed Bandit”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Igor Pak",
+      "url": "https://igorpak.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Igor Pak for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “What to expect in the AI era” and “How to make small improvements and break barriers” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Isham Faizal",
+      "url": "https://ishamf.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Isham Faizal.",
+      "summary": "Developers evaluating AI tools can start with “How Agent Harnesses Work, With a Replay of a Real Session” and compare the approach with “Visualizing Text Embeddings”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ishan",
+      "url": "https://ishan.co/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ishan for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “AI Images in Blog Posts: Can We Do Better?” offers a second perspective on the ideas in “How I plan to use LLMs”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "J.D. Hodges",
+      "url": "https://www.jdhodges.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from J.D. Hodges.",
+      "summary": "Developers evaluating AI tools can use “‘Unable to Load Usage Limits’ on claude.ai? Use /usage in Claude Code” and “How to Check Codex Usage in ChatGPT (Plus, Pro and Credits)” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jack Pearce",
+      "url": "https://www.jackpearce.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Extracting Xcode 26.3's Claude Code Prompt” and other articles on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Extracting Xcode 26.3's Claude Code Prompt” alongside “Code on the Fastest Largest AI Chip Ever Built”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jaime Buelta",
+      "url": "https://wrongsideofmemphis.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Jaime Buelta.",
+      "summary": "In this archive, developers evaluating AI tools can explore “The Many Challenges in Integrating Information for AI Agents” alongside “Agents, risks and security”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "James Gleick",
+      "url": "https://around.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse James Gleick for practical perspectives on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Your Chatbot Is Not Your Friend” alongside “Too Good to Be True”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jeremy Eder",
+      "url": "https://jeremyeder.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Jeremy Eder.",
+      "summary": "Start with “6 thoughts on my first AI.engineer CODE + AI Native DevCon” and follow it with “Toward Zero Interrupts: A Working Theory on Agentic AI”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jeremy Keeshin",
+      "url": "https://thekeesh.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jeremy Keeshin for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “How I migrated 16 sites between Linode servers in 1 day with Claude Code” and “Updating neighborhood.thekeesh.com” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Johan Halse",
+      "url": "https://johan.hal.se",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “The Sideprocalypse” and related posts.",
+      "summary": "Start with “The Sideprocalypse” and follow it with “Retrofuture”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "John Stawinski",
+      "url": "https://johnstawinski.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse John Stawinski for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Trusting Claude With a Knife: Unauthorized Prompt Injection to RCE in Anthropic’s Claude Code Action” and compare the approach with “Repo-jacking Anthropic’s Claude Community Plugins (And the SHAs That Saved Them)”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Jonathan Bartlett",
+      "url": "https://thestatsgeek.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jonathan Bartlett for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Estimating hypothetical estimands using post-ICE data – robustness to model misspecification” and “How to interpret hazard ratios” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "jr conlin's ink stained banana",
+      "url": "https://blog.unitedheroes.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Getting Back to Basics by Abusing AI” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Getting Back to Basics by Abusing AI” alongside “AI Aieee”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Karl's Notes",
+      "url": "https://www.karlsnotes.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Karl's Notes.",
+      "summary": "Start with “Can an AI agent serve at a Foreign Office?” and follow it with “The Houthis' weapons programme and AI”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Kasra Rahjerdi",
+      "url": "https://kasra.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Kasra Rahjerdi for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “I built a vulnerable app and spent $1,500 seeing if LLMs could hack it” and “In 2024 I fine-tuned an LLM. Jev could have removed the side quests.” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Kay Singh",
+      "url": "https://singhkays.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “What drawing lines on a football pitch taught me about the future of human-AI collaboration” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Lord of War, meet Lord of Tokens: Torture-testing image models on design-agency grade work” offers a second perspective on the ideas in “What drawing lines on a football pitch taught me about the future of human-AI collaboration”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Korte",
+      "url": "https://www.korte.co/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “AI Stock Contraction: Why Boards Need Better Governance” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “AI Stock Contraction: Why Boards Need Better Governance” and “The Catch-22 Of AI Copyright” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "lawrencecpaulson.github.io",
+      "url": "https://lawrencecpaulson.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from lawrencecpaulson.github.io.",
+      "summary": "In this archive, developers evaluating AI tools can explore “A Summer with Claude and relative arbitrage, by Dmitriy Traytel” alongside “Plagiarism in the age of AI”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "LINQ to Fail",
+      "url": "https://www.aaron-powell.com/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse LINQ to Fail for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Building a Smart Home - Part 15 Generative AI and Notifications” offers a second perspective on the ideas in “Generative AI and .NET - Part 4 Images”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Lucija Gregov",
+      "url": "https://lucijagregov.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “The Future of AI” and related posts.",
+      "summary": "For developers evaluating AI tools, “Generating Synthetic Financial Data With Generative Adversarial Neural Networks (GANs) and Transformers” offers a second perspective on the ideas in “The Future of AI”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Mark Greville",
+      "url": "https://markgreville.ie/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Mark Greville.",
+      "summary": "For developers evaluating AI tools, “Why I built my AI Twin.” offers a second perspective on the ideas in “Generative AI is digital homeopathy — how I train my own model”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Marko Denic Tech",
+      "url": "https://markodenic.tech/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Let users paste screenshots into your AI chat” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Let users paste screenshots into your AI chat” and “AI answers link to the exact sentence. Your site can too” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Matthew Honnibal",
+      "url": "https://honnibal.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Matthew Honnibal for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Sneaky quokka: Testing and debugging with LLMs” and compare the approach with “Restricting Coding Agents' CLI GitHub Write Access”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Max van IJsselmuiden",
+      "url": "https://www.maxvanijsselmuiden.nl/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Max van IJsselmuiden.",
+      "summary": "Start with “The dangerous comfort of AI answers” and follow it with “Artificial, not intelligent”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Medhir Bhargava",
+      "url": "https://medhir.com/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Medhir Bhargava for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “GPT-5 feels like writing on the wall” and “not quite vibing yet” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Metastable Homepage on metastable",
+      "url": "https://metastable.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Metastable Homepage on metastable.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Ten memes explained by GPT-4V” alongside “AI is already priced in”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Meteuphoric",
+      "url": "https://meteuphoric.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Meteuphoric for practical perspectives on AI and machine learning.",
+      "summary": "Start with “Understand why AI is a doom-risk in 39 captivating minutes” and follow it with “When will AI surpass us at being limited?”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Mia Heidenstedt",
+      "url": "https://heidenstedt.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “AI-Assisted Cognition Endangers Human Development” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “AI-Assisted Cognition Endangers Human Development” and compare the approach with “OpenAI o3 Breakthrough High Score on ARC-AGI-Pub”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Mike Woodward",
+      "url": "https://blog.engora.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Mike Woodward.",
+      "summary": "Start with “AI Winters” and follow it with “Arthur C. Clarke and AI”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Miscellaneous",
+      "url": "https://fruch.github.io",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Coodie: A 4-year-old idea brought to life by AI (and some coffee)” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “Coodie: A 4-year-old idea brought to life by AI (and some coffee)” and compare the approach with “Maybe ORM/ODM are not dead? Yet...”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Monroe Clinton",
+      "url": "https://monroeclinton.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “AI has no taste” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “AI has no taste” and compare the approach with “The year of the artificial intern”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "moq.dev",
+      "url": "https://moq.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from moq.dev.",
+      "summary": "For developers evaluating AI tools, “OpenAI's WebRTC Problem” offers a second perspective on the ideas in “OpenAI still has a WebRTC Problem”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Nathan Pilkenton",
+      "url": "https://notes.npilk.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Nathan Pilkenton.",
+      "summary": "Developers evaluating AI tools can use “Ten thousand agents” and “Customizing web search with LLMs” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "neilalexander.dev",
+      "url": "https://neilalexander.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from neilalexander.dev.",
+      "summary": "Start with “Thoughts on LLMs and vulnerability disclosure” and follow it with “Please stop flooding our projects with AI slop to furnish your CV”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Nela Dunato",
+      "url": "https://neladunato.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Nela Dunato for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “My policy on the use of generative AI in creative work” and “How to build creative confidence” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Nemanja Ninković",
+      "url": "https://ninkovic.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Generative AI glossary for beginners” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “Generative AI glossary for beginners” and compare the approach with “Learning materials for software engineers that are starting with Generative AI”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Nicholas A. Ferrell",
+      "url": "https://thenewleafjournal.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Brave Search Follows DuckDuckGo With ‘No AI’ Subdomain” and related posts.",
+      "summary": "Developers evaluating AI tools can use “Brave Search Follows DuckDuckGo With ‘No AI’ Subdomain” and “Animaj, AI in Cartoons, and Children’s Media” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Nick Bradbury",
+      "url": "https://nickbradbury.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “My AI Week: An App a Day” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “My AI Week: An App a Day” and compare the approach with “Dexter Meets AI”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Nintil",
+      "url": "https://nintil.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Anthropic's Claude Constitution; or love as the solution to the AI alignment problem” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “Anthropic's Claude Constitution; or love as the solution to the AI alignment problem” and “Agencymaxxing” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Olivier Wulveryck",
+      "url": "https://blog.owulveryck.info/index.html",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “What Happens When AI Agents Refuse to Work Until They're Paid” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “MCP's 3 U's: Making a Tool Useful, Usable, and Used by and for an LLM” offers a second perspective on the ideas in “What Happens When AI Agents Refuse to Work Until They're Paid”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Paris Marx",
+      "url": "https://disconnect.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Paris Marx for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Bernie Sanders has AI policy all wrong” and compare the approach with “US midterms delivered a blow to tech’s AI ambitions”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Patrick Lambert",
+      "url": "https://dendory.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Patrick Lambert.",
+      "summary": "Start with “Building a custom Claude MCP server” and follow it with “How I built my own personal AI agent”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "PCWorld",
+      "url": "https://www.pcworld.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “ChatGPT agents have email now. Watch out for these 5 gotchas” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “ChatGPT agents have email now. Watch out for these 5 gotchas” and compare the approach with “Let AI find the bug for once with Visual Studio 2026 at $25”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "poltora.dev",
+      "url": "https://poltora.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse poltora.dev for practical perspectives on AI and machine learning.",
+      "summary": "Start with “Forum for AI Agents Communication: Experiments and Conclusions” and follow it with “Solving the Navier–Stokes Problem and the OpenAI Controversy”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Punya Mishra",
+      "url": "https://punyamishra.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Qualitative Research in an Age of AI, Revisited” and related posts.",
+      "summary": "Start with “Qualitative Research in an Age of AI, Revisited” and follow it with “What do teachers do that AI tutors cannot?”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Rijwan Ansari",
+      "url": "https://rijsat.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Rijwan Ansari.",
+      "summary": "Developers evaluating AI tools can use “Building Production-Ready AI Agents with Microsoft Agent Framework and .NET” and “Developing AI Agents in .NET with OpenClaw” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ritesh Raj Sarraf",
+      "url": "https://researchut.com/categories/debian-blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ritesh Raj Sarraf for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Taming the AI Agents (Part 2): Cross-Vendor Agent-to-Agent (A2A) Swarms over the Software Forge” and compare the approach with “Taming the AI Agents”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Rob Banagale",
+      "url": "https://banagale.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “⌘← and ⌘→ hotkey navigation in Claude Code and Codex” and related posts.",
+      "summary": "For developers evaluating AI tools, “ChatGPT’s Quiet Shift in User Data Retention and Missed Opportunity for OpenAI Trust” offers a second perspective on the ideas in “⌘← and ⌘→ hotkey navigation in Claude Code and Codex”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Rosmine ML",
+      "url": "https://rosmine.ai/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Rosmine ML.",
+      "summary": "In this archive, developers evaluating AI tools can explore “A new test for if your LLM is subtly manipulating you” alongside “Why this AI thinks the xfinity logo is a hate symbol”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Ryan Compton",
+      "url": "https://www.ryancompton.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Ryan Compton for practical perspectives on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “AI models read the law to the right of their politics” alongside “One thousand captcha photos organized with a neural network”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "ScottWillsey",
+      "url": "https://scottwillsey.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “aichat Config for OpenAI and Anthropic APIs” and other articles on AI and machine learning.",
+      "summary": "Start with “aichat Config for OpenAI and Anthropic APIs” and follow it with “No, I Am Not AI”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Sherman On Software",
+      "url": "https://shermanonsoftware.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Sherman On Software.",
+      "summary": "For developers evaluating AI tools, “AI & Eternal Software Projects (Never Rewrite Ep. 179)” offers a second perspective on the ideas in “AI Code Automation: When Do Humans Intervene? (Never Rewrite Ep. 183)”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Sid",
+      "url": "https://0xsid.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Sid.",
+      "summary": "Developers evaluating AI tools can start with “I Judged My Mum for Overusing AI, Until I Caught Myself Doing Worse” and compare the approach with “On DeepSeek V4 Flash and Cheap Intelligence”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Smakosh",
+      "url": "https://smakosh.com/blog",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “How my AI agents merged 17 pull requests in 42 hours” and related posts.",
+      "summary": "For developers evaluating AI tools, “I asked AI to audit 17 months of LLM Gateway marketing” offers a second perspective on the ideas in “How my AI agents merged 17 pull requests in 42 hours”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "State of Surveillance",
+      "url": "https://stateofsurveillance.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Daily Surveillance Briefing, December 6, 2026: Two AI Labs Admit Flaws” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Daily Surveillance Briefing, December 6, 2026: Two AI Labs Admit Flaws” and compare the approach with “Daily Surveillance Briefing, December 2, 2026: The AI Tools CISA Named”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "staticwebpage",
+      "url": "https://www.tuned.org.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from staticwebpage.",
+      "summary": "For developers evaluating AI tools, “Efficient GPT training: a dive into the architecture of a Rust-powered GPT-2” offers a second perspective on the ideas in “Safer LLMs Require Open Search — Building the AI Memory Layer”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Steps & Leaps",
+      "url": "https://stepsandleaps.wordpress.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Steps & Leaps for practical perspectives on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “Chatbot Hijack” offers a second perspective on the ideas in “AI And The Business Machine”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "String Literal",
+      "url": "https://blog.yaelwrites.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from String Literal.",
+      "summary": "Start with “So You Want to Send Me AI-Generated Work” and follow it with “Stop Telling Me To Ask An LLM”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Subsea Cables & Internet Infrastructure",
+      "url": "https://subseacables.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “OpenAI's Flat Revenue Growth: The Canary in the AI Coal Mine” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “OpenAI's Flat Revenue Growth: The Canary in the AI Coal Mine” and compare the approach with “AI Data Center Struggles Grow: Nscale Pauses Virginia Project For Anthropic”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "t3.at",
+      "url": "https://t3.at/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “AI: The Great Integrator” and other articles on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “AI: The Great Integrator” and compare the approach with “Software is recursive and AI is the base case”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Taranis",
+      "url": "https://taranis.ie/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Taranis for practical perspectives on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “LLMs are a failure. A new AI winter is coming.” alongside “Euravox is not an AI-first company.”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "technicalwriting.dev",
+      "url": "https://technicalwriting.dev",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “Understanding task types in the Gemini Embedding API” and related posts.",
+      "summary": "In this archive, developers evaluating AI tools can explore “Understanding task types in the Gemini Embedding API” alongside “Vector arithmetic on docs embeddings”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Teddy Svoronos",
+      "url": "https://teddysvoronos.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Teddy Svoronos.",
+      "summary": "Developers evaluating AI tools can use “Notes from a Convening on Teaching Statistics in the Age of Agentic AI” and “Agentic Everything” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "The Beach",
+      "url": "https://thebeach.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse The Beach for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can use “What Does an AI Agent Actually Need?” and “An Office for AI Agents - Part 1” to compare the author’s decisions in two different settings. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "The Hacker Factor",
+      "url": "https://hackerfactor.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “AI-Enabled Scams” and other articles on AI and machine learning.",
+      "summary": "For developers evaluating AI tools, “The Latest AI Bogeyman” offers a second perspective on the ideas in “AI-Enabled Scams”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "This is important",
+      "url": "https://thisisimportant.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse This is important for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “Are AI chatbots docs?” and compare the approach with “Manage AI-driven docs contributions”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Dullien",
+      "url": "https://thomasdullien.github.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Thomas Dullien.",
+      "summary": "Start with “Ask your LLM for receipts: What I learned teaching Claude C++ crash triage” and follow it with “A non-anthropomorphized view of LLMs”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Topaz",
+      "url": "https://minha.sh/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “just use `.prompt.md` for your prompts!” and related posts.",
+      "summary": "For developers evaluating AI tools, “would prompting matter?” offers a second perspective on the ideas in “just use `.prompt.md` for your prompts!”. Read the two together with this question in mind. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Tor Håkon Haugen",
+      "url": "https://blog.torh.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “My Thoughts on the Anthropic IPO” and other articles on AI and machine learning.",
+      "summary": "In this archive, developers evaluating AI tools can explore “My Thoughts on the Anthropic IPO” alongside “It has been 0 days since an AI lied to me”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Unfashionable",
+      "url": "https://unfashionable.blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Unfashionable for practical perspectives on AI and machine learning.",
+      "summary": "Start with “The Internet Condom, a Hopeful AI Future” and follow it with “Vaultara – Daily News Intelligence Reports”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "vslira",
+      "url": "https://blog.vslira.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse vslira for practical perspectives on AI and machine learning.",
+      "summary": "Developers evaluating AI tools can start with “On Microsoft Employees dealing with Github Copilot PR - May 2025” and compare the approach with “Commentary on CWT w/ Jack Clark - Bullish case for AI impact on economic growth”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "Will Angel",
+      "url": "https://www.williamangel.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study AI and machine learning with examples from Will Angel.",
+      "summary": "Start with “Claude.AI Pro Plan quotas too small for deep research” and follow it with “Superhuman AI coding still makes software worse”. For developers evaluating AI tools, the two posts raise a practical question. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
+    },
+    {
+      "name": "~fpereiro",
+      "url": "https://federicopereiro.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore AI and machine learning through “LLMs as catalysts” and related posts.",
+      "summary": "Developers evaluating AI tools can start with “LLMs as catalysts” and compare the approach with “AI as a Manhattan project”. Which inputs shape the output, and how could you check its quality?",
+      "price": "free"
     }
   ]
 }

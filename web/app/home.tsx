@@ -143,8 +143,8 @@ export function HomePage() {
               <span className="text-[#85ebd4]">all in one place.</span>
             </h1>
             <p className="mt-5! max-w-[47ch] text-[clamp(14px,1.55cqw,18px)] leading-[1.65] text-[#b2c5bf]">
-              Explore {all.length.toLocaleString('en-US')} handpicked resources, practice your
-              skills and keep up with the latest research and engineering blogs.
+              Browse {all.length.toLocaleString('en-US')} resources. Find personal programming blogs
+              by topic, practice coding and follow new research from the archive.
             </p>
             <div className="flex flex-wrap gap-3 mt-7 @max-[390px]:gap-2 [&_a]:rounded-[10px] [&_a]:gap-2 [&_a]:h-12 [&_a]:px-5 [&_a]:font-semibold [&_a]:text-[14px] @max-[420px]:[&_a]:px-3 @max-[420px]:[&_a]:text-[13px] @max-[345px]:[&_a]:w-full [&_a]:justify-center [&_a]:transition-colors">
               <SiteLink

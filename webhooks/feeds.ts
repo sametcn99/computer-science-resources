@@ -1,3 +1,4 @@
+import { policyVersion } from '../shared/rss/rights'
 import { mostRead } from './most-read'
 import { randomBytes } from 'node:crypto'
 import type { Article, Config } from '../shared/connections'
@@ -54,7 +55,7 @@ function serialize(
         title: p.title,
         content_text: p.summary || p.title,
         date_published: p.published ?? undefined,
-        authors: [{ name: p.source.name, url: p.source.url }],
+        authors: [{ name: p.author || p.source.name, url: p.source.url }],
         tags: [p.source.topic]
       }))
     })
@@ -71,7 +72,7 @@ function serialize(
         '"/><updated>' +
         xml(p.published || updated) +
         '</updated><author><name>' +
-        xml(p.source.name) +
+        xml(p.author || p.source.name) +
         '</name></author><summary>' +
         xml(p.summary) +
         '</summary></entry>'
@@ -101,7 +102,9 @@ function serialize(
       xml(p.url) +
       '</link><guid>' +
       xml(p.url) +
-      '</guid><description>' +
+      '</guid>' +
+      (p.author ? '<dc:creator>' + xml(p.author) + '</dc:creator>' : '') +
+      '<description>' +
       xml(p.summary || p.title) +
       '</description><category>' +
       xml(p.source.topic) +
@@ -111,7 +114,7 @@ function serialize(
   )
   return (
     header +
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>' +
+    '<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>' +
     xml(name) +
     '</title><link>' +
     xml(home) +
@@ -149,7 +152,9 @@ export function readFeed(filename: string, etag: string | null) {
     )
     .get()
   const config: Config = decrypt(row.id, row.config)
-  const cacheKey = digest(row.config + (version?.version ?? 'empty'))
+  const cacheKey = digest(
+    row.config + (version?.version ?? 'empty') + (policyVersion(source) ?? '')
+  )
   let entry = cache.get(cacheKey)
   if (!entry || entry.expires <= Date.now()) {
     const posts = config.mostRead ? mostRead(config, config.limit) : recent(config, 50)

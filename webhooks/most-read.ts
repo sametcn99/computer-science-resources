@@ -1,3 +1,4 @@
+import { policyVersion, redistribute } from '../shared/rss/rights'
 import { Database } from 'bun:sqlite'
 import { runtime, storage } from '../shared/runtime/database'
 import { countsFor, rankedArticles } from '../shared/rss/ranking'
@@ -11,7 +12,16 @@ export function cacheRanking(period: Period, posts: Article[], lifetime: number)
   snapshots.set(period, { posts, expires: Date.now() + lifetime })
 }
 
+let generation: string | undefined
 function snapshot(period: Period, now: number) {
+  {
+    const source = runtime()
+    const version = source && policyVersion(source)
+    if (version !== generation) {
+      if (generation) snapshots.clear()
+      generation = version
+    }
+  }
   const cached = snapshots.get(period)
   if (cached && cached.expires > now) return cached.posts
   if (Bun.env.PRIVATE_RUNTIME) return
@@ -23,7 +33,7 @@ function snapshot(period: Period, now: number) {
     try {
       const counts = countsFor(counters, period, now)
       const posts = Array.from(rankedArticles(source, counts, now), ({ post, discovered }) => ({
-        ...post,
+        ...redistribute(post),
         discoveredAt: new Date(discovered).toISOString()
       }))
       cacheRanking(period, posts, 30000)

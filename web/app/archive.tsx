@@ -20,7 +20,15 @@ import {
   ArrowRight
 } from 'lucide-react'
 import type { Collection, CatalogPage } from '../../shared/catalog'
-import { pageSize, prices, type Entry, type NavigationSection } from './shared'
+import {
+  origin,
+  pagePath,
+  resourcePath,
+  pageSize,
+  prices,
+  type Entry,
+  type NavigationSection
+} from './shared'
 import { usePreferences } from './store'
 import { Shell, Card, label } from './library'
 import { BrowsingSwitches } from './browsing-switches'
@@ -44,6 +52,9 @@ const emptyClasses = `text-center p-[80px_12px] [&_p]:m-[12px_0] [&_h2]:m-[12px_
 const sorts = ['Default', 'Name A–Z', 'Name Z–A', 'Popularity']
 type Props = {
   collection: Omit<Collection, 'rows'>
+  schema: { url: string }
+  variant?: 'private' | 'sorted'
+  continuation?: string
   initialRows: Entry[]
   initialWindow: CatalogPage['window']
   rowCount: number
@@ -97,6 +108,9 @@ function SortMenu({ sort, onChange }: { sort: string; onChange: (value: string) 
 export default function Archive({
   collection: c,
   initialRows,
+  schema,
+  variant,
+  continuation,
   initialWindow,
   rowCount,
   sections,
@@ -274,7 +288,11 @@ export default function Archive({
   const topicBase = '/resources/' + c.category + '/' + (c.topic ?? singleTopic)
   const unfiltered = singleTopic ? '/resources/' + c.category : topicBase
   const canonicalBase =
-    c.topic && (!c.price || c.availablePrices?.length === 1) ? unfiltered : archiveBase
+    c.price && c.pricePaths
+      ? c.pricePaths[c.price]
+      : c.topic && (!c.price || c.availablePrices?.length === 1)
+        ? unfiltered
+        : archiveBase
   const topicParams = new URLSearchParams()
   if (term) topicParams.set('q', term)
   if (sort !== sorts[0]) topicParams.set('sort', String(sorts.indexOf(sort)))
@@ -286,8 +304,9 @@ export default function Archive({
   }
   const suggestion = displayed?.suggestion
   const resultCount = displayed?.total ?? (savedOnly ? 0 : rowCount)
-  const slots = displayed ? displayed.slots : initialWindow.slots
-  const count = Math.ceil((slots ?? resultCount) / pageSize)
+  const count = displayed
+    ? (displayed.pageCount ?? Math.ceil(resultCount / pageSize))
+    : initialWindow.pageCount
   const active = displayed?.page ?? Math.min(current, count || 1)
   const selectedPrice = prices.find((value) => value === price)
   const priced = selectedPrice && !c.price ? c.picksByPrice?.[selectedPrice] : undefined
@@ -303,6 +322,27 @@ export default function Archive({
   const offset = (active - 1) * pageSize
   const results = displayed?.rows ?? initialRows
   const continuous = infinite && count > 1 && version !== undefined
+  const privateList = mounted ? !!(term || savedOnly) : variant === 'private'
+  const includeList = !local && !continuous && !flat && active === page && (mounted || !variant)
+  const structured = useMemo(
+    () =>
+      includeList
+        ? {
+            ...schema,
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: initialRows.length,
+              itemListElement: initialRows.map((row, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name: row.name,
+                url: origin + resourcePath(row)
+              }))
+            }
+          }
+        : schema,
+    [includeList, initialRows, schema]
+  )
   const globalSearch =
     '/resources?q=' + encodeURIComponent(term) + (price === 'all' ? '' : '&price=' + price)
   function update(patch: Partial<typeof state>, typing = false) {
@@ -400,7 +440,20 @@ export default function Archive({
         />
       }
     >
-      {' '}
+      <meta
+        name="robots"
+        content={
+          privateList
+            ? 'noindex, follow'
+            : 'index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1'
+        }
+      />
+      {!privateList && <link rel="canonical" href={schema.url} />}
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: Escape data for the script context.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }}
+      />
       {c.category && !term && (
         <nav
           className="crumbs flex items-center gap-[8px] flex-wrap mb-[15px] text-(--soft) text-[13px] [&_a:hover]:text-(--accent)
@@ -514,7 +567,24 @@ export default function Archive({
       )}
       {!local && active === 1 && c.guide && (
         <section aria-label="Practice path" className="mt-3 text-sm leading-relaxed text-(--soft)">
+          <h2 className="font-semibold text-(--slate-12)">{c.guide.title}</h2>
           <p>{c.guide.description}</p>
+          {c.topic === 'personal-blogs/systems' && (
+            <figure className="my-4 max-w-xl">
+              {/* biome-ignore lint/performance/noImgElement: Local, pre-sized illustration. */}
+              <img
+                className="h-auto w-full"
+                width={1280}
+                height={720}
+                src="/editorial/request-time.webp"
+                alt="A 100 ms request uses the CPU for two 20 ms intervals separated by a 60 ms wait for I/O."
+              />
+              <figcaption className="mt-2">
+                A CPU profile alone misses the wait in this example. Which measurement would explain
+                the other 60 ms?
+              </figcaption>
+            </figure>
+          )}
           <ol className="mt-2 grid list-decimal gap-x-7 gap-y-1 pl-5 md:grid-cols-3">
             {c.guide.steps.map((step) => (
               <li key={step.slug}>
@@ -648,7 +718,7 @@ export default function Archive({
                     <SiteLink
                       key={p}
                       href={
-                        (p === 'all' ? unfiltered : topicBase + '/' + p) +
+                        (p === 'all' ? unfiltered : (c.pricePaths?.[p] ?? topicBase + '/' + p)) +
                         (topicParams.size ? '?' + topicParams.toString() : '')
                       }
                       aria-current={price === p ? 'page' : undefined}
@@ -705,6 +775,47 @@ export default function Archive({
           Saved {new Date(snapshot.at).toLocaleDateString()} ·{' '}
           {waiting ? 'Checking availability…' : 'No longer listed. Your bookmark is still saved.'}
         </p>
+      )}
+      {!local && c.price && rowCount <= 3 && c.availablePrices?.length !== 1 && (
+        <p className="mb-4 text-sm text-(--soft)">
+          Comparing {label(c.price).toLowerCase()} options for {c.title}?{' '}
+          <SiteLink className="text-(--accent) hover:underline" href={unfiltered}>
+            See {c.title} across all prices
+          </SiteLink>{' '}
+          to compare access and exercises.
+        </p>
+      )}
+      {!local && !flat && !continuous && count > 1 && (
+        <nav
+          aria-label="Browse results"
+          className="mb-3 flex flex-wrap items-center gap-x-4 text-sm text-(--soft) [&_a]:min-h-10 [&_a]:text-(--accent) [&_a:hover]:underline"
+        >
+          {active > 1 && <SiteLink href={pagePath(canonicalBase, active - 1)}>← Previous</SiteLink>}
+          <span>
+            Page {active} of {count}
+          </span>
+          {active < count && (
+            <SiteLink href={pagePath(canonicalBase, active + 1)}>
+              {continuation && active === page ? 'Continue with ' + continuation : 'Next'} →
+            </SiteLink>
+          )}
+          {[-10, -5, 5, 10].map((delta) => {
+            const to = active + delta
+            return (
+              to > 1 &&
+              to < count && (
+                <SiteLink
+                  key={delta}
+                  href={pagePath(canonicalBase, to)}
+                  aria-label={'Jump to page ' + to}
+                >
+                  {delta > 0 ? '+' : ''}
+                  {delta}
+                </SiteLink>
+              )
+            )
+          })}
+        </nav>
       )}
       {c.base === '/' && (
         <noscript>
@@ -774,6 +885,16 @@ export default function Archive({
             title={entryTitle}
             description={(row) => row.description}
             noun="resources"
+            compact={(row) => (
+              <li key={row.url} data-compact-member className="card p-4 wrap-anywhere">
+                <h2 className="resource">
+                  <SiteLink href={resourcePath(row)} className="text-(--accent)">
+                    {row.name}
+                  </SiteLink>
+                </h2>
+                <p>{row.description}</p>
+              </li>
+            )}
           >
             {(r) => (
               <Card key={r.url} row={r} section={sections.find((s) => s.id === r.category)!} />

@@ -42,6 +42,7 @@ export type Collection = {
   topics?: TopicSection[]
   parent?: Section
   topic?: string
+  pricePaths?: Record<string, string>
   guide?: ReturnType<typeof studyGuide>
   availablePrices?: Price[]
   price?: Price
@@ -62,8 +63,11 @@ function add(collection: Collection, equivalent?: string) {
   collection.picks = popularPicks(collection.rows, {}, global)
   if (!collection.topic) collection.picksByPrice = popularPicksByPrice(collection.rows, {}, global)
   const total = collection.rows.length
-  const starts = sourceSlots(collection.rows.map((r) => r.url))
-  const count = Math.max(1, Math.ceil(starts.length / pageSize))
+  const starts = sourceSlots(
+    collection.rows.map((r) => r.url),
+    pageSize
+  )
+  const count = starts.offsets.length
   // A category with one topic exposes the same list at both legacy paths.
   const canonicalBase =
     collection.topic && !collection.parent && !collection.price && collection.topics?.length === 1
@@ -73,13 +77,14 @@ function add(collection: Collection, equivalent?: string) {
     pages.set(pagePath(collection.base, page), {
       collection,
       page,
-      window: slotWindow(starts, total, page, pageSize),
+      window: slotWindow(starts, total, page),
       canonical: pagePath(equivalent ?? canonicalBase, page)
     })
   // Keep old flat bookmarks beyond the grouped range pointed at their first resource.
   let target = 1
   for (let page = count + 1; page <= Math.ceil(total / pageSize); page++) {
-    while (target < count && starts[target * pageSize] <= (page - 1) * pageSize) target++
+    while (target < count && starts.starts[starts.offsets[target]] <= (page - 1) * pageSize)
+      target++
     const base = equivalent ?? canonicalBase
     legacyPages.set(
       pagePath(collection.base, page),
@@ -120,6 +125,7 @@ for (const c of categories) {
         topic,
         parent: child ? { id: group.id, name: group.name, count: group.rows.length } : undefined,
         availablePrices: available(t.rows),
+        pricePaths: {} as Record<string, string>,
         searchTitle: t.searchTitle
       }
       add({
@@ -132,6 +138,20 @@ for (const c of categories) {
       })
       for (const price of prices) {
         const rows = t.rows.filter((r) => r.price === price)
+        const parentPrice = child ? pages.get(base + '/' + group.id + '/' + price) : undefined
+        // Only consolidate entire ordered series. Re-evaluate when the catalog changes.
+        const sameSeries =
+          parentPrice &&
+          rows.length > 0 &&
+          rows.length === parentPrice.collection.rows.length &&
+          rows.every((row, i) => row.url === parentPrice.collection.rows[i].url)
+        const equivalent =
+          rows.length === t.rows.length
+            ? pages.get(topicBase)!.canonical
+            : sameSeries
+              ? parentPrice.canonical
+              : undefined
+        info.pricePaths[price] = equivalent ?? topicBase + '/' + price
         add(
           {
             ...info,
@@ -143,7 +163,7 @@ for (const c of categories) {
               `Explore ${rows.length} ${price} resources for ${t.name}. ${c.description}`,
             rows
           },
-          rows.length === t.rows.length ? pages.get(topicBase)!.canonical : undefined
+          equivalent
         )
       }
     }

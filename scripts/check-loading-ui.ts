@@ -86,7 +86,12 @@ try {
     .click()
   expect((await rssDocument).resourceType()).toBe('document')
   await page.getByRole('heading', { name: 'RSS Feed' }).waitFor()
+  // Wait for the reader to take over the server-rendered, expandable publisher groups.
+  await page.locator('.feed-results .stack-members').first().waitFor({ state: 'detached' })
   await page.getByRole('switch', { name: 'Stack by source' }).click()
+  await page.waitForFunction(
+    () => document.querySelectorAll('.rss .card[data-post-url]').length === 23
+  )
   expect(await page.locator('.rss .card[data-post-url]').count()).toBe(23)
   await page.getByRole('radio', { name: 'Compact view' }).click()
   await page.getByRole('searchbox').fill('python')
@@ -147,7 +152,8 @@ try {
   )
   expect(await staticPage.locator('.skeleton-results').isVisible()).toBe(false)
   await staticPage.goto('/rss')
-  expect(await staticPage.locator('.rss .card[data-post-url]').count()).toBe(23)
+  expect(await staticPage.locator('.feed-results > ul > li:not(.feed-sponsor)').count()).toBe(23)
+  expect(await staticPage.locator('.rss .card[data-post-url]').count()).toBeGreaterThanOrEqual(23)
   expect(await staticPage.locator('.rss-more-skeleton').isVisible()).toBe(false)
   await staticPage.close()
 

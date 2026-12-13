@@ -11,3 +11,5 @@
 - `bun worker/main.ts --health` checks worker heartbeats and RSS publication. Use it while the worker is running.
 
 See [maintenance](../docs/maintenance.md) for deployment and recovery.
+
+Use [the removal command](rss/remove.ts) for [publisher requests](../docs/publisher-requests.md). The bundled worker image provides `bun rss-remove.js` and shares the worker volume.

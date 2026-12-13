@@ -11,7 +11,8 @@
       "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read hands-on articles about containers, Kubernetes and infrastructure operations.",
       "summary": "The archive contains practical explorations of configuring and diagnosing containerized environments. Posts use commands and examples to explain how different components behave together.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Draw the steps of the same name lookup on a workstation and in a pod. Mark the first configuration difference."
     },
     {
       "name": "Micah Lerner's Writing",
@@ -19,7 +20,8 @@
       "addedAt": "2026-12-10T00:22:00Z",
       "description": "Read written research-paper reviews focused on distributed systems and infrastructure.",
       "summary": "The archive summarizes work on scheduling, storage and networking and discusses why the systems were designed as described. Each review helps readers decide which aspects to investigate in the original paper.",
-      "price": "free"
+      "price": "free",
+      "exercise": "Sketch a multi-machine training job. Mark the progress lost if one participant fails between checkpoints."
     },
     {
       "name": "Chris Siebenmann's Wandering Thoughts",
@@ -273,9 +275,10 @@
       "name": "Sathyajith Bhat on AWS & DevOps",
       "url": "https://sathyasays.com",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read Sathyajith Bhat on AWS & DevOps on Agentic, Engineering and Server.",
-      "summary": "For developers evaluating AI tools, the archive pairs “The re:Invent 2026 Attendee Guide: Agentic Reliability Engineering” with “My Home Server Went Offline for 8 Hours: Debugging an Intel e1000e Hardware Unit Hang”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Sathyajith Bhat writes about cloud infrastructure and operating a home server.",
+      "summary": "Sathyajith Bhat writes about cloud infrastructure and operating a home server. The outage account is a useful example of narrowing an availability problem from service symptoms to a network interface.",
+      "price": "free",
+      "exercise": "Build a timeline of observations and mark where the diagnosis changed."
     },
     {
       "name": "Pierce Freeman",
@@ -289,17 +292,19 @@
       "name": "Alex Ellis' Blog",
       "url": "https://blog.alexellis.io",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Explore AI systems through “How and Why We Bought 4x DGX Sparks” and related posts.",
-      "summary": "For developers evaluating AI tools, the archive pairs “How and Why We Bought 4x DGX Sparks” with “Local Qwen isn't a worse Opus, it's a different tool”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Alex Ellis writes about infrastructure for running developer tools and local models.",
+      "summary": "Alex Ellis writes about infrastructure for running developer tools and local models. His account of replacing a hosted review bot connects the deployment decision to the workflow of a pull request.",
+      "price": "free",
+      "exercise": "Diagram where code is processed and who decides whether a review comment needs action."
     },
     {
       "name": "ryansouthgate.com",
       "url": "https://ryansouthgate.com",
       "addedAt": "2026-12-12T22:58:44Z",
-      "description": "Read ryansouthgate.com on AI and Self-hosting.",
-      "summary": "Start with “AI is a Race Car, Not Autopilot” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Self-hosting and surviving the front page of Hacker News”. Which claims rest on observed results, and which would need a controlled test?",
-      "price": "free"
+      "description": "Ryan Southgate describes what happens when a self-hosted site suddenly reaches a large audience.",
+      "summary": "Ryan Southgate describes what happens when a self-hosted site suddenly reaches a large audience. Pair that incident with his Docker notes to separate application limits from infrastructure constraints.",
+      "price": "free",
+      "exercise": "Estimate how a cached homepage changes the request rate seen by the application."
     },
     {
       "name": "davegallant.ca",
@@ -1515,6 +1520,382 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "description": "Explore infrastructure and AI systems through “My development setup using LXC Containers” and other articles.",
       "summary": "Read “My development setup using LXC Containers” alongside “How LLMs Simplify and Improve Model Validation in Banking”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
+      "price": "free"
+    },
+    {
+      "name": "Oliver Eidel",
+      "url": "https://eidel.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Self-hosting Cap (Loom Alternative): Hetzner + S3 + Caddy” and related posts.",
+      "summary": "Engineers running networked services can start with “Self-hosting Cap (Loom Alternative): Hetzner + S3 + Caddy” and compare the approach with “Hetzner S3 Is Not Good”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Cal Bryant",
+      "url": "https://calbryant.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “dsnet, a new CLI tool to manage a WireGuard VPN fast” and other articles on infrastructure and operations.",
+      "summary": "For engineers running networked services, “Introducing Algalon, a network portal that measures health” offers a second perspective on the ideas in “dsnet, a new CLI tool to manage a WireGuard VPN fast”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Akash Rajpurohit",
+      "url": "https://akashrajpurohit.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Beszel — Lightweight self-hosted server monitoring for your homelab” and related posts.",
+      "summary": "Engineers running networked services can use “Beszel — Lightweight self-hosted server monitoring for your homelab” and “Authelia — Self-hosted Single Sign-On (SSO) for your homelab services” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Antonio Sarro",
+      "url": "https://antoniosarro.dev",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Self-Hosted Container Management with Komodo: Your Own Deployment Platform in Docker” and related posts.",
+      "summary": "For engineers running networked services, “Self-Hosted Git with Forgejo: Your Own GitHub Alternative in Docker” offers a second perspective on the ideas in “Self-Hosted Container Management with Komodo: Your Own Deployment Platform in Docker”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Bit Nebula",
+      "url": "https://blog.vghaisas.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Bit Nebula.",
+      "summary": "For engineers running networked services, “TIL: Set up your UniFi Cloud Gateway with a laptop if stuck in a setup loop” offers a second perspective on the ideas in “It takes 5 cloud services to hear my doorbell”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Brandon Lee",
+      "url": "https://www.virtualizationhowto.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Kubernetes 1.38 Is Coming. Is Your Container Runtime Ready?” and related posts.",
+      "summary": "Start with “Kubernetes 1.38 Is Coming. Is Your Container Runtime Ready?” and follow it with “Docker VMM Is Here. Did Docker Just Build Its Own Hypervisor?”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Lydia Leong",
+      "url": "https://cloudpundit.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Lydia Leong.",
+      "summary": "Engineers running networked services can use “The road to cloud purgatory” and “Cloud adoption will fail because of the skills gap” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Randy Westergren",
+      "url": "https://randywestergren.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Randy Westergren for practical perspectives on infrastructure and operations.",
+      "summary": "In this archive, engineers running networked services can explore “Simplified SSO with AWS Application Load Balancer and Azure AD OIDC” alongside “Building pyodbc for AWS Lambda’s Python 3.13 Runtime”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Thranpages",
+      "url": "https://www.thran.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Thranpages.",
+      "summary": "For engineers running networked services, “When Xbox Was Alive (Xbox 360 Memories)” offers a second perspective on the ideas in “phpBB 1.4.4 in Docker”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Wolfgang Ofner",
+      "url": "https://programmingwithwolfgang.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Wolfgang Ofner.",
+      "summary": "Engineers running networked services can use “Bring Azure Kubernetes Service to Your Own Hardware (AKS on Ubuntu)” and “Video - Bring Azure Kubernetes Service to Your Own Hardware (AKS on Ubuntu)” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "James Hamilton",
+      "url": "https://perspectives.mvdirona.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from James Hamilton.",
+      "summary": "Start with “Flat Datacenter Networks at Scale” and follow it with “Seagate HAMR”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Ricard Bejarano",
+      "url": "https://www.bejarano.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Speeding up Terraform caching with OverlayFS” and related posts.",
+      "summary": "Engineers running networked services can start with “Speeding up Terraform caching with OverlayFS” and compare the approach with “Safe Terraform auto-apply with conftest”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Aditya Bhargava",
+      "url": "https://www.ducktyped.org",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Old man yells at cloud: a mini-book on AWS networking” and related posts.",
+      "summary": "Start with “Old man yells at cloud: a mini-book on AWS networking” and follow it with “AWS in Terraform”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "blog.bosscher.ch",
+      "url": "https://blog.bosscher.ch/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse blog.bosscher.ch for practical perspectives on infrastructure and operations.",
+      "summary": "For engineers running networked services, “What I run on my $10 USD OpenStick homelab” offers a second perspective on the ideas in “Homelab”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "julian oliver",
+      "url": "https://julianoliver.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Vending Private Network” and related posts.",
+      "summary": "For engineers running networked services, “Find a Google Glass and kick it from the network” offers a second perspective on the ideas in “Vending Private Network”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Harrison Was Here",
+      "url": "https://blog.harrison.page/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Harrison Was Here.",
+      "summary": "Start with “No Cloud Required: Talking Directly to My SunPower Hardware” and follow it with “Flashpaper: Securely Sharing Sensitive Secrets”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Robert Putt",
+      "url": "https://robertputt.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Robert Putt.",
+      "summary": "Start with “Detecting Cloud Native Anti-Patterns with Semgrep” and follow it with “Lift & Shift is Dead (almost!)”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "A Dinosaur In Space",
+      "url": "https://green.spacedino.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse A Dinosaur In Space for practical perspectives on infrastructure and operations.",
+      "summary": "Engineers running networked services can use “You Don't Need Kubernetes” and “Change is afoot…” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Allan",
+      "url": "https://allanrbo.blogspot.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Create a local Kubernetes cluster and deploy your code end to end” and related posts.",
+      "summary": "Engineers running networked services can use “Create a local Kubernetes cluster and deploy your code end to end” and “Reach servers behind NAT with WireGuard and a VPS, while preserving source IP” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "anto.online",
+      "url": "https://anto.online/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from anto.online.",
+      "summary": "Engineers running networked services can start with “Cloud hosting and services” and compare the approach with “docker run to Compose Converter”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "apalrd's adventures",
+      "url": "https://www.apalrd.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Rebuilding Proxmox Backup Server from Backups” and related posts.",
+      "summary": "In this archive, engineers running networked services can explore “Rebuilding Proxmox Backup Server from Backups” alongside “Why I Don't Link DHCP + DNS (3 ways to update DNS)”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Atomic Computer Services",
+      "url": "https://www.atomic.computer/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Atomic Computer Services for practical perspectives on infrastructure and operations.",
+      "summary": "Start with “Self-Hosting BTCPay Server on GCP with Terraform and Ansible” and follow it with “DevOps Consulting: Kubernetes, CI/CD, Monitoring, and Cloud Infrastructure”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Bozho's tech",
+      "url": "https://techblog.bozho.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Bozho's tech for practical perspectives on infrastructure and operations.",
+      "summary": "Start with “Letter To The European Commission About Age Verification And Social Networks” and follow it with “Why Facebook’s Lack of Customer Support Is a Problem”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "BrainsToBytes",
+      "url": "https://www.brainstobytes.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Cloud Experiments: Building the Gateway Pattern with Mixed Compute Services” and related posts.",
+      "summary": "Engineers running networked services can use “Cloud Experiments: Building the Gateway Pattern with Mixed Compute Services” and “Cloud Experiments: Scaling Lambda Functions Without Killing Your Database” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "ByteHaven",
+      "url": "https://blog.ppb1701.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “One Box at a Time: Upgrading to NixOS 26.11 — Part 21 of Building a Resilient Home Server Series” and related posts.",
+      "summary": "For engineers running networked services, “Owned and Operated” offers a second perspective on the ideas in “One Box at a Time: Upgrading to NixOS 26.11 — Part 21 of Building a Resilient Home Server Series”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Cauê Napier",
+      "url": "https://cauenapier.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Cauê Napier.",
+      "summary": "In this archive, engineers running networked services can explore “Re: Private social networks” alongside “Publio. Building a Website Without ‘Building’ It”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Charlie",
+      "url": "https://charlie.fish/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Review: Cloudflare Load Balancer” and related posts.",
+      "summary": "Start with “Review: Cloudflare Load Balancer” and follow it with “Introducing SignalHaven: A self-hosted live TV and DVR server”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Davi Ottenheimer",
+      "url": "https://flyingpenguin.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Cloudflare Lying Again: 100 Million Cert Fix Exposes Belgium Case” and related posts.",
+      "summary": "Start with “Cloudflare Lying Again: 100 Million Cert Fix Exposes Belgium Case” and follow it with “Cloudflare Lying Again: No Court Forced Its 1.1.1.1 Offline”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Elena Rossini",
+      "url": "https://blog.elenarossini.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Elena Rossini.",
+      "summary": "In this archive, engineers running networked services can explore “A newbie's guide to self-hosting with YunoHost. Part 4: backups” alongside “A newbie's guide to self-hosting with YunoHost. Part 5: Upgrades & Maintenance”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Haven",
+      "url": "https://havenweb.org",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Bluesky, Mastodon, SSB, and the Social Networks of New Protocols” and other articles on infrastructure and operations.",
+      "summary": "Engineers running networked services can start with “Bluesky, Mastodon, SSB, and the Social Networks of New Protocols” and compare the approach with “My Initial Thoughts on Bluesky's AT Protocol”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Jannis Fedoruk-Betschki",
+      "url": "https://www.jannis.io/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Browse Jannis Fedoruk-Betschki for practical perspectives on infrastructure and operations.",
+      "summary": "For engineers running networked services, “AI deploys software. It doesn't operate it.” offers a second perspective on the ideas in “Our servers were fine. They just couldn't reach each other.”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Jason Fantl",
+      "url": "https://jasonfantl.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Medium Access Control Protocols” and related posts.",
+      "summary": "In this archive, engineers running networked services can explore “Medium Access Control Protocols” alongside “Broadcasts in Reliable Ad-hoc Networks”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "jc's personal website",
+      "url": "https://jchri.st/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Deploying Gitea with Ansible” and related posts.",
+      "summary": "For engineers running networked services, “Automatically secure NGINX with Let's Encrypt and Ansible” offers a second perspective on the ideas in “Deploying Gitea with Ansible”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "John Huntington",
+      "url": "https://www.controlgeek.net/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from John Huntington.",
+      "summary": "Engineers running networked services can start with “Line Voltage Into an Ethernet Switch—What Happens?” and compare the approach with “What Happens If You Send Ethernet More Than 100 Meters?”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "John Maguire",
+      "url": "https://www.johnmaguire.me/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “IPv6 is not insecure because it lacks a NAT” and other articles on infrastructure and operations.",
+      "summary": "Start with “IPv6 is not insecure because it lacks a NAT” and follow it with “Why Android apps can't talk to your camera when you're connected to a VPN”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Kief Morris",
+      "url": "https://infrastructure-as-code.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Why I have my agents write infrastructure code” and related posts.",
+      "summary": "In this archive, engineers running networked services can explore “Why I have my agents write infrastructure code” alongside “The return of NoOps: Let’s use AI to finish the job DevOps started.”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Mackenzie Criswell",
+      "url": "https://makc.co/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Automatic File Backups with Rsync and Cron” and related posts.",
+      "summary": "Engineers running networked services can start with “Automatic File Backups with Rsync and Cron” and compare the approach with “Data Integrity Rules & When to Break Them”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Michele Coscia",
+      "url": "https://www.michelecoscia.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Multilayer Network Backboning” and related posts.",
+      "summary": "In this archive, engineers running networked services can explore “Multilayer Network Backboning” alongside “Finding a Connection between Kinship and Material Culture using Network Science”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "NetworkProfile.org",
+      "url": "https://blog.networkprofile.org/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from NetworkProfile.org.",
+      "summary": "In this archive, engineers running networked services can explore “VM's and Containers I am Running - 2023” alongside “My Overkill Home Network - Complete Details 2023”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Oscar's Dev",
+      "url": "https://blog.oscars.dev/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “How to deploy a NextJS app on AWS Fargate with Terraform” and related posts.",
+      "summary": "Start with “How to deploy a NextJS app on AWS Fargate with Terraform” and follow it with “How to deploy an AWS Lambda Stack under a custom domain name”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Peyton Walters",
+      "url": "https://pawa.lt/posts/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Automating k3s Deployment on Proxmox” and related posts.",
+      "summary": "In this archive, engineers running networked services can explore “Automating k3s Deployment on Proxmox” alongside “Maglev - A Next-Generation Load Balancer”. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Prose",
+      "url": "https://prose.nsood.in",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Study infrastructure and operations with examples from Prose.",
+      "summary": "For engineers running networked services, “Authenticating Navidrome over Tailscale” offers a second perspective on the ideas in “Using GitHub Actions and Tailscale to build and deploy applications securely”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Serge Gatezh",
+      "url": "https://gatezh.com/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Docker Desktop Disk Full on macOS: The 1 TB Default and the Dev Containers Cache” and other articles on infrastructure and operations.",
+      "summary": "For engineers running networked services, “Publishing Multi-Platform Docker Images to GitHub Container Registry” offers a second perspective on the ideas in “Docker Desktop Disk Full on macOS: The 1 TB Default and the Dev Containers Cache”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "The Phoenix Trap",
+      "url": "https://phoenixtrap.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Migrating from Docker Desktop to Colima: When Hardened Images Break” and related posts.",
+      "summary": "Start with “Migrating from Docker Desktop to Colima: When Hardened Images Break” and follow it with “10 Lines to Better Docker Compose Secrets”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "Tim Retout",
+      "url": "https://retout.co.uk/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Explore infrastructure and operations through “Renewal relationships between AWS certifications” and related posts.",
+      "summary": "Engineers running networked services can use “Renewal relationships between AWS certifications” and “GCP - Planning for the Worst” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "vladsiv",
+      "url": "https://www.vladsiv.com",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “DynamoDB Stream, Lambda, and S3 - Local Setup” and other articles on infrastructure and operations.",
+      "summary": "Start with “DynamoDB Stream, Lambda, and S3 - Local Setup” and follow it with “S3 Batch Operations - Lambda”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
+      "price": "free"
+    },
+    {
+      "name": "William J. Bowman",
+      "url": "https://williamjbowman.com/blog/",
+      "addedAt": "2026-12-13T13:32:11Z",
+      "description": "Read “Enabling CORS for nginx WebDAV and CalDAV reverse-proxy” and other articles on infrastructure and operations.",
+      "summary": "For engineers running networked services, “So you want to sign up for Azure Artifact Signing (Formerly Trusted Signing)?” offers a second perspective on the ideas in “Enabling CORS for nginx WebDAV and CalDAV reverse-proxy”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
     }
   ]

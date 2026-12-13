@@ -14,3 +14,5 @@ bun run check:private
 ```
 
 The build produces `.cache/private/csbuddy-connections`. Follow the [setup and recovery guide](../docs/private-connections.md) before initializing a real profile. Keep the recovery file outside the repository. The [sync relay](../vault-sync/README.md) is optional and disabled by default.
+
+[Public feed refresh](public-feed.ts) retrieves changed publisher restrictions and applies them to the local event cache. Restart with an updated binary to receive the [policy changes](../docs/publisher-requests.md).

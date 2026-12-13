@@ -368,6 +368,10 @@ Use **Retry** on an active connection to submit a failed delivery again when a s
 
 The service limits bodies to 256 KiB, tests to 10 per connection per hour and dispatch attempts to 500 per connection per 24 hours. A destination hostname shares a limit of 120 attempts per minute. Oversized digests split into smaller requests. A single oversized article records 413 locally. Omit summaries or shorten the template and test again.
 
+## Publisher restrictions
+
+CSBuddy carries publisher excerpts by default. Source-specific rules can shorten or omit a summary, including in custom JSON, Most Read and personal feeds. An optional `author` is the display name supplied by the feed. Use the title when `summary` is empty. A withdrawal can change a waiting digest. Refresh stored results and review [reuse terms](https://csbuddy.dev/terms).
+
 ## Connection lifecycle
 
 The drawer shows the reason and scheduled removal time in your browser’s local time. The service checks deadlines at startup and once a minute. Removal deletes the connection, its waiting articles and its delivery history.

@@ -5,6 +5,7 @@ export type ResourcePage = {
   rows: Entry[]
   total: number
   slots?: number
+  pageCount?: number
   stacks?: Record<number, number>
   page: number
   suggestion?: string
@@ -75,6 +76,7 @@ export function resourcePages(
       total: ids.length,
       page: window?.page ?? active,
       slots: window?.slots,
+      pageCount: window?.pageCount,
       stacks: window?.stacks
     }
   }

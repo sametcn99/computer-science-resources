@@ -1,8 +1,9 @@
+import { policyVersion } from '../../../shared/rss/rights'
 import { countsFor } from '../../../shared/rss/ranking'
 import type { BrowserEvent } from './events'
 import type { Database } from 'bun:sqlite'
 import { database } from '../search-db/common'
-import { storage } from '../../../shared/runtime/database'
+import { runtime, storage } from '../../../shared/runtime/database'
 import type { Post } from '../../../shared/rss/posts'
 
 let db: Database | undefined
@@ -23,9 +24,30 @@ function counters() {
     throw error
   }
 }
+let lastPolicy: string | undefined
 export function purge(now = Date.now()) {
   try {
-    counters().run('DELETE FROM counts WHERE expires<=?', [now])
+    const db = counters()
+    db.run('DELETE FROM counts WHERE expires<=?', [now])
+    const source = runtime()
+    const version = source && policyVersion(source)
+    if (!source || !version || version === lastPolicy) return
+    // The app owns counters. Never mount them writable in the RSS worker.
+    const ids = db
+      .query<{ article: string }, []>('SELECT DISTINCT article FROM counts')
+      .all()
+      .map((r) => r.article)
+    if (ids.length) {
+      const removed = source
+        .query<{ id: string }, [string]>(`SELECT value id FROM json_each(?) j WHERE NOT EXISTS
+       (SELECT 1 FROM rss_events WHERE json_extract(payload,'$.articleId')=j.value)`)
+        .all(JSON.stringify(ids))
+      if (removed.length)
+        db.run('DELETE FROM counts WHERE article IN (SELECT value FROM json_each(?))', [
+          JSON.stringify(removed.map((r) => r.id))
+        ])
+    }
+    lastPolicy = version
   } catch {
     console.warn('RSS counter cleanup unavailable')
   }

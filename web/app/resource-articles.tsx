@@ -65,7 +65,7 @@ function Headlines({ name, posts }: { name?: string; posts: PostLink[] }) {
                   dir="auto"
                   className="col-span-3 truncate text-[13px] leading-5 text-(--soft)"
                 >
-                  {post.summary}
+                  {post.author && 'By ' + post.author + ' · '}Publisher excerpt · {post.summary}
                 </span>
               )}
             </a>

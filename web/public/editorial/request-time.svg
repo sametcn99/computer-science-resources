@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <title>Where did the request spend its time?</title>
+  <desc>A hypothetical request runs for 20 milliseconds, waits for I/O for 60, then runs for another 20 milliseconds.</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#354449"/></pattern>
+    <pattern id="wait" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="18" height="18" fill="#513f27"/><path d="M0 0V18" stroke="#c09360" stroke-width="5"/></pattern>
+  </defs>
+  <rect width="1280" height="720" rx="40" fill="#101a20"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#f6f7fb">
+    <text x="90" y="102" font-size="28" letter-spacing="5" fill="#83e4c4">LINUX PERFORMANCE  /  EXAMPLE</text>
+    <text x="86" y="190" font-size="64" font-weight="bold">One request, 100 ms</text>
+    <g text-anchor="middle" font-size="32">
+      <text x="208" y="306">On CPU</text><text x="640" y="306">Waiting for I/O</text><text x="1072" y="306">On CPU</text>
+      <rect x="100" y="345" width="216" height="132" rx="13" fill="#87eace"/>
+      <rect x="316" y="345" width="648" height="132" rx="13" fill="url(#wait)" stroke="#e3b07c" stroke-width="2"/>
+      <rect x="964" y="345" width="216" height="132" rx="13" fill="#87eace"/>
+      <g font-weight="bold" font-size="40" fill="#0f2229">
+        <text x="208" y="424">20 ms</text><text x="1072" y="424">20 ms</text>
+        <rect x="536" y="371" width="208" height="80" rx="40" fill="#ffdeac"/><text x="640" y="424">60 ms</text>
+      </g>
+    </g>
+    <path d="M100 522H1180M100 510V534M316 510V534M964 510V534M1180 510V534" stroke="#b9ccdd" stroke-width="3"/>
+    <text x="96" y="625" font-size="34" fill="#c4d7e1">40 ms of CPU time  +  60 ms off CPU</text>
+  </g>
+</svg>

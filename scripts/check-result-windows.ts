@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
 import { chromium, type Page } from 'playwright'
 import { pageSize } from '../shared/resources'
-import { sourceRuns } from '../shared/source-runs'
+import { sourceRuns, sourcePage } from '../shared/source-runs'
 import { origin, resourcePath, type Entry } from '../web/app/shared'
 
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
@@ -515,15 +515,19 @@ try {
       '/collection-search.json?' + new URLSearchParams({ collection: videos, mode: 'keys' })
     )
   ).json()
-  const runs = sourceRuns(keys.map(([, url]) => url))
-  const positions = keys.length - runs.reduce((sum, [, n]) => sum + n - 1, 0)
-  const visible = Math.min(pageSize, positions - pageSize)
+  const win = sourcePage(
+    keys.map(([, url]) => url),
+    2,
+    pageSize
+  )
+  const runs = sourceRuns(keys.slice(win.start, win.end).map(([, url]) => url))
+  const visible = win.end - win.start - runs.reduce((sum, [, n]) => sum + n - 1, 0)
   expect(await grouped.locator('.results > li').count()).toBe(visible)
   const [start, members] = runs.find(([, length]) => length > pageSize)!
   const stack = grouped.locator('.results > .source-stack').filter({
     has: grouped.locator(
       'summary[aria-label="' +
-        new URL(keys[start][1]).hostname.replace(/^www\./, '') +
+        new URL(keys[win.start + start][1]).hostname.replace(/^www\./, '') +
         ', ' +
         members +
         ' resources"]'
