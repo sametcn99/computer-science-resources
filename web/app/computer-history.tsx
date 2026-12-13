@@ -332,8 +332,21 @@ export function ComputerHistory() {
   const tracks = useRef<Animation[]>([])
   const replay = useRef<(() => void) | null>(null)
   const [state, setState] = useState<State>('static')
+  // Hydrate only the final illustration. Earlier frames and transition effects
+  // are needed only when the browser will animate them.
+  const [animate, setAnimate] = useState(false)
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setAnimate(!motion.matches && !!svg.current?.animate)
+    update()
+    motion.addEventListener('change', update)
+    return () => motion.removeEventListener('change', update)
+  }, [])
+  useEffect(() => {
+    if (!animate) {
+      setState('static')
+      return
+    }
     function clear() {
       for (const track of tracks.current) {
         track.onfinish = null
@@ -343,10 +356,7 @@ export function ComputerHistory() {
     }
     function start() {
       clear()
-      if (motion.matches || !svg.current || !svg.current.animate) {
-        setState('static')
-        return
-      }
+      if (!svg.current) return
       tracks.current = timeline(svg.current, () => {
         clear()
         setState('desktop')
@@ -355,13 +365,11 @@ export function ComputerHistory() {
     }
     replay.current = start
     start()
-    motion.addEventListener('change', start)
     return () => {
       replay.current = null
-      motion.removeEventListener('change', start)
       clear()
     }
-  }, [])
+  }, [animate])
   function toggle() {
     if (state === 'desktop' || state === 'frozen') {
       setState(state === 'desktop' ? 'frozen' : 'desktop')
@@ -377,6 +385,8 @@ export function ComputerHistory() {
   const desktop = state === 'desktop' || state === 'frozen'
   const running = state === 'playing' || state === 'desktop'
   const Icon = running ? Pause : Play
+  const frames = animate ? eras : eras.slice(-1)
+  const effects = animate ? bursts : []
   return (
     <div className="relative w-[min(88%,370px)] mx-auto @max-[700px]:mt-3 @min-[700px]:absolute @min-[700px]:top-0 @min-[700px]:right-[1.5%] @min-[700px]:h-full @min-[700px]:w-[44%]">
       <svg
@@ -392,12 +402,12 @@ export function ComputerHistory() {
         <title>Personal computers through the decades</title>
         <use href={sprite + 'background'} />
         <use data-part="stars" href={sprite + 'stars'} />
-        {eras.map(({ parts, x, y }, index) => (
+        {frames.map(({ parts, x, y }, index) => (
           <g key={parts[0]} transform={`translate(${x} ${y})`}>
             <g
               data-part={parts[0]}
               style={{ transformOrigin: `${275 - x}px ${215 - y}px` }}
-              opacity={index === eras.length - 1 ? 1 : 0}
+              opacity={index === frames.length - 1 ? 1 : 0}
             >
               {parts.map((part) => (
                 <g key={part}>
@@ -468,7 +478,7 @@ export function ComputerHistory() {
           </g>
         ))}
         <g transform="translate(275 215)">
-          {bursts.map(({ core, lobes }, index) => (
+          {effects.map(({ core, lobes }, index) => (
             <g key={core} data-part={'burst-' + index} opacity="0">
               {lobes.map(([x, y, size]) => (
                 <g key={x} transform={`rotate(${Math.round((Math.atan2(y, x) * 180) / Math.PI)})`}>

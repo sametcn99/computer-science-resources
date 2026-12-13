@@ -11,6 +11,11 @@ export CSBUDDY_STORAGE CSBUDDY_RESOURCE_ROOT
 
 case "${1:-}" in
   dev|build)
+    if [ "$1" = build ]; then
+      (cd web && NODE_ENV=production bun scripts/build-downloads.ts)
+    else
+      (cd web && NODE_ENV=development bun scripts/build-downloads.ts)
+    fi
     bun node_modules/.bin/tailwindcss --input web/tailwind.css --output web/.tailwind/csbuddy-tailwind.css
     ;;
 esac

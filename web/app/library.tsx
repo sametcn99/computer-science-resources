@@ -34,7 +34,7 @@ import type { Collection } from './catalog'
 import { AgentCard } from './agent-card'
 import { SearchBox } from './search-box'
 import { Mark } from './mark'
-import { SiteLink, useSiteNavigation } from './navigation'
+import { prepareArchive, SiteLink, useSiteNavigation } from './navigation'
 import { RouteSkeleton } from './skeleton'
 import {
   origin,
@@ -447,7 +447,13 @@ export function Shell({
             max-950:gap-[14px] max-950:p-[0_20px] max-700:h-auto max-700:flex-wrap max-700:gap-[10px_6px]
             max-700:p-[10px_16px_13px]"
         >
-          <Dialog.Root open={drawer} onOpenChange={setDrawer}>
+          <Dialog.Root
+            open={drawer}
+            onOpenChange={(open) => {
+              if (open) prepareArchive()
+              setDrawer(open)
+            }}
+          >
             <Dialog.Trigger
               className={`mobile ${fullWidth ? 'flex ml-4' : 'hidden'} max-950:flex max-950:w-[36px] max-950:h-[40px] max-950:[&_svg]:size-[22px] max-700:ml-[-7px]`}
               aria-label="Open navigation"

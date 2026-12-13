@@ -80,6 +80,15 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   return <Navigation.Provider value={navigation}>{children}</Navigation.Provider>
 }
 
+// Start fetching the shared archive controls on intent, in parallel with
+// navigation. Do not prefetch every category's server response.
+export function prepareArchive() {
+  if (location.pathname === '/')
+    void import('./archive').catch(() => {
+      // A speculative load can fail offline. The route still owns navigation.
+    })
+}
+
 type SiteLinkProps = Omit<ComponentProps<typeof Link>, 'href' | 'onNavigate' | 'scroll'> & {
   href: string
   beforeNavigate?: () => void
@@ -87,8 +96,11 @@ type SiteLinkProps = Omit<ComponentProps<typeof Link>, 'href' | 'onNavigate' | '
 
 export function SiteLink({ href, beforeNavigate, prefetch = false, ...props }: SiteLinkProps) {
   const { go } = useSiteNavigation()
+  const prepare = href.startsWith('/resources') ? prepareArchive : undefined
   return (
     <Link
+      onPointerEnter={prepare}
+      onFocus={prepare}
       {...props}
       href={href}
       prefetch={prefetch}

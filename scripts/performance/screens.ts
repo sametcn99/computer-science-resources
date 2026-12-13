@@ -11,17 +11,7 @@ try {
       reducedMotion: 'reduce'
     })
     page.setDefaultTimeout(10000)
-    for (const [name, path, selector] of [
-      ['home', '/', 'main h1'],
-      ['resources', '/resources', '.pagination input'],
-      ['empty', '/resources?q=beginner+SQL+joins+lab', '.empty'],
-      ['detail', '/resource/leetcode.com', '.profile h1'],
-      ['saved', '/resources?saved=1', '.empty'],
-      ['rss', '/rss', '.rss-more'],
-      ['agents', '/agents', '#tools']
-    ]) {
-      await page.goto(path)
-      await page.locator(selector).first().waitFor()
+    async function capture(name: string) {
       await page.evaluate(async () => {
         await document.fonts.ready
         await new Promise(requestAnimationFrame)
@@ -37,16 +27,29 @@ try {
       })
       console.log(width, name, JSON.stringify(result))
       await page.screenshot({ path: output + '/' + width + '-' + name + '.png' })
+    }
+    for (const [name, path, selector] of [
+      ['home', '/', 'main h1'],
+      ['resources', '/resources', '.pagination input'],
+      ['empty', '/resources?q=beginner+SQL+joins+lab', '.empty'],
+      ['detail', '/resource/leetcode.com', '.profile h1'],
+      ['saved', '/resources?saved=1', '.empty'],
+      ['rss', '/rss', '.rss-more'],
+      ['agents', '/agents', '#tools']
+    ]) {
+      await page.goto(path)
+      await page.locator(selector).first().waitFor()
+      await capture(name)
       if (name === 'saved') {
         await page.getByRole('button', { name: 'Import & export' }).click()
         await page.getByRole('dialog').waitFor()
-        await page.screenshot({ path: output + '/' + width + '-import.png' })
+        await capture('import')
         await page.keyboard.press('Escape')
       }
       if (name === 'resources') {
         await page.getByRole('button', { name: 'Ask your AI agent' }).click()
         await page.getByRole('dialog').waitFor()
-        await page.screenshot({ path: output + '/' + width + '-prompt.png' })
+        await capture('prompt')
       }
     }
     await page.close()

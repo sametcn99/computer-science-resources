@@ -33,7 +33,7 @@ import { ResultsSkeleton, Skeleton } from '../skeleton'
 import { activity, matchesTopic, topicLabel, type Post } from '../../../shared/rss/posts'
 import { focusAfterRemoval } from '../archive-position'
 import { useFeed } from './use-feed'
-import { maxQuery, normalize } from '../../../shared/search'
+import { limitQuery, normalize } from '../../../shared/search'
 import { usePreferences } from '../store'
 import { gridPosts } from './grid-posts'
 import { groupedLength } from '../../../shared/source-runs'
@@ -317,9 +317,8 @@ export default function Reader({
             aria-label="Search articles"
             ref={input}
             placeholder="Search articles or sources…"
-            maxLength={maxQuery}
             value={query}
-            onChange={(e) => apply({ query: e.target.value }, true)}
+            onChange={(e) => apply({ query: limitQuery(e.target.value) }, true)}
           />
           {query && (
             <button

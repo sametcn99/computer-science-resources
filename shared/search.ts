@@ -1,4 +1,19 @@
 export const maxQuery = 200
+
+// OpenAPI maxLength counts code points. Stop at the limit even on a very large paste.
+export function limitQuery(value: string) {
+  if (value.length <= maxQuery) return value
+  let end = 0
+  let count = 0
+  for (const point of value) {
+    if (count++ === maxQuery) break
+    end += point.length
+  }
+  return value.slice(0, end)
+}
+
+export const queryHint = `Trim leading and trailing whitespace before validation. Search accepts up to ${maxQuery} Unicode code points after trimming.`
+
 export function normalize(text: string) {
   return text
     .toLowerCase()

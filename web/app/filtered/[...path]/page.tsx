@@ -9,7 +9,6 @@ type Props = {
 }
 export async function generateMetadata(props: Props) {
   const entry = await resolve(props)
-  if (!entry) notFound()
   const privateList = (await props.searchParams).__private === '1'
   const meta = metadataFor({ ...entry, noindex: privateList })
   return { ...meta, alternates: undefined, robots: undefined }

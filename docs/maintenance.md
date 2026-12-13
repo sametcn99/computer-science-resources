@@ -72,6 +72,8 @@ Resource pages read the worker database during server rendering. The first visit
 
 The compatibility route `/preview.json?slug=…` supports `If-None-Match` and bodyless 304 responses. A populated result advertises one hour in the browser and one day in shared caches, with an hour of stale reuse during refresh. A missing preview for a known slug returns `null` for five minutes. Keep the slug in the cache key if enabling CDN caching for this route. Unknown slugs return 404.
 
+The web build and dev startup regenerate the compressed catalog text and Scalar browser bundle under `web/.search/`. Restart the dev server to refresh those downloads after catalog, site URL or dependency changes. Keep the full directory with the matching web build. Run `bun run check:api` to compare decoded bodies and verify gzip negotiation, ETags and HEAD requests.
+
 The [Next.js configuration](../web/next.config.ts) fingerprints the logo and brand sprite with the first 16 hexadecimal digits of SHA-256. Only the current fingerprinted URLs advertise one year of immutable caching. Rebuild after editing the SVG files and restart the dev server to reload the fingerprints. Unversioned aliases revalidate after an hour. Generated initials at `/site-icon/{host}` have one-hour freshness and an ETag so a worker-provided WebP can replace them.
 
 | Task | Command |
@@ -83,7 +85,8 @@ The [Next.js configuration](../web/next.config.ts) fingerprints the logo and bra
 | Refresh runtime Tranco rankings | `bun run refresh:ranks` |
 | Refresh OpenPageScore | `bun run refresh:openpagescore` |
 | Generate the catalog analytics report | `bun run report:catalog` followed by `bun run format` |
-| Rebuild the production artifacts from local data | `bun run build:catalog` |
+| Rebuild the catalog snapshot and SQLite search index | `bun run build:catalog` |
+| Rebuild the web application and precompressed downloads | `bun run build:site` |
 
 Manual refresh commands update the local database. Stop the background worker before running a manual refresh. Keep generated databases out of Git. Cache loss removes optional enrichment until a later refresh. Report dangerous destinations [privately](../SECURITY.md).
 
@@ -145,7 +148,7 @@ git diff -- data/resources
 
 Use the repository skill `$sync-codebase-docs` under `.agents/skills/sync-codebase-docs/` to review the whole codebase or a specific feature. It traces current behavior, creates missing guides and updates existing instructions. Request an audit only to review findings before making edits.
 
-Run `bun .agents/skills/sync-codebase-docs/scripts/check-guides.ts` from the repository root to render the guides locally and check headings, diagram rendering and links between guides. Verify changed instructions against the implementation and inspect the affected pages under `/docs`.
+Run `bun scripts/check-guides.ts` from the repository root to render the guides locally and check headings, diagram rendering and links between guides. Verify changed instructions against the implementation and inspect the affected pages under `/docs`.
 
 1. For a new guide, add a short description to the [guide catalog](../web/app/docs/catalog.ts) and a link in the [README](../README.md#project-guides). The catalog order also controls previous and next links. The first H1 sets the title.
 2. Run `bun run lint`, `bun run format:check` and `git diff --check`. The guide checker validates rendered guide fragments. Check repository file links and application routes separately.
@@ -189,6 +192,8 @@ For a local browser regression check, run `bun --bun x playwright install chromi
 CI checks formatting, lint, discovery and search before running `bun run build:site` without publisher requests. Local and production builds compile the catalog without contacting publishers. Use `bun run worker` for live RSS and site metadata. The sitemap check uses eight concurrent requests. Set `SITE_CHECK_CONCURRENCY=1` to run them serially when debugging.
 
 ## Performance benchmarks
+
+Ask the repository skill `$benchmark-csbuddy` to measure the local system, reproduce edge cases and prioritize improvements. Run `bun run benchmark:system --smoke` for a short verification or `bun run benchmark:system` for the full workload. Both write a dark HTML report and evidence under a new `.performance/system-*` directory.
 
 See [repeatable performance tests](performance.md) for same-tab navigation, REST, remote MCP, native WebMCP, agent workflows, payload comparisons and the ranked query experiment.
 
@@ -345,7 +350,7 @@ On the first run with schema version 5, the RSS worker records the full active i
 
 On subsequent starts, new URLs with an `addedAt` after the initial import and within the 30-day retention window generate one **New resource** post each. The [publisher mark](../web/app/mark.tsx) uses the site logo for the configured site origin, including collapsed groups of announcements. Keep the original date when restoring an old entry. Editing an existing date updates `resource_dates` and the seven-day **NEW** badge without creating another announcement. Inspect `SELECT count(*), count(announced_at) FROM resource_history` for all seen and announced URLs.
 
-Use the repository skill `$audit-live-rss` to review the live public reader for spam, advertising, off-topic posts and source mismatches. Run `bun .agents/skills/audit-live-rss/scripts/collect.ts` to capture the public export in a new directory under `.cache/`. The skill reviews candidates and unflagged posts, traces publishers to the catalog and reports evidence without changing feeds.
+Use the repository skill `$audit-live-rss` to review the live public reader for spam, advertising, off-topic posts and source mismatches. Run `bun scripts/audit-live-rss.ts` to capture the public export in a new directory under `.cache/`. The skill reviews candidates and unflagged posts, traces publishers to the catalog and reports evidence without changing feeds.
 
 The worker image contains a compiled site inventory and a separate copy of [RSS settings](../data/rss/README.md). Run `bun run validate` to check the seven JSON files against [their schemas](../data/schemas/rss/) and catalog references. A running worker reads the five ingestion files between polling batches. Mount the directory read-only to edit them live in Docker, or redeploy the updated image. Rebuild the web app for reader views and Connections recipes. All categories participate. Rebuild and restart the worker after editing the catalog. On startup it reconciles the existing `csbuddy.sqlite` volume, schedules new pinned feeds immediately and preserves unchanged refresh schedules. Changing a pin replaces the previous mapping. When a previously discovered feed becomes an explicit pin at the same address, the worker drops its old nonempty cache and validators once to apply section filters before publication. Removing one queues automatic discovery again. The worker stores discovered mappings in SQLite. To verify a publisher after refresh, filter `/rss/search.json` by the publisher URL in the current feed, for example [OpenAI News](https://csbuddy.dev/rss/search.json?source=https%3A%2F%2Fopenai.com%2Fnews%2F). Until the first successful batch, the reader shows an empty state and checks every 15 seconds for a publication.
 

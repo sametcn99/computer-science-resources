@@ -13,7 +13,7 @@ rg -n 'method|action ===|id ===|pathname' webhooks/main.ts
 | Implementation | What to compare |
 | --- | --- |
 | `web/app/**/route.ts` | Named method exports, including alias exports. Convert single dynamic segments such as `[slug]` to `{slug}`. |
-| `web/pages/api/` and `web/next.config.ts` | Handler method checks, public rewrites and independently reachable aliases. The compressed RSS export explicitly supports GET and HEAD. |
+| `web/pages/api/` and `web/next.config.ts` | Handler method checks, public rewrites and independently reachable aliases. The compressed RSS and catalog exports explicitly support GET and HEAD. Include both aliases and exclude the Scalar browser bundle. |
 | `web/app/.well-known/[...document]/route.ts` | Expand `generateStaticParams()` and inspect media types. The separate search handler has query parameters. |
 | `web/app/markdown/[[...path]]/route.ts` | Expand `shared/catalog.ts` and `shared/resources.ts`. Check root, resource detail, category, topic, price and numbered pages. Page one omits the page segment. |
 | `web/app/api/v1/rss/connections/[[...path]]/route.ts` | Compare the proxy's allowed methods with the actual state and action branches in `webhooks/main.ts`. Inspect collection creation, recovery, item methods and each named action. |

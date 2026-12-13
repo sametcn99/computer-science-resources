@@ -119,18 +119,33 @@ async function run(page: Page) {
   const route = (path: string): Goal => ({ path, selector: archive })
   async function step(name: string, goal: Goal, action?: () => Promise<unknown>, event = 'click') {
     if (action) {
-      await page.evaluate((event) => {
-        const s = window.journey
-        s.start = -1
-        function mark() {
-          s.start = performance.now()
-          s.long = []
-        }
-        if (event === 'history') mark()
-        else window.addEventListener(event, mark, { once: true, capture: true })
-      }, event)
+      const crossing = name === 'saved.rss' || name === 'rss.resources'
+      await page.evaluate(
+        ({ event, crossing }) => {
+          const s = window.journey
+          s.start = -1
+          function mark() {
+            s.start = performance.now()
+            if (crossing)
+              sessionStorage.setItem('journeyStart', String(performance.timeOrigin + s.start))
+            s.long = []
+          }
+          if (event === 'history') mark()
+          else window.addEventListener(event, mark, { once: true, capture: true })
+        },
+        { event, crossing }
+      )
       await action()
-      if ((await page.evaluate(() => window.journey.start)) <= 0)
+      if (crossing) {
+        // The RSS boundary loads a new document. Translate the click to its time origin.
+        await page.waitForURL((url) => url.pathname === goal.path)
+        await page.evaluate(() => {
+          const start = sessionStorage.getItem('journeyStart')
+          if (!start) throw Error('Missing navigation timestamp')
+          window.journey.start = Number(start) - performance.timeOrigin
+          sessionStorage.removeItem('journeyStart')
+        })
+      } else if ((await page.evaluate(() => window.journey.start)) <= 0)
         throw Error('Expected a same-document ' + event + ' for ' + name)
     } else await page.goto('/')
     const result = await finish(page, goal).catch((e) => {

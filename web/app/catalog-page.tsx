@@ -4,13 +4,11 @@ import { collectionCopy, schemaPage } from './seo'
 import { sourceHost } from '../../shared/source-runs'
 import { notFound, redirect } from 'next/navigation'
 import { legacyPages, pages, sections } from './catalog'
-import { HomePage } from './home'
 import Archive from './archive'
 
-type Props = { params: Promise<{ path?: string[] }> }
+type Props = { params: Promise<{ path: string[] }> }
 export async function resolve({ params }: Props) {
-  const path = '/' + ((await params).path ?? []).join('/')
-  if (path === '/') return null
+  const path = '/' + (await params).path.join('/')
   const destination = legacyPages.get(path)
   if (destination) redirect(destination)
   // Keep the catalog and JSON API's global collection identifier stable.
@@ -29,7 +27,6 @@ export async function CatalogPage({
   ...props
 }: Props & { variant?: 'private' | 'sorted' }) {
   const entry = await resolve(props)
-  if (!entry) return <HomePage />
   const { collection: c, page, path, canonical, name, title, description, rows } = entry
   const crumbs = [
     { name: 'Home', path: '/' },

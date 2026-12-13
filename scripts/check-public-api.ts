@@ -39,6 +39,75 @@ async function read(template: string, url = template, status = 200, cors = true)
   return data
 }
 
+for (const path of ['/api/v1/resources', '/api/v1/rss/posts', '/api/v1/rss/sources']) {
+  const parameter = spec.paths[path].get.parameters.find(
+    (p: { name: string }) => p.name === 'query'
+  )
+  expect(parameter.description).toContain('Trim')
+  const validate = ajv.compile(parameter.schema)
+  for (const query of [
+    ' ',
+    '😀'.repeat(101),
+    'a'.repeat(199) + '😀',
+    ' ' + 'a'.repeat(200),
+    'a'.repeat(200) + ' ',
+    'a'.repeat(201)
+  ]) {
+    const response = await fetch(new URL(path + '?' + new URLSearchParams({ query }), base))
+    expect(response.status, path).toBe(validate(query.trim()) ? 200 : 400)
+    await response.arrayBuffer()
+  }
+}
+
+for (const path of ['/llms-full.txt', '/api/llms-full.txt']) {
+  const options = await fetch(new URL(path, base), {
+    method: 'OPTIONS',
+    headers: {
+      Origin: externalOrigin,
+      'Access-Control-Request-Method': 'GET',
+      'Access-Control-Request-Headers': 'if-none-match'
+    }
+  })
+  expect(options.ok, path).toBeTrue()
+  expect(options.headers.get('access-control-allow-origin')).toBe('*')
+  expect(options.headers.get('access-control-allow-headers')).toContain('If-None-Match')
+}
+for (const path of ['/api-reference/scalar.js', '/llms-full.txt']) {
+  const get = (encoding: string, method = 'GET', tag?: string) =>
+    fetch(new URL(path, base), {
+      method,
+      decompress: false,
+      headers: { 'Accept-Encoding': encoding, ...(tag ? { 'If-None-Match': tag } : {}) }
+    })
+  const compressed = await get('br, gzip')
+  expect(compressed.status, path).toBe(200)
+  expect(compressed.headers.get('vary')?.toLowerCase()).toContain('accept-encoding')
+  expect(compressed.headers.get('content-encoding')).toBe('gzip')
+  const tag = compressed.headers.get('etag')!
+  expect(tag).toBeTruthy()
+  const bytes = await compressed.bytes()
+  const plain = await get('gzip;q=0, identity')
+  expect(plain.headers.get('content-encoding')).toBeNull()
+  expect(plain.headers.get('etag')).toBe(tag)
+  expect(Bun.SHA256.hash(Bun.gunzipSync(bytes), 'hex')).toBe(
+    Bun.SHA256.hash(await plain.bytes(), 'hex')
+  )
+  const alias = path === '/llms-full.txt' ? '/api/llms-full.txt' : '/api/scalar.js'
+  const aliasHead = await fetch(new URL(alias, base), {
+    method: 'HEAD',
+    headers: { 'Accept-Encoding': 'gzip' }
+  })
+  expect(aliasHead.status).toBe(200)
+  expect(aliasHead.headers.get('etag')).toBe(tag)
+  expect(aliasHead.headers.get('content-type')).toBe(compressed.headers.get('content-type'))
+  const head = await get('gzip', 'HEAD')
+  expect(head.headers.get('content-length')).toBe(String(bytes.length))
+  expect(await head.text()).toBe('')
+  const unchanged = await get('identity', 'GET', tag)
+  expect(unchanged.status).toBe(304)
+  expect(await unchanged.text()).toBe('')
+  expect((await get('gzip;q=0, identity;q=0')).status).toBe(406)
+}
 await read('/api/v1')
 await read('/about/coverage.json', '/about/coverage.json', 200, false)
 for (const path of ['/api/v1/categories', '/api/v1/rss/facets', '/api/v1/rss/topics']) {

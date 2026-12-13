@@ -6,7 +6,7 @@ import { current } from '../../../shared/rss/publication'
 import { expression, invalid, json } from '../search-db/common'
 import { groupedLength } from '../../../shared/source-runs'
 import { pageSize } from '../shared'
-import { maxQuery } from '../../../shared/search'
+import { limitQuery } from '../../../shared/search'
 import { maxFilterLength, maxSources, maxTopics } from './filters'
 
 type TopicCount = { name: string; count: number; subtopics?: { name: string; count: number }[] }
@@ -41,7 +41,7 @@ function search(params: URLSearchParams, limit: number, db?: Database, reader = 
   if (
     !Number.isSafeInteger(after) ||
     after < 0 ||
-    term.length > maxQuery ||
+    limitQuery(term) !== term ||
     params.toString().length > maxFilterLength + 250 ||
     sources.length > maxSources ||
     sources.some((source) => source.length > 2048) ||

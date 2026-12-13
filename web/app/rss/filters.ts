@@ -1,6 +1,6 @@
 import type { View } from '../../../data/rss-schemas'
 import viewData from '../../../data/rss/views.json'
-import { maxQuery } from '../../../shared/search'
+import { limitQuery } from '../../../shared/search'
 
 export const tabs = ['All', 'Unread', 'Saved', 'Most Read'] as const
 export const dateRanges = [
@@ -60,7 +60,7 @@ export function readFilters(params: URLSearchParams): Filters {
   return {
     tab: tabs.find((tab) => tab.toLowerCase().replace(' ', '-') === params.get('view')) ?? 'All',
     window: params.get('window') === '7d' ? '7d' : '24h',
-    query: (params.get('q') ?? '').slice(0, maxQuery),
+    query: limitQuery((params.get('q') ?? '').trim()),
     topics: selected(params.getAll('topic'), 256, maxTopics),
     sources: selected(params.getAll('source'), 2048, maxSources),
     days: dateRanges.find(([value]) => value === params.get('days'))?.[0] ?? '',

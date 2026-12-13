@@ -113,6 +113,7 @@ export default {
         '/robots.txt',
         '/llms.txt',
         '/llms-full.txt',
+        '/api/llms-full.txt',
         '/markdown/:path*'
       ].map((source) => ({
         source,
@@ -136,6 +137,7 @@ export default {
       ...[
         '/llms.txt',
         '/llms-full.txt',
+        '/api/llms-full.txt',
         '/openapi.json',
         '/.well-known/:path*',
         '/api/v1/:path*'
@@ -161,6 +163,8 @@ export default {
     return [
       { source: logo, destination: '/logo.svg' },
       { source: brands, destination: '/brands.svg' },
+      { source: '/llms-full.txt', destination: '/api/llms-full.txt' },
+      { source: '/api-reference/scalar.js', destination: '/api/scalar.js' },
       { source: '/rss/posts.json', destination: '/api/rss/posts' }
     ]
   },

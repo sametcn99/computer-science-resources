@@ -9,12 +9,6 @@ try {
   page.setDefaultTimeout(10000)
   for (const path of ['/', '/resource/leetcode.com']) {
     await page.goto(path)
-    await page.waitForFunction(async () => {
-      const registry = (
-        document as Document & { modelContext?: { getTools(): Promise<{ name: string }[]> } }
-      ).modelContext
-      return registry && (await registry.getTools()).length >= 9
-    })
     const probes: [string, object][] = [
       ['list_resource_categories', {}],
       ['get_resource_details_batch', { slugs: ['sqlbolt.com', 'sql-practice.com'] }],
@@ -26,12 +20,24 @@ try {
       ['search_rss_posts', { query: 'python' }],
       ['search_resources', { q: 'free sql' }]
     ]
+    // Hydration can replace the initial registry. Wait for the actual tools before warm-up.
+    await page.waitForFunction(
+      async (names) => {
+        const registry = (
+          document as Document & { modelContext?: { getTools(): Promise<{ name: string }[]> } }
+        ).modelContext
+        if (!registry) return false
+        const tools = await registry.getTools()
+        return names.every((name) => tools.some((tool) => tool.name === name))
+      },
+      probes.map(([name]) => name)
+    )
     for (const [name, input] of probes) {
       if (path !== '/' && name !== 'search_resources') continue
       const samples = []
       for (let i = 0; i <= runs; i++) {
         const item = await page.evaluate(
-          async ({ name, input }) => {
+          async ({ name, input, warmup }) => {
             type Tool = { name: string }
             const context = (
               document as Document & {
@@ -41,7 +47,14 @@ try {
                 }
               }
             ).modelContext
-            const tool = (await context.getTools()).find((tool) => tool.name === name)
+            const discover = async () =>
+              (await context.getTools()).find((tool) => tool.name === name)
+            let tool = await discover()
+            const deadline = performance.now() + 10000
+            while (!tool && warmup && performance.now() < deadline) {
+              await new Promise(requestAnimationFrame)
+              tool = await discover()
+            }
             if (!tool) throw Error('Missing ' + name)
             const start = performance.now()
             const raw = await context.executeTool(tool, input)
@@ -56,7 +69,7 @@ try {
               calls: 1
             }
           },
-          { name, input }
+          { name, input, warmup: i === 0 }
         )
         if (i) samples.push(item)
       }

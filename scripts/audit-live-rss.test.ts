@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { analyze } from './collect'
+import { analyze } from './audit-live-rss'
 
 const post = {
   title: 'Compiler notes',

@@ -1,5 +1,5 @@
 import { mkdir, mkdtemp } from 'node:fs/promises'
-import type { Post } from '../../../../shared/rss/posts'
+import type { Post } from '../shared/rss/posts'
 
 const endpoint = 'https://csbuddy.dev/rss/posts.json'
 

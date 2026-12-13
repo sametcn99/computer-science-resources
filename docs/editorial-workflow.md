@@ -385,7 +385,7 @@ flowchart TD
 3. Count unique articles reviewed, affected examples and useful counterexamples. Separate uncertain cases. Distinguish one burst from recurrence on different dates. Keep sensitive data and raw captures out of the PR.
 
 ```sh
-bun .agents/skills/audit-live-rss/scripts/collect.ts
+bun scripts/audit-live-rss.ts
 ```
 
 For a local inspection with `jq`, set `capture` to that directory and `publisher` to the displayed public source URL. A snapshot row number is meaningful only within that capture.
@@ -540,7 +540,7 @@ git diff --check
 | RSS file format | Update the [rule definitions](../data/rss-config.ts) or [reader definitions](../data/rss-schemas.ts). Run `bun run schemas:rss` before validation and include the [generated schemas](../data/schemas/rss/). Ordinary data changes use the existing schemas. |
 | Connections or channel impact | Run the affected suites from `bun run check:connections`, `bun run check:discord` and `bun run check:telegram` with the project fixtures. Confirm behavior on a newly matched event. |
 | Public pages, redirects or reader interface | Use the local server below for site, SEO and reader checks. Browser tests need Chromium. |
-| Documentation | Run `bun .agents/skills/sync-codebase-docs/scripts/check-guides.ts`. Follow the affected links on the built site. |
+| Documentation | Run `bun scripts/check-guides.ts`. Follow the affected links on the built site. |
 
 Validation covers structure, cross-file references and selected consistency checks. It cannot establish teaching quality, language throughout a series, pricing or the correctness of a live feed. The [CI workflow](../.github/workflows/ci.yml) runs additional checks. The [open PR overlap check](../.github/workflows/open-pr-overlap.yml) is advisory. Read its warnings and reconcile overlapping proposals before merging.
 

@@ -12,7 +12,10 @@ For batch imports, target an existing topic file or subtopic file by its full pa
 | Prepare the Search Console sample or read the verified property | `bun run seo:console` or `bun run seo:console --run` | [Search diagnostics](../docs/maintenance.md#search-diagnostics) |
 | Export review candidates | `bun scripts/validate.ts --review` | Local catalog |
 | Check grouped pages, expansion and navigation | `bun run check:pagination` and `bun run check:result-windows` | Running site with the [RSS fixture](../worker/tests/README.md) |
-| Render guides, check navigation and validate diagrams | `bun .agents/skills/sync-codebase-docs/scripts/check-guides.ts` | [Documentation workflow](../docs/maintenance.md#keep-documentation-in-sync) |
+| Measure the local system and probe edge cases | `bun run benchmark:system` | [System report](../docs/performance.md#run-the-system-benchmark) |
+| Capture the public RSS reader for review | `bun scripts/audit-live-rss.ts` | [RSS review](../docs/editorial-workflow.md) and network access |
+| Scan local pages for accessibility issues | `bun scripts/scan-accessibility.ts` | Local site and [axe-core setup](../.agents/skills/fix-accessibility/SKILL.md) |
+| Render guides, check navigation and validate diagrams | `bun scripts/check-guides.ts` | [Documentation workflow](../docs/maintenance.md#keep-documentation-in-sync) |
 | Exercise both publishers offline | `bun run check:discord` and `bun run check:telegram` | [Discord](../discord/README.md) and [Telegram](../telegram/README.md) tests use fixtures |
 | Check public routes and API reference | `bun run check:api` | Running site with `SITE_URL` set to its origin |
 | Test the container stack | `bun run check:compose` | Docker with Compose and the [smoke fixtures](smoke/README.md) |

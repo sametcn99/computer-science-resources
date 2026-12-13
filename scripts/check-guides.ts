@@ -1,10 +1,10 @@
 import { resolve } from 'node:path'
-import { repo } from '../../../../web/app/shared'
-import { renderGuide } from '../../../../web/app/docs/render'
+import { repo } from '../web/app/shared'
+import { renderGuide } from '../web/app/docs/render'
 
-const root = resolve(import.meta.dir, '../../../..')
+const root = resolve(import.meta.dir, '..')
 process.chdir(resolve(root, 'web'))
-const { documents } = await import('../../../../web/app/docs/catalog')
+const { documents } = await import('../web/app/docs/catalog')
 const guides = documents()
 const anchors = new Map<string, Set<string>>()
 const links: { from: string; href: string }[] = []

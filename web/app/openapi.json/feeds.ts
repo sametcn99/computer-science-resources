@@ -1,4 +1,4 @@
-import { maxQuery } from '../../../shared/search'
+import { maxQuery, queryHint } from '../../../shared/search'
 import { maxSources, maxTopics } from '../rss/filters'
 import { rssTopic, array, choice, integer, object, ref, text, nullableText, url } from './models'
 import {
@@ -15,7 +15,7 @@ import {
   tuple
 } from './operations'
 
-const query = parameter('q', { ...text, maxLength: maxQuery }, 'Search keywords.')
+const query = parameter('q', { ...text, maxLength: maxQuery }, queryHint)
 const readerFilters = [
   query,
   parameter('source', { ...array(url), maxItems: maxSources }, 'Repeat for each publisher URL.'),
@@ -175,7 +175,7 @@ export const dataPaths = {
         parameter(
           'q',
           { ...text, minLength: 1, maxLength: maxQuery },
-          'Words or a partial name.',
+          'Words or a partial name. ' + queryHint,
           'algorithms',
           true
         )

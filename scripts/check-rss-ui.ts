@@ -231,6 +231,9 @@ try {
   if (!href) throw new Error('Missing article link')
   const title = await first.locator('h2').innerText()
   const search = page.getByRole('searchbox')
+  const boundary = 'a'.repeat(199) + '😀'
+  await search.fill(boundary + 'x')
+  expect(await search.inputValue()).toBe(boundary)
   await search.fill('missing-post-0x783ac9')
   await page.getByText('No matching posts').waitFor()
   await search.fill(title.slice(0, 25))

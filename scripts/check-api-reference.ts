@@ -12,7 +12,7 @@ const scanner = new Bun.Transpiler({ loader: 'ts' })
 const connections = '/api/v1/rss/connections'
 for await (const file of new Bun.Glob('web/app/**/route.ts').scan({ dot: true })) {
   const path = file.slice('web/app'.length, -'/route.ts'.length)
-  if (['/api-reference', '/api-reference/scalar.js'].includes(path)) continue
+  if (path === '/api-reference') continue
   const methods = scanner
     .scan(await Bun.file(file).text())
     .exports.filter((name) => /^(GET|POST|PUT|PATCH|DELETE|HEAD)$/.test(name))
@@ -59,8 +59,14 @@ for await (const file of new Bun.Glob('web/app/**/route.ts').scan({ dot: true })
 }
 expected.add('GET /sitemap.xml')
 for await (const file of new Bun.Glob('web/pages/api/**/*.ts').scan()) {
-  expect(file).toBe('web/pages/api/rss/posts.ts')
-  for (const path of ['/rss/posts.json', '/api/rss/posts'])
+  if (file === 'web/pages/api/scalar.js.ts') continue // Scalar's browser bundle
+  const alias = '/' + file.slice('web/pages/'.length, -3)
+  const canonical = new Map([
+    ['/api/rss/posts', '/rss/posts.json'],
+    ['/api/llms-full.txt', '/llms-full.txt']
+  ]).get(alias)
+  expect(canonical, file).toBeDefined()
+  for (const path of [canonical, alias])
     for (const method of ['GET', 'HEAD']) expected.add(method + ' ' + path)
 }
 for (const [path, operations] of Object.entries(spec.paths)) {

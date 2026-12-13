@@ -1,6 +1,15 @@
-import { maxQuery } from '../../../shared/search'
+import { maxQuery, queryHint } from '../../../shared/search'
 import { array, ref, text, integer, choice } from './models'
-import { content, empty, operation, parameter, readToolBody, readToolResult } from './operations'
+import {
+  content,
+  empty,
+  ifNoneMatch,
+  unchanged,
+  operation,
+  parameter,
+  readToolBody,
+  readToolResult
+} from './operations'
 
 const docs = 'Discovery and exports'
 const agents = 'Agent protocols'
@@ -14,6 +23,28 @@ function download(operationId: string, summary: string, media: string) {
       [],
       { media }
     )
+  }
+}
+function catalogExport(alias: boolean) {
+  const suffix = alias ? 'Alias' : ''
+  const note = alias ? ' (alias of /llms-full.txt)' : ''
+  const errors = { ...unchanged, 406: empty('Neither gzip nor identity is acceptable.') }
+  return {
+    get: operation(
+      docs,
+      'exportCatalog' + suffix,
+      'Export the entire catalog as linked text' + note,
+      text,
+      [ifNoneMatch],
+      { media: 'text/plain', errors, description: 'Supports gzip and conditional requests.' }
+    ),
+    head: {
+      tags: [docs],
+      operationId: 'headCatalog' + suffix,
+      summary: 'Check catalog export headers' + note,
+      parameters: [ifNoneMatch],
+      responses: { 200: empty('Current catalog headers.'), ...errors }
+    }
   }
 }
 const message = {
@@ -159,7 +190,7 @@ export const agentPaths = {
         parameter(
           'q',
           { type: 'string', minLength: 1, maxLength: maxQuery },
-          'A keyword, topic or platform name.',
+          'A keyword, topic or platform name. ' + queryHint,
           'SQL',
           true
         )
@@ -173,11 +204,8 @@ export const agentPaths = {
     )
   },
   '/llms.txt': download('getAgentIndex', 'Read the compact resource and API index', 'text/plain'),
-  '/llms-full.txt': download(
-    'exportCatalog',
-    'Export the entire catalog as linked text',
-    'text/plain'
-  ),
+  '/llms-full.txt': catalogExport(false),
+  '/api/llms-full.txt': catalogExport(true),
   '/markdown': download(
     'readArchiveMarkdown',
     'Read the first catalog page as Markdown',

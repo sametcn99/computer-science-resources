@@ -1,3 +1,4 @@
+import { queryHint } from '../../../shared/search'
 import { definitions, type ToolName } from '../webmcp/schema'
 import { array, ref, type Schema } from './models'
 
@@ -117,7 +118,7 @@ const restReads: Record<ToolName, [string, string, string, string, number[]]> = 
   ]
 }
 const hints: Record<string, string> = {
-  query: 'Words to search for.',
+  query: queryHint,
   collection: 'Collection path from the category directory.',
   price: 'Access price filter.',
   sort: 'Result order.',

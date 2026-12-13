@@ -52,7 +52,7 @@ Keep a working table during substantial reviews. Use actual source paths and sym
 Run these checks from the repository root for guide changes.
 
 ```sh
-bun .agents/skills/sync-codebase-docs/scripts/check-guides.ts
+bun scripts/check-guides.ts
 bun run lint:code
 bun run format:check
 git diff --check

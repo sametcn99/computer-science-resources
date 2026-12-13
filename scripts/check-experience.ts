@@ -27,6 +27,7 @@ try {
   await noOverflow()
   const illustration = page.getByRole('img', { name: /Personal computers evolve/ })
   await illustration.waitFor()
+  expect(await illustration.locator('[data-part^="burst-"]').count()).toBe(0)
   const laptop = illustration.locator('[data-part="deck"]')
   expect(await laptop.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
   for (const part of ['workspaces', 'editor', 'shell', 'activity']) {
@@ -174,6 +175,9 @@ try {
   await page.waitForURL('**/')
   await page.locator('aside a[href="/"][aria-current=page]').waitFor()
   const searchBox = page.getByRole('combobox')
+  const boundary = 'a'.repeat(199) + '😀'
+  await searchBox.fill(boundary + 'x')
+  expect(await searchBox.inputValue()).toBe(boundary)
   await searchBox.fill('sql')
   await searchBox.press('Enter')
   await page.waitForURL('**/resources?q=sql')

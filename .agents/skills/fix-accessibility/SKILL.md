@@ -22,7 +22,7 @@ Install missing browser and scanner dependencies once. Keep the scanner isolated
 ```sh
 bun --bun x playwright install chromium
 npm install --prefix .cache/a11y --ignore-scripts --no-audit --no-fund axe-core@4.14.1
-SITE_URL=http://localhost:3000 bun .agents/skills/fix-accessibility/scripts/scan.ts
+SITE_URL=http://localhost:3000 bun scripts/scan-accessibility.ts
 ```
 
 Append paths such as `/resources /rss` to narrow the scan. Defaults cover Home, Resources, RSS, Docs and About. Add representative detail routes discovered through the UI. The helper uses fresh Chromium contexts at 1280 and 320 CSS pixels, with touch and reduced motion on the narrow pass. Save the printed run directory. Inspect each JSON file for selectors, rule tags, failure summaries, incomplete checks, overflow and errors. Exit success indicates scan completion only. Review dynamic states separately.

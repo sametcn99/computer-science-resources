@@ -1,7 +1,7 @@
 import { options, save, snapshot, summary } from './common'
 import type { ToolName } from '../../web/app/webmcp/schema'
 
-const { base, runs, output } = options('agents', 30)
+const { base, runs, output, values } = options('agents', 30, ['--publisher'])
 const before = await snapshot(base)
 async function get(path: string) {
   const response = await fetch(base + path, {
@@ -55,6 +55,11 @@ for (const q of queries) {
   })
 }
 
+// The offline publication has no guaranteed publisher names. Resolve outside the timer.
+const publisher =
+  values.get('--publisher') === 'first'
+    ? (await get('/api/v1/rss/posts?limit=1')).rows[0].source.name
+    : (values.get('--publisher') ?? 'The New Stack')
 const since = new Date(Date.parse(before.rss.updated) - 7 * 86400000).toISOString()
 const results: Record<string, unknown> = {}
 type Item = { name: string; slug: string; price: string }
@@ -120,8 +125,8 @@ for (const scenario of ['sql.serial', 'sql.parallel', 'sql.batch', 'docker', 'rs
         related: related.resources.map((r: Item) => r.name)
       }
     } else {
-      const list = await tool('list_rss_sources', { query: 'The New Stack' })
-      const source = list.sources.find((s: { name: string }) => s.name === 'The New Stack')
+      const list = await tool('list_rss_sources', { query: publisher })
+      const source = list.sources.find((s: { name: string }) => s.name === publisher)
       if (!source) {
         evidence = { missingPublisher: true }
         break
@@ -154,4 +159,4 @@ for (const scenario of ['sql.serial', 'sql.parallel', 'sql.batch', 'docker', 'rs
     samples
   }
 }
-await save(output, base, before, { runs, since, quality, results })
+await save(output, base, before, { runs, since, publisher, quality, results })

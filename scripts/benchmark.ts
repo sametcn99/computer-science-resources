@@ -150,7 +150,7 @@ try {
       const cold = await timed(() => search(page, 'leetcode', '/resource/leetcode.com'))
       const warm = await timed(() => search(page, 'coursera', '/resource/www.coursera.org'))
       await page.getByRole('searchbox').fill('')
-      await page.getByRole('heading', { name: 'All computer science resources' }).waitFor()
+      await page.getByRole('heading', { name: 'Computer Science Resources', exact: true }).waitFor()
       const enable = await timed(async () => {
         await page.getByRole('switch', { name: 'Infinite scroll' }).click()
         await page
@@ -197,7 +197,7 @@ try {
       })
       await page.getByRole('button', { name: 'Load more' }).click()
       await page
-        .locator('.feed-results .results > :is(.card[data-post-url], .source-stack)')
+        .locator('.feed-results .results > :is(.card[data-post-url], .source-stack, .feed-sponsor)')
         .nth(47)
         .waitFor()
       const firstTwo = await transfers(page)

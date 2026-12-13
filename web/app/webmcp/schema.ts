@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { prices } from '../../../shared/resources'
-import { maxQuery } from '../../../shared/search'
+import { maxQuery, queryHint } from '../../../shared/search'
 import { maxSources, maxTopics } from '../rss/filters'
 
 const query = z.string().trim().max(maxQuery)
@@ -19,7 +19,10 @@ export const inputs = {
       .describe('A collection path from list_resource_categories.'),
     query: query
       .default('')
-      .describe('Use short terms such as SQL. Pass price separately. Follow nextPage until null.'),
+      .describe(
+        'Use short terms such as SQL. Pass price separately. Follow nextPage until null. ' +
+          queryHint
+      ),
     price: z.enum(['all', ...prices]).default('all'),
     sort: z.enum(['relevance', 'name_asc', 'name_desc']).default('relevance'),
     page
@@ -34,14 +37,14 @@ export const inputs = {
     limit: z.number().int().min(1).max(12).default(6)
   }),
   list_rss_sources: z.strictObject({
-    query: query.default('').describe('Filter by source name or URL.'),
+    query: query.default('').describe('Filter by source name or URL. ' + queryHint),
     page,
     version: version.optional().describe('The publication version returned on the first page.')
   }),
   get_rss_facets: z.strictObject({ version: version.optional() }),
   search_rss_posts: z.strictObject({
     limit: z.number().int().min(1).max(24).default(24),
-    query: query.default('').describe('Words to find in recent posts.'),
+    query: query.default('').describe('Words to find in recent posts. ' + queryHint),
     sources: z
       .array(z.url({ protocol: /^https?$/ }).max(2048))
       .max(maxSources)

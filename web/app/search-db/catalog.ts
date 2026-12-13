@@ -1,5 +1,5 @@
 import type { Database } from 'bun:sqlite'
-import { indexedPage } from './windows'
+import { indexedPage, pageRows } from './windows'
 import {
   hasCatalogOrder,
   catalogOrder,
@@ -7,7 +7,7 @@ import {
 } from '../../../shared/runtime/catalog-order'
 import { catalogOrderId } from '../catalog'
 import { sourceRuns, sourcePage } from '../../../shared/source-runs'
-import { normalize, suggestName, maxQuery } from '../../../shared/search'
+import { normalize, suggestName, limitQuery } from '../../../shared/search'
 import { pageSize, prices, type Entry } from '../shared'
 import { database, expression, invalid, json, selected } from './common'
 
@@ -33,7 +33,7 @@ export async function catalogPage(request: Request, suggest = false) {
   const requested = Number(params.get('page') ?? 1)
   if (
     (suggest && !term) ||
-    term.length > maxQuery ||
+    limitQuery(term) !== term ||
     !Number.isSafeInteger(requested) ||
     requested < 1 ||
     !['0', '1', '2'].includes(sort) ||
@@ -66,10 +66,7 @@ export async function catalogPage(request: Request, suggest = false) {
       const page = indexedPage(db, rank ?? 'editorial', requested, mode === 'stacked', () => {
         const order = rank ? catalogOrder(catalogOrderId, rank, base) : undefined
         if (rank && !order) throw Error('Expired order')
-        return queryCatalog(db, '', base, price, sort, 1, false, true, false, order)!.keys as [
-          number,
-          string
-        ][]
+        return queryCatalog(db, '', base, price, sort, 1, false, true, false, order)!.keys!
       })
       return respond(page.result, page.hit ? 'hit' : 'miss')
     } catch {
@@ -120,24 +117,19 @@ export function queryCatalog(
   const words = normalize(term).split(' ')
   const costs = /^https?:\/\//i.test(term) ? [] : words.filter((w) => prices.some((p) => p === w))
   const text = costs.length ? words.filter((w) => !costs.includes(w)).join(' ') : term
-  const args: string[] = [base]
+  const filters: string[] = [base]
   let from = ' FROM membership m JOIN items i ON i.id=m.id'
   if (text) from += ' JOIN terms ON terms.rowid=i.id'
   from += ' WHERE m.base=?'
   if (text) {
     from += ' AND terms MATCH ?'
-    args.push(expression(text, true))
+    filters.push(expression(text, true))
   }
   for (const cost of [price, ...new Set(costs)])
     if (cost !== 'all') {
       from += ' AND i.price=?'
-      args.push(cost)
+      filters.push(cost)
     }
-  const total =
-    suggest || (!term && price === 'all')
-      ? collection.total
-      : db.query<{ n: number }, string[]>('SELECT count(*) AS n' + from).get(...args)!.n
-  const page = Math.min(requested, Math.max(1, Math.ceil(total / pageSize)))
   const live = ranking !== undefined && sort === '0'
   const prefix = live
     ? 'WITH ranked AS MATERIALIZED (SELECT i.id,k.key AS position FROM json_each(?) k JOIN items i ON i.url=k.value) '
@@ -146,41 +138,46 @@ export function queryCatalog(
     ? from.replace(' WHERE m.base=?', ' LEFT JOIN ranked r ON r.id=i.id WHERE m.base=?')
     : from
   const position = live ? 'COALESCE(r.position,m.position),m.position' : 'm.position'
+  const orderedArgs = live ? [ranking, ...filters] : [...filters]
   let order = ' ORDER BY ' + position
   if (sort !== '0')
     order = ' ORDER BY i.nameOrder ' + (sort === '1' ? 'ASC' : 'DESC') + ',m.position'
   else if (text) {
     order = ' ORDER BY (i.url=?) DESC,(i.compact=?) DESC, bm25(terms,12,4,1,8),' + position
-    args.push(term, normalize(text).replaceAll(' ', ''))
+    orderedArgs.push(term, normalize(text).replaceAll(' ', ''))
   }
-  const orderedArgs = live ? [ranking, ...args] : args
-  if (keysOnly)
-    return {
-      keys: db.query(prefix + 'SELECT i.id,i.url' + orderedFrom + order).values(...orderedArgs),
-      rows: [] as Entry[],
-      total,
-      page
-    }
-  const window = stacked
+  // Grouped pages already need every ordered key to find source boundaries.
+  // Fetch payloads only for that window, without ranking or matching the rows again.
+  const keys =
+    keysOnly || stacked
+      ? (db.query(prefix + 'SELECT i.id,i.url' + orderedFrom + order).values(...orderedArgs) as [
+          number,
+          string
+        ][])
+      : undefined
+  const total =
+    keys?.length ??
+    (suggest || (!term && price === 'all')
+      ? collection.total
+      : db.query<{ n: number }, string[]>('SELECT count(*) AS n' + from).get(...filters)!.n)
+  const page = Math.min(requested, Math.max(1, Math.ceil(total / pageSize)))
+  if (keysOnly) return { keys, rows: [] as Entry[], total, page }
+  const window = keys
     ? sourcePage(
-        db
-          .query<{ url: string }, string[]>(prefix + 'SELECT i.url' + orderedFrom + order)
-          .all(...orderedArgs)
-          .map((row) => row.url),
+        keys.map(([, url]) => url),
         requested,
         pageSize
       )
     : undefined
-  const rows = db
-    .query<{ payload: string }, (string | number)[]>(
-      prefix + 'SELECT i.payload' + orderedFrom + order + ' LIMIT ? OFFSET ?'
-    )
-    .all(
-      ...orderedArgs,
-      window ? window.end - window.start : suggest ? 5 : pageSize,
-      window?.start ?? (page - 1) * pageSize
-    )
-    .map((item) => JSON.parse(item.payload) as Entry)
+  const rows =
+    keys && window
+      ? pageRows(db, keys.slice(window.start, window.end))
+      : db
+          .query<{ payload: string }, (string | number)[]>(
+            prefix + 'SELECT i.payload' + orderedFrom + order + ' LIMIT ? OFFSET ?'
+          )
+          .all(...orderedArgs, suggest ? 5 : pageSize, (page - 1) * pageSize)
+          .map((item) => JSON.parse(item.payload) as Entry)
   let suggestion: string | undefined
   const length = normalize(term).replaceAll(' ', '').length
   if (!total && length >= 4 && length <= 64) {

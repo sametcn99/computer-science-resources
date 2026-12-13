@@ -16,6 +16,7 @@ type Report = {
   rank: string | null
   catalog: { resources: number }
   rss: { count: number; version: string }
+  publisher?: string
   profile?: string
   latency?: number
   concurrency?: number
@@ -36,6 +37,7 @@ const previous = base ? await read(base) : undefined
 if (
   previous &&
   (previous.profile !== report.profile ||
+    (previous.publisher ?? 'The New Stack') !== (report.publisher ?? 'The New Stack') ||
     previous.latency !== report.latency ||
     previous.chromium !== report.chromium ||
     previous.rank !== report.rank ||

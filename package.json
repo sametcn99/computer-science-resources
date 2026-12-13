@@ -40,6 +40,8 @@
     "build:site": "bun run build:catalog && sh web/run-next.sh build",
     "start": "sh web/run-next.sh start",
     "preview": "sh web/run-next.sh start",
+    "benchmark:system": "bun --no-env-file scripts/performance/system/run.ts",
+    "benchmark:system:report": "bun scripts/performance/system/report.ts",
     "benchmark": "bun scripts/benchmark.ts",
     "benchmark:catalog": "bun scripts/benchmark-catalog.ts",
     "benchmark:runtime": "bun scripts/benchmark-runtime.ts",

@@ -12,7 +12,7 @@ bun run build:catalog
 bun run dev
 ```
 
-Rebuild the catalog after editing resource data. To test RSS without polling publishers, prepare the [offline fixture](../worker/tests/README.md) before starting the server.
+Rebuild the catalog after editing resource data. Restart the development server to refresh the [precompressed downloads](scripts/build-downloads.ts) for Scalar and the full catalog. To test RSS without polling publishers, prepare the [offline fixture](../worker/tests/README.md) before starting the server.
 
 Grouped topics expose subtopic links in the archive, sidebar and resource details. Use the arrow beside a grouped topic to expand its links without leaving the current page. The category API lists counts and paths for each subtopic. See [agent access](../docs/agent-access.md) for scoped search.
 
@@ -24,6 +24,7 @@ The [guide catalog](app/docs/catalog.ts) discovers Markdown under [docs](../docs
 
 ## Where to make changes
 
+- [app/page.tsx](app/page.tsx) serves the home page separately from the archive. [download.ts](download.ts) handles conditional requests and gzip for the two build-time downloads.
 - [app/archive.tsx](app/archive.tsx) renders the archive. Numbered pages and grouped search share [source boundaries](../shared/source-runs.ts) so collapsed stacks count once within the 96-resource limit. The [catalog page](app/catalog-page.tsx) supplies the static list and the [filtered route](app/filtered/%5B...path%5D/page.tsx) handles private and sorted requests. [app/rss/](app/rss/) contains the reader and its browser state. [RSS grid sizing](app/rss/grid-posts.ts) reserves the sponsor position without changing publication cursors. The Sources list has a sticky alphabetical index that follows the current search. Selecting a grouped topic in the feed reveals its subtopic buttons above the posts. The reader groups subtopic filters and single-subtopic views under their parent. Its built-in views and Connections recipes come from [RSS settings](../data/rss/README.md). [Resource moves](../data/resource-moves.json) supply redirects and saved URL migrations.
 - [app/mark.tsx](app/mark.tsx) uses the site logo for CSBuddy announcements and publisher icons for external sources.
 - [The sponsor page](app/sponsor/page.tsx) previews the shared [Resources spotlight](app/sponsor/resource-sponsor.tsx) and [RSS Feed card](app/rss/feed-sponsor.tsx). Check grid, list and compact layouts after editing them.

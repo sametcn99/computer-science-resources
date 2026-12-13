@@ -10,6 +10,8 @@ Bun.env.CSBUDDY_EPHEMERAL = '1'
 Bun.env.WEBHOOK_STORAGE = root + '/subscriptions'
 const { fixture } = await import('../worker/tests/rss-fixture')
 const rss = await fixture(root, Date.now())
+// Match the retention window even when the shared example has aged out.
+const published = new Date().toISOString()
 const { db, encrypt, activate, ingest } = await import('./store')
 try {
   const insert = db.query("INSERT INTO connections(id,config,status) VALUES(?,?,'pending')")
@@ -30,6 +32,7 @@ try {
       for (let i = 0; i < 100; i++) {
         const article = {
           ...sample,
+          published,
           url: sample.url + '/' + size + '/' + i,
           source: { ...sample.source, topic: 'Topic ' + i }
         }
@@ -63,6 +66,7 @@ try {
     })()
     const allPost = {
       ...sample,
+      published,
       url: sample.url + '/all/' + size,
       source: { ...sample.source, topic: 'Topic 0' }
     }

@@ -9,7 +9,7 @@ Report in the user's language. Keep the audit read-only apart from local analysi
 
 ## Capture the reader
 
-From the repository root run `bun .agents/skills/audit-live-rss/scripts/collect.ts`. Use the printed directory for this run. It contains the public [reader export](https://csbuddy.dev/rss/posts.json) enriched with snapshot-local IDs and signals. No personal filters apply. Check `meta.json` for fetch time, server date, SHA-256, publication range, counts and freshness. If unavailable, retry once and check the public reader. Disclose any partial or stale data. Never substitute a local database or previous capture silently.
+From the repository root run `bun scripts/audit-live-rss.ts`. Use the printed directory for this run. It contains the public [reader export](https://csbuddy.dev/rss/posts.json) enriched with snapshot-local IDs and signals. No personal filters apply. Check `meta.json` for fetch time, server date, SHA-256, publication range, counts and freshness. If unavailable, retry once and check the public reader. Disclose any partial or stale data. Never substitute a local database or previous capture silently.
 
 Current retention is up to 20 dated posts per feed within 30 days. Verify against [maintenance](../../../docs/maintenance.md#rss-reader) if changed. A busy feed may cover only hours. For narrower requests apply the time or source constraint before calculating denominators, verify timezone and separate extra context from in-scope findings.
 

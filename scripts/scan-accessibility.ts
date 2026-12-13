@@ -12,7 +12,10 @@ if (
 const paths = process.argv.slice(2)
 if (!paths.length) paths.push('/', '/resources', '/rss', '/docs', '/about')
 const axe = Bun.file('.cache/a11y/node_modules/axe-core/axe.min.js')
-if (!(await axe.exists())) throw Error('Install axe-core in .cache/a11y as described in SKILL.md')
+if (!(await axe.exists()))
+  throw Error(
+    'Install axe-core in .cache/a11y as described in .agents/skills/fix-accessibility/SKILL.md'
+  )
 const source = await axe.text()
 const dir = await mkdtemp('.cache/a11y/run-')
 console.log(dir)

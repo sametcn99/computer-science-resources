@@ -133,7 +133,7 @@ Browse the [documentation homepage](https://csbuddy.dev/docs) or open `/docs` on
 | [RSS Connections](docs/rss-connections.md) | Webhook setup, filters, payloads, delivery history, access recovery and expiry |
 | [Architecture](docs/architecture.md) | System boundaries, build and runtime data flows, public interfaces and deployment |
 | [Maintenance](docs/maintenance.md) | Next.js routes, SEO, previews, popularity rankings, checks and deployment |
-| [Performance tests](docs/performance.md) | Reproduce navigation, API and agent measurements on a local production build |
+| [Performance tests](docs/performance.md) | Run the system benchmark, inspect edge cases and review an HTML report from a local production build |
 | [Catalog analytics](docs/catalog-analytics.md) | Unique resource URLs, pages per registered domain, pricing and coverage of the bundled ranking data |
 | [Agent access](docs/agent-access.md) | Markdown, catalog discovery, search, A2A, WebMCP, remote MCP and verification |
 | [Accessibility](ACCESSIBILITY.md) | Keyboard use, reduced motion, testing and reporting barriers |

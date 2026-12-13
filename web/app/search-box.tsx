@@ -3,7 +3,7 @@
 import { Pins } from './pins'
 import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { ArrowRight, Search, X } from 'lucide-react'
-import { maxQuery } from '../../shared/search'
+import { limitQuery } from '../../shared/search'
 import { Mark } from './mark'
 import { SiteLink, useSiteNavigation } from './navigation'
 import { Skeleton } from './skeleton'
@@ -133,7 +133,6 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
         ref={input}
         autoComplete="off"
         enterKeyHint="search"
-        maxLength={maxQuery}
         spellCheck={false}
         aria-keyshortcuts="Control+k Meta+k"
         {...{ toolparamdescription: 'A keyword, topic, or platform name' }}
@@ -153,7 +152,7 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
             }
           : {})}
         value={value}
-        onChange={(e) => change(e.target.value)}
+        onChange={(e) => change(limitQuery(e.target.value))}
         onFocus={() => setOpen(true)}
         onClick={() => setOpen(true)}
         onKeyDown={(e) => {

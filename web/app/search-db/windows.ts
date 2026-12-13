@@ -37,13 +37,7 @@ export function indexedPage(
   const page = window?.page ?? Math.min(requested, Math.max(1, Math.ceil(total / pageSize)))
   const start = window?.start ?? (page - 1) * pageSize
   const end = window?.end ?? start + pageSize
-  const ids = keys.slice(start, end).map(([id]) => id)
-  const rows = db
-    .query<{ payload: string }, [string]>(
-      'SELECT i.payload FROM json_each(?) k CROSS JOIN items i ON i.id=k.value ORDER BY k.key'
-    )
-    .all(JSON.stringify(ids))
-    .map(({ payload }) => JSON.parse(payload) as Entry)
+  const rows = pageRows(db, keys.slice(start, end))
   return {
     hit,
     result: {
@@ -55,4 +49,14 @@ export function indexedPage(
       stacks: window?.stacks
     }
   }
+}
+
+export function pageRows(db: Database, keys: [number, string][]) {
+  const ids = keys.map(([id]) => id)
+  return db
+    .query<{ payload: string }, [string]>(
+      'SELECT i.payload FROM json_each(?) k CROSS JOIN items i ON i.id=k.value ORDER BY k.key'
+    )
+    .all(JSON.stringify(ids))
+    .map(({ payload }) => JSON.parse(payload) as Entry)
 }

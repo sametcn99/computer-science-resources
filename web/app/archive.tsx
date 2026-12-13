@@ -34,7 +34,7 @@ import { Shell, Card, label } from './library'
 import { BrowsingSwitches } from './browsing-switches'
 import { SourceStacks, entryTitle, resourceSource } from './source-stacks'
 import { SearchBox } from './search-box'
-import { maxQuery } from '../../shared/search'
+import { limitQuery } from '../../shared/search'
 import Carousel from './carousel'
 import { popularPicks } from '../../shared/popular'
 import { VirtualResults } from './virtual-results'
@@ -168,7 +168,7 @@ export default function Archive({
       pendingPage.current = null
       const params = new URLSearchParams(location.search)
       const filter = params.get('price')
-      const query = (params.get('q') ?? '').slice(0, maxQuery)
+      const query = limitQuery((params.get('q') ?? '').trim())
       const price = !c.topic && prices.some((p) => p === filter) ? filter! : (c.price ?? 'all')
       const sort = sorts[Number(params.get('sort'))] ?? sorts[0]
       const n = Number(params.get('page'))
