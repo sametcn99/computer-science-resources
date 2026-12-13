@@ -51,7 +51,7 @@ flowchart LR
 | Catalog analytics | Count unique pages, domains, categories, pricing and ranking coverage from Git | [Report generator](../scripts/catalog-analytics.ts), [catalog report](catalog-analytics.md) |
 | Build | Construct the page map and search index, compile the catalog and produce the app, worker and webhook images | [Catalog compiler](../web/scripts/build-catalog.ts), [Dockerfile](../Dockerfile) |
 | Web application | HTML and JSON routes, search, RSS reads, recommendations, icons, agent discovery, A2A and MCP | [App Router](../web/app), [Next.js configuration](../web/next.config.ts) |
-| Telegram | Independent, optional channel publisher with a persistent cursor, URL deduplication and editable groups of consecutive articles from one publisher | [Publisher](../telegram/main.ts), [operations](telegram.md) |
+| Telegram | Independent, optional channel publisher with a persistent cursor, URL deduplication and editable groups of queued articles by publisher | [Publisher](../telegram/main.ts), [operations](telegram.md) |
 | Worker | RSS discovery and refresh, preview and favicon enrichment, ranking data refresh, versioned catalog ordering, scheduling and publication | [Worker entry point](../worker/main.ts), [RSS loop](../worker/rss/loop.ts), [metadata loop](../worker/metadata/loop.ts) |
 | Webhooks | Connection management, private feeds, matching, delivery and retries | [API](../webhooks/main.ts), [Queue](../webhooks/store.ts) |
 | Persistent runtime storage | Feed data, two publication versions, runtime FTS5, enrichment and worker health | [Runtime schema](../worker/runtime.ts), [read connection](../shared/runtime/database.ts) |

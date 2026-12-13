@@ -11,6 +11,11 @@ export type Pending = {
   solo: number
 }
 
+// Use the same expression for the index and lookup, including pre-existing queue rows.
+const publisherKey = `CASE WHEN json_valid(payload) THEN
+  CASE WHEN json_extract(payload,'$.kind') IS NULL THEN json_extract(payload,'$.source.url') END
+END`
+
 export function store(path: string, channel: string, clock = Date.now) {
   const db = new Database(path, { create: true, strict: true })
   db.run(`PRAGMA busy_timeout=3000;PRAGMA secure_delete=ON;
@@ -30,6 +35,8 @@ export function store(path: string, channel: string, clock = Date.now) {
     }
     if (!db.query("SELECT 1 FROM pragma_table_info('queue') WHERE name='solo'").get())
       db.run('ALTER TABLE queue ADD COLUMN solo INTEGER DEFAULT 0')
+    db.run(`CREATE INDEX IF NOT EXISTS pending_publisher ON queue(channel, ${publisherKey}, id)
+      WHERE payload IS NOT NULL AND solo=0`)
     db.run('CREATE INDEX IF NOT EXISTS queue_expiry ON queue(expires)')
   }).immediate()
   const purge = () => {
@@ -120,6 +127,16 @@ export function store(path: string, channel: string, clock = Date.now) {
     },
     next: () => pending(1)[0] ?? null,
     pending,
+    pendingPublisher(source: string, after: number) {
+      // Each article needs at least two of the 500 blocks. Limit matches, not queue depth.
+      return db
+        .query<Pending, [string, string, number]>(
+          `SELECT id,payload,attempts,expires,solo FROM queue
+           WHERE channel=? AND payload IS NOT NULL AND solo=0 AND ${publisherKey}=? AND id>?
+           ORDER BY id LIMIT 249`
+        )
+        .all(channel, source, after)
+    },
     pendingResources() {
       return db
         .query<Pending, [string]>(

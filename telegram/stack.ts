@@ -73,7 +73,7 @@ function builder(initial: Stack) {
 }
 export type RichStack = { blocks: InputRichBlock[]; keyboard: InlineKeyboard }
 
-// Take a contiguous prefix only. A full or unrelated previous message must
+// Take a prefix of the selected publisher rows. A full or unrelated previous message must
 // never consume an item or prevent a fresh message starting with that item.
 export function plan(
   rows: Pending[],

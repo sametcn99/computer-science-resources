@@ -126,7 +126,7 @@ test('a bulk import produces one count across intake pages and preserves unrelat
   }
 })
 
-test('one request per run, durable edits, publisher changes and resource boundaries', async () => {
+test('durable stack edits gather matching articles across other publishers and resources', async () => {
   const root = mkdtempSync(tmpdir() + '/telegram-stack-')
   const f = fixture(root + '/db')
   try {
@@ -145,20 +145,20 @@ test('one request per run, durable edits, publisher changes and resource boundar
       body: { chat_id: -12, message_id: 41 }
     })
     const blocks = f.calls[1].body.rich_message!.blocks
-    expect(blocks).toHaveLength(11)
-    expect(blocks[0]).toMatchObject({ text: 'CSBuddy · 9 articles' })
-    expect(blocks[1]).toMatchObject({ type: 'details', is_open: true, summary: 'Title 9' })
-    expect(blocks[9]).toMatchObject({ summary: 'Title 1' })
+    expect(blocks).toHaveLength(13)
+    expect(blocks[0]).toMatchObject({ text: 'CSBuddy · 11 articles' })
+    expect(blocks[1]).toMatchObject({ type: 'details', is_open: true, summary: 'Title 14' })
+    expect(blocks[11]).toMatchObject({ summary: 'Title 1' })
     expect(JSON.stringify(blocks)).toContain('/go/test-1?via=telegram')
     expect(JSON.stringify(blocks)).toContain('/rss/post/test-9?')
-    expect(f.queue.active()?.stack.articles.length).toBe(9)
-    for (let i = 0; i < 4; i++) await f.step()
+    expect(f.queue.active()?.stack.articles.length).toBe(11)
+    expect(f.queue.pending(10).map((row) => row.id)).toEqual([10, 11, 13])
+    await f.step()
+    await f.step()
     expect(f.calls.map((c) => c.method)).toEqual([
       'sendMessage',
       'editMessageText',
       'sendRichMessage',
-      'sendMessage',
-      'sendMessage',
       'sendMessage'
     ])
     expect(
@@ -168,11 +168,9 @@ test('one request per run, durable edits, publisher changes and resource boundar
         )
         .values()
     ).toEqual([
-      [41, 9],
+      [41, 11],
       [42, 2],
-      [43, 1],
-      [44, 1],
-      [45, 1]
+      [43, 1]
     ])
     expect(f.queue.next()).toBeNull()
   } finally {
@@ -328,4 +326,37 @@ test('short entries without summaries can fill all remaining block slots', async
   expect(f.calls.map((c) => c.method)).toEqual(['sendRichMessage', 'sendMessage'])
   expect(f.queue.next()).toBeNull()
   f.close()
+})
+
+test('publisher lookup crosses intake pages and retries only pending rows after restart', async () => {
+  const root = mkdtempSync(tmpdir() + '/telegram-publisher-')
+  const f = fixture(root + '/db')
+  try {
+    f.add('a')
+    for (let i = 0; i < 500; i++) f.add('b')
+    f.add('a')
+    f.errors.push(429)
+    await f.step()
+    expect(f.queue.pending(510)).toHaveLength(502)
+    f.restart()
+    await f.step()
+    expect(f.calls[1].method).toBe('sendRichMessage')
+    expect(f.calls[1].body.rich_message?.blocks.slice(1, -1)).toMatchObject([
+      { summary: 'Title 502', is_open: true },
+      { summary: 'Title 1' }
+    ])
+    expect(f.queue.pending(510).map((row) => row.id)).toEqual(
+      Array.from({ length: 500 }, (_, i) => i + 2)
+    )
+    f.restart()
+    await f.step()
+    expect(f.queue.active()?.stack.source).toBe('https://example.org/b')
+    expect(f.queue.db.query('SELECT id FROM queue WHERE message=41 ORDER BY id').values()).toEqual([
+      [1],
+      [502]
+    ])
+  } finally {
+    f.close()
+    rmSync(root, { recursive: true, force: true })
+  }
 })

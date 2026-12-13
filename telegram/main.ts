@@ -5,6 +5,7 @@ import { Database } from 'bun:sqlite'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { runtime } from '../shared/runtime/database'
 import { config, stateDir, type Settings } from './config'
+import type { Post } from '../shared/rss/posts'
 import { plan } from './stack'
 import { publisher, TelegramError } from './publisher'
 import { store } from './store'
@@ -20,9 +21,7 @@ export function delivery(
   let verifyAt = 0
   return async function deliver() {
     if (queue.progress().resume > Date.now()) return
-    // Every article needs at least a details block and a link paragraph.
-    let rows = queue.pending(250)
-    const item = rows[0]
+    const item = queue.next()
     let batch: ReturnType<typeof plan> | undefined
     let sending = false
     try {
@@ -35,8 +34,19 @@ export function delivery(
       }
       if (!item) return
       const active = queue.active()
+      let post: Post
       try {
-        if (JSON.parse(item.payload)?.kind === 'resource') rows = queue.pendingResources()
+        post = JSON.parse(item.payload)
+      } catch {
+        console.warn('Invalid Telegram article', item.id)
+        queue.finish(item.id, null)
+        return
+      }
+      let rows = [item]
+      if (post?.kind === 'resource') rows = queue.pendingResources()
+      else if (!item.solo && typeof post?.source?.url === 'string')
+        rows.push(...queue.pendingPublisher(post.source.url, item.id))
+      try {
         batch = plan(rows, active, settings, tags)
       } catch {
         console.warn('Invalid Telegram article', item.id)
