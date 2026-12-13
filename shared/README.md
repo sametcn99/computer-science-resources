@@ -12,6 +12,7 @@ These modules define data formats and behavior used across CSBuddy services. Kee
 - [reading.ts](reading.ts) supplies permanent publisher article links for resource pages, Markdown and revision fingerprints.
 - [runtime/](runtime/) reads worker state, page dates and catalog order. Schema changes belong in [worker/runtime.ts](../worker/runtime.ts).
 - [rss/](rss/) contains article, link, ranking and publication helpers. Feed fetching and publishing live in [worker/rss/](../worker/rss/README.md).
+- [rss/ranking.ts](rss/ranking.ts) combines anonymous opens and active articles. [rss/snapshot.ts](rss/snapshot.ts) supplies ranked posts to Hosted, Private and Discord. [rss/schedule.ts](rss/schedule.ts) defines the Istanbul reporting hours for Discord and Telegram.
 - [connection-schema.ts](connection-schema.ts), [destinations.ts](destinations.ts) and [payloads.ts](payloads.ts) support connection configuration and delivery.
 - [vault-protocol.ts](vault-protocol.ts) defines operations shared by the [Private client](../connections/README.md) and [relay](../vault-sync/README.md).
 

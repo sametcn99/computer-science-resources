@@ -18,15 +18,15 @@ A rejected edit (400) leaves the pending articles queued for a new message. A fo
 
 ## Set up the bot
 
-1. Use the existing public channel `@CSBuddy_feed`. For a separate installation, create a public channel and choose its username.
+1. For your own installation, create a public channel you control. Set `TELEGRAM_CHANNEL` to its handle before enabling the publisher. The default target is the official channel `@CSBuddy_feed` even on a custom site origin.
 2. In [BotFather](https://t.me/BotFather), send `/newbot`, choose a name such as **CSBuddy Publisher** and an available username ending in `bot`.
-3. Add the bot as a channel administrator with **Post Messages** permission. No webhook or inbound port is required.
+3. Add the bot as a channel administrator with **Post Messages** permission. Also grant **Edit Messages** if you enable the pinned index. No webhook or inbound port is required.
 4. Set the following runtime variables in Coolify or your Compose environment. Keep the token in a secret field. Avoid sharing resolved Compose configuration, which includes secrets.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `TELEGRAM_BOT_TOKEN` | Empty | BotFather token, passed only to the publisher |
-| `TELEGRAM_CHANNEL` | `@CSBuddy_feed` on the official site | Public channel handle including `@`. Set this explicitly for other channels. |
+| `TELEGRAM_CHANNEL` | `@CSBuddy_feed` for publishing | Public channel handle including `@`. Set this explicitly for other channels. |
 | `NEXT_PUBLIC_SITE_URL` | `https://csbuddy.dev` | Public origin for buttons and referral links. Match the web build. |
 | `TELEGRAM_CATALOG` | `false` | Enable the pinned channel index and category hashtags. Requires Post Messages and Edit Messages in the channel. |
 | `TELEGRAM_REPORTS` | Enabled for `@CSBuddy_feed` only | Set `true` or `false` to override daily and weekly Most Read reports. |
@@ -60,9 +60,9 @@ The service checks once a minute, publishes the first directory immediately and 
 
 ## Verify and start
 
-For local use, copy [the environment template](../.env.example) to `.env` beside `compose.yaml` if the file does not already exist. Set `TELEGRAM_BOT_TOKEN` there and keep `TELEGRAM_CHANNEL=@CSBuddy_feed` for the official channel.
+Check the variable names in [the environment template](../.env.example). Supply the bot token through your runtime secret manager. Set the public channel explicitly and verify the reported handle before starting the service. See the [publisher README](../telegram/README.md) for the difference between local previews, read-only checks and sends.
 
-From the repository root, use `bun run telegram:preview` for a local sample. With the runtime variables set, `bun run telegram:check` checks identity and posting permission without sending. Only `bun run telegram:test-message` sends a public sample. Use `bun run telegram:start` for continuous local delivery with a running worker. Local state defaults to `.storage/telegram` and can be moved with `TELEGRAM_STORAGE`.
+From the repository root, use `bun run telegram:preview` for a local sample. With the runtime variables set, `bun run telegram:check` checks identity and posting permission without sending. The separate `bun run telegram:test-message` command posts a public sample to the configured channel. Use `bun run telegram:start` for continuous local delivery with a running worker. Local state defaults to `.storage/telegram` and can be moved with `TELEGRAM_STORAGE`.
 
 For Compose, verify the target before starting delivery.
 

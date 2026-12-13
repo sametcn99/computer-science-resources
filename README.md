@@ -14,6 +14,8 @@ I made that collection public so you could find a writer you’d never heard of,
 
 The community also maintains a collection of English-language courses, exercises, labs, interview practice and projects. Each listing includes a summary, pricing, topics and related resources.
 
+[Reader guide](docs/reader.md) · [Run locally](#run-locally) · [Contribute](#contribute) · [All project guides](#project-guides)
+
 ## Developer access
 
 On the RSS page, [Connections WebMCP tools](docs/agent-access.md#browser-tools-for-rss-connections) can preview recipes, prepare drafts and diagnose delivery failures with your permission.
@@ -22,24 +24,23 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 
 ## Find a resource
 
-- **Browse by topic.** Expand a sidebar category to see its topics. Under **Articles & Research → Personal Blogs**, choose a subject or select **All** to browse the entire collection. The first page highlights popular resources when picks are available.
-- **Learn by watching.** Browse [Video Courses](https://csbuddy.dev/resources/courses/video-courses), [Video Lectures](https://csbuddy.dev/resources/university/video-lectures) or [Video Projects](https://csbuddy.dev/resources/practice-projects/video-projects). Other subjects have their own video topics.
-- **Pick a starting point.** Try the [free SQL guide](https://csbuddy.dev/resources/interactive/sql-practice/free), compare [system design examples](https://csbuddy.dev/resources/interview/system-design) or choose a [container lab](https://csbuddy.dev/resources/devops/container-kubernetes). [Compare pricing by topic](https://csbuddy.dev/about#coverage).
-- **Search within a collection.** Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a site URL. Choose **Search all resources** to carry a query beyond the current category, topic, subtopic or saved list.
-- **Choose how to browse.** Numbered pages show up to 24 cards or stacks in editorial order, with at most 96 resources. Open a stack to see the entries from one host on that page. Follow the continuation link above the results when a host spans pages. Choose **Popularity** for the latest available ranking. Turn on **Infinite scroll** beside the sorting controls for a continuous list. Resources and RSS group consecutive cards from the same source by default. Stacks show the total number of items. In groups of two to five, dots show which card is visible. The active dot fills until the next card appears and pauses with the preview. Select a stack to see its cards, or turn off **Stack by source** in either toolbar. The browser remembers your choices.
-- **Explore resources.** Filter by price, switch between grid and list views, or open a card to read the summary and explore similar resources. When a resource has recent posts, use the RSS icon beside the bookmark to open its posts in the reader. Choose **Load more similar resources** for up to six more suggestions and their recent posts. Expand **Source preview** when available to read the publisher’s own wording without leaving the page. **Visit website** opens the original site in a new tab.
-- **Read recent posts.** Resource pages show up to six RSS posts from the resource and six from similar resources when available. Open a headline to read its CSBuddy post page or choose **View in RSS** to browse the featured publishers. After loading more suggestions, use **Show more posts** to expand the list.
-- **Ask your AI agent.** [Preview four agent tasks](https://csbuddy.dev/#ai-agents) and copy a browser prompt, or open the robot button in the header. Copy the archive URL or [copy a ready-to-use prompt](docs/agent-access.md#share-the-archive) and paste it into your agent.
-- **[Follow the RSS feed](https://csbuddy.dev/rss).** New catalog entries appear as **New resource** posts from CSBuddy. Resource cards show **NEW** for seven days after addition. Search article titles, summaries, topics and publishers. In **Filters → Personal Blogs**, select one or more subjects. **Views → Personal Blogs** offers a 30-day view for each subject. Combine topic, source and date filters, then use **Views** to open a recommended view like Hacker News today or Security this week, or save your current selection. Enable **Infinite scroll** to fetch the next batch as you reach the end, or use **Load more**. Long feeds render the rows around your scroll position in grid, list and compact views. The worker checks for RSS and Atom feeds across all resource categories. Site-wide posts can appear under the publisher’s name while the course or exercise stays in the catalog. Hacker News discussion links and Google Research topic labels appear separately from article summaries. The reader shows up to 20 dated posts per feed from the last 30 days. Read status, saved posts and saved views stay in this browser.
-- **[Most Read](https://csbuddy.dev/rss?view=most-read&window=7d).** Switch between the last 24 hours and the last seven days on the homepage. The top five articles are ranked by opens, with a summary for the leading story. A visit to Details and a tracked click through to the publisher each count as one open. Successful shares and RSS bookmark additions have separate anonymous counts. **View all most read articles** opens the RSS reader for the selected period. Titles open the publisher directly. Choose **Details →** on an RSS card or homepage ranking to see the feed summary, more from the publisher, related posts from other publishers, learning resources and local save and share controls. Article pages and anonymous counts expire 30 days after publication. Saved copies remain in your browser.
-- **[Follow CSBuddy on Telegram](https://t.me/CSBuddy_feed).** Queued articles from the same publisher share one expandable message. Get [daily and weekly Most Read reports](docs/telegram.md#most-read-reports) based on CSBuddy opens. The optional pinned channel index groups topics and active publishers by hashtag. See the [publisher setup](docs/telegram.md) for self-hosting.
-- **[Add CSBuddy to Discord](https://csbuddy.dev/#discord-bot).** Run `/csbuddy subscribe` in each channel. Pick topics, publishers and keywords for articles, resource announcements and daily or weekly rankings. See the [Discord guide](docs/discord.md).
-- **Try [RSS Connections](docs/rss-connections.md).** Run `bun run dev:connections` after setting up the catalog. Open [the local RSS reader](http://127.0.0.1:3010/rss) and choose **Connections** to start from a recipe, create a personal RSS, Atom or JSON Feed subscription, or send matching articles to a webhook without an account. Use [Most Read](docs/rss-connections.md#most-read) for a ranked feed, daily Telegram highlights or a weekly Slack engineering digest. Share a [recipe](docs/rss-connections.md#share-a-recipe) or transfer private keys through **Import**. Use **Import → Recover with webhook** to replace a lost key or follow the unsubscribe link on a delivery to stop it.
-- **Save a resource.** Bookmarks and view preferences stay in the current browser. Turn on **Saved** in **All resources** to filter your bookmarks by search or price. Open **Import & export** there to download links and saved RSS articles as Markdown or JSON, or preview and merge a JSON backup. Undo a removal from the notification.
-- **Return to a search.** Pin up to three topics or searches, then press Ctrl+K or ⌘K with the search field empty to resume or forget them. The browser does not automatically record search history in the pin list.
-- **Focus on one publisher.** Choose its name in an article card, then open **Views** to save the filter. Undo a bulk read action without resetting previously read posts. **Stop after this batch** pauses automatic loading for the current visit.
+| I want to… | Start here |
+| --- | --- |
+| Find a course or practice problem | Browse [Video Courses](https://csbuddy.dev/resources/courses/video-courses), try [free SQL practice](https://csbuddy.dev/resources/interactive/sql-practice/free) or [compare prices by topic](https://csbuddy.dev/about#coverage). |
+| Search a topic | Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a URL. **Search all resources** broadens the scope. Pin up to three searches or topics and return with the search field empty. |
+| Explore a publisher | Open a card for the summary, source preview when available, similar resources and recent posts. Choose **View in RSS** to continue in the reader. |
+| Follow a subject | Open [Personal Blogs](https://csbuddy.dev/resources/articles-research/personal-blogs), then [save a filtered RSS view](docs/reader.md#follow-a-subject). |
+| Catch up on popular posts | Open [Most Read](https://csbuddy.dev/rss?view=most-read&window=7d). Rankings use recorded opens, including repeat visits. Choose **Details** for related posts and learning resources. |
+| Move saved items | Use **All resources → Import & export**. [Back up bookmarks and saved posts](docs/reader.md#back-up-saved-items) before clearing site data. |
 
-See [keyboard controls and accessibility](ACCESSIBILITY.md) for search shortcuts, navigation and slideshow controls.
+Numbered pages show up to 24 cards or stacks in editorial order, with at most 96 resources. Open a stack to browse entries from one host. Follow the continuation link if a host spans pages. Select **Popularity** for the latest ranking or switch on **Infinite scroll** for continuous browsing. Resources and RSS share the **Stack by source** preference. See [keyboard controls and accessibility](ACCESSIBILITY.md).
+
+## Follow updates
+
+- [Read RSS](https://csbuddy.dev/rss) in the browser. **New resource** posts announce catalog additions. Resource cards show **NEW** for seven days.
+- [Follow the official Telegram channel](https://t.me/CSBuddy_feed) for grouped posts and [Most Read reports](docs/telegram.md#most-read-reports).
+- [Add CSBuddy to Discord](https://csbuddy.dev/#discord-bot) and run `/csbuddy subscribe` in each destination. [Choose channels, filters and reports](docs/discord.md).
+- [Create a personal feed or webhook](docs/rss-connections.md) for your own reader or app. Hosted runs continuously and its delivery service can decrypt provider credentials. [Private](docs/private-connections.md) keeps credentials on your device and requires a running client.
 
 ## Contribute
 
@@ -61,9 +62,12 @@ For the RSS reader, report [missing updates](https://github.com/sametcn99/comput
 | --- | --- |
 | [`web/`](web) | Next.js pages, API routes, frontend components, public assets and the catalog compiler |
 | [`worker/`](worker) | RSS and metadata jobs, runtime schema migrations and worker tests |
-| [`discord/`](discord) | Discord Gateway, interactive channel settings and independent delivery queues |
-| [`telegram/`](telegram) | Optional official channel publisher and durable delivery queue |
+| [`discord/`](discord/README.md) | Discord Gateway, interactive channel settings and independent delivery queues |
+| [`telegram/`](telegram/README.md) | Optional official channel publisher and durable delivery queue |
 | [`webhooks/`](webhooks) | RSS Connections, personal feeds and webhook delivery |
+| [`connections/`](connections) | Private client for local filtering, feeds, delivery and encrypted backups |
+| [`vault-sync/`](vault-sync) | Optional encrypted snapshot sync and delivery leases for Private clients |
+| [`security/`](security) | Hosted key provisioning, migration and service authentication |
 | [`shared/`](shared) | Catalog model, search primitives, connection settings and read-only runtime access |
 | [`data/`](data) | Editorial resources, [RSS settings](data/rss/README.md), [redirects](data/resource-moves.json), pricing and JSON schemas |
 | [`scripts/`](scripts) | Repository checks, imports, benchmarks and the Compose smoke test |
@@ -71,19 +75,29 @@ For the RSS reader, report [missing updates](https://github.com/sametcn99/comput
 
 ## Run locally
 
-Use Bun 1.4.5 or later, matching [CI](.github/workflows/ci.yml). Install dependencies and start the development app from the repository root.
+Use Bun 1.4.5 (supported range `>=1.4.5 <2`), matching [CI](.github/workflows/ci.yml). Install dependencies and start the development app from the repository root.
 
 ```sh
 bun install --frozen-lockfile
 bun run validate
+bun run build:catalog
 bun run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Stop the development server before running `bun run build` and `bun run start` for a production preview.
+Open [Resources](http://localhost:3000/resources) and search for `SQL`. Rebuild the catalog after editing resource data. Stop the development server before switching modes or running `bun run build` followed by `bun run start` for a production preview.
 
-Use [Private Connections](docs/private-connections.md) to run delivery on your own device with optional end-to-end encrypted sync. Hosted runs continuously on CSBuddy and the delivery service can decrypt credentials.
+### Choose a local data source
 
-Start the production services with [compose.yaml](compose.yaml). RSS Connections is enabled by default.
+| Goal | After installing dependencies and building the catalog |
+| --- | --- |
+| Browse resources or preview [the guides](http://localhost:3000/docs) | `bun run dev` starts the web app. An empty RSS reader is expected on a fresh checkout. |
+| Test RSS without fetching publishers | [Create a temporary 100-post fixture](worker/tests/README.md#start-an-offline-reader-fixture) and start the web app with the same storage path. |
+| Test a webhook locally | Run `CONNECTIONS_FIXTURE=1 bun run dev:connections`. Follow the [local receiver walkthrough](docs/rss-connections.md#run-locally) on port 3010. |
+| Discover live feeds and refresh metadata | Run `bun run worker` alongside `bun run dev` with the same `CSBUDDY_STORAGE` (default `.storage`). The worker contacts publishers and writes persistent data. |
+
+### Docker Compose
+
+Start the production services with [compose.yaml](compose.yaml). RSS Connections is enabled by default. Both channel publishers also start. Leave their bot tokens unset for a local preview.
 
 ```sh
 docker compose up -d --build
@@ -108,6 +122,11 @@ Browse the [documentation homepage](https://csbuddy.dev/docs) or open `/docs` on
 
 | Guide | What it covers |
 | --- | --- |
+| [Reader guide](docs/reader.md) | Follow a subject, use Most Read and back up saved items |
+| [Discord bot](docs/discord.md) | Subscribe a channel, tune filters and operate the bot |
+| [Official Telegram channel](docs/telegram.md) | Understand grouped articles, reports and the pinned index |
+| [Private Connections](docs/private-connections.md) | Set up a local sender, restore a vault and switch devices |
+| [Publisher requests](docs/publisher-requests.md) | Handle corrections, excerpt limits and removals across delivery channels |
 | [Contributing](CONTRIBUTING.md) | Add or correct a resource, topic or category on GitHub |
 | [Editorial workflow](docs/editorial-workflow.md) | Follow a resource or RSS report from submission and review to publication, verification and recovery |
 | [RSS quality](docs/rss-quality.md) | Choose a report form, review evidence and test an editorial rule |
@@ -121,7 +140,7 @@ Browse the [documentation homepage](https://csbuddy.dev/docs) or open `/docs` on
 | [Security](SECURITY.md) | Private reports about vulnerabilities and harmful destinations |
 | [Code of conduct](CODE_OF_CONDUCT.md) | Community standards and reporting |
 
-For search, navigation or display issues, [report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml).
+[Report a documentation issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=documentation.yml). For search, navigation or display issues, [report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml).
 
 ## Sponsorship
 

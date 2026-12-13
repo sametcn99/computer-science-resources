@@ -13,9 +13,13 @@ Include what you can safely share.
 
 Remove tokens, cookies, personal data, webhook destinations, personal feed URLs and recovery links from logs or screenshots. Use a local copy for testing that might disrupt the service or expose someone else’s data.
 
-## Browser agent permissions
+## Connection credentials and recovery
 
 Hosted separates database and key volumes. Privileged operators or compromised runtimes can still access credentials. Protect recovery exports as plaintext secrets and store key backups separately from databases. Private uses a separately built [local app](docs/private-connections.md). The sync server sees encrypted content and routing metadata. Report failures of these boundaries privately with synthetic examples.
+
+The [reading list export](docs/reader.md#back-up-saved-items) can reveal reading interests. The separate [Hosted recovery backup](docs/rss-connections.md#restore-a-browser-backup) contains management keys. Exclude both files and Private recovery material from issue attachments.
+
+## Browser agent permissions
 
 Connections WebMCP tools run on the RSS page and use authorized browser sessions. Check the action and target in each confirmation. Keep secrets out of names and prompts. Report unexpected disclosure of private fields, unconfirmed writes or exposure of browser-only tools through public agent endpoints privately.
 
@@ -33,7 +37,7 @@ Protect the [Discord publisher](docs/discord.md) token and its private volume. G
 
 ## Official Telegram channel
 
-Keep the [publisher token](docs/telegram.md) in the deployment secret store and grant only channel posting permission. Compose passes the token only to the Telegram service. Its private volume holds public article data, channel IDs and delivery state. Restrict write access to that service. Rotate a leaked token through BotFather and redeploy the publisher.
+Keep the [publisher token](docs/telegram.md) in the deployment secret store and grant **Post Messages** for ordinary publishing. The optional [pinned index](docs/telegram.md#pinned-channel-index) also needs **Edit Messages**. Compose passes the token only to the Telegram service. Its private volume holds public article data, channel IDs and delivery state. Restrict write access to that service. Rotate a leaked token through BotFather and redeploy the publisher.
 
 ## Copyright contact
 

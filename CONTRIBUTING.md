@@ -151,16 +151,23 @@ Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) to explain the
 
 ## Check a change locally
 
-For the GitHub web editor, review the automated checks on the pull request. For local edits, use Bun 1.4.5 or later from the repository root.
+For the GitHub web editor, review the automated checks on the pull request. For local edits, use Bun `>=1.4.5 <2` from the repository root.
 
 ```sh
 bun install --frozen-lockfile
 bun run validate
 bun run format:check
+bun run build:catalog
 bun run dev
 ```
 
 Open [localhost:3000](http://localhost:3000), find the entry in its topic and through search, open its detail page and check **Visit website**. For interface changes, also follow the [accessibility checks](ACCESSIBILITY.md#check-an-interface-change). See [maintenance](docs/maintenance.md) for the full CI sequence and batch imports.
+
+### Change a guide
+
+Edit the Markdown under [docs](docs/) and follow the [documentation checks](docs/maintenance.md#keep-documentation-in-sync). Use one level-one title and level-two headings for navigation. Link other guides by relative file name so the site can resolve them. The [catalog report](docs/catalog-analytics.md) is generated. Change its [generator](scripts/catalog-analytics.ts) or source data when appropriate.
+
+In the pull request, link the guide, name the steps you tried and distinguish local checks from deployed results. Use synthetic data for command output and screenshots.
 
 ## Publisher requests
 

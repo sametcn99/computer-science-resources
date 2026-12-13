@@ -16,6 +16,12 @@ Rebuild the catalog after editing resource data. To test RSS without polling pub
 
 Grouped topics expose subtopic links in the archive, sidebar and resource details. Use the arrow beside a grouped topic to expand its links without leaving the current page. The category API lists counts and paths for each subtopic. See [agent access](../docs/agent-access.md) for scoped search.
 
+## Publish documentation
+
+The [guide catalog](app/docs/catalog.ts) discovers Markdown under [docs](../docs/) and sets summaries and navigation order. The [renderer](app/docs/render.ts) resolves links, creates scrollable tables and converts Mermaid diagrams to SVG. Follow the [guide checks](../docs/maintenance.md#keep-documentation-in-sync) before rebuilding.
+
+[Scalar](app/api-reference/route.ts) loads the [OpenAPI document](app/openapi.json/route.ts). Change the matching path module and [contract checks](../scripts/check-public-api.ts) together. Run `bun run check:api` against the [local fixture](../docs/maintenance.md#local-verification).
+
 ## Where to make changes
 
 - [app/archive.tsx](app/archive.tsx) renders the archive. Numbered pages and grouped search share [source boundaries](../shared/source-runs.ts) so collapsed stacks count once within the 96-resource limit. The [catalog page](app/catalog-page.tsx) supplies the static list and the [filtered route](app/filtered/%5B...path%5D/page.tsx) handles private and sorted requests. [app/rss/](app/rss/) contains the reader and its browser state. [RSS grid sizing](app/rss/grid-posts.ts) reserves the sponsor position without changing publication cursors. The Sources list has a sticky alphabetical index that follows the current search. Selecting a grouped topic in the feed reveals its subtopic buttons above the posts. The reader groups subtopic filters and single-subtopic views under their parent. Its built-in views and Connections recipes come from [RSS settings](../data/rss/README.md). [Resource moves](../data/resource-moves.json) supply redirects and saved URL migrations.

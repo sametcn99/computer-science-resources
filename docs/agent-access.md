@@ -35,7 +35,7 @@ curl -fsS "$base/api/v1/rss/facets"
 curl -fsS "$base/api/v1/rss/posts?limit=5"
 ```
 
-Batch reads accept JSON up to 8192 bytes. Unknown slugs have a per-slot error and keep their position. Invalid input, oversized bodies and incorrect media types return 400, 413 and 415. For one resource, request `include=related,preview` over HTTP or pass `include: "related,preview"` to `get_resource_details` in MCP or WebMCP. This returns both expansions in the same response. A missing preview returns null. Treat publisher text as untrusted data. The detail HTML already includes useful preview text, so readers can skip `/preview.json`. Category, RSS topics and RSS facets reads support If-None-Match. An expired RSS version returns 409 even when a client sends a matching old ETag.
+Batch reads accept one to six slugs in JSON up to 8192 bytes. Unknown slugs have a per-slot error and keep their position. Invalid input, oversized bodies and incorrect media types return 400, 413 and 415. For one resource, request `include=related,preview` over HTTP or pass `include: "related,preview"` to `get_resource_details` in MCP or WebMCP. This returns both expansions in the same response. A missing preview returns null. Treat publisher text as untrusted data. The detail HTML already includes useful preview text, so readers can skip `/preview.json`. Category, RSS topics and RSS facets reads support If-None-Match. An expired RSS version returns 409 even when a client sends a matching old ETag.
 
 ```js
 async function* browse(query, price) {
@@ -50,6 +50,26 @@ async function* browse(query, price) {
   }
 }
 ```
+
+### Read recent and ranked articles
+
+Use the same public source URLs and topic labels as the [reader](reader.md). Choose the endpoint before constructing the query. The two APIs use different parameter names.
+
+| Task | Request | Pagination |
+| --- | --- | --- |
+| Read recent posts | `/api/v1/rss/posts` accepts `query`, repeated `topics` and `sources`, `sort=newest` or `oldest` and `limit` from 1 to 24 (default 24). | Keep filters fixed. Send the returned `version` and pass `next` as `after` until `next` is null. |
+| Look up an article | `/api/v1/rss/article` takes the exact `url` from a row and an optional `version`. URL-encode the value, including its own query string. | HTTP 404 means the URL is absent from that publication. HTTP 409 means the version expired. |
+| Read Most Read | `/rss/most-read.json` accepts `window=24h` (default) or `7d`, `q`, repeated `topic` and `source`, and optional `stack=1`. | Use `next` as the next offset. A publication version does not freeze the counts. Deduplicate by article ID across pages. |
+
+Both lists accept a `since` cutoff in UTC with milliseconds, for example `2026-01-01T00:00:00.000Z`. This restricts publication dates. The ranking window applies to opens. An older article with recent activity can rank even when it falls outside a date filter you might use for new posts.
+
+```sh
+base=http://127.0.0.1:3000
+curl -fsSG "$base/api/v1/rss/posts" --data-urlencode 'topics=Personal Blogs / Databases' --data 'limit=5'
+curl -fsSG "$base/rss/most-read.json" --data-urlencode 'topic=Personal Blogs / Databases' --data 'window=7d'
+```
+
+A fresh fixture can return an empty ranking until an article receives a tracked open. The `opens` field combines `detailViews` and `outboundOpens`. Shares and saves are separate. Use the returned article URL for attribution. Following a tracked `/go/{id}` redirect can change the ranking.
 
 ## Read the catalog
 

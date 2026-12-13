@@ -147,13 +147,17 @@ Use the repository skill `$sync-codebase-docs` under `.agents/skills/sync-codeba
 
 Run `bun .agents/skills/sync-codebase-docs/scripts/check-guides.ts` from the repository root to render the guides locally and check headings, diagram rendering and links between guides. Verify changed instructions against the implementation and inspect the affected pages under `/docs`.
 
+1. For a new guide, add a short description to the [guide catalog](../web/app/docs/catalog.ts) and a link in the [README](../README.md#project-guides). The catalog order also controls previous and next links. The first H1 sets the title.
+2. Run `bun run lint`, `bun run format:check` and `git diff --check`. The guide checker validates rendered guide fragments. Check repository file links and application routes separately.
+3. Run `bun run build:site` and `bun run start`. From `/docs`, open the guide, follow a section link and reload it. Check narrow screens, keyboard navigation, scrollable tables and diagram controls. Run `bun run check:site` against that build.
+
 ## Run the project checks
 
 Use the repository skill `$fix-accessibility` to research WCAG 2.2 AA barriers, reproduce them in the browser, fix confirmed issues and retest affected journeys. The scanner setup in `.agents/skills/fix-accessibility/SKILL.md` keeps axe-core under `.cache/a11y/`. Ask for a report only to review findings without edits. See the [accessibility guide](../ACCESSIBILITY.md) for expected interactions.
 
 Use `bun run format` to apply the [Biome configuration](../biome.json). `bun run format:check` verifies formatting, and `bun run lint` runs Biome lint, TypeScript and Markdownlint.
 
-Use Bun 1.4.5 or later. Stop any development server sharing the same build directory. Run the commands from the repository root so the launcher can resolve the shared data paths. Next.js builds under `web/.next` and the compiler writes under `web/.search`.
+Use Bun `>=1.4.5 <2`. Stop any development server sharing the same build directory. Run the commands from the repository root so the launcher can resolve the shared data paths. Next.js builds under `web/.next` and the compiler writes under `web/.search`.
 
 ```sh
 bun install --frozen-lockfile
@@ -166,7 +170,7 @@ bun run lint
 bun run start
 ```
 
-In a second terminal, run both checks against the production server.
+In a second terminal, run these checks against the production server. For API and browser tests, use the [fixture sequence](#local-verification) and install Chromium first.
 
 ```sh
 bun run check:site
@@ -212,15 +216,26 @@ docker compose ps
 
 | Service | Network and health check | Persistent data |
 | --- | --- | --- |
-| `app` | Proxy target on port 3000. Health checks run a catalog search. | Reads `storage` |
+| `app` | Proxy target on port 3000. Health checks run a catalog search. | Reads `storage` and writes hourly counters to `outbound-data` |
 | `worker` | Dedicated discovery network. Checks RSS publication and both loop heartbeats. | Writes `storage` |
-| `webhooks` | Internal port 4318. | Reads `storage` and writes `connections-config` |
+| `discord` | Outbound Gateway and REST. Heartbeat check. | Reads `storage` and `outbound-data`, writes `discord-data` |
+| `telegram` | Outbound Bot API and public ranking requests. Heartbeat check. | Reads `storage`, writes `telegram-data` |
+| `webhooks` | Internal port 4318. Serves personal feeds and handles signed management requests. | Reads `storage`, `outbound-data` and `keys-engine`, writes `connections-config` |
 | `connections-auth` | Internal port 4321. | `connections-auth` and read-only `keys-auth` |
 | `connections-delivery` | Internal port 4320, provider egress. | `connections-credentials` and read-only `keys-delivery` |
 | `vault-sync` | Internal port 4322. | `vaults` contains ciphertext, identities and leases |
 | `connections-init` | Isolated one-shot provisioning or migration. | Initializes separate domain keys and databases |
 
-**Upgrading an existing deployment.** Preserve the Compose project name and volumes. Stop the old sender before cutover. Back up and verify the v2 database and key separately. The initializer stages v3 stores, checks record counts and integrity, then archives the old key in `keys-rollback/legacy` before unlinking its verified original. It leaves the old database in `connections`. Keep that volume offline. Old snapshots can include plaintext article data and the old key. Pending challenges must be requested again. Webhook recovery starts disabled. Never use `down -v` on persistent deployments.
+### Verify a fresh start
+
+1. Use `docker compose ps -a` to check that `connections-init` exited successfully. Auth, delivery and the matching engine wait for it. Inspect its logs before retrying a failed migration.
+2. Check catalog search first, then worker readiness. The app can serve the catalog while the worker is still preparing the first nonempty publication.
+3. Verify `/rss/meta.json` and a query on `/rss/search.json`. Check the [Connections service](#connections-monitoring) separately if the reader works but personal feeds fail.
+4. For enabled publishers, verify Discord Gateway connectivity and the Telegram channel identity separately. Both containers can report healthy heartbeats while publishing is disabled.
+
+### Upgrade Hosted storage
+
+Preserve the Compose project name and volumes. Stop the old sender before cutover. Back up and verify the v2 database and key separately. The initializer stages v3 stores, checks record counts and integrity, then archives the old key in `keys-rollback/legacy` before unlinking its verified original. It leaves the old database in `connections`. Keep that volume offline. Old snapshots can include plaintext article data and the old key. Pending challenges must be requested again. Webhook recovery starts disabled. Never use `down -v` on persistent deployments.
 
 ### Discord publisher
 
@@ -235,7 +250,7 @@ Follow the [Discord setup guide](discord.md#self-hosting). Set the public applic
 
 [Coolify Docker Compose documentation](https://coolify.io/docs/applications/builds/docker-compose) · [Automatic deployments](https://coolify.io/docs/applications/deployments/automatic-deployments)
 
-The worker runs RSS and metadata loops on independent schedules. It owns `/storage/csbuddy.sqlite` in WAL mode. Keep SQLite side files together with each database. The app image holds the compiled catalog. The worker image holds the source inventory.
+The worker runs RSS ingestion, metadata refresh and catalog ranking concurrently. The readiness check tracks the RSS and metadata loops. It owns `/storage/csbuddy.sqlite` in WAL mode. Keep SQLite side files together with each database. The app image holds the compiled catalog. The worker image holds the source inventory.
 
 All containers run as the unprivileged Bun user with read-only root filesystems, dropped Linux capabilities, no privilege escalation and memory and PID limits. The app and worker also have CPU limits, bounded logs and a 64 MiB temporary filesystem. The app uses an in-memory ISR cache. Check network attachments when the platform adds proxy networks. Do not attach other projects or the Docker socket. Keep the app behind the HTTPS proxy.
 
@@ -247,7 +262,7 @@ The worker pins public IPv4 addresses for HTTPS requests and validates each perm
 
 Docker uses up to two Next.js prerender workers by default, each rendering up to four pages concurrently. On hosts with one or two available CPUs it uses one worker. Set `CSBUDDY_BUILD_WORKERS` to change the upper limit. BuildKit reuses Bun downloads and Turbopack's compilation cache on the same builder.
 
-The default public origin is `https://csbuddy.dev`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` before building. Compose passes it to the app build and the webhook service at runtime for unsubscribe links. This sets canonical links, social images, the sitemap, agent endpoints and shared URLs. `SITE_URL` only selects the server used by verification scripts.
+The default public origin is `https://csbuddy.dev`. To use a different domain, set `NEXT_PUBLIC_SITE_URL` before building. Compose passes it to the app build and to the worker, publishers, authentication gateway and matching engine at runtime. Rebuild the app and recreate the affected services together. This sets canonical links, social images, the sitemap, agent endpoints and shared URLs. `SITE_URL` only selects the server used by verification scripts.
 
 CSBuddy loads its configured Umami script by default. Set `UMAMI_SCRIPT_URL` and `UMAMI_WEBSITE_ID` at build time to use a different Umami site. Set either value to an empty string to disable Umami. For production builds at `https://csbuddy.dev`, the content security policy allows the exact Cloudflare Web Analytics beacon path and its versioned subpaths. Cloudflare injects the script at the edge and collects measurements through the same origin.
 
@@ -269,7 +284,7 @@ The current UTC hour and 23 preceding buckets cover queued HTTP attempts, automa
 
 ### Connections browser checks
 
-Install Playwright Chromium and build the catalog. From the repository root start a dedicated demo with `WEBHOOK_STORAGE="$(mktemp -d)" bun run dev:connections`. In another terminal run `bun run check:connections:ui`. The test uses ports 3010 and 4319, sends only to the local receiver and deletes its own test connections. It covers recipe search, draft verification, unsaved changes, activation, private backups, sharing and device access. Stop the demo when finished. A separate test store avoids spending the verification limit on your normal development database.
+Install Playwright Chromium and build the catalog. From the repository root start a dedicated demo with `CONNECTIONS_FIXTURE=1 WEBHOOK_STORAGE="$(mktemp -d)" bun run dev:connections`. In another terminal run `bun run check:connections:ui`. The test uses ports 3010 and 4319, sends only to the local receiver and deletes its own test connections. It covers recipe search, draft verification, unsaved changes, activation, private backups, sharing and device access. Stop the demo when finished. A separate test store avoids spending the verification limit on your normal development database.
 
 ### Provider acceptance tests
 
@@ -286,14 +301,15 @@ With explicit authorization, run `CSBUDDY_ALLOW_LIVE_TESTS=1 bun run check:conne
 
 ### Deployment checks and recovery
 
-- Run `bun run check:compose` with Docker Compose v2 or newer. It builds all three images in an isolated project, checks cold startup and the first RSS publication, verifies private feeds across a webhook restart and tests reads across a worker restart. The test mounts a simulated publisher on an internal network. Cleanup removes only that temporary project, including its volumes. GitHub Actions runs this alongside Quality.
-- The web health check queries the compiled catalog through `/collection-search.json?q=python`. It can pass before RSS is available. Monitor `/worker.json` separately. Expect HTTP 200, the expected `schemaVersion` and a positive `posts` count. HTTP 503 means the first publication is missing or a loop has not reported within 15 minutes. The worker clears each loop's previous heartbeat at startup. Status responses can lag by ten seconds. A stopped worker can still have recent heartbeats.
+- Run `bun run check:compose` with Docker Compose v2 or newer. It builds the Compose targets in an isolated project, checks cold startup and the first RSS publication, verifies private feeds across a webhook restart and tests reads across a worker restart. It also verifies a simulated Telegram delivery, the Discord invite and an empty Discord subscription store. The [test override](../scripts/smoke/compose.yaml) isolates publisher traffic and leaves the Discord token empty. Cleanup removes only that temporary project, including its volumes. GitHub Actions runs this alongside Quality.
+- The web health check queries the compiled catalog through `/collection-search.json?q=python`. It can pass before RSS is available. Monitor `/worker.json` separately. Expect HTTP 200, the expected `schemaVersion` and a positive `posts` count. HTTP 503 means the store is unavailable, the publication is empty or a loop has no heartbeat within the last 15 minutes. The worker clears each loop's previous heartbeat at startup. Status responses can lag by ten seconds. A stopped worker can still have recent heartbeats.
+- Preserve `outbound-data` for Most Read history. Stop each bot before copying its private volume. Losing `discord-data` removes subscriptions, and losing `telegram-data` discards queue progress and message references. Restart each publisher against a verified worker store.
 - Stop the writers for a consistent backup of auth, configuration, credentials and vaults. Preserve SQLite side files. Back up `keys-auth`, `keys-engine`, `keys-delivery` and `keys-rollback` in separate protected storage. Recover the matching generation before startup. A host-wide snapshot containing databases and keys grants access to Hosted secrets.
 - An interrupted migration with partial files requires inspection and a restore from a consistent snapshot. For a v2 rollback stop all senders, restore the archived legacy key to the old volume as `key` with mode 0600, verify the snapshot and use the matching old images. Reconcile any changes accepted after cutover before reopening traffic.
 - For offline key rotation, back up the matching database and key first. Run `bun security/rewrap.ts DOMAIN DATABASE OLD_FILE NEW_FILE` with domain `auth`, `config` or `credential` and separate 32-byte binary key files outside storage. Replace that domain's mounted key with the verified new file before restarting. This rewraps data keys. If the old keys and data leaked, rotate provider credentials as well.
 - The worker alone migrates `csbuddy.sqlite`. Unversioned volumes start at zero. Append SQL to the ordered migrations in `worker/runtime.ts` and keep released migrations unchanged. SQLite applies pending steps and `PRAGMA user_version` in one immediate transaction. Newer schemas are rejected. Test both empty and populated volumes with `bun run check:rss` and retain a regression case for each upgrade.
 - Before deploying a schema change, use SQLite's online backup API to save a consistent copy outside the volume. Verify `PRAGMA integrity_check` returns `ok` and `PRAGMA foreign_key_check` returns no rows. Keep a separate off-host copy for host failure. After deploy, check all service health states, RSS search and the latest publication. Coolify's push webhook and GitHub Actions can run concurrently.
-- On migration failure, inspect worker logs and the version before touching storage. A failed transaction rolls back. If a rollback requires an incompatible older schema, stop all three services, preserve the current database and WAL sidecars together, and restore a verified backup into an empty storage directory with the worker's ownership. Start the matching images and repeat the checks. Never replace a live SQLite file or delete the production volume.
+- On migration failure, inspect worker logs and the version before touching storage. A failed transaction rolls back. If a rollback requires an incompatible older schema, stop the stack with `docker compose stop`, preserve the current database and WAL sidecars together, and restore a verified backup into an empty storage directory with the worker's ownership. Start the matching images and repeat the checks. Never replace a live SQLite file or delete the production volume.
 
 Run `bun run check:experience` against the unranked RSS fixture to test card returns, mobile detail actions, local backup merge, search recovery and undo. Run `bun run check:indexed-pages` with the target `CSBUDDY_STORAGE` to compare every grouped root page with SQL. For the production search file set `NODE_ENV=production CSBUDDY_CATALOG_DIR=web/.search` on this command.
 
@@ -341,6 +357,8 @@ Schema version 3 adds `rss_discovery` for preview hints, unsuccessful searches a
 
 Each batch checks up to 100 due feeds and up to two discovery candidates per concurrency slot, capped at 32 candidates. Set `RSS_REFRESH_CONCURRENCY` from 1 to 48 (default 8). The worker selects one discovery page per hostname and processes same-host jobs sequentially. It waits five seconds with a backlog and 60 seconds otherwise. Each discovery has a 12-second budget and probes at most six feed URLs. A single-host homepage can lead to one linked publication archive. HTTPS requests validate public addresses on each redirect and limit feeds to 3 MiB. Publication frequency and age set the next interval between 10 minutes and one day. Conditional requests reuse ETag and Last-Modified. Failures retain up to 20 previously fetched entries within the 30-day window, back off from 15 minutes to one day and respect longer Retry-After values. The worker ignores undated articles and applies retention by publication date at startup and as entries expire, even if every publisher returns unchanged. Expired entries are removed from feeds, publication versions, search and the export. Saved article copies in the browser remain available. A search without a usable feed retries after six hours, then one day, three days and weekly thereafter. Temporary discovery errors retry starting at 15 minutes. A rate limit delays discovery for other pages on the same hostname. Automatic mappings become eligible for rediscovery after six consecutive refresh failures when their discovery date is due. Pinned feeds use the same retry policy and keep their configured endpoint.
 
+See the [reader guide](reader.md) for a walkthrough of filters, saved views and backup limits.
+
 The RSS toolbar uses the reader’s available width so opening the sidebar keeps related controls together. At 640 CSS pixels and above, the first row holds tabs and feed actions, and the second holds reading and display controls. Below that width, feed actions and display controls each get their own row. Below 480 pixels, enabling Connections gives the four feed actions a two-column layout. Topic and applied filter buttons scroll horizontally within the reader when space runs out.
 
 The worker commits the FTS5 index, positions, source filters, manifest and compressed export in one transaction. The last two versions share unchanged articles and FTS rows. The previous version remains available for in-flight requests. The app mounts the volume read-only. The initial grid and matching article JSON-LD are rendered on request. The reader uses `/rss/search.json` for subsequent pages and keeps saved articles, read state and named views in `cs-resources-rss`. Topic chips apply immediately and the filter panel applies its draft in one step. The Views panel opens recommended combinations and lets users save or delete local views. In **Filters**, selecting a Personal Blogs subject replaces the parent filter. Multiple subjects match any selected subject. Selecting the parent replaces its children and includes the entire group. **Views → Personal Blogs** opens one subject for the last 30 days. These filters follow the catalog classification of the publisher, independent of the article title. Infinite scroll is off by default and persisted in the same store when enabled. An intersection observer advances the existing cursor when the Load more button approaches the viewport. Without observer support, the button still loads the next batch. The web app serves the worker’s precompressed publication at `/rss/posts.json` with gzip and ETag support. Static catalog pages fetch the sidebar count and active publisher URLs together from `/rss/meta.json?resources=1` with a 60-second browser cache. Resource cards use those URLs to open the reader with one source selected. Single-source results show individual posts without changing the saved stacking preference.
@@ -355,7 +373,17 @@ bun run build:site
 bun run start
 ```
 
-Use a second terminal for `bun run check:site`, `bun run check:rss-ui` and `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `CSBUDDY_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default local directory is `.storage`. Run `bun worker/main.ts --init` to reconcile both queues without contacting publishers. Run `bun run benchmark:runtime` with a stationary dataset for 20 warm-ups and 300 timed requests per case, excluding HTTP transport.
+Run these checks in a second terminal. The server uses the temporary worker store. A fixture without active worker loops can serve articles while `/worker.json` returns 503.
+
+```sh
+export SITE_URL=http://127.0.0.1:3000
+bun run check:site
+bun run check:api
+bun run check:rss-ui
+bun run check:experience
+```
+
+For a short performance sample run `bun run benchmark --runs 5`. The test fixture uses 100 generated articles and requires an empty directory. Unset `CSBUDDY_STORAGE` before running the live worker. Run `bun run worker` for continuous updates or `bun run refresh:rss` for one RSS batch. The default local directory is `.storage`. Run `bun worker/main.ts --init` to reconcile both queues without contacting publishers. Run `bun run benchmark:runtime` with a stationary dataset for 20 warm-ups and 300 timed requests per case, excluding HTTP transport.
 
 [Hacker News](https://news.ycombinator.com/) uses its official front-page feed and [HNRSS](https://hnrss.github.io/) for New, Ask HN, Show HN and Jobs. Comments and Past remain in the resource catalog only. Posts can include a structured `discussion` with the Hacker News item ID and optional points and comment count, or a `tag` for a Google Research topic or journal issue contents. Journal submission notices are kept out of the paper list. The reader keeps those fields out of the summary.
 
@@ -365,7 +393,7 @@ When reviewing a change, compare exports by source URL and article URL after 24 
 
 ### Operations
 
-Use `docker compose logs worker` to check discovery, failures, unchanged responses and publication times. A heartbeat older than 15 minutes fails the worker health check. A healthy worker can have an old publication date when no posts changed. For a consistent volume backup, stop only the worker, snapshot the entire volume including SQLite side files, then restart the worker. Restore with all three services stopped. Keep the volume across deployments. Removing the volume loses feed history. The worker will start fetching again from the known addresses.
+Use `docker compose logs worker` to check discovery, failures, unchanged responses and publication times. A heartbeat older than 15 minutes fails the worker health check. A healthy worker can have an old publication date when no posts changed. For a snapshot of the worker store, stop the worker, copy the entire `storage` volume including SQLite side files, then restart the worker. This snapshot excludes article counters, bot subscriptions and Connections data. Before restoring, stop the stack and follow [deployment checks and recovery](#deployment-checks-and-recovery). Replacing the worker volume loses feed and announcement history.
 
 ### Updating RSS Connections integrations
 
@@ -393,7 +421,7 @@ The RSS reader also counts consecutive publisher groups when loading more. Curso
 
 ## Catalog analytics
 
-The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) regenerates [the report](catalog-analytics.md) after changes to `data/` on `main` and accepts manual runs from GitHub Actions. The report breaks grouped topics down by subtopic. The parent already includes each child URL, so these rows do not add topic memberships. The job summary shows headline counts and links to the full report. A changed report becomes a documentation commit on `main` using the workflow's repository token. Each run reads the latest branch and retries against a fresh checkout if a concurrent push arrives first. Run `bun run report:catalog` followed by `bun run format` to reproduce the document locally.
+The [Catalog analytics workflow](../.github/workflows/catalog-analytics.yml) regenerates [the report](catalog-analytics.md) after changes on `main` to `data/`, the generator, selected shared catalog modules or the workflow itself. It also accepts manual runs from GitHub Actions. The report breaks grouped topics down by subtopic. The parent already includes each child URL, so these rows do not add topic memberships. The job summary shows headline counts and links to the full report. A changed report becomes a documentation commit on `main` using the workflow's repository token. Each run reads the latest branch and retries against a fresh checkout if a concurrent push arrives first. Run `bun run report:catalog` followed by `bun run format` to reproduce the document locally.
 
 ## Sponsorship
 

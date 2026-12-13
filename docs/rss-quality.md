@@ -17,7 +17,13 @@ For copyright, byline or distribution requests, [contact the maintainer privatel
 
 Use **Source or publisher** to request an RSS-only exclusion or restoration. The catalog listing can stay available. To [correct a listing](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) or [remove it from the catalog](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml), use the separate catalog forms.
 
-If a post is visible in the public reader but missing from a personal feed or webhook, check [Connections](rss-connections.md) and its filters first. Use the [site bug form](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) for a reproducible interface or delivery problem. Keep personal feed URLs, tokens, signed links, webhook addresses and private screenshots out of public reports. Send harmful destinations or security issues through [private reporting](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
+If a post is visible in the [reader](reader.md) but missing elsewhere, check the destination before changing the source.
+
+- For personal feeds and webhooks, review [Connections filters and delivery history](rss-connections.md#diagnose-a-missing-delivery).
+- For a Discord channel, check [the subscription status](discord.md#troubleshooting-and-removal). On Telegram, look for a [grouped post](telegram.md#queued-articles-by-publisher) that may have been updated in place.
+- If the article appears without a summary, check [publisher restrictions](../data/rss/README.md#publisher-rights). An excerpt can appear on the website and be omitted from exports and deliveries.
+
+Use the [site bug form](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) for a reproducible interface or delivery problem. Keep personal feed URLs, tokens, signed links, webhook addresses and private screenshots out of public reports. Send harmful destinations or security issues through [private reporting](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
 
 ## Give an example
 

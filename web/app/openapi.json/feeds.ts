@@ -16,6 +16,20 @@ import {
 } from './operations'
 
 const query = parameter('q', { ...text, maxLength: maxQuery }, 'Search keywords.')
+const readerFilters = [
+  query,
+  parameter('source', { ...array(url), maxItems: maxSources }, 'Repeat for each publisher URL.'),
+  parameter('topic', { ...array(text), maxItems: maxTopics }, 'Repeat for each topic.'),
+  parameter('since', { type: 'string', format: 'date-time' }, 'UTC with milliseconds.'),
+  parameter(
+    'window',
+    choice('24h', '7d'),
+    'Rank by detail views plus outbound opens in hourly buckets. Most Read defaults to 24h. Search uses chronological order when omitted.'
+  ),
+  parameter('after', { ...integer, minimum: 0 }, 'Position from the previous response.'),
+  parameter('version', text, 'Publication version. Rankings can change as opens arrive.'),
+  parameter('stack', choice('0', '1'), 'Group consecutive articles from one publisher.')
+]
 const collection = parameter(
   'collection',
   { ...text, default: '/' },
@@ -307,7 +321,11 @@ export const dataPaths = {
       summary: 'Open a stored publisher link and record an anonymous open',
       parameters: [
         parameter('id', text, 'Article ID from the RSS feed.', undefined, true, 'path'),
-        parameter('via', choice('telegram', 'detail'), 'Link placement.')
+        parameter(
+          'via',
+          { ...choice('telegram', 'discord', 'detail'), default: 'detail' },
+          'Link placement. Missing or unrecognized values count as detail links.'
+        )
       ],
       responses: {
         302: empty('Redirect to the article.'),
@@ -344,13 +362,7 @@ export const dataPaths = {
       'getMostRead',
       'Rank articles by detail views and outbound opens',
       ref('PostPage'),
-      [
-        parameter('window', choice('24h', '7d'), 'Time window in hourly buckets. Defaults to 24h.'),
-        query,
-        parameter('topic', array(text), 'Repeat for each topic.'),
-        parameter('source', array(url), 'Repeat for each publisher.'),
-        parameter('after', { ...integer, minimum: 0 }, 'Offset from the previous response.')
-      ],
+      readerFilters,
       { errors: { ...bad, ...stale } }
     )
   },
@@ -374,28 +386,13 @@ export const dataPaths = {
         ]
       },
       [
-        query,
-        parameter(
-          'source',
-          { ...array(url), maxItems: maxSources },
-          'Repeat for each publisher URL.'
-        ),
-        parameter('topic', { ...array(text), maxItems: maxTopics }, 'Repeat for each topic.'),
-        parameter('since', { type: 'string', format: 'date-time' }, 'UTC with milliseconds.'),
-        parameter(
-          'window',
-          choice('24h', '7d'),
-          'Rank by detail views plus outbound opens within this period.'
-        ),
-        parameter('sort', choice('new', 'old'), 'Newest or oldest first.'),
-        parameter('after', { ...integer, minimum: 0 }, 'Position from the previous response.'),
-        parameter('version', text, 'Pin a publication version.'),
+        ...readerFilters,
+        parameter('sort', choice('new', 'old'), 'Chronological order when window is omitted.'),
         parameter(
           'mode',
           choice('page', 'keys', 'sources', 'facets', 'initial'),
           'Page of articles, ID/URL keys, URL/name publisher pairs, or initial publication manifest.'
         ),
-        parameter('stack', choice('0', '1'), 'Group consecutive articles from one publisher.'),
         ids
       ],
       { errors: { ...bad, ...stale } }

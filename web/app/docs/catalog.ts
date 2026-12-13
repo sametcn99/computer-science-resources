@@ -2,8 +2,12 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 export const description =
-  'Connect your RSS reader, search with AI agents and explore how CSBuddy builds and maintains its catalog.'
+  'Find learning resources, follow publishers and set up deliveries. Explore the API or learn how to maintain CSBuddy.'
 const summaries = new Map([
+  [
+    'reader',
+    'Find a blog, save a filtered view and move bookmarks and saved posts to another browser.'
+  ],
   [
     'discord',
     'Add CSBuddy to Discord and choose articles, resources and Most Read reports for each channel.'
@@ -13,8 +17,28 @@ const summaries = new Map([
     'Build a personal feed or send new articles to your apps with scheduled webhooks.'
   ],
   [
+    'telegram',
+    'Follow the official channel or operate a publisher with grouped posts and scheduled reports.'
+  ],
+  [
+    'private-connections',
+    'Run deliveries on your computer, back up the vault and transfer it to another device.'
+  ],
+  [
     'agent-access',
     'Give an AI agent access to the archive, try example prompts and connect search tools.'
+  ],
+  [
+    'editorial-workflow',
+    'Review submissions, classify blogs and verify catalog changes through publication.'
+  ],
+  [
+    'rss-quality',
+    'Report missing or unwanted posts and test changes to feed selection and article metadata.'
+  ],
+  [
+    'publisher-requests',
+    'Handle attribution, excerpt and removal requests and verify the results across channels.'
   ],
   [
     'catalog-analytics',

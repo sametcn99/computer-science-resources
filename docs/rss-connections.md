@@ -1,10 +1,10 @@
 # RSS Connections
 
-Choose **Hosted** to run personal feeds and webhook deliveries continuously on CSBuddy. The delivery service can decrypt your bot tokens. Choose **Private** to keep credentials on your own device and optionally sync encrypted settings. Follow the [Private setup guide](https://github.com/sametcn99/computer-science-resources/blob/main/docs/private-connections.md). The rest of this guide covers Hosted.
+Choose **Hosted** to run personal feeds and webhook deliveries continuously on CSBuddy. The delivery service can decrypt your bot tokens. Choose **Private** to keep credentials on your own device and optionally sync encrypted settings. Follow the [Private setup guide](private-connections.md). The rest of this guide covers Hosted.
 
 [Personal feeds](#personal-feeds) · [Recipes](#automation-recipes) · [Webhook setup](#create-a-connection) · [Filters](#choose-articles) · [Schedules](#schedule-deliveries) · [Templates](#customize-the-payload) · [Manage connections](#manage-existing-connections) · [History](#check-delivery-history) · [Lifecycle](#connection-lifecycle) · [Recovery](#recover-access) · [Unsubscribe](#stop-deliveries) · [How it works](#how-connections-works) · [Delivery queue](#inside-the-delivery-queue) · [Operations](#operating-the-service) · [API](#management-api) · [Local setup](#run-locally)
 
-Open **RSS → Connections**. Choose **New connection → Continue with Hosted** or **Continue with Private**. Choose **Import** for Hosted recovery files, pairing links and webhook recovery.
+To keep a list in the browser, [save an RSS view](reader.md#follow-a-subject). For delivery to another reader or app, open **RSS → Connections**. Choose **New connection → Continue with Hosted** or **Continue with Private**. Choose **Import** for Hosted recovery files, pairing links and webhook recovery.
 
 When you have unsaved edits, clicking outside the Connections drawer, pressing Escape, closing it with × or choosing **Cancel** in the first step asks for confirmation. Dismiss the prompt to keep editing. Moving between steps keeps your changes.
 
@@ -290,15 +290,15 @@ If you set an HMAC signing secret, CSBuddy adds `X-CSBuddy-Signature`. Compute H
 
 ## Manage existing connections
 
-Return to [RSS](/rss) in the same browser profile on the same CSBuddy site and open **Connections**. The drawer loads the connections whose management keys this browser remembers. For example, to change a Telegram digest from daily to weekly, find its card, choose **Edit → Delivery**, select the weekly schedule and day, then continue to **Payload → Save changes**. Changing only the schedule keeps the existing destination verified.
+Return to [RSS](/rss) in the same browser profile on the same CSBuddy site and open **Connections**. The drawer checks the current session and any legacy keys stored in this browser. For example, to change a Telegram digest from daily to weekly, find its card, choose **Edit → Delivery**, select the weekly schedule and day, then continue to **Payload → Save changes**. Changing only the schedule keeps the existing destination verified.
 
 | Action | When to use it |
 | --- | --- |
 | Edit | Reopen the creation wizard with the current settings. Changing the destination can require verification again. |
 | More actions → Duplicate | Start a separate draft with copied settings. Supply the destination and credentials again. Saving creates an independent connection with its own key. |
 | More actions → Share recipe | Review and copy reusable settings without granting management access. |
-| More actions → Export connection | Download the private management key for this connection in the backup format. |
-| More actions → Forget on this device | Remove this browser’s key after confirmation. Save a backup first. Delivery continues and other devices keep access. |
+| More actions → Export connection | Download the private management key if it is available in this tab or legacy storage. A paired session alone cannot export it. |
+| More actions → Forget on this device | Remove this session’s access and the local key after confirmation. Save a backup first. Delivery continues and other devices keep access. |
 | Pause / Resume | Temporarily suspend delivery or resume a paused connection. See [deadlines](#connection-lifecycle) before a long pause. |
 | Test webhook | Send a test using the saved settings of an active webhook. |
 | History / Retry | Inspect recent attempts and resend a retained failed request on an active connection. [Delivery history](#check-delivery-history) explains which payload is sent. |
@@ -401,7 +401,7 @@ Keep the link out of public channels. A personal feed URL grants reading access 
 
 ### Restore a browser backup
 
-Choose **Download private recovery backup** to save the keys available in this tab as plaintext JSON. A session alone cannot export a key. Use a previously saved backup or rotate the key while authorized. A backup cannot recreate deleted connections.
+Choose **Download private recovery backup** to save the keys available in this tab as plaintext JSON. A session alone cannot export a key. If any connection lacks a key, the combined download stops. Use **More actions → Export connection** for each connection whose key is still available. Use a previously saved backup or rotate the key while authorized. A backup cannot recreate deleted connections.
 
 ```json
 {
@@ -482,7 +482,7 @@ The distinction between **publication** and **discovery** matters. A publisher m
 
 1. The [management API](#management-api) accepts the editor configuration. For a new webhook, the service validates the destination and sends a challenge. A successful HTTP response means the destination accepted the challenge. The connection remains pending until the user supplies the code. A verified draft can satisfy this step on save.
 2. Activation records the latest event sequence as the connection’s starting point. With **Only new articles**, events at or before that point are skipped. With backfill enabled, the service also takes up to 5 or 10 matches from the current publication and places them in the waiting list. These articles follow the configured delivery schedule.
-3. The [RSS publisher](../worker/rss/store.ts) commits the publication and new URL entries in `rss_events` together. Each event contains a sequence number, URL, article snapshot and discovery timestamp. During publication the worker prunes events older than 30 days only when their URLs are also absent from the article store.
+3. The [RSS publisher](../worker/rss/store.ts) commits the publication and new URL entries in `rss_events` together. Each event contains a sequence number, URL, article snapshot and discovery timestamp. During publication the worker drops events with missing publication dates and those at or beyond the 30-day cutoff. An event may outlive its place in the 20-post feed window.
 4. The [matcher](../webhooks/store.ts) first looks up connections by selected source. When no sources are selected it uses topics, or a catch-all entry if both are empty. It then evaluates the [full filter](#choose-articles), including exclusions and age. Selecting a source does not bypass a topic constraint.
 5. A match creates an `items` row keyed by connection ID and article URL. The same article can go to several destinations. Two rules on one connection cannot enqueue the same URL twice while that row exists.
 
@@ -634,10 +634,17 @@ After installing the project dependencies, run these commands from the repositor
 
 ```sh
 bun run build:catalog
-bun run dev:connections
+CONNECTIONS_FIXTURE=1 bun run dev:connections
 ```
 
-Open [the local RSS reader](http://127.0.0.1:3010/rss), choose **Connections → New connection → Continue with Hosted → Use local receiver** and finish the setup. Refresh [the local inbox](http://127.0.0.1:4319/inbox) after creation to see the verification code and again after **Test webhook** to see the delivered body. The inbox holds the last ten messages in memory. Only demo mode accepts this specific loopback destination.
+The fixture creates a temporary publication with 100 posts and skips live feed polling. Omit `CONNECTIONS_FIXTURE=1` to start the live RSS loop against your configured worker store. The demo provisions its own temporary Connections stores unless you supply `WEBHOOK_STORAGE`. Use a separate empty directory for repeat visits. The local inbox always resets on restart.
+
+1. Open [the local RSS reader](http://127.0.0.1:3010/rss) and choose **Connections → New connection → Continue with Hosted → Use local receiver**. Leave the sample destination in place.
+2. In **Payload**, open **Test before saving** and select **Send test**. Read the six-digit `challenge` in the [local inbox](http://127.0.0.1:4319/inbox).
+3. Enter the code in **Draft verification code** and select **Verify & send test**. Check for **Test delivered**, then choose **Create connection**.
+4. Once the connection is active, choose **Test webhook**. Refresh the inbox and check the delivered body. A successful local delivery returns HTTP 204.
+
+Only demo mode accepts this loopback destination. The receiver keeps the last ten messages in memory. The fixture controls the RSS input. A real webhook URL can still trigger an external action.
 
 ### Docker Compose
 

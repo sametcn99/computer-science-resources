@@ -403,7 +403,7 @@ jq -c --arg url "$publisher" 'select(.source.url == $url) | {title, url, publish
 | Article appears under another name | Compare publisher attribution, shared mappings and an aggregator copy. Search by article URL across the export before adding a second pin. |
 | New post missing from one feed | Compare the publisher page with its XML or index. Check timestamps, future dates, feed order, eligibility and recent successful downloads. A page update may precede the feed update. |
 | Many sources stopped together | Check [worker status](https://csbuddy.dev/worker.json), RSS and metadata heartbeats, queue failures and publication time. A healthy loop can publish identical content on consecutive runs. Investigate the service before changing individual rules. |
-| Only a personal feed, webhook or Telegram message is missing | Verify public presence first. Compare exact source and topic filters, schedules, exclusions and delivery history. Follow [Connections diagnostics](rss-connections.md#diagnose-a-missing-delivery) or the [Telegram guide](telegram.md). |
+| Only a personal feed, webhook or channel message is missing | Verify public presence first. Compare exact source and topic filters, schedules, exclusions and delivery history. Follow [Connections diagnostics](rss-connections.md#diagnose-a-missing-delivery), [Discord troubleshooting](discord.md#troubleshooting-and-removal) or [Telegram recovery](telegram.md#delivery-and-recovery). |
 | A saved view or recipe behaves differently | Compare **All** with the preset and the individual user’s saved settings. Check for stale source URLs or renamed topics. Test the preset on a fresh profile. |
 
 The worker schedules successful refreshes between ten minutes and one day. Discovery misses and transport failures have different retry schedules. Respect rate limits and `Retry-After`. See [RSS operations](maintenance.md#rss-reader) before assuming that a missing article needs an editorial intervention.
@@ -439,6 +439,7 @@ The [XML parser](../worker/rss/feeds.ts) can use category metadata before select
 | [publishers.json](../data/rss/publishers.json) | Credit a site-wide publication while retaining a course or exercise as the source for selected paths | Displayed name, URL and topic on both a reassigned article and a preserved one |
 | [filters.json](../data/rss/filters.json) | Exclude irrelevant content or constrain sections, languages and source-specific matches | Which hostname and path the rule sees, examples removed, examples retained and any empty results |
 | [normalization.json](../data/rss/normalization.json) | Group revisions, identify the same article across hostnames, clean summaries or expose tags and discussion links | Stable article identity, distinct articles, original date and usable outbound link |
+| [rights.json](../data/rss/rights.json) | Apply a publisher’s excerpt limit, distribution restriction or exclusion through the [publisher request workflow](publisher-requests.md) | Compare displayed and exported text, check affected delivery channels and preserve unrelated publishers on shared hosts |
 | [views.json](../data/rss/views.json) | Correct a built-in reader view, topic, date window or source selection | Unique ID, current references and expected posts with other filters cleared |
 | [recipes.json](../data/rss/recipes.json) | Correct a Connections preset, provider, schedule, topic or limit | Existing view ID, valid template fields and preview output without sending a message |
 
@@ -537,7 +538,7 @@ git diff --check
 | Preview or icon | `bun run check:previews`. Check that a missing preview leaves the editorial summary readable. |
 | RSS selection or cleanup | Add focused cases to [quality checks](../worker/tests/check-rss-quality.ts). Use [configuration tests](../worker/tests/check-rss-config.ts) for reload behavior and [store tests](../worker/tests/check-rss-store.ts) for persistence. |
 | RSS file format | Update the [rule definitions](../data/rss-config.ts) or [reader definitions](../data/rss-schemas.ts). Run `bun run schemas:rss` before validation and include the [generated schemas](../data/schemas/rss/). Ordinary data changes use the existing schemas. |
-| Connections or Telegram impact | Run `bun run check:connections` or `bun run check:telegram` with the project fixtures. Confirm behavior on a newly matched event. |
+| Connections or channel impact | Run the affected suites from `bun run check:connections`, `bun run check:discord` and `bun run check:telegram` with the project fixtures. Confirm behavior on a newly matched event. |
 | Public pages, redirects or reader interface | Use the local server below for site, SEO and reader checks. Browser tests need Chromium. |
 | Documentation | Run `bun .agents/skills/sync-codebase-docs/scripts/check-guides.ts`. Follow the affected links on the built site. |
 
@@ -608,8 +609,8 @@ A maintainer makes the reviewed files available to the appropriate service. A su
 
 | Changed input | How it reaches readers |
 | --- | --- |
-| Catalog entries, topic structure, moves or catalog settings | Rebuild the affected web and worker artifacts together. Restart the worker with the updated inventory and persistent storage. Rebuild the Telegram inventory when its catalog input changes. |
-| Worker RSS settings | The running worker checks `sources.json`, `publishers.json`, `filters.json` and `normalization.json` before each polling batch. A packaged image contains a snapshot. Redeploy the updated image or use the documented read-only [directory mount](../data/rss/README.md#validate-and-apply). |
+| Catalog entries, topic structure, moves or catalog settings | Rebuild the affected web and worker artifacts together. Restart the worker with the updated inventory and persistent storage. Rebuild the [Discord](../discord/README.md) and [Telegram](../telegram/README.md) images when their catalog inputs change. |
+| Worker RSS settings | The running worker checks `sources.json`, `publishers.json`, `filters.json`, `normalization.json` and `rights.json` before each polling batch. A packaged image contains a snapshot. Redeploy the updated image or use the documented read-only [directory mount](../data/rss/README.md#validate-and-apply). |
 | Reader views and Connections recipes | Rebuild the web application. Compare built-in defaults with existing browser views and stored connection settings. Check any user-specific migration separately. |
 | Schemas, generic parsing code or database changes | Deploy compatible code and data. Review [deployment and recovery](maintenance.md#deployment-checks-and-recovery) and back up storage before a schema upgrade. |
 
@@ -648,6 +649,6 @@ flowchart TD
 | A pin breaks a shared feed | Restore the last verified mapping or resume eligible discovery. Check sibling listings, topic restrictions and endpoint blocks. A new mapping may need a successful download before articles return. |
 | A URL move or removal breaks bookmarks, study guides or navigation | Restore a consistent set of listings, redirects and dependent files. Preserve the first addition date. Rebuild and check both the old route and current destination. |
 | A restored rule appears to have no effect | Confirm the active deployment, refresh and retention window. Lost upstream entries may have rotated out. Avoid resetting storage or fabricating publication dates. |
-| An incorrect post has already reached a subscriber | Correct the public selection and assess downstream impact separately. A saved browser copy, an event already processed by [Connections](rss-connections.md#inside-the-delivery-queue) or a sent [Telegram message](telegram.md) can outlive the current reader entry. Avoid promising recall or automatic redelivery. |
+| An incorrect post has already reached a subscriber | Correct the public selection and assess downstream impact separately. A saved browser copy, an event already processed by [Connections](rss-connections.md#inside-the-delivery-queue) or a message sent to [Discord](discord.md) or [Telegram](telegram.md) can outlive the current reader entry. Avoid promising recall or automatic redelivery. |
 
 Keep the last known working configuration and persistent worker history available. If the database schema changed, check worker compatibility before rolling back an image. Close the loop with a public summary that omits sensitive details and clearly identifies any remaining work.

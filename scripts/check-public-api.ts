@@ -112,7 +112,32 @@ await read('/api/v1/popular', '/api/v1/popular?collection=' + encodeURIComponent
 await read('/suggestions.json', '/suggestions.json?q=sql')
 await read('/preview.json', '/preview.json?slug=' + encodeURIComponent(resource.slug))
 await read('/api/v1/sponsors')
-await read('/rss/most-read.json')
+const placement = spec.paths['/go/{id}'].get.parameters.find(
+  (p: { name: string }) => p.name === 'via'
+)
+expect(placement.schema.enum).toEqual(['telegram', 'discord', 'detail'])
+expect(placement.schema.default).toBe('detail')
+const mostRead = '/rss/most-read.json'
+const rankedParams = spec.paths[mostRead].get.parameters
+for (const name of ['source', 'topic', 'since', 'version', 'stack', 'after', 'window', 'q'])
+  expect(rankedParams).toContainEqual(expect.objectContaining({ name }))
+const ranked = await read(mostRead)
+const rankedQuery = new URLSearchParams({
+  version: ranked.version,
+  since: '2020-01-01T00:00:00.000Z',
+  stack: '1',
+  window: '7d'
+})
+await read(mostRead, mostRead + '?' + rankedQuery)
+for (const [query, status] of [
+  ['window=1h', 400],
+  ['since=invalid', 400],
+  ['version=expired-test', 409]
+] as const) {
+  const response = await fetch(new URL(mostRead + '?' + query, base))
+  expect(response.status, query).toBe(status)
+  expect(await response.text()).toBe('')
+}
 await read('/api/v1/rss/presets')
 const publication = await read('/rss/meta.json')
 const topics = await read('/api/v1/rss/topics')
