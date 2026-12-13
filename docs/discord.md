@@ -8,7 +8,7 @@ Choose **Add to Discord** on [Home](https://csbuddy.dev/#discord-bot) or above t
 
 Open a text or announcement channel where you have Manage Channels. Run `/csbuddy subscribe` and choose the updates you want. Preview matching stories, then press **Subscribe**. Repeat in each destination. Only new events enter the queue. A scheduled ranking can include earlier stories from its reporting window.
 
-Use **New RSS articles** for immediate updates. CSBuddy combines pending articles from the same publisher and can update its last card as more arrive. New resources appear individually or in a count of matching additions. Delivery is silent by default. Every tenth new post can include an **Add CSBuddy to your server** link. Turn this off in channel settings.
+Use **New RSS articles** for immediate updates. CSBuddy combines pending articles from the same publisher and can update its last card as more arrive. New resources appear individually or in a count of matching additions. Delivery is silent by default. By default, CSBuddy adds an **Add CSBuddy to your server** button to every tenth new message in each subscribed channel. Updating an existing message does not advance the count. Only the bot operator can change this interval.
 
 ## Categories and topics
 
@@ -59,4 +59,4 @@ From the repository root run `bun run discord:check`, then `bun run discord:regi
 
 Use `bun run discord:preview`, `bun run discord:welcome-preview`, `bun run discord:report-preview` or `bun run discord:emoji-preview` for local HTML samples. Only `bun run discord:test-message` with an explicit `DISCORD_TEST_CHANNEL` sends a test card. Run `bun run check:discord` for offline tests.
 
-Set `DISCORD_REPORTS`, `DISCORD_SILENT`, `DISCORD_WELCOME` or `DISCORD_ANIMATED_EMOJIS` to `false` to disable each default. Set `DISCORD_INVITE_INTERVAL` to zero to disable invite buttons. Changing the application ID requires rebuilding the web image.
+Set `DISCORD_REPORTS`, `DISCORD_SILENT`, `DISCORD_WELCOME` or `DISCORD_ANIMATED_EMOJIS` to `false` to disable each default. Set `DISCORD_INVITE_INTERVAL` to the number of new messages between invite buttons across all subscriptions (default `10`). Set it to `0` to disable automatic buttons. The `/csbuddy invite` command remains available. Changing the application ID requires rebuilding the web image.

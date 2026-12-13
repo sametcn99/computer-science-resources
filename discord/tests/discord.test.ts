@@ -77,7 +77,7 @@ test('application link, guild command and setup screens', async () => {
     if (page === 'sources' || page === 'excludedSources') change(d, c, 'form-' + page, [''])
     const body = panel(d, c)
     expect(body.components.length).toBeLessThanOrEqual(5)
-    for (const r of body.components) r.toJSON()
+    expect(JSON.stringify(body)).not.toMatch(/invite button|:toggle/i)
   }
   d.parent = ''
   change(d, c, 'paths', ['articles-research'])
@@ -155,6 +155,31 @@ test('first poll, cross-server isolation, subscription starts, pause, edits and 
   store.leave('b')
   expect(store.pending('2')).toBe(0)
   expect(store.get('1')).toBeTruthy()
+})
+test('only the operator controls invite buttons, including for legacy opt-outs', () => {
+  const { store, db, add } = fixture()
+  const install = discordInvite('123456789123456789')!
+  store.db.run('UPDATE subscription_filters SET filters=?', [
+    JSON.stringify({ ...defaults(), include: 'SQL', invite: false })
+  ])
+  store.db.run('UPDATE subscriptions SET count=9')
+  add(post(2))
+  store.ingest(db)
+  const s = store.get('1')!
+  expect(s.filters).not.toHaveProperty('invite')
+  expect(s.filters.include).toBe('SQL')
+  const batch = store.next(s, db)!
+  const tenth = render(s, batch, install, 10)
+  expect(tenth.body.components.at(-1)?.components[0]).toMatchObject({ url: install })
+  expect(render(s, batch, install, 3).show).toBeFalse()
+  expect(render(s, batch, install, 0).show).toBeFalse()
+  store.ack(s, batch, '42', tenth.show)
+  add(post(3))
+  store.ingest(db)
+  const current = store.get('1')!
+  const edit = store.next(current, db)!
+  expect(edit.edit?.invite).toBeTrue()
+  expect(render(current, edit, install, 0).show).toBeFalse()
 })
 test('same-publisher groups survive restart, edits preserve tenth button and split at limits', async () => {
   const tmp = mkdtempSync(tmpdir() + '/discord-test-')

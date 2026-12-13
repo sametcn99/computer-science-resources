@@ -12,7 +12,7 @@ import { fields, types, defaults, type Catalog, type Filters } from './filters'
 import { card, clip, colors, icon } from './messages'
 import { normalize } from '../shared/search'
 import type { Subscription } from './store'
-import { reports, inviteEvery } from './config'
+import { reports } from './config'
 
 export class Draft {
   key = crypto.randomUUID()
@@ -55,8 +55,7 @@ export function summary(f: Filters, c: Catalog) {
     '**Excluded publishers** · ' + (list(f.excludedSources, c.publishers) || 'None'),
     '**Include (' + (f.all ? 'all' : 'any') + ')** · ' + (f.include || 'Any'),
     '**Exclude** · ' + (f.exclude || 'None'),
-    '**Search in** · ' + f.fields.join(', '),
-    '**Invite button** · ' + (inviteEvery && f.invite ? 'Every ' + inviteEvery + ' posts' : 'Off')
+    '**Search in** · ' + f.fields.join(', ')
   ].join('\n')
 }
 export function choosePaths(c: Catalog, paths: string[], parent: string, selected: string[]) {
@@ -149,7 +148,6 @@ export function panel(d: Draft, c: Catalog, notice = '', examples: APIEmbed[] = 
       )
       buttons(
         ['any', f.all ? 'Switch to Match any' : 'Switch to Match all'],
-        ['toggle', f.invite ? 'Hide invite button' : 'Show invite button'],
         ['reset', 'Reset filters']
       )
       buttons(
@@ -251,8 +249,7 @@ export function change(d: Draft, c: Catalog, action: string, values: string[]) {
     f.paths = []
   }
   if (action === 'any') f.all = !f.all
-  if (action === 'toggle') f.invite = !f.invite
-  if (action === 'reset') d.filters = { ...defaults(), types: f.types, invite: f.invite }
+  if (action === 'reset') d.filters = { ...defaults(), types: f.types }
   if (action === 'form-keywords') {
     f.include = values[0]
     f.exclude = values[1]

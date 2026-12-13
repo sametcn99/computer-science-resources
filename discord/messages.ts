@@ -207,9 +207,7 @@ export function render(s: Subscription, b: Batch, install?: string, interval = i
     }
   }
   const show =
-    !!install &&
-    s.filters.invite &&
-    (batch.edit ? batch.edit.invite : interval > 0 && (s.count + 1) % interval === 0)
+    !!install && interval > 0 && (batch.edit ? batch.edit.invite : (s.count + 1) % interval === 0)
   buttons = buttons.filter((b) => b.url.length <= 512)
   const components = buttons.length ? [row(...buttons)] : []
   if (show && install) components.push(row(link('Add CSBuddy to your server', install)))

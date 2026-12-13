@@ -21,8 +21,7 @@ export const schema = z.object({
   include: z.string().max(512),
   exclude: z.string().max(512),
   all: z.boolean(),
-  fields: z.array(z.enum(fields)).min(1),
-  invite: z.boolean()
+  fields: z.array(z.enum(fields)).min(1)
 })
 export type Filters = z.infer<typeof schema>
 export function defaults(): Filters {
@@ -34,8 +33,7 @@ export function defaults(): Filters {
     include: '',
     exclude: '',
     all: false,
-    fields: [...fields],
-    invite: true
+    fields: [...fields]
   }
 }
 type Inventory = ReturnType<typeof inventory>
