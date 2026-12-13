@@ -365,46 +365,50 @@ export default function Reader({
             )}
           </span>
         </div>
-        <p className="collection-intro text-(--soft) max-w-[82ch] mt-[8px]">
-          <span className="block min-h-6">
+        <p className="collection-intro flex flex-wrap items-center gap-x-3 text-(--soft) max-w-[82ch] mt-[8px]">
+          <span className="w-full min-h-6">
             Browse the last 30 days of articles and research. Filter by topic or source and open the
             original at the publisher.
           </span>
-          Articles &amp; Research
-          {status === 'ready' ? (
-            <> · {active} sources</>
-          ) : status === 'loading' ? (
-            <span className="js-skeleton [@media(scripting:_none)]:hidden">
-              {' '}
-              · <Skeleton className="rss-source-skeleton inline-block align-[-1px]" width={72} />
-            </span>
-          ) : null}
-          {updated ? (
-            <>
-              {' '}
-              · Updated{' '}
-              <time className="inline-block min-w-[10ch]" dateTime={updated} title={updated}>
-                {age(updated, now)}
-              </time>
-            </>
-          ) : (
-            ' · Waiting for the first feed update'
-          )}
-          <a href="/publishers" className="ml-3 text-(--accent) hover:underline">
-            For publishers
-          </a>
-          {telegram && (
-            <a
-              href={'https://t.me/' + telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Follow CSBuddy on Telegram"
-              className="ml-3 inline-flex items-center gap-1 align-middle text-(--accent) hover:underline"
-            >
-              <Send size={15} aria-hidden="true" /> Telegram{' '}
-              <ArrowUpRight size={14} aria-hidden="true" />
+          <span>
+            Articles &amp; Research
+            {status === 'ready' ? (
+              <> · {active} sources</>
+            ) : status === 'loading' ? (
+              <span className="js-skeleton [@media(scripting:_none)]:hidden">
+                {' '}
+                · <Skeleton className="rss-source-skeleton inline-block align-[-1px]" width={72} />
+              </span>
+            ) : null}
+            {updated ? (
+              <>
+                {' '}
+                · Updated{' '}
+                <time className="inline-block min-w-[10ch]" dateTime={updated} title={updated}>
+                  {age(updated, now)}
+                </time>
+              </>
+            ) : (
+              ' · Waiting for the first feed update'
+            )}
+          </span>
+          <span className="flex items-center gap-3">
+            <a href="/publishers" className="text-(--accent) hover:underline">
+              For publishers
             </a>
-          )}
+            {telegram && (
+              <a
+                href={'https://t.me/' + telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow CSBuddy on Telegram"
+                className="gap-1 text-(--accent) hover:underline"
+              >
+                <Send size={15} aria-hidden="true" /> Telegram{' '}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
+          </span>
         </p>
         <div className="toolbar @container grid grid-cols-1 gap-2.5 mt-[18px] mb-4">
           <div

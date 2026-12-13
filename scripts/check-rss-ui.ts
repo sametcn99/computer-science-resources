@@ -65,6 +65,20 @@ try {
     320, 390, 511, 512, 671, 672, 768, 820, 950, 951, 1024, 1100, 1180, 1280, 1366, 1440, 1680, 1920
   ]) {
     await page.setViewportSize({ width, height: 850 })
+    const intro = page.locator('.rss .collection-intro')
+    const aligned = await intro.evaluate((el) => {
+      const center = (item: Element) => {
+        const box = item.getBoundingClientRect()
+        return box.top + box.height / 2
+      }
+      const row = center(el.querySelector('a[href="/publishers"]')!)
+      return (
+        el.scrollWidth <= el.clientWidth &&
+        Array.from(el.querySelectorAll('a')).every((link) => Math.abs(center(link) - row) < 2) &&
+        (el.clientWidth < 640 || Math.abs(center(el.querySelector('time')!) - row) < 2)
+      )
+    })
+    expect(aligned, 'RSS header links at ' + width + 'px').toBe(true)
     const toolbar = page.locator('.rss .toolbar')
     const bounds = await toolbar.evaluate((bar) => {
       const rect = (selector: string) => bar.querySelector(selector)!.getBoundingClientRect()
