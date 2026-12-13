@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { ArrowDownUp, Bookmark, SlidersHorizontal, X } from 'lucide-react'
-import { useMemo, useState, type ReactNode } from 'react'
+import { ArrowDownUp, Bookmark, Check, Plus, SlidersHorizontal, X } from 'lucide-react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   dateLabel,
   dateRanges,
@@ -86,6 +86,13 @@ function displayHost(url: string) {
   return URL.canParse(url) ? new URL(url).hostname : url
 }
 
+const sourceLetters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#']
+
+function sourceInitial(name: string) {
+  const initial = name.trim().normalize('NFKD').charAt(0).toUpperCase()
+  return /^[A-Z]$/.test(initial) ? initial : '#'
+}
+
 function SourcePicker({
   sources,
   selected,
@@ -96,20 +103,48 @@ function SourcePicker({
   onChange: (url: string) => void
 }) {
   const [search, setSearch] = useState('')
-  const { selection, matching } = useMemo(() => {
+  const headings = useRef(new Map<string, HTMLHeadingElement>())
+  const { selection, groups } = useMemo(() => {
     const names = new Map(sources)
     const term = search.trim().toLowerCase()
     return {
       selection: selected.map((url) => [url, names.get(url) ?? displayHost(url)] as const),
-      matching: sources.filter(
-        ([url, name]) =>
-          !selected.includes(url) &&
-          (!term ||
-            name.toLowerCase().includes(term) ||
-            displayHost(url).toLowerCase().includes(term))
+      groups: Object.groupBy(
+        sources.filter(
+          ([url, name]) =>
+            !selected.includes(url) &&
+            (!term ||
+              name.toLowerCase().includes(term) ||
+              displayHost(url).toLowerCase().includes(term))
+        ),
+        ([, name]) => sourceInitial(name)
       )
     }
   }, [selected, search, sources])
+
+  function sourceOption([url, name]: readonly [string, string]) {
+    const checked = selected.includes(url)
+    return (
+      <label
+        className="rss-source-option [&:hover]:border-(--slate-8) [&:hover]:[background:var(--slate-4)] flex items-center gap-[10px]
+              p-[7px_6px] [border:1px_solid_transparent] rounded-[7px] cursor-pointer [&_input]:shrink-0
+              [&_input]:accent-(--mint-9) [&_input]:size-[16px] [&_span]:grid [&_span]:[justify-content:start]
+              [&_span]:text-start [&_span]:wrap-anywhere [&_small]:text-(--soft)"
+        key={url}
+      >
+        <input
+          type="checkbox"
+          checked={checked}
+          disabled={!checked && selected.length >= maxSources}
+          onChange={() => onChange(url)}
+        />
+        <span>
+          <strong>{name}</strong>
+          <small>{displayHost(url)}</small>
+        </span>
+      </label>
+    )
+  }
 
   return (
     <fieldset>
@@ -122,34 +157,66 @@ function SourcePicker({
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
-      {[...selection, ...matching].map(([url, name]) => {
-        const checked = selected.includes(url)
-        return (
-          <label
-            className="rss-source-option [&:hover]:border-(--slate-8) [&:hover]:[background:var(--slate-4)] flex items-center gap-[10px]
-              p-[7px_6px] [border:1px_solid_transparent] rounded-[7px] cursor-pointer [&_input]:shrink-0
-              [&_input]:accent-(--mint-9) [&_input]:size-[16px] [&_span]:grid [&_span]:[justify-content:start]
-              [&_span]:text-start [&_span]:wrap-anywhere [&_small]:text-(--soft)"
-            key={url}
+      {selection.map(sourceOption)}
+      {Object.keys(groups).length > 0 ? (
+        <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
+          <div>
+            {sourceLetters.map(
+              (letter) =>
+                groups[letter] && (
+                  <section key={letter}>
+                    <h3
+                      tabIndex={-1}
+                      ref={(node) => {
+                        if (node) headings.current.set(letter, node)
+                        else headings.current.delete(letter)
+                      }}
+                      className="scroll-mt-2 border-b border-(--line) px-1.5 py-1 text-(--accent)"
+                    >
+                      {letter}
+                    </h3>
+                    {groups[letter].map(sourceOption)}
+                  </section>
+                )
+            )}
+          </div>
+          <nav
+            aria-label="Source index"
+            className="sticky top-0 grid grid-cols-2 max-h-[calc(100dvh-180px)] max-700:max-h-[calc(var(--spacing-mobile-dialog)-180px)] overflow-y-auto rounded-xl bg-(--slate-3) p-0.5 min-[701px]:[@media(min-height:840px)]:grid-cols-1"
           >
-            <input
-              type="checkbox"
-              checked={checked}
-              disabled={!checked && selected.length >= maxSources}
-              onChange={() => onChange(url)}
-            />
-            <span>
-              <strong>{name}</strong>
-              <small>{displayHost(url)}</small>
-            </span>
-          </label>
-        )
-      })}
-      {!matching.length && <p className="rss-hint text-(--soft)">No other sources match.</p>}
+            {sourceLetters.map((letter) => (
+              <button
+                type="button"
+                key={letter}
+                disabled={!groups[letter]}
+                className="size-6 rounded-md text-xs font-semibold text-(--accent) enabled:cursor-pointer enabled:hover:bg-(--mint-5) focus-visible:-outline-offset-2 disabled:text-(--soft) disabled:opacity-45"
+                onClick={() => {
+                  const heading = headings.current.get(letter)
+                  heading?.scrollIntoView({ block: 'start' })
+                  heading?.focus({ preventScroll: true })
+                }}
+              >
+                {letter}
+              </button>
+            ))}
+          </nav>
+        </div>
+      ) : (
+        <p className="rss-hint text-(--soft)">No other sources match.</p>
+      )}
       {selected.length === maxSources && (
         <p className="rss-hint text-(--soft)">You can select up to {maxSources} sources.</p>
       )}
     </fieldset>
+  )
+}
+
+function subtopicGroups(topics: string[]) {
+  return Object.entries(
+    Object.groupBy(
+      topics.filter((topic) => topic.includes(' / ')),
+      (topic) => topic.split(' / ')[0]
+    )
   )
 }
 
@@ -196,12 +263,7 @@ function FilterPanel({
               />
             </div>
           </fieldset>
-          {Object.entries(
-            Object.groupBy(
-              topics.filter((t) => t.includes(' / ')),
-              (t) => t.split(' / ')[0]
-            )
-          ).map(([parent, children]) => (
+          {subtopicGroups(topics).map(([parent, children]) => (
             <fieldset key={parent}>
               <legend>{parent}</legend>
               <div className={`rss-chips ${rssChipsClasses}`}>
@@ -419,8 +481,10 @@ function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'source
 function TopicChips({
   topics,
   selected,
+  quick = false,
   onChange
 }: {
+  quick?: boolean
   topics: string[]
   selected: string[]
   onChange: (topic: string) => void
@@ -430,7 +494,7 @@ function TopicChips({
     return (
       <button
         type="button"
-        className={`rss-chip rss-topic-chip max-700:[.rss-filter-strip_&]:aria-[pressed=false]:hidden! ${rssChipClasses}`}
+        className={`rss-chip rss-topic-chip cursor-pointer disabled:cursor-default disabled:opacity-50 ${quick ? 'max-700:aria-[pressed=false]:hidden!' : ''} ${rssChipClasses}`}
         key={topic}
         disabled={
           !active && selected.length >= maxTopics && toggleTopic(selected, topic).length > maxTopics
@@ -438,8 +502,11 @@ function TopicChips({
         aria-pressed={active}
         onClick={() => onChange(topic)}
       >
+        {!quick &&
+          topic.includes(' / ') &&
+          (active ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />)}
         {topic.split(' / ').at(-1)}
-        {active && (
+        {quick && active && (
           <X
             className="rss-topic-remove hidden max-700:[.rss-filter-strip_&]:block"
             aria-hidden="true"
@@ -484,7 +551,10 @@ export function FeedControls(props: Props) {
 export function ActiveFilters({ filters, topics, sources, apply }: Props) {
   const labels = new Map(sources)
   const visibleTopics = [
-    ...new Set([...filters.topics, ...topics.filter((t) => !t.includes(' / '))])
+    ...new Set([
+      ...filters.topics.filter((topic) => !topic.includes(' / ') || !topics.includes(topic)),
+      ...topics.filter((topic) => !topic.includes(' / '))
+    ])
   ]
   const chips = filters.sources.map((url) => ({
     id: url,
@@ -501,6 +571,7 @@ export function ActiveFilters({ filters, topics, sources, apply }: Props) {
     >
       <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain @max-[800px]:[&>button]:text-xs @max-[800px]:[&>button]:px-1.5 [scrollbar-width:thin] [&>button]:shrink-0 [&>button:focus-visible]:outline-offset-[-3px]">
         <TopicChips
+          quick
           topics={visibleTopics}
           selected={filters.topics}
           onChange={(topic) => apply({ topics: toggleTopic(filters.topics, topic) })}
@@ -526,6 +597,23 @@ export function ActiveFilters({ filters, topics, sources, apply }: Props) {
           </button>
         )}
       </div>
+      {subtopicGroups(topics).map(
+        ([parent, children]) =>
+          filters.topics.some((topic) => topic === parent || topic.startsWith(parent + ' / ')) && (
+            <fieldset
+              key={parent}
+              aria-label={parent + ' subtopics'}
+              className={`mt-2 min-inline-0 border-0 p-0 ${rssChipsClasses}`}
+            >
+              <span className="text-xs text-(--soft)">{parent}</span>
+              <TopicChips
+                topics={children ?? []}
+                selected={filters.topics}
+                onChange={(topic) => apply({ topics: toggleTopic(filters.topics, topic) })}
+              />
+            </fieldset>
+          )
+      )}
     </fieldset>
   )
 }

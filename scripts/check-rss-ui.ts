@@ -271,10 +271,23 @@ try {
     sourceNames.length + extraSources.length
   )
   await filters.getByRole('button', { name: 'Open Courseware', exact: true }).waitFor()
+  const sourceIndex = filters.getByRole('navigation', { name: 'Source index' })
+  const jumpToF = sourceIndex.getByRole('button', { name: 'F', exact: true })
+  const headingF = filters.getByRole('heading', { name: 'F', exact: true })
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 850 })
+    await jumpToF.click()
+    expect(await headingF.evaluate((el) => el === document.activeElement)).toBe(true)
+    const top = (await sourceIndex.boundingBox())!.y
+    await filters.locator('.rss-panel-body').evaluate((body) => body.scrollBy(0, 600))
+    expect((await sourceIndex.boundingBox())!.y).toBeCloseTo(top, 0)
+  }
   const lastSource = filters.getByRole('checkbox', { name: /^Fixture publisher 45 / })
   await lastSource.check()
   expect(await lastSource.isChecked()).toBe(true)
   await lastSource.uncheck()
+  await filters.getByRole('searchbox', { name: 'Search sources' }).fill('Fixture publisher')
+  expect(await sourceIndex.locator('button:enabled').allTextContents()).toEqual(['F'])
   await filters.getByRole('searchbox', { name: 'Search sources' }).fill(source)
   await filters
     .locator('.rss-source-option')
@@ -357,6 +370,22 @@ try {
   expect(await subjects.locator('button[aria-pressed=true]').count()).toBe(0)
   await filters.getByRole('button', { name: 'Apply filters' }).click()
   expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['Personal Blogs'])
+  const blogTopics = strip.getByRole('group', { name: 'Personal Blogs subtopics' })
+  const quickDatabase = blogTopics.getByRole('button', { name: 'Databases', exact: true })
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 940 })
+    await quickDatabase.click()
+    expect(await quickDatabase.getAttribute('aria-pressed')).toBe('true')
+    expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['Personal Blogs / Databases'])
+    await first.getByText('Personal Blogs / Databases', { exact: true }).waitFor()
+    await quickDatabase.click()
+    expect(await blogTopics.count()).toBe(0)
+    if (width === 390) {
+      await openFilters()
+      await parent.click()
+      await filters.getByRole('button', { name: 'Apply filters' }).click()
+    }
+  }
   await button('Views').click()
   await views.getByRole('button', { name: /^Databases Last 30 days/ }).click()
   expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['Personal Blogs / Databases'])
@@ -418,6 +447,16 @@ try {
   await page.getByLabel('Open navigation').click()
   const mobileCount = page.getByRole('dialog').locator('a[href="/rss"] span')
   expect(await mobileCount.innerText()).toBe(String(rssCount))
+  const drawer = page.getByRole('dialog')
+  await drawer.locator('summary[aria-label="Articles & research subcategories"]').click()
+  const expandBlogs = drawer.locator('summary[aria-label="Personal Blogs subtopics"]')
+  const databaseLink = drawer.locator('a[href$="/personal-blogs/databases"]')
+  const currentUrl = page.url()
+  await expandBlogs.click()
+  expect(await databaseLink.isVisible()).toBe(true)
+  expect(page.url()).toBe(currentUrl)
+  await expandBlogs.press('Enter')
+  expect(await databaseLink.isVisible()).toBe(false)
   // Older saved articles must survive even when the live feed is unavailable.
   await page.route('**/rss/search.json?*mode=facets*', (route) => route.abort(), { times: 1 })
   await page.reload()

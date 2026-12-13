@@ -156,7 +156,7 @@ function Sidebar({
               [&_summary]:text-(--soft) [&_summary]:cursor-pointer [&_summary]:[list-style:none] [&_summary]:rounded-[7px]
               [&_summary::-webkit-details-marker]:hidden [&_summary:hover]:[background:var(--slate-3)]
               [&_summary:hover]:text-(--slate-12) [&_summary_svg]:size-[16px]
-              [&_details[open]_summary_svg]:transform-[rotate(90deg)] [&_ul]:[list-style:none] [&_ul]:m-[2px_0_8px_21px]
+              [&_details[open]>summary_svg]:transform-[rotate(90deg)] [&_ul]:[list-style:none] [&_ul]:m-[2px_0_8px_21px]
               [&_ul]:pl-[9px] [&_ul]:[border-left:1px_solid_var(--slate-6)] [aside_&_li_a]:text-[12.5px]
               [aside_&_li_a]:leading-[1.45] [aside_&_li_a]:gap-[8px] [aside_&_li_a]:min-h-[36px] [aside_&_li_a]:h-auto
               [aside_&_li_a]:m-[2px_0] [aside_&_li_a]:p-[7px_10px] [aside_&_li_a]:wrap-anywhere [.drawer_&_li_a]:text-[12.5px]
@@ -192,7 +192,10 @@ function Sidebar({
                     const selected = active && c.topic === topic.id
                     const nested = active && c.topic?.startsWith(topic.id + '/')
                     return (
-                      <li key={topic.id}>
+                      <li
+                        key={topic.id}
+                        className={topic.subtopics ? 'relative [&>a]:mr-[34px]!' : undefined}
+                      >
                         <SiteLink
                           href={path}
                           beforeNavigate={close}
@@ -203,30 +206,35 @@ function Sidebar({
                           {topic.name}
                           <span>{topic.count}</span>
                         </SiteLink>
-                        {topic.subtopics && (selected || nested) && (
-                          <ul aria-label={topic.name + ' subtopics'}>
-                            {topic.subtopics.map((child) => {
-                              const href = path + '/' + child.id
-                              return (
-                                <li key={child.id}>
-                                  <SiteLink
-                                    href={href}
-                                    beforeNavigate={close}
-                                    aria-current={
-                                      c.topic === topic.id + '/' + child.id
-                                        ? c.base === href
-                                          ? 'page'
-                                          : 'location'
-                                        : undefined
-                                    }
-                                  >
-                                    {child.name}
-                                    <span>{child.count}</span>
-                                  </SiteLink>
-                                </li>
-                              )
-                            })}
-                          </ul>
+                        {topic.subtopics && (
+                          <details open={!!(selected || nested)}>
+                            <summary aria-label={topic.name + ' subtopics'} className="top-0!">
+                              <ChevronRight aria-hidden="true" />
+                            </summary>
+                            <ul aria-label={topic.name + ' subtopics'}>
+                              {topic.subtopics.map((child) => {
+                                const href = path + '/' + child.id
+                                return (
+                                  <li key={child.id}>
+                                    <SiteLink
+                                      href={href}
+                                      beforeNavigate={close}
+                                      aria-current={
+                                        c.topic === topic.id + '/' + child.id
+                                          ? c.base === href
+                                            ? 'page'
+                                            : 'location'
+                                          : undefined
+                                      }
+                                    >
+                                      {child.name}
+                                      <span>{child.count}</span>
+                                    </SiteLink>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </details>
                         )}
                       </li>
                     )
