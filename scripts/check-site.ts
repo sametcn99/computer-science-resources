@@ -294,11 +294,17 @@ async function checkPage(url: URL) {
     expect(schema.mainEntity.description, url.pathname).toBe(
       summaries.get(schema.mainEntity.url) ?? ''
     )
-    const { addedBy, issueNumber } = byUrl.get(schema.mainEntity.url)!
+    const { addedBy, issueNumber, productRelated } = byUrl.get(schema.mainEntity.url)!
+    let productNote = ''
     let credit = ''
     const attribution: { issue?: string; avatar?: string } = {}
     let outbound: string | undefined
     new HTMLRewriter()
+      .on('.profile > small', {
+        text(chunk) {
+          productNote += chunk.text
+        }
+      })
       .on('.profile .identity', {
         text(chunk) {
           credit += chunk.text
@@ -320,6 +326,9 @@ async function checkPage(url: URL) {
         }
       })
       .transform(html)
+    expect(productNote.trim(), url.pathname).toBe(
+      productRelated ? 'Some articles cover the publisher’s own products.' : ''
+    )
     expect(credit, url.pathname).toContain('Added by')
     expect(credit, url.pathname).toContain(issueNumber ? '@' + addedBy : addedBy)
     expect(attribution.issue, url.pathname).toBe(

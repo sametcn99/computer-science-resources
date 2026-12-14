@@ -17,6 +17,7 @@
     {
       "name": "Cloudflare Blog",
       "url": "https://blog.cloudflare.com/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
@@ -27,6 +28,7 @@
     {
       "name": "Stripe Developer Blog – Engineering",
       "url": "https://stripe.dev/blog/topic/engineering",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Read Stripe's written engineering articles on APIs, infrastructure and developer experience.",
@@ -36,6 +38,7 @@
     {
       "name": "GitHub Blog – Engineering",
       "url": "https://blog.github.com/engineering/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Browse written case studies about GitHub's infrastructure, developer tools and software practices.",
@@ -63,6 +66,7 @@
     {
       "name": "Figma Blog – Engineering",
       "url": "https://www.figma.com/blog/engineering/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Read about browser-based graphics, collaboration and performance in Figma's engineering archive.",
@@ -72,6 +76,7 @@
     {
       "name": "Shopify Engineering",
       "url": "https://shopify.engineering/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Browse engineering articles on ecommerce systems, infrastructure and software development.",
@@ -117,6 +122,7 @@
     {
       "name": "Datadog Engineering Blog",
       "url": "https://www.datadoghq.com/blog/engineering/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Explore technical articles on observability, production infrastructure and platform development.",
@@ -126,6 +132,7 @@
     {
       "name": "Databricks Engineering Blog",
       "url": "https://www.databricks.com/blog/category/engineering",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
@@ -136,6 +143,7 @@
     {
       "name": "ClickHouse Blog",
       "url": "https://clickhouse.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
@@ -146,6 +154,7 @@
     {
       "name": "Cockroach Labs Blog",
       "url": "https://www.cockroachlabs.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Read technical articles on distributed SQL, transactions and database operations.",
@@ -155,6 +164,7 @@
     {
       "name": "PlanetScale Blog",
       "url": "https://planetscale.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
@@ -165,6 +175,7 @@
     {
       "name": "Neon Blog",
       "url": "https://neon.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
@@ -175,6 +186,7 @@
     {
       "name": "Temporal Blog",
       "url": "https://temporal.io/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
@@ -185,6 +197,7 @@
     {
       "name": "Grafana Labs Blog",
       "url": "https://grafana.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
@@ -231,6 +244,7 @@
     {
       "name": "Chrome for Developers Blog",
       "url": "https://developer.chrome.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles and explanations about browser features, performance and web standards.",
@@ -249,6 +263,7 @@
     {
       "name": "Mozilla Hacks",
       "url": "https://hacks.mozilla.org/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Browse Mozilla's written technical archive on web development and browser engineering.",
@@ -267,6 +282,7 @@
     {
       "name": "Microsoft .NET Blog",
       "url": "https://devblogs.microsoft.com/dotnet/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles about .NET, C#, ASP.NET Core and the runtime.",
@@ -285,6 +301,7 @@
     {
       "name": "AWS Architecture Blog",
       "url": "https://aws.amazon.com/blogs/architecture/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
@@ -295,6 +312,7 @@
     {
       "name": "NVIDIA Technical Blog",
       "url": "https://developer.nvidia.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:09:41Z",
       "addedBy": "csbuddy",
       "description": "Browse written engineering articles on accelerated computing and GPU software.",
@@ -304,6 +322,7 @@
     {
       "name": "Ably Blog",
       "url": "https://ably.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Written engineering articles on realtime messaging and distributed application design.",
@@ -313,6 +332,7 @@
     {
       "name": "Algolia Engineering",
       "url": "https://www.algolia.com/blog/engineering",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Technical articles about search engines, developer workflows and running distributed services.",
@@ -322,6 +342,7 @@
     {
       "name": "Atlassian Development Articles",
       "url": "https://www.atlassian.com/blog/development",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written software development articles from Atlassian's development archive.",
@@ -340,6 +361,7 @@
     {
       "name": "Auth0 Blog",
       "url": "https://auth0.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -350,6 +372,7 @@
     {
       "name": "Blender Developers Blog",
       "url": "https://code.blender.org/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read technical discussions about the development of Blender and its graphics tools.",
@@ -368,6 +391,7 @@
     {
       "name": "CircleCI Blog",
       "url": "https://circleci.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -378,6 +402,7 @@
     {
       "name": "Confluent Blog",
       "url": "https://www.confluent.io/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -397,6 +422,7 @@
     {
       "name": "Elasticsearch Labs Blog",
       "url": "https://www.elastic.co/search-labs/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -416,6 +442,7 @@
     {
       "name": "Fastly Blog",
       "url": "https://www.fastly.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -426,6 +453,7 @@
     {
       "name": "Fly.io Blog",
       "url": "https://fly.io/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read long-form technical articles on application hosting, networking and systems.",
@@ -435,6 +463,7 @@
     {
       "name": "GitLab Engineering Articles",
       "url": "https://about.gitlab.com/blog/categories/engineering/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse GitLab's technical archive on software delivery, scale and platform development.",
@@ -444,6 +473,7 @@
     {
       "name": "Honeycomb Blog",
       "url": "https://www.honeycomb.io/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -454,6 +484,7 @@
     {
       "name": "Hugging Face Blog",
       "url": "https://huggingface.co/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read technical posts on machine learning models, libraries, datasets and evaluation.",
@@ -499,6 +530,7 @@
     {
       "name": "Netlify Blog",
       "url": "https://www.netlify.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -509,6 +541,7 @@
     {
       "name": "Neo4j Blog",
       "url": "https://neo4j.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -519,6 +552,7 @@
     {
       "name": "Percona Blog",
       "url": "https://www.percona.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Technical articles about operating MySQL, PostgreSQL, MongoDB and open databases.",
@@ -528,6 +562,7 @@
     {
       "name": "TiDB Blog",
       "url": "https://www.pingcap.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written articles about distributed SQL, database internals and system operation.",
@@ -537,6 +572,7 @@
     {
       "name": "Pinecone Learn",
       "url": "https://www.pinecone.io/learn/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written technical articles about retrieval, embeddings and vector search.",
@@ -546,6 +582,7 @@
     {
       "name": "Postman Blog",
       "url": "https://blog.postman.com/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -556,6 +593,7 @@
     {
       "name": "Postmark Blog",
       "url": "https://postmarkapp.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read written technical guidance on email delivery, protocols and operational debugging.",
@@ -565,6 +603,7 @@
     {
       "name": "Red Hat Developer Blog",
       "url": "https://developers.redhat.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written articles on enterprise Linux, runtimes and cloud-native development.",
@@ -574,6 +613,7 @@
     {
       "name": "ScyllaDB Blog",
       "url": "https://www.scylladb.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse technical articles on distributed databases, performance and NoSQL operations.",
@@ -583,6 +623,7 @@
     {
       "name": "Sentry Engineering and Development Blog",
       "url": "https://blog.sentry.io/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -602,6 +643,7 @@
     {
       "name": "Supabase Blog",
       "url": "https://supabase.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -621,6 +663,7 @@
     {
       "name": "Twilio Developer Articles",
       "url": "https://www.twilio.com/en-us/blog/developers",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written programming tutorials about communication APIs and application integration.",
@@ -648,6 +691,7 @@
     {
       "name": "Yugabyte Distributed SQL Blog",
       "url": "https://www.yugabyte.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -658,6 +702,7 @@
     {
       "name": "Zapier Engineering Insights",
       "url": "https://zapier.com/blog/categories/engineering-insights/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written posts about automation software, developer tooling and engineering culture.",
@@ -676,6 +721,7 @@
     {
       "name": "Salesforce Engineering Blog",
       "url": "https://engineering.salesforce.com/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read written engineering articles about software platforms, infrastructure and cloud services.",
@@ -685,6 +731,7 @@
     {
       "name": "Google Cloud Containers & Kubernetes Articles",
       "url": "https://cloud.google.com/blog/products/containers-kubernetes",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read technical articles about deploying and operating container workloads on Google Cloud.",
@@ -694,6 +741,7 @@
     {
       "name": "AWS Compute Blog",
       "url": "https://aws.amazon.com/blogs/compute/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -704,6 +752,7 @@
     {
       "name": "Buildkite Blog",
       "url": "https://buildkite.com/resources/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written engineering articles about CI build pipelines and developer infrastructure.",
@@ -713,6 +762,7 @@
     {
       "name": "DoltHub Blog",
       "url": "https://www.dolthub.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -723,6 +773,7 @@
     {
       "name": "Tiger Data Blog",
       "url": "https://www.tigerdata.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read written technical articles about Postgres, time-series data and analytical workloads.",
@@ -804,6 +855,7 @@
     {
       "name": "Deno Blog",
       "url": "https://deno.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read technical articles on JavaScript runtimes, TypeScript and application deployment.",
@@ -822,6 +874,7 @@
     {
       "name": "Next.js Blog",
       "url": "https://nextjs.org/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written Next.js release articles, performance analysis and framework engineering.",
@@ -867,6 +920,7 @@
     {
       "name": "Vercel Engineering Blog",
       "url": "https://vercel.com/blog/category/engineering",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
@@ -877,6 +931,7 @@
     {
       "name": "TigerBeetle Blog",
       "url": "https://tigerbeetle.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on high-throughput transaction processing and database design.",
@@ -895,6 +950,7 @@
     {
       "name": "Materialize Blog",
       "url": "https://materialize.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Streaming SQL and incrementally maintained views.",
@@ -1003,6 +1059,7 @@
     {
       "name": "dbt Labs Blog",
       "url": "https://www.getdbt.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Analytics engineering and SQL transformations.",
@@ -1012,6 +1069,7 @@
     {
       "name": "Dagster Blog",
       "url": "https://dagster.io/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Data orchestration and Dagster assets.",
@@ -1021,6 +1079,7 @@
     {
       "name": "Prefect Blog",
       "url": "https://www.prefect.io/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Python workflows and Prefect orchestration.",
@@ -1030,6 +1089,7 @@
     {
       "name": "Airbyte Blog",
       "url": "https://airbyte.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Data connectors and data integration.",
@@ -1039,6 +1099,7 @@
     {
       "name": "Fivetran Blog",
       "url": "https://www.fivetran.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
@@ -1049,6 +1110,7 @@
     {
       "name": "MotherDuck – Technical Blog",
       "url": "https://motherduck.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
@@ -1059,6 +1121,7 @@
     {
       "name": "Turso Blog",
       "url": "https://turso.tech/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "SQLite and distributed database replication.",
@@ -1068,6 +1131,7 @@
     {
       "name": "CrateDB Blog",
       "url": "https://cratedb.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Distributed SQL and time-series analytics.",
@@ -1077,6 +1141,7 @@
     {
       "name": "QuestDB – Blog",
       "url": "https://questdb.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "SQL time-series analysis and QuestDB.",
@@ -1086,6 +1151,7 @@
     {
       "name": "InfluxData Blog",
       "url": "https://www.influxdata.com/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
@@ -1096,6 +1162,7 @@
     {
       "name": "Qdrant Blog",
       "url": "https://qdrant.tech/blog/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
@@ -1106,6 +1173,7 @@
     {
       "name": "Weaviate Blog",
       "url": "https://weaviate.io/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Vector databases and embedding workflows.",
@@ -1124,6 +1192,7 @@
     {
       "name": "Meilisearch Blog",
       "url": "https://www.meilisearch.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
@@ -1152,6 +1221,7 @@
     {
       "name": "Grafbase Blog",
       "url": "https://grafbase.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "GraphQL federation and API gateways.",
@@ -1161,6 +1231,7 @@
     {
       "name": "Apollo GraphQL Blog",
       "url": "https://www.apollographql.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "GraphQL API design and federation.",
@@ -1170,6 +1241,7 @@
     {
       "name": "The Guild Blog",
       "url": "https://the-guild.dev/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "GraphQL tooling and API architecture.",
@@ -1188,6 +1260,7 @@
     {
       "name": "AMD GPUOpen – Blogs",
       "url": "https://gpuopen.com/learn/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "GPU programming and real-time graphics.",
@@ -1422,6 +1495,7 @@
     {
       "name": "Gradle Blog",
       "url": "https://blog.gradle.org/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Gradle and build performance.",
@@ -1629,6 +1703,7 @@
     {
       "name": "Isovalent Blog",
       "url": "https://isovalent.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "EBPF networking and observability.",
@@ -1656,6 +1731,7 @@
     {
       "name": "Mirantis Blog",
       "url": "https://www.mirantis.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Kubernetes, Docker and cloud operations.",
@@ -1737,6 +1813,7 @@
     {
       "name": "Network to Code Blog",
       "url": "https://networktocode.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Network automation and infrastructure as code.",
@@ -1746,6 +1823,7 @@
     {
       "name": "Noction Blog",
       "url": "https://www.noction.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "BGP routing and network operations.",
@@ -1800,6 +1878,7 @@
     {
       "name": "Heroku Engineering Blog",
       "url": "https://www.heroku.com/blog/category/engineering/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Application hosting and platform engineering.",
@@ -1845,6 +1924,7 @@
     {
       "name": "Microsoft Edge Blog",
       "url": "https://blogs.windows.com/msedgedev/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Browser features, developer tools and web compatibility.",
@@ -1881,6 +1961,7 @@
     {
       "name": "Arduino Blog",
       "url": "https://blog.arduino.cc/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Microcontrollers and practical embedded development.",
@@ -1971,6 +2052,7 @@
     {
       "name": "Microsoft Visual Studio Engineering Blog",
       "url": "https://devblogs.microsoft.com/visualstudio/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles about the Visual Studio toolchain.",
@@ -1980,6 +2062,7 @@
     {
       "name": "Microsoft C++ Team Blog",
       "url": "https://devblogs.microsoft.com/cppblog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read technical articles on C++ tooling and compilation.",
@@ -1989,6 +2072,7 @@
     {
       "name": "Microsoft DirectX Developer Blog",
       "url": "https://devblogs.microsoft.com/directx/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read engineering notes on graphics APIs and hardware support.",
@@ -1998,6 +2082,7 @@
     {
       "name": "Microsoft PowerShell Team Blog",
       "url": "https://devblogs.microsoft.com/powershell/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read technical writing on PowerShell development and operations.",
@@ -2016,6 +2101,7 @@
     {
       "name": "AWS Database Blog",
       "url": "https://aws.amazon.com/blogs/database/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read engineering case studies about managed database systems.",
@@ -2025,6 +2111,7 @@
     {
       "name": "AWS Storage Blog",
       "url": "https://aws.amazon.com/blogs/storage/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read technical articles about storing and moving data in the cloud.",
@@ -2034,6 +2121,7 @@
     {
       "name": "AWS Networking and Content Delivery Blog",
       "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on building and operating cloud networks.",
@@ -2043,6 +2131,7 @@
     {
       "name": "Azure SQL Devs' Corner",
       "url": "https://devblogs.microsoft.com/azure-sql/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles about relational databases in Azure.",
@@ -2052,6 +2141,7 @@
     {
       "name": "Platform Engineering Blog by Humanitec",
       "url": "https://humanitec.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles about internal developer platforms.",
@@ -2070,6 +2160,7 @@
     {
       "name": "NGINX Technical Blog",
       "url": "https://www.f5.com/company/blog/pillar/nginx",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read technical articles about web service and proxy operation.",
@@ -2115,6 +2206,7 @@
     {
       "name": "Codename One Technical Blog",
       "url": "https://www.codenameone.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on cross-platform Java application engineering.",
@@ -2133,6 +2225,7 @@
     {
       "name": "Discord Engineering Posts",
       "url": "https://discord.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on real-time communication and large distributed services.",
@@ -2196,6 +2289,7 @@
     {
       "name": "Haptik Technical Blog",
       "url": "https://www.haptik.ai/tech",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on conversational software systems.",
@@ -2214,6 +2308,7 @@
     {
       "name": "Honeybadger Developer Blog",
       "url": "https://www.honeybadger.io/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on application reliability and web engineering.",
@@ -2223,6 +2318,7 @@
     {
       "name": "Hostinger Engineering Blog",
       "url": "https://www.hostinger.com/blog/engineering/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on hosting infrastructure and web service engineering.",
@@ -2232,6 +2328,7 @@
     {
       "name": "HubSpot Product and Engineering",
       "url": "https://hubspot.engineering/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on service architecture and developer infrastructure.",
@@ -2277,6 +2374,7 @@
     {
       "name": "MapTiler Technical Blog",
       "url": "https://www.maptiler.com/news/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on web mapping and geospatial systems.",
@@ -2286,6 +2384,7 @@
     {
       "name": "Microsoft for Python Developers Blog",
       "url": "https://devblogs.microsoft.com/python/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on Python application tooling and runtime support.",
@@ -2313,6 +2412,7 @@
     {
       "name": "Okta Developer Blog",
       "url": "https://developer.okta.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on identity and web application engineering.",
@@ -2322,6 +2422,7 @@
     {
       "name": "PubNub Developer Blog",
       "url": "https://www.pubnub.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on real-time applications and event delivery.",
@@ -2358,6 +2459,7 @@
     {
       "name": "Serverless Framework Engineering Blog",
       "url": "https://www.serverless.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written articles on event-driven applications and infrastructure as code.",
@@ -2430,6 +2532,7 @@
     {
       "name": "Discord Engineering Blog",
       "url": "https://discord.com/category/engineering",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse Discord Engineering Blog for written articles on mobile application development and programming and the tools used to build software.",
@@ -2448,6 +2551,7 @@
     {
       "name": "RSS Feed Engineering Blog",
       "url": "https://redditinc.com/news",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
@@ -2466,6 +2570,7 @@
     {
       "name": "Docker Engineering Blog",
       "url": "https://www.docker.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on container orchestration and application deployment.",
@@ -2475,6 +2580,7 @@
     {
       "name": "Docutain Engineering Blog",
       "url": "https://sdk.docutain.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on mobile application development.",
@@ -2493,6 +2599,7 @@
     {
       "name": "Memsql Engineering Blog",
       "url": "https://www.singlestore.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on database internals and data management.",
@@ -2511,6 +2618,7 @@
     {
       "name": "Nvidia Engineering Blog",
       "url": "https://blogs.nvidia.com/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
@@ -2520,6 +2628,7 @@
     {
       "name": "Okta Engineering Blog",
       "url": "https://developer.okta.com/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on software protection and security engineering.",
@@ -2583,6 +2692,7 @@
     {
       "name": "Twilio Engineering Blog",
       "url": "https://www.twilio.com/en-us/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on software protection and security engineering.",
@@ -2610,6 +2720,7 @@
     {
       "name": "Mistral AI News Engineering Blog",
       "url": "https://mistral.ai/news/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
@@ -2628,6 +2739,7 @@
     {
       "name": "GitHub Blog",
       "url": "https://blog.github.com/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on container orchestration and application deployment.",
@@ -2637,6 +2749,7 @@
     {
       "name": "GitHub Changelog Engineering Blog",
       "url": "https://blog.github.com/changelog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on back-end development and application architecture.",
@@ -2646,6 +2759,7 @@
     {
       "name": "GitHub Copilot Changelog Engineering Blog",
       "url": "https://blog.github.com/changelog/?label=copilot",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on back-end development and application architecture.",
@@ -2655,6 +2769,7 @@
     {
       "name": "Google Developers Blog",
       "url": "https://developers.googleblog.com/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on mobile application development.",
@@ -2664,6 +2779,7 @@
     {
       "name": "Stripe Blog",
       "url": "https://stripe.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on data engineering and analytics.",
@@ -2673,6 +2789,7 @@
     {
       "name": "Pinecone Blog",
       "url": "https://www.pinecone.io/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on database internals and data management.",
@@ -2682,6 +2799,7 @@
     {
       "name": "Replicate Blog",
       "url": "https://replicate.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on machine learning systems and applied methods.",
@@ -2700,6 +2818,7 @@
     {
       "name": "Oxide Computer Company Blog",
       "url": "https://oxide.computer/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on hardware and embedded systems.",
@@ -2709,6 +2828,7 @@
     {
       "name": "Backblaze Blog",
       "url": "https://www.backblaze.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on graphics and visual computing.",
@@ -2718,6 +2838,7 @@
     {
       "name": "incident.io Blog",
       "url": "https://incident.io/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on database internals and data management.",
@@ -2727,6 +2848,7 @@
     {
       "name": "Notion Engineering",
       "url": "https://www.notion.com/blog/topic/tech",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
@@ -2736,6 +2858,7 @@
     {
       "name": "Anthropic Engineering",
       "url": "https://www.anthropic.com/engineering",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
@@ -2754,6 +2877,7 @@
     {
       "name": "AWS Machine Learning Engineering Blog",
       "url": "https://aws.amazon.com/blogs/machine-learning/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
@@ -2763,6 +2887,7 @@
     {
       "name": "Scrapinghub Engineering Blog",
       "url": "https://www.zyte.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
@@ -2772,6 +2897,7 @@
     {
       "name": "SeveralNines Engineering Blog",
       "url": "https://severalnines.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on database internals and data management.",
@@ -2835,6 +2961,7 @@
     {
       "name": "PagerDuty Engineering",
       "url": "https://www.pagerduty.com/eng/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read about incident response and reliable service delivery.",
@@ -2862,6 +2989,7 @@
     {
       "name": "Tailscale Blog",
       "url": "https://tailscale.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
@@ -2872,6 +3000,7 @@
     {
       "name": "Signal Blog",
       "url": "https://signal.org/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read about private messaging and encrypted communication.",
@@ -2890,6 +3019,7 @@
     {
       "name": "Zed Engineering Blog",
       "url": "https://zed.dev/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on editor performance, collaboration and Rust.",
@@ -2899,6 +3029,7 @@
     {
       "name": "Warp Engineering and Product Blog",
       "url": "https://www.warp.dev/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
@@ -2909,6 +3040,7 @@
     {
       "name": "Cursor Blog",
       "url": "https://cursor.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read about code search and AI-assisted software development.",
@@ -2918,6 +3050,7 @@
     {
       "name": "Bun Blog",
       "url": "https://bun.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind JavaScript runtime design, bundling and package management.",
@@ -2999,6 +3132,7 @@
     {
       "name": "Godot Engine – Development Blog",
       "url": "https://godotengine.org/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on open source game engine development.",
@@ -3116,6 +3250,7 @@
     {
       "name": "JetBrains – IntelliJ Platform Blog",
       "url": "https://blog.jetbrains.com/platform/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Explore how the team approaches IDE infrastructure and plugin development.",
@@ -3134,6 +3269,7 @@
     {
       "name": "Fly.io – The Ruby Dispatch",
       "url": "https://fly.io/ruby-dispatch/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind deploying and scaling Ruby applications.",
@@ -3179,6 +3315,7 @@
     {
       "name": "OpenAI News",
       "url": "https://openai.com/news/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
@@ -3189,6 +3326,7 @@
     {
       "name": "OpenAI Engineering",
       "url": "https://openai.com/news/engineering/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on infrastructure and tools for AI applications.",
@@ -3198,6 +3336,7 @@
     {
       "name": "Together AI Blog",
       "url": "https://www.together.ai/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
@@ -3208,6 +3347,7 @@
     {
       "name": "Modal Blog",
       "url": "https://modal.com/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
@@ -3254,6 +3394,7 @@
     {
       "name": "Redis Blog",
       "url": "https://redis.io/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind in-memory data structures and distributed caching.",
@@ -3272,6 +3413,7 @@
     {
       "name": "Tiger Data – Engineering",
       "url": "https://www.tigerdata.com/blog/tag/engineering",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Explore how the team approaches time-series storage and PostgreSQL internals.",
@@ -3281,6 +3423,7 @@
     {
       "name": "DBOS Blog",
       "url": "https://www.dbos.dev/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read about durable execution and database-backed workflows.",
@@ -3290,6 +3433,7 @@
     {
       "name": "Polars Blog",
       "url": "https://pola.rs/posts/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind DataFrame execution and query optimization.",
@@ -3344,6 +3488,7 @@
     {
       "name": "Citus Data Blog",
       "url": "https://www.citusdata.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Explore how the team approaches distributed PostgreSQL and sharding.",
@@ -3353,6 +3498,7 @@
     {
       "name": "pganalyze Blog",
       "url": "https://pganalyze.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read about PostgreSQL performance and query planning.",
@@ -3362,6 +3508,7 @@
     {
       "name": "Prisma Blog",
       "url": "https://www.prisma.io/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind typed database access and ORM implementation.",
@@ -3371,6 +3518,7 @@
     {
       "name": "EDB – PostgreSQL Blog",
       "url": "https://www.enterprisedb.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on PostgreSQL internals and operations.",
@@ -3389,6 +3537,7 @@
     {
       "name": "Microsoft Agent Framework Blog",
       "url": "https://devblogs.microsoft.com/agent-framework/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read about AI agent orchestration and workflow execution.",
@@ -3398,6 +3547,7 @@
     {
       "name": "Microsoft for Java Developers",
       "url": "https://devblogs.microsoft.com/java/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind Java tooling, application development and JVM workloads.",
@@ -3407,6 +3557,7 @@
     {
       "name": "Microsoft for Go Developers",
       "url": "https://devblogs.microsoft.com/go/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on Go runtime integration and developer tools.",
@@ -3425,6 +3576,7 @@
     {
       "name": "Azure SDK Blog",
       "url": "https://devblogs.microsoft.com/azure-sdk/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read about client library design and cloud APIs.",
@@ -3434,6 +3586,7 @@
     {
       "name": "Azure VM Runtime Team Blog",
       "url": "https://devblogs.microsoft.com/azure-vm-runtime/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind virtual machine runtimes and cloud infrastructure.",
@@ -3443,6 +3596,7 @@
     {
       "name": "Azure Cosmos DB Blog",
       "url": "https://devblogs.microsoft.com/cosmosdb/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
@@ -3453,6 +3607,7 @@
     {
       "name": "Azure DevOps Blog",
       "url": "https://devblogs.microsoft.com/devops/",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
@@ -3472,6 +3627,7 @@
     {
       "name": "Windows Command Line Blog",
       "url": "https://devblogs.microsoft.com/commandline/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind Windows Terminal, console internals and WSL.",
@@ -3481,6 +3637,7 @@
     {
       "name": "#ifdef Windows",
       "url": "https://devblogs.microsoft.com/ifdef-windows/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on Windows application development and native APIs.",
@@ -3490,6 +3647,7 @@
     {
       "name": "Windows MIDI and Music Development Blog",
       "url": "https://devblogs.microsoft.com/windows-music-dev/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Explore how the team approaches MIDI services and low-latency music software.",
@@ -3499,6 +3657,7 @@
     {
       "name": "React Native for Windows Blog",
       "url": "https://devblogs.microsoft.com/react-native/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read about cross-platform React Native applications.",
@@ -3508,6 +3667,7 @@
     {
       "name": "Performance and Diagnostics Blog",
       "url": "https://devblogs.microsoft.com/performance-diagnostics/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Study engineering decisions behind profiling and debugging applications.",
@@ -3517,6 +3677,7 @@
     {
       "name": "PIX on Windows Blog",
       "url": "https://devblogs.microsoft.com/pix/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read engineering articles on GPU profiling and Direct3D frame debugging.",
@@ -3571,6 +3732,7 @@
     {
       "name": "Cloudbrowser Blog",
       "url": "https://cloudbrowser.tv/blog",
+      "productRelated": true,
       "productRelatedFeed": true,
       "addedAt": "2026-12-14T21:26:17Z",
       "addedBy": "laotoutou",

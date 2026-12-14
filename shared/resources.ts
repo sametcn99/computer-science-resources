@@ -8,6 +8,7 @@ export type ResourceCredit = {
   issueNumber?: number
 }
 export type ResourceMetadata = ResourceCredit & {
+  productRelated?: boolean
   productRelatedFeed?: boolean
 }
 export type Entry = {

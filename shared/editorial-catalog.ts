@@ -36,9 +36,15 @@ export const summaries = new Map<string, string>()
 for (const category of catalog)
   for (const topic of category.subcategories)
     for (const row of topic.resources) {
-      if (row.issueNumber || row.productRelatedFeed !== undefined) {
-        const { addedBy, addedByName, issueNumber, productRelatedFeed } = row
-        detailMetadata.set(row.url, { addedBy, addedByName, issueNumber, productRelatedFeed })
+      const { addedBy, addedByName, issueNumber, productRelated, productRelatedFeed } = row
+      if (issueNumber || productRelated !== undefined || productRelatedFeed !== undefined) {
+        detailMetadata.set(row.url, {
+          addedBy,
+          addedByName,
+          issueNumber,
+          productRelated,
+          productRelatedFeed
+        })
       }
       if (!summaries.has(row.url)) summaries.set(row.url, row.summary)
       if (row.searchTitle) searchTitles.set(row.url, row.searchTitle)

@@ -14,7 +14,7 @@ bun run dev
 
 Rebuild the catalog after editing resource data. Restart the development server to refresh the [precompressed downloads](scripts/build-downloads.ts) for Scalar and the full catalog. To test RSS without polling publishers, prepare the [offline fixture](../worker/tests/README.md) before starting the server.
 
-[Resource details](app/resource/%5Bslug%5D/page.tsx) show the original contributor beside the domain. Only issue submissions load a GitHub avatar and link back to the issue. [Resource articles](app/resource-articles.tsx) show a brief note about the publisher’s products only when `productRelatedFeed` is true and the publisher has visible posts. The note disappears with the last expired post.
+[Resource details](app/resource/%5Bslug%5D/page.tsx) show the original contributor beside the domain. Only issue submissions load a GitHub avatar and link back to the issue. When `productRelated` is true, a short note below the summary identifies coverage of the publisher’s own products even when no posts are available. [Resource articles](app/resource-articles.tsx) show a brief note about the publisher’s products only when `productRelatedFeed` is true and the publisher has visible posts. The note disappears with the last expired post.
 
 Grouped topics expose subtopic links in the archive, sidebar and resource details. Use the arrow beside a grouped topic to expand its links without leaving the current page. The category API lists counts and paths for each subtopic. See [agent access](../docs/agent-access.md) for scoped search.
 

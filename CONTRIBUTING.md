@@ -94,6 +94,7 @@ Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLI
 | `addedByName` | Optional public GitHub display name of the issue opener. Omit it for editorial additions or if unavailable. |
 | `description` | Write 10–200 characters in English for cards and search. Include the subject and activity. |
 | `summary` | Write 100–800 characters of original English prose for the detail page. Explain the material, how learners use it and who benefits. Give a concrete example when possible. |
+| `productRelated` | Optional boolean. Follow the [resource review criteria](docs/editorial-workflow.md#review-product-coverage-in-a-resource). Set to `true` when the publication regularly covers its own products. Review the feed separately. |
 | `productRelatedFeed` | Optional boolean. Follow the [RSS review criteria](docs/editorial-workflow.md#review-product-coverage-in-rss). Set to `true` for recurring coverage of the publisher’s own products, `false` after a negative review and omit when unverified. |
 | `exercise` | Optional. Write one practical task in English (10–800 characters) that a learner can complete with this resource. Use identical text in all topics listing the same URL or omit it everywhere. |
 | `price` | Use `free` for full free access, `freemium` for a free tier with paid features or `paid` when payment is required. |

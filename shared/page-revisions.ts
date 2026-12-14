@@ -24,6 +24,7 @@ export function detailRevision(
     ...(metadata?.issueNumber
       ? [metadata.addedBy, metadata.addedByName, metadata.issueNumber]
       : []),
+    ...(metadata?.productRelated ? ['productRelated'] : []),
     ...(metadata?.productRelatedFeed ? ['productRelatedFeed'] : []),
     ...startingArticles(row.url),
     ...(row.subtopic ? [row.subtopic] : [])

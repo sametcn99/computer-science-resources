@@ -79,8 +79,10 @@ export function validateSummaries(
   for (const row of entries) {
     const { url, addedAt, exercise, summary, description } = row
     const previous = detailMetadata.get(url)
-    if (previous && previous.productRelatedFeed !== row.productRelatedFeed)
-      throw Error('Conflicting productRelatedFeed values for ' + url + '. Review every topic.')
+    for (const field of ['productRelated', 'productRelatedFeed'] as const) {
+      if (previous && previous[field] !== row[field])
+        throw Error('Conflicting ' + field + ' values for ' + url + '. Review every topic.')
+    }
     if (
       previous &&
       (previous.addedBy !== row.addedBy ||

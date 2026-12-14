@@ -104,7 +104,7 @@ test('an optional exercise must agree across every topic for one URL', () => {
   ).toThrow('Conflicting exercises')
 })
 
-test('product feed reviews are optional booleans shared by all listings of a URL', () => {
+test('resource and feed product reviews are independent optional booleans shared across topics', () => {
   const row = {
     name: 'Example',
     url: 'https://example.org/',
@@ -115,19 +115,19 @@ test('product feed reviews are optional booleans shared by all listings of a URL
       'Compare two approaches to deployment and trace how the team diagnosed a regression before rolling out the fix.',
     price: 'free'
   }
-  const check = (productRelatedFeed: unknown) =>
-    validateFile(
-      'topic',
-      { name: 'Test', resources: [{ ...row, productRelatedFeed }] },
-      'test.json'
-    )
-  check(true)
-  check(false)
-  for (const bad of ['true', 1, null]) expect(() => check(bad)).toThrow()
-  const flagged = { ...row, productRelatedFeed: true }
-  expect(validateSummaries([flagged, flagged]).size).toBe(1)
-  for (const other of [row, { ...row, productRelatedFeed: false }]) {
-    expect(() => validateSummaries([other, flagged])).toThrow('Conflicting productRelatedFeed')
+  const check = (fields: object) =>
+    validateFile('topic', { name: 'Test', resources: [{ ...row, ...fields }] }, 'test.json')
+  check({ productRelated: true, productRelatedFeed: false })
+  check({ productRelated: false, productRelatedFeed: true })
+  for (const key of ['productRelated', 'productRelatedFeed'] as const) {
+    check({ [key]: true })
+    check({ [key]: false })
+    for (const bad of ['true', 1, null]) expect(() => check({ [key]: bad })).toThrow()
+    const flagged = { ...row, [key]: true }
+    expect(validateSummaries([flagged, flagged]).size).toBe(1)
+    for (const other of [row, { ...row, [key]: false }]) {
+      expect(() => validateSummaries([other, flagged])).toThrow('Conflicting ' + key + ' values')
+    }
   }
 })
 

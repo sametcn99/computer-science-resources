@@ -5,7 +5,7 @@ import { metadataFor, resourceCopy, schemaPage } from '../../seo'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { ChevronRight, Globe, ArrowRight } from 'lucide-react'
+import { ChevronRight, Globe, ArrowRight, Info } from 'lucide-react'
 import { all, sections, searchTitles, pages, detailMetadata } from '../../catalog'
 import { resources, similarResources } from '../../recommendations'
 import {
@@ -187,6 +187,12 @@ export default async function Detail(props: Props) {
           <DetailActions row={row} />
         </div>
         <p>{summary}</p>
+        {metadata?.productRelated && (
+          <small className="mt-2 flex items-start gap-1.5 text-[13px] leading-5 text-(--soft)">
+            <Info aria-hidden="true" className="mt-[3px] size-[14px] shrink-0" />
+            Some articles cover the publisher’s own products.
+          </small>
+        )}
         {startingArticles(row.url).length > 0 && (
           <section aria-label="Reading suggestions" className="mt-4">
             <h2 className="text-base font-semibold">Start with the original writing</h2>

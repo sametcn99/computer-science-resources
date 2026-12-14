@@ -204,7 +204,7 @@ Find the category and topic under [data/resources](../data/resources/). For the 
 - Use a recognizable `name`. Write an original English `description` of 10–200 characters and a distinct `summary` of 100–800 characters. Describe the actual activity, organization and audience. An optional summary on the issue form becomes mandatory in the catalog.
 - Credit the original addition. Use `"addedBy": "csbuddy"` for editorial entries. For a suggestion from GitHub, record the opener’s login as `addedBy`, the positive `issueNumber` and their public `addedByName` if available. The avatar and username link to the original issue. Keep the credit unchanged when correcting, moving, pausing or restoring a listing.
 - For a new URL, get the UTC `addedAt` value with `date -u +%FT%TZ`. Replace the example timestamp. Preserve the first addition time across edits, moves, topic additions and restores. Future timestamps fail validation.
-- Check [product coverage in RSS](#review-product-coverage-in-rss) before setting `productRelatedFeed`.
+- Review [the resource](#review-product-coverage-in-a-resource) for `productRelated` and [its RSS posts](#review-product-coverage-in-rss) for `productRelatedFeed` separately.
 - Add an optional `exercise` of 10–800 characters for a concrete task. Keep the same summary, timestamp and exercise across exact URL memberships, including consistent omission of the exercise. Review price and access facts across all copies too.
 - Use `searchTitle` of 1–80 characters only when a name needs clarification. Keep the readable page in `url`. Feed addresses belong in [RSS settings](../data/rss/sources.json).
 - Check the [topic schema](../data/schemas/topic.json) for allowed fields. Put review notes and supporting evidence in the PR.
@@ -367,6 +367,12 @@ flowchart TD
 The first successful inventory import sets the baseline without announcing every entry. Later, a previously unseen URL qualifies when its addition date is after that baseline and within the 30-day retention window. A known previous URL in the move registry suppresses an announcement for its replacement. Adding a topic membership, correcting an entry or restoring a URL already in history does not create a fresh announcement. A previously announced item may remain visible until expiry.
 
 **An RSS-only exclusion controls publisher ingestion.** A new catalog-only lab can still receive a CSBuddy announcement because [announcements](../worker/rss/announcements.ts) use the full inventory. Preserve worker storage and the original addition date. Replacing the database changes the baseline.
+
+### Review product coverage in a resource
+
+Inspect the exact collection linked in the catalog, including when it has no feed. Look for repeated releases, tutorials, integrations or case studies about a product the author or publisher develops. Free tools can qualify. Check examples from different dates when available. A company byline, an isolated mention, general engineering work or coverage of third-party tools alone is insufficient. Assess promotional intent separately.
+
+Set `productRelated` to `true` for recurring coverage. Use `false` for a confirmed negative review or omit the field when uncertain. Preserve a previous review until verified. Keep the decision consistent across listings of the same URL. A true value adds a short note below the resource summary. Review `productRelatedFeed` independently because a feed can cover a different collection.
 
 ### Review product coverage in RSS
 

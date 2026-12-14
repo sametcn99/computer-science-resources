@@ -56,6 +56,10 @@
             "maximum": 9007199254740991,
             "description": "Resource suggestion in sametcn99/computer-science-resources."
           },
+          "productRelated": {
+            "type": "boolean",
+            "description": "Whether the resource regularly covers the publisher's own products, independently of RSS availability."
+          },
           "productRelatedFeed": {
             "type": "boolean",
             "description": "Whether reviewed feed posts regularly cover the publisher's own products. Omit when unverified or no feed is available."

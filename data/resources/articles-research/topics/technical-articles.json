@@ -269,6 +269,7 @@
     {
       "name": "Boot.dev Blog",
       "url": "https://www.boot.dev/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:22:00Z",
       "addedBy": "csbuddy",
       "description": "Browse written articles on backend development, computer science and software tooling.",
@@ -314,6 +315,7 @@
     {
       "name": "Deque Blog",
       "url": "https://www.deque.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Accessibility testing and web implementation.",
@@ -341,6 +343,7 @@
     {
       "name": "TPGi Blog",
       "url": "https://vispero.com/resources/category/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Accessibility engineering and standards.",
@@ -449,6 +452,7 @@
     {
       "name": "Java, SQL and jOOQ",
       "url": "https://blog.jooq.org/",
+      "productRelated": true,
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "SQL querying and Java data access.",
@@ -503,6 +507,7 @@
     {
       "name": "Jvns Wizard Zines Article Archive",
       "url": "https://wizardzines.com/",
+      "productRelated": true,
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Read illustrated guides to computing tools and systems.",
@@ -557,6 +562,7 @@
     {
       "name": "Bonfire – Technical Writing",
       "url": "https://bonfirenetworks.org/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse Bonfire – Technical Writing for written articles on networking and communication infrastructure.",
@@ -575,6 +581,7 @@
     {
       "name": "turbopuffer – Technical Writing",
       "url": "https://turbopuffer.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse turbopuffer – Technical Writing for written articles on database internals and data management and machine learning systems and applied methods.",
@@ -602,6 +609,7 @@
     {
       "name": "Google Cloud Blog",
       "url": "https://cloud.google.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse Google Cloud Blog for written articles on machine learning systems and applied methods and data engineering and analytics.",
@@ -611,6 +619,7 @@
     {
       "name": "Sketch – Technical Writing",
       "url": "https://www.sketch.com/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on graphics and visual computing.",
@@ -620,6 +629,7 @@
     {
       "name": "Android developers blog",
       "url": "https://developer.android.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on programming languages and compiler tooling.",
@@ -638,6 +648,7 @@
     {
       "name": "Tor Blog",
       "url": "https://blog.torproject.org/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on browser and front-end engineering.",
@@ -755,6 +766,7 @@
     {
       "name": "HAProxy blog",
       "url": "https://www.haproxy.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
@@ -764,6 +776,7 @@
     {
       "name": "HealthChecks.io blog",
       "url": "https://blog.healthchecks.io/",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
@@ -836,6 +849,7 @@
     {
       "name": "CDN77 blog",
       "url": "https://www.cdn77.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
@@ -1502,6 +1516,7 @@
     {
       "name": "Alibaba Qwen – Research Blog",
       "url": "https://qwen.ai/research",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read the Qwen team’s technical articles about language models, coding assistants and multimodal reasoning.",
@@ -1511,6 +1526,7 @@
     {
       "name": "Moonshot AI – Kimi Research Blog",
       "url": "https://www.kimi.com/en/blog/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Explore Kimi language models, multimodal perception and agents that coordinate across tasks.",
@@ -1520,6 +1536,7 @@
     {
       "name": "MiniMax Research Blog",
       "url": "https://www.minimax.io/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Read technical accounts of MiniMax models for coding, speech, image and video generation.",
@@ -1529,6 +1546,7 @@
     {
       "name": "SenseTime Research – SenseNova",
       "url": "https://www.sensetime.com/en/research",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Explore technical articles on multimodal models that interpret and generate visual content.",
@@ -1646,6 +1664,7 @@
     {
       "name": "Cohere – AI Engineering and Research Blog",
       "url": "https://cohere.com/blog",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Explore technical articles on enterprise language models, embeddings and search.",
@@ -1700,6 +1719,7 @@
     {
       "name": "DeepSeek – Research and News",
       "url": "https://www.deepseek.com/en/news/",
+      "productRelated": true,
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Follow DeepSeek R1, V3 and V4 releases and read about reasoning, sparse attention and long contexts.",
