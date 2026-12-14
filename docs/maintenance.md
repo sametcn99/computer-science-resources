@@ -98,11 +98,19 @@ Next.js renders each 1200 × 630 PNG on its first request and caches the result.
 
 Run `bun run check:social` against the local production server to verify every page’s image tags, PNG dimensions and uniqueness. This requests every image, so the first run takes longer than a cached run.
 
+## Review incoming issues
+
+Use [$triage-csbuddy-issues](../.agents/skills/triage-csbuddy-issues/SKILL.md) to review open issues or specific numbers. It compares each thread with the current form and researches submitted links. It traces maintainer questions and subsequent replies, flags unresolved changes of scope and cites approval for each accepted URL. Each issue’s action list compares its type, labels and applicable issue fields with the verified request. It shows current and proposed values with reasons, flags inaccessible fields and states when no changes are needed. For new resources and replacement links, the report assesses promotion in the material and in the submission separately. It also checks RSS posts for recurring coverage of the publisher’s own products and recommends a `productRelatedFeed` value when verified. It cites supporting and contrary evidence, flags uncertainty and explains the effect on the editorial recommendation. A review leaves the repository and GitHub unchanged.
+
+After adding an issue submission, [recheck RSS before replying](../.agents/skills/triage-csbuddy-issues/SKILL.md#follow-up-after-an-addition). If no feed is found and discovery is enabled, explain in one sentence that new posts will appear automatically in [CSBuddy’s RSS reader](https://csbuddy.dev/rss) once the publisher adds a feed and CSBuddy detects it. For an existing feed, describe its verified status. Respect discovery restrictions. Immediately before an authorized reply, the skill uses GitHub CLI and `jq` to check the issue opener’s star status. It requests a star only when the full check confirms the user has not starred the repository.
+
 ## Discover new resources
 
 Use the repository skill `$discover-resources` under `.agents/skills/discover-resources/` to search the web and review candidates before importing them. For example, ask “Find free SQL labs that teach transaction isolation without requiring an account.” The skill checks access, pricing and duplicates, then explains each numbered suggestion and its proposed topic. Reply with the numbers to add, select all or decline. Only approved entries go into the catalog.
 
 ## Import several resources
+
+Set `addedBy` to `csbuddy` for editorial additions. For accepted issue submissions, follow the [credit fields](../CONTRIBUTING.md#required-fields). Every listing of a URL must carry identical credit.
 
 Set `addedAt` in each entry. Use the current UTC timestamp from `date -u +%FT%TZ` for new resources. Preserve existing timestamps across topics and URL moves. Invalid dates, future timestamps and conflicting dates for one URL fail validation.
 
@@ -117,6 +125,7 @@ Use [merge_resources.ts](../scripts/merge_resources.ts) for batches targeting ex
       "name": "Example Systems Journal",
       "url": "https://example.org/systems/",
       "addedAt": "2026-05-17T12:00:00Z",
+      "addedBy": "csbuddy",
       "description": "Explore memory allocators and scheduler behavior through small experiments.",
       "summary": "Read a developer’s experiments with allocation strategies and thread scheduling. Compare memory traces and benchmark results to understand how workloads affect latency.",
       "price": "free"
@@ -127,6 +136,7 @@ Use [merge_resources.ts](../scripts/merge_resources.ts) for batches targeting ex
       "name": "Example SQL Lab",
       "url": "https://example.org/sql",
       "addedAt": "2026-05-17T12:00:00Z",
+      "addedBy": "csbuddy",
       "description": "Practice SQL joins with sample orders and customers.",
       "summary": "Work through a series of SQL joins using sample orders and customers. Each exercise shows the expected rows so beginners can check how missing values affect the result.",
       "price": "free"
@@ -406,7 +416,7 @@ Use the repository skill `$update-rss-integrations` in `.agents/skills/update-rs
 
 ## Page revision history
 
-The metadata worker reconciles the complete inventory at startup, including `bun worker/main.ts --init`. Schema 7 adds `resource_exercises` and `page_revisions`. Removing an exercise or its resource clears the corresponding exercise row. The worker compares the canonical page fingerprints in one transaction. A new or changed path gets a timestamp, unchanged paths retain their date and deleted paths disappear. An exercise edit affects the resource detail fingerprint. `addedAt`, ranking refreshes, styles and deployment times do not reset these dates. Sitemap dates use Europe/Istanbul.
+The metadata worker reconciles the complete inventory at startup, including `bun worker/main.ts --init`. Schema 7 adds `resource_exercises` and `page_revisions`. Removing an exercise or its resource clears the corresponding exercise row. The worker compares the canonical page fingerprints in one transaction. A new or changed path gets a timestamp, unchanged paths retain their date and deleted paths disappear. Changing an exercise or GitHub contributor credit affects the resource detail fingerprint. `addedAt`, ranking refreshes, styles and deployment times do not reset these dates. Sitemap dates use Europe/Istanbul.
 
 A new database records an undated baseline. The Docker worker build attempts to recover the last published dates from a pinned GitHub revision, verifies its SHA-256 digest and keeps only exact content matches. Offline builds can proceed with unknown dates. A missing database, an older schema or a fingerprint mismatch causes the web app to omit the affected `lastmod` values.
 

@@ -1,7 +1,8 @@
 name: Report a performance issue
 description: Report slow loading, laggy search, uneven scrolling or slow RSS rendering.
 title: '[Performance] '
-labels: [bug]
+type: Bug
+labels: ['bug', 'performance']
 body:
   - type: input
     id: page

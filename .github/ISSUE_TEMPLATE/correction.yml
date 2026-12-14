@@ -1,6 +1,8 @@
 name: Correct a resource
 description: Report a broken link, inaccurate summary, pricing change, or preview issue.
 title: '[Correction] '
+type: Task
+labels: ['catalog', 'resource: correction']
 body:
   - type: markdown
     attributes:

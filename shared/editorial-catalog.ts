@@ -1,7 +1,7 @@
 import priority from '../data/catalog-settings/editorial-priority.json'
 import moves from '../data/resource-moves.json'
 import { readCatalog, interleave } from '../data/catalog'
-import type { Entry } from './resources'
+import type { Entry, ResourceMetadata } from './resources'
 import type { RankCatalog } from './runtime/catalog-order'
 
 // Keep the first listing for a URL within each independent collection.
@@ -30,10 +30,16 @@ const catalog = await readCatalog()
 export const searchTitles = new Map<string, string>()
 // Only group verified redirects. Distinct paths on the same host can teach different subjects.
 const aliases = new Map(moves.map((move) => [move.previous, move.current]))
+// Only store non-default detail metadata. Keep it out of search results and card payloads.
+export const detailMetadata = new Map<string, ResourceMetadata>()
 export const summaries = new Map<string, string>()
 for (const category of catalog)
   for (const topic of category.subcategories)
     for (const row of topic.resources) {
+      if (row.issueNumber || row.productRelatedFeed !== undefined) {
+        const { addedBy, addedByName, issueNumber, productRelatedFeed } = row
+        detailMetadata.set(row.url, { addedBy, addedByName, issueNumber, productRelatedFeed })
+      }
       if (!summaries.has(row.url)) summaries.set(row.url, row.summary)
       if (row.searchTitle) searchTitles.set(row.url, row.searchTitle)
     }

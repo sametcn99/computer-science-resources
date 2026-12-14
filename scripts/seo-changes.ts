@@ -1,8 +1,8 @@
-import { all, pages, summaries, searchTitles } from '../shared/catalog'
+import { all, pages, summaries, searchTitles, detailMetadata } from '../shared/catalog'
 import { revisions } from '../shared/page-revisions'
 import { origin } from '../web/app/shared'
 import { mkdir } from 'node:fs/promises'
-const current = Object.fromEntries(revisions(all, pages, summaries, searchTitles))
+const current = Object.fromEntries(revisions(all, pages, summaries, searchTitles, detailMetadata))
 const root = '.performance/search'
 await mkdir(root, { recursive: true })
 const baseline = Bun.file(root + '/published.json')

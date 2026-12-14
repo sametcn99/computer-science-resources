@@ -1,10 +1,10 @@
-import { prices } from '../shared/resources'
+import { prices, type ResourceMetadata } from '../shared/resources'
 
 type Named = { name: string; order?: number; searchTitle?: string }
 type Category = Named & { description: string; icon: string; label?: string }
 type Topic = Named & {
   description?: string
-  resources: {
+  resources: (ResourceMetadata & {
     searchTitle?: string
     name: string
     url: string
@@ -14,7 +14,7 @@ type Topic = Named & {
     description: string
     summary: string
     price: string
-  }[]
+  })[]
 }
 type Leaf = Topic & { id: string }
 type CatalogTopic = Leaf & { subtopics?: Leaf[] }

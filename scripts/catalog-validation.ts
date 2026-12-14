@@ -1,5 +1,5 @@
 import video from '../data/catalog-settings/video.json'
-import { resourceTimestamp } from '../shared/resources'
+import { resourceTimestamp, type ResourceMetadata } from '../shared/resources'
 import { basename } from 'node:path'
 import Ajv from 'ajv'
 import groupSchema from '../data/schemas/topic-group.json'
@@ -62,18 +62,35 @@ export function validateFile(kind: keyof typeof validators, data: unknown, path:
 }
 
 export function validateSummaries(
-  entries: Iterable<{
-    url: string
-    addedAt: string
-    exercise?: string
-    summary: string
-    description: string
-  }>
+  entries: Iterable<
+    ResourceMetadata & {
+      url: string
+      addedAt: string
+      exercise?: string
+      summary: string
+      description: string
+    }
+  >
 ) {
   const summaries = new Map<string, string>()
   const dates = new Map<string, string>()
   const exercises = new Map<string, string | undefined>()
-  for (const { url, addedAt, exercise, summary, description } of entries) {
+  const detailMetadata = new Map<string, ResourceMetadata>()
+  for (const row of entries) {
+    const { url, addedAt, exercise, summary, description } = row
+    const previous = detailMetadata.get(url)
+    if (previous && previous.productRelatedFeed !== row.productRelatedFeed)
+      throw Error('Conflicting productRelatedFeed values for ' + url + '. Review every topic.')
+    if (
+      previous &&
+      (previous.addedBy !== row.addedBy ||
+        previous.addedByName !== row.addedByName ||
+        previous.issueNumber !== row.issueNumber)
+    )
+      throw Error(
+        'Conflicting attribution for ' + url + '. Preserve the original credit in every topic.'
+      )
+    detailMetadata.set(url, row)
     if (exercises.has(url) && exercises.get(url) !== exercise)
       throw Error('Conflicting exercises for ' + url + '. Use the same exercise in every topic.')
     exercises.set(url, exercise)

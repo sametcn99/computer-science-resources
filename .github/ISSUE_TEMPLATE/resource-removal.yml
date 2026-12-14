@@ -1,6 +1,8 @@
 name: Request removal of a resource
 description: Request that a resource be removed from the catalog or from specific topics.
 title: '[Resource removal] '
+type: Task
+labels: ['catalog', 'resource: removal']
 body:
   - type: markdown
     attributes:

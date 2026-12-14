@@ -9,6 +9,7 @@
       "name": "Aphyr – Technical Posts",
       "url": "https://aphyr.com/posts",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Browse written articles about distributed systems, consistency and reliability.",
       "summary": "The archive contains accounts of testing how systems behave when nodes or networks fail, plus explanations of distributed computing concepts. The write-ups connect observed results with the guarantees a system claims.",
       "price": "free",
@@ -18,6 +19,7 @@
       "name": "Martin Kleppmann's Writing Archive",
       "url": "https://martin.kleppmann.com/archive.html",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read written articles about distributed data systems, replication and collaboration.",
       "summary": "The archive combines technical essays with research-oriented writing, including how shared data is synchronized. Readers can follow discussions of consistency and local-first software through examples and references to papers.",
       "price": "free",
@@ -27,6 +29,7 @@
       "name": "Antirez's Blog",
       "url": "https://antirez.com/latest/0",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Written articles on systems programming and database design.",
       "summary": "Antirez's Blog collects articles on systems programming and database design. Browse its archive for firsthand notes about implementing Redis, programming language ideas and designing system software.",
       "price": "free"
@@ -35,6 +38,7 @@
       "name": "Haki Benita – Technical Writing",
       "url": "https://hakibenita.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Haki Benita – Technical Writing for written articles on database internals and data management.",
       "summary": "Haki Benita – Technical Writing collects written work on database internals and data management. The archive includes multiple articles on database internals and data management, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -43,6 +47,7 @@
       "name": "Adam Marcus – Technical Writing",
       "url": "https://blog.marcua.net/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Adam Marcus – Technical Writing for written articles on database internals and data management.",
       "summary": "Adam Marcus – Technical Writing collects written work on database internals and data management. Recurring subjects include database, postgres. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -51,6 +56,7 @@
       "name": "Alex Miller – Technical Writing",
       "url": "https://transactional.blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Alex Miller – Technical Writing for written articles on database internals and data management.",
       "summary": "Alex Miller – Technical Writing collects written work on database internals and data management. Recurring subjects include database, transaction. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -59,6 +65,7 @@
       "name": "Julian Hyde – Technical Writing",
       "url": "https://blog.hydromatic.net/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Julian Hyde – Technical Writing for written articles on database internals and data management and data engineering and analytics.",
       "summary": "Julian Hyde – Technical Writing collects written work on database internals and data management and data engineering and analytics. The archive includes multiple articles on database internals and data management, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -67,6 +74,7 @@
       "name": "Mark Callaghan – Technical Writing",
       "url": "https://smalldatum.blogspot.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Mark Callaghan – Technical Writing for written articles on back-end development and application architecture and database internals and data management.",
       "summary": "Mark Callaghan – Technical Writing collects written work on back-end development and application architecture and database internals and data management. The archive includes multiple articles on back-end development and application architecture, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -75,6 +83,7 @@
       "name": "Peter Eisentraut – Technical Writing",
       "url": "https://peter.eisentraut.org/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Peter Eisentraut – Technical Writing for written articles on database internals and data management and programming languages and compiler tooling.",
       "summary": "Peter Eisentraut – Technical Writing collects written work on database internals and data management and programming languages and compiler tooling. The archive includes multiple articles on database internals and data management, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -83,6 +92,7 @@
       "name": "Tanel Poder – Technical Writing",
       "url": "https://tanelpoder.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Tanel Poder – Technical Writing for written articles on Linux and operating-system engineering and database internals and data management.",
       "summary": "Tanel Poder – Technical Writing collects written work on Linux and operating-system engineering and database internals and data management. Recurring subjects include linux, kernel, unix. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -91,6 +101,7 @@
       "name": "Brandur Leach – Articles",
       "url": "https://brandur.org/articles",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on API design, databases and reliable background work.",
       "summary": "The articles connect API behavior to transactions and queues. Trace what happens to an operation when a client retries after a partial failure.",
       "price": "free"
@@ -99,6 +110,7 @@
       "name": "Craig Kerstiens – Postgres Articles",
       "url": "https://www.craigkerstiens.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on PostgreSQL and practical database administration.",
       "summary": "Browse SQL examples and operational notes. Look for ways to inspect a database’s behavior before deciding whether an index or a query needs attention.",
       "price": "free"
@@ -107,6 +119,7 @@
       "name": "Hubert Lubaczewski – depesz",
       "url": "https://www.depesz.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on PostgreSQL features and query execution.",
       "summary": "The Waiting for PostgreSQL series walks through changes with runnable SQL. Compare the output before and after a feature is introduced.",
       "price": "free"
@@ -115,6 +128,7 @@
       "name": "Paul Ramsey – Spatial Database Articles",
       "url": "https://blog.cleverelephant.ca/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Explore articles about PostGIS, geometry and open source geospatial software.",
       "summary": "Follow examples that manipulate geographic data in SQL. Examine how geometry types and spatial indexes affect the work needed to answer a query.",
       "price": "free"
@@ -123,6 +137,7 @@
       "name": "Markus Winand – Use The Index, Luke! Blog",
       "url": "https://use-the-index-luke.com/blog",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Study SQL indexing and database performance.",
       "summary": "Use the articles to relate a query predicate to the access path chosen by a database. Compare behavior across engines when the same index is available.",
       "price": "free"
@@ -131,6 +146,7 @@
       "name": "Ben Johnson – Go Beyond",
       "url": "https://www.gobeyond.dev/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read technical notes on Go application design and databases.",
       "summary": "Follow the articles on organizing Go packages and building persistent systems. Trace how an interface separates domain logic from storage details.",
       "price": "free"
@@ -139,6 +155,7 @@
       "name": "Oren Eini – Ayende @ Rahien",
       "url": "https://ayende.com/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on database internals and .NET performance.",
       "summary": "Read about implementing storage engines and diagnosing production issues. Trace how changes in memory allocation or disk access affect a database workload.",
       "price": "free"
@@ -147,6 +164,7 @@
       "name": "Vlad Mihalcea – Persistence Articles",
       "url": "https://vladmihalcea.com/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Explore articles about Hibernate, JPA and relational databases.",
       "summary": "Compare Java persistence mappings with the SQL they produce. Look for changes in query count and transaction behavior when relationships are loaded.",
       "price": "free"
@@ -155,6 +173,7 @@
       "name": "Brent Ozar – SQL Server Blog",
       "url": "https://www.brentozar.com/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on SQL Server troubleshooting and query tuning.",
       "summary": "Follow examples of diagnosing slow queries. Use the plans and measurements to distinguish an indexing problem from a poor estimate or resource contention.",
       "price": "free"
@@ -163,6 +182,7 @@
       "name": "Paul Randal – In Recovery",
       "url": "https://www.sqlskills.com/blogs/paul/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on SQL Server storage, logging and recovery.",
       "summary": "Explore examples of how pages, logs and backups fit together. Trace which records a database needs to restore a consistent state after a failure.",
       "price": "free"
@@ -171,6 +191,7 @@
       "name": "Kimberly Tripp – SQL Server Blog",
       "url": "https://www.sqlskills.com/blogs/kimberly/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Explore articles about index design and SQL Server query planning.",
       "summary": "Read worked examples of key selection and index maintenance. Compare the read benefits of an index with its storage and update costs.",
       "price": "free"
@@ -179,6 +200,7 @@
       "name": "Erin Stellato – The SQL Sequel",
       "url": "https://www.sqlskills.com/blogs/erin/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Study SQL Server diagnostics and performance history.",
       "summary": "Browse archived investigations of SQL Server workloads. Use historical measurements to tell whether a slow query changed its plan or its input.",
       "price": "free"
@@ -187,6 +209,7 @@
       "name": "Tobias Petry – SQL for Devs",
       "url": "https://sqlfordevs.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on SQL techniques for application developers.",
       "summary": "Use short examples to solve a specific data access problem. Compare the database features used in each solution with those available in your SQL dialect.",
       "price": "free"
@@ -195,6 +218,7 @@
       "name": "tobilg.com",
       "url": "https://tobilg.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read tobilg.com on SQL and DuckDB.",
       "summary": "Read “Speaking other SQL dialects to DuckDB with the polyglot extension” alongside “Hosting your own signed DuckDB extensions on S3-compatible storage”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -203,6 +227,7 @@
       "name": "Finn Völkel",
       "url": "https://finnvolkel.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Finn Völkel on queries, database and API.",
       "summary": "Read “Triplox Log 2 - Incremental queries in Triplox” alongside “Triplox Log 1 - Introduction”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -211,6 +236,7 @@
       "name": "Josh Brody",
       "url": "https://josh.mn",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Josh Brody on PostgreSQL, developers and code.",
       "summary": "Read “PostgreSQL internals explained for developers: Understanding SELECT” alongside “The moat was never the code”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -219,6 +245,7 @@
       "name": "zayenz.se",
       "url": "https://zayenz.se",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read zayenz.se on query and agentic.",
       "summary": "For developers working with persistent data, the archive pairs “Introducing Zirql, an embeddable query language” with “zdev 1.0: yet another agentic loop, this one is mine”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -227,6 +254,7 @@
       "name": "hartenfeller.dev",
       "url": "https://hartenfeller.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read hartenfeller.dev on Security, Database and JavaScript.",
       "summary": "Read “Deep Data Security is here to stay #JoelKallmanDay” alongside “Programmatic Tool Calling in the Oracle Database with MLE JavaScript”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -235,6 +263,7 @@
       "name": "Max Halford",
       "url": "https://maxhalford.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Max Halford on SQL and engineering.",
       "summary": "Start with “Squill: my canvas for writing SQL” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “My unvarnished guide to solution engineering”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -243,6 +272,7 @@
       "name": "Ben E. C. Boyter",
       "url": "https://boyter.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering in “Sloc Cloc and Code - Did I just get Buster Scrugged?” and related posts.",
       "summary": "For developers working on shared codebases, the archive pairs “Sloc Cloc and Code - Did I just get Buster Scrugged?” with “Sloc Cloc and Code 4.0 (scc) - Finding the files that need the most attention”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -251,6 +281,7 @@
       "name": "Dean Markwick",
       "url": "https://dm13450.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Dean Markwick on Database, Python and AI.",
       "summary": "Read “Big Ticks and Small Ticks in Equity Microstructure” alongside “The Joys of Free Cloudflare”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -259,6 +290,7 @@
       "name": "Emil Privér",
       "url": "https://priver.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Emil Privér on observability and Code.",
       "summary": "Start with “Building an observability service” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Improving My Health Improved My Code”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -267,6 +299,7 @@
       "name": "Alex Plescan",
       "url": "https://alexplescan.com/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Alex Plescan on SQLite, websites and server.",
       "summary": "For developers working with persistent data, the archive pairs “bigdraw: I made a collaborative drawing site” with “Just for fun: animating a mosaic of 90s GIFs”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -275,6 +308,7 @@
       "name": "The Dark Side",
       "url": "https://thedarkside.frantzmiccoli.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read The Dark Side on query, algorithm and machine learning.",
       "summary": "Read “Pragmatic Edition Distance” alongside “I Am Fine”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -283,6 +317,7 @@
       "name": "Zikani's Blog",
       "url": "https://code.zikani.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage through “How to populate a PostgreSQL test container in Go for integration testing” and related posts.",
       "summary": "For developers working with persistent data, the archive pairs “How to populate a PostgreSQL test container in Go for integration testing” with “Generating test data in JSON, CSV and SQL formats using Go and Faker”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -291,6 +326,7 @@
       "name": "all night diner",
       "url": "https://micropipes.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read all night diner on PostgreSQL and password.",
       "summary": "Read “Firefox Sync adds official PostgreSQL support” alongside “Mozilla Accounts password hashing upgrades”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -299,6 +335,7 @@
       "name": "pthorpe92.dev",
       "url": "https://pthorpe92.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read pthorpe92.dev on databases, API and compiler.",
       "summary": "Start with “The absolute beginners guide to databasemaxxing” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “You can do better”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -307,6 +344,7 @@
       "name": "The DataNinja",
       "url": "https://pankajtw.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read The DataNinja on ClickHouse, APIs and self-hosted.",
       "summary": "For developers working with persistent data, the archive pairs “Project: UPI Daily Spend Tracker” with “Fixing Prod Query Slowdowns Caused by MySQL open_files_limit”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -315,6 +353,7 @@
       "name": "Robert Vitonsky",
       "url": "https://vitonsky.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Robert Vitonsky on Queries and Open source.",
       "summary": "Start with “Nano Queries, a state of the art Query Builder” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “Open source product is a marketing tool”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -323,6 +362,7 @@
       "name": "mattrighetti",
       "url": "https://mattrighetti.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read mattrighetti on Rust, developer and server.",
       "summary": "Read “TTY and Buffering” alongside “Too Many Open Files”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -331,6 +371,7 @@
       "name": "Databases & Life",
       "url": "https://www.databasesandlife.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Databases & Life on code and Git.",
       "summary": "Read “Avoid aligning keys and values in source code unnecessarily” alongside “Git loses untracked files during \"stash\" if there are conficts”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -339,6 +380,7 @@
       "name": "Catalin Ionescu",
       "url": "https://catalinionescu.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Catalin Ionescu on AI, Rails and databases.",
       "summary": "For developers evaluating AI tools, the archive pairs “Building an AI agent inside a 7-year old Rails application” with “How to connect to multiple databases in Ruby on Rails 7”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -347,6 +389,7 @@
       "name": "Philip O'Toole",
       "url": "https://philipotoole.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage in “Loading the dice in SQLite” and related posts.",
       "summary": "Start with “Loading the dice in SQLite” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “Teaching distributed SQLite to agree on what time it is”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -355,6 +398,7 @@
       "name": "A Token of My Extreme",
       "url": "https://tomscii.sig7.se",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read A Token of My Extreme on SQL, website and Unix.",
       "summary": "Read “Loggia: An interactive log viewer” alongside “New in Barium & ChessLab, 2026/Q1”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -363,6 +407,7 @@
       "name": "Josh Strange",
       "url": "https://joshstrange.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Josh Strange on Agent, Postgres and GitHub.",
       "summary": "Start with “Whose Agent Is It, Anyway?” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Nightly Postgres Backups via GitHub Actions”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -371,6 +416,7 @@
       "name": "Karn Wong",
       "url": "https://karnwong.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Karn Wong on postgres and networking.",
       "summary": "For developers working with persistent data, the archive pairs “In-place postgres upgrade with CloudNativePG” with “On-site networking setup with 5G network”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -379,6 +425,7 @@
       "name": "boringSQL",
       "url": "https://boringsql.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read boringSQL on Postgres and B-tree.",
       "summary": "Start with “One Postgres branch after another” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “B-tree pages, sorted and sparse”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -387,6 +434,7 @@
       "name": "¬ just serendipity 🍀",
       "url": "https://perrotta.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read ¬ just serendipity 🍀 on postgresql, linux and macos.",
       "summary": "Start with “postgresql: from 18 to 19 on alpine linux” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “macos: meetingbar for calendar events”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -395,6 +443,7 @@
       "name": "Alán's blog",
       "url": "https://quasimorphic.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and data storage through “A Compression Baseline for Image-Based Profiling” and related posts.",
       "summary": "Read “A Compression Baseline for Image-Based Profiling” alongside “Exploring the MBTA public dataset using DuckDB”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -403,6 +452,7 @@
       "name": "matduggan.com",
       "url": "https://matduggan.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read matduggan.com on software and ClickHouse.",
       "summary": "Read “So all software is free as in money now?” alongside “ClickHouse Will Let You Be Wrong at Scale”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -411,6 +461,7 @@
       "name": "Misframe",
       "url": "https://misfra.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Misframe on Code and Software.",
       "summary": "For developers working on shared codebases, the archive pairs “When Will We Stop Reading Code?” with “Software design”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -419,6 +470,7 @@
       "name": "Sam Clarke",
       "url": "https://samclarke.uk/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Sam Clarke on AI and database.",
       "summary": "For developers evaluating AI tools, the archive pairs “AI bots and the open internet” with “The plane makers database”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -427,6 +479,7 @@
       "name": "Andrew Atkinson",
       "url": "https://andyatkinson.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Andrew Atkinson on PostgreSQL, Rails and Ruby.",
       "summary": "Start with “PostgreSQL in the 2026 Ruby on Rails Community Survey and Book Giveaways” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “Let's Get Down to Business with Rails and PostgreSQL”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -435,6 +488,7 @@
       "name": "tetrakai",
       "url": "https://karla.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read tetrakai on inference and Postgres.",
       "summary": "Read “Staying up when inference providers go down” alongside “Speeding up Postgres queries 1000x with a single typecast”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -443,6 +497,7 @@
       "name": "Doug's Place",
       "url": "https://douglascuthbertson.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Doug's Place on Sqlite, Performance and Test.",
       "summary": "Start with “Sqlite Performance” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “A Simple Unit Test Framework”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -451,6 +506,7 @@
       "name": "Martin Lysk",
       "url": "https://blog.lysk.tech",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Martin Lysk on claude, SQLite and Git.",
       "summary": "Read “Markleft: How I review claude plans in Markdown” alongside “SQLite on Git, Part II: Unlocking Zlib's less known Feature”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -459,6 +515,7 @@
       "name": "Jiby's toolbox",
       "url": "https://jiby.tech",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Jiby's toolbox on SQLite and DuckDB.",
       "summary": "For developers working with persistent data, the archive pairs “Solving Wordle with information theory and SQLite” with “Full-text search using DuckDB”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -467,6 +524,7 @@
       "name": "quantike",
       "url": "https://quantike.xyz",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read quantike on DuckDB, Editor and Zig.",
       "summary": "For developers working with persistent data, the archive pairs “DuckDB Queries from the Comfort of Your Editor” with “On upgrading to Zig 0.14.0, language servers, and unstable software”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -475,6 +533,7 @@
       "name": "Hello! 👋",
       "url": "https://www.viblo.se",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Hello! 👋 on Packages, AI and SQL.",
       "summary": "Start with “Packages release more often than ever. Or do they?” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Are AI SQL yet?”. Which language features or library choices shape the result?",
       "price": "free"
@@ -483,6 +542,7 @@
       "name": "Peter Dev",
       "url": "https://www.ptrdev.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Peter Dev on PostgreSQL, AI and Software.",
       "summary": "Start with “Saga in Go with Kafka, PostgreSQL, and the Outbox Pattern” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “Thoughts on Beign a Software Engineer in the age of AI”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -491,6 +551,7 @@
       "name": "Binary Igor",
       "url": "https://binaryigor.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Binary Igor on Frontend, MongoDB and Performance.",
       "summary": "For web developers, the archive pairs “Modern Frontend Complexity: essential or accidental?” with “JSON Documents Performance, Storage and Search: MongoDB vs PostgreSQL”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -499,6 +560,7 @@
       "name": "jorin.me",
       "url": "https://jorin.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read jorin.me on AI, DuckDB and website.",
       "summary": "Read “Building Taleshape” alongside “Clickhouse for Embedded Analytics: First Impressions and Unexpected Challenges”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -507,6 +569,7 @@
       "name": "nbailey.ca",
       "url": "https://nbailey.ca/post",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read nbailey.ca on GitHub, Postgres and Kubernetes.",
       "summary": "For developers refining their workflow, the archive pairs “Deploy to Cloudfront from GitHub using OpenID Connect” with “Backup Postgres databases with Kubernetes CronJobs”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -515,6 +578,7 @@
       "name": "jack.bonatak.is",
       "url": "https://jack.bonatak.is",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read jack.bonatak.is on Postgres and coding.",
       "summary": "Start with “Fixing Postgres table bloat with pg_repack” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “Vibe coding but better”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -523,6 +587,7 @@
       "name": "Dizzy zone",
       "url": "https://dizzy.zone",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Dizzy zone on Https and Redis.",
       "summary": "For web developers, the archive pairs “Pangolin Private Resources With Domain Https” with “Redis is fast - I'll cache in Postgres”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -531,6 +596,7 @@
       "name": "fhur.me",
       "url": "https://fhur.me/posts",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read fhur.me on database and programmer.",
       "summary": "Start with “Maybe the database got it right” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “Why strength training? A programmer's perspective”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -539,6 +605,7 @@
       "name": "Feep! blog",
       "url": "https://search.feep.dev/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and data storage through “Replacing CloudFlare Tunnel with a self-hosted server” and related posts.",
       "summary": "Start with “Replacing CloudFlare Tunnel with a self-hosted server” and identify dependencies and possible points of failure. For developers operating services, the next reading is “DuckDB + Parquet for looking at links”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -547,6 +614,7 @@
       "name": "tanin",
       "url": "https://tanin.nanakorn.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and software engineering through “2 tips on self-hosting GlitchTip” and other articles.",
       "summary": "Start with “2 tips on self-hosting GlitchTip” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “<input type=\"password\" maxlength=\"20\"> prevents me from logging into Vanguard”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -555,6 +623,7 @@
       "name": "Erik Ejlskov Jensen",
       "url": "https://erikej.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read personal accounts of data storage and infrastructure on Erik Ejlskov Jensen.",
       "summary": "For developers working with persistent data, “T-SQL Analyzer: From getting started to deep dives - 2 new rules and a try-out web site” is a starting point to compare the cost of reading data with the cost of maintaining it. Follow it with “sqlpackage can now skip Windows users and other Azure incompatible objects when exporting a .bacpac” and compare the two accounts. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -563,6 +632,7 @@
       "name": "Ardent Performance Computing",
       "url": "https://ardentperf.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage through “Postgres 18.7 Debian and Redhat Packagers Protect You” and other articles.",
       "summary": "In “Postgres 18.7 Debian and Redhat Packagers Protect You”, developers working with persistent data can look for the assumptions behind the author’s conclusions. Read “Postgres 18.7 minor breaks ABI compatibility again” next. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -571,6 +641,7 @@
       "name": "malisper.me",
       "url": "https://malisper.me/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and software engineering through “Fixing Postgres’s biggest mistakes” and other articles.",
       "summary": "Read “Fixing Postgres’s biggest mistakes” alongside “Programming at Light Speed: Building the Gravity Query Engine”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -579,6 +650,7 @@
       "name": "Manish R Jain",
       "url": "https://manishrjain.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and infrastructure through “Egres: A Postgres-compatible database for heavy, multi-tenant workloads” and other articles.",
       "summary": "In “Egres: A Postgres-compatible database for heavy, multi-tenant workloads”, developers working with persistent data can look for the assumptions behind the author’s conclusions. Read “Docovia: The Land for Your Docs” next. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -587,6 +659,7 @@
       "name": "nguyengineer.dev",
       "url": "https://nguyengineer.dev",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage through “Scaling database practices” and other articles.",
       "summary": "Read “Scaling database practices” alongside “Migrating a decade of production data from an abandoned database (RethinkDB) to MongoDB”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -595,6 +668,7 @@
       "name": "rntz's blog",
       "url": "https://www.rntz.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and programming through “Evaluation order and nontermination in query languages” and other articles.",
       "summary": "In “Evaluation order and nontermination in query languages”, developers working with persistent data can look for the assumptions behind the author’s conclusions. Read “Deconstructing Datalog” next. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -603,6 +677,7 @@
       "name": "Vic Demuzere",
       "url": "https://vic.demuzere.be/articles/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and data storage through “Watch out for Cloudflare's new AI discovery feature” and other articles.",
       "summary": "For developers operating services, “Watch out for Cloudflare's new AI discovery feature” is a starting point to identify dependencies and possible points of failure. Follow it with “Generating UUIDs in SQLite” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -611,6 +686,7 @@
       "name": "Island94.org",
       "url": "https://island94.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and web development through “One weird trick to start services like Postgres faster on GitHub Actions” and other articles.",
       "summary": "Read “One weird trick to start services like Postgres faster on GitHub Actions” alongside “Bad requests and the dream of a quiet Rails app”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -619,6 +695,7 @@
       "name": "Fernando Simões",
       "url": "https://frn.sh/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and web development through “A short history of read streams in Postgres” and other articles.",
       "summary": "Read “A short history of read streams in Postgres” alongside “A Node.js heap mystery”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -627,6 +704,7 @@
       "name": "Andy Mabbett, aka pigsonthewing.",
       "url": "https://pigsonthewing.org.uk/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and software engineering through “Remembering War Memorials” and other articles.",
       "summary": "Read “Remembering War Memorials” alongside “Developer needed to make Wikidata’s geographical data compatible with GPS tools”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -635,6 +713,7 @@
       "name": "domas mituzas",
       "url": "https://dom.as/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and data storage through “poortrace: poor man’s bpftrace” and other articles.",
       "summary": "Read “poortrace: poor man’s bpftrace” alongside “MySQL does not need SQL”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -643,6 +722,7 @@
       "name": "Adventures in Open Source Software",
       "url": "https://www.adventuresinoss.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and data storage through “2026 Open Source Summit EU - Prague” and other articles.",
       "summary": "Read “2026 Open Source Summit EU - Prague” alongside “2026 Postgres Summit US - New York City”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -651,6 +731,7 @@
       "name": "Tomas Vondra",
       "url": "https://vondra.me/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and data storage through “Are we reverting patches because of bugs found by AI?” and other articles.",
       "summary": "Start with “Are we reverting patches because of bugs found by AI?” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Postgres development activity”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -659,6 +740,7 @@
       "name": "Ahmet Zeybek",
       "url": "https://zeybek.dev/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and data storage through “How camouflage.nvim masks secrets in Neovim without leaking a frame” and other articles.",
       "summary": "In “How camouflage.nvim masks secrets in Neovim without leaking a frame”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Just use Postgres, until it actually hurts” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -667,6 +749,7 @@
       "name": "Phil Booth's Blog",
       "url": "https://philbooth.me/blog",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “Very niche software, part 2” and other articles.",
       "summary": "For developers working on shared codebases, “Very niche software, part 2” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Very niche software, part 1” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -675,6 +758,7 @@
       "name": "Anantha Kumaran",
       "url": "https://ananthakumaran.in/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and data storage through “Pimacs - An Emacs UI for Pi” and other articles.",
       "summary": "Read “Pimacs - An Emacs UI for Pi” alongside “Clickhouse table per tenant in production”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -683,6 +767,7 @@
       "name": "Mohammad Faani",
       "url": "https://mfaani.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and software engineering through “What Does a Database Migration Mean?” and other articles.",
       "summary": "In “What Does a Database Migration Mean?”, developers working with persistent data can look for the assumptions behind the author’s conclusions. Read “A Framework to Make Decisions Faster as a Lead Software Engineer” next. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -691,6 +776,7 @@
       "name": "Eduardo's blog",
       "url": "https://ebellani.github.io/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and data storage through “Why care about programming languages” and other articles.",
       "summary": "In “Why care about programming languages”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “All you need is PostgreSQL” next. Which language features or library choices shape the result?",
       "price": "free"
@@ -699,6 +785,7 @@
       "name": "My Adventures",
       "url": "https://blog.praveen.science/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read personal accounts of data storage and web development on My Adventures.",
       "summary": "Read “Secure Isolation by Design: How SSoC 2026 Protects 50,000 Contributors Without a Production Database” alongside “I Built a Developer Tool Collection Where Every Tool Is a Single HTML File”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -707,6 +794,7 @@
       "name": "vmx.cx",
       "url": "https://vmx.cx/cgi-bin/blog/index.cgi",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and web development through “JSON, floats and native types” and other articles.",
       "summary": "Read “JSON, floats and native types” alongside “JSON, CBOR and numeric types”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -715,6 +803,7 @@
       "name": "Scattered Thoughts",
       "url": "https://www.scattered-thoughts.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and data storage through “Borrow-checking without type-checking” and other articles.",
       "summary": "For developers working on shared codebases, “Borrow-checking without type-checking” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “A better description of lsm trees” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -723,6 +812,7 @@
       "name": "Modern SQL",
       "url": "https://modern-sql.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage through “SQL Comments, Please!” and other articles.",
       "summary": "For developers working with persistent data, “SQL Comments, Please!” is a starting point to compare the cost of reading data with the cost of maintaining it. Follow it with “Adieu Apache Derby, Welcome DuckDB” and compare the two accounts. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -731,6 +821,7 @@
       "name": "EXPLAIN EXTENDED",
       "url": "https://explainextended.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage through “Happy New Year: Lisp interpreter in SQL” and other articles.",
       "summary": "For developers working with persistent data, “Happy New Year: Lisp interpreter in SQL” is a starting point to compare the cost of reading data with the cost of maintaining it. Follow it with “Happy New Year: Diffusion Model image generator in about 700 lines of pure SQL” and compare the two accounts. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -739,6 +830,7 @@
       "name": "Jordi Villar",
       "url": "https://jordivillar.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Building a Serverless ClickHouse” and other articles on databases and storage.",
       "summary": "In this archive, database developers can explore “Building a Serverless ClickHouse” alongside “WAL Git”. How would changes in data volume or access patterns affect the design?",
       "price": "free"
@@ -747,6 +839,7 @@
       "name": "Launch by Lunch",
       "url": "https://launchbylunch.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Launch by Lunch for practical perspectives on databases and storage.",
       "summary": "In this archive, database developers can explore “Introducing pg-java, a new PostgreSQL driver for the JVM” alongside “Postgres password encryption without leaking credentials”. How would changes in data volume or access patterns affect the design?",
       "price": "free"
@@ -755,6 +848,7 @@
       "name": "Paul Gross",
       "url": "https://www.pgrs.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study databases and storage with examples from Paul Gross.",
       "summary": "Start with “PostgreSQL Scripting Tips” and follow it with “A Ledger In PostgreSQL Is Fast!”. For database developers, the two posts raise a practical question. How would changes in data volume or access patterns affect the design?",
       "price": "free"
@@ -763,6 +857,7 @@
       "name": "tontinton",
       "url": "https://tontinton.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse tontinton for practical perspectives on databases and storage.",
       "summary": "Database developers can start with “Database Fundamentals” and compare the approach with “Lance table format explained simply”. How would changes in data volume or access patterns affect the design?",
       "price": "free"
@@ -771,6 +866,7 @@
       "name": "analytics.fixelsmith.com",
       "url": "https://analytics.fixelsmith.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study databases and storage with examples from analytics.fixelsmith.com.",
       "summary": "Database developers can start with “Six SQL patterns I use to catch transaction fraud” and compare the approach with “Detecting fraud rings: the social-graph problem in disguise”. How would changes in data volume or access patterns affect the design?",
       "price": "free"
@@ -779,6 +875,7 @@
       "name": "PV;WTF!",
       "url": "https://pv.wtf",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study databases and storage with examples from PV;WTF!.",
       "summary": "Database developers can start with “Generating a GraphQL API for Calibre (or any SQLite database)” and compare the approach with “Steeping through data and brewing a database”. How would changes in data volume or access patterns affect the design?",
       "price": "free"
@@ -787,6 +884,7 @@
       "name": "Techgoeasy",
       "url": "https://techgoeasy.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Techgoeasy for practical perspectives on databases and storage.",
       "summary": "For database developers, “How to check RMAN backup status in sql” offers a second perspective on the ideas in “how to check timezone in oracle database: DST level, TSTZ & TSLTZ columns”. Read the two together with this question in mind. How would changes in data volume or access patterns affect the design?",
       "price": "free"

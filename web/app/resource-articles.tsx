@@ -6,7 +6,15 @@ import type { PostLink } from './rss/resource-posts'
 
 const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
-function Headlines({ name, posts }: { name?: string; posts: PostLink[] }) {
+function Headlines({
+  name,
+  posts,
+  productRelatedFeed
+}: {
+  name?: string
+  posts: PostLink[]
+  productRelatedFeed?: boolean
+}) {
   const id = name ? 'resource-posts' : 'similar-posts'
   const Icon = name ? Rss : Newspaper
   const sources = new Set(posts.map((post) => post.source.url))
@@ -38,6 +46,11 @@ function Headlines({ name, posts }: { name?: string; posts: PostLink[] }) {
           </a>
         )}
       </div>
+      {productRelatedFeed && (
+        <p className="-mt-2 mb-3 text-[13px] leading-5 text-(--soft)">
+          Some posts may cover the publisher’s own products.
+        </p>
+      )}
       <ul className="list-none m-0 p-0">
         {posts.slice(0, limit).map((post) => (
           <li key={post.articleId} className="[border-top:1px_solid_var(--line)]">
@@ -87,10 +100,12 @@ function Headlines({ name, posts }: { name?: string; posts: PostLink[] }) {
 
 export function ResourceArticles({
   name,
+  productRelatedFeed,
   own,
   similar
 }: {
   name: string
+  productRelatedFeed?: boolean
   own: PostLink[]
   similar: PostLink[]
 }) {
@@ -106,7 +121,9 @@ export function ResourceArticles({
   if (!current.length && !others.length) return null
   return (
     <div className="mb-8 grid gap-4 items-start grid-cols-[repeat(auto-fit,minmax(min(100%,390px),1fr))]">
-      {current.length > 0 && <Headlines name={name} posts={current} />}
+      {current.length > 0 && (
+        <Headlines name={name} posts={current} productRelatedFeed={productRelatedFeed} />
+      )}
       {others.length > 0 && <Headlines posts={others} />}
     </div>
   )

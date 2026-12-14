@@ -1,6 +1,8 @@
 name: Report an accessibility barrier
 description: Tell us what made a task difficult or impossible.
 title: '[Accessibility] '
+type: Bug
+labels: ['bug', 'accessibility']
 body:
   - type: markdown
     attributes:

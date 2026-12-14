@@ -22,7 +22,7 @@ Search the [archive](https://csbuddy.dev/), [issues](https://github.com/sametcn9
 
 | What the reader sees | Form and useful evidence |
 | --- | --- |
-| A learning resource is missing | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). Give the direct English URL, activity, price and proposed topic. For video, identify lessons and the language of instruction. |
+| A learning resource is missing | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). Give the direct English URL, format, activity, price and account requirements. Include a proposed topic, affiliation or public feed if relevant. For video, identify lessons and the language of instruction. |
 | A listing has an old URL, price, description, topic, icon or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). Include the CSBuddy page, the incorrect fact and a public reference for the correction. |
 | A listing is redundant, retired or out of scope | [Request removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml). Specify the affected topics or the whole archive and identify any listing to preserve. |
 | A source is silent or its recent posts are missing | [Missing or stale feed](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss.yml). Include the last visible post, a missing example and the time you checked with timezone. |
@@ -33,6 +33,25 @@ Search the [archive](https://csbuddy.dev/), [issues](https://github.com/sametcn9
 For a reproducible problem with the interface, search or delivery, use the [site bug form](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml). See the [contribution directory](../CONTRIBUTING.md#choose-a-contribution) for accessibility, performance, documentation and feature requests.
 
 **Keep sensitive reports private.** For a dangerous redirect, compromised listing or vulnerability, use [private reporting](https://github.com/sametcn99/computer-science-resources/security/advisories/new) and follow the [security policy](../SECURITY.md). Leave dangerous destinations, signed URLs, cookies, recovery links, personal feeds, webhook URLs and identifying screenshots out of public issues and fixtures.
+
+### Issue labels and review fields
+
+The [issue forms](../.github/ISSUE_TEMPLATE/) specify the initial GitHub type and labels. Use `catalog` with one of `resource: suggestion`, `resource: correction` or `resource: removal`. Use `rss` with `rss: freshness`, `rss: source`, `rss: content` or `rss: metadata`. For a general report, use the selected area to refine labels during triage. An issue about a bot delivering the wrong posts may need `discord` or `telegram` alongside `rss`.
+
+Maintainers can use **Add field** on an issue in this repository. These fields belong to the personal account. Keep them restricted and unpinned, and use them only in this repository. The public form records what the contributor reported. Verify the evidence before setting these fields.
+
+| Field | What to record |
+| --- | --- |
+| Decision | Needs review, Needs evidence, Accepted, Duplicate or Declined. Acceptance records the editorial decision. Track publication and closure separately. |
+| URL | The canonical public learning or publisher page. Keep private feed links and credentials out. |
+| Topic | The full catalog key, such as `articles-research/engineering-publications` or `articles-research/personal-blogs/systems`. |
+| Price | Free, Freemium or Paid for the verified material. Leave unknown pricing unset. |
+
+### Check the conversation before recording a decision
+
+Read the maintainer’s latest direction and any subsequent replies for each URL. If a maintainer asks whether to list a publisher’s collection instead of a single guide, leave the choice open until the scope is resolved. Keep the original proposal in `URL`. Use `Needs evidence` and the `needs evidence` label while a reply is needed. Link the unanswered question in the review and avoid duplicate requests.
+
+Review the collection separately once the publisher responds. Record `Accepted` only for the exact scope a maintainer approved. A pending request for an optional feed can coexist with explicit approval of a listing. A local draft or an existing field value alone cannot establish that approval.
 
 ### Who does what
 
@@ -174,6 +193,7 @@ Find the category and topic under [data/resources](../data/resources/). For the 
   "name": "Example SQL Lab",
   "url": "https://example.org/sql/joins",
   "addedAt": "2026-05-17T12:00:00Z",
+  "addedBy": "csbuddy",
   "description": "Practice inner and left joins with customers and orders in a browser.",
   "summary": "Write queries against a small store database and compare the returned rows with the expected result. The lab helps beginners see why an inner join drops customers who have never ordered.",
   "exercise": "List every customer and count their orders, including customers with zero orders.",
@@ -182,7 +202,9 @@ Find the category and topic under [data/resources](../data/resources/). For the 
 ```
 
 - Use a recognizable `name`. Write an original English `description` of 10–200 characters and a distinct `summary` of 100–800 characters. Describe the actual activity, organization and audience. An optional summary on the issue form becomes mandatory in the catalog.
+- Credit the original addition. Use `"addedBy": "csbuddy"` for editorial entries. For a suggestion from GitHub, record the opener’s login as `addedBy`, the positive `issueNumber` and their public `addedByName` if available. The avatar and username link to the original issue. Keep the credit unchanged when correcting, moving, pausing or restoring a listing.
 - For a new URL, get the UTC `addedAt` value with `date -u +%FT%TZ`. Replace the example timestamp. Preserve the first addition time across edits, moves, topic additions and restores. Future timestamps fail validation.
+- Check [product coverage in RSS](#review-product-coverage-in-rss) before setting `productRelatedFeed`.
 - Add an optional `exercise` of 10–800 characters for a concrete task. Keep the same summary, timestamp and exercise across exact URL memberships, including consistent omission of the exercise. Review price and access facts across all copies too.
 - Use `searchTitle` of 1–80 characters only when a name needs clarification. Keep the readable page in `url`. Feed addresses belong in [RSS settings](../data/rss/sources.json).
 - Check the [topic schema](../data/schemas/topic.json) for allowed fields. Put review notes and supporting evidence in the PR.
@@ -345,6 +367,18 @@ flowchart TD
 The first successful inventory import sets the baseline without announcing every entry. Later, a previously unseen URL qualifies when its addition date is after that baseline and within the 30-day retention window. A known previous URL in the move registry suppresses an announcement for its replacement. Adding a topic membership, correcting an entry or restoring a URL already in history does not create a fresh announcement. A previously announced item may remain visible until expiry.
 
 **An RSS-only exclusion controls publisher ingestion.** A new catalog-only lab can still receive a CSBuddy announcement because [announcements](../worker/rss/announcements.ts) use the full inventory. Preserve worker storage and the original addition date. Replacing the database changes the baseline.
+
+### Review product coverage in RSS
+
+Check the posts that actually appear under **Latest from** or inspect the verified publisher feed. Exclude catalog announcements and recommendations from other sources. Compare recent posts from different dates with the publisher’s product documentation. Cite examples and any contrary evidence in the review. A company blog can publish independent engineering articles. A useful tutorial can also explain the publisher’s product.
+
+| Evidence | Resource JSON |
+| --- | --- |
+| Recurring coverage of the publisher’s own products, such as releases, integrations or usage guides | Set `productRelatedFeed` to `true`. |
+| A representative sample shows no recurring product coverage | Set it to `false`. |
+| No feed found, attribution unclear or evidence insufficient | Omit the field for a new listing. Keep an existing review pending verification. |
+
+Keep the value consistent across every listing of the same URL. Revisit it when the selected feed changes. On resource pages, only a true value with current posts from that resource adds a short note below **Latest from**. This field has no effect on article selection, ranking or delivery.
 
 ### Resolve a shared feed
 

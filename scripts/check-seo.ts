@@ -1,6 +1,14 @@
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
-import { sections, pages, legacyPages, all, summaries, searchTitles } from '../shared/catalog'
+import {
+  sections,
+  pages,
+  legacyPages,
+  all,
+  summaries,
+  searchTitles,
+  detailMetadata
+} from '../shared/catalog'
 import { pageSize, pagePath } from '../shared/resources'
 import moves from '../data/resource-moves.json'
 import { revisions } from '../shared/page-revisions'
@@ -79,7 +87,7 @@ for (const [path, personal, listed] of [
   expect(!!data.mainEntity, path).toBe(listed)
 }
 const xml = await (await get('/sitemap.xml')).text()
-const hashes = revisions(all, pages, summaries, searchTitles)
+const hashes = revisions(all, pages, summaries, searchTitles, detailMetadata)
 const expected = pageDates(hashes)
 const dated = xml.split('<url>').filter((item) => item.includes('<lastmod>'))
 expect(dated.length).toBe(expected.size)

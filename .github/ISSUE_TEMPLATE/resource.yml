@@ -1,10 +1,15 @@
 name: Suggest a resource
 description: Recommend an English-language learning resource or written computing publication.
 title: '[Resource] '
+type: Task
+labels: ['catalog', 'resource: suggestion']
 body:
   - type: markdown
     attributes:
-      value: Please search the [archive](https://csbuddy.dev/), open issues and pull requests first. Link to the material or exercises. For Articles & Research, link to a collection of written articles or papers. Please skip standalone tools and product homepages. See the [contribution guide](https://github.com/sametcn99/computer-science-resources/blob/main/CONTRIBUTING.md).
+      value: |
+        Search the [archive](https://csbuddy.dev/resources), issues and pull requests first. Link directly to the learning material or a collection of written articles or papers. Skip standalone tools and product homepages. See the [contribution guide](https://github.com/sametcn99/computer-science-resources/blob/main/CONTRIBUTING.md).
+
+        If accepted, your public GitHub login, display name (if available) and issue number will be recorded. The detail page will link your avatar and login to this issue.
   - type: checkboxes
     id: eligibility
     attributes:
@@ -28,11 +33,27 @@ body:
       placeholder: https://example.org/course
     validations:
       required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Resource format
+      options:
+        - Written course or university material
+        - Interactive exercises, labs or educational games
+        - Guided project
+        - Interview practice
+        - Video course, playlist or educational channel
+        - Engineering publication or technical article collection
+        - Personal blog
+        - Research archive, proceedings or journal
+        - Other
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:
       label: What can someone learn or practice here?
-      description: Describe the learning activity in English. For videos, mention the lessons you checked. A news, entertainment or mixed channel can contribute an English educational playlist only.
+      description: Describe one exercise, project or worked example you checked. For publications, link to representative articles. For videos, identify the lessons and audio language.
     validations:
       required: true
   - type: textarea
@@ -51,9 +72,33 @@ body:
         - Paid
     validations:
       required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Account requirements
+      description: Consider the material at the submitted URL, including the exercises.
+      options:
+        - Fully accessible without an account
+        - Some activities require an account
+        - Account required before starting
+        - Unsure
+    validations:
+      required: true
   - type: input
     id: topic
     attributes:
       label: Suggested category, topic and subtopic (optional)
       description: For a personal blog, suggest one recurring subject and include a dated article in your description. Use the closest video topic for courses taught through video, playlists and eligible channels.
       placeholder: Articles & Research → Personal Blogs → Systems Programming
+  - type: input
+    id: feed
+    attributes:
+      label: Public RSS or Atom feed for this collection (optional)
+      description: Keep the readable archive in the main URL field. Omit private feeds and credentials.
+      placeholder: https://example.org/blog/feed.xml
+  - type: input
+    id: affiliation
+    attributes:
+      label: Connection to the resource (optional)
+      description: If you created, maintain or represent this resource, briefly describe your role. Omit contact details.
+      placeholder: I write for the engineering team that publishes this blog.

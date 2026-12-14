@@ -2,8 +2,8 @@ import type { Database } from 'bun:sqlite'
 import { revisions } from '../shared/page-revisions'
 
 export async function catalogRevisions(): Promise<Map<string, string>> {
-  const { all, pages, summaries, searchTitles } = await import('../shared/catalog')
-  return revisions(all, pages, summaries, searchTitles)
+  const { all, pages, summaries, searchTitles, detailMetadata } = await import('../shared/catalog')
+  return revisions(all, pages, summaries, searchTitles, detailMetadata)
 }
 
 // Unknown baseline dates stay null. Only an observed change warrants a new date.

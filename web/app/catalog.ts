@@ -15,6 +15,7 @@ export const {
   all,
   catalogOrderId,
   categories,
+  detailMetadata,
   legacyPages,
   pages,
   searchTitles,

@@ -12,6 +12,7 @@ function topic(url: string, id = 'video-courses') {
         {
           name: 'Introduction to programming',
           url,
+          addedBy: 'csbuddy',
           addedAt: '2026-05-16T21:47:34Z',
           description: 'Learn programming through guided lessons.',
           summary:
@@ -69,6 +70,7 @@ test('require a real UTC addition time shared by repeated listings', () => {
     url: 'https://example.org/',
     summary: 'Example',
     description: 'Learn',
+    addedBy: 'csbuddy',
     addedAt: '2026-05-16T21:47:34Z'
   }
   expect(validateSummaries([row, row]).size).toBe(1)
@@ -89,6 +91,7 @@ test('require a real UTC addition time shared by repeated listings', () => {
 test('an optional exercise must agree across every topic for one URL', () => {
   const row = {
     url: 'https://example.org/',
+    addedBy: 'csbuddy',
     addedAt: '2026-05-16T21:47:34Z',
     summary: 'Summary',
     description: 'Learn'
@@ -101,6 +104,74 @@ test('an optional exercise must agree across every topic for one URL', () => {
   ).toThrow('Conflicting exercises')
 })
 
+test('product feed reviews are optional booleans shared by all listings of a URL', () => {
+  const row = {
+    name: 'Example',
+    url: 'https://example.org/',
+    addedBy: 'csbuddy',
+    addedAt: '2026-05-16T21:47:34Z',
+    description: 'Read engineering updates.',
+    summary:
+      'Compare two approaches to deployment and trace how the team diagnosed a regression before rolling out the fix.',
+    price: 'free'
+  }
+  const check = (productRelatedFeed: unknown) =>
+    validateFile(
+      'topic',
+      { name: 'Test', resources: [{ ...row, productRelatedFeed }] },
+      'test.json'
+    )
+  check(true)
+  check(false)
+  for (const bad of ['true', 1, null]) expect(() => check(bad)).toThrow()
+  const flagged = { ...row, productRelatedFeed: true }
+  expect(validateSummaries([flagged, flagged]).size).toBe(1)
+  for (const other of [row, { ...row, productRelatedFeed: false }]) {
+    expect(() => validateSummaries([other, flagged])).toThrow('Conflicting productRelatedFeed')
+  }
+})
+
+test('credit identifies an editorial addition or a GitHub suggestion across topics', () => {
+  const row = {
+    name: 'Example',
+    url: 'https://example.org/',
+    addedAt: '2026-05-16T21:47:34Z',
+    description: 'Study a worked example.',
+    summary:
+      'Read a worked example and compare the output of each step with your own solution before moving to the next exercise.',
+    price: 'free'
+  }
+  const check = (fields: object) =>
+    validateFile('topic', { name: 'Test', resources: [{ ...row, ...fields }] }, 'test.json')
+  const manual = { addedBy: 'csbuddy' }
+  const issue = { addedBy: 'user-1', issueNumber: 42, addedByName: 'Example User' }
+  check(manual)
+  check(issue)
+  check({ addedBy: 'user-1', issueNumber: 42 })
+  for (const invalid of [
+    {},
+    { ...manual, issueNumber: 42 },
+    { ...manual, addedByName: 'Name' },
+    { addedBy: 'user' },
+    { ...issue, addedBy: '../user' },
+    { ...issue, issueNumber: 0 },
+    { ...issue, issueNumber: 1.1 },
+    { ...issue, addedByName: ' ' }
+  ])
+    expect(() => check(invalid)).toThrow()
+  const entry = { ...row, ...issue }
+  expect(validateSummaries([entry, entry]).size).toBe(1)
+  for (const fields of [
+    manual,
+    { ...issue, issueNumber: 9 },
+    { ...issue, addedBy: 'someone' },
+    { ...issue, addedByName: undefined }
+  ])
+    expect(() => validateSummaries([entry, { ...row, ...fields }])).toThrow(
+      'Conflicting attribution'
+    )
+})
+
 test('grouped imports write only to the selected leaf and reject URL conflicts', async () => {
   const temp = mkdtempSync(tmpdir() + '/catalog-')
   const root = temp + '/resources'
@@ -109,6 +180,7 @@ test('grouped imports write only to the selected leaf and reject URL conflicts',
   const row = (id: string) => ({
     name: 'Example ' + id,
     url: 'https://example.org/' + id,
+    addedBy: 'csbuddy',
     addedAt: '2026-05-16T21:47:34Z',
     description: 'Learn programming through guided lessons.',
     summary:

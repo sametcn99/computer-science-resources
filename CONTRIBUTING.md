@@ -11,7 +11,7 @@ For worked examples, follow the [editorial workflow for resources and RSS](docs/
 | Recommend learning material | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) |
 | Fix a link, price, summary, category or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) |
 | Remove a resource from the catalog or specific topics | [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml) |
-| Report an interface or search problem | [Report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) |
+| Report a problem with the site, API, RSS Connections, Discord or Telegram | [Report a bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) |
 | Suggest a new feature or improvement | [Request a feature](https://github.com/sametcn99/computer-science-resources/issues/new?template=feature.yml) |
 | Improve project documentation | [Report a documentation issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=documentation.yml) |
 | Report slowness or lag | [Report a performance issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=performance.yml) |
@@ -23,7 +23,7 @@ For worked examples, follow the [editorial workflow for resources and RSS](docs/
 | Describe an accessibility barrier | [Accessibility guide](ACCESSIBILITY.md#report-a-barrier) |
 | Report a vulnerability or harmful destination | [Private security report](SECURITY.md) |
 
-For a suggestion, share the direct URL, what someone can learn and the price. A detailed summary is optional in the issue form. Every entry merged into the catalog needs one.
+For a suggestion, share the direct URL, format, a concrete learning example, pricing and account requirements. You can also include your connection to the publisher, a proposed topic and a public feed URL. A detailed summary is optional in the issue form. Every entry merged into the catalog needs one.
 
 ## Report an RSS quality issue
 
@@ -75,6 +75,7 @@ Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLI
   "name": "Example SQL Lab",
   "url": "https://example.org/sql",
   "addedAt": "2026-05-17T12:00:00Z",
+  "addedBy": "csbuddy",
   "description": "Practice SQL joins and aggregations with interactive database exercises.",
   "summary": "Write queries against a sample bookstore database and compare the returned rows with the expected result. The first exercises focus on filtering a single table. Later tasks ask you to join orders with customers and calculate totals for each account.",
   "price": "free"
@@ -88,8 +89,12 @@ Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLI
 | `name` | Use the recognizable name of the course or platform. |
 | `url` | Prefer a stable, public HTTPS link. Remove tracking parameters, credentials and session tokens. |
 | `addedAt` | Enter the UTC time of first addition as `YYYY-MM-DDTHH:mm:ssZ`. Run `date -u +%FT%TZ` for a new resource. Keep the original value for edits, moves, restored entries and additional listings. |
+| `addedBy` | Use `csbuddy` for editorial additions. For an accepted GitHub suggestion, use the issue opener’s login without `@`. Preserve the original credit in all topics, including after moves and restores. |
+| `issueNumber` | Required for a GitHub suggestion. Use the positive issue number in this repository. Omit it for editorial additions. |
+| `addedByName` | Optional public GitHub display name of the issue opener. Omit it for editorial additions or if unavailable. |
 | `description` | Write 10–200 characters in English for cards and search. Include the subject and activity. |
 | `summary` | Write 100–800 characters of original English prose for the detail page. Explain the material, how learners use it and who benefits. Give a concrete example when possible. |
+| `productRelatedFeed` | Optional boolean. Follow the [RSS review criteria](docs/editorial-workflow.md#review-product-coverage-in-rss). Set to `true` for recurring coverage of the publisher’s own products, `false` after a negative review and omit when unverified. |
 | `exercise` | Optional. Write one practical task in English (10–800 characters) that a learner can complete with this resource. Use identical text in all topics listing the same URL or omit it everywhere. |
 | `price` | Use `free` for full free access, `freemium` for a free tier with paid features or `paid` when payment is required. |
 

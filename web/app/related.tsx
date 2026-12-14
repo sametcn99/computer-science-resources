@@ -12,6 +12,7 @@ import { getJson } from './load-resource-rows'
 export function Related({
   name,
   articles,
+  productRelatedFeed,
   children,
   topic,
   category,
@@ -21,6 +22,7 @@ export function Related({
   hasMore
 }: {
   name: string
+  productRelatedFeed?: boolean
   articles: { own: PostLink[]; similar: PostLink[] }
   children: ReactNode
   topic: string
@@ -61,7 +63,12 @@ export function Related({
   return (
     <>
       {(articles.own.length > 0 || posts.length > 0) && (
-        <ResourceArticles name={name} own={articles.own} similar={posts} />
+        <ResourceArticles
+          name={name}
+          productRelatedFeed={productRelatedFeed}
+          own={articles.own}
+          similar={posts}
+        />
       )}
       {rows.length > 0 && (
         <section aria-labelledby="similar">

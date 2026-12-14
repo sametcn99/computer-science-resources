@@ -9,6 +9,7 @@
       "name": "Mitchell Hashimoto – Writing",
       "url": "https://mitchellh.com/writing",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Browse written articles about developer tools, systems software and software design.",
       "summary": "The archive covers topics such as terminals, infrastructure and maintaining tools people use daily. Posts describe decisions made while implementing systems and what the author learned from those choices.",
       "price": "free",
@@ -18,6 +19,7 @@
       "name": "Rasmus Andersson's Writing",
       "url": "https://rsms.me/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Read engineering essays on interfaces, developer tools and typography.",
       "summary": "Use Rasmus Andersson's Writing to read engineering essays on interfaces, developer tools and typography. Find written work about designing and implementing software that connects visual design with low-level performance and behavior.",
       "price": "free"
@@ -26,6 +28,7 @@
       "name": "Krzysztof Kowalczyk – Programming Blog",
       "url": "https://blog.kowalczyk.info/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on Go, desktop software and developer tools.",
       "summary": "Read implementation notes from small utilities and larger applications. Follow how a file format or platform constraint influences the resulting code.",
       "price": "free"
@@ -34,6 +37,7 @@
       "name": "Bozhidar Batsov – (think)",
       "url": "https://batsov.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Bozhidar Batsov – (think) on Git and Emacs.",
       "summary": "For developers refining their workflow, the archive pairs “Updating All Git Repos in a Folder” with “Emacs loves AsciiDoc”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -42,6 +46,7 @@
       "name": "Álvaro Ramírez",
       "url": "https://xenodium.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools in “My Emacs 31 contributions” and related posts.",
       "summary": "Start with “My Emacs 31 contributions” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Focus windows across Emacs frames”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -50,6 +55,7 @@
       "name": "Automate attention",
       "url": "https://blog.brujordet.no",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Developers who use Git for both work and personal projects can use this walkthrough to choose an author identity by repository location.",
       "summary": "Developers who use Git for both work and personal projects can use this walkthrough to choose an author identity by repository location. The examples separate directory rules from the settings they load.",
       "price": "free",
@@ -59,6 +65,7 @@
       "name": "World of Reel",
       "url": "https://www.worldofreel.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read World of Reel on Editor, AI and Script.",
       "summary": "For developers refining their workflow, the archive pairs “David Fincher Is Talking About Retiring, Says Editor Kirk Baxter: “It Gave Me a Panic Attack\"” with “Joe Carnahan Wrote ‘Bad Boys 5' Script — Took Only 3½ Weeks Thanks to AI”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -67,6 +74,7 @@
       "name": "Developer Run",
       "url": "https://developer.run",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Developer Run on Git, .net and website.",
       "summary": "For developers refining their workflow, the archive pairs “rsync.net for Git: Why hadn't I heard of this sooner?” with “Pagefind: a perfect search for a static website/blog”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -75,6 +83,7 @@
       "name": "Justin Poehnelt",
       "url": "https://justin.poehnelt.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Justin Poehnelt on GitHub and Agent.",
       "summary": "Start with “Moving GitHub Secrets to Infisical with OIDC” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Agent Migrations with ast-grep (Talk)”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -83,6 +92,7 @@
       "name": "joisig gone awol",
       "url": "https://joisig.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read joisig gone awol on Code and GitHub.",
       "summary": "Start with “Code like a Viking (or: how AoC nerd-sniped me yet again)” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “GitHub and Sentry have perfect invoice filenames”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -91,6 +101,7 @@
       "name": "blog.vrypan.net",
       "url": "https://blog.vrypan.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read blog.vrypan.net on Terminal, AI and Zig.",
       "summary": "Start with “Who Needs Another Terminal?” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “I built a Zig Unicode library with AI.”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -99,6 +110,7 @@
       "name": "From Development to Production",
       "url": "https://nickjanetakis.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read From Development to Production on Docker and Command Line.",
       "summary": "Read “Docker Changed Their Brand and It's OK” alongside “Scrape the Word of the Day on the Command Line with curl”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -107,6 +119,7 @@
       "name": "Gough's Tech Zone",
       "url": "https://goughlui.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Gough's Tech Zone on IDE, AI and test.",
       "summary": "Read “Tech Flashback: Sony Spressa CRX160E 12x8x32x IDE CD-RW Drive (& CD-R Media)” alongside “Project: Telstra’s Free Calls to Santa (#HOHOHO) – Where’s Santa in 2026?”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -115,6 +128,7 @@
       "name": "Charles Féval",
       "url": "https://fev.al",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Charles Féval on code and git.",
       "summary": "For developers working on shared codebases, the archive pairs “I read the clankers' code” with “How do git remotes work? And how do I self-host my own?”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -123,6 +137,7 @@
       "name": "Sindre Sorhus",
       "url": "https://sindresorhus.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Sindre Sorhus on Editor, Website and Swift.",
       "summary": "For developers refining their workflow, the archive pairs “New App: SOML Editor” with “This Website Is Now Made in Swift”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -131,6 +146,7 @@
       "name": "Jason Gilmore",
       "url": "https://wjgilmore.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Jason Gilmore on GitHub and Vim.",
       "summary": "Read “Technical Due Diligence - Configuring a Secret GitHub Team” alongside “Opening Files Faster In Vim with fzf”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -139,6 +155,7 @@
       "name": "Mike McQuaid",
       "url": "https://mikemcquaid.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Mike McQuaid on Coding and Open Source.",
       "summary": "Read “Vibe Coding Developer Productivity Tools” alongside “Open Source Must Be Fun (Or It Will Die)”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -147,6 +164,7 @@
       "name": "Matthias Endler",
       "url": "https://endler.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Matthias Endler on Developers, GitHub and Code.",
       "summary": "Start with “Advice to Young Developers” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “GitHub Was Never about the Source Code”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -155,6 +173,7 @@
       "name": "Greg Foster",
       "url": "https://gmfoster.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering in “Ode to engineering” and related posts.",
       "summary": "For developers working on shared codebases, the archive pairs “Ode to engineering” with “How to be an amazing engineering manager”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -163,6 +182,7 @@
       "name": "Nathan Friend",
       "url": "https://nathanfriend.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Nathan Friend on macOS and backend.",
       "summary": "Start with “Running CARLA on macOS (with some help from Fable)” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “The model IS the backend”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -171,6 +191,7 @@
       "name": "Matt Michie's Personal Blog",
       "url": "https://mattmichie.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and developer tools through “Chasing a Phantom Compiler” and related posts.",
       "summary": "Read “Chasing a Phantom Compiler” alongside “Writing a Shell in Go”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -179,6 +200,7 @@
       "name": "tyleo.com",
       "url": "https://www.tyleo.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read tyleo.com on Terminal and Scripting.",
       "summary": "Start with “The Terminal Star” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “How We Synchronized Editing for Rec Room's Multiplayer Scripting System”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -187,6 +209,7 @@
       "name": "Marco Cecconi – Sklivvz",
       "url": "https://sklivvz.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Marco Cecconi – Sklivvz on open-source, coding and Claude.",
       "summary": "For developers refining their workflow, the archive pairs “Introducing Positron Flux” with “I finally emulated my childhood”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -195,6 +218,7 @@
       "name": "yobibyte.github.io",
       "url": "https://yobibyte.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read yobibyte.github.io on bash and programmer.",
       "summary": "For developers refining their workflow, the archive pairs “Writing RSS reader in 80 lines of bash” with “self-reliant programmer manifesto”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -203,6 +227,7 @@
       "name": "sachachua.com",
       "url": "https://sachachua.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools in “Plugging Cohere Transcribe 2 Nano into my sachac/whisper.el speech recognition setup for Emacs” and related posts.",
       "summary": "Read “Plugging Cohere Transcribe 2 Nano into my sachac/whisper.el speech recognition setup for Emacs” alongside “2026-12-07 Emacs news”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -211,6 +236,7 @@
       "name": "Tyblog",
       "url": "https://blog.tjll.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and developer tools through “Notes on Parsing HTML in Emacs Lisp” and related posts.",
       "summary": "For web developers, the archive pairs “Notes on Parsing HTML in Emacs Lisp” with “Asynchronous Emacs Direnv Devshells”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -219,6 +245,7 @@
       "name": "Lalit Maganti",
       "url": "https://lalitm.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Lalit Maganti on engineering and code.",
       "summary": "Read “Staff engineering is a spectrum” alongside “Opus 5 doesn't use em-dashes in code comments”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -227,6 +254,7 @@
       "name": "Paperless",
       "url": "https://paperless.blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Paperless on NixOS, GitHub and Open source.",
       "summary": "Start with “Post-Quantum GitHub/GitLab SSH on NixOS” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Open source renaissance”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -235,6 +263,7 @@
       "name": "arialdomartini.github.io",
       "url": "https://arialdomartini.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read arialdomartini.github.io on Types and Parser.",
       "summary": "Read “C# Union Types Are Funny” alongside “Monadic Parser Combinators in F#”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
       "price": "free"
@@ -243,6 +272,7 @@
       "name": "Christopher Hicks",
       "url": "https://www.chicks.net/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Christopher Hicks on GitHub and software.",
       "summary": "For developers refining their workflow, the archive pairs “November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases” with “The death of software as a craft”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -251,6 +281,7 @@
       "name": "Jens Willmer",
       "url": "https://jwillmer.de",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools in “COSMIC Text Editor: from reading Markdown to writing it” and related posts.",
       "summary": "For developers refining their workflow, the archive pairs “COSMIC Text Editor: from reading Markdown to writing it” with “A Notepad++-style Text Editor for COSMIC”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -259,6 +290,7 @@
       "name": "mahmoudimus.com",
       "url": "https://mahmoudimus.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read mahmoudimus.com on git and Debugging.",
       "summary": "For developers refining their workflow, the archive pairs “Retiring my git-subrepo fork for Copybara” with “Debugging a stuck iPhone restore”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -267,6 +299,7 @@
       "name": "Simon Shine",
       "url": "https://simonshine.dk",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Simon Shine on CPU, benchmarks and dotfiles.",
       "summary": "For systems programmers, the archive pairs “Kokoro-82M: CPU and GPU benchmarks” with “Managing immutable dotfiles softly”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -275,6 +308,7 @@
       "name": "www-gem words",
       "url": "https://www-gem.codeberg.page/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools in “[Plugin] Manage pairs around your text: mini.surround” and related posts.",
       "summary": "Start with “[Plugin] Manage pairs around your text: mini.surround” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “[Plugin] The buffer list: mini.buffer”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -283,6 +317,7 @@
       "name": "Yorick Peterse",
       "url": "https://yorickpeterse.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Yorick Peterse on GitHub, open-source and software.",
       "summary": "For developers refining their workflow, the archive pairs “Migrating from GitHub to Codeberg” with “Funding open-source software without compromising it”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -291,6 +326,7 @@
       "name": "Rukshan's Blog",
       "url": "https://ruky.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and AI systems through “My GitHub actions are stuck, moving to GitLab” and related posts.",
       "summary": "Start with “My GitHub actions are stuck, moving to GitLab” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Writing and losing integrity to AI”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -299,6 +335,7 @@
       "name": "mpadge",
       "url": "https://mpadge.eu",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read mpadge on Git and Coding.",
       "summary": "For developers refining their workflow, the archive pairs “\"Distributed Git\"” with “\"Coding Alone\"”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -307,6 +344,7 @@
       "name": "danielfm.me",
       "url": "https://danielfm.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read danielfm.me on Emacs, AI and Code.",
       "summary": "Start with “I Hate Emacs” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Code Reviews in the Age of AI”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -315,6 +353,7 @@
       "name": "solariz.de",
       "url": "https://solariz.de",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read solariz.de on CLI and linux.",
       "summary": "Start with “Pockethernet V2 from the CLI” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “May Days - blog, linux, codeberg”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -323,6 +362,7 @@
       "name": "Heitor's log",
       "url": "https://heitorpb.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Heitor's log on Bash and Docker.",
       "summary": "Start with “TIL: Bash can have functions and variables with the same name” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “TIL: Unminimizing Ubuntu Docker images”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -331,6 +371,7 @@
       "name": "Ham Vocke",
       "url": "https://hamvocke.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Ham Vocke on DuckDB and Git.",
       "summary": "For developers working with persistent data, the archive pairs “Analyze Git Logs in Style With DuckDB” with “Find Git Commits by Commit Message Text”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -339,6 +380,7 @@
       "name": "Ashish Panigrahi",
       "url": "https://ashishpanigrahi.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Ashish Panigrahi on AI and website.",
       "summary": "Read “On writing with AI” alongside “This website is now built with Org mode”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -347,6 +389,7 @@
       "name": "/admcpr",
       "url": "https://admcpr.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read /admcpr on CLI, Copilot and VS Code.",
       "summary": "Read “Fresher Lemonade: CLI tips and tricks” alongside “Easy local Copilot with VS Code and Lemonade”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -355,6 +398,7 @@
       "name": "Katafrakt's digital garden",
       "url": "https://katafrakt.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Katafrakt's digital garden on GitHub and binaries.",
       "summary": "Read “GitHub formatter for Sobelow” alongside “Portable mruby binaries with Cosmopolitan”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -363,6 +407,7 @@
       "name": "Larst Of Us",
       "url": "https://larstofus.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools in “Speeding up the Unreal editor by… not using unnecessarily secure hash methods” and related posts.",
       "summary": "Read “Speeding up the Unreal editor by… not using unnecessarily secure hash methods” alongside “Speeding up the Unreal Editor launch (again) by not loading 1585 files”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -371,6 +416,7 @@
       "name": "Ideas.Offby1",
       "url": "https://offby1.website",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Ideas.Offby1 on git and TLS.",
       "summary": "Start with “Making git hooks visible in fish shell” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Traefik and local serving with TLS”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -379,6 +425,7 @@
       "name": "Surfing Complexity",
       "url": "https://surfingcomplexity.blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools in “Quick thoughts on GitHub’s Sept 23 incident” and related posts.",
       "summary": "Read “Quick thoughts on GitHub’s Sept 23 incident” alongside “Saturation at GitHub: the saga continues”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -387,6 +434,7 @@
       "name": "lyte.dev",
       "url": "https://lyte.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read lyte.dev on LLMs, Linux and self-hosting.",
       "summary": "For developers evaluating AI tools, the archive pairs “I'm trying to build a phone!” with “My NixOS/Nix Journey”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -395,6 +443,7 @@
       "name": "Successful Software",
       "url": "https://successfulsoftware.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Successful Software on Github, software and ChatGPT.",
       "summary": "Start with “Github has not removed malicious imitation software after 3 weeks” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “ChatGPT ad targeting is garbage”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -403,6 +452,7 @@
       "name": "Gaganpreet Arora",
       "url": "https://gaganpreet.in",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Gaganpreet Arora on GitHub and Bash.",
       "summary": "Start with “Tracing a mysterious GitHub webhook” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Pipe to Bash”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -411,6 +461,7 @@
       "name": "Joel Hawksley",
       "url": "https://hawksley.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Joel Hawksley on browser, Ruby and GitHub.",
       "summary": "For web developers, the archive pairs “Be a better listener by picking the right distractions” with “Adopting Herb at GitHub”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -419,6 +470,7 @@
       "name": "Dragon's notes",
       "url": "https://eugene-andrienko.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “My Emacs configuration (Mastodon)” and related posts.",
       "summary": "Start with “My Emacs configuration (Mastodon)” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “My Emacs configuration (Dired)”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -427,6 +479,7 @@
       "name": "Slashgeek",
       "url": "https://www.slashgeek.net/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Slashgeek on prompt, database and filesystem.",
       "summary": "For developers evaluating AI tools, the archive pairs “A backup is not a backup until you restore it” with “How To Mount Remote File Systems Over SSH”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -435,6 +488,7 @@
       "name": "SMAGIN",
       "url": "https://smagin.fyi",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read SMAGIN on Neovim and Software.",
       "summary": "Read “Neovim colorscheme doesn't have to be about colors” alongside “Software on Its Users Side”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -443,6 +497,7 @@
       "name": "Jezen Thomas",
       "url": "https://jezenthomas.com/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Jezen Thomas on GitHub, haskell and Test.",
       "summary": "Start with “Announcing DocCharm” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “When Test Coverage Isn't Enough”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -451,6 +506,7 @@
       "name": "Stack Diver",
       "url": "https://stackdiver.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Stack Diver on Git and Web.",
       "summary": "Read “An Elegy to Git Push” alongside “Make The Web Great Again”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -459,6 +515,7 @@
       "name": "Work & Life Notes",
       "url": "https://worklifenotes.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “The IDE is Now Just a Large Attack Surface” and related posts.",
       "summary": "For developers refining their workflow, the archive pairs “The IDE is Now Just a Large Attack Surface” with “CI/CD Security Principles in 2026”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -467,6 +524,7 @@
       "name": "Micah R Ledbetter",
       "url": "https://me.micahrl.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Micah R Ledbetter on Hugo and git.",
       "summary": "For web developers, the archive pairs “Hugo Habitat” with “Protecting .git from malicious agents”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -475,6 +533,7 @@
       "name": "mccd.space",
       "url": "https://mccd.space",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read mccd.space on Git and Test.",
       "summary": "Read “Minimal Git CI using hooks” alongside “Local Test CI Using Git Hooks and Notes”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -483,6 +542,7 @@
       "name": "Hey! It's Gilbert!",
       "url": "https://gilbertsanchez.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Hey! It's Gilbert! on AI and Open Source.",
       "summary": "For developers evaluating AI tools, the archive pairs “Using AI Without Losing Your Mind” with “From Burnout To Built-To-Last: The Open Source Org Advantage”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -491,6 +551,7 @@
       "name": "its.mw",
       "url": "https://its.mw",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read its.mw on AI and Git.",
       "summary": "Read “Signs of AI writing” alongside “Ignoring local changes to lines in Git”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -499,6 +560,7 @@
       "name": "@clintcparker",
       "url": "https://blog.clintcparker.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read @clintcparker on Git and Software.",
       "summary": "For developers refining their workflow, the archive pairs “Git Ignore ... and Untrack!” with “Software Teams Are the Worst Managed Teams on the Planet”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -507,6 +569,7 @@
       "name": "Mohnish Thallavajhula",
       "url": "https://iam.mt",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Mohnish Thallavajhula on ZSH and LLMs.",
       "summary": "Start with “Bringing down my ZSH load times from ~3.1s to ~230ms” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “LLMs integrating Health data”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -515,6 +578,7 @@
       "name": "Cybrkyd",
       "url": "https://cybrkyd.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Cybrkyd on LLMs and GitHub.",
       "summary": "Read “Logs on UIs, LLMs, frameworks and such” alongside “BST, GitHub and Stockholm Syndrome”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -523,6 +587,7 @@
       "name": "Saeed Esmaili",
       "url": "https://saeedesmaili.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Saeed Esmaili on CLI, Claude and Code.",
       "summary": "For developers refining their workflow, the archive pairs “Save an audio file into your Spotify account via CLI” with “Taming Claude Code: Taking Back Control”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -531,6 +596,7 @@
       "name": "Pekka Laiho",
       "url": "https://laihoconsulting.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Pekka Laiho on Emacs, Packages and Software.",
       "summary": "For developers refining their workflow, the archive pairs “Exploring Emacs Packages” with “Latest Software Projects”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -539,6 +605,7 @@
       "name": "Logically",
       "url": "https://logical.li/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Logically on Vim and Linux.",
       "summary": "Read “The Laziest Vim” alongside “The Linux load average”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -547,6 +614,7 @@
       "name": "tiberriver256.github.io",
       "url": "https://tiberriver256.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read tiberriver256.github.io on AI and Software.",
       "summary": "For developers evaluating AI tools, the archive pairs “Stop Reviewing Lint (AI Agents & Theory of Constraints)” with “Why I Prefer Stable Hours Over 'Get Your Work Done' in Software Dev”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -555,6 +623,7 @@
       "name": "~LunNova",
       "url": "https://lunnova.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read ~LunNova on Type, cache and Git.",
       "summary": "Read “Type : Type is good enough to get started!” alongside “Git tree hashes make better cache keys”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
       "price": "free"
@@ -563,6 +632,7 @@
       "name": "Ruslan Osipov",
       "url": "https://rosipov.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Ruslan Osipov on code, AI and Vim.",
       "summary": "Start with “Writing code by hand is dead” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “AI, Vim, And the illusion of flow”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -571,6 +641,7 @@
       "name": "Nathan Long",
       "url": "https://nathan-long.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Nathan Long on Git and Docker.",
       "summary": "For developers refining their workflow, the archive pairs “Git: Remove Dead Branches” with “How to Run FreshRSS Locally With Docker”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -579,6 +650,7 @@
       "name": "Anthony Sidashin",
       "url": "https://pixeljets.com/blog/author/anthony/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Anthony Sidashin on IDE, vs code and code.",
       "summary": "Start with “Launching ModelRift: a web-based IDE for parametric 3D modeling” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Time to move on: n8n vs code for SaaS builders”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -587,6 +659,7 @@
       "name": "Marcus Schappi (@schappi)",
       "url": "https://schappi.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Marcus Schappi (@schappi) on Software, Command Line and Benchmark.",
       "summary": "For developers working on shared codebases, the archive pairs “We have (Software) Replicators” with “Inspect, Benchmark, and Run Core ML Models from the Command Line”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -595,6 +668,7 @@
       "name": "musicmatzes blog",
       "url": "https://beyermatthias.de",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “A usability study of radicle” and related posts.",
       "summary": "Start with “A usability study of radicle” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “repolocli - A repology CLI utility in Rust is looking for contributions”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -603,6 +677,7 @@
       "name": "Lord.io",
       "url": "https://lord.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Lord.io on GitHub, Programmer and Raspberry Pi.",
       "summary": "Start with “A Programmer's Guide to Leaving GitHub” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Quadcopter Motor Control with a Raspberry Pi”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -611,6 +686,7 @@
       "name": "Ersei 'n Stuff",
       "url": "https://ersei.net/en/blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Ersei 'n Stuff on Windows, NixOS and type.",
       "summary": "For systems programmers, the archive pairs “Lean, Mean, Solitaire Machine” with “The Future is Niri”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -619,6 +695,7 @@
       "name": "Shogan.tech",
       "url": "https://www.shogan.co.uk",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Shogan.tech on Editor and AWS.",
       "summary": "Read “Using a Hex Editor to modify Kingdom Two Crowns” alongside “AWS Control Tower Enrollment Gotchas”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -627,6 +704,7 @@
       "name": "Ed Thomas",
       "url": "https://ed-thomas.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Ed Thomas on coding and Github.",
       "summary": "Read “vibe coding small, purpose-built, personal software” alongside “Is Github Foundations Cert worth it?”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -635,6 +713,7 @@
       "name": "Drew's blogsite",
       "url": "https://drewsh.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Drew's blogsite on Git and database.",
       "summary": "For developers refining their workflow, the archive pairs “Git config for multiple accounts” with “Development setup for three services with a database”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -643,6 +722,7 @@
       "name": "Anthony Fu",
       "url": "https://antfu.me/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Study extensible developer tools and the boundary between sync and async JavaScript.",
       "summary": "Frontend developers can start with Fu’s approach to pluggable developer tools. Follow it with his article on synchronous and asynchronous execution and sketch an extension interface that can handle both kinds of work.",
       "price": "free"
@@ -651,6 +731,7 @@
       "name": "Christoph Nakazawa",
       "url": "https://cpojer.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore modern engineering practices and the design of fast frontend tools.",
       "summary": "Compare Nakazawa’s engineering values with the priorities he sets for frontend tooling used by people and AI. Frontend teams can use the articles to choose a workflow to measure and decide how to evaluate a change to it.",
       "price": "free"
@@ -659,6 +740,7 @@
       "name": "Pablo Murad",
       "url": "https://pablomurad.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “The RSS feeds GitHub doesn't advertise” and other articles.",
       "summary": "In “The RSS feeds GitHub doesn't advertise”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “The proxies running here at home” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -667,6 +749,7 @@
       "name": "Felix Rieseberg",
       "url": "https://felixrieseberg.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and web development through “The slop machine is a great editor” and other articles.",
       "summary": "For developers refining their workflow, “The slop machine is a great editor” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Hunger beats tenure: Advice for junior engineers” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -675,6 +758,7 @@
       "name": "Mads Kristensen",
       "url": "https://www.madskristensen.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Moving Visual Studio Extension Publishing to OIDC” and other articles.",
       "summary": "Start with “Moving Visual Studio Extension Publishing to OIDC” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Add your JSON schema to SchemaStore and bring editor support to your users”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -683,6 +767,7 @@
       "name": "Ahmed El Gabri",
       "url": "https://gabri.me",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read personal accounts of AI systems and developer tools on Ahmed El Gabri.",
       "summary": "Read “Software Engineering teams in the Agentic era, everything changes, but nothing changes” alongside “Introducing git-wt: Worktrees Simplified”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -691,6 +776,7 @@
       "name": "TaoSecurity Blog",
       "url": "https://taosecurity.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “SquareSnap 2.0.2 Live in Microsoft Store and on GitHub” and other articles.",
       "summary": "In “SquareSnap 2.0.2 Live in Microsoft Store and on GitHub”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “BejView 2.0.1 Live in Microsoft Store and on GitHub” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -699,6 +785,7 @@
       "name": "Brajeshwar",
       "url": "https://brajeshwar.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and software engineering through “Emacs - the Start of a Journey” and other articles.",
       "summary": "In “Emacs - the Start of a Journey”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “You Want a Meeting or You Want the Work Done?” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -707,6 +794,7 @@
       "name": "marc-b-reynolds.github.io",
       "url": "https://marc-b-reynolds.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Special cased quaternion log and exp” and other articles.",
       "summary": "In “Special cased quaternion log and exp”, systems programmers can look for the assumptions behind the author’s conclusions. Read “A fast path floating point underflow test elision from absorption” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -715,6 +803,7 @@
       "name": "The Emacs Cat",
       "url": "https://olddeuteronomy.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Running Emacs in microVM” and other articles.",
       "summary": "For developers refining their workflow, “Running Emacs in microVM” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Emacs, Dired, and Ubuntu 26.04” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -723,6 +812,7 @@
       "name": "@jdx",
       "url": "https://jdx.dev/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and software engineering through “Dotfiles That Save Themselves” and other articles.",
       "summary": "For developers refining their workflow, “Dotfiles That Save Themselves” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Going Full Time on Open Source” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -731,6 +821,7 @@
       "name": "Jesse Li",
       "url": "https://blog.jse.li/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and software engineering through “Resurrecting an old hack to build UI in GitHub READMEs” and other articles.",
       "summary": "Start with “Resurrecting an old hack to build UI in GitHub READMEs” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Breaking electron-store's encryption”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -739,6 +830,7 @@
       "name": "Richard's Software Blog",
       "url": "https://twitchard.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and software engineering through “Why I'm not a Terminal Guy Anymore” and other articles.",
       "summary": "For developers refining their workflow, “Why I'm not a Terminal Guy Anymore” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Software's Centaur Era” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -747,6 +839,7 @@
       "name": "Carlos Becker",
       "url": "https://carlosbecker.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and developer tools through “AI didn't kill portfolios” and other articles.",
       "summary": "In “AI didn't kill portfolios”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Unsubscribe from a GitHub organization” next. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -755,6 +848,7 @@
       "name": "Bigger on the Inside",
       "url": "https://blog.chewxy.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and developer tools through “How I Write” and other articles.",
       "summary": "Read “How I Write” alongside “Letter to the Editor”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -763,6 +857,7 @@
       "name": "Akshay Sushir",
       "url": "https://axay.hashnode.dev",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read personal accounts of infrastructure and software engineering on Akshay Sushir.",
       "summary": "For developers operating services, “The CI/CD Trap: Why Over-Engineering GitHub Actions is Killing Your Engineering Velocity” is a starting point to identify dependencies and possible points of failure. Follow it with “Balancing Act: Prioritizing Mental and Physical Well-being for Software Engineers” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -771,6 +866,7 @@
       "name": "Hubert Sablonnière",
       "url": "https://www.hsablonniere.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and AI systems through “Dotfiles + Claude Code = my tiny config workshop” and other articles.",
       "summary": "In “Dotfiles + Claude Code = my tiny config workshop”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Down the Rabbit Hole with Claude Code: My Journey to Window Key Switcher” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -779,6 +875,7 @@
       "name": "Josh Mosier",
       "url": "https://joshmosier.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and developer tools through “Luke's Diner Secret Santa Gift” and other articles.",
       "summary": "For web developers, “Luke's Diner Secret Santa Gift” is a starting point to trace how an implementation choice affects a web application. Follow it with “Streamlit Runner - A Simple VS Code Extension” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -787,6 +884,7 @@
       "name": "Amin Bandali",
       "url": "https://www.shemshak.org/~amin/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Plain text presentations in GNU Emacs with ffs” and other articles.",
       "summary": "Start with “Plain text presentations in GNU Emacs with ffs” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Building GNU Emacs from source”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -795,6 +893,7 @@
       "name": "Ben Simon",
       "url": "https://www.blogbyben.com/search/label/emacs",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Claude Code in Emacs: Three Frustrations, Three Fixes” and other articles.",
       "summary": "Read “Claude Code in Emacs: Three Frustrations, Three Fixes” alongside “hbo-blogger.el: Still Editing Blogger Posts in Emacs, Still Loving It”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -803,6 +902,7 @@
       "name": "shojiwax.com",
       "url": "https://shojiwax.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and AI systems through “Free professional-grade photo editor” and other articles.",
       "summary": "In “Free professional-grade photo editor”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Notes from my morning brain” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -811,6 +911,7 @@
       "name": "/dev/null",
       "url": "https://bruhtus.github.io/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and systems programming through “The Difference Between Command and Backslash in Shell Function” and other articles.",
       "summary": "Read “The Difference Between Command and Backslash in Shell Function” alongside “Linux Kernel Mentorship Spring 2026 Journey”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -819,6 +920,7 @@
       "name": "Elana Hashman",
       "url": "https://hashman.ca/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and developer tools through “Practical recommendations from the NSA cryptography advisory” and other articles.",
       "summary": "Start with “Practical recommendations from the NSA cryptography advisory” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Managing virtualenvs with a little bash”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -827,6 +929,7 @@
       "name": "Thanos Apollo",
       "url": "https://thanosapollo.org/categories/emacs/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Romacs: Emacs in Rust, 180x Faster and Finally Multi-threaded” and other articles.",
       "summary": "Read “Romacs: Emacs in Rust, 180x Faster and Finally Multi-threaded” alongside “My Emacs Agentic Workflow”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -835,6 +938,7 @@
       "name": "Farid Zakaria’s Blog",
       "url": "https://fzakaria.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “Huge binaries: one code-model to rule them all” and other articles.",
       "summary": "Start with “Huge binaries: one code-model to rule them all” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Software purpose built for Nix”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -843,6 +947,7 @@
       "name": "The art of simplicity",
       "url": "https://bartwullems.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and software engineering through “Managing Copilot plugins and marketplaces for your GitHub team” and other articles.",
       "summary": "For developers refining their workflow, “Managing Copilot plugins and marketplaces for your GitHub team” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Finding out how your code is really structured with archify Architecture Diagnosis” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -851,6 +956,7 @@
       "name": "Magnus",
       "url": "https://magnus.therning.org//tag-emacs.html",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Emacs salmagundi, gptel setup, 2026-12-04” and other articles.",
       "summary": "In “Emacs salmagundi, gptel setup, 2026-12-04”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Follow-up: Emacs salmagundi, 2026-10-11” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -859,6 +965,7 @@
       "name": "Simon Safar",
       "url": "https://simonsafar.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and AI systems through “Emacs as the Best Remote Backend for Emacs” and other articles.",
       "summary": "For developers refining their workflow, “Emacs as the Best Remote Backend for Emacs” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Making AI Part of Us” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -867,6 +974,7 @@
       "name": "Mark Tomczak",
       "url": "https://blog.fixermark.com/tags/emacs/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “In which I vibe-code a Dr. Mario clone for emacs” and other articles.",
       "summary": "For developers refining their workflow, “In which I vibe-code a Dr. Mario clone for emacs” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Emacs in the Cloud” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -875,6 +983,7 @@
       "name": "TAONAW",
       "url": "https://taonaw.com/categories/emacs-org-mode/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and developer tools through “Ubuntu's new Rust Coreutils, Dired, and a Fix” and other articles.",
       "summary": "Read “Ubuntu's new Rust Coreutils, Dired, and a Fix” alongside “Emacs Config Gems - Part 6”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -883,6 +992,7 @@
       "name": "Damien Bowden",
       "url": "https://damienbod.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Onboarding a new GitHub enterprise (GHE) team organisation using Entra ID groups” and other articles.",
       "summary": "For developers refining their workflow, “Onboarding a new GitHub enterprise (GHE) team organisation using Entra ID groups” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Migrate a GitHub repository to GitHub Enterprise” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -891,6 +1001,7 @@
       "name": "Olaf Alders",
       "url": "https://www.olafalders.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “Shipping Agent Stuff” and other articles.",
       "summary": "For developers evaluating AI tools, “Shipping Agent Stuff” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “The Origins of Open Source” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -899,6 +1010,7 @@
       "name": "Chris Hannah",
       "url": "https://chrishannah.me",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and developer tools through “I'm a Developer Again” and other articles.",
       "summary": "Start with “I'm a Developer Again” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the archive also includes “Do I Need an IDE Anymore?”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -907,6 +1019,7 @@
       "name": "Raymond Zeitler",
       "url": "https://ray-on-emacs.blogspot.com/search/label/Emacs",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Emacs Windows Management With windmove” and other articles.",
       "summary": "Read “Emacs Windows Management With windmove” alongside “Emacs Carnival November 2026”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -915,6 +1028,7 @@
       "name": "pablobernabeu.github.io",
       "url": "https://pablobernabeu.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems through “Forty-eight answers to one question: Reproducible research with generative AI” and other articles.",
       "summary": "For developers evaluating AI tools, “Forty-eight answers to one question: Reproducible research with generative AI” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “You shall know a word by the company it keeps — so choose your prompts wisely” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -923,6 +1037,7 @@
       "name": "Diego Zamboni",
       "url": "https://zzamboni.org/tags/emacs/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and web development through “Cross-article linking in Org/Hugo” and other articles.",
       "summary": "Start with “Cross-article linking in Org/Hugo” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “My blogging setup in 2026: reducing friction”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -931,6 +1046,7 @@
       "name": "Dilip",
       "url": "https://idlip.in/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Discovery of Emacs Features” and other articles.",
       "summary": "Read “Discovery of Emacs Features” alongside “Org mode is the best OBTF”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -939,6 +1055,7 @@
       "name": "Colin Devroe",
       "url": "https://cdevroe.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and AI systems through “Using custom MCPs with dots, via Codex CLI” and other articles.",
       "summary": "In “Using custom MCPs with dots, via Codex CLI”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Switch from time-based to value-based pricing” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -947,6 +1064,7 @@
       "name": "Isa Mert Gurbuz",
       "url": "https://isamert.net",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “yml.el: BLAZINGLY fast YAML parser for Emacs” and other articles.",
       "summary": "Start with “yml.el: BLAZINGLY fast YAML parser for Emacs” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Tracking issues with Emacs and Org mode dynamic blocks”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -955,6 +1073,7 @@
       "name": "Curtis McHale",
       "url": "https://curtismchale.ca/blog/tags/emacs",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Discovering Emacs Features - November Emacs Carnival” and other articles.",
       "summary": "Start with “Discovering Emacs Features - November Emacs Carnival” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Emacs Carnival - Will we change how we interact with Emacs?”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -963,6 +1082,7 @@
       "name": "D.V.F.P.",
       "url": "https://francopasut.netlify.app/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read personal accounts of web development and software engineering on D.V.F.P..",
       "summary": "Start with “From Org Mode to WordPress: writing articles in clean HTML by removing unnecessary code” and trace how an implementation choice affects a web application. For web developers, the archive also includes “From latin grammar to Prolog programming: a comparison of two worlds”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -971,6 +1091,7 @@
       "name": "George Mandis",
       "url": "https://george.mand.is/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and software engineering through “Tokenizer Mono” and other articles.",
       "summary": "Start with “Tokenizer Mono” and trace how an implementation choice affects a web application. For web developers, the archive also includes “You Already Don't Understand Your Code”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -979,6 +1100,7 @@
       "name": "Einar Mostad",
       "url": "https://einar.codeberg.page//tag-emacs.html",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development through “Adapting to text-based browser” and other articles.",
       "summary": "For web developers, “Adapting to text-based browser” is a starting point to trace how an implementation choice affects a web application. Follow it with “EWW in Emacs 31 would not use browse-url-generic as browse-url-secondary-browser-function” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -987,6 +1109,7 @@
       "name": "Rahul's Blog",
       "url": "https://rahuljuliato.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and web development through “Test-Driving Fonts in Emacs with a Transient Menu” and other articles.",
       "summary": "Read “Test-Driving Fonts in Emacs with a Transient Menu” alongside “Readable Regular Expressions for JavaScript/TypeScript, Inspired by Emacs' rx”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -995,6 +1118,7 @@
       "name": "Martin Schell",
       "url": "https://martinschell.eu/tags/emacs/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read personal accounts of developer tools on Martin Schell.",
       "summary": "Start with “Using Org-Capture Templates with Elisp Evaluation to Set Values Depending on User Input” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Pasting Screenshots from Clipboard into Org Mode File”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1003,6 +1127,7 @@
       "name": "Luke Plant's home page",
       "url": "https://lukeplant.me.uk/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and programming through “Git is still awful” and other articles.",
       "summary": "For developers refining their workflow, “Git is still awful” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Inverse Sapir-Whorf and programming languages” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1011,6 +1136,7 @@
       "name": "marler8997.github.io",
       "url": "https://marler8997.github.io/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and systems programming through “Patching Zig's std” and other articles.",
       "summary": "Read “Patching Zig's std” alongside “I Fixed Windows Native Development”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
       "price": "free"
@@ -1019,6 +1145,7 @@
       "name": "Chris Maiorana",
       "url": "https://chrismaiorana.com/category/emacs/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “M-x and the future of Emacs” and other articles.",
       "summary": "In “M-x and the future of Emacs”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “The Emacs pastoral tradition” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1027,6 +1154,7 @@
       "name": "Elias Ebner",
       "url": "https://eliasebner.com/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and AI systems through “Switching To Emacs as a Neovim User” and other articles.",
       "summary": "In “Switching To Emacs as a Neovim User”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Some Advice for Software Developers in the Age of Large Language Models” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1035,6 +1163,7 @@
       "name": "blog.xot.nl",
       "url": "https://blog.xot.nl/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and AI systems through “Upgraded to MacOS 27, and then Emacs and biber failed on me” and other articles.",
       "summary": "Start with “Upgraded to MacOS 27, and then Emacs and biber failed on me” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Smartphone permissions should restrict native AI models too”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1043,6 +1172,7 @@
       "name": "Output Error",
       "url": "https://outputerror.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Un-Learning the LMS: Prepping Courses with Org Mode” and other articles.",
       "summary": "In “Un-Learning the LMS: Prepping Courses with Org Mode”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Tracking Reading in Emacs” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1051,6 +1181,7 @@
       "name": "Jeremy Friesen",
       "url": "https://takeonrules.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “How I’m Feeling Emacs Command” and other articles.",
       "summary": "In “How I’m Feeling Emacs Command”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Serializing Somewhat Large Emacs Alists” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1059,6 +1190,7 @@
       "name": "Terminal Thoughts",
       "url": "https://thoughts.greyh.at",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Tap to Authenticate: NFC YubiKeys on Linux” and other articles.",
       "summary": "Start with “Tap to Authenticate: NFC YubiKeys on Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Open Source Funding: A pump.fun Experiment”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1067,6 +1199,7 @@
       "name": "masalmon.eu",
       "url": "https://masalmon.eu/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “Reading notes on The Programmer's Brain by Felienne Hermans” and other articles.",
       "summary": "Read “Reading notes on The Programmer's Brain by Felienne Hermans” alongside “Reading notes on Code That Fits in Your Head by Mark Seemann”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1075,6 +1208,7 @@
       "name": "Gabriel Volpe",
       "url": "https://gvolpe.com/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Build-time systemd schedule” and other articles.",
       "summary": "Read “Build-time systemd schedule” alongside “QoS: Dots & SUNix”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1083,6 +1217,7 @@
       "name": "tschatzl @ github",
       "url": "https://tschatzl.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and programming through “JDK 27 G1/Parallel/Serial GC changes” and other articles.",
       "summary": "Read “JDK 27 G1/Parallel/Serial GC changes” alongside “JDK 26 G1/Parallel/Serial GC changes”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1091,6 +1226,7 @@
       "name": "Dave's blog",
       "url": "https://davemq.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Run the file in Emacs’ dired” and other articles.",
       "summary": "For developers refining their workflow, “Run the file in Emacs’ dired” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Remote Linux kernel development with Emacs” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1099,6 +1235,7 @@
       "name": "Eshel Yaron",
       "url": "https://eshelyaron.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Emacs Arbitrary Code Execution Returns” and other articles.",
       "summary": "In “Emacs Arbitrary Code Execution Returns”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Towards Trust in Emacs” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1107,6 +1244,7 @@
       "name": "flovv.github.io",
       "url": "https://flovv.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “Evaluating LLMs/AI for Media Planning in R” and other articles.",
       "summary": "Read “Evaluating LLMs/AI for Media Planning in R” alongside “Test & Roll: Why Smaller A/B Tests Can Make More Money”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1115,6 +1253,7 @@
       "name": "Aimé Bertrand",
       "url": "https://macowners.club/tags/emacs/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “iMessage in Emacs” and other articles.",
       "summary": "Read “iMessage in Emacs” alongside “org-to-cal - Syncing Org Mode to macOS Calendar”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1123,6 +1262,7 @@
       "name": "mrandri19.github.io",
       "url": "https://mrandri19.github.io/blog",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and programming through “A recipe for drone racing with reinforcement learning” and other articles.",
       "summary": "In “A recipe for drone racing with reinforcement learning”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Simulating a 3D quadcopter from scratch” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1131,6 +1271,7 @@
       "name": "Vineet Naik",
       "url": "https://www.naiquev.in/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Controlling a YouTube video from emacs” and other articles.",
       "summary": "In “Controlling a YouTube video from emacs”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “tagref can now be used with org-mode files” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1139,6 +1280,7 @@
       "name": "Dave Dribin",
       "url": "https://www.dribin.org/dave/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and programming through “Passing Secrets on the Command Line” and other articles.",
       "summary": "For developers refining their workflow, “Passing Secrets on the Command Line” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Passing Secrets to cURL” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1147,6 +1289,7 @@
       "name": "Wai Hon",
       "url": "https://whhone.com/tags/emacs/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “One-Line-Per-Day Diary in Org-mode” and other articles.",
       "summary": "Read “One-Line-Per-Day Diary in Org-mode” alongside “Refining Org-mode Deadlines”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1155,6 +1298,7 @@
       "name": "Amit's Thoughts",
       "url": "https://amitp.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and developer tools through “LLMs and shaders” and other articles.",
       "summary": "Start with “LLMs and shaders” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Find files anywhere, updated for 2026”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1163,6 +1307,7 @@
       "name": "Brazil's Blog",
       "url": "https://blog.kellybrazil.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and data storage through “How to export bash regular and associative arrays to JSON with JC” and other articles.",
       "summary": "For developers refining their workflow, “How to export bash regular and associative arrays to JSON with JC” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Streaming with Jello – Part 2” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1171,6 +1316,7 @@
       "name": "Karthinks",
       "url": "https://karthinks.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Even More Batteries Included with Emacs” and other articles.",
       "summary": "In “Even More Batteries Included with Emacs”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Understanding Org's LaTeX previews” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1179,6 +1325,7 @@
       "name": "Arpan Patel",
       "url": "https://arps18.github.io/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and developer tools through “Beyond the Prompt: Claude Code” and other articles.",
       "summary": "Read “Beyond the Prompt: Claude Code” alongside “Git Mastery: Intermediate and Professional Workflows”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1187,6 +1334,7 @@
       "name": "Don't Panic",
       "url": "https://commaok.xyz/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and software engineering through “Copy-on-write git worktrees” and other articles.",
       "summary": "For developers refining their workflow, “Copy-on-write git worktrees” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Security through intentional redundancy” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1195,6 +1343,7 @@
       "name": "cblgh.org",
       "url": "https://cblgh.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “mitigating git forge lock-in” and other articles.",
       "summary": "Read “mitigating git forge lock-in” alongside “local git remotes”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1203,6 +1352,7 @@
       "name": "James Endres Howell",
       "url": "https://jamesendreshowell.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Match Emacs and GNOME light/dark theme” and other articles.",
       "summary": "In “Match Emacs and GNOME light/dark theme”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Embedding a Mastodon thread as comments to a blog post” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1211,6 +1361,7 @@
       "name": "Circus Scientist",
       "url": "https://www.circusscientist.com/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and programming through “Installing SmartPoi D1 Mini version with Arduino IDE V2” and other articles.",
       "summary": "Read “Installing SmartPoi D1 Mini version with Arduino IDE V2” alongside “Connect SmartPoi to Android Hotspot”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1219,6 +1370,7 @@
       "name": "rvernica.github.io",
       "url": "https://rvernica.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “From Local LLM to Local Agent: Tools, Prompts, and the Sharp Edges 🤖💻” and other articles.",
       "summary": "Read “From Local LLM to Local Agent: Tools, Prompts, and the Sharp Edges 🤖💻” alongside “LangGraph is MIT-Licensed, but Your Production Deployment Might Not Be”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1227,6 +1379,7 @@
       "name": "Simon Kågedal Reimer",
       "url": "https://skagedal.tech/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and programming through “Small tools, shared with agents: a CloudWatch Insights example” and other articles.",
       "summary": "For developers refining their workflow, “Small tools, shared with agents: a CloudWatch Insights example” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Lifecycle script permissions in pnpm” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1235,6 +1388,7 @@
       "name": "Tyler Cipriani",
       "url": "https://tylercipriani.com/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “GitHub Actions is a trap” and other articles.",
       "summary": "Start with “GitHub Actions is a trap” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “Chuwi Minibook X: the netbook we deserve”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1243,6 +1397,7 @@
       "name": "Bin Wang",
       "url": "https://www.binwang.me/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and AI systems through “TCode: An AI Coding Agent Leverages Neovim and Tmux” and other articles.",
       "summary": "Start with “TCode: An AI Coding Agent Leverages Neovim and Tmux” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Music Video Generation with AI”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1251,6 +1406,7 @@
       "name": "Gal Buki",
       "url": "https://www.galbuki.ch/blog",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Git Worktrees in a Multi-Agent workflow” and other articles.",
       "summary": "Start with “Git Worktrees in a Multi-Agent workflow” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Janet development with Emacs”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1259,6 +1415,7 @@
       "name": "Alexandre Nedelec",
       "url": "https://techwatching.dev/posts",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “I created my first GitHub Agentic Workflow to keep my blog up to date” and other articles.",
       "summary": "Start with “I created my first GitHub Agentic Workflow to keep my blog up to date” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “6 GitHub Copilot lessons learned upgrading my Nuxt blog”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1267,6 +1424,7 @@
       "name": "yoric.github.io",
       "url": "https://yoric.github.io/post/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and programming through “Diary of Designing a Language in the Age of Agents, Part 1” and other articles.",
       "summary": "Read “Diary of Designing a Language in the Age of Agents, Part 1” alongside “(Quite) A Few Words About Async”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1275,6 +1433,7 @@
       "name": "Evan Moses",
       "url": "https://www.emoses.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and developer tools through “My Policy on AI” and other articles.",
       "summary": "Start with “My Policy on AI” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Yak Power-Shears: LLMs are pretty good at Emacs”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1283,6 +1442,7 @@
       "name": "Lost in Technopolis",
       "url": "https://newartisans.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and developer tools through “My Claude Code Toolkit” and other articles.",
       "summary": "Start with “My Claude Code Toolkit” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “ecard: vCard Library for Emacs”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1291,6 +1451,7 @@
       "name": "Jonathan Chu",
       "url": "https://jonathanchu.is/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Introducing magit-gh” and other articles.",
       "summary": "Read “Introducing magit-gh” alongside “Introducing magit-git-toolbelt”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1299,6 +1460,7 @@
       "name": "Arne Bahlo",
       "url": "https://arne.me/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and developer tools through “I built a NAS” and other articles.",
       "summary": "For developers operating services, “I built a NAS” is a starting point to identify dependencies and possible points of failure. Follow it with “Emacs Config From Scratch, Part 3: LSP & Tree-sitter” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1307,6 +1469,7 @@
       "name": "lgug2z",
       "url": "https://lgug2z.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “I Started Identifying Corporate Devices in My Software” and other articles.",
       "summary": "For developers working on shared codebases, “I Started Identifying Corporate Devices in My Software” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “komorebi Financial Breakdown for 2025” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1315,6 +1478,7 @@
       "name": "punchagan",
       "url": "https://punchagan.muse-amuse.in/tags/emacs/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and developer tools through “Safari and invalid HTTP/2 headers” and other articles.",
       "summary": "Start with “Safari and invalid HTTP/2 headers” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Why my Elfeed index was 0 bytes”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -1323,6 +1487,7 @@
       "name": "/dev/dump",
       "url": "https://garrett.damore.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and programming through “macOS Terminal - still missing the mark Apple!” and other articles.",
       "summary": "Start with “macOS Terminal - still missing the mark Apple!” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Golang sync.Cond vs. Channel”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1331,6 +1496,7 @@
       "name": "Greg Newman",
       "url": "https://gregnewman.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and systems programming through “Trying Ty for my LSP in Emacs” and other articles.",
       "summary": "In “Trying Ty for my LSP in Emacs”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Auto-Commit Your Orgmode Files with Just and fswatch on macOS” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1339,6 +1505,7 @@
       "name": "Christina Emilie Sørensen",
       "url": "https://point.free",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from Christina Emilie Sørensen.",
       "summary": "Developers refining their workflow can use “Terminology beyond the NixOS Trademark” and “Grok Git Repos” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1347,6 +1514,7 @@
       "name": "James Cherti",
       "url": "https://www.jamescherti.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Optimizing Emacs startup - Guide to deferred package loading with use-package” and related posts.",
       "summary": "Developers refining their workflow can use “Optimizing Emacs startup - Guide to deferred package loading with use-package” and “org-ibullets.el - Display Emacs org-mode heading stars as UTF-8 bullets” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1355,6 +1523,7 @@
       "name": "Spencer Dixon",
       "url": "https://spencer.wtf/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Rendering beautiful markdown in the terminal” and other articles on developer tools.",
       "summary": "In this archive, developers refining their workflow can explore “Rendering beautiful markdown in the terminal” alongside “Cleaning up merged git branches: a one-liner from the CIA’s leaked dev docs”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1363,6 +1532,7 @@
       "name": "Andrew Nesbitt",
       "url": "https://nesbitt.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Package Management Devroom at FOSDEM 2027: Schedule Announced” and related posts.",
       "summary": "Developers refining their workflow can start with “Package Management Devroom at FOSDEM 2027: Schedule Announced” and compare the approach with “PURL and VERS in Practice”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1371,6 +1541,7 @@
       "name": "Ian Henry",
       "url": "https://ianthehenry.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Ian Henry for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can start with “How to Learn Nix, Part 49: nix-direnv is a huge quality of life improvement” and compare the approach with “How to Learn Nix, Part 48: Installing (single-user) Nix on macOS”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1379,6 +1550,7 @@
       "name": "Nelson Figueroa",
       "url": "https://nelson.cloud/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “How to Install a Specific Version of a Homebrew Package with brew extract” and related posts.",
       "summary": "Developers refining their workflow can use “How to Install a Specific Version of a Homebrew Package with brew extract” and “You Can Hide Languages From GitHub's Languages Bar” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1387,6 +1559,7 @@
       "name": "nvie.com",
       "url": "https://nvie.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from nvie.com.",
       "summary": "Developers refining their workflow can start with “Git power tools for daily use” and compare the approach with “Writing a Command-Line Tool in Python”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1395,6 +1568,7 @@
       "name": "The Cat House",
       "url": "https://www.scd31.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse The Cat House for practical perspectives on developer tools.",
       "summary": "In this archive, developers refining their workflow can explore “My Nix Config Is Intimate” alongside “Improving My Hardware Workflow With CI and Nix”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1403,6 +1577,7 @@
       "name": "Sebastiano Tronto",
       "url": "https://sebastiano.tronto.net/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Shell scripting in C” and other articles on developer tools.",
       "summary": "Developers refining their workflow can start with “Shell scripting in C” and compare the approach with “tmux trick #1: battery status indicator”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1411,6 +1586,7 @@
       "name": "Jiacai Liu",
       "url": "https://en.liujiacai.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Jiacai Liu for practical perspectives on developer tools.",
       "summary": "Start with “Embed git commit in Zig programs” and follow it with “My Thoughts on Bun's Rust Rewrite”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1419,6 +1595,7 @@
       "name": "Ajitem Sahasrabuddhe",
       "url": "https://ajitem.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Ajitem Sahasrabuddhe for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can start with “Attaching Build Metadata with `git notes`” and compare the approach with “`.gitignore` vs `.git/info/exclude` vs Global Excludes”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1427,6 +1604,7 @@
       "name": "Alan Norbauer",
       "url": "https://alan.norbauer.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “GitHub Stacks in Jujutsu” and other articles on developer tools.",
       "summary": "In this archive, developers refining their workflow can explore “GitHub Stacks in Jujutsu” alongside “67 Weird Debugging Tricks Your Browser Doesn't Want You to Know”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1435,6 +1613,7 @@
       "name": "Arthur",
       "url": "https://blog.aheymans.xyz/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Arthur for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can use “My first emacs package: lsp-cargo-feature-switcher” and “Talking to Org Mode from an AI Agent” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1443,6 +1622,7 @@
       "name": "Arthur A. Gleckler",
       "url": "https://speechcode.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “DREI: WYSIWYG Emacs for HTML” and related posts.",
       "summary": "Developers refining their workflow can start with “DREI: WYSIWYG Emacs for HTML” and compare the approach with “mode-line-path”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1451,6 +1631,7 @@
       "name": "Bicycle For Your Mind",
       "url": "https://bicycleforyourmind.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Much Ado About Emacs 014” and related posts.",
       "summary": "In this archive, developers refining their workflow can explore “Much Ado About Emacs 014” alongside “Much Ado About Emacs 015”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1459,6 +1640,7 @@
       "name": "chainsawriot",
       "url": "https://chainsawriot.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “The tool situation 2023 Q4: shell, dirvish, expand-region, iPhone SE” and related posts.",
       "summary": "Developers refining their workflow can use “The tool situation 2023 Q4: shell, dirvish, expand-region, iPhone SE” and “Advent of emacs #25: How I write a postscript in emacs” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1467,6 +1649,7 @@
       "name": "davep",
       "url": "https://blog.davep.org",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from davep.",
       "summary": "For developers refining their workflow, “make-phony.el v1.4.0” offers a second perspective on the ideas in “become.el v1.4.0”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1475,6 +1658,7 @@
       "name": "Dror Nir",
       "url": "https://drornir.dev/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from Dror Nir.",
       "summary": "Developers refining their workflow can use “GitHub Actions Deployments with Dynamic Environments” and “I migrated out of GitHub Actions” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1483,6 +1667,7 @@
       "name": "Emacs",
       "url": "https://mentat.za.net/blog/tags/emacs/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from Emacs.",
       "summary": "For developers refining their workflow, “Using Gemini for Code Patches in Emacs” offers a second perspective on the ideas in “Emacs package management”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1491,6 +1676,7 @@
       "name": "Emacs on Jiewawa",
       "url": "https://jiewawa.me/tags/emacs/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Emacs on Jiewawa for practical perspectives on developer tools.",
       "summary": "In this archive, developers refining their workflow can explore “Tools for Studying Chinese with Emacs” alongside “A DWIM fullscreen function for Emacs and Sway”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1499,6 +1685,7 @@
       "name": "Erethon's Corner",
       "url": "https://blog.erethon.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Automatic sleep and wake up for my local nix builder” and other articles on developer tools.",
       "summary": "Start with “Automatic sleep and wake up for my local nix builder” and follow it with “How NixOS is built”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1507,6 +1694,7 @@
       "name": "Eric Holmes",
       "url": "https://ejholmes.github.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Eric Holmes for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can start with “How I gained commit access to Homebrew in 30 minutes” and compare the approach with “MCP is dead. Long live the CLI”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1515,6 +1703,7 @@
       "name": "Graham Stevens",
       "url": "https://grh.am/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Graham Stevens for practical perspectives on developer tools.",
       "summary": "For developers refining their workflow, “A look at the Compromised Gitea Release” offers a second perspective on the ideas in “Deploying a Hugo Static Site Using GitLab, CI/CD, & SSH”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1523,6 +1712,7 @@
       "name": "IncludeIf: A digital space written in pencil",
       "url": "https://wesley.schwengle.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse IncludeIf: A digital space written in pencil for practical perspectives on developer tools.",
       "summary": "Start with “Bash-ing on nodejs: build your first CLI tool with Bash (or Zsh)” and follow it with “zsh: drop sed for regexp-replace and use zstyle to avoid hardcoding things in a script”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1531,6 +1721,7 @@
       "name": "Irreal",
       "url": "https://irreal.org/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “The Emacs Extension Process” and related posts.",
       "summary": "Start with “The Emacs Extension Process” and follow it with “Another Look At Emacs’ Fiftieth Birthday”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1539,6 +1730,7 @@
       "name": "Jakub Nowak",
       "url": "https://www.cyan.sh/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Response to Human Fear in Emacs” and related posts.",
       "summary": "Developers refining their workflow can use “Response to Human Fear in Emacs” and “New Package: Gomuks.el” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1547,6 +1739,7 @@
       "name": "Jerry Ng",
       "url": "https://jerrynsh.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “How I Saved Scraped Data in an SQLite Database on GitHub” and related posts.",
       "summary": "Developers refining their workflow can start with “How I Saved Scraped Data in an SQLite Database on GitHub” and compare the approach with “I Explored My Z Shell History. Here’s What I Found”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1555,6 +1748,7 @@
       "name": "John Jarvis",
       "url": "https://jarv.org/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse John Jarvis for practical perspectives on developer tools.",
       "summary": "For developers refining their workflow, “One huge shell script” offers a second perspective on the ideas in “Monitor a single file on GitHub/GitLab with RSS”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1563,6 +1757,7 @@
       "name": "Join the Free World",
       "url": "https://jointhefreeworld.org",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “How I develop inside Emacs” and other articles on developer tools.",
       "summary": "In this archive, developers refining their workflow can explore “How I develop inside Emacs” alongside “Emacs Eglot for Scala and Kotlin (JVM)”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1571,6 +1766,7 @@
       "name": "Jonathan Arns",
       "url": "https://notpeerreviewed.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from Jonathan Arns.",
       "summary": "Start with “Love in the Terminal: Kitty and (Neo)Vim” and follow it with “Full Text Search Shenanigans”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1579,6 +1775,7 @@
       "name": "Krystian Safjan",
       "url": "https://safjan.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Publishing a Python CLI Tool to Homebrew” and related posts.",
       "summary": "For developers refining their workflow, “Keeping performance results in a separate Git branch using `git checkout --orphan`” offers a second perspective on the ideas in “Publishing a Python CLI Tool to Homebrew”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1587,6 +1784,7 @@
       "name": "Mike Hostetler",
       "url": "https://mike.hostetlerhome.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “How Emacs Uses Nix” and related posts.",
       "summary": "For developers refining their workflow, “Emacs Obscure Package: transient” offers a second perspective on the ideas in “How Emacs Uses Nix”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1595,6 +1793,7 @@
       "name": "MIND MAP",
       "url": "https://blog.lorenzano.eu/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse MIND MAP for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can use “Git Rivera graph in Pulsar” and “Pulsar at ESUG 2026” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1603,6 +1802,7 @@
       "name": "Nicolas Cavigneaux",
       "url": "https://www.bounga.org/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from Nicolas Cavigneaux.",
       "summary": "For developers refining their workflow, “Not Quite Vim: Switching to Evil in Doom Emacs” offers a second perspective on the ideas in “emacs-mailto: Open macOS mailto: Links in Emacs”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1611,6 +1811,7 @@
       "name": "Notes from the Library",
       "url": "https://spwhitton.name/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Notes from the Library for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can start with “Always running Emacs under gdb” and compare the approach with “dgit-as-a-service retrospective”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1619,6 +1820,7 @@
       "name": "Oleksandr Koval",
       "url": "https://oleksandrkvl.github.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Oleksandr Koval for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can use “Reducing CMake heap usage part 2: Know your tools” and “Multi-version Doxygen documentation with GitHub Pages” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1627,6 +1829,7 @@
       "name": "Quan Nguyen",
       "url": "https://www.qu8n.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Quan Nguyen for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can start with “Configuring Neovim tree-sitter from scratch from first principles” and compare the approach with “Tree-sitter migration guide for Neovim 0.12”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1635,6 +1838,7 @@
       "name": "rebecca®",
       "url": "https://becca.ooo",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from rebecca®.",
       "summary": "For developers refining their workflow, “macOS dotfiles should not go in ~/Library/Application Support” offers a second perspective on the ideas in “So You Want to Ship a Command-Line Tool for macOS”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1643,6 +1847,7 @@
       "name": "refp.se",
       "url": "https://refp.se",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse refp.se for practical perspectives on developer tools.",
       "summary": "In this archive, developers refining their workflow can explore “A shell colon does nothing. Use it anyway.” alongside “A shell exclamation mark is not for yelling. Be lazy.”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1651,6 +1856,7 @@
       "name": "Robin Schroer",
       "url": "https://blog.sulami.xyz/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from Robin Schroer.",
       "summary": "Start with “jj is the better Git CLI” and follow it with “Synchronous Core, Asynchronous Shell”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1659,6 +1865,7 @@
       "name": "shankhs",
       "url": "https://shankhs.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Use CMake to build and run cross-platform (WIN32 and LINUX) code. (Part 1)” and related posts.",
       "summary": "Developers refining their workflow can use “Use CMake to build and run cross-platform (WIN32 and LINUX) code. (Part 1)” and “How to Remap Ctrl+C to Copy in Alacritty (Without Losing SIGINT)” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1667,6 +1874,7 @@
       "name": "Srijan Choudhary",
       "url": "https://srijan.ch/feed/all/tag:emacs",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Emacs: desktop-save-mode without the automatic restore” and related posts.",
       "summary": "Developers refining their workflow can use “Emacs: desktop-save-mode without the automatic restore” and “Emacs 30.1 highlight - intuitive tab line” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1675,6 +1883,7 @@
       "name": "Stefan Schüller",
       "url": "https://stefan.schueller.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Updated CI/CD for KiCad 9 and Gitlab” and related posts.",
       "summary": "Start with “Updated CI/CD for KiCad 9 and Gitlab” and follow it with “CI/CD with KiCad and Gitlab”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1683,6 +1892,7 @@
       "name": "The one thing necessary",
       "url": "https://eamonnsullivan.co.uk/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “A well-honed tool” and other articles on developer tools.",
       "summary": "Developers refining their workflow can start with “A well-honed tool” and compare the approach with “Home automation adventures”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1691,6 +1901,7 @@
       "name": "Tim Chase",
       "url": "https://blog.thechases.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study developer tools with examples from Tim Chase.",
       "summary": "In this archive, developers refining their workflow can explore “Vim Knowledge Management” alongside “Vim Carnival: Motion”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1699,6 +1910,7 @@
       "name": "Tinkering",
       "url": "https://tinkering.xyz",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools through “Nix journey part 1: My grand unified theory of Nix documentation” and related posts.",
       "summary": "Start with “Nix journey part 1: My grand unified theory of Nix documentation” and follow it with “Nix journey part 0: Learning and reference materials”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1707,6 +1919,7 @@
       "name": "Tomodachi94's Musings",
       "url": "https://tomodachi94.github.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Setting up a development environment with Neovim and ComputerCraft” and other articles on developer tools.",
       "summary": "Start with “Setting up a development environment with Neovim and ComputerCraft” and follow it with “Nix quickstart guide”. For developers refining their workflow, the two posts raise a practical question. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1715,6 +1928,7 @@
       "name": "Tony Zorman ·",
       "url": "https://tony-zorman.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Tony Zorman · for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can start with “Integrating Zsh's History Into Eshell” and compare the approach with “Using XMonad with NixOS”. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1723,6 +1937,7 @@
       "name": "trofi",
       "url": "https://trofi.github.io",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse trofi for practical perspectives on developer tools.",
       "summary": "Developers refining their workflow can use “nix-build in tmpfs” and “Five years on NixOS” to compare the author’s decisions in two different settings. Which steps could you automate, and how would you check the result?",
       "price": "free"
@@ -1731,6 +1946,7 @@
       "name": "Vijeth P H",
       "url": "https://vijethph.github.io/ruminations/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Vijeth P H for practical perspectives on developer tools.",
       "summary": "For developers refining their workflow, “Git Stuff” offers a second perspective on the ideas in “Consuming a private Python package in GitHub”. Read the two together with this question in mind. Which steps could you automate, and how would you check the result?",
       "price": "free",
@@ -1740,6 +1956,7 @@
       "name": "Gunwant Jain",
       "url": "https://wantguns.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Gunwant Jain writes about configuring workstations and keeping development environments reproducible.",
       "summary": "Gunwant Jain writes about configuring workstations and keeping development environments reproducible. The Git example shows why the location of an ignore rule matters in a repository with nested directories.",
       "price": "free",

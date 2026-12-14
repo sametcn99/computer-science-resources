@@ -9,6 +9,7 @@
       "name": "LabEx",
       "url": "https://labex.io/",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Interactive Linux labs and hands-on terminal exercises.",
       "summary": "LabEx combines guided courses with browser-based labs across Linux, DevOps, cybersecurity, programming, and data science. Learners practice commands and workflows in interactive environments, with projects and challenges providing concrete tasks. It is a convenient way for newcomers to build practical familiarity before setting up their own lab.",
       "price": "freemium"
@@ -17,6 +18,7 @@
       "name": "OverTheWire",
       "url": "https://overthewire.org/wargames/",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Wargames for learning Linux and security concepts.",
       "summary": "OverTheWire hosts a series of security wargames, each built from staged challenges that teach concepts through problem solving. Bandit introduces command-line fundamentals, while other games explore different areas and assume more experience. Learners can choose a starting point that matches their background and practice in the game environment.",
       "price": "free"
@@ -25,6 +27,7 @@
       "name": "Bandit",
       "url": "https://overthewire.org/wargames/bandit/",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Level-by-level security challenges on OverTheWire.",
       "summary": "Bandit is the entry-level OverTheWire wargame. Its sequence of levels uses everyday Linux command-line work to teach the skills needed for later security games. New users learn by exploring files and interpreting clues, building comfort with the terminal one challenge at a time.",
       "price": "free"
@@ -33,6 +36,7 @@
       "name": "Linux Journey",
       "url": "https://labex.io/linuxjourney",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Linux command line with guided lessons and challenges in the Linux Journey learning area on LabEx.",
       "summary": "LabEx hosts Linux Journey’s free lessons on the shell, files, permissions and processes. Beginners can follow the lessons in order and use the challenges to check their understanding of each command.",
       "price": "free",
@@ -45,6 +49,7 @@
       "name": "Linux Survival",
       "url": "https://linuxsurvival.com/",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Simple interactive Linux tutorials.",
       "summary": "Linux Survival pairs brief lessons with a simulated console where learners enter commands and see the results. The exercises introduce basic navigation and common Linux operations without requiring a machine or virtual environment. It gives newcomers a low-friction first experience before they work in a real shell.",
       "price": "free"
@@ -53,6 +58,7 @@
       "name": "RegexOne",
       "url": "https://regexone.com/",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Interactive regex lessons and practice.",
       "summary": "RegexOne teaches regular expressions through interactive lessons that start with literal characters and gradually add pattern features. Learners write an expression, test it against sample text, and use each exercise to understand why a match succeeds. The progression is approachable for programmers and analysts new to regex.",
       "price": "free"
@@ -61,6 +67,7 @@
       "name": "Learn Linux Online",
       "url": "https://linuxsurvival.com/",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Free Linux tutorials for beginners.",
       "summary": "Linux Survival pairs brief lessons with a simulated console where learners enter commands and see the results. The exercises introduce basic navigation and common Linux operations without requiring a machine or virtual environment. It gives newcomers a low-friction first experience before they work in a real shell.",
       "price": "free"
@@ -69,6 +76,7 @@
       "name": "Root Me",
       "url": "https://www.root-me.org/?lang=en",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Linux system challenges and exercises.",
       "summary": "Root Me groups security challenges into subjects such as cryptography, web applications, networks and systems. Participants choose a difficulty and solve a task in an authorized practice environment. The topic structure makes it possible to concentrate on one area or sample different specialties before committing to a longer course.",
       "price": "free"
@@ -77,6 +85,7 @@
       "name": "OverTheWire - Bandit",
       "url": "https://overthewire.org/wargames/bandit/",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Wargame that teaches Linux command line basics through progressive challenges.",
       "summary": "Bandit is the entry-level OverTheWire wargame. Its sequence of levels uses everyday Linux command-line work to teach the skills needed for later security games. New users learn by exploring files and interpreting clues, building comfort with the terminal one challenge at a time.",
       "price": "free"
@@ -85,6 +94,7 @@
       "name": "Linux Journey",
       "url": "https://labex.io/linuxjourney",
       "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Linux command line with guided lessons and challenges in the Linux Journey learning area on LabEx.",
       "summary": "LabEx hosts Linux Journey’s free lessons on the shell, files, permissions and processes. Beginners can follow the lessons in order and use the challenges to check their understanding of each command.",
       "price": "free",
@@ -97,6 +107,7 @@
       "name": "Command Line Challenge",
       "url": "https://cmdchallenge.com/",
       "addedAt": "2026-05-16T21:58:03Z",
+      "addedBy": "csbuddy",
       "description": "Browser-based bash command line challenges with instant feedback.",
       "summary": "Command-Line Challenge presents small Bash tasks in an in-browser command field with history and immediate execution. Learners try a command, inspect its output, and can consult solutions when stuck. The short exercises make it a practical way to rehearse shell operations and text processing in a contained setting.",
       "price": "free"
@@ -105,6 +116,7 @@
       "name": "SadServers",
       "url": "https://sadservers.com/",
       "addedAt": "2026-05-16T21:58:03Z",
+      "addedBy": "csbuddy",
       "description": "Linux troubleshooting scenarios in real browser-based terminal environments.",
       "summary": "SadServers turns system administration into troubleshooting scenarios. A learner enters a terminal environment, investigates a Linux, database, web server, or Kubernetes issue, and works toward restoring the service. The scenarios are valuable practice for SREs and operators who want to sharpen diagnostic habits.",
       "price": "freemium"
@@ -113,6 +125,7 @@
       "name": "Terminus Game",
       "url": "https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html",
       "addedAt": "2026-05-16T21:58:03Z",
+      "addedBy": "csbuddy",
       "description": "Interactive game teaching terminal commands through puzzle-solving.",
       "summary": "Terminus is a browser game that teaches shell navigation through a text adventure. Players explore locations, inspect their surroundings and manipulate objects by entering commands. The game gives beginners a reason to practice moving between directories and working with files before using a real terminal.",
       "price": "free"
@@ -121,6 +134,7 @@
       "name": "The Linux Command Line Book",
       "url": "https://linuxcommand.org/tlcl.php",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Free comprehensive book teaching the Linux command line from basics to scripting.",
       "summary": "William Shotts’s free book, The Linux Command Line, takes readers from shell basics into command use and scripting. Chapters explain commands with examples that can be tried on a Linux system, making the book useful both as a course and a later reference. Its detailed treatment suits learners building durable command-line skills.",
       "price": "free"
@@ -129,6 +143,7 @@
       "name": "Bash Shell Scripting Wikibook",
       "url": "https://en.wikibooks.org/wiki/Bash_Shell_Scripting",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Free open-source introduction to Bash shell scripting with practical examples.",
       "summary": "The Bash Shell Scripting Wikibook is a collaboratively maintained guide to writing Bash scripts, organized into chapters with explanations and examples. Learners study shell syntax and scripting techniques, then apply them in their own environment. It is a free reference for beginners and intermediate shell users who prefer a structured text resource.",
       "price": "free"
@@ -137,6 +152,7 @@
       "name": "Advanced Bash-Scripting Guide",
       "url": "https://tldp.org/LDP/abs/html/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "In-depth guide to Bash scripting covering advanced techniques and edge cases.",
       "summary": "The Advanced Bash-Scripting Guide is a detailed reference exploring shell scripting techniques, examples, and edge cases. Learners can study scripts and explanations covering control flow, variables, command substitution, and system tasks. The edition is dated, so readers should verify behavior against current Bash documentation. It serves experienced shell learners best.",
       "price": "free"
@@ -145,6 +161,7 @@
       "name": "Google Shell Style Guide",
       "url": "https://google.github.io/styleguide/shellguide.html",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Google's official style guide for writing clean maintainable shell scripts.",
       "summary": "Google’s Shell Style Guide sets out conventions for shell choice, script structure, comments, naming, and handling output. Developers can consult its sections while writing or reviewing scripts to make behavior clearer for teammates. It is a concise reference for people who already write shell code and want consistent practices.",
       "price": "free"
@@ -153,6 +170,7 @@
       "name": "LearnShell",
       "url": "https://www.learnshell.org/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Interactive online tutorials for learning shell scripting step by step in your browser.",
       "summary": "LearnShell.org offers interactive lessons for shell programming, with code examples and browser exercises that introduce concepts in sequence. Learners can type snippets and test their understanding without first configuring a machine. It is a gentle entry point for beginners who want to explore shell scripting hands-on.",
       "price": "free"
@@ -161,6 +179,7 @@
       "name": "LinuxCommand.org",
       "url": "https://linuxcommand.org/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Tutorials and resources for learning the Linux command line and shell scripting.",
       "summary": "LinuxCommand.org introduces the Linux command line and shell scripting through learning sections, articles, and book recommendations. Learners can start with command basics and progress toward writing scripts, using explanations and examples at their own pace. It is intended for desktop users and administrators who want a free, text-based learning path.",
       "price": "free"
@@ -169,6 +188,7 @@
       "name": "The Linux Documentation Project",
       "url": "https://tldp.org/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Community-driven repository of Linux guides how-tos and FAQs for all skill levels.",
       "summary": "The Linux Documentation Project is a community-maintained collection of Linux guides, HOWTOs, FAQs, and books. Learners and administrators can browse documentation by subject, from system setup to networking and command-line tasks. Its materials vary in age and scope, making it a broad reference library rather than a single guided course.",
       "price": "free"
@@ -177,6 +197,7 @@
       "name": "Linux Upskill Challenge",
       "url": "https://linuxupskillchallenge.org/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Free month-long course teaching Linux server administration skills one day at a time.",
       "summary": "Linux Upskill Challenge spreads server administration practice across daily lessons over a month. Early tasks introduce the server and navigation, then move into software installation, editing, services, and other operational work. The course is aimed at people preparing for junior Linux administration or DevOps roles.",
       "price": "free"
@@ -185,6 +206,7 @@
       "name": "The Art of Command Line",
       "url": "https://github.com/jlevy/the-art-of-command-line",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Curated guide to mastering the command line with practical tips and tricks.",
       "summary": "The Art of Command Line is a concise, community-maintained guide to practical terminal skills, hosted on GitHub. It collects useful commands, workflows, and tips for working efficiently with Unix-like systems. Readers can use it as a quick reference or learning checklist. It suits users with basic terminal familiarity who want to broaden their toolkit.",
       "price": "free"
@@ -193,6 +215,7 @@
       "name": "nixCraft",
       "url": "https://www.cyberciti.biz/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Linux and Unix tutorials tips and how-tos for sysadmins and developers.",
       "summary": "nixCraft publishes Linux and Unix tutorials, command guides, and system administration articles. Learners browse practical explanations on distributions, command-line tasks, and software configuration, rather than following a fixed course. It is useful to Linux users and administrators looking for topic-specific how-tos, with articles varying in depth and date.",
       "price": "free"
@@ -201,6 +224,7 @@
       "name": "TecMint",
       "url": "https://www.tecmint.com/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Linux how-tos tutorials and guides covering commands sysadmin and shell scripting.",
       "summary": "TecMint provides Linux tutorials, command references, and administration guides for beginners, sysadmins, and DevOps practitioners. Learners can explore articles on system tools, distributions, server management, and scripting to solve practical tasks. Its broad editorial library works best as a reference for specific questions rather than a sequential curriculum.",
       "price": "freemium"
@@ -209,6 +233,7 @@
       "name": "Linux Handbook",
       "url": "https://linuxhandbook.com/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Practical Linux tutorials and guides covering command line sysadmin and desktop topics.",
       "summary": "Linux Handbook is a publication focused on Linux command-line use, servers, self-hosting, DevOps, and cloud learning. Learners follow practical tutorials and guides that explain tools and workflows through examples. It suits Linux users and operators seeking approachable, task-oriented instruction across desktop and infrastructure topics.",
       "price": "free"
@@ -217,6 +242,7 @@
       "name": "Tutorialspoint Unix",
       "url": "https://www.tutorialspoint.com/unix/index.htm",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Beginner-friendly Unix tutorial covering commands shell scripting and utilities.",
       "summary": "TutorialsPoint’s Unix tutorial introduces Unix and Linux concepts, commands, utilities, and shell scripting through topic-based lessons. Learners can browse explanations and examples from basic usage toward administration and scripting. It is suitable for beginners and system learners, though the site labels and content span both Unix and Linux.",
       "price": "free"
@@ -225,6 +251,7 @@
       "name": "LinuxConfig",
       "url": "https://linuxconfig.org/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Linux tutorials command examples and configuration guides for all skill levels.",
       "summary": "LinuxConfig is a library of Linux tutorials, command examples, configuration instructions, and administration guides. Learners search or browse recent topics to complete concrete tasks and understand system behavior. It serves beginners through administrators looking for practical reference material rather than a single linear course.",
       "price": "free"
@@ -233,6 +260,7 @@
       "name": "HowToForge",
       "url": "https://www.howtoforge.com/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Linux tutorials and how-tos for server setup configuration and administration.",
       "summary": "HowtoForge publishes Linux tutorials and how-tos, particularly around server setup, services, and system administration, with forums for discussion. Learners follow procedural guides to configure software and troubleshoot common deployments. It is aimed at Linux users and administrators who want detailed walkthroughs, though guide relevance depends on the system version.",
       "price": "freemium"
@@ -241,6 +269,7 @@
       "name": "SS64 Bash Reference",
       "url": "https://ss64.com/bash/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Quick reference of Bash commands with syntax and usage examples.",
       "summary": "SS64’s Bash index is organized alphabetically, making it easy to look up a command such as alias, apt, or awk while working at a terminal. Entries provide a concise description and usage context. Keep it nearby as a quick reference when learning command options or recalling syntax.",
       "price": "free"
@@ -249,6 +278,7 @@
       "name": "GNU Bash Manual",
       "url": "https://www.gnu.org/software/bash/manual/",
       "addedAt": "2026-06-18T16:22:28Z",
+      "addedBy": "csbuddy",
       "description": "Official reference documentation for the GNU Bash shell.",
       "summary": "The GNU Bash Manual is the primary reference for shell syntax and behavior, including expansions, built-in commands, variables, and script execution. Readers can consult a specific section when a command behaves unexpectedly or study the manual systematically to deepen their shell knowledge. It is especially valuable beyond beginner level.",
       "price": "free"
@@ -257,6 +287,7 @@
       "name": "Software Carpentry – The Unix Shell",
       "url": "https://swcarpentry.github.io/shell-novice/",
       "addedAt": "2026-12-09T22:52:18Z",
+      "addedBy": "csbuddy",
       "description": "Use a sample directory of files to practice shell navigation, pipelines, loops and scripts.",
       "summary": "Work through a set of files from the command line, starting with finding directories and inspecting their contents. Combine small commands into pipelines and use loops to repeat an operation across files. The workshop assumes basic familiarity with files and folders.",
       "price": "free"
@@ -265,6 +296,7 @@
       "name": "HPC Carpentry – Using High-Performance Computing Systems",
       "url": "https://hpc-carpentry.github.io/hpc-intro/",
       "addedAt": "2026-12-09T22:52:18Z",
+      "addedBy": "csbuddy",
       "description": "Learn to work on a computing cluster, submit batch jobs and manage remote files.",
       "summary": "This workshop introduces shared computing environments from the perspective of a new cluster user. Practice logging in remotely, transferring files and asking a scheduler to run a job with an appropriate allocation of resources. Access to a cluster is needed for the hands-on work.",
       "price": "free"
@@ -273,6 +305,7 @@
       "name": "Software Carpentry – Version Control with Git",
       "url": "https://swcarpentry.github.io/git-novice/",
       "addedAt": "2026-12-09T23:25:24Z",
+      "addedBy": "csbuddy",
       "description": "Practice tracking changes, working with remotes and resolving conflicts in a shared Git repository.",
       "summary": "Two collaborators need to maintain the same collection of recipes without losing each other’s edits. Use that scenario to create a repository, record revisions and exchange changes through a remote. The exercises give new Git users a reason to inspect history and resolve conflicting edits.",
       "price": "free"
@@ -281,6 +314,7 @@
       "name": "Software Carpentry – Automation and Make",
       "url": "https://swcarpentry.github.io/make-novice/",
       "addedAt": "2026-12-09T23:25:24Z",
+      "addedBy": "csbuddy",
       "description": "Write Makefiles to automate a sequence of commands and rebuild only the outputs that changed.",
       "summary": "Turn a collection of data-processing and plotting scripts into a workflow with explicit dependencies. Change one input and observe which targets Make rebuilds. This gives shell users a practical way to understand prerequisites, recipes and incremental builds.",
       "price": "free"
@@ -289,6 +323,7 @@
       "name": "Learn Git Branching",
       "url": "https://learngitbranching.js.org/",
       "addedAt": "2026-12-09T23:25:24Z",
+      "addedBy": "csbuddy",
       "description": "Solve interactive Git puzzles with a live graph of commits, branches and remotes.",
       "summary": "Each level shows a repository and a target history to reproduce with Git commands. Watch the graph change as you commit, merge, rebase or cherry-pick. The remote exercises then show how local branches relate to the commits held in another repository.",
       "price": "free"
@@ -297,6 +332,7 @@
       "name": "Git Exercises",
       "url": "https://gitexercises.fracz.com/",
       "addedAt": "2026-12-09T23:25:24Z",
+      "addedBy": "csbuddy",
       "description": "Practice Git operations in a real local repository with a sequence of checked tasks.",
       "summary": "Clone the exercise repository and start a task to receive a particular repository state and a goal. Use your usual Git commands to work out the solution and submit it for checking. The exercises are designed for learners who already understand basic commits and branches.",
       "price": "free"
@@ -305,6 +341,7 @@
       "name": "OpenVim",
       "url": "https://openvim.com/",
       "addedAt": "2026-12-09T23:25:24Z",
+      "addedBy": "csbuddy",
       "description": "An interactive Vim tutorial with a virtual keyboard and guided editing exercises.",
       "summary": "Follow the highlighted keys to switch between inserting text and issuing commands. Short exercises cover moving by words, finding matching parentheses, searching, deleting and repeating the last edit. The practice area lets you try these operations without installing Vim.",
       "price": "free"
@@ -313,6 +350,7 @@
       "name": "VimGolf",
       "url": "https://www.vimgolf.com/",
       "addedAt": "2026-12-09T23:25:24Z",
+      "addedBy": "csbuddy",
       "description": "Solve text transformation challenges in Vim and compare the number of keystrokes used.",
       "summary": "Each challenge supplies a starting file and the exact text you need to produce. Find an editing sequence that makes the change, then try shortening it with motions, repeat commands or macros. The challenge archive suits Vim users who are already comfortable with basic editing.",
       "price": "free"
@@ -321,6 +359,7 @@
       "name": "NDG Linux Unhatched",
       "url": "https://www.netdevgroup.com/online/courses/open-source/linux-unhatched",
       "addedAt": "2026-12-09T23:25:24Z",
+      "addedBy": "csbuddy",
       "description": "Practice basic Linux commands inside a live virtual machine in your browser.",
       "summary": "Use the terminal beside each lesson to navigate directories, inspect files and try basic system configuration tasks. The virtual machine lets you check command output as you progress without setting up Linux on your own computer. The course starts with no prior shell experience.",
       "price": "free"
@@ -329,6 +368,7 @@
       "name": "GitHub Skills – Introduction to GitHub",
       "url": "https://github.com/skills/introduction-to-github",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Create a branch, commit a change, and open and merge a GitHub pull request in a guided practice repository.",
       "summary": "Start from an exercise repository and follow automated instructions through GitHub's branch and pull request workflow. The tasks trace a small change from a separate branch into the main branch, giving new contributors a safe place to learn the interface.",
       "price": "free"
@@ -337,6 +377,7 @@
       "name": "GitHub Skills – Review Pull Requests",
       "url": "https://github.com/skills/review-pull-requests",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Practice leaving review comments and responding to changes in a sample GitHub pull request.",
       "summary": "Use a practice repository to review a proposed change, leave comments and work through feedback. The exercise introduces the review interface and helps contributors see how a pull request moves from discussion to approval.",
       "price": "free"
@@ -345,6 +386,7 @@
       "name": "GitHub Skills – Resolve Merge Conflicts",
       "url": "https://github.com/skills/resolve-merge-conflicts",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Recognize and resolve a Git merge conflict in a guided GitHub exercise.",
       "summary": "Make incompatible changes on separate branches and inspect the resulting conflict in a sample pull request. Edit the conflicting file, verify the resolution and finish the merge without touching a real project.",
       "price": "free"
@@ -353,6 +395,7 @@
       "name": "GitHub Skills – Change Commit History",
       "url": "https://github.com/skills/change-commit-history",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Practice using Git to revise the commits on a branch in a sample repository.",
       "summary": "Work through tasks that edit commit history and compare the revised log with the original sequence of changes. The disposable repository lets you practice rebasing and reorganizing commits before using those operations on a shared project.",
       "price": "free"
@@ -361,6 +404,7 @@
       "name": "GitHub Skills – Introduction to Repository Management",
       "url": "https://github.com/skills/introduction-to-repository-management",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Configure a practice repository to support collaboration and consistent contributions.",
       "summary": "Explore the repository settings and files that guide people through opening and reviewing a change. The exercises connect collaboration rules and contribution instructions to the experience of people working in the repository.",
       "price": "free"
@@ -369,6 +413,7 @@
       "name": "Ubuntu – The Linux Command Line for Beginners",
       "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Work through a terminal tutorial on Linux paths, files, shell commands and elevated privileges.",
       "summary": "Create a practice directory and learn to navigate it, move files and combine commands in a terminal. The guide explains how relative paths and shell conventions work and introduces when a command may require administrative privileges.",
       "price": "free"
@@ -377,6 +422,7 @@
       "name": "GNU Group Learning Academy – Linux Engineering",
       "url": "https://learn.gnugroup.org/linux/",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Follow a sequence of Linux workbenches on operations, administration and troubleshooting.",
       "summary": "Use terminal examples and knowledge checks to study files, editors, processes and system operations. The workbenches start with navigation and build toward understanding how administrators diagnose and automate routine work.",
       "price": "free"
@@ -385,6 +431,7 @@
       "name": "NDG – Linux Essentials",
       "url": "https://www.netdevgroup.com/online/courses/open-source/linux-essentials",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Study shell navigation, permissions, user management and other Linux fundamentals through guided labs.",
       "summary": "Follow an entry-level syllabus that introduces files, commands, users and software on a Linux system. Lab activities reinforce the lessons in an actual Linux environment and provide practice before moving to system administration.",
       "price": "freemium"
@@ -393,6 +440,7 @@
       "name": "CodeRefinery – Collaborative Distributed Version Control",
       "url": "https://coderefinery.github.io/git-collaborative/",
       "addedAt": "2026-12-10T00:02:53Z",
+      "addedBy": "csbuddy",
       "description": "Practice branching, reviewing changes and collaborating on Git repositories.",
       "summary": "Follow exercises that separate a local workflow from coordination through a remote repository. Learners use contributions and reviews to see why versioning matters when several people work on the same files.",
       "price": "free"
@@ -401,6 +449,7 @@
       "name": "The Work Gym Linux Practice",
       "url": "https://theworkgym.com/linux/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice Linux commands and Bash in checked exercises.",
       "summary": "Use The Work Gym Linux Practice to practice Linux commands and Bash in checked exercises. Start with terminal operations and work toward troubleshooting scenarios that require interpreting logs, inspecting processes and producing reports.",
       "price": "free"
@@ -409,6 +458,7 @@
       "name": "Interstitium Labs Bash Bootcamp",
       "url": "https://interstitiumlabs.dev/bootcamps/bash/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Script in Bash and POSIX shells through guided practice.",
       "summary": "Use Interstitium Labs Bash Bootcamp to script in Bash and POSIX shells through guided practice. Work through quoting, expansion and pipelines in the lessons, then use terminal exercises to see how those rules affect script behavior.",
       "price": "free"
@@ -417,6 +467,7 @@
       "name": "BashQuest",
       "url": "https://github.com/hardlygospel/bashquest",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Learn shell commands through terminal game levels.",
       "summary": "Use BashQuest to learn shell commands through terminal game levels. Play from a shell and solve levels that introduce scripting, Git, files and text pipelines in a sequence of practice tasks.",
       "price": "free"
@@ -425,6 +476,7 @@
       "name": "Misteralva Bash Exercises",
       "url": "https://github.com/misteralva/Bash",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Write Bash scripts from progressive problem statements.",
       "summary": "Use Misteralva Bash Exercises to write Bash scripts from progressive problem statements. Attempt tasks on files, shell logic and administration, then compare your script with the commented examples.",
       "price": "free"
@@ -433,6 +485,7 @@
       "name": "Beekeeper Lab Linux Fundamentals",
       "url": "https://linux.beekeeper-lab.com/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Learn Linux shell workflows from first principles.",
       "summary": "Use Beekeeper Lab Linux Fundamentals to learn Linux shell workflows from first principles. Start with files and commands and progress toward scripts, scheduled work and interpreting the state of processes.",
       "price": "free"
@@ -441,6 +494,7 @@
       "name": "Exercism Bash Track",
       "url": "https://exercism.org/tracks/bash",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Write checked Bash solutions for programming exercises.",
       "summary": "Use Exercism Bash Track to write checked Bash solutions for programming exercises. Use the track's exercises to practice scripting, inspect test failures and compare different ways to work with input and shell utilities.",
       "price": "free"
@@ -449,6 +503,7 @@
       "name": "Shell Gym – Meet the Linux Shell",
       "url": "https://labs.iximiuz.com/shell-gyms/meet-the-linux-shell",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice command-line operations in an interactive shell.",
       "summary": "Use Shell Gym – Meet the Linux Shell to practice command-line operations in an interactive shell. Work in the provided terminal and use the exercises to learn how commands, paths and output behave in a running Linux environment.",
       "price": "freemium"
@@ -457,6 +512,7 @@
       "name": "The Linux Camp",
       "url": "https://thelinuxcamp.com/learn/linux-foundations/orientation/foundations-orientation",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice foundational Linux tasks in labs.",
       "summary": "Use The Linux Camp to practice foundational Linux tasks in labs. Use the guided lessons to build familiarity with terminal navigation, basic filesystem operations and shell commands.",
       "price": "free"
@@ -465,6 +521,7 @@
       "name": "The Missing Semester – Shell and Command-Line Environment",
       "url": "https://missing.csail.mit.edu/2026/course-shell/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice productive use of the shell with MIT exercises.",
       "summary": "Use The Missing Semester – Shell and Command-Line Environment to practice productive use of the shell with MIT exercises. Build familiarity with shell composition and run the exercises locally to see how commands consume, transform and emit data.",
       "price": "free"
@@ -473,6 +530,7 @@
       "name": "Data Carpentry Genomics Organization and Shell",
       "url": "https://datacarpentry.github.io/shell-genomics/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice shell skills on a sample research data directory.",
       "summary": "Use Data Carpentry Genomics Organization and Shell to practice shell skills on a sample research data directory. Organize files, work with patterns and run pipelines in guided exercises using a realistic set of data files.",
       "price": "free"
@@ -481,6 +539,7 @@
       "name": "Library Carpentry Unix Shell",
       "url": "https://librarycarpentry.github.io/lc-shell/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice processing tabular text and files at the command line.",
       "summary": "Use Library Carpentry Unix Shell to practice processing tabular text and files at the command line. Follow the workshop to combine filters and redirects, then apply the commands to small metadata datasets.",
       "price": "free"
@@ -489,6 +548,7 @@
       "name": "Unix Workbench",
       "url": "https://seankross.com/the-unix-workbench/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Learn command-line workflows and shell scripting from a written course.",
       "summary": "Use Unix Workbench to learn command-line workflows and shell scripting from a written course. Work through terminal examples that progress from navigation to scripting and automation, using a local shell to check each command.",
       "price": "free"
@@ -497,6 +557,7 @@
       "name": "Linux Foundation – Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only",
       "url": "https://training.linuxfoundation.org/training/custom-developing-embedded-linux-device-drivers-lfd435/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Foundation training in Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only.",
       "summary": "Linux Foundation – Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
       "price": "free"
@@ -505,6 +566,7 @@
       "name": "Linux Foundation – Linux Kernel Debugging (LFD445)",
       "url": "https://training.linuxfoundation.org/training/linux-kernel-debugging-lfd445/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Foundation training in Linux Kernel Debugging.",
       "summary": "Linux Foundation – Linux Kernel Debugging (LFD445) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
       "price": "free"
@@ -513,6 +575,7 @@
       "name": "Linux Foundation – Linux System Administration Essentials (LFS207)",
       "url": "https://training.linuxfoundation.org/training/linux-system-administration-essentials-lfs207/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Foundation training in Linux System Administration Essentials.",
       "summary": "Linux Foundation – Linux System Administration Essentials (LFS207) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
       "price": "free"
@@ -521,6 +584,7 @@
       "name": "Linux Foundation – Linux for Cloud Technicians Essentials (LFS203)",
       "url": "https://training.linuxfoundation.org/training/linux-for-cloud-technicians-essentials-lfs203/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Foundation training in Linux for Cloud Technicians Essentials.",
       "summary": "Linux Foundation – Linux for Cloud Technicians Essentials (LFS203) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
       "price": "free"
@@ -529,6 +593,7 @@
       "name": "Microsoft Learn – Customize a SUSE Linux Enterprise Server virtual machine on Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/customize-suse-linux-enterprise-server-azure/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Hands-on Microsoft Learn module. Customize a SUSE Linux Enterprise Server virtual machine on Azure.",
       "summary": "Microsoft Learn – Customize a SUSE Linux Enterprise Server virtual machine on Azure is a 37-minute beginner module. Study its steps, then use the exercise to setup: Create a new SUSE SLES virtual machine on Azure and attempt the knowledge check.",
       "price": "freemium"
@@ -537,6 +602,7 @@
       "name": "Microsoft Learn – Guided Project: Deploy and administer Linux virtual machines on Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-deploy-administer-linux-virtual-machines-azure/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Hands-on Microsoft Learn module. Guided Project: Deploy and administer Linux virtual machines on Azure.",
       "summary": "Microsoft Learn – Guided Project: Deploy and administer Linux virtual machines on Azure is a 180-minute intermediate module. Study its steps, then use the exercise to create and configure Linux virtual machines and attempt the knowledge check.",
       "price": "free"
@@ -545,6 +611,7 @@
       "name": "Visualizing Git Concepts with D3",
       "url": "https://onlywei.github.io/explain-git-with-d3/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice Git with Visualizing Git Concepts with D3.",
       "summary": "Visualizing Git Concepts with D3 is a practice resource for Git. Work through the examples in a shell and try changing the arguments to understand how a command or script responds.",
       "price": "free"
@@ -553,6 +620,7 @@
       "name": "Learn Linux - Interactive Tutorial",
       "url": "https://devops-daily.com/games/linux-terminal",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice Operating systems with Learn Linux - Interactive Tutorial.",
       "summary": "Learn Linux - Interactive Tutorial is a practice resource for Operating systems. Work through the examples in a shell and try changing the arguments to understand how a command or script responds.",
       "price": "free"
@@ -561,6 +629,7 @@
       "name": "Learning operating system development using Linux kernel and Raspberry Pi",
       "url": "https://github.com/s-matyukevich/raspberry-pi-os",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice Operating systems with Learning operating system development using Linux kernel and Raspberry Pi.",
       "summary": "Learning operating system development using Linux kernel and Raspberry Pi is a practice resource for Operating systems. Work through the examples in a shell and try changing the arguments to understand how a command or script responds.",
       "price": "free"
@@ -569,6 +638,7 @@
       "name": "Exercism – AWK Track",
       "url": "https://exercism.org/tracks/awk",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice AWK on a dedicated track with submission tests.",
       "summary": "The Exercism AWK track includes 92 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
       "price": "free"
@@ -577,6 +647,7 @@
       "name": "iximiuz Labs – Why Deleting a File Doesn't Free the Disk: Inodes, File Descriptors, and truncate",
       "url": "https://labs.iximiuz.com/tutorials/why-deleting-a-file-does-not-free-the-disk-ff790be0",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
       "summary": "iximiuz Labs – Why Deleting a File Doesn't Free the Disk: Inodes, File Descriptors, and truncate guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
       "price": "freemium"
@@ -585,6 +656,7 @@
       "name": "iximiuz Labs – Check How Much Disk Space Is Left on a Linux Server",
       "url": "https://labs.iximiuz.com/challenges/linux-disk-check-free-space",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
       "summary": "iximiuz Labs – Check How Much Disk Space Is Left on a Linux Server guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
       "price": "freemium"
@@ -593,6 +665,7 @@
       "name": "iximiuz Labs – Preserve Firewall Rules Across Server Reboots (iptables edition)",
       "url": "https://labs.iximiuz.com/challenges/linux-preserve-iptables-rules",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
       "summary": "iximiuz Labs – Preserve Firewall Rules Across Server Reboots (iptables edition) guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
       "price": "freemium"
@@ -601,6 +674,7 @@
       "name": "Learn Linux with Ease",
       "url": "https://github.com/akintunero/learn-linux-with-ease",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice Linux or shell workflows with Linux and Bash practice tasks with an administration sequence.",
       "summary": "Learn Linux with Ease provides learning material on Linux and Bash practice tasks with an administration sequence. Read the tasks and apply relevant commands in a training shell, using the output to check your interpretation of the problem.",
       "price": "free"
@@ -609,6 +683,7 @@
       "name": "Linux Shell Scripting Exercises",
       "url": "https://github.com/Alicade123/Linux---Shell---Scripting",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice Linux or shell workflows with file management and shell automation examples.",
       "summary": "Linux Shell Scripting Exercises provides learning material on file management and shell automation examples. Read the tasks and apply relevant commands in a training shell, using the output to check your interpretation of the problem.",
       "price": "free"
@@ -617,6 +692,7 @@
       "name": "LPIC-1 Practice Terminal",
       "url": "https://github.com/AfshinAP/lpic1-practice",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice Linux or shell workflows with checked Linux command-line exercises.",
       "summary": "LPIC-1 Practice Terminal provides learning material on checked Linux command-line exercises. Read the tasks and apply relevant commands in a training shell, using the output to check your interpretation of the problem.",
       "price": "free"
@@ -625,6 +701,7 @@
       "name": "RHCSA Study Guide and Lab Projects",
       "url": "https://github.com/lawrencemaguranye/Red-Hat-Certified-System-Administrator",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Practice Linux or shell workflows with system administration practice for Linux tasks.",
       "summary": "RHCSA Study Guide and Lab Projects provides learning material on system administration practice for Linux tasks. Read the tasks and apply relevant commands in a training shell, using the output to check your interpretation of the problem.",
       "price": "free"
@@ -633,6 +710,7 @@
       "name": "LPI Learning Materials – 2 Boot the system",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/101/101.2/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on how Linux starts and discovers hardware.",
       "summary": "LPI Learning Materials – 2 Boot the system groups lessons on how Linux starts and discovers hardware. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -641,6 +719,7 @@
       "name": "LPI Learning Materials – 3 Change runlevels / boot targets and shutdown or reboot system",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/101/101.3/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on how Linux starts and discovers hardware.",
       "summary": "LPI Learning Materials – 3 Change runlevels / boot targets and shutdown or reboot system groups lessons on how Linux starts and discovers hardware. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -649,6 +728,7 @@
       "name": "LPI Learning Materials – 2 Install a boot manager",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/102/102.2/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
       "summary": "LPI Learning Materials – 2 Install a boot manager groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -657,6 +737,7 @@
       "name": "LPI Learning Materials – 4 Use Debian package management",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/102/102.4/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
       "summary": "LPI Learning Materials – 4 Use Debian package management groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -665,6 +746,7 @@
       "name": "LPI Learning Materials – 5 Use RPM and YUM package management",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/102/102.5/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
       "summary": "LPI Learning Materials – 5 Use RPM and YUM package management groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -673,6 +755,7 @@
       "name": "LPI Learning Materials – 6 Linux as a virtualization guest",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/102/102.6/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
       "summary": "LPI Learning Materials – 6 Linux as a virtualization guest groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -681,6 +764,7 @@
       "name": "LPI Learning Materials – 1 Work on the command line",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/103/103.1/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
       "summary": "LPI Learning Materials – 1 Work on the command line groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -689,6 +773,7 @@
       "name": "LPI Learning Materials – 3 Perform basic file management",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/103/103.3/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
       "summary": "LPI Learning Materials – 3 Perform basic file management groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -697,6 +782,7 @@
       "name": "LPI Learning Materials – 8 Basic file editing",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/103/103.8/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
       "summary": "LPI Learning Materials – 8 Basic file editing groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -705,6 +791,7 @@
       "name": "LPI Learning Materials – 5 Manage file permissions and ownership",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/104/104.5/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on filesystem organization, permissions and file management.",
       "summary": "LPI Learning Materials – 5 Manage file permissions and ownership groups lessons on filesystem organization, permissions and file management. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -713,6 +800,7 @@
       "name": "LPI Learning Materials – 7 Find system files and place files in the correct location",
       "url": "https://learning.lpi.org/en/learning-materials/101-500/104/104.7/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on filesystem organization, permissions and file management.",
       "summary": "LPI Learning Materials – 7 Find system files and place files in the correct location groups lessons on filesystem organization, permissions and file management. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -721,6 +809,7 @@
       "name": "LPI Learning Materials – 1 Customize and use the shell environment",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/105/105.1/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on shell environments, scripts and command composition.",
       "summary": "LPI Learning Materials – 1 Customize and use the shell environment groups lessons on shell environments, scripts and command composition. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -729,6 +818,7 @@
       "name": "LPI Learning Materials – 1 Manage user and group accounts and related system files",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/107/107.1/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on users, groups, scheduled tasks and locale settings.",
       "summary": "LPI Learning Materials – 1 Manage user and group accounts and related system files groups lessons on users, groups, scheduled tasks and locale settings. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -737,6 +827,7 @@
       "name": "LPI Learning Materials – 2 Automate system administration tasks by scheduling jobs",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/107/107.2/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on users, groups, scheduled tasks and locale settings.",
       "summary": "LPI Learning Materials – 2 Automate system administration tasks by scheduling jobs groups lessons on users, groups, scheduled tasks and locale settings. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -745,6 +836,7 @@
       "name": "LPI Learning Materials – 1 Maintain system time",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/108/108.1/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on logging, time configuration and core system services.",
       "summary": "LPI Learning Materials – 1 Maintain system time groups lessons on logging, time configuration and core system services. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -753,6 +845,7 @@
       "name": "LPI Learning Materials – 2 System logging",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/108/108.2/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on logging, time configuration and core system services.",
       "summary": "LPI Learning Materials – 2 System logging groups lessons on logging, time configuration and core system services. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -761,6 +854,7 @@
       "name": "LPI Learning Materials – 2 Persistent network configuration",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/109/109.2/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on Linux network configuration and troubleshooting.",
       "summary": "LPI Learning Materials – 2 Persistent network configuration groups lessons on Linux network configuration and troubleshooting. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -769,6 +863,7 @@
       "name": "LPI Learning Materials – 3 Basic network troubleshooting",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/109/109.3/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on Linux network configuration and troubleshooting.",
       "summary": "LPI Learning Materials – 3 Basic network troubleshooting groups lessons on Linux network configuration and troubleshooting. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -777,6 +872,7 @@
       "name": "LPI Learning Materials – 1 Perform security administration tasks",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/110/110.1/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on safe administration of a Linux system and local access.",
       "summary": "LPI Learning Materials – 1 Perform security administration tasks groups lessons on safe administration of a Linux system and local access. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -785,6 +881,7 @@
       "name": "LPI Learning Materials – 2 Setup host security",
       "url": "https://learning.lpi.org/en/learning-materials/102-500/110/110.2/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on safe administration of a Linux system and local access.",
       "summary": "LPI Learning Materials – 2 Setup host security groups lessons on safe administration of a Linux system and local access. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
       "price": "free"
@@ -793,6 +890,7 @@
       "name": "The Work Gym – Project: restricted deployment workspace",
       "url": "https://theworkgym.com/linux/linux-project-deploy/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice Project: restricted deployment workspace in a guided exercise from The Work Gym.",
       "summary": "Practice Project: restricted deployment workspace in a guided exercise from The Work Gym. The walkthrough includes steps to deployment directory. Use the resulting configuration or output to check your work.",
       "price": "free"
@@ -801,6 +899,7 @@
       "name": "Microsoft Learn Path – Deploy and administer Linux virtual machines on Azure",
       "url": "https://learn.microsoft.com/en-us/training/paths/deploy-administer-linux-virtual-machines-azure/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Study Deploy and administer Linux virtual machines on Azure with 5 connected modules on Microsoft Learn.",
       "summary": "Study Deploy and administer Linux virtual machines on Azure with 5 connected modules on Microsoft Learn. The learning path includes sections to monitor your Azure virtual machines with Azure Monitor, protect your virtual machines by using Azure Backup, implement access management for Azure resources. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -809,6 +908,7 @@
       "name": "Microsoft Learn Path – Migrate Linux and PostgreSQL Workloads to Azure",
       "url": "https://learn.microsoft.com/en-us/training/paths/migrate-linux-postgres-azure/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Study Migrate Linux and PostgreSQL Workloads to Azure with 3 connected modules on Microsoft Learn.",
       "summary": "Study Migrate Linux and PostgreSQL Workloads to Azure with 3 connected modules on Microsoft Learn. The learning path includes sections to migrate Linux and PostgreSQL workloads, migrate to Azure Database for PostgreSQL flexible server, get started with generative AI in Azure Database for PostgreSQL. Use the practical units to apply the configurations or methods in an exercise environment.",
       "price": "free"
@@ -817,6 +917,7 @@
       "name": "Linuxlab – English",
       "url": "https://linuxlab.io/en/p/linux/practice",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. English.",
       "summary": "Linuxlab – English provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -825,6 +926,7 @@
       "name": "Linuxlab – Knowledge base",
       "url": "https://linuxlab.io/en/p/linux/kb",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Knowledge base.",
       "summary": "Linuxlab – Knowledge base provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -833,6 +935,7 @@
       "name": "Linuxlab – 1 The command line Name, options and arguments, a date format and an && chain - all checked. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/command-line",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 1 The command line Name, options and arguments, a date format and an && chain - all checked.….",
       "summary": "Linuxlab – 1 The command line Name, options and arguments, a date format and an && chain - all checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -841,6 +944,7 @@
       "name": "Linuxlab – 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/filesystem-navigation",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps….",
       "summary": "Linuxlab – 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -849,6 +953,7 @@
       "name": "Linuxlab – 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/files-and-directories",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4….",
       "summary": "Linuxlab – 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -857,6 +962,7 @@
       "name": "Linuxlab – 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/streams-redirection-pipelines",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps….",
       "summary": "Linuxlab – 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -865,6 +971,7 @@
       "name": "Linuxlab – 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/reading-editing-text",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start.",
       "summary": "Linuxlab – 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -873,6 +980,7 @@
       "name": "Linuxlab – 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/finding-files",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start.",
       "summary": "Linuxlab – 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -881,6 +989,7 @@
       "name": "Linuxlab – 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/getting-help",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps….",
       "summary": "Linuxlab – 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -889,6 +998,7 @@
       "name": "Linuxlab – 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/bash-intro",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4….",
       "summary": "Linuxlab – 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -897,6 +1007,7 @@
       "name": "Linuxlab – 9 The shell environment export, alias and your own PATH directory - persistent, via ~/.bashrc. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/shell-environment",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 9 The shell environment export, alias and your own PATH directory - persistent, via….",
       "summary": "Linuxlab – 9 The shell environment export, alias and your own PATH directory - persistent, via ~/.bashrc. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -905,6 +1016,7 @@
       "name": "Linuxlab – 10 Networking: inspection Interfaces, the loopback address and listening sockets - read-only. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/networking-basics",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 10 Networking: inspection Interfaces, the loopback address and listening sockets -….",
       "summary": "Linuxlab – 10 Networking: inspection Interfaces, the loopback address and listening sockets - read-only. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -913,6 +1025,7 @@
       "name": "Linuxlab – 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/processes-and-jobs",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4….",
       "summary": "Linuxlab – 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -921,6 +1034,7 @@
       "name": "Linuxlab – 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/the-kernel-at-work",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4….",
       "summary": "Linuxlab – 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -929,6 +1043,7 @@
       "name": "Linuxlab – 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/text-processing",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4….",
       "summary": "Linuxlab – 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -937,6 +1052,7 @@
       "name": "Linuxlab – 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/monitoring-bottlenecks",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start.",
       "summary": "Linuxlab – 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -945,6 +1061,7 @@
       "name": "Linuxlab – 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/capacity-planning",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start.",
       "summary": "Linuxlab – 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -953,6 +1070,7 @@
       "name": "Linuxlab – 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/inodes-and-links",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3….",
       "summary": "Linuxlab – 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -961,6 +1079,7 @@
       "name": "Linuxlab – 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the original. 3 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/archives-tar",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the….",
       "summary": "Linuxlab – 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the original. 3 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -969,6 +1088,7 @@
       "name": "Linuxlab – 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4 steps Start",
       "url": "https://linuxlab.io/en/p/linux/practice/users-groups-permissions",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4….",
       "summary": "Linuxlab – 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -977,6 +1097,7 @@
       "name": "The Work Gym – Start lesson 1",
       "url": "https://theworkgym.com/linux/linux-paths/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Start lesson 1.",
       "summary": "The Work Gym – Start lesson 1 provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "freemium"
@@ -985,6 +1106,7 @@
       "name": "The Work Gym – Find your level in 3 tasks",
       "url": "https://theworkgym.com/linux/quick-check/?from=course",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Find your level in 3 tasks.",
       "summary": "The Work Gym – Find your level in 3 tasks provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "freemium"
@@ -993,6 +1115,7 @@
       "name": "The Work Gym – Linux skills test",
       "url": "https://theworkgym.com/linux/test/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Linux skills test.",
       "summary": "The Work Gym – Linux skills test provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -1001,6 +1124,7 @@
       "name": "The Work Gym – Statistics",
       "url": "https://theworkgym.com/linux/statistics/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Statistics.",
       "summary": "The Work Gym – Statistics provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -1009,6 +1133,7 @@
       "name": "The Work Gym – Lx Sec Project · Orchard Row Dental A patient saw someone else's invoice Linux → Application security · 1 h 20 min",
       "url": "https://theworkgym.com/projects/orchardrow-invoices/?stage=log",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Lx Sec Project · Orchard Row Dental A patient saw someone else's invoice Linux → Application….",
       "summary": "The Work Gym – Lx Sec Project · Orchard Row Dental A patient saw someone else's invoice Linux → Application security · 1 h 20 min focuses on Linux and terminal workflows. Use the section on who writes the briefs as a concrete place to begin. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -1017,6 +1142,7 @@
       "name": "The Work Gym – See all projects",
       "url": "https://theworkgym.com/projects/?tool=linux",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. See all projects.",
       "summary": "The Work Gym – See all projects focuses on Linux and terminal workflows. Use the section on your first 90 days as a data analyst as a concrete place to begin. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -1025,6 +1151,7 @@
       "name": "The Work Gym – Long listings and hidden files",
       "url": "https://theworkgym.com/linux/linux-listing/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Long listings and hidden files terminal exercise from The Work Gym.",
       "summary": "Practice the Long listings and hidden files terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1033,6 +1160,7 @@
       "name": "The Work Gym – Nested directory trees",
       "url": "https://theworkgym.com/linux/linux-directories/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Nested directory trees terminal exercise from The Work Gym.",
       "summary": "Practice the Nested directory trees terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1041,6 +1169,7 @@
       "name": "The Work Gym – Recursive copies and backups",
       "url": "https://theworkgym.com/linux/linux-copies/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Recursive copies and backups terminal exercise from The Work Gym.",
       "summary": "Practice the Recursive copies and backups terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1049,6 +1178,7 @@
       "name": "The Work Gym – File moves and precise renames",
       "url": "https://theworkgym.com/linux/linux-moves/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the File moves and precise renames terminal exercise from The Work Gym.",
       "summary": "Practice the File moves and precise renames terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1057,6 +1187,7 @@
       "name": "The Work Gym – Safe recursive removal",
       "url": "https://theworkgym.com/linux/linux-removal/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Safe recursive removal terminal exercise from The Work Gym.",
       "summary": "Practice the Safe recursive removal terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1065,6 +1196,7 @@
       "name": "The Work Gym – Input, overwrite and append",
       "url": "https://theworkgym.com/linux/linux-redirection/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Input, overwrite and append terminal exercise from The Work Gym.",
       "summary": "Practice the Input, overwrite and append terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1073,6 +1205,7 @@
       "name": "The Work Gym – Extended regular expressions",
       "url": "https://theworkgym.com/linux/linux-grep-patterns/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Extended regular expressions terminal exercise from The Work Gym.",
       "summary": "Practice the Extended regular expressions terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1081,6 +1214,7 @@
       "name": "The Work Gym – Text replacement without source edits",
       "url": "https://theworkgym.com/linux/linux-sed/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Text replacement without source edits terminal exercise from The Work Gym.",
       "summary": "Practice the Text replacement without source edits terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1089,6 +1223,7 @@
       "name": "The Work Gym – Field filters and conditional sums",
       "url": "https://theworkgym.com/linux/linux-awk/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Field filters and conditional sums terminal exercise from The Work Gym.",
       "summary": "Practice the Field filters and conditional sums terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1097,6 +1232,7 @@
       "name": "The Work Gym – Sorting and duplicate groups",
       "url": "https://theworkgym.com/linux/linux-sort-uniq/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Sorting and duplicate groups terminal exercise from The Work Gym.",
       "summary": "Practice the Sorting and duplicate groups terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1105,6 +1241,7 @@
       "name": "The Work Gym – Pipelines, exclusions and counts",
       "url": "https://theworkgym.com/linux/linux-pipelines/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Pipelines, exclusions and counts terminal exercise from The Work Gym.",
       "summary": "Practice the Pipelines, exclusions and counts terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1113,6 +1250,7 @@
       "name": "The Work Gym – File tests and execution actions",
       "url": "https://theworkgym.com/linux/linux-find/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the File tests and execution actions terminal exercise from The Work Gym.",
       "summary": "Practice the File tests and execution actions terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1121,6 +1259,7 @@
       "name": "The Work Gym – Streams as command arguments",
       "url": "https://theworkgym.com/linux/linux-xargs/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Streams as command arguments terminal exercise from The Work Gym.",
       "summary": "Practice the Streams as command arguments terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1129,6 +1268,7 @@
       "name": "The Work Gym – Assistant instructions",
       "url": "https://theworkgym.com/linux/ai-assistant-instructions/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Assistant instructions terminal exercise from The Work Gym.",
       "summary": "Practice the Assistant instructions terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1137,6 +1277,7 @@
       "name": "The Work Gym – Suggested work and hidden mistakes",
       "url": "https://theworkgym.com/linux/ai-assistant-review/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Suggested work and hidden mistakes terminal exercise from The Work Gym.",
       "summary": "Practice the Suggested work and hidden mistakes terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1145,6 +1286,7 @@
       "name": "The Work Gym – Linux Assistant Review Practice",
       "url": "https://theworkgym.com/linux/ai-assistant-practice/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Review proposed Linux commands and check their results in the practice environment.",
       "summary": "The Work Gym asks you to review an assistant’s suggestions in a Linux terminal. Predict what each command will change and compare that prediction with the result before accepting the next suggestion.",
       "price": "freemium",
@@ -1154,6 +1296,7 @@
       "name": "The Work Gym – Variables and exported settings",
       "url": "https://theworkgym.com/linux/linux-environment/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Variables and exported settings terminal exercise from The Work Gym.",
       "summary": "Practice the Variables and exported settings terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1162,6 +1305,7 @@
       "name": "The Work Gym – Executable discovery through PATH",
       "url": "https://theworkgym.com/linux/linux-path/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Executable discovery through PATH terminal exercise from The Work Gym.",
       "summary": "Practice the Executable discovery through PATH terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1170,6 +1314,7 @@
       "name": "The Work Gym – Shell configuration and sourcing",
       "url": "https://theworkgym.com/linux/linux-dotfiles/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Shell configuration and sourcing terminal exercise from The Work Gym.",
       "summary": "Practice the Shell configuration and sourcing terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1178,6 +1323,7 @@
       "name": "The Work Gym – Octal and symbolic modes",
       "url": "https://theworkgym.com/linux/linux-permissions/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Octal and symbolic modes terminal exercise from The Work Gym.",
       "summary": "Practice the Octal and symbolic modes terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1186,6 +1332,7 @@
       "name": "The Work Gym – Owners and administrative changes",
       "url": "https://theworkgym.com/linux/linux-ownership/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Owners and administrative changes terminal exercise from The Work Gym.",
       "summary": "Practice the Owners and administrative changes terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1194,6 +1341,7 @@
       "name": "The Work Gym – Exit codes and conditional lists",
       "url": "https://theworkgym.com/linux/linux-exit-control/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Exit codes and conditional lists terminal exercise from The Work Gym.",
       "summary": "Practice the Exit codes and conditional lists terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1202,6 +1350,7 @@
       "name": "The Work Gym – File tests and if branches",
       "url": "https://theworkgym.com/linux/linux-conditionals/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the File tests and if branches terminal exercise from The Work Gym.",
       "summary": "Practice the File tests and if branches terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1210,6 +1359,7 @@
       "name": "The Work Gym – For loops and while boundaries",
       "url": "https://theworkgym.com/linux/linux-loops/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the For loops and while boundaries terminal exercise from The Work Gym.",
       "summary": "Practice the For loops and while boundaries terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1218,6 +1368,7 @@
       "name": "The Work Gym – Reusable shell functions",
       "url": "https://theworkgym.com/linux/linux-functions/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Reusable shell functions terminal exercise from The Work Gym.",
       "summary": "Practice the Reusable shell functions terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1226,6 +1377,7 @@
       "name": "The Work Gym – Case dispatch and defaults",
       "url": "https://theworkgym.com/linux/linux-case/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Case dispatch and defaults terminal exercise from The Work Gym.",
       "summary": "Practice the Case dispatch and defaults terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1234,6 +1386,7 @@
       "name": "The Work Gym – Process snapshots and signals",
       "url": "https://theworkgym.com/linux/linux-processes/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Process snapshots and signals terminal exercise from The Work Gym.",
       "summary": "Practice the Process snapshots and signals terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1242,6 +1395,7 @@
       "name": "The Work Gym – Background jobs and process IDs",
       "url": "https://theworkgym.com/linux/linux-jobs/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Background jobs and process IDs terminal exercise from The Work Gym.",
       "summary": "Practice the Background jobs and process IDs terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1250,6 +1404,7 @@
       "name": "The Work Gym – Log tails and recovery evidence",
       "url": "https://theworkgym.com/linux/linux-log-follow/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Log tails and recovery evidence terminal exercise from The Work Gym.",
       "summary": "Practice the Log tails and recovery evidence terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1258,6 +1413,7 @@
       "name": "The Work Gym – HTTP checks and shell failures",
       "url": "https://theworkgym.com/linux/linux-networking/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the HTTP checks and shell failures terminal exercise from The Work Gym.",
       "summary": "Practice the HTTP checks and shell failures terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1266,6 +1422,7 @@
       "name": "The Work Gym – Remote shell context",
       "url": "https://theworkgym.com/linux/linux-hosts/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Remote shell context terminal exercise from The Work Gym.",
       "summary": "Practice the Remote shell context terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1274,6 +1431,7 @@
       "name": "The Work Gym – Compressed archives and restoration",
       "url": "https://theworkgym.com/linux/linux-archives/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practice the Compressed archives and restoration terminal exercise from The Work Gym.",
       "summary": "Practice the Compressed archives and restoration terminal exercise from The Work Gym. Work through the shell tasks, then inspect the output or filesystem state to validate the result.",
       "price": "freemium"
@@ -1282,6 +1440,7 @@
       "name": "LinuxSim Interactive Linux Labs",
       "url": "https://linuxsim.com/labs/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. LinuxSim Interactive Linux Labs.",
       "summary": "LinuxSim Interactive Linux Labs provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -1290,6 +1449,7 @@
       "name": "LocalSysAdmin Linux Practice Lab",
       "url": "https://www.localsysadmin.com/linux-practice",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. LocalSysAdmin Linux Practice Lab.",
       "summary": "LocalSysAdmin Linux Practice Lab provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"
@@ -1298,6 +1458,7 @@
       "name": "The Work Gym Linux Playground",
       "url": "https://theworkgym.com/playground/linux/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. The Work Gym Linux Playground.",
       "summary": "The Work Gym Linux Playground focuses on Linux and terminal workflows. Use the section on the sample data as a concrete place to begin. Carry out the steps in a Linux training environment and use the command output to verify your result.",
       "price": "free"

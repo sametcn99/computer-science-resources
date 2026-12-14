@@ -1,6 +1,8 @@
 name: Report unwanted or incorrectly filtered RSS posts
 description: Flag off-topic posts, promotions, language mismatches, suspected spam or overly broad filters.
 title: '[RSS content] '
+type: Task
+labels: ['rss', 'rss: content']
 body:
   - type: markdown
     attributes:

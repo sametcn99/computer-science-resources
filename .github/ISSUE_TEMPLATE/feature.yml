@@ -1,8 +1,26 @@
 name: Request a feature
 description: Suggest a new feature or an improvement to CSBuddy.
 title: '[Feature] '
-labels: [enhancement]
+type: Feature
+labels: ['enhancement']
 body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of CSBuddy is involved?
+      options:
+        - Resource catalog and detail pages
+        - Search, filters and ranking
+        - Navigation, bookmarks and display
+        - RSS reader
+        - RSS Connections and deliveries
+        - Public API
+        - AI agents and tools
+        - Discord bot
+        - Telegram channel
+        - Other or unsure
+    validations:
+      required: true
   - type: textarea
     id: goal
     attributes:

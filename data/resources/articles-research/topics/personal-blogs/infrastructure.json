@@ -9,6 +9,7 @@
       "name": "Jérôme Petazzoni's Technical Blog",
       "url": "https://jpetazzo.github.io/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read hands-on articles about containers, Kubernetes and infrastructure operations.",
       "summary": "The archive contains practical explorations of configuring and diagnosing containerized environments. Posts use commands and examples to explain how different components behave together.",
       "price": "free",
@@ -18,6 +19,7 @@
       "name": "Micah Lerner's Writing",
       "url": "https://www.micahlerner.com/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read written research-paper reviews focused on distributed systems and infrastructure.",
       "summary": "The archive summarizes work on scheduling, storage and networking and discusses why the systems were designed as described. Each review helps readers decide which aspects to investigate in the original paper.",
       "price": "free",
@@ -27,6 +29,7 @@
       "name": "Chris Siebenmann's Wandering Thoughts",
       "url": "https://utcc.utoronto.ca/~cks/space/blog/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read written notes on Unix systems, infrastructure and operational experience.",
       "summary": "The archive documents day-to-day questions arising while using and maintaining computing systems. Articles explain the observations behind practices in networking, storage and system administration.",
       "price": "free"
@@ -35,6 +38,7 @@
       "name": "Daniel Stenberg's Blog",
       "url": "https://daniel.haxx.se/blog/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read technical writing about curl, internet protocols and open-source maintenance.",
       "summary": "The archive covers how network software implements protocols such as HTTP, along with decisions about compatibility and releases. Articles offer both technical background and examples from a long-running software project.",
       "price": "free"
@@ -43,6 +47,7 @@
       "name": "ipSpace Blog",
       "url": "https://blog.ipspace.net/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Data center networking and network automation.",
       "summary": "The articles at ipSpace Blog explore data center networking and network automation. Read the posts to learn about technical essays on routing behavior, overlays and the operational trade-offs of network designs.",
       "price": "free"
@@ -51,6 +56,7 @@
       "name": "Evan Jones's Article Archive",
       "url": "https://www.evanjones.ca/chronological.html",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Distributed systems and application infrastructure.",
       "summary": "Browse Evan Jones's Article Archive for articles about distributed systems and application infrastructure. Its posts cover engineering notes on performance measurements, concurrency and systems trade-offs.",
       "price": "free"
@@ -59,6 +65,7 @@
       "name": "Jessie Frazelle's Writings",
       "url": "https://blog.jessfraz.com/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Containers, systems and computing hardware.",
       "summary": "Browse Jessie Frazelle's Writings for articles about containers, systems and computing hardware. Its posts cover technical articles on isolation, infrastructure and design decisions below the application layer.",
       "price": "free"
@@ -67,6 +74,7 @@
       "name": "Daniel Doubrovkine's Tech Blog",
       "url": "https://code.dblock.org/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Written articles on application development and operations.",
       "summary": "Daniel Doubrovkine's Tech Blog collects articles on application development and operations. Browse its archive for technical writing about test automation, programming languages and developer workflows.",
       "price": "free"
@@ -75,6 +83,7 @@
       "name": "DJ Adams – Technical Writing",
       "url": "https://qmacro.org/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse DJ Adams – Technical Writing for written articles on container orchestration and application deployment and networking and communication infrastructure.",
       "summary": "DJ Adams – Technical Writing collects written work on container orchestration and application deployment and networking and communication infrastructure. Recurring subjects include containers, docker, container. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -83,6 +92,7 @@
       "name": "Jeff Geerling – Technical Writing",
       "url": "https://www.jeffgeerling.com/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Jeff Geerling – Technical Writing for written articles on container orchestration and application deployment and programming and the tools used to build software.",
       "summary": "Jeff Geerling – Technical Writing collects written work on container orchestration and application deployment and programming and the tools used to build software. Recurring subjects include docker, kubernetes, containers. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -91,6 +101,7 @@
       "name": "Xe – Technical Writing",
       "url": "https://xeiaso.net/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Xe – Technical Writing for written articles on container orchestration and application deployment and programming and the tools used to build software.",
       "summary": "Xe – Technical Writing collects written work on container orchestration and application deployment and programming and the tools used to build software. Recurring subjects include containers, docker, kubernetes. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -99,6 +110,7 @@
       "name": "PlanB – Powered by tea – Technical Writing",
       "url": "https://planb.nicecupoftea.org/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse PlanB – Powered by tea – Technical Writing for written articles on networking and communication infrastructure.",
       "summary": "PlanB – Powered by tea – Technical Writing collects written work on networking and communication infrastructure. Recurring subjects include network, networking. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -107,6 +119,7 @@
       "name": "Monstermuffin – Technical Writing",
       "url": "https://blog.muffn.io/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Monstermuffin – Technical Writing publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -115,6 +128,7 @@
       "name": "Nic Raboy – Technical Writing",
       "url": "https://www.thepolyglotdeveloper.com/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on container orchestration and application deployment.",
       "summary": "Nic Raboy – Technical Writing publishes written articles on container orchestration and application deployment. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -123,6 +137,7 @@
       "name": "Makefile.feld – Technical Writing",
       "url": "https://blog.feld.me/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on container orchestration and application deployment.",
       "summary": "Makefile.feld – Technical Writing publishes written articles on container orchestration and application deployment. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -131,6 +146,7 @@
       "name": "Benjojo's Blog",
       "url": "https://blog.benjojo.co.uk/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Benjojo's Blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -139,6 +155,7 @@
       "name": "Arturo Borrero's blog",
       "url": "https://ral-arturo.org/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Arturo Borrero's blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -147,6 +164,7 @@
       "name": "Bert Hubert's articles",
       "url": "https://berthub.eu/articles/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on machine learning systems and applied methods.",
       "summary": "Bert Hubert's articles publishes written articles on machine learning systems and applied methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -155,6 +173,7 @@
       "name": "Weberblog.net",
       "url": "https://weberblog.net/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Weberblog.net publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -163,6 +182,7 @@
       "name": "Anurag Bhatia's blog",
       "url": "https://anuragbhatia.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Anurag Bhatia's blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -171,6 +191,7 @@
       "name": "Daniel Dib's blog",
       "url": "https://lostintransit.se/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Daniel Dib's blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -179,6 +200,7 @@
       "name": "Marikku Leinio's blog",
       "url": "https://majornetwork.net/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Marikku Leinio's blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -187,6 +209,7 @@
       "name": "Jan-Piet Mens archives – Technical Writing",
       "url": "https://jpmens.net/archive/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on back-end development and application architecture.",
       "summary": "Jan-Piet Mens archives – Technical Writing publishes written articles on back-end development and application architecture. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -195,6 +218,7 @@
       "name": "Daryll Swer's blog",
       "url": "https://www.daryllswer.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Daryll Swer's blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -203,6 +227,7 @@
       "name": "Werner Vogels – All Things Distributed",
       "url": "https://www.allthingsdistributed.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Study cloud architecture and distributed systems.",
       "summary": "Use the essays on running large services to reason about reliability. Track where a design accepts eventual consistency or moves responsibility to a client.",
       "price": "free"
@@ -211,6 +236,7 @@
       "name": "Matt Layher – Go Networking Notes",
       "url": "https://mdlayher.com/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on network programming and operating system interfaces in Go.",
       "summary": "Explore how Go code exchanges messages with the kernel. Follow the mapping between an operating system interface and a Go package’s public API.",
       "price": "free"
@@ -219,6 +245,7 @@
       "name": "Scott Guthrie – ScottGu’s Blog",
       "url": "https://weblogs.asp.net/scottgu/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Study ASP.NET, developer tooling and cloud services.",
       "summary": "Read historical walkthroughs of building and deploying .NET applications. Compare the programming model in an early release with later platform changes.",
       "price": "free"
@@ -227,6 +254,7 @@
       "name": "Jessica Kerr – Jessitron",
       "url": "https://jessitron.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on software systems, observability and developer experience.",
       "summary": "Study how tooling affects the feedback engineers receive from a system. Look for examples of translating an operational question into a useful observation.",
       "price": "free"
@@ -235,6 +263,7 @@
       "name": "Mattias Geniar",
       "url": "https://ma.ttias.be",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Mattias Geniar on website, cryptography and Rust.",
       "summary": "Read “Check if your website uses post-quantum cryptography” alongside “Running Laravel Rust behind Nginx or Caddy, compared to PHP-FPM”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -243,6 +272,7 @@
       "name": "rugu",
       "url": "https://rugu.dev/en/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read rugu on Homelab and Types.",
       "summary": "For developers operating services, the archive pairs “Restic in Peace - Backing Up My Homelab” with “Two Types of Configurations”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -251,6 +281,7 @@
       "name": "Tore Nestenius",
       "url": "https://nestenius.se",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Tore Nestenius on Container, .NET and authentication.",
       "summary": "Read “How Container Images Work: Container Layer Explorer (.NET)” alongside “What's new in ASP.NET Core authentication in .NET 11”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -259,6 +290,7 @@
       "name": "Stan's blog",
       "url": "https://stanislas.blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “What is on my GitHub CD?” and related posts.",
       "summary": "For developers refining their workflow, the archive pairs “What is on my GitHub CD?” with “Building a self-hosted cloud coding agent”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -267,6 +299,7 @@
       "name": "Bryan Anthonio",
       "url": "https://bryananthonio.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Bryan Anthonio on GPU, Testing and Embeddings.",
       "summary": "Read “What I Learned from Load Testing vLLM on Colab’s Free T4 GPU” alongside “Testing BM25 Against Embeddings on 49 Questions About My Blog”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -275,6 +308,7 @@
       "name": "Sathyajith Bhat on AWS & DevOps",
       "url": "https://sathyasays.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Sathyajith Bhat writes about cloud infrastructure and operating a home server.",
       "summary": "Sathyajith Bhat writes about cloud infrastructure and operating a home server. The outage account is a useful example of narrowing an availability problem from service symptoms to a network interface.",
       "price": "free",
@@ -284,6 +318,7 @@
       "name": "Pierce Freeman",
       "url": "https://pierce.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Pierce Freeman on software and browser.",
       "summary": "Start with “Making a software trailer with Astra” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “A browser for agents”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -292,6 +327,7 @@
       "name": "Alex Ellis' Blog",
       "url": "https://blog.alexellis.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Alex Ellis writes about infrastructure for running developer tools and local models.",
       "summary": "Alex Ellis writes about infrastructure for running developer tools and local models. His account of replacing a hosted review bot connects the deployment decision to the workflow of a pull request.",
       "price": "free",
@@ -301,6 +337,7 @@
       "name": "ryansouthgate.com",
       "url": "https://ryansouthgate.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Ryan Southgate describes what happens when a self-hosted site suddenly reaches a large audience.",
       "summary": "Ryan Southgate describes what happens when a self-hosted site suddenly reaches a large audience. Pair that incident with his Docker notes to separate application limits from infrastructure constraints.",
       "price": "free",
@@ -310,6 +347,7 @@
       "name": "davegallant.ca",
       "url": "https://davegallant.ca",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read davegallant.ca on CLI and Terraform.",
       "summary": "Read “pvectl: A CLI for Managing Proxmox” alongside “Amazon EBS CSI Driver with Terraform”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -318,6 +356,7 @@
       "name": "Onat Mercan’s Blog",
       "url": "https://onatm.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Let’s Build PlanetScale From Scratch: Infrastructure” and related posts.",
       "summary": "For developers operating services, the archive pairs “Let’s Build PlanetScale From Scratch: Infrastructure” with “Provisioning a Private Talos Kubernetes Cluster on Hetzner Cloud”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -326,6 +365,7 @@
       "name": "K8sCockpit",
       "url": "https://k8scockpit.tech",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read K8sCockpit on PostgreSQL and AWS.",
       "summary": "Start with “Migrate PostgreSQL to CloudNativePG with CNPG Migrator” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “How I Passed the AWS GenAI Professional Exam: Resources and Tips”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -334,6 +374,7 @@
       "name": "Mark Litwintschik – Tech Blog",
       "url": "https://tech.marksblogg.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “Open Source Aviation Maps” and related posts.",
       "summary": "For developers refining their workflow, the archive pairs “Open Source Aviation Maps” with “e-Bike Fleet Monitoring”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -342,6 +383,7 @@
       "name": "/dev/random",
       "url": "https://blog.denv.it",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read /dev/random on Agents and Homelab.",
       "summary": "For developers evaluating AI tools, the archive pairs “Goodbye Travel Agents, Hello AI Agents” with “Tailscale + Traefik + Private CA: A Hybrid Approach to Homelab Networking”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -350,6 +392,7 @@
       "name": "Ellie's Notes",
       "url": "https://ellie.wtf",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Spegel for p2p docker registries in k3s” and related posts.",
       "summary": "Start with “Spegel for p2p docker registries in k3s” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Fixing ingress-nginx ConfigurationSnippet validations”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -358,6 +401,7 @@
       "name": "experimentalworks.net",
       "url": "https://experimentalworks.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read experimentalworks.net on Kubernetes, Hardware and Types.",
       "summary": "Start with “Fun with Yubikeys: Hardware-Backed Kubernetes Auth” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Phantom Types”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -366,6 +410,7 @@
       "name": "AJ Stuyvenberg",
       "url": "https://aaronstuyvenberg.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read AJ Stuyvenberg on AI, browser and Cloud.",
       "summary": "Read “Clawdbot bought me a car” alongside “Does AWS Lambda have a silent crash in the runtime?”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -374,6 +419,7 @@
       "name": "Half Fast DevOps",
       "url": "https://half-fast-devops.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Half Fast DevOps on Test and AI.",
       "summary": "Read “Test, Don’t Verify: Why Confidence Is Not Evidence” alongside “Submitted for Your Consideration: AI, Automation, and the Cookbook That Arrives After the Fire”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -382,6 +428,7 @@
       "name": "Zaher's Blog",
       "url": "https://zaher.dev/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “Share Your Local MCP Servers on Your Network with MCP Gateway” and related posts.",
       "summary": "Read “Share Your Local MCP Servers on Your Network with MCP Gateway” alongside “How I Run My Local, Proxmox, and Cloud Infrastructure”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -390,6 +437,7 @@
       "name": "Giulio Magnifico",
       "url": "https://giuliomagnifico.blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Giulio Magnifico on Server and homelab.",
       "summary": "For developers operating services, the archive pairs “ROMS - Run It On My Server” with “My homelab setup without public internet exposure”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -398,6 +446,7 @@
       "name": "Feeding the Bit Bucket",
       "url": "https://adrianmouat.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Feeding the Bit Bucket on LLM, website and Rust.",
       "summary": "For developers evaluating AI tools, the archive pairs “Saving Our Fantasy League with Ceefax” with “Docker Bake and Chainguard Images”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -406,6 +455,7 @@
       "name": "Blain Smith",
       "url": "https://blainsmith.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Blain Smith on Networking and Gemini.",
       "summary": "Start with “hare-evnet: Event I/O Networking in Hare” and identify dependencies and possible points of failure. For developers operating services, the next reading is “gscg: Gemini Static Capsule Generator”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -414,6 +464,7 @@
       "name": "blog.domainmess.org",
       "url": "https://blog.domainmess.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read blog.domainmess.org on Shell and Filesystem.",
       "summary": "For developers refining their workflow, the archive pairs “Shell Concierge” with “EOFS Open Filesystem Workshop 2026”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -422,6 +473,7 @@
       "name": "Dan Langille's Other Diary",
       "url": "https://dan.langille.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Dan Langille's Other Diary on Ansible, git and nginx.",
       "summary": "Start with “Two ssh-agents: one for Ansible, one for git” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Which of my hosts need the nginx security update? Asking SamDrucker”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -430,6 +482,7 @@
       "name": "nuxx.net",
       "url": "https://nuxx.net/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read nuxx.net on Monitoring and html.",
       "summary": "Read “Passive Water Meter Monitoring in Home Assistant” alongside “quicken-to-html”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -438,6 +491,7 @@
       "name": "theprivacydad.com",
       "url": "https://theprivacydad.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read theprivacydad.com on Cloud, Hardware and Operating System.",
       "summary": "Read “Are You Backing up Your Cloud Files to Physical Hardware?” alongside “Why Is It So Difficult To Build an Alternative Operating System for a Smartphone?”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -446,6 +500,7 @@
       "name": "Ergaster",
       "url": "https://ergaster.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Ergaster on WireGuard and AI.",
       "summary": "For developers operating services, the archive pairs “TIL that WireGuard v2 is in the works” with “I realized that Multimodal embed models are what AI should be about”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -454,6 +509,7 @@
       "name": "blog.infected.systems",
       "url": "https://blog.infected.systems/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read blog.infected.systems on IPv6 and Raspberry Pi.",
       "summary": "Start with “No NAT November 2: Year of the IPv6-only network” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Static IPv6 config with cloud-init on Raspberry Pi OS”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -462,6 +518,7 @@
       "name": "orgnizedmess",
       "url": "https://orgnizedmess.net/index.html",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read orgnizedmess on macOS and Rust.",
       "summary": "Read “Better switching between WiFi connections on macOS” alongside “Deserializing quirky JSON in Rust”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -470,6 +527,7 @@
       "name": "drkhsh",
       "url": "https://drkhsh.at",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read drkhsh on networking, package and engineering.",
       "summary": "Start with “What I've been building since May” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Decoding Dooya: 40 Bits Between You And Your Curtains”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -478,6 +536,7 @@
       "name": "Dmitry Kudryavtsev",
       "url": "https://kudmitry.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Dmitry Kudryavtsev on Self-hosted, software and code.",
       "summary": "Read “Self-hosted software development factory” alongside “How I vibe-code”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -486,6 +545,7 @@
       "name": "Raesene's Ramblings",
       "url": "https://raesene.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Raesene's Ramblings on Kubernetes and containers.",
       "summary": "Start with “Hack fixing the lack of Kubernetes certificate revocation” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Do containers still contain?”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -494,6 +554,7 @@
       "name": "rz01.org",
       "url": "https://rz01.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read rz01.org on DNS and Coding.",
       "summary": "Read “MikroTik: Forcing DNS through Pi-hole with automatic failover” alongside “On Vibe Coding, Part II”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -502,6 +563,7 @@
       "name": "Will Richardson",
       "url": "https://willhbr.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Will Richardson on Homelab and Linux.",
       "summary": "Read “So You Want to Build a Homelab” alongside “Photo Editing on Linux”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -510,6 +572,7 @@
       "name": "Yet Another SysAdmin Website",
       "url": "https://www.adyxax.org/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming in “Encrypted root on ZFS FreeBSD with an SSH unlock rescue system” and related posts.",
       "summary": "For systems programmers, the archive pairs “Encrypted root on ZFS FreeBSD with an SSH unlock rescue system” with “Start OpenSSH from the FreeBSD installer”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -518,6 +581,7 @@
       "name": "analogWave",
       "url": "https://analogwave.bearblog.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read analogWave on Self Hosting and Linux.",
       "summary": "Read “Self Hosting... Again” alongside “Atomic Linux”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -526,6 +590,7 @@
       "name": "Thomas Schoffelen",
       "url": "https://schof.co",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Thomas Schoffelen on Observability, Open-Source and Type.",
       "summary": "For developers operating services, the archive pairs “Reviving My Open-Source Lambda Observability Tool” with “A New Type of Generic Integrations”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -534,6 +599,7 @@
       "name": "Zarar's blog",
       "url": "https://zarar.dev/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and programming through “Speeding up per-worktree infrastructure initialization” and related posts.",
       "summary": "Start with “Speeding up per-worktree infrastructure initialization” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Stop being the script”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -542,6 +608,7 @@
       "name": "Wonderland",
       "url": "https://dyz.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Wonderland on Server and Deployment.",
       "summary": "Read “Starting from Zero: MMORPG Game Server (29) - Four Years Later: Server-Authoritative Voxels, QUIC, and Cross-Scene Handoff” alongside “Wonderland Blog Stack and Copy-Deployment Guide”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -550,6 +617,7 @@
       "name": "Nat? Nat. Nat!",
       "url": "https://writing.natwelch.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Nat? Nat. Nat! on Homelab and Scripts.",
       "summary": "For developers operating services, the archive pairs “Homelab 2026” with “Credit Card Scripts”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -558,6 +626,7 @@
       "name": "Tales on the wire",
       "url": "https://essenceia.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Tales on the wire on networking and FPGA.",
       "summary": "Start with “Building a networking switch ASIC chip” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Alibaba cloud FPGA: the 200$ Kintex UltraScale+ [Updated]”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -566,6 +635,7 @@
       "name": "Revfad Blog",
       "url": "https://blog.revfad.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and programming through “Infrastructure costs” and related posts.",
       "summary": "Start with “Infrastructure costs” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Python dict key ordering”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -574,6 +644,7 @@
       "name": "Edwin's Blog",
       "url": "https://notedwin.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Homelab 2026: Ethernet over coax and a NAS that heats the room” and related posts.",
       "summary": "Read “Homelab 2026: Ethernet over coax and a NAS that heats the room” alongside “Thunderbolt instead of 10GbE: 20 Gb networking without a $400 motherboard”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -582,6 +653,7 @@
       "name": "🛸 Sava.Rocks",
       "url": "https://sava.rocks/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read 🛸 Sava.Rocks on Docker and Android.",
       "summary": "For developers operating services, the archive pairs “A Tiny Docker Image for Serving Static Files” with “I Found My First Android Phone”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -590,6 +662,7 @@
       "name": "Look mum, I have a blog",
       "url": "https://tsak.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems through “A poor man's Time Machine backup” and related posts.",
       "summary": "Read “A poor man's Time Machine backup” alongside “Der Tag zieht den Jahr­hundert­weg”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -598,6 +671,7 @@
       "name": "Mashio.NET",
       "url": "https://mashio.net/blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Mashio.NET on Filesystems, AWS and Open Source.",
       "summary": "Read “Recovering Legacy S3QL Filesystems from AWS S3” alongside “Getting Started with Open Source Market Analysis”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -606,6 +680,7 @@
       "name": "Jan Tuomi",
       "url": "https://jan.systems",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Jan Tuomi on IPv6 and server.",
       "summary": "Read “jan.systems is IPv6 enabled” alongside “I migrated my repos to my home server – forge.jan.systems”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -614,6 +689,7 @@
       "name": "Andrew Ayer",
       "url": "https://www.agwa.name/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Andrew Ayer on HTTP, macOS and Protocol.",
       "summary": "Start with “macOS Can't Clone \"Dumb\" Git Repositories Over HTTP/2” and trace how an implementation choice affects a web application. For web developers, the next reading is “FastCGI: 30 Years Old and Still the Better Protocol for Reverse Proxies”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -622,6 +698,7 @@
       "name": "Senior .NET & Azure Engineer",
       "url": "https://www.funkysi1701.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Senior .NET & Azure Engineer on CLI, coding and AI.",
       "summary": "For developers refining their workflow, the archive pairs “Signal Diff CLI for coding agents” with “Pairing with AI in VS Code and Cursor”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -630,6 +707,7 @@
       "name": "David Álvarez Rosa",
       "url": "https://david.alvarezrosa.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read David Álvarez Rosa on Self-Hosting and Optimizing.",
       "summary": "Read “Self-Hosting Behind CGNAT” alongside “Optimizing a Spin-Lock”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -638,6 +716,7 @@
       "name": "Cavelab",
       "url": "https://www.cavelab.dev/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Cavelab on homelab and IPv6.",
       "summary": "Read “The homelab rack — past, present and future plans” alongside “Broken IPv6 network — multiple devices sending IPv6 RA”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -646,6 +725,7 @@
       "name": "adamfallon.com",
       "url": "https://adamfallon.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read adamfallon.com on Monitoring, Docker and Bash.",
       "summary": "Read “Monitoring” alongside “Docker Send Email with Bash Scripts (bytemark/smtp + Gmail SMTP)”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -654,6 +734,7 @@
       "name": "Steven Sklar",
       "url": "https://sklar.rocks",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Steven Sklar on LLMs and Kubernetes.",
       "summary": "Read “My Foray into Local LLMs” alongside “How to add Kubernetes-powered leader election to your Go apps”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -662,6 +743,7 @@
       "name": "Rootknecht's Blog",
       "url": "https://rootknecht.net/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “Keep your Git history tidy and clean” and related posts.",
       "summary": "Start with “Keep your Git history tidy and clean” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “My self-hosted setup in 2026”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -670,6 +752,7 @@
       "name": "ache",
       "url": "https://ache.one",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read ache on IPv6 and Web.",
       "summary": "For developers operating services, the archive pairs “The Shortest IPv6 Addresses” with “The US lock of the Web”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -678,6 +761,7 @@
       "name": "binarycat",
       "url": "https://paper.wf/binarycat/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read binarycat on HTTP and Protocol.",
       "summary": "Read “23 years to ruin one line of the HTTP specification” alongside “Reliable Immutable Transfer Protocol”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -686,6 +770,7 @@
       "name": "Crabbypup's Blog",
       "url": "https://crabby.vellas.ca",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Homelab Architecture - History” and related posts.",
       "summary": "Read “Homelab Architecture - History” alongside “Homelab Architecture - Roadmap”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -694,6 +779,7 @@
       "name": "Fabrice Aneche",
       "url": "https://blog.nobugware.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Fabrice Aneche on Rendering and Linux.",
       "summary": "Read “Rendering Maps in Terminals” alongside “RISC-V OrangePi RV2 Linux SBC”. A useful exercise for developers exploring hardware or graphics is to relate an implementation decision to the limits of a device. Which constraints come from the device and which come from the software?",
       "price": "free"
@@ -702,6 +788,7 @@
       "name": "/dev/nonsense",
       "url": "https://devnonsense.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read /dev/nonsense on programming, LLM and software.",
       "summary": "Read “lfsr math in pitfall!” alongside “philosophy major”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
       "price": "free"
@@ -710,6 +797,7 @@
       "name": "Diogo Ferreira",
       "url": "https://diogoferreira.pt",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Diogo Ferreira on Ansible and self-hosted.",
       "summary": "Read “Grouping hosts from the Ansible nmap dynamic inventory” alongside “Backup Longhorn volumes to a self-hosted Garage server”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -718,6 +806,7 @@
       "name": "Chandrapal Badshah",
       "url": "https://badshah.io/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Chandrapal Badshah on AI and Open Source.",
       "summary": "Start with “Never Trust Your AI Agent's Own Sandbox” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “The Hunt for an Open Source AI Workflow Tool”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -726,6 +815,7 @@
       "name": "Random Notes",
       "url": "https://blog.nytsoi.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Systemd & Rootless Docker Setup for Ubuntu Server” and related posts.",
       "summary": "For developers operating services, the archive pairs “Systemd & Rootless Docker Setup for Ubuntu Server” with “Protecting Myself from Dependencies: Dev Container Setup”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -734,6 +824,7 @@
       "name": "Pete Keen",
       "url": "https://www.petekeen.net/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Pete Keen on Homelab and Ruby.",
       "summary": "Read “Homelab Ingress With Deterministic IPv6” alongside “Rebuilding My Homelab with Compose, Ruby, IPv6, and No Kubernetes”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -742,6 +833,7 @@
       "name": "Mac's Tech Blog",
       "url": "https://www.macchaffee.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and infrastructure through “Am I the problem? Interviewing another team to find out.” and related posts.",
       "summary": "Read “Am I the problem? Interviewing another team to find out.” alongside “Self-hosting on a (knowledge) budget”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -750,6 +842,7 @@
       "name": "Jonas Hietala",
       "url": "https://www.jonashietala.se",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Jonas Hietala on DNS, Linux and Terraform.",
       "summary": "Start with “Domains, certificates, and DNS” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Talos Linux on Proxmox with Terraform”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -758,6 +851,7 @@
       "name": "rogs",
       "url": "https://rogs.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read rogs on WireGuard and Claude.",
       "summary": "Read “Running Headscale on my own infra (and finally killing my WireGuard setup)” alongside “How I got Claude certified (and how you can too)”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -766,6 +860,7 @@
       "name": "Rodney Brooks",
       "url": "https://rodneybrooks.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Rodney Brooks on Deployment and AI.",
       "summary": "For developers operating services, the archive pairs “Four Time Scales for Technology Development and Deployment” with “AI: great expectations”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -774,6 +869,7 @@
       "name": "Trond Jakob Sjøvang",
       "url": "https://trond.sjovang.no",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Trond Jakob Sjøvang on Self-hosted and Terraform.",
       "summary": "Read “Self-hosted Umami analytics on Azure Container Apps” alongside “Replacing Terraform (for fun and profit?)”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -782,6 +878,7 @@
       "name": "James O'Claire",
       "url": "https://jamesoclaire.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read James O'Claire on deployment, LLMs and coding.",
       "summary": "Start with “Pip 26.2: –only-deps solves 16 years of app deployment hacks” and identify dependencies and possible points of failure. For developers operating services, the next reading is “How to stay in the coding flow using LLMs”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -790,6 +887,7 @@
       "name": "seize the dev",
       "url": "https://akr.am/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read seize the dev on Self-Hosted and Software.",
       "summary": "Start with “Self-Hosted Dynamic DNS” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Will Software Engineering Survive?”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -798,6 +896,7 @@
       "name": "Luka builds things",
       "url": "https://luka.korosec.cc",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Luka builds things on homelab, macOS and authentication.",
       "summary": "Start with “My consultancy stack” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Turn your server into a family game streaming hub”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -806,6 +905,7 @@
       "name": "Veronica Explains",
       "url": "https://veronicaexplains.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Veronica Explains on server and .net.",
       "summary": "Start with “Here's how I host my own AIM server” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Wait, veronicaexplains.net?”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -814,6 +914,7 @@
       "name": "The Smidt Blog",
       "url": "https://blog.smidt.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and data storage through “Tiny bytes 001: docker asserts” and related posts.",
       "summary": "Start with “Tiny bytes 001: docker asserts” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Tiny Bit: Keep Github caches hot by building main”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -822,6 +923,7 @@
       "name": "CodeMine",
       "url": "https://blog.codemine.be",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read CodeMine on software and AWS.",
       "summary": "Start with “Custom-for-1 software” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Up and Running With AWS Neptune”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -830,6 +932,7 @@
       "name": "Kiesse_",
       "url": "https://nskm.xyz",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering in “Developer Growth Report — 2026-06-22” and related posts.",
       "summary": "Read “Developer Growth Report — 2026-06-22” alongside “Developer Growth Report — 2026-06-08”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -838,6 +941,7 @@
       "name": "Gero Gerke",
       "url": "https://gero.dev/blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Gero Gerke on IPv6 and Docker.",
       "summary": "Read “On running a IPv6-only homelab” alongside “Docker IPv6 Pitfalls, or \"Why does my Traefik not see the Source IP for this service?\"”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -846,6 +950,7 @@
       "name": "natkr's ramblings",
       "url": "https://natkr.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read natkr's ramblings on NixOS and Kubernetes.",
       "summary": "Read “I can haz smoller NixOS ISOs?” alongside “Wrangling Kubernetes contexts”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -854,6 +959,7 @@
       "name": "Fullmetalbrackets",
       "url": "https://fullmetalbrackets.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Fullmetalbrackets on Cloud and Linux.",
       "summary": "Start with “How to change shape of an existing Oracle Cloud Infrastructure VM instance” and identify dependencies and possible points of failure. For developers operating services, the next reading is “How to find out when a Linux filesystem was created”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -862,6 +968,7 @@
       "name": "Justin Garrison's Homepage",
       "url": "https://justingarrison.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure in “Kubernetes Autoscaling” and related posts.",
       "summary": "For developers operating services, the archive pairs “Kubernetes Autoscaling” with “Kubernetes Carrier V2”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -870,6 +977,7 @@
       "name": "Maverick Journals",
       "url": "https://mrmave.work",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Maverick Journals on Homelab and Infrastructure.",
       "summary": "Read “How I Turned My Old Phone Into a Mini Homelab” alongside “Infrastructure & Key Rotation”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -878,6 +986,7 @@
       "name": "justinmklam",
       "url": "https://www.justinmklam.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read justinmklam on AI and Github.",
       "summary": "Read “How I Sandbox my AI Agents” alongside “Replacing Disqus With Giscus and Github Discussions”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -886,6 +995,7 @@
       "name": "Igor47",
       "url": "https://igor.moomers.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Igor47 on claude and Docker.",
       "summary": "Start with “sudo Access for claude” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Docker Compose Secrets Manager”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -894,6 +1004,7 @@
       "name": "outcoldman",
       "url": "https://www.outcoldman.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read outcoldman on Docker and Database.",
       "summary": "Start with “Tired of updating Docker for Mac. apple/container is enough.” and identify dependencies and possible points of failure. For developers operating services, the next reading is “App Store and CloudKit Public Database”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -902,6 +1013,7 @@
       "name": "Chris Dzombak",
       "url": "https://www.dzombak.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Chris Dzombak on Docker and GitHub.",
       "summary": "For developers operating services, the archive pairs “A vLLM Docker Compose recipe for running Qwen 3.6 27B on dual RTX 3090s (+OpenCode configuration)” with “eztag: GitHub Tag Creator”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -910,6 +1022,7 @@
       "name": "Matija Munjaković",
       "url": "https://matija.eu",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Matija Munjaković on TLS and HTTP.",
       "summary": "Start with “Automate TLS for Dynamic Domains with Traefik and Hetzner” and identify dependencies and possible points of failure. For developers operating services, the next reading is “HTTP 402 and x402: Pay-per-request APIs with USDC”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -918,6 +1031,7 @@
       "name": "To kill a mocking bug",
       "url": "https://vannevel.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read To kill a mocking bug on AI and Rust.",
       "summary": "Read “A retrospection on an AI task” alongside “Plotting stacked bar charts in Rust”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -926,6 +1040,7 @@
       "name": "fzxu's Blog",
       "url": "https://site.fzxu.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Self-hosting Immich” and related posts.",
       "summary": "Start with “Self-hosting Immich” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Building Private Cloud: NFS Done Right”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -934,6 +1049,7 @@
       "name": "TechSparx",
       "url": "https://techsparx.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read TechSparx on AI, homelab and Memory.",
       "summary": "For developers evaluating AI tools, the archive pairs “Building affordable homelab Local AI workstations with AMD Ryzen, Ollama, and Docker” with “Preventing Ubuntu's Out of Memory killer from crashing your login environment”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -942,6 +1058,7 @@
       "name": "Jan-Philip Loos",
       "url": "https://www.maxdaten.io/en",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Jan-Philip Loos on Infrastructure and Test.",
       "summary": "Start with “Ship Your Toolchain, Not Just Infrastructure” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Test-Driven Infrastructure”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -950,6 +1067,7 @@
       "name": "Luke Hansford",
       "url": "https://lukehansford.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Luke Hansford on self-hosting and Claude.",
       "summary": "Start with “My self-hosting setup in 2026” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Thoughts on using Zed & Claude Sonnet 4”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -958,6 +1076,7 @@
       "name": "more-magic.net",
       "url": "https://www.more-magic.net/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read more-magic.net on server, git and software.",
       "summary": "Read “FOSS for digital sovereignty in the EU” alongside “Trustworthy software through non-profits?”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -966,6 +1085,7 @@
       "name": "Aleksey Charapko",
       "url": "https://charap.co",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Aleksey Charapko on Cloud, Hardware and Caches.",
       "summary": "Start with “Murat and Aleksey Read Papers: “Cloudspecs: Cloud Hardware Evolution Through the Looking Glass”” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Murat and Aleksey Read Papers: “Rethinking the Cost of Distributed Caches for Datacenter Services””. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -974,6 +1094,7 @@
       "name": "The most recent posts",
       "url": "https://jan.wildeboer.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “S3 Storage At Home With Garage Part 2: Reverse Proxy” and related posts.",
       "summary": "Start with “S3 Storage At Home With Garage Part 2: Reverse Proxy” and identify dependencies and possible points of failure. For developers operating services, the next reading is “IPv6 at home — my simple solution”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -982,6 +1103,7 @@
       "name": "gripdev.xyz",
       "url": "https://blog.gripdev.xyz",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read gripdev.xyz on debugging and IPv4.",
       "summary": "Read “Using WebRTC to launch a debugging terminal into GitHub Actions” alongside “eBPF Mystery: When is IPv4 not IPv4? When it's pretending to be IPv6!”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -990,6 +1112,7 @@
       "name": "Andy Jarrett",
       "url": "https://www.andyjarrett.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Andy Jarrett on Nginx and macOS.",
       "summary": "For developers operating services, the archive pairs “Creating a LuCLI + Nginx Stack for Lucee CFML” with “Notes4Me: Your Local-Only Meeting Notetaker for macOS”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -998,6 +1121,7 @@
       "name": "Pieter Levels",
       "url": "https://levels.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read about running web services on a budget and keeping SSH connections up to date.",
       "summary": "Levels compares virtual server costs with managed hosting and shows how to inspect an SSH connection. Developers choosing a hosting model can use the two posts to list the maintenance tasks they would take on by managing a server themselves.",
       "price": "free"
@@ -1006,6 +1130,7 @@
       "name": "Aaron Francis",
       "url": "https://aaronfrancis.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore self-hosted GitHub Actions runners and building a collaborative editor with Claude.",
       "summary": "Francis describes Fleet, a macOS app he built to manage GitHub Actions runners across multiple machines. Read the companion account of building a shared writing tool to see how an individual developer turns a recurring workflow problem into software.",
       "price": "free"
@@ -1014,6 +1139,7 @@
       "name": "Mark Heath",
       "url": "https://markheath.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read about refactoring with GitHub Copilot and running compute tasks with Azure Functions.",
       "summary": "Heath discusses how to use Copilot to refactor and optimize existing code. Developers building serverless applications can compare this with the Azure Functions article and list which performance questions require measurements in a deployed environment.",
       "price": "free"
@@ -1022,6 +1148,7 @@
       "name": "Yan Cui – The Burning Monk",
       "url": "https://theburningmonk.com/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Study AWS Step Functions workflows and the execution environment behind Lambda.",
       "summary": "Cui explains an alternative to polling in Step Functions and discusses the microVMs behind Lambda. Developers learning serverless architecture can draw the boundary between workflow orchestration and the environment running a function.",
       "price": "free"
@@ -1030,6 +1157,7 @@
       "name": "Chris Warrick",
       "url": "https://chriswarrick.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Learn how to work with Docker in WSL and deploy Python web applications.",
       "summary": "Start with the setup guide for Docker in Windows Subsystem for Linux. Then read the deployment article and separate the steps that prepare a local workstation from those that package a Python web service for another environment.",
       "price": "free"
@@ -1038,6 +1166,7 @@
       "name": "Paulund",
       "url": "https://paulund.co.uk/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “Block scanner traffic with one Cloudflare WAF rule” and other articles.",
       "summary": "Read “Block scanner traffic with one Cloudflare WAF rule” alongside “Adding AI answer monitoring to Lookout”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1046,6 +1175,7 @@
       "name": "Suzy Ah Yah",
       "url": "https://suzyahyah.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “Docker Networking: Bridges, DNS, Reverse Proxy” and other articles.",
       "summary": "Read “Docker Networking: Bridges, DNS, Reverse Proxy” alongside “(Production) Logging for AI Agents”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1054,6 +1184,7 @@
       "name": "Louwrentius",
       "url": "https://louwrentius.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and web development through “I performed forensics on a server and it got somebody fired” and other articles.",
       "summary": "Start with “I performed forensics on a server and it got somebody fired” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “UEFI PXE HTTP boot with iPXE or how to circumvent TFTP”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1062,6 +1193,7 @@
       "name": "Blargh",
       "url": "https://blog.habets.se/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and hardware and graphics through “HTTP/3 load balancer connection offloading” and other articles.",
       "summary": "For web developers, “HTTP/3 load balancer connection offloading” is a starting point to trace how an implementation choice affects a web application. Follow it with “SDR stream I/Q protocol” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -1070,6 +1202,7 @@
       "name": "Aimee Knight",
       "url": "https://www.aimeemarieknight.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Why Building In Aws Made Me Appreciate Gcps Iam Model” and other articles.",
       "summary": "Read “Why Building In Aws Made Me Appreciate Gcps Iam Model” alongside “Building For High Compliance Cloud How We Simplified Ato And Reduced Costs In Govcloud”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1078,6 +1211,7 @@
       "name": "JoeJag",
       "url": "https://code.joejag.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “Your Agent Is Not the Model” and other articles.",
       "summary": "Start with “Your Agent Is Not the Model” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “I'm AWS certified? Should you trust me?”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1086,6 +1220,7 @@
       "name": "Intermittent Technology",
       "url": "https://blog.intermit.tech/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “DJI Osmo Pocket 4P – Windows Wireless File Transfer” and other articles.",
       "summary": "For systems programmers, “DJI Osmo Pocket 4P – Windows Wireless File Transfer” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “GuideIR E2+ WiFi issues (fixed!)” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1094,6 +1229,7 @@
       "name": "kkovacs.eu",
       "url": "https://kkovacs.eu/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and AI systems through “Instant-legacy code” and other articles.",
       "summary": "In “Instant-legacy code”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Using your Opencode Go subscription in Claude Code” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1102,6 +1238,7 @@
       "name": "Alen Komljen",
       "url": "https://akomljen.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “I Vibe-coded a Car Community App to Test where AI actually is” and other articles.",
       "summary": "For developers evaluating AI tools, “I Vibe-coded a Car Community App to Test where AI actually is” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Running Java Apps on Kubernetes ARM Nodes” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1110,6 +1247,7 @@
       "name": "Rahul Garg",
       "url": "https://rahulgarg.ai/blog",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and data storage through “Designing Verifiable RL Environments for DevOps Agents” and other articles.",
       "summary": "In “Designing Verifiable RL Environments for DevOps Agents”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Building a Vector Database from Scratch” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1118,6 +1256,7 @@
       "name": "Jack Platten",
       "url": "https://jack.is",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “Posted with MKD” and other articles.",
       "summary": "Start with “Posted with MKD” and map out the work a tool handles and what remains manual. For developers refining their workflow, the archive also includes “Self hosting your PDS with Podman”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1126,6 +1265,7 @@
       "name": "Aaqa Ishtyaq",
       "url": "https://aaqa.dev/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “What AI Infrastructure Actually Needs from MicroVMs” and other articles.",
       "summary": "In “What AI Infrastructure Actually Needs from MicroVMs”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Observability for a MicroVM Platform” next. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1134,6 +1274,7 @@
       "name": "Markuta",
       "url": "https://markuta.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and infrastructure through “iStat Menus < 7.20.5 local privilege escalation” and other articles.",
       "summary": "In “iStat Menus < 7.20.5 local privilege escalation”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Unifi Gateway Ultra and IPv6 VPN” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1142,6 +1283,7 @@
       "name": "Ramblings of a cloud engineer",
       "url": "https://skarlso.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and web development through “How to use ai efficiently without going brain dead” and other articles.",
       "summary": "Start with “How to use ai efficiently without going brain dead” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Recounting of KCD UK 2026”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1150,6 +1292,7 @@
       "name": "Nurbek Fayziev",
       "url": "https://fayziev.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “Depth effect wallpapers” and other articles.",
       "summary": "For systems programmers, “Depth effect wallpapers” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Exposing TCP/UDP Services on Kubernetes with Ingress-Nginx” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1158,6 +1301,7 @@
       "name": "Luciano Mammino",
       "url": "https://loige.co/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and AI systems through “Debugging AWS API Gateway HTTP with OIDC-JWT authorizers” and other articles.",
       "summary": "In “Debugging AWS API Gateway HTTP with OIDC-JWT authorizers”, web developers can look for the assumptions behind the author’s conclusions. Read “Farewell FullStack Bulletin” next. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -1166,6 +1310,7 @@
       "name": "Leon Mika",
       "url": "https://lmika.org",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Using Custom Docker Images for Forgejo CI/CD” and other articles.",
       "summary": "In “Using Custom Docker Images for Forgejo CI/CD”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Setting Up A Tailscale Service” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1174,6 +1319,7 @@
       "name": "Taavi Väänänen",
       "url": "https://taavi.wtf/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Monitoring my DNS zones with Prometheus” and other articles.",
       "summary": "Start with “Monitoring my DNS zones with Prometheus” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “Wikimedia Hackathon Northwestern Europe 2026”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1182,6 +1328,7 @@
       "name": "Varun Sinai Priolkar",
       "url": "https://varunpriolkar.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and hardware and graphics through “Building a Global Anycast DNS Cluster with PowerDNS” and other articles.",
       "summary": "In “Building a Global Anycast DNS Cluster with PowerDNS”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Building the Perfect DIY RIPE Atlas Hardware Probe” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1190,6 +1337,7 @@
       "name": "Thomas Nys",
       "url": "https://thomasnys.com/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and infrastructure through “dbt v2 vs v1, What Actually Changes” and other articles.",
       "summary": "Read “dbt v2 vs v1, What Actually Changes” alongside “Sovereign Cloud Spend Is Up 83 Percent”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -1198,6 +1346,7 @@
       "name": "Brian Cunnie's Technical Blog",
       "url": "https://blog.nono.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “Software Engineering: Income over the Course of a Career” and other articles.",
       "summary": "Read “Software Engineering: Income over the Course of a Career” alongside “Debugging the vSphere API via the BOSH vSphere CPI from Your Workstation”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1206,6 +1355,7 @@
       "name": "Michiel's Blog",
       "url": "https://tildeweb.nl/~michiel/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming through “Python on my wrist” and other articles.",
       "summary": "Start with “Python on my wrist” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Monitoring my Samsung smart washing machine without a cloud”. Which language features or library choices shape the result?",
       "price": "free"
@@ -1214,6 +1364,7 @@
       "name": "Kashyap’s blog",
       "url": "https://kgrz.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and infrastructure through “Go Reflect for structural checking” and other articles.",
       "summary": "Start with “Go Reflect for structural checking” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Rewrites outside location blocks in Nginx are bad!”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -1222,6 +1373,7 @@
       "name": "Karan Sharma",
       "url": "https://mrkaran.dev/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “Explicit Account Routing in OpenCode with CLIProxyAPI” and other articles.",
       "summary": "For developers operating services, “Explicit Account Routing in OpenCode with CLIProxyAPI” is a starting point to identify dependencies and possible points of failure. Follow it with “Building an LLM-Assisted Incident Investigation Tool” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1230,6 +1382,7 @@
       "name": "River Writes",
       "url": "https://blog.river.me/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and web development through “Single-axis scroll containers” and other articles.",
       "summary": "Read “Single-axis scroll containers” alongside “Multi-instance templates and var_final”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1238,6 +1391,7 @@
       "name": "Adam Faris",
       "url": "https://amf3.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Self Hosting Publicly Facing Services” and other articles.",
       "summary": "For developers operating services, “Self Hosting Publicly Facing Services” is a starting point to identify dependencies and possible points of failure. Follow it with “Building and Maintaining an Open Container Image Distribution” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1246,6 +1400,7 @@
       "name": "Sourceless",
       "url": "https://sourceless.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and software engineering through “Infrastructure as Data” and other articles.",
       "summary": "Start with “Infrastructure as Data” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the archive also includes “Don’t read the code”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -1254,6 +1409,7 @@
       "name": "Daniel Compton",
       "url": "https://danielcompton.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “Fix 1Password 7 crashing when unlocking on macOS 27 Golden Gate” and other articles.",
       "summary": "For systems programmers, “Fix 1Password 7 crashing when unlocking on macOS 27 Golden Gate” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “What went wrong with UniSuper and Google Cloud?” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1262,6 +1418,7 @@
       "name": "Tim Zöller",
       "url": "https://javahippie.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “Fake sign-ups with ‘Automated protocol deliverability probe’: Countermeasures” and other articles.",
       "summary": "For developers operating services, “Fake sign-ups with ‘Automated protocol deliverability probe’: Countermeasures” is a starting point to identify dependencies and possible points of failure. Follow it with “The best 6 strategies to support agentic programming” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1270,6 +1427,7 @@
       "name": "Eric Park's Blog",
       "url": "https://ericswpark.com/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Setting up fail2ban to work with Cloudflare” and other articles.",
       "summary": "For developers operating services, “Setting up fail2ban to work with Cloudflare” is a starting point to identify dependencies and possible points of failure. Follow it with “Getting a public IP with Tailscale and Google Cloud” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1278,6 +1436,7 @@
       "name": "Blog blog(\"Baptiste Wicht\");",
       "url": "https://baptiste-wicht.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “Refreshing my homelab” and other articles.",
       "summary": "In “Refreshing my homelab”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Back to Linux” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1286,6 +1445,7 @@
       "name": "Phunky Cafe",
       "url": "https://phunky.cafe",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and software engineering through “My Homelab Got Hacked - A Postmortem” and other articles.",
       "summary": "For developers operating services, “My Homelab Got Hacked - A Postmortem” is a starting point to identify dependencies and possible points of failure. Follow it with “Social Media is a Cigarette, and Engagement is Code for Addiction” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1294,6 +1454,7 @@
       "name": "Morten Linderud",
       "url": "https://linderud.dev/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Resigning from Arch Linux” and other articles.",
       "summary": "In “Resigning from Arch Linux”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Personal infrastructure setup 2026” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1302,6 +1463,7 @@
       "name": "op-co.de blog",
       "url": "https://op-co.de/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Authoritative dnsmasq in a MikroTik container” and other articles.",
       "summary": "In “Authoritative dnsmasq in a MikroTik container”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Are Emojis Allowed in XMPP Addresses?” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1310,6 +1472,7 @@
       "name": "Jamie McClelland",
       "url": "https://current.workingdirectory.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “DNS, OG of high availability” and other articles.",
       "summary": "Read “DNS, OG of high availability” alongside “AI Hacking the Planet”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1318,6 +1481,7 @@
       "name": "Melson's Blog",
       "url": "https://www.0xmm.in/posts",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Learn Kubernetes Part 1: Development with kind Using Docker Registry” and other articles.",
       "summary": "In “Learn Kubernetes Part 1: Development with kind Using Docker Registry”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Peer-to-Peer Networking: Build a VPN Tunnel with Wintun on Windows - Part 2” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1326,6 +1490,7 @@
       "name": "Lukas Werner",
       "url": "https://lukaswerner.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Building a Self-Hosted Cloud #0” and other articles.",
       "summary": "For developers operating services, “Building a Self-Hosted Cloud #0” is a starting point to identify dependencies and possible points of failure. Follow it with “A Love Letter to Self-Hosting” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1334,6 +1499,7 @@
       "name": "Fatih Arslan",
       "url": "https://arslan.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Kubernetes runs on feedback loops” and other articles.",
       "summary": "Start with “Kubernetes runs on feedback loops” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “How I manage my agents”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1342,6 +1508,7 @@
       "name": "Adam Warski",
       "url": "https://warski.org/articles/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and developer tools through “Docker Sandboxes (sbx) vs Sandcat” and other articles.",
       "summary": "For developers operating services, “Docker Sandboxes (sbx) vs Sandcat” is a starting point to identify dependencies and possible points of failure. Follow it with “Secure & Dangerous Claude Code + VS Code setup” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1350,6 +1517,7 @@
       "name": "Paul Michaels",
       "url": "https://pmichaels.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “LM Studio vs Docker Desktop for Local LLMs” and other articles.",
       "summary": "Read “LM Studio vs Docker Desktop for Local LLMs” alongside “Creating a Simple MCP Server in .NET”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1358,6 +1526,7 @@
       "name": "Tianon Gravi",
       "url": "https://ram.tianon.xyz/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “Containers Are a Security Boundary (some assembly required)” and other articles.",
       "summary": "For developers operating services, “Containers Are a Security Boundary (some assembly required)” is a starting point to identify dependencies and possible points of failure. Follow it with “iSCSI in Debian” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1366,6 +1535,7 @@
       "name": "Xavier Geerinck",
       "url": "https://xaviergeerinck.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “Compiling TanStack Start with Bun” and other articles.",
       "summary": "In “Compiling TanStack Start with Bun”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Why Scaling Agentic AI Applications in Production is Hard” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1374,6 +1544,7 @@
       "name": "That grumpy BSD guy",
       "url": "https://bsdly.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “OpenSMTPD Is The Mail Server For The Future” and other articles.",
       "summary": "Read “OpenSMTPD Is The Mail Server For The Future” alongside “The implementation of the Carrier Pigeon Internet Protocol, RFC1149, 25 years later”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1382,6 +1553,7 @@
       "name": "Sander Knape",
       "url": "https://sanderknape.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and AI systems through “Engineering Is Moving Up the Stack” and other articles.",
       "summary": "For developers working on shared codebases, “Engineering Is Moving Up the Stack” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “The Organization of the Future: Smaller Teams, Harder Constraints” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1390,6 +1562,7 @@
       "name": "Ever Awake",
       "url": "https://sabareesh.com/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “Test-Time Training for LLMs: Models Should Keep Learning After Deployment” and other articles.",
       "summary": "Start with “Test-Time Training for LLMs: Models Should Keep Learning After Deployment” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “4× RTX PRO 6000 Blackwell on Water, and the One Card That Wouldn't Behave”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1398,6 +1571,7 @@
       "name": "Andy Dote",
       "url": "https://andydote.co.uk/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and data storage through “On Magic, Convetions, and Implicit vs Explicit” and other articles.",
       "summary": "In “On Magic, Convetions, and Implicit vs Explicit”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Database Column Prefixes” next. Which language features or library choices shape the result?",
       "price": "free"
@@ -1406,6 +1580,7 @@
       "name": "Evgeni Golov",
       "url": "https://www.die-welt.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and infrastructure through “Converting Dovecot password schemes on the fly without (too much) cursing” and other articles.",
       "summary": "Start with “Converting Dovecot password schemes on the fly without (too much) cursing” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the archive also includes “Validating cloud-init configs without being root”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -1414,6 +1589,7 @@
       "name": "Robin Osborne",
       "url": "https://www.robinosborne.co.uk",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “Your AI Robo-Buddy Is Legally Required to Grass You Up” and other articles.",
       "summary": "Start with “Your AI Robo-Buddy Is Legally Required to Grass You Up” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Guess I was wrong about Kubernetes. Blame geopolitics”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1422,6 +1598,7 @@
       "name": "A lazy blog",
       "url": "https://latedeployment.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “oci2bin: Docker Images as Single Executables” and other articles.",
       "summary": "Start with “oci2bin: Docker Images as Single Executables” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “How to Hide Data Inside RSA Public Keys”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1430,6 +1607,7 @@
       "name": "Annie Cherkaev",
       "url": "https://anniecherkaev.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “how does my container get a root fs?” and other articles.",
       "summary": "In “how does my container get a root fs?”, developers operating services can look for the assumptions behind the author’s conclusions. Read “what is a container image?” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1438,6 +1616,7 @@
       "name": "/dk/tohojo/blog",
       "url": "https://blog.tohojo.dk/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “The inner workings of TCP zero-copy” and other articles.",
       "summary": "For developers operating services, “The inner workings of TCP zero-copy” is a starting point to identify dependencies and possible points of failure. Follow it with “Using eBPF to add arbitrary delay to kernel functions” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1446,6 +1625,7 @@
       "name": "Ahmad Hamze Homepage",
       "url": "https://AhmadHamze.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and infrastructure through “Image manipulation with convolution using Julia” and other articles.",
       "summary": "Start with “Image manipulation with convolution using Julia” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “AWS ALB and Render.com Deployment”. Which language features or library choices shape the result?",
       "price": "free"
@@ -1454,6 +1634,7 @@
       "name": "Blogs dade",
       "url": "https://0xda.de/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “Managing My Servers” and other articles.",
       "summary": "In “Managing My Servers”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Experimenting with Nixos Anywhere” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1462,6 +1643,7 @@
       "name": "The Trouble with Tribbles...",
       "url": "https://ptribble.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and web development through “Enabling IPv6 on EC2” and other articles.",
       "summary": "For developers operating services, “Enabling IPv6 on EC2” is a starting point to identify dependencies and possible points of failure. Follow it with “Observations on Tribblix m39” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1470,6 +1652,7 @@
       "name": "Paul Calvano",
       "url": "https://paulcalvano.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and software engineering through “Serving Static Content with Cloud Storage? Don’t Forget the CDN!” and other articles.",
       "summary": "Start with “Serving Static Content with Cloud Storage? Don’t Forget the CDN!” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “Investigating a Curious Case of Font Format Fallbacks”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1478,6 +1661,7 @@
       "name": "Patryk's blog",
       "url": "https://prezu.ca/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Bitwarden Secrets Manager With Ansible” and other articles.",
       "summary": "In “Bitwarden Secrets Manager With Ansible”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Choosing Secrets Manager for Homelab” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1486,6 +1670,7 @@
       "name": "Mahdi Yusuf",
       "url": "https://www.mahdiyusuf.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and software engineering through “Writing is networking that scales” and other articles.",
       "summary": "Read “Writing is networking that scales” alongside “Why your coding agent keeps undoing your architecture”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1494,6 +1679,7 @@
       "name": "Bug Repellent",
       "url": "https://blog.safia.rocks/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and software engineering through “How does Aspire expose resource connection info to the Azure Functions runtime?” and other articles.",
       "summary": "For developers operating services, “How does Aspire expose resource connection info to the Azure Functions runtime?” is a starting point to identify dependencies and possible points of failure. Follow it with “Fixing Aspire's image problem: a look at container registry support in 13.1” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1502,6 +1688,7 @@
       "name": "Brian's Waste of Time",
       "url": "https://skife.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and web development through “D&D (prep) with Claude Code” and other articles.",
       "summary": "Start with “D&D (prep) with Claude Code” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Fun With HTTP Caching”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1510,6 +1697,7 @@
       "name": "Feeding the Cloud",
       "url": "https://feeding.cloud.geek.nz/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Upgrading from Ubuntu 22.04 jammy to 24.04 noble” and other articles.",
       "summary": "For systems programmers, “Upgrading from Ubuntu 22.04 jammy to 24.04 noble” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “LXC setup on Debian forky” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1518,6 +1706,7 @@
       "name": "Josep Rubió Piqué",
       "url": "https://joseprupi.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “My development setup using LXC Containers” and other articles.",
       "summary": "Read “My development setup using LXC Containers” alongside “How LLMs Simplify and Improve Model Validation in Banking”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1526,6 +1715,7 @@
       "name": "Oliver Eidel",
       "url": "https://eidel.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Self-hosting Cap (Loom Alternative): Hetzner + S3 + Caddy” and related posts.",
       "summary": "Engineers running networked services can start with “Self-hosting Cap (Loom Alternative): Hetzner + S3 + Caddy” and compare the approach with “Hetzner S3 Is Not Good”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1534,6 +1724,7 @@
       "name": "Cal Bryant",
       "url": "https://calbryant.uk/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “dsnet, a new CLI tool to manage a WireGuard VPN fast” and other articles on infrastructure and operations.",
       "summary": "For engineers running networked services, “Introducing Algalon, a network portal that measures health” offers a second perspective on the ideas in “dsnet, a new CLI tool to manage a WireGuard VPN fast”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1542,6 +1733,7 @@
       "name": "Akash Rajpurohit",
       "url": "https://akashrajpurohit.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Beszel — Lightweight self-hosted server monitoring for your homelab” and related posts.",
       "summary": "Engineers running networked services can use “Beszel — Lightweight self-hosted server monitoring for your homelab” and “Authelia — Self-hosted Single Sign-On (SSO) for your homelab services” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1550,6 +1742,7 @@
       "name": "Antonio Sarro",
       "url": "https://antoniosarro.dev",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Self-Hosted Container Management with Komodo: Your Own Deployment Platform in Docker” and related posts.",
       "summary": "For engineers running networked services, “Self-Hosted Git with Forgejo: Your Own GitHub Alternative in Docker” offers a second perspective on the ideas in “Self-Hosted Container Management with Komodo: Your Own Deployment Platform in Docker”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1558,6 +1751,7 @@
       "name": "Bit Nebula",
       "url": "https://blog.vghaisas.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Bit Nebula.",
       "summary": "For engineers running networked services, “TIL: Set up your UniFi Cloud Gateway with a laptop if stuck in a setup loop” offers a second perspective on the ideas in “It takes 5 cloud services to hear my doorbell”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1566,6 +1760,7 @@
       "name": "Brandon Lee",
       "url": "https://www.virtualizationhowto.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Kubernetes 1.38 Is Coming. Is Your Container Runtime Ready?” and related posts.",
       "summary": "Start with “Kubernetes 1.38 Is Coming. Is Your Container Runtime Ready?” and follow it with “Docker VMM Is Here. Did Docker Just Build Its Own Hypervisor?”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1574,6 +1769,7 @@
       "name": "Lydia Leong",
       "url": "https://cloudpundit.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Lydia Leong.",
       "summary": "Engineers running networked services can use “The road to cloud purgatory” and “Cloud adoption will fail because of the skills gap” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1582,6 +1778,7 @@
       "name": "Randy Westergren",
       "url": "https://randywestergren.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Randy Westergren for practical perspectives on infrastructure and operations.",
       "summary": "In this archive, engineers running networked services can explore “Simplified SSO with AWS Application Load Balancer and Azure AD OIDC” alongside “Building pyodbc for AWS Lambda’s Python 3.13 Runtime”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1590,6 +1787,7 @@
       "name": "Thranpages",
       "url": "https://www.thran.uk/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Thranpages.",
       "summary": "For engineers running networked services, “When Xbox Was Alive (Xbox 360 Memories)” offers a second perspective on the ideas in “phpBB 1.4.4 in Docker”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1598,6 +1796,7 @@
       "name": "Wolfgang Ofner",
       "url": "https://programmingwithwolfgang.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Wolfgang Ofner.",
       "summary": "Engineers running networked services can use “Bring Azure Kubernetes Service to Your Own Hardware (AKS on Ubuntu)” and “Video - Bring Azure Kubernetes Service to Your Own Hardware (AKS on Ubuntu)” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1606,6 +1805,7 @@
       "name": "James Hamilton",
       "url": "https://perspectives.mvdirona.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from James Hamilton.",
       "summary": "Start with “Flat Datacenter Networks at Scale” and follow it with “Seagate HAMR”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1614,6 +1814,7 @@
       "name": "Ricard Bejarano",
       "url": "https://www.bejarano.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Speeding up Terraform caching with OverlayFS” and related posts.",
       "summary": "Engineers running networked services can start with “Speeding up Terraform caching with OverlayFS” and compare the approach with “Safe Terraform auto-apply with conftest”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1622,6 +1823,7 @@
       "name": "Aditya Bhargava",
       "url": "https://www.ducktyped.org",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Old man yells at cloud: a mini-book on AWS networking” and related posts.",
       "summary": "Start with “Old man yells at cloud: a mini-book on AWS networking” and follow it with “AWS in Terraform”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1630,6 +1832,7 @@
       "name": "blog.bosscher.ch",
       "url": "https://blog.bosscher.ch/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse blog.bosscher.ch for practical perspectives on infrastructure and operations.",
       "summary": "For engineers running networked services, “What I run on my $10 USD OpenStick homelab” offers a second perspective on the ideas in “Homelab”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1638,6 +1841,7 @@
       "name": "julian oliver",
       "url": "https://julianoliver.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Vending Private Network” and related posts.",
       "summary": "For engineers running networked services, “Find a Google Glass and kick it from the network” offers a second perspective on the ideas in “Vending Private Network”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1646,6 +1850,7 @@
       "name": "Harrison Was Here",
       "url": "https://blog.harrison.page/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Harrison Was Here.",
       "summary": "Start with “No Cloud Required: Talking Directly to My SunPower Hardware” and follow it with “Flashpaper: Securely Sharing Sensitive Secrets”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1654,6 +1859,7 @@
       "name": "Robert Putt",
       "url": "https://robertputt.co.uk/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Robert Putt.",
       "summary": "Start with “Detecting Cloud Native Anti-Patterns with Semgrep” and follow it with “Lift & Shift is Dead (almost!)”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1662,6 +1868,7 @@
       "name": "A Dinosaur In Space",
       "url": "https://green.spacedino.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse A Dinosaur In Space for practical perspectives on infrastructure and operations.",
       "summary": "Engineers running networked services can use “You Don't Need Kubernetes” and “Change is afoot…” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1670,6 +1877,7 @@
       "name": "Allan",
       "url": "https://allanrbo.blogspot.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Create a local Kubernetes cluster and deploy your code end to end” and related posts.",
       "summary": "Engineers running networked services can use “Create a local Kubernetes cluster and deploy your code end to end” and “Reach servers behind NAT with WireGuard and a VPS, while preserving source IP” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1678,6 +1886,7 @@
       "name": "anto.online",
       "url": "https://anto.online/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from anto.online.",
       "summary": "Engineers running networked services can start with “Cloud hosting and services” and compare the approach with “docker run to Compose Converter”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1686,6 +1895,7 @@
       "name": "apalrd's adventures",
       "url": "https://www.apalrd.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Rebuilding Proxmox Backup Server from Backups” and related posts.",
       "summary": "In this archive, engineers running networked services can explore “Rebuilding Proxmox Backup Server from Backups” alongside “Why I Don't Link DHCP + DNS (3 ways to update DNS)”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1694,6 +1904,7 @@
       "name": "Atomic Computer Services",
       "url": "https://www.atomic.computer/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Atomic Computer Services for practical perspectives on infrastructure and operations.",
       "summary": "Start with “Self-Hosting BTCPay Server on GCP with Terraform and Ansible” and follow it with “DevOps Consulting: Kubernetes, CI/CD, Monitoring, and Cloud Infrastructure”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1702,6 +1913,7 @@
       "name": "Bozho's tech",
       "url": "https://techblog.bozho.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Bozho's tech for practical perspectives on infrastructure and operations.",
       "summary": "Start with “Letter To The European Commission About Age Verification And Social Networks” and follow it with “Why Facebook’s Lack of Customer Support Is a Problem”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1710,6 +1922,7 @@
       "name": "BrainsToBytes",
       "url": "https://www.brainstobytes.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Cloud Experiments: Building the Gateway Pattern with Mixed Compute Services” and related posts.",
       "summary": "Engineers running networked services can use “Cloud Experiments: Building the Gateway Pattern with Mixed Compute Services” and “Cloud Experiments: Scaling Lambda Functions Without Killing Your Database” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1718,6 +1931,7 @@
       "name": "ByteHaven",
       "url": "https://blog.ppb1701.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “One Box at a Time: Upgrading to NixOS 26.11 — Part 21 of Building a Resilient Home Server Series” and related posts.",
       "summary": "For engineers running networked services, “Owned and Operated” offers a second perspective on the ideas in “One Box at a Time: Upgrading to NixOS 26.11 — Part 21 of Building a Resilient Home Server Series”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1726,6 +1940,7 @@
       "name": "Cauê Napier",
       "url": "https://cauenapier.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Cauê Napier.",
       "summary": "In this archive, engineers running networked services can explore “Re: Private social networks” alongside “Publio. Building a Website Without ‘Building’ It”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1734,6 +1949,7 @@
       "name": "Charlie",
       "url": "https://charlie.fish/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Review: Cloudflare Load Balancer” and related posts.",
       "summary": "Start with “Review: Cloudflare Load Balancer” and follow it with “Introducing SignalHaven: A self-hosted live TV and DVR server”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1742,6 +1958,7 @@
       "name": "Davi Ottenheimer",
       "url": "https://flyingpenguin.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Cloudflare Lying Again: 100 Million Cert Fix Exposes Belgium Case” and related posts.",
       "summary": "Start with “Cloudflare Lying Again: 100 Million Cert Fix Exposes Belgium Case” and follow it with “Cloudflare Lying Again: No Court Forced Its 1.1.1.1 Offline”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1750,6 +1967,7 @@
       "name": "Elena Rossini",
       "url": "https://blog.elenarossini.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Elena Rossini.",
       "summary": "In this archive, engineers running networked services can explore “A newbie's guide to self-hosting with YunoHost. Part 4: backups” alongside “A newbie's guide to self-hosting with YunoHost. Part 5: Upgrades & Maintenance”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1758,6 +1976,7 @@
       "name": "Haven",
       "url": "https://havenweb.org",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Bluesky, Mastodon, SSB, and the Social Networks of New Protocols” and other articles on infrastructure and operations.",
       "summary": "Engineers running networked services can start with “Bluesky, Mastodon, SSB, and the Social Networks of New Protocols” and compare the approach with “My Initial Thoughts on Bluesky's AT Protocol”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1766,6 +1985,7 @@
       "name": "Jannis Fedoruk-Betschki",
       "url": "https://www.jannis.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Jannis Fedoruk-Betschki for practical perspectives on infrastructure and operations.",
       "summary": "For engineers running networked services, “AI deploys software. It doesn't operate it.” offers a second perspective on the ideas in “Our servers were fine. They just couldn't reach each other.”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1774,6 +1994,7 @@
       "name": "Jason Fantl",
       "url": "https://jasonfantl.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Medium Access Control Protocols” and related posts.",
       "summary": "In this archive, engineers running networked services can explore “Medium Access Control Protocols” alongside “Broadcasts in Reliable Ad-hoc Networks”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1782,6 +2003,7 @@
       "name": "jc's personal website",
       "url": "https://jchri.st/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Deploying Gitea with Ansible” and related posts.",
       "summary": "For engineers running networked services, “Automatically secure NGINX with Let's Encrypt and Ansible” offers a second perspective on the ideas in “Deploying Gitea with Ansible”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1790,6 +2012,7 @@
       "name": "John Huntington",
       "url": "https://www.controlgeek.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from John Huntington.",
       "summary": "Engineers running networked services can start with “Line Voltage Into an Ethernet Switch—What Happens?” and compare the approach with “What Happens If You Send Ethernet More Than 100 Meters?”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1798,6 +2021,7 @@
       "name": "John Maguire",
       "url": "https://www.johnmaguire.me/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “IPv6 is not insecure because it lacks a NAT” and other articles on infrastructure and operations.",
       "summary": "Start with “IPv6 is not insecure because it lacks a NAT” and follow it with “Why Android apps can't talk to your camera when you're connected to a VPN”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1806,6 +2030,7 @@
       "name": "Kief Morris",
       "url": "https://infrastructure-as-code.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Why I have my agents write infrastructure code” and related posts.",
       "summary": "In this archive, engineers running networked services can explore “Why I have my agents write infrastructure code” alongside “The return of NoOps: Let’s use AI to finish the job DevOps started.”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1814,6 +2039,7 @@
       "name": "Mackenzie Criswell",
       "url": "https://makc.co/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Automatic File Backups with Rsync and Cron” and related posts.",
       "summary": "Engineers running networked services can start with “Automatic File Backups with Rsync and Cron” and compare the approach with “Data Integrity Rules & When to Break Them”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1822,6 +2048,7 @@
       "name": "Michele Coscia",
       "url": "https://www.michelecoscia.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Multilayer Network Backboning” and related posts.",
       "summary": "In this archive, engineers running networked services can explore “Multilayer Network Backboning” alongside “Finding a Connection between Kinship and Material Culture using Network Science”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1830,6 +2057,7 @@
       "name": "NetworkProfile.org",
       "url": "https://blog.networkprofile.org/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from NetworkProfile.org.",
       "summary": "In this archive, engineers running networked services can explore “VM's and Containers I am Running - 2023” alongside “My Overkill Home Network - Complete Details 2023”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1838,6 +2066,7 @@
       "name": "Oscar's Dev",
       "url": "https://blog.oscars.dev/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “How to deploy a NextJS app on AWS Fargate with Terraform” and related posts.",
       "summary": "Start with “How to deploy a NextJS app on AWS Fargate with Terraform” and follow it with “How to deploy an AWS Lambda Stack under a custom domain name”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1846,6 +2075,7 @@
       "name": "Peyton Walters",
       "url": "https://pawa.lt/posts/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Automating k3s Deployment on Proxmox” and related posts.",
       "summary": "In this archive, engineers running networked services can explore “Automating k3s Deployment on Proxmox” alongside “Maglev - A Next-Generation Load Balancer”. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1854,6 +2084,7 @@
       "name": "Prose",
       "url": "https://prose.nsood.in",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study infrastructure and operations with examples from Prose.",
       "summary": "For engineers running networked services, “Authenticating Navidrome over Tailscale” offers a second perspective on the ideas in “Using GitHub Actions and Tailscale to build and deploy applications securely”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1862,6 +2093,7 @@
       "name": "Serge Gatezh",
       "url": "https://gatezh.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Docker Desktop Disk Full on macOS: The 1 TB Default and the Dev Containers Cache” and other articles on infrastructure and operations.",
       "summary": "For engineers running networked services, “Publishing Multi-Platform Docker Images to GitHub Container Registry” offers a second perspective on the ideas in “Docker Desktop Disk Full on macOS: The 1 TB Default and the Dev Containers Cache”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1870,6 +2102,7 @@
       "name": "The Phoenix Trap",
       "url": "https://phoenixtrap.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Migrating from Docker Desktop to Colima: When Hardened Images Break” and related posts.",
       "summary": "Start with “Migrating from Docker Desktop to Colima: When Hardened Images Break” and follow it with “10 Lines to Better Docker Compose Secrets”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1878,6 +2111,7 @@
       "name": "Tim Retout",
       "url": "https://retout.co.uk/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and operations through “Renewal relationships between AWS certifications” and related posts.",
       "summary": "Engineers running networked services can use “Renewal relationships between AWS certifications” and “GCP - Planning for the Worst” to compare the author’s decisions in two different settings. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1886,6 +2120,7 @@
       "name": "vladsiv",
       "url": "https://www.vladsiv.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “DynamoDB Stream, Lambda, and S3 - Local Setup” and other articles on infrastructure and operations.",
       "summary": "Start with “DynamoDB Stream, Lambda, and S3 - Local Setup” and follow it with “S3 Batch Operations - Lambda”. For engineers running networked services, the two posts raise a practical question. What dependencies would you monitor to spot a failure early?",
       "price": "free"
@@ -1894,6 +2129,7 @@
       "name": "William J. Bowman",
       "url": "https://williamjbowman.com/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Enabling CORS for nginx WebDAV and CalDAV reverse-proxy” and other articles on infrastructure and operations.",
       "summary": "For engineers running networked services, “So you want to sign up for Azure Artifact Signing (Formerly Trusted Signing)?” offers a second perspective on the ideas in “Enabling CORS for nginx WebDAV and CalDAV reverse-proxy”. Read the two together with this question in mind. What dependencies would you monitor to spot a failure early?",
       "price": "free"

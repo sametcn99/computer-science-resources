@@ -1,4 +1,7 @@
 import { expect } from 'bun:test'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { ResourceArticles } from '../web/app/resource-articles'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { Database } from 'bun:sqlite'
@@ -212,6 +215,22 @@ try {
   )
   expect(selected.own.map((p) => p.title)).toEqual(['Fast indexes'])
   expect(selected.similar.map((p) => p.title)).toEqual(['Indexes in SQLite', 'Indexes in Rust'])
+  const notice = 'Some posts may cover the publisher’s own products.'
+  const render = (productRelatedFeed?: boolean, own = selected.own) =>
+    renderToStaticMarkup(
+      createElement(ResourceArticles, {
+        name: 'Publisher',
+        own,
+        similar: selected.similar,
+        productRelatedFeed
+      })
+    )
+  const [publisherSection, similarSection] = render(true).split('aria-labelledby="similar-posts"')
+  expect(publisherSection).toContain(notice)
+  expect(similarSection).not.toContain(notice)
+  expect(render(true, [])).not.toContain(notice)
+  expect(render(false)).not.toContain(notice)
+  expect(render()).not.toContain(notice)
   expect(resourcePosts(url + 'other', [], db, now)).toEqual({ own: [], similar: [] })
   expect(resourcePosts(url + 'other', [item.source], db, now).similar[0].title).toBe('Fast indexes')
   expect(resourcePosts(url, [], db, item.expiresAt).own).toEqual([])

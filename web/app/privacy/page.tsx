@@ -39,7 +39,10 @@ export default function Privacy() {
           'Public bylines',
           <p key="publishers">
             We process publisher names, author display names, links and feed excerpts for discovery
-            and attribution. The RSS window is 30 days. Catalog entries can remain longer. Use{' '}
+            and attribution. For resources suggested on GitHub, the catalog records the issue
+            number, public username and available display name. The detail page loads the
+            contributor’s avatar from GitHub without sending the referring page URL. The RSS window
+            is 30 days. Catalog entries can remain longer. Use{' '}
             <a href="/copyright">copyright and removal</a> for corrections or exclusions.
           </p>
         ],

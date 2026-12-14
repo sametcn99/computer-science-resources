@@ -38,7 +38,7 @@ for (const [date, commit] of daily) {
       await Bun.write(dir + '/exercises', JSON.stringify(tasks))
     }
     const script = `
-      import {all,pages,summaries,searchTitles} from './shared/catalog'
+      import {all,pages,summaries,searchTitles,detailMetadata} from './shared/catalog'
       import {revisions} from './shared/page-revisions'
       const file=Bun.file(process.env.CSBUDDY_RESOURCE_ROOT+'/../../exercises')
       if(await file.exists()){
@@ -46,7 +46,7 @@ for (const [date, commit] of daily) {
         for(const row of all) row.exercise=tasks[row.url]
       }
       // Historical JSON cannot prove when a current guide or reading list was added.
-      const hashes = revisions(all,pages,summaries,searchTitles)
+      const hashes = revisions(all,pages,summaries,searchTitles,detailMetadata)
       for(const [path,entry] of pages)
         if(entry.page===1 && entry.collection.guide) hashes.delete(path)
       console.log(JSON.stringify([...hashes]))

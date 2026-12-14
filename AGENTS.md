@@ -30,6 +30,8 @@ Keep every directory README (`**/README.md`) current under the same rule. When c
 
 ## Catalog submissions
 
+For incoming GitHub issues, use [issue triage](.agents/skills/triage-csbuddy-issues/SKILL.md) to match the form, check evidence and list actions.
+
 Use the [editorial workflow](docs/editorial-workflow.md) for resource submissions, corrections, moves, removals, restores and RSS changes. Review shared URLs and downstream references before editing. Keep reports, local test results and deployed observations distinct.
 
 Follow the [English content](CONTRIBUTING.md#english-content-is-required) and [video rules](CONTRIBUTING.md#video-courses-playlists-and-channels) for individual edits and batch imports. Verify the complete material is in English. File video courses, educational playlists and exclusively educational English channels under the subject’s `video-*` topic. Exclude single videos. For news, entertainment or mixed channels, only an entirely educational English playlist with multiple lessons qualifies.

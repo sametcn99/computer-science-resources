@@ -9,6 +9,7 @@
       "name": "John D. Cook's Blog",
       "url": "https://www.johndcook.com/blog/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Browse written articles about applied mathematics, programming and computational methods.",
       "summary": "Short essays explain a mathematical result or how it relates to algorithms, numerical computing or software. Examples give readers a practical path from a formula to its implementation or interpretation.",
       "price": "free"
@@ -17,6 +18,7 @@
       "name": "Orlp.net Blog Archive",
       "url": "https://orlp.net/blog/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on algorithms, data structures and implementation performance.",
       "summary": "The written archive covers subjects such as arithmetic, hashing and low-level software. Posts use code and practical reasoning to connect algorithmic choices with measurable behavior.",
       "price": "free"
@@ -25,6 +27,7 @@
       "name": "Daniel Lemire's Blog",
       "url": "https://lemire.me/blog/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Browse written analysis of software performance, data processing and algorithms.",
       "summary": "Posts use measurements and small programs to examine assumptions about how code runs. Readers can compare techniques involving parsing, memory access and processor features across practical examples.",
       "price": "free"
@@ -33,6 +36,7 @@
       "name": "Dragan Djuric's Articles",
       "url": "https://dragan.rocks/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Clojure, numerical computing and machine learning.",
       "summary": "Dragan Djuric's Articles is an archive of technical writing on Clojure, numerical computing and machine learning. Use the collection to investigate engineering notes on applying functional code to matrices, numerical libraries and data processing.",
       "price": "free"
@@ -41,6 +45,7 @@
       "name": "Evan Miller's Articles",
       "url": "https://www.evanmiller.org/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Applied statistics and software engineering.",
       "summary": "Evan Miller's Articles is an archive of technical writing on applied statistics and software engineering. Use the collection to investigate tutorials and experiments involving A/B testing, measurement and data tools.",
       "price": "free"
@@ -49,6 +54,7 @@
       "name": "The Buckblog",
       "url": "https://weblog.jamisbuck.org/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Algorithms, mazes and procedural generation.",
       "summary": "Browse The Buckblog for articles about algorithms, mazes and procedural generation. Its posts cover written walkthroughs of graph traversal, grid layouts and implementing maze generators.",
       "price": "free"
@@ -57,6 +63,7 @@
       "name": "Math ∩ Programming",
       "url": "https://www.jeremykun.com/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Mathematics, algorithms and programming.",
       "summary": "Math ∩ Programming is an archive of technical writing on mathematics, algorithms and programming. Use the collection to investigate primers and examples that connect proofs and mathematical concepts to executable programs.",
       "price": "free"
@@ -65,6 +72,7 @@
       "name": "Alperen Keleş – Technical Writing",
       "url": "https://alperenkeles.com/posts/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Alperen Keleş – Technical Writing for written articles on programming and the tools used to build software and algorithms and computational methods.",
       "summary": "Alperen Keleş – Technical Writing collects written work on programming and the tools used to build software and algorithms and computational methods. Recurring subjects include testing, programming. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -73,6 +81,7 @@
       "name": "Philip Zucker – Technical Writing",
       "url": "https://www.philipzucker.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Philip Zucker – Technical Writing for written articles on programming and the tools used to build software and algorithms and computational methods.",
       "summary": "Philip Zucker – Technical Writing collects written work on programming and the tools used to build software and algorithms and computational methods. Recurring subjects include python, programming, rust. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -81,6 +90,7 @@
       "name": "Marcelo Rinesi – Technical Writing",
       "url": "https://blog.rinesi.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on algorithms and computational methods.",
       "summary": "Marcelo Rinesi – Technical Writing publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -89,6 +99,7 @@
       "name": "Robin Wilson – Technical Writing",
       "url": "https://blog.rtwilson.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on networking and communication infrastructure.",
       "summary": "Robin Wilson – Technical Writing publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -97,6 +108,7 @@
       "name": "Steve Bellovin – Technical Writing",
       "url": "https://www.cs.columbia.edu/~smb/blog/control/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on algorithms and computational methods.",
       "summary": "Steve Bellovin – Technical Writing publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -105,6 +117,7 @@
       "name": "Robert Alexander's blog",
       "url": "https://alexsci.com/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on data engineering and analytics.",
       "summary": "Robert Alexander's blog publishes written articles on data engineering and analytics. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -113,6 +126,7 @@
       "name": "Mallory Knodel's blog",
       "url": "https://internet.exchangepoint.tech/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on algorithms and computational methods.",
       "summary": "Mallory Knodel's blog publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -121,6 +135,7 @@
       "name": "Nicola Rennie blog",
       "url": "https://nrennie.rbind.io/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
       "summary": "Nicola Rennie blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -129,6 +144,7 @@
       "name": "Bob Rudis' daily drops – Technical Writing",
       "url": "https://dailydrop.hrbrmstr.dev/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on graphics and visual computing.",
       "summary": "Bob Rudis' daily drops – Technical Writing publishes written articles on graphics and visual computing. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -137,6 +153,7 @@
       "name": "Peter Norvig – Programming Essays and Tutorials",
       "url": "https://www.norvig.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Study search algorithms, Python and artificial intelligence.",
       "summary": "Work through Norvig’s spelling corrector or Sudoku solver. Identify the representation that makes each problem small enough to solve with a short program.",
       "price": "free"
@@ -145,6 +162,7 @@
       "name": "Mark Dominus – The Universe of Discourse",
       "url": "https://blog.plover.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on programming puzzles, Perl and mathematics.",
       "summary": "Browse the programming and mathematics entries for small counterexamples. Reconstruct the mistaken assumption before reading how the author resolved it.",
       "price": "free"
@@ -153,6 +171,7 @@
       "name": "Ben Frederickson – Data Science Articles",
       "url": "https://www.benfrederickson.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Study recommender systems, visualization and Python performance.",
       "summary": "Follow the experiments and visual explanations of algorithms. Compare the quality of a recommendation with the cost of computing it on a larger dataset.",
       "price": "free"
@@ -161,6 +180,7 @@
       "name": "Jake VanderPlas – Pythonic Perambulations",
       "url": "https://jakevdp.github.io/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Explore articles about scientific Python, statistics and visualization.",
       "summary": "Reproduce numerical experiments from the posts. Change a distribution or sampling assumption to see how it affects a plot or an estimate.",
       "price": "free"
@@ -169,6 +189,7 @@
       "name": "Mike Bostock – Visualization Essays",
       "url": "https://bost.ocks.org/mike/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on D3, interactive charts and visual explanations of algorithms.",
       "summary": "Explore animated examples of sorting, sampling and other algorithms. Relate each visual change to the operation performed on the underlying data.",
       "price": "free"
@@ -177,6 +198,7 @@
       "name": "Gregor Aisch – vis4.net",
       "url": "https://www.vis4.net/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Explore articles about data visualization, maps and color scales.",
       "summary": "Read about choices behind maps and charts. Compare how different scales and palettes communicate differences between values in a dataset.",
       "price": "free"
@@ -185,6 +207,7 @@
       "name": "Gregory Gundersen – Mathematical Notes",
       "url": "https://gregorygundersen.com/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Explore articles about statistics, numerical computing and machine learning.",
       "summary": "Reproduce the intermediate algebra in a derivation and check it with a small numerical example. The archive connects probability identities to algorithms.",
       "price": "free"
@@ -193,6 +216,7 @@
       "name": "Scott Aaronson – Shtetl-Optimized",
       "url": "https://scottaaronson.blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on quantum algorithms and complexity theory.",
       "summary": "Follow discussions of new claims in quantum computing. Identify the input, computational model and classical comparison needed to interpret a claimed speedup.",
       "price": "free"
@@ -201,6 +225,7 @@
       "name": "Terence Tao – What’s New",
       "url": "https://terrytao.wordpress.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Study mathematical proofs, combinatorics and analysis.",
       "summary": "The expository posts and lecture notes develop mathematical tools used in theoretical computing. Work through a proof and identify what changes under a weaker assumption.",
       "price": "free"
@@ -209,6 +234,7 @@
       "name": "Gil Kalai – Combinatorics and More",
       "url": "https://gilkalai.wordpress.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read technical notes on discrete mathematics and theoretical computer science.",
       "summary": "Explore questions about polytopes, Boolean functions and computation. Use the linked papers to follow an informal conjecture to its precise mathematical statement.",
       "price": "free"
@@ -217,6 +243,7 @@
       "name": "Timothy Gowers – Mathematics Weblog",
       "url": "https://gowers.wordpress.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on combinatorics, problem solving and collaborative proofs.",
       "summary": "Follow a mathematical idea through successive posts and reader discussions. Compare tentative approaches with the argument that eventually resolves a problem.",
       "price": "free"
@@ -225,6 +252,7 @@
       "name": "Guilherme Kunigami – NP-Incompleteness",
       "url": "https://www.kuniga.me/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on algorithms, compiler optimization and implementation notes.",
       "summary": "Follow a worked algorithm or an experiment with profile-guided optimization. Compare the measured effect with the behavior predicted by the source code.",
       "price": "free"
@@ -233,6 +261,7 @@
       "name": "Anton Zhiyanov",
       "url": "https://antonz.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Study probabilistic data structures through Anton Zhiyanov’s Go examples.",
       "summary": "Follow the two articles on probabilistic data structures in Go. For each structure, identify the question it answers, the information it keeps and the kind of approximation a caller has to accept.",
       "price": "free"
@@ -241,6 +270,7 @@
       "name": "2^x bits",
       "url": "https://imapenguin.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering in “Advent of Code 2026 on a Commodore 64” and related posts.",
       "summary": "For developers working on shared codebases, the archive pairs “Advent of Code 2026 on a Commodore 64” with “My favorite Advent of Code 2026 puzzle so far”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -249,6 +279,7 @@
       "name": "Probably Overthinking It",
       "url": "https://www.allendowney.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Allen Downey’s statistics essays start from concrete questions about incomplete observations.",
       "summary": "Allen Downey’s statistics essays start from concrete questions about incomplete observations. The abundance example is useful for readers trying to infer a population size from a sample.",
       "price": "free",
@@ -258,6 +289,7 @@
       "name": "Michael R. Bock",
       "url": "https://michaelrbock.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Michael R. Bock on algorithm and Engineering.",
       "summary": "Start with “The 4 step algorithm to making your first hires” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “How to hire your first VP of Engineering”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -266,6 +298,7 @@
       "name": "Ken Shirriff's blog",
       "url": "https://www.righto.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “Inside the Intel 8087 chip: logarithm algorithms” and related posts.",
       "summary": "Read “Inside the Intel 8087 chip: logarithm algorithms” alongside “Reverse engineering a vintage diode-transistor logic chip”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -274,6 +307,7 @@
       "name": "Bits of DNA",
       "url": "https://liorpachter.wordpress.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Bits of DNA on Bugs and AI.",
       "summary": "Read “Bugs and not bugs in DESeq2 and edgeR” alongside “Align AI and Mathematics—to Something Else”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -282,6 +316,7 @@
       "name": "Yet Another Math Programming Consultant",
       "url": "https://yetanothermathprogrammingconsultant.blogspot.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Should solvers ever return nonoptimal or infeasible solutions?” and related posts.",
       "summary": "Read “Should solvers ever return nonoptimal or infeasible solutions?” alongside “A note on variable splitting: complementarity”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -290,6 +325,7 @@
       "name": "Personal Site of Andrei N. Ciobanu",
       "url": "https://www.andreinc.net/tags/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “The post-code generation” and related posts.",
       "summary": "For developers working on shared codebases, the archive pairs “The post-code generation” with “My list of challenging software projects some programmers should try”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -298,6 +334,7 @@
       "name": "Tanya Khovanova's Math Blog",
       "url": "https://blog.tanyakhovanova.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Tanya Khovanova uses mathematical puzzles to explore how assumptions affect an answer.",
       "summary": "Tanya Khovanova uses mathematical puzzles to explore how assumptions affect an answer. Compare her Sleeping Beauty articles with the discussion of ChatGPT’s reasoning about the same probability problem.",
       "price": "free",
@@ -307,6 +344,7 @@
       "name": "yurichev.com",
       "url": "https://yurichev.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering in “[Crypto] Time-based one-time password (TOTP) for 2FA, part II: YubiKey” and related posts.",
       "summary": "Read “[Crypto] Time-based one-time password (TOTP) for 2FA, part II: YubiKey” alongside “[Crypto] Time-based one-time password (TOTP) for 2FA, part I”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -315,6 +353,7 @@
       "name": "Jonathan's Blog",
       "url": "https://jonathan-frere.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “Anatomy of a Test” and related posts.",
       "summary": "Read “Anatomy of a Test” alongside “Pushing and Pulling: Three Reactivity Algorithms”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -323,6 +362,7 @@
       "name": "Bytepawn",
       "url": "https://bytepawn.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Bytepawn on server and async.",
       "summary": "Start with “The same server in five languages, and where they secretly disagree” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Writing a simple Go async message queue server”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -331,6 +371,7 @@
       "name": "Brett Fitzgerald",
       "url": "https://brettgfitzgerald.com/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Brett Fitzgerald on Azure, Gemini and CLI.",
       "summary": "For developers operating services, the archive pairs “Building a Medallion Data Pipeline in Azure with Data Factory, Databricks, and Power BI” with “Project Management with Gemini CLI”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -339,6 +380,7 @@
       "name": "Computing Math and Beauty",
       "url": "https://blog.yellowflash.in",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Computing Math and Beauty on programmers and Programming.",
       "summary": "For developers working on shared codebases, the archive pairs “Information theory for programmers” with “Programming Bitcoin: Handwaved Field”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -347,6 +389,7 @@
       "name": "Fred's Blog",
       "url": "https://buchanan.one",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “AI Follows the 80/20 Rule” and related posts.",
       "summary": "Read “AI Follows the 80/20 Rule” alongside “Unit Testing Numerical Routines”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -355,6 +398,7 @@
       "name": "Computing Ed Research",
       "url": "https://computinged.wordpress.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Computing Ed Research on AI, Data Science and Debugging.",
       "summary": "Start with “Personally Meaningful Data to Motivate Learning in Data Science and AI” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “Dr. Tamara Nelson-Fromm defends her dissertation: What Debugging Looks like in Alternative Endpoints”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -363,6 +407,7 @@
       "name": "Breder.org",
       "url": "https://breder.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Breder.org on Bash and Data Structures.",
       "summary": "For developers refining their workflow, the archive pairs “A strategy for Bash aliases and personal scripts” with “From a Data Structures and Algorithms class to professional software engineering”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -371,6 +416,7 @@
       "name": "John Wang",
       "url": "https://johnjwang.com/post",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and software engineering through “How X's ranking algorithm works” and other articles.",
       "summary": "Read “How X's ranking algorithm works” alongside “The engineering behind the US Strategic Petroleum Reserve”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
       "price": "free"
@@ -379,6 +425,7 @@
       "name": "Yehonathan Sharvit",
       "url": "https://blog.klipse.tech/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming through “A 13th-Century Enumeration Algorithm, Ignored for 700 Years” and other articles.",
       "summary": "Start with “A 13th-Century Enumeration Algorithm, Ignored for 700 Years” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “An elegant formulation inspired by the one and only paper Bill Gates ever wrote”. Which language features or library choices shape the result?",
       "price": "free"
@@ -387,6 +434,7 @@
       "name": "Constructive Criticism",
       "url": "https://parametricity.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and programming through “Lost in Translation (Getting Over AI)” and other articles.",
       "summary": "In “Lost in Translation (Getting Over AI)”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “How is qualitative change possible?” next. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -395,6 +443,7 @@
       "name": "Bits'n'Bites",
       "url": "https://www.bitsnbites.eu/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and software engineering through “A spatial domain variable block size luma dependent chroma compression algorithm” and other articles.",
       "summary": "For programmers familiar with basic syntax, “A spatial domain variable block size luma dependent chroma compression algorithm” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Debunking CISC vs RISC code density” and compare the two accounts. Which language features or library choices shape the result?",
       "price": "free"
@@ -403,6 +452,7 @@
       "name": "fromthebottomoftheheap.net",
       "url": "https://fromthebottomoftheheap.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and data storage through “Updating posterior sampling code for gratia 0.12.1” and other articles.",
       "summary": "In “Updating posterior sampling code for gratia 0.12.1”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Customising gratia plots with ggplot2 themes” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -411,6 +461,7 @@
       "name": "Lior Sinai",
       "url": "https://liorsinai.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and software engineering through “Notes on the Martinez-Rueda Polygon Clipping algorithm: Segments to Paths” and other articles.",
       "summary": "In “Notes on the Martinez-Rueda Polygon Clipping algorithm: Segments to Paths”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “Names in the USA (1880-2025)” next. Which language features or library choices shape the result?",
       "price": "free"
@@ -419,6 +470,7 @@
       "name": "Kshitij Lauria",
       "url": "https://klauria.tech/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and web development through “What happens if there's a fast factoring algorithm? And related scenarios” and other articles.",
       "summary": "In “What happens if there's a fast factoring algorithm? And related scenarios”, programmers familiar with basic syntax can look for the assumptions behind the author’s conclusions. Read “I'm quite pleased by the tech architecture of my art website” next. Which language features or library choices shape the result?",
       "price": "free"
@@ -427,6 +479,7 @@
       "name": "Gaël Varoquaux",
       "url": "https://gael-varoquaux.info/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and AI systems through “What knowledge do AIs mediate: consolidated, statistical, or social?” and other articles.",
       "summary": "For developers working on shared codebases, “What knowledge do AIs mediate: consolidated, statistical, or social?” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “How much plagiarism is there in the mathematical genius of big AI?” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -435,6 +488,7 @@
       "name": "Infinite Wishes",
       "url": "https://emmas.site",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems through “Good posts on AI” and other articles.",
       "summary": "In “Good posts on AI”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Speaker to Regression Models” next. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -443,6 +497,7 @@
       "name": "Locklin on science",
       "url": "https://scottlocklin.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “LLMs are not AGI (though some have internal monologue)” and other articles.",
       "summary": "For developers evaluating AI tools, “LLMs are not AGI (though some have internal monologue)” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Statistical picture of Quantum Mechanics” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -451,6 +506,7 @@
       "name": "Math ∪ Code by Sahand Saba",
       "url": "https://sahandsaba.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and AI systems through “The Deadlock-Detection Storm That Brings PostgreSQL to a Halt” and other articles.",
       "summary": "For developers working with persistent data, “The Deadlock-Detection Storm That Brings PostgreSQL to a Halt” is a starting point to compare the cost of reading data with the cost of maintaining it. Follow it with “From AI Agents to AI Controllers” and compare the two accounts. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -459,6 +515,7 @@
       "name": "Count Bayesie",
       "url": "https://www.countbayesie.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems through “Making LLMs Better at Creative Writing using Entropy” and other articles.",
       "summary": "For developers evaluating AI tools, “Making LLMs Better at Creative Writing using Entropy” is a starting point to separate the model’s behavior from the role of its input and tools. Follow it with “Building an AI Director for Continuous Video Generation” and compare the two accounts. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -467,6 +524,7 @@
       "name": "Peter’s Notes",
       "url": "https://peterroelants.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “From A/B to RL (1/3): Bayesian A/B Testing” and other articles.",
       "summary": "Read “From A/B to RL (1/3): Bayesian A/B Testing” alongside “From A/B to RL (2/3): Bandits and Thompson Sampling”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -475,6 +533,7 @@
       "name": "David Richeson",
       "url": "https://divisbyzero.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore hardware and graphics and programming through “3D-Printed Slices and Traces of Functions of Two Variables” and other articles.",
       "summary": "For developers exploring hardware or graphics, “3D-Printed Slices and Traces of Functions of Two Variables” is a starting point to relate an implementation decision to the limits of a device. Follow it with “Type Math on a Mac—Remapping My Keyboard” and compare the two accounts. Which constraints come from the device and which come from the software?",
       "price": "free"
@@ -483,6 +542,7 @@
       "name": "Something Something Programming",
       "url": "https://nickdrozd.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and data storage through “AI Reproduction of Lin’s Busy Beaver Proof” and other articles.",
       "summary": "In “AI Reproduction of Lin’s Busy Beaver Proof”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “Blanking Beavers: Results and Open Problems” next. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -491,6 +551,7 @@
       "name": "Ben Joffe",
       "url": "https://www.benjoffe.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study algorithms and data analysis with examples from Ben Joffe.",
       "summary": "Programmers studying data can use “An 8x Faster Hebrew Date Algorithm” and “A Very Fast 64–Bit Date Algorithm: 30-40% faster” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -499,6 +560,7 @@
       "name": "Deeply Trivial",
       "url": "https://www.deeplytrivial.com/search/label/R%20code",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Flying Saucers and Bright Lights: A Data Visualization” and other articles on algorithms and data analysis.",
       "summary": "For programmers studying data, “Statistics Sunday: My 2019 Reading” offers a second perspective on the ideas in “Flying Saucers and Bright Lights: A Data Visualization”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -507,6 +569,7 @@
       "name": "Ethan N. Epperly",
       "url": "https://www.ethanepperly.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Ethan N. Epperly for practical perspectives on algorithms and data analysis.",
       "summary": "For programmers studying data, “A Neat Not-Randomized Algorithm: Polar Express” offers a second perspective on the ideas in “Note to Self: Trace Estimation with Tensor Products”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -515,6 +578,7 @@
       "name": "Minireference",
       "url": "https://minireference.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “Sales pitch about why you should learn statistics” and related posts.",
       "summary": "Programmers studying data can use “Sales pitch about why you should learn statistics” and “No Bullshit Guide to Statistics prerelease” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -523,6 +587,7 @@
       "name": "R Psychologist",
       "url": "https://rpsychologist.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “Why linear mixed-effects models are probably not the solution to your missing data problems” and related posts.",
       "summary": "Programmers studying data can use “Why linear mixed-effects models are probably not the solution to your missing data problems” and “New paper: The consequences of ignoring therapist effects in longitudinal data analysis” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -531,6 +596,7 @@
       "name": "Pravesh Koirala",
       "url": "https://praveshkoirala.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “Manifesto: Code as an alternative to Mathematics” and related posts.",
       "summary": "Programmers studying data can start with “Manifesto: Code as an alternative to Mathematics” and compare the approach with “Personal cryptography: the return of security via obscurity”. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -539,6 +605,7 @@
       "name": "Jon Keegan",
       "url": "https://www.beautifulpublicdata.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Visualizing Ship Movements with AIS Data” and other articles on algorithms and data analysis.",
       "summary": "In this archive, programmers studying data can explore “Visualizing Ship Movements with AIS Data” alongside “50,000 boat names”. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -547,6 +614,7 @@
       "name": "Alex Molas",
       "url": "https://www.alexmolas.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Alex Molas for practical perspectives on algorithms and data analysis.",
       "summary": "Programmers studying data can use “Bayesian A/B testing is not immune to peeking” and “Three symmetric math riddles” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -555,6 +623,7 @@
       "name": "Bjarke Hautop Kristensen",
       "url": "https://bjarkehautop.github.io/Website/blog.html#category=R",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “Data wrangling in R, Python, and Julia” and related posts.",
       "summary": "For programmers studying data, “A new take on documentation sites for R packages” offers a second perspective on the ideas in “Data wrangling in R, Python, and Julia”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -563,6 +632,7 @@
       "name": "Daniel Litt",
       "url": "https://www.daniellitt.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study algorithms and data analysis with examples from Daniel Litt.",
       "summary": "Programmers studying data can use “A beginning for mathematics” and “The End of Mathematics” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -571,6 +641,7 @@
       "name": "Danielle Navarro",
       "url": "https://blog.djnavarro.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Markdown styling in R plots and tables” and other articles on algorithms and data analysis.",
       "summary": "For programmers studying data, “Bayesian Emax regression using brms” offers a second perspective on the ideas in “Markdown styling in R plots and tables”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -579,6 +650,7 @@
       "name": "Eran Raviv",
       "url": "https://eranraviv.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “Statistical Shrinkage (3)” and related posts.",
       "summary": "In this archive, programmers studying data can explore “Statistical Shrinkage (3)” alongside “Rython tips and tricks – Snippets”. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -587,6 +659,7 @@
       "name": "GAMbler",
       "url": "https://ecogambler.netlify.app/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Simulating data for model exploration in R” and other articles on algorithms and data analysis.",
       "summary": "Start with “Simulating data for model exploration in R” and follow it with “Compositional modeling of plant communities with Dirichlet regression”. For programmers studying data, the two posts raise a practical question. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -595,6 +668,7 @@
       "name": "Graham Shawcross",
       "url": "https://grahamshawcross.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study algorithms and data analysis with examples from Graham Shawcross.",
       "summary": "Programmers studying data can start with “Twelve Tone Algorithm” and compare the approach with “Königsberg Bridges”. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -603,6 +677,7 @@
       "name": "Ji-Ha",
       "url": "https://jiha-kim.github.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Autoregression vs Diffusion - Understanding Sampling via Optimal Transport” and other articles on algorithms and data analysis.",
       "summary": "For programmers studying data, “Fast Tight Spectral-Norm Bounds” offers a second perspective on the ideas in “Autoregression vs Diffusion - Understanding Sampling via Optimal Transport”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -611,6 +686,7 @@
       "name": "JoshJers' Ramblings",
       "url": "https://drilian.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “FFTs Part 6: The FFT-20XX Real-Input Algorithm(s)” and related posts.",
       "summary": "Start with “FFTs Part 6: The FFT-20XX Real-Input Algorithm(s)” and follow it with “FFTs Part 5: The FFT-20XX Complex-Input Algorithm”. For programmers studying data, the two posts raise a practical question. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -619,6 +695,7 @@
       "name": "modTools",
       "url": "https://modtools.wordpress.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “Getting continent, mainland and island maps in R” and related posts.",
       "summary": "Programmers studying data can use “Getting continent, mainland and island maps in R” and “Getting marine polygon maps in R” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -627,6 +704,7 @@
       "name": "R / Notes",
       "url": "https://f.briatte.org/r/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “Tutorials in Applied Statistics with R (and RStudio)” and related posts.",
       "summary": "For programmers studying data, “Data Science with R (and RStudio)” offers a second perspective on the ideas in “Tutorials in Applied Statistics with R (and RStudio)”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -635,6 +713,7 @@
       "name": "Everyday Is A School Day – R",
       "url": "https://www.kenkoonwong.com/categories/r/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study algorithms and data analysis with examples from Everyday Is A School Day – R.",
       "summary": "Start with “AIPW -> DML -> calibrated DML: My Scratchpad -> Messy Notes” and follow it with “My Messy Notes of Learning MICE From Scratch”. For programmers studying data, the two posts raise a practical question. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -643,6 +722,7 @@
       "name": "Rverse Analytics",
       "url": "https://rverseanalytics.com/blog",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study algorithms and data analysis with examples from Rverse Analytics.",
       "summary": "For programmers studying data, “Building a Traceability Matrix for Statistical Programming (Without Maintaining It by Hand)” offers a second perspective on the ideas in “How to Install R and RStudio (2026): Step-by-Step with Screenshots”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -651,6 +731,7 @@
       "name": "Sebastian Pölsterl",
       "url": "https://k-d-w.org/tags/python/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “scikit-survival 0.28.0 released” and other articles on algorithms and data analysis.",
       "summary": "In this archive, programmers studying data can explore “scikit-survival 0.28.0 released” alongside “scikit-survival 0.26.0 released”. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -659,6 +740,7 @@
       "name": "Speculative Branches",
       "url": "https://specbranch.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Returning to Perfect Randomness” and other articles on algorithms and data analysis.",
       "summary": "For programmers studying data, “Contemplating Randomness” offers a second perspective on the ideas in “Returning to Perfect Randomness”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -667,6 +749,7 @@
       "name": "Stephen Royle",
       "url": "https://quantixed.org/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Running Around: an R package to analyse Garmin running data” and other articles on algorithms and data analysis.",
       "summary": "Programmers studying data can use “Running Around: an R package to analyse Garmin running data” and “Get Better: loading multiple csv files in R” to compare the author’s decisions in two different settings. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -675,6 +758,7 @@
       "name": "Thomas Sandmann",
       "url": "https://tomsing1.github.io/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore algorithms and data analysis through “anndataR: converting single-cell data, from R to python and back” and related posts.",
       "summary": "Programmers studying data can start with “anndataR: converting single-cell data, from R to python and back” and compare the approach with “Dipping my toes into the ducklake: Exploring gene expression data with R and python”. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -683,6 +767,7 @@
       "name": "Timothée Giraud",
       "url": "https://rcarto.github.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Timothée Giraud for practical perspectives on algorithms and data analysis.",
       "summary": "In this archive, programmers studying data can explore “mapsf.gui: a shiny app to make maps with R” alongside “Using OpenStreetMap with R :: CHEAT SHEET”. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
@@ -691,6 +776,7 @@
       "name": "Tom Palmer",
       "url": "https://remlapmot.github.io/tag/r/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Tom Palmer for practical perspectives on algorithms and data analysis.",
       "summary": "For programmers studying data, “Launch RStudio, Positron, and other Data Science apps from your Finder Toolbar” offers a second perspective on the ideas in “Investigating running R on RISC-V thanks to r-base on Ubuntu”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"

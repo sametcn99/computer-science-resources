@@ -1,7 +1,8 @@
 name: Report an AI agent integration issue
-description: Report a problem with the CSBuddy MCP server, Markdown pages or agent search.
+description: Report a problem with MCP, WebMCP, A2A, Markdown pages or agent search.
 title: '[AI Agent] '
-labels: [bug]
+type: Bug
+labels: ['bug', 'ai agents']
 body:
   - type: dropdown
     id: integration
@@ -9,6 +10,8 @@ body:
       label: Which integration is affected?
       options:
         - MCP connection or tool call
+        - WebMCP browser tool
+        - A2A agent card or request
         - Agent search endpoint
         - Markdown page or llms.txt
         - Tool or skill discovery

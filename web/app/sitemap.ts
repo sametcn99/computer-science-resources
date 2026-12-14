@@ -3,10 +3,10 @@ import { documents } from './docs/catalog'
 import type { MetadataRoute } from 'next'
 import { pageDates } from '../../shared/runtime/page-dates'
 import { revisions } from '../../shared/page-revisions'
-import { pages, all, summaries, searchTitles } from './catalog'
+import { pages, all, summaries, searchTitles, detailMetadata } from './catalog'
 import { origin, resourcePath, sponsorPath } from './shared'
 export const dynamic = 'force-dynamic'
-const hashes = revisions(all, pages, summaries, searchTitles)
+const hashes = revisions(all, pages, summaries, searchTitles, detailMetadata)
 export default function sitemap(): MetadataRoute.Sitemap {
   const dates = pageDates(hashes)
   function item(path: string): MetadataRoute.Sitemap[number] {

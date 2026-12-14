@@ -1,7 +1,7 @@
 import { slotWindow, sourceSlots } from './source-runs'
 import { studyGuide } from './study-guides'
 import { categories, editorial, rankCatalog } from './editorial-catalog'
-export { categories, searchTitles, summaries } from './editorial-catalog'
+export { categories, detailMetadata, searchTitles, summaries } from './editorial-catalog'
 import { popularPicks, popularPicksByPrice } from './popular'
 import {
   pagePath,

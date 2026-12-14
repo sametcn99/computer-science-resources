@@ -3,11 +3,18 @@ import { detailRevision } from '../../../../shared/page-revisions'
 import { SourcePreview } from '../../source-preview'
 import { metadataFor, resourceCopy, schemaPage } from '../../seo'
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { ChevronRight, Globe, ArrowRight } from 'lucide-react'
-import { all, sections, searchTitles, pages } from '../../catalog'
+import { all, sections, searchTitles, pages, detailMetadata } from '../../catalog'
 import { resources, similarResources } from '../../recommendations'
-import { resourcePath, canonicalResourcePath, origin } from '../../shared'
+import {
+  resourcePath,
+  canonicalResourcePath,
+  origin,
+  repo,
+  type ResourceCredit
+} from '../../shared'
 import { Mark } from '../../mark'
 import { resourcePosts } from '../../rss/resource-posts'
 import { Related } from '../../related'
@@ -27,7 +34,14 @@ async function resolve({ params }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { row, summary } = await resolve(props)
   return {
-    other: { 'csbuddy-revision': detailRevision(row, summary, searchTitles.get(row.url)) },
+    other: {
+      'csbuddy-revision': detailRevision(
+        row,
+        summary,
+        searchTitles.get(row.url),
+        detailMetadata.get(row.url)
+      )
+    },
     ...metadataFor({
       ...resourceCopy(row, summary),
       path: resourcePath(row),
@@ -36,9 +50,42 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 }
 
+function AddedBy({ credit }: { credit?: ResourceCredit }) {
+  const { addedBy, addedByName, issueNumber } = credit ?? { addedBy: 'csbuddy' }
+  return (
+    <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5">
+      Added by
+      {issueNumber ? (
+        <a
+          className="inline-flex min-h-7 min-w-0 items-center gap-1.5 rounded-md text-(--accent) hover:underline underline-offset-4"
+          href={repo + '/issues/' + issueNumber}
+          title={addedByName}
+        >
+          <Image
+            src={'https://avatars.githubusercontent.com/' + addedBy + '?s=40'}
+            width={20}
+            height={20}
+            className="shrink-0 rounded-full bg-(--slate-4)"
+            alt=""
+            unoptimized
+            referrerPolicy="no-referrer"
+          />
+          <span className="min-w-0 wrap-anywhere font-medium">@{addedBy}</span>
+          <span className="whitespace-nowrap text-(--soft)">
+            <span className="sr-only">GitHub issue </span>#{issueNumber}
+          </span>
+        </a>
+      ) : (
+        <span className="font-medium text-(--slate-12)">{addedBy}</span>
+      )}
+    </span>
+  )
+}
+
 export default async function Detail(props: Props) {
   const resource = await resolve(props)
   const { row, topics, host, summary } = resource
+  const metadata = detailMetadata.get(row.url)
   const task = row.exercise
   const steps = topics.flatMap((topic) => pages.get(topic.path)?.collection.guide?.steps ?? [])
   const step = steps.findIndex((item) => item.slug === row.slug)
@@ -114,7 +161,7 @@ export default async function Detail(props: Props) {
             >
               <Mark row={row} />
             </div>
-            <div>
+            <div className="min-w-0">
               <div
                 className="heading flex items-center gap-[13px] [.profile_&]:wrap-anywhere [.profile_&]:min-w-0 [.identity_&]:flex-wrap
                   [.identity_&]:gap-[8px_14px] [.rss_&>svg]:text-(--accent) [.rss_&>svg]:size-[25px]
@@ -123,9 +170,12 @@ export default async function Detail(props: Props) {
                 <h1>{row.name}</h1>
                 <PriceBadge price={row.price} raw />
               </div>
-              <div className="host wrap-anywhere min-w-0 flex items-center gap-[7px] text-(--soft) mt-[5px] text-[13px] [&_svg]:size-[15px]">
-                <Globe />
-                {host}
+              <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-(--soft)">
+                <span className="host inline-flex min-w-0 items-center gap-1.5 wrap-anywhere">
+                  <Globe className="size-[15px] shrink-0" />
+                  {host}
+                </span>
+                <AddedBy credit={metadata} />
               </div>
             </div>
           </div>
@@ -206,6 +256,7 @@ export default async function Detail(props: Props) {
         category={row.category}
         slug={row.slug}
         initial={related}
+        productRelatedFeed={metadata?.productRelatedFeed}
         articles={resourcePosts(row.url, related)}
         sections={sections}
         hasMore={matches.length > 6}

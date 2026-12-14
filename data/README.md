@@ -16,7 +16,7 @@ Follow the [editorial workflow](../docs/editorial-workflow.md) to review a candi
 [Personal Blogs](resources/articles-research/topics/personal-blogs/) is a topic group. Its [index](resources/articles-research/topics/personal-blogs/index.json) follows the [group schema](schemas/topic-group.json). The other JSON files are subtopics, each with its own resources. Use the [subject guide](../docs/editorial-workflow.md#classify-a-personal-blog) to place a blog in one file and preserve its URL and original timestamp when moving it.
 
 1. Find the category’s `category.json` and the relevant file under `topics/`. For example, see [Interactive](resources/interactive/category.json) and [Coding Exercises](resources/interactive/topics/coding-exercises.json).
-2. Follow the [contribution rules](../CONTRIBUTING.md), including the English-language and video requirements. Check the [topic schema](schemas/topic.json) for resource fields and [pricing.json](pricing.json) for price labels.
+2. Follow the [contribution rules](../CONTRIBUTING.md), including the English-language and video requirements. Preserve `addedBy`, `addedByName` and `issueNumber` across every listing of a URL. Keep the optional [product feed review](../docs/editorial-workflow.md#review-product-coverage-in-rss) (`productRelatedFeed`) consistent across listings. Check the [topic schema](schemas/topic.json) for resource fields and [pricing.json](pricing.json) for price labels.
 3. Run `bun run validate` from the repository root, then `bun run build:catalog` to regenerate the web catalog.
 
 For new categories, see the [category schema](schemas/category.json). Check [paused.json](paused.json) for the original topic and removal reason before restoring an entry.

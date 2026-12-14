@@ -21,7 +21,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["name", "url", "addedAt", "description", "summary", "price"],
+        "required": ["name", "url", "addedAt", "addedBy", "description", "summary", "price"],
         "properties": {
           "name": {
             "type": "string",
@@ -38,12 +38,39 @@
             "description": "First addition to the catalog in UTC, preserved across edits and moves.",
             "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
           },
+          "addedBy": {
+            "type": "string",
+            "description": "csbuddy for an editorial addition or the GitHub issue author login.",
+            "maxLength": 39,
+            "pattern": "^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$"
+          },
+          "addedByName": {
+            "type": "string",
+            "description": "Optional public display name of the GitHub issue author.",
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Resource suggestion in sametcn99/computer-science-resources."
+          },
+          "productRelatedFeed": {
+            "type": "boolean",
+            "description": "Whether reviewed feed posts regularly cover the publisher's own products. Omit when unverified or no feed is available."
+          },
           "accessCheck": {
             "type": "object",
             "required": ["status", "date"],
             "properties": {
-              "status": { "enum": ["unconfirmed", "reviewed"] },
-              "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+              "status": {
+                "enum": ["unconfirmed", "reviewed"]
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
             },
             "additionalProperties": false
           },
@@ -78,7 +105,23 @@
             "maxLength": 80
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "addedBy": {
+              "const": "csbuddy"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "addedByName": false,
+            "issueNumber": false
+          }
+        },
+        "else": {
+          "required": ["issueNumber"]
+        }
       }
     },
     "searchTitle": {

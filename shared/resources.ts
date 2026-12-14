@@ -2,6 +2,14 @@ export const pageSize = 24
 export const prices = ['free', 'freemium', 'paid'] as const
 export type Price = (typeof prices)[number]
 export type AccessCheck = { status: 'unconfirmed' | 'reviewed'; date: string }
+export type ResourceCredit = {
+  addedBy: string
+  addedByName?: string
+  issueNumber?: number
+}
+export type ResourceMetadata = ResourceCredit & {
+  productRelatedFeed?: boolean
+}
 export type Entry = {
   addedAt: string
   exercise?: string

@@ -3,6 +3,7 @@ import { signed } from '../shared/rss/links'
 import { expect } from 'bun:test'
 import { validateSummaries } from './catalog-validation'
 import { readCatalog } from '../data/catalog'
+import { repo } from '../web/app/shared'
 import { all as searchIndex } from '../web/app/catalog'
 import type { Post } from '../shared/rss/posts'
 
@@ -40,9 +41,11 @@ expect(robots.includes(urls[0].origin + '/sitemap.xml')).toBeTruthy()
 const rules = (agent: string) => robots.split('User-agent: ' + agent + '\n')[1]?.split('\n\n')[0]
 expect(rules('Googlebot')).toContain('Allow: /')
 expect(rules('Googlebot')).toBe(rules('*'))
-const summaries = validateSummaries(
-  categories.flatMap((category) => category.subcategories.flatMap((topic) => topic.resources))
+const listings = categories.flatMap((category) =>
+  category.subcategories.flatMap((topic) => topic.resources)
 )
+const summaries = validateSummaries(listings)
+const byUrl = new Map(listings.map((row) => [row.url, row]))
 expect(new Set(searchIndex.map((row) => row.url))).toStrictEqual(new Set(summaries.keys()))
 expect(searchIndex.length).toBe(summaries.size)
 expect(
@@ -291,14 +294,40 @@ async function checkPage(url: URL) {
     expect(schema.mainEntity.description, url.pathname).toBe(
       summaries.get(schema.mainEntity.url) ?? ''
     )
+    const { addedBy, issueNumber } = byUrl.get(schema.mainEntity.url)!
+    let credit = ''
+    const attribution: { issue?: string; avatar?: string } = {}
     let outbound: string | undefined
     new HTMLRewriter()
+      .on('.profile .identity', {
+        text(chunk) {
+          credit += chunk.text
+        }
+      })
+      .on('.profile .identity a', {
+        element(link) {
+          attribution.issue = link.getAttribute('href') ?? undefined
+        }
+      })
+      .on('.profile .identity img[src^="https://avatars.githubusercontent.com/"]', {
+        element(image) {
+          attribution.avatar = image.getAttribute('src') ?? undefined
+        }
+      })
       .on('a.add[target="_blank"][rel~="noopener"]', {
         element(link) {
           outbound = link.getAttribute('href') ?? undefined
         }
       })
       .transform(html)
+    expect(credit, url.pathname).toContain('Added by')
+    expect(credit, url.pathname).toContain(issueNumber ? '@' + addedBy : addedBy)
+    expect(attribution.issue, url.pathname).toBe(
+      issueNumber ? repo + '/issues/' + issueNumber : undefined
+    )
+    expect(attribution.avatar, url.pathname).toBe(
+      issueNumber ? 'https://avatars.githubusercontent.com/' + addedBy + '?s=40' : undefined
+    )
     checkReferral(outbound, schema.mainEntity.url, url.hostname)
     expect(links).toStrictEqual(schema.relatedLink)
     expect(links.length <= 6 && !links.includes(url.href), url.pathname).toBeTruthy()

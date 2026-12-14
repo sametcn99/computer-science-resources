@@ -1,7 +1,8 @@
 name: Report a missing or stale RSS feed
 description: A listed publisher has no feed in CSBuddy, updates have stopped or recent articles are missing.
 title: '[RSS] '
-labels: [bug]
+type: Bug
+labels: ['bug', 'rss', 'rss: freshness']
 body:
   - type: markdown
     attributes:

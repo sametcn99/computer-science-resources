@@ -2,7 +2,7 @@
 
 Run the commands defined in [package.json](../package.json) from the repository root. Choose checks according to the data or service involved.
 
-For batch imports, target an existing topic file or subtopic file by its full path key. See [importing resources](../docs/maintenance.md#import-several-resources) for examples.
+Batch imports check that all listings of a URL agree on the original contributor, issue and optional `productRelatedFeed` value. For batch imports, target an existing topic file or subtopic file by its full path key. See [importing resources](../docs/maintenance.md#import-several-resources) for examples.
 
 | Task | Command | Setup |
 | --- | --- | --- |

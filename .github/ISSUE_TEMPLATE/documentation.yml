@@ -1,7 +1,8 @@
 name: Improve the documentation
 description: Report missing, unclear or outdated instructions in the project docs.
 title: '[Docs] '
-labels: [documentation]
+type: Task
+labels: ['documentation']
 body:
   - type: input
     id: location

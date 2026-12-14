@@ -1,6 +1,8 @@
 name: Correct an RSS source or publisher
 description: Suggest a better feed, correct attribution or exclude a feed while keeping its catalog page.
 title: '[RSS source] '
+type: Task
+labels: ['rss', 'rss: source']
 body:
   - type: markdown
     attributes:

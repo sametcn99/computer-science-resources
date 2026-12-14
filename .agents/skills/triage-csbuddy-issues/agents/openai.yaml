@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Review CSBuddy Issues'
+  short_description: 'Verify labels, fields and resources and list next steps'
+  default_prompt: 'Use $triage-csbuddy-issues to review open CSBuddy issues, check the latest maintainer direction and unresolved replies for each URL, verify resource eligibility and RSS coverage of the publisher’s products, assess marketing in each resource and its submission separately, and include any type, label and field corrections with current and proposed values in each issue’s action list.'

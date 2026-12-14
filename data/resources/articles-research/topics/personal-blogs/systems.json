@@ -9,6 +9,7 @@
       "name": "Brendan Gregg's Performance Blog",
       "url": "https://www.brendangregg.com/blog/",
       "addedAt": "2026-12-10T00:09:41Z",
+      "addedBy": "csbuddy",
       "description": "Read technical articles on systems performance, profiling and observability.",
       "summary": "The archive explains how to investigate Linux and application performance using measurement techniques and diagnostic tools. Readers can learn to formulate hypotheses, read profiler output and interpret diagrams that summarize where time is spent.",
       "price": "free",
@@ -18,6 +19,7 @@
       "name": "Julia Evans' Blog",
       "url": "https://jvns.ca/",
       "addedAt": "2026-12-10T00:09:41Z",
+      "addedBy": "csbuddy",
       "description": "Read illustrated explanations of Linux, networks, Git and software debugging.",
       "summary": "The written archive covers practical questions about development tools and operating systems. Many articles reconstruct a confusing observation and show how a small experiment or diagram can make the behavior understandable.",
       "price": "free",
@@ -27,6 +29,7 @@
       "name": "Dan Luu's Writing",
       "url": "https://danluu.com/",
       "addedAt": "2026-12-10T00:09:41Z",
+      "addedBy": "csbuddy",
       "description": "Browse essays on software performance, hardware, reliability and engineering practice.",
       "summary": "The archive contains long-form analyses that draw on measurements and published sources to examine common engineering claims. It is useful for readers who want to compare what a system actually does with how it is usually described.",
       "price": "free",
@@ -36,6 +39,7 @@
       "name": "Fabien Sanglard's Website",
       "url": "https://fabiensanglard.net/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read written explorations of game engines, computer graphics and historical hardware.",
       "summary": "Articles walk through source code, hardware constraints and architecture of real systems. The illustrations and code investigations let readers see how designers solved problems within practical limits.",
       "price": "free"
@@ -44,6 +48,7 @@
       "name": "The ryg Blog",
       "url": "https://fgiesen.wordpress.com/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read technical articles on graphics, low-level programming and software performance.",
       "summary": "Fabian Giesen's archive explains topics in rendering, compression and processor behavior. Detailed diagrams and implementation notes connect engineering ideas to the costs that determine performance.",
       "price": "free"
@@ -52,6 +57,7 @@
       "name": "Erik Rigtorp – Systems Programming Articles",
       "url": "https://rigtorp.se/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read articles on latency, concurrent programming and Linux performance.",
       "summary": "The archive includes implementation notes about queues, scheduling and reading performance measurements. Code examples show how low-level design choices affect software that needs predictable behavior.",
       "price": "free"
@@ -60,6 +66,7 @@
       "name": "null program",
       "url": "https://nullprogram.com/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Browse Chris Wellons's articles on systems programming, algorithms and tools.",
       "summary": "The archive uses small programs and detailed commentary to investigate how lower-level software works. Articles expose practical details about data representation, performance and software design.",
       "price": "free"
@@ -68,6 +75,7 @@
       "name": "zserge's Blog",
       "url": "https://zserge.com/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read written software engineering articles and small implementation projects.",
       "summary": "The archive explores topics such as programming languages, parsers, systems and developer tools through example-driven writing. Readers can see the building blocks of an idea in concise code and diagrams.",
       "price": "free"
@@ -76,6 +84,7 @@
       "name": "Made of Bugs",
       "url": "https://blog.nelhage.com/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read Nelson Elhage's articles about software internals, performance and debugging.",
       "summary": "The written archive investigates issues ranging from runtimes and build systems to operating services. Articles show how careful experiments or reading implementation code can explain surprising behavior.",
       "price": "free"
@@ -84,6 +93,7 @@
       "name": "Embedded in Academia",
       "url": "https://blog.regehr.org/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Read John Regehr's writing on compilers, program correctness and computer science research.",
       "summary": "The archive discusses optimizing compilers, testing methods and source-language behavior. Technical posts explain how program properties can be studied with concrete examples and measurements.",
       "price": "free"
@@ -92,6 +102,7 @@
       "name": "Random ASCII",
       "url": "https://randomascii.wordpress.com/",
       "addedAt": "2026-12-10T00:22:00Z",
+      "addedBy": "csbuddy",
       "description": "Browse technical articles on Windows, performance investigation and debugging.",
       "summary": "Bruce Dawson's archive explains real software issues using profiles, traces and small experiments. The articles show how an initial performance symptom can be traced back to its underlying system behavior.",
       "price": "free"
@@ -100,6 +111,7 @@
       "name": "DragonFly BSD Digest",
       "url": "https://www.dragonflydigest.com/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "DragonFly BSD and Unix-like operating systems.",
       "summary": "DragonFly BSD Digest is an archive of technical writing on DragonFly BSD and Unix-like operating systems. Use the collection to investigate an archive of project updates and links on storage, kernel work and BSD development.",
       "price": "free"
@@ -108,6 +120,7 @@
       "name": "Drew DeVault's Blog",
       "url": "https://drewdevault.com/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Unix software and open-source infrastructure.",
       "summary": "Drew DeVault's Blog collects written articles on Unix software and open-source infrastructure. The archive includes discussions of engineering accounts of developer tooling, systems projects and software maintenance.",
       "price": "free"
@@ -116,6 +129,7 @@
       "name": "Performance is a Feature",
       "url": "https://mattwarren.org/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": ".NET internals and performance measurement.",
       "summary": "The articles at Performance is a Feature explore .NET internals and performance measurement. Read the posts to learn about quantitative studies of runtime behavior, startup, garbage collection and compiler choices.",
       "price": "free"
@@ -124,6 +138,7 @@
       "name": "Kai Uwe's KDE Development Blog",
       "url": "https://blog.broulik.de/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Desktop application development in KDE Plasma.",
       "summary": "Browse Kai Uwe's KDE Development Blog for articles about desktop application development in KDE Plasma. Its posts cover technical updates on user interface behavior, Qt and platform integration.",
       "price": "free"
@@ -132,6 +147,7 @@
       "name": "Robert Elder's Software Articles",
       "url": "https://blog.robertelder.org/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Linux command-line tools and systems programming.",
       "summary": "Robert Elder's Software Articles collects written articles on Linux command-line tools and systems programming. The archive includes discussions of worked examples of processes, data representation and common Unix tools.",
       "price": "free"
@@ -140,6 +156,7 @@
       "name": "Marek Majkowski's Idea of the Day",
       "url": "https://idea.popcount.org/",
       "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
       "description": "Networks, Linux and systems programming.",
       "summary": "Marek Majkowski's Idea of the Day is an archive of technical writing on networks, Linux and systems programming. Use the collection to investigate practical observations about packet handling, test setups and operating-system behavior.",
       "price": "free"
@@ -148,6 +165,7 @@
       "name": "Rico Mariani's Performance Archive",
       "url": "https://learn.microsoft.com/en-us/archive/blogs/ricom/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Read engineering essays on runtime performance.",
       "summary": "Use Rico Mariani's Performance Archive to read engineering essays on runtime performance. Browse the archive of Microsoft performance articles for technical discussions about managed workloads, measurement and implementation trade-offs.",
       "price": "free"
@@ -156,6 +174,7 @@
       "name": "Lacking Rhoticity",
       "url": "https://lackingrhoticity.blogspot.com/",
       "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
       "description": "Written articles on systems engineering and software experimentation.",
       "summary": "Lacking Rhoticity collects articles on systems engineering and software experimentation. Browse its archive for articles about observing low-level behavior in running systems and measuring it carefully.",
       "price": "free"
@@ -164,6 +183,7 @@
       "name": "AksDev – Technical Writing",
       "url": "https://akselmo.dev/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse AksDev – Technical Writing for written articles on Linux and operating-system engineering and programming and the tools used to build software.",
       "summary": "AksDev – Technical Writing collects written work on Linux and operating-system engineering and programming and the tools used to build software. The archive includes multiple articles on Linux and operating-system engineering, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -172,6 +192,7 @@
       "name": "Chris Wiegman – Technical Writing",
       "url": "https://chriswiegman.com/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Chris Wiegman – Technical Writing for written articles on Linux and operating-system engineering and container orchestration and application deployment.",
       "summary": "Chris Wiegman – Technical Writing collects written work on Linux and operating-system engineering and container orchestration and application deployment. Recurring subjects include operating system, linux. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -180,6 +201,7 @@
       "name": "Suffix – Technical Writing",
       "url": "https://www.suffix.be/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Suffix – Technical Writing for written articles on Linux and operating-system engineering.",
       "summary": "Suffix – Technical Writing collects written work on Linux and operating-system engineering. The archive includes multiple articles on Linux and operating-system engineering, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -188,6 +210,7 @@
       "name": "Lambros Petrou – Technical Writing",
       "url": "https://www.lambrospetrou.com/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Lambros Petrou – Technical Writing for written articles on Linux and operating-system engineering and back-end development and application architecture.",
       "summary": "Lambros Petrou – Technical Writing collects written work on Linux and operating-system engineering and back-end development and application architecture. The archive includes multiple articles on Linux and operating-system engineering, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -196,6 +219,7 @@
       "name": "Andy Grove – Technical Writing",
       "url": "https://andygrove.io/posts/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Andy Grove – Technical Writing for written articles on programming and the tools used to build software and measurement and software performance.",
       "summary": "Andy Grove – Technical Writing collects written work on programming and the tools used to build software and measurement and software performance. The archive includes multiple articles on programming and the tools used to build software, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -204,6 +228,7 @@
       "name": "Denis Bakhvalov – Technical Writing",
       "url": "https://easyperf.net/notes/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Denis Bakhvalov – Technical Writing for written articles on measurement and software performance and hardware and embedded systems.",
       "summary": "Denis Bakhvalov – Technical Writing collects written work on measurement and software performance and hardware and embedded systems. Recurring subjects include profiling, benchmark. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -212,6 +237,7 @@
       "name": "Michael Stapelberg – Technical Writing",
       "url": "https://michael.stapelberg.ch/posts/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Browse Michael Stapelberg – Technical Writing for written articles on Linux and operating-system engineering.",
       "summary": "Michael Stapelberg – Technical Writing collects written work on Linux and operating-system engineering. Recurring subjects include linux, systemd. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
       "price": "free"
@@ -220,6 +246,7 @@
       "name": "IT Notes – Technical Writing",
       "url": "https://it-notes.dragas.net/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on Linux and operating-system engineering.",
       "summary": "IT Notes – Technical Writing publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -228,6 +255,7 @@
       "name": "Signs of Trivialty – Technical Writing",
       "url": "https://www.netmeister.org/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on Linux and operating-system engineering.",
       "summary": "Signs of Trivialty – Technical Writing publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -236,6 +264,7 @@
       "name": "Vermaden – Technical Writing",
       "url": "https://vermaden.wordpress.com/posts/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on Linux and operating-system engineering.",
       "summary": "Vermaden – Technical Writing publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -244,6 +273,7 @@
       "name": "Rob Pike – Command Center",
       "url": "https://commandcenter.blogspot.com/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read technical notes on Go, Unix and the design of programming tools.",
       "summary": "Pike explains implementation choices through projects such as the Ivy calculator. Follow how a seemingly simple operation turns into a question of precision or language semantics.",
       "price": "free"
@@ -252,6 +282,7 @@
       "name": "William Woodruff – ENOSUCHBLOG",
       "url": "https://blog.yossarian.net/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on software supply chains, packaging and systems programming.",
       "summary": "Read accounts of maintaining developer tools and packaging infrastructure. Identify which assumptions a build makes about dependencies and distribution.",
       "price": "free"
@@ -260,6 +291,7 @@
       "name": "Fangrui Song – MaskRay",
       "url": "https://maskray.me/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Explore articles about ELF binaries, compilers and linkers.",
       "summary": "Follow how symbols and relocations move from object files into an executable. Reproduce small examples with compiler and binary inspection tools.",
       "price": "free"
@@ -268,6 +300,7 @@
       "name": "Peter Krumins – Catonmat",
       "url": "https://catonmat.net/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read technical notes on Unix tools, text processing and programming techniques.",
       "summary": "Pick a shell pipeline or one-liner and follow the transformation at each stage. Test it on input containing whitespace, empty lines or repeated records.",
       "price": "free"
@@ -276,6 +309,7 @@
       "name": "Colin Percival – Daemonic Dispatches",
       "url": "https://www.daemonology.net/blog/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Read essays on FreeBSD, performance and storage systems.",
       "summary": "Explore measurements from systems development and operations. Check how changes to startup, storage or memory use affect the end-to-end result.",
       "price": "free"
@@ -284,6 +318,7 @@
       "name": "Jaana Dogan – Go and Systems Articles",
       "url": "https://rakyll.org/",
       "addedAt": "2026-12-11T21:17:04Z",
+      "addedBy": "csbuddy",
       "description": "Browse articles on Go profiling, tracing and runtime behavior.",
       "summary": "Work through examples of observing a running Go program. Compare the questions a CPU profile can answer with those that require an execution trace.",
       "price": "free"
@@ -292,6 +327,7 @@
       "name": "The Old New Thing",
       "url": "https://devblogs.microsoft.com/oldnewthing/",
       "addedAt": "2026-12-10T00:09:41Z",
+      "addedBy": "csbuddy",
       "description": "Read Raymond Chen's archive of Windows internals and software compatibility articles.",
       "summary": "Short articles explain behaviors that arise from history, API design and maintaining compatibility with older applications. The examples help readers reason about operating-system conventions and debugging beyond what a reference page says.",
       "price": "free"
@@ -300,6 +336,7 @@
       "name": "Hayden James Engineering Blog",
       "url": "https://linuxblog.io/",
       "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on Linux and operating-system engineering.",
       "summary": "Hayden James Engineering Blog publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
       "price": "free"
@@ -308,6 +345,7 @@
       "name": "seg6",
       "url": "https://seg6.space",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read seg6 on linux and LLM.",
       "summary": "Start with “the linux keyring has no idea who's asking” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “would I have learned as much with an LLM?”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -316,6 +354,7 @@
       "name": "Sedat Kapanoglu",
       "url": "https://ssg.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Sedat Kapanoglu on Windows and IPv6.",
       "summary": "Start with “Basic post-quantum mitigations on Windows 11” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Could IPv6 have an edge over IPv4?”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -324,6 +363,7 @@
       "name": "Mathieu Ropert",
       "url": "https://mropert.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Mathieu Ropert on filesystem and APIs.",
       "summary": "For systems programmers, the archive pairs “4 filesystem performance traps in the standard library” with “Make APIs that fail gracefully rather that fallback silently”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -332,6 +372,7 @@
       "name": "Uros Popovic",
       "url": "https://popovicu.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Uros Popovic on website and compiler.",
       "summary": "Start with “Building a static website with Bazel” and trace how an implementation choice affects a web application. For web developers, the next reading is “Writing your first compiler”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -340,6 +381,7 @@
       "name": "Kevin's Blog",
       "url": "https://blog.kevmo314.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “Rooting the DJI Osmo Action 5 Pro” and related posts.",
       "summary": "For systems programmers, the archive pairs “Rooting the DJI Osmo Action 5 Pro” with “.ucf - Micro Container Format”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -348,6 +390,7 @@
       "name": "Henry Zhu",
       "url": "https://maknee.github.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Henry Zhu on CUDA and Performance.",
       "summary": "For systems programmers, the archive pairs “Making CUDA Checkpointing 15x Faster on a B300: A Worklog” with “Performance Hints”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -356,6 +399,7 @@
       "name": "Internals for Interns",
       "url": "https://internals-for-interns.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Internals for Interns on SIMD and Server.",
       "summary": "Read “SIMD and Go” alongside “The Model Server”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -364,6 +408,7 @@
       "name": "Universal Bits",
       "url": "https://aldur.blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Universal Bits on inference, macOS and NixOS.",
       "summary": "Read “Offline local inference on macOS” alongside “NixOS for Apple container”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -372,6 +417,7 @@
       "name": "Downtown Doug Brown",
       "url": "https://www.downtowndougbrown.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Downtown Doug Brown on Linux, bug and software.",
       "summary": "Start with “Altera Quartus Linux jtagd bug fixes” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Apple’s Performa in-store demo software from 1993”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -380,6 +426,7 @@
       "name": "John Lian",
       "url": "https://johnlian.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read John Lian on browser, Linux and Raspberry Pi.",
       "summary": "Start with “I had to patch the Linux kernel to wake my PC using a browser, again” and trace how an implementation choice affects a web application. For web developers, the next reading is “Fix HDMI-CEC weirdness with a Raspberry Pi and a $7 cable”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -388,6 +435,7 @@
       "name": "The Axis of Bozz",
       "url": "https://axisofbozz.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read The Axis of Bozz on Linux and macOS.",
       "summary": "For systems programmers, the archive pairs “Juno Tab 4 and the State of Linux Tablets” with “Revisiting macOS Tahoe on an 8 GB M2 MacBook Air”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -396,6 +444,7 @@
       "name": "Inane Observations",
       "url": "https://yingtongli.me/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Inane Observations on Linux and engineering.",
       "summary": "Read “SIGFPE (Floating point exception) on Citrix Workspace for Linux” alongside “Reverse engineering 1990s legacy enterprise software licensing”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -404,6 +453,7 @@
       "name": "Arusekk blog",
       "url": "https://blog.arusekk.pl",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Checking out dérive Linux” and related posts.",
       "summary": "Start with “Checking out dérive Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Day 70 of selling free software”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -412,6 +462,7 @@
       "name": "anyblockers",
       "url": "https://anyblockers.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read anyblockers on Runtime and coding.",
       "summary": "Start with “Runtime context beats guessing” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Environments built for coding agents”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -420,6 +471,7 @@
       "name": "andrestc.com",
       "url": "https://andrestc.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read andrestc.com on kernel and Linux.",
       "summary": "Start with “Netconsole target recovery: my first non-trivial kernel patch” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Linux Kernel Development Workflow (for n00bs)”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -428,6 +480,7 @@
       "name": "Bob Adams 5",
       "url": "https://bobadams5.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Bob Adams 5 on assembly, type and embedded.",
       "summary": "Start with “The Unreasonable Effectiveness of ESD Bags” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Wheel Brightz Controller Teardown”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -436,6 +489,7 @@
       "name": "mallya's blog",
       "url": "https://xeon.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “How the Kernel handles globals” and related posts.",
       "summary": "For systems programmers, the archive pairs “How the Kernel handles globals” with “PythonBPF - Writing eBPF Programs in Pure Python”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -444,6 +498,7 @@
       "name": "Hristiyan Dodov",
       "url": "https://dodov.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Hristiyan Dodov on AI, Linux and macOS.",
       "summary": "Start with “AI scales horizontally, your brain scales vertically” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “How to securely use Tor on macOS with Kali Linux VM”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -452,6 +507,7 @@
       "name": "Casey Primozic's Homepage",
       "url": "https://cprimozic.net/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Casey Primozic's Homepage on Performance and Architecture.",
       "summary": "For developers working on shared codebases, the archive pairs “A Unique Performance Optimization for Geoscript” with “A Modern Recommender Model Architecture”. Use the first article to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -460,6 +516,7 @@
       "name": "xnux.eu",
       "url": "https://xnux.eu",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read xnux.eu on Linux and CPU.",
       "summary": "For systems programmers, the archive pairs “Add info about fboot, and update device status pages to match my Linux kernel v7.3 status. Add more devices.” with “One CPU core hotplug info page should be enough :)”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -468,6 +525,7 @@
       "name": "akos.ma",
       "url": "https://akos.ma",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read akos.ma on Windows and Code.",
       "summary": "Start with “Dealing With Windows” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Visual Studio Code”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -476,6 +534,7 @@
       "name": "nyanpasu64's blog",
       "url": "https://nyanpasu64.gitlab.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and developer tools through “Off-CPU latency profiling on Linux is an unsolved problem (by choice)” and related posts.",
       "summary": "For systems programmers, the archive pairs “Off-CPU latency profiling on Linux is an unsolved problem (by choice)” with “(Mostly) disabling the Cyberduck nag on macOS”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -484,6 +543,7 @@
       "name": "SquareOrbits",
       "url": "https://www.squareorbits.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools in “Automatically Toggling Low Power Mode on macOS for Specific Apps” and related posts.",
       "summary": "For developers refining their workflow, the archive pairs “Automatically Toggling Low Power Mode on macOS for Specific Apps” with “macOS Golden Gate Is a Buggy Mess”. Use the first article to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -492,6 +552,7 @@
       "name": "Abstract Nonsense",
       "url": "https://abstractnonsense.xyz",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Abstract Nonsense on Hugo, AI and Memory.",
       "summary": "Start with “Search this blog with Hugo” and trace how an implementation choice affects a web application. For web developers, the next reading is “Seminar: Scaling AI at the Speed of Light: Rethinking Compute, Memory, and Networks Through Optics”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -500,6 +561,7 @@
       "name": "Cookie Engineer's Portfolio (🍪🔧)",
       "url": "https://cookie.engineer",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Cookie Engineer's Portfolio (🍪🔧) on Cryptography and Code.",
       "summary": "Read “Problematic Cryptography Math” alongside “Write Linters and Tools Before Code”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -508,6 +570,7 @@
       "name": "ztoz.blog",
       "url": "https://ztoz.blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Gibberish Detection and Community Memory” and related posts.",
       "summary": "Read “Gibberish Detection and Community Memory” alongside “Gemini 3.8 OCR Costs”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -516,6 +579,7 @@
       "name": "AveryEclipse",
       "url": "https://avery.is-a.dev/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read AveryEclipse on Linux and browser.",
       "summary": "Start with “I have daily driven Linux for (almost) 3 years” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “How low can you go with your site's browser compatibility”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -524,6 +588,7 @@
       "name": "beko.famkos.net",
       "url": "https://beko.famkos.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read beko.famkos.net on API and Linux.",
       "summary": "For web developers, the archive pairs “Making use of StarCitizen ship telemetry API” with “Using the RK Royal Kludge keyboard configuration webapp on Linux PC”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -532,6 +597,7 @@
       "name": "Beetle Space",
       "url": "https://blog.nawaz.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Beetle Space on Linux and LLMs.",
       "summary": "Read “Fixing my Hauppauge TV Tuner Card on Linux” alongside “Insights a 25 Year Old Movie Can Give Us on LLMs”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -540,6 +606,7 @@
       "name": "Anthony the Tinkering Explorer",
       "url": "https://akschaefer.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming in “Best Linux Distros for Older Computers (2026)” and related posts.",
       "summary": "Read “Best Linux Distros for Older Computers (2026)” alongside “Linux Lite 8.0 Review”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -548,6 +615,7 @@
       "name": "Artemis Everfree",
       "url": "https://artemis.sh",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Artemis Everfree on Linux and x86.",
       "summary": "Start with “Disabling WiFi Powersaving on Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “There are still quite a few 32-bit x86 Linux distributions”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -556,6 +624,7 @@
       "name": "@mandarvaze's microblog",
       "url": "https://microblog.desipenguin.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “When You Are Blocked from Accessing Your AI” and related posts.",
       "summary": "Read “When You Are Blocked from Accessing Your AI” alongside “Linux Lite: After Few Months”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -564,6 +633,7 @@
       "name": "aguno.xyz",
       "url": "https://aguno.xyz",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read aguno.xyz on AI, Open Source and Software.",
       "summary": "Start with “Extending Open Source Software with AI While Keeping Ties with Upstream” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the next reading is “When AI Makes Ordinary Life Feel Good”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -572,6 +642,7 @@
       "name": "Nathan's Blog",
       "url": "https://nathany.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “🪟 Windows Developer Setup” and related posts.",
       "summary": "Read “🪟 Windows Developer Setup” alongside “💻 System programming languages”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -580,6 +651,7 @@
       "name": "WhyNotHugo (雨果)",
       "url": "https://whynothugo.nl",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read WhyNotHugo (雨果) on Linux, Wi-Fi and GitHub.",
       "summary": "Start with “State of Wi-Fi on Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “On GitHub's downfall”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -588,6 +660,7 @@
       "name": "Tero Karvinen",
       "url": "https://terokarvinen.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming in “NVidia Driver and CUDA on Debian” and related posts.",
       "summary": "Read “NVidia Driver and CUDA on Debian” alongside “Tricks for NVidia and CUDA on Debian”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -596,6 +669,7 @@
       "name": "yet another tech-blog",
       "url": "https://www.claudiokuenzler.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and systems programming through “Fixing Valkey monitoring plugin .. again” and related posts.",
       "summary": "Start with “Fixing Valkey monitoring plugin ... again” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “Rsnapshot backup ran into rsync transfer error (write error: Broken pipe) after Kernel update”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -604,6 +678,7 @@
       "name": "Zit Seng's Blog",
       "url": "https://zitseng.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Writing Windows Apps — YAOC” and related posts.",
       "summary": "Start with “Writing Windows Apps — YAOC” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “A Local LLM Infrastructure”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -612,6 +687,7 @@
       "name": "Cruftbox",
       "url": "https://cruftbox.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Cruftbox on Windows and ESP32.",
       "summary": "Read “Cropwell: A simple Windows app for cropping images and generating alt text” alongside “I don’t read tarot, but I built an ESP32 e-ink tarot display”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -620,6 +696,7 @@
       "name": "davd.io",
       "url": "https://www.davd.io",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read davd.io on server and Linux.",
       "summary": "For developers operating services, the archive pairs “The Definitive Selfhosting Guide: Running a mail server” with “My Linux Setup 2025/2026”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -628,6 +705,7 @@
       "name": "blog.gnoack.org",
       "url": "https://blog.gnoack.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read blog.gnoack.org on Linux and Unix.",
       "summary": "Start with “Landlock features in Linux 7.3” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “SO_PASSRIGHTS for Unix Domain Sockets”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -636,6 +714,7 @@
       "name": "Quentin's blog",
       "url": "https://blog.qligier.ch",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “How to migrate Jellyfin from Windows to Docker” and related posts.",
       "summary": "Start with “How to migrate Jellyfin from Windows to Docker” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Exporting a non-exportable private key from the Windows Certificate Store”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -644,6 +723,7 @@
       "name": "Matthew Garrett's Blog",
       "url": "https://codon.org.uk/~mjg59/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and hardware and graphics through “Linux Lockdown and Hibernation (again)” and related posts.",
       "summary": "Start with “Linux Lockdown and Hibernation (again)” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “SystemIO conflicts are not firmware bugs”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -652,6 +732,7 @@
       "name": "boricj’s entropy-increasing blog",
       "url": "https://boricj.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and systems programming through “Lesser computer sins: Git proxy cache” and related posts.",
       "summary": "For developers working with persistent data, the archive pairs “Lesser computer sins: Git proxy cache” with “Decompiling Tenchu: Stealth Assassins part 12: when stuffing PlayStation code inside a Linux MIPS process is no longer worth the trouble”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -660,6 +741,7 @@
       "name": "Preslav Rachev",
       "url": "https://preslav.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Preslav Rachev on Code and Memory.",
       "summary": "Start with “TIL: go fix Reaches Into Third-Party Code Too” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “gomjml v0.13.0 Uses Significantly Less Memory Than Before”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -668,6 +750,7 @@
       "name": "TrozWare",
       "url": "https://troz.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read TrozWare on AI and macOS.",
       "summary": "For developers evaluating AI tools, the archive pairs “Fun with AI” with “macOS Apps Step by Step Minor Update”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -676,6 +759,7 @@
       "name": "Dirk Holtwick",
       "url": "https://holtwick.de/blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Dirk Holtwick on Claude, macOS and software.",
       "summary": "Read “Claude in a macOS Sandbox” alongside “Selling software worldwide from Europe”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -684,6 +768,7 @@
       "name": "xnacly",
       "url": "https://xnacly.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read xnacly on Linux, Android and Garbage Collector.",
       "summary": "For systems programmers, the archive pairs “(Dioxus) Android Dev Setup for Arch Linux” with “The Manchester Garbage Collector and purple-garden's runtime”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -692,6 +777,7 @@
       "name": "Eddie Dale",
       "url": "https://www.eddiedale.com/blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Eddie Dale on Server and DNS.",
       "summary": "Start with “MacBook, Ubuntu Server, Herdr, Mosh and Tailscale” and identify dependencies and possible points of failure. For developers operating services, the next reading is “Listening for that DNS propagation”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -700,6 +786,7 @@
       "name": "n3s0 || journal",
       "url": "https://www.n3s0.tech/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read n3s0 || journal on postgres and Deploying.",
       "summary": "For developers working with persistent data, the archive pairs “Deploying A Development Postgres 16 Container Using Docker & Docker Compose” with “Helsingør: The first walls of postgres physical replication”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -708,6 +795,7 @@
       "name": "The Ongoing Struggle",
       "url": "https://strugglers.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read The Ongoing Struggle on operating system, IPv6 and -net.",
       "summary": "Start with “DHCPv6 has been broken in the Debian Installer for 10+ years” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “I got tired of having to look up how to list all fail2ban bans”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -716,6 +804,7 @@
       "name": "Jon Seager",
       "url": "https://jnsgr.uk/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Jon Seager on Rust and AI.",
       "summary": "Read “Investing in automated C to Rust translation” alongside “The future of AI in Ubuntu”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -724,6 +813,7 @@
       "name": "the sporks space",
       "url": "https://sporks.space",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read the sporks space on query and kernel.",
       "summary": "Start with “Things I want in a modern relational query language” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “Chasing down why installing the kernel segfaulted”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -732,6 +822,7 @@
       "name": "sethops1.net",
       "url": "https://sethops1.net",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read sethops1.net on .net and linux.",
       "summary": "Start with “treehouse.net alternative to old.reddit.com” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “nandland go board linux toolchain”. Which language features or library choices shape the result?",
       "price": "free"
@@ -740,6 +831,7 @@
       "name": "Software the Hard way",
       "url": "https://software.rajivprab.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Software the Hard way on Claude, Code and Software.",
       "summary": "For developers evaluating AI tools, the archive pairs “Using Subagents to Improve Claude Code Results: A Step-By-Step Guide” with “Moneyball for Software Teams – An Imperfect Heuristic for Quantifying Dev Performance”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -748,6 +840,7 @@
       "name": "nikdoof.com",
       "url": "https://nikdoof.com/posts/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read nikdoof.com on macOS and NixOS.",
       "summary": "Start with “macOS App Store, Apple Pay and the missing buttons” and map out the work a tool handles and what remains manual. For developers refining their workflow, the next reading is “How to Break NixOS With microvm.nix and nix.gc”. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -756,6 +849,7 @@
       "name": "The Angry Dev",
       "url": "https://www.darrenhorrocks.co.uk",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read The Angry Dev on AI, Coding and Windows.",
       "summary": "For developers evaluating AI tools, the archive pairs “Vibe Coding vs Coding with AI” with “Windows 10 Is Dying, but Gaming (and working) on Linux Is Easy”. Use the first article to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -764,6 +858,7 @@
       "name": "Aleksandr Hovhannisyan",
       "url": "https://www.aleksandrhovhannisyan.com/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Aleksandr Hovhannisyan on Android and Code.",
       "summary": "Start with “How to Use an Android Phone Camera in OBS” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the next reading is “Fully Local Code Embeds”. Which language features or library choices shape the result?",
       "price": "free"
@@ -772,6 +867,7 @@
       "name": "@duggan",
       "url": "https://duggan.ie",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read @duggan on Windows, macOS and Rust.",
       "summary": "For systems programmers, the archive pairs “Wingman — bootable Windows 10/11 USB sticks on macOS” with “Building a Stripe dashboard with an ESP32 desktop clock and Rust”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -780,6 +876,7 @@
       "name": "The CPU Shack",
       "url": "https://www.cpushack.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming in “Sandia National Labs SA3000 8085 CPU” and related posts.",
       "summary": "Start with “Sandia National Labs SA3000 8085 CPU” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “The Forgotten Ones: Actron AM1608 16-bit CPU.”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -788,6 +885,7 @@
       "name": "Moral Recordings",
       "url": "https://moral.net.au",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Moral Recordings on Code and Linux.",
       "summary": "Start with “Making the Plagiarism Machine Write Code Still Counts as Plagiarism” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Show Your Working: Forcing Linux to print at actual size”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -796,6 +894,7 @@
       "name": "Linux Engineer's random thoughts",
       "url": "https://anisse.astier.eu",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Linux Engineer's random thoughts on query, unix and bug.",
       "summary": "Read “Replacing Debian keyscript with systemd socket activation for encrypted volumes” alongside “Performance lessons of implementing lbzcat in Rust”. A useful exercise for developers working with persistent data is to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -804,6 +903,7 @@
       "name": "Musing",
       "url": "https://musing.permutationlock.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Musing on Software, Linux and Debugging.",
       "summary": "Start with “Running Software in a chroot” and identify a trade-off and describe when a different choice could work. For developers working on shared codebases, the next reading is “Linux Kernel Debugging”. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -812,6 +912,7 @@
       "name": "kokada",
       "url": "https://kokada.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read kokada on Linux, NixOS and Terminal.",
       "summary": "Read “My favorite device is a Chromebook, without ChromeOS” alongside “Things I hate about macOS”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -820,6 +921,7 @@
       "name": "La Vita è Bear",
       "url": "https://b.yuxuan.org",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read La Vita è Bear on Linux and kernel.",
       "summary": "For systems programmers, the archive pairs “Framework 13 is the perfect (Linux) laptop” with “Debian testing kernel update snafu”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -828,6 +930,7 @@
       "name": "Huey",
       "url": "https://huey.xyz",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Huey on Windows, NixOS and password.",
       "summary": "Read “Downloading a Windows 11 ISO” alongside “Resetting your password on NixOS”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -836,6 +939,7 @@
       "name": "Ben's Blog",
       "url": "https://benovermyer.com/blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and systems programming through “Building a custom native editor for my blog” and related posts.",
       "summary": "Read “Building a custom native editor for my blog” alongside “Recovering Windows Live Writer files”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -844,6 +948,7 @@
       "name": "Dustin Harriman",
       "url": "https://owleyes.blue",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Dustin Harriman on Proxy and Postgresql.",
       "summary": "For developers operating services, the archive pairs “Copyparty, FTPS and SFTP behind a Reverse Proxy” with “Debian 13 Flarum 2.0.0 beta7 Install with Postgresql”. Use the first article to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -852,6 +957,7 @@
       "name": "Katie Keller",
       "url": "https://bugwhisperer.dev",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Katie Keller on ESP32, AI and Linux.",
       "summary": "Read “Compiling and Flashing ESP32 on a musl libc OS” alongside “Yapping Beats Typing: Building a Local AI Speech-to-Text Solution for Wayland Linux”. A useful exercise for developers exploring hardware or graphics is to relate an implementation decision to the limits of a device. Which constraints come from the device and which come from the software?",
       "price": "free"
@@ -860,6 +966,7 @@
       "name": "Muxup",
       "url": "https://muxup.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Muxup on Linux, WireGuard and LLMs.",
       "summary": "Read “Minipost: Routing a Linux user's traffic through a WireGuard interface” alongside “Minipost: Additional figures for per-query energy consumption of LLMs”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -868,6 +975,7 @@
       "name": "Tobia Cavalli",
       "url": "https://tobiacavalli.com/writing/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Tobia Cavalli on engineering and macOS.",
       "summary": "Read “Systems engineering in materials design” alongside “Compiling CREST on macOS with M-series Chips”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -876,6 +984,7 @@
       "name": "astrid.tech",
       "url": "https://astrid.tech",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read astrid.tech on Linux and Github.",
       "summary": "Start with “Linux is an interpreter” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Top 4 shitty Github Actions hacks that I used this weekend”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -884,6 +993,7 @@
       "name": "Devin Prater's blog",
       "url": "https://devinprater.micro.blog",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “The Linux desktop in my pocket” and related posts.",
       "summary": "Read “The Linux desktop in my pocket” alongside “Beyond Parity: The Case for True Accessibility Affordances”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -892,6 +1002,7 @@
       "name": "bastibe.de",
       "url": "https://bastibe.de",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read bastibe.de on Linux and Windows.",
       "summary": "Read “Linux on the Framework Desktop” alongside “Windows 11”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -900,6 +1011,7 @@
       "name": "Commenting On.",
       "url": "https://commentingon.xyz",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Commenting On. on Linux and Programming.",
       "summary": "For systems programmers, the archive pairs “I love using Arch Linux (as a newbie).” with “Finishing a Design I Final as a Programming Major.”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -908,6 +1020,7 @@
       "name": "Rakhim's blog",
       "url": "https://rakhim.exotext.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “Windows 11 after two decades of macOS: okay, but also awful” and related posts.",
       "summary": "Read “Windows 11 after two decades of macOS: okay, but also awful” alongside “Alarm is sacred, must not fail, but iOS 26 is wicked”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -916,6 +1029,7 @@
       "name": "The Internet Home of Jesse Donat",
       "url": "https://donatstudios.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read The Internet Home of Jesse Donat on database, browser and data structures.",
       "summary": "For developers working with persistent data, the archive pairs “Thinking About Probabilistic Filters” with “Fully Implementing PSR-16 Simple Cache is Less Than Simple”. Use the first article to compare the cost of reading data with the cost of maintaining it. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -924,6 +1038,7 @@
       "name": "Kaetemi",
       "url": "https://blog.kaetemi.be",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read Kaetemi on Kernel, Node.js and Linux.",
       "summary": "Read “Stochastic Kernel-Switching Error Diffusion” alongside “ImageMagick on Azure Functions for Linux with Node.js”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -932,6 +1047,7 @@
       "name": "prizrak.me blog",
       "url": "https://blog.prizrak.me",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Greasing Linux Auth” and related posts.",
       "summary": "Start with “Greasing Linux Auth” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Landlock-ing Linux”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -940,6 +1056,7 @@
       "name": "maxhaesslein.de",
       "url": "https://www.maxhaesslein.de/notes/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read maxhaesslein.de on Linux, Server and Android.",
       "summary": "Start with “TimeMachine Backup to a Linux Server” and connect a low-level design choice to its effect on a running program. For systems programmers, the next reading is “Using Syncthing to back up photos from an Android phone”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -948,6 +1065,7 @@
       "name": "no.heger",
       "url": "https://noheger.at/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools in “Resizing windows on macOS Tahoe – the saga continues” and related posts.",
       "summary": "Read “Resizing windows on macOS Tahoe – the saga continues” alongside “The struggle of resizing windows on macOS Tahoe”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -956,6 +1074,7 @@
       "name": "Grant Slatton's Blog",
       "url": "https://grantslatton.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore data storage and AI systems through “Every Man a Microservice” and related posts.",
       "summary": "Start with “Every Man a Microservice” and compare the cost of reading data with the cost of maintaining it. For developers working with persistent data, the next reading is “LLM Memory”. How would a different data volume or access pattern affect the design?",
       "price": "free"
@@ -964,6 +1083,7 @@
       "name": "Rick's Blog",
       "url": "https://www.richardosgood.com",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “Am I Afraid of AI?” and related posts.",
       "summary": "Read “Am I Afraid of AI?” alongside “Windows Patch Diffing with Ghidra and BinDiff”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -972,6 +1092,7 @@
       "name": "Linus's blog",
       "url": "https://linus.schreibt.jetzt",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and data storage through “Handling secrets (somewhat) securely in shells” and related posts.",
       "summary": "For web developers, the archive pairs “Handling secrets (somewhat) securely in shells” with “Odd intersections: Navidrome, Loki, jq and ListenBrainz”. Use the first article to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -980,6 +1101,7 @@
       "name": "claytonwramsey.com",
       "url": "https://claytonwramsey.com/blog/",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read claytonwramsey.com on Garbage collection and prompt.",
       "summary": "For systems programmers, the archive pairs “Garbage collection in Rust got a little better” with “I'd rather read the prompt”. Use the first article to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -988,6 +1110,7 @@
       "name": "x86.lol",
       "url": "https://x86.lol",
       "addedAt": "2026-12-12T22:58:44Z",
+      "addedBy": "csbuddy",
       "description": "Read x86.lol on NixOS, Website and Monitoring.",
       "summary": "Read “Polyglot NixOS: The Same Disk Image for All Architectures” alongside “Quick and Dirty Website Change Monitoring”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -996,6 +1119,7 @@
       "name": "McGinnis, Will",
       "url": "https://mcginniscommawill.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and software engineering through “PyGeoHash 3.6: Tiles, Bulk APIs, Neighbors and Radius Search” and other articles.",
       "summary": "For web developers, “PyGeoHash 3.6: Tiles, Bulk APIs, Neighbors and Radius Search” is a starting point to trace how an implementation choice affects a web application. Follow it with “DPI, RVPI, TVPI, MOIC, and IRR: How to Evaluate VC Fund Performance” and compare the two accounts. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -1004,6 +1128,7 @@
       "name": "Luke Hsiao's blog",
       "url": "https://luke.hsiao.dev/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Debugging Linux HDMI blackouts by pointing a laptop's webcam at the TV” and other articles.",
       "summary": "For systems programmers, “Debugging Linux HDMI blackouts by pointing a laptop's webcam at the TV” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Using a USB switch as a full KVM” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1012,6 +1137,7 @@
       "name": "Vegard Stikbakke",
       "url": "https://vegardstikbakke.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “How frontier LLM behavior changed in 2026” and other articles.",
       "summary": "Start with “How frontier LLM behavior changed in 2026” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Detecting file changes on macOS with kqueue”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1020,6 +1146,7 @@
       "name": "Morax Cheng",
       "url": "https://moraxcheng.me/blog",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Building a zero-wakeup macOS capture app and cutting Core ML OCR memory by 4×” and other articles.",
       "summary": "Read “Building a zero-wakeup macOS capture app and cutting Core ML OCR memory by 4×” alongside “Preserving NULL semantics in DataFusion's expression simplifier”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1028,6 +1155,7 @@
       "name": "Paulo Henrique de Lima Santana",
       "url": "https://phls.com.br/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “My experience at Debian Reunion Brasil 2026” and other articles.",
       "summary": "In “My experience at Debian Reunion Brasil 2026”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Bits from MiniDebConf Toulouse 2024” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1036,6 +1164,7 @@
       "name": "The Robservatory",
       "url": "https://robservatory.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Disable suggested replies in Messages, etc. in macOS 27” and other articles.",
       "summary": "Start with “Disable suggested replies in Messages, etc. in macOS 27” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “A full history of macOS (OS X) release dates and rates”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1044,6 +1173,7 @@
       "name": "Blog of Julian Andres Klode",
       "url": "https://blog.jak-linux.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “Introducing apt-core-json” and other articles.",
       "summary": "For systems programmers, “Introducing apt-core-json” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “The pandemic of incomplete OpenSSL error handling” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1052,6 +1182,7 @@
       "name": "Interfacing Linux",
       "url": "https://interfacinglinux.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “ACASIS 4K 60Hz HDMI Capture Card On Linux” and other articles.",
       "summary": "Start with “ACASIS 4K 60Hz HDMI Capture Card On Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Steam’s Unofficially Official ARM Client For Linux”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1060,6 +1191,7 @@
       "name": "TuM'Fatig",
       "url": "https://www.tumfatig.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “Vim alternatives on OpenBSD” and other articles.",
       "summary": "Read “Vim alternatives on OpenBSD” alongside “Linux Containers (LXC) on Slackware”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1068,6 +1200,7 @@
       "name": "Samuel Henrique",
       "url": "https://samueloph.dev/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and web development through “Distributary: my artwork proposal for Debian 14 \"forky\"” and other articles.",
       "summary": "For systems programmers, “Distributary: my artwork proposal for Debian 14 \"forky\"” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Bringing HTTP/3 to curl on Amazon Linux” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1076,6 +1209,7 @@
       "name": "Optimized by Otto",
       "url": "https://optimizedbyotto.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and developer tools through “Debcraft v1.0 released: Easy, fast and secure way to build Debian packages” and other articles.",
       "summary": "For systems programmers, “Debcraft v1.0 released: Easy, fast and secure way to build Debian packages” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Using multiple git remotes for true distributed version control” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1084,6 +1218,7 @@
       "name": "William Boles",
       "url": "https://williamboles.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and systems programming through “Escaping the Cohabiting Trap in Shared Components” and other articles.",
       "summary": "For programmers familiar with basic syntax, “Escaping the Cohabiting Trap in Shared Components” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Alert Queuing with Windows” and compare the two accounts. Which language features or library choices shape the result?",
       "price": "free"
@@ -1092,6 +1227,7 @@
       "name": "David Noel Ng",
       "url": "https://dnhkng.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Teaching an M4 CPU to Tell Stories with XOR, Popcount and SDOT” and other articles.",
       "summary": "For systems programmers, “Teaching an M4 CPU to Tell Stories with XOR, Popcount and SDOT” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “2x GH200 for LLM inference, Part 4: DeepSeek V4 Flash - SGLang vs vLLM at 1M context” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1100,6 +1236,7 @@
       "name": "Box of Cables",
       "url": "https://www.boxofcables.dev/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Down the rabbit hole: Drag and drop in GNOME Web” and other articles.",
       "summary": "In “Down the rabbit hole: Drag and drop in GNOME Web”, developers operating services can look for the assumptions behind the author’s conclusions. Read “I made an Azure Linux desktop concept to run on my ThinkPad” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1108,6 +1245,7 @@
       "name": "Ayush Kumar Singh",
       "url": "https://ayushsingh.dev/blog",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “My printer only speaks Windows” and other articles.",
       "summary": "In “My printer only speaks Windows”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Embracing AI Prompting” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1116,6 +1254,7 @@
       "name": "Leonardo de Moura",
       "url": "https://leodemoura.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Postmortem for the Kernel Soundness Bug Hunt” and other articles.",
       "summary": "Read “Postmortem for the Kernel Soundness Bug Hunt” alongside “Postmortem for Kernel Soundness Bug #14576”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1124,6 +1263,7 @@
       "name": "0xkato",
       "url": "https://www.0xkato.xyz/blog",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems through “What Codex Actually Sends to the Model” and other articles.",
       "summary": "Read “What Codex Actually Sends to the Model” alongside “How to Research Technical Topics With AI”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1132,6 +1272,7 @@
       "name": "Max Leiter",
       "url": "https://maxleiter.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Running Wayland, X11, GNOME, and KDE natively on an iPad” and other articles.",
       "summary": "Read “Running Wayland, X11, GNOME, and KDE natively on an iPad” alongside “Sandcastle: A web-based Linux desktop environment”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1140,6 +1281,7 @@
       "name": "Oliver Medhurst",
       "url": "https://honk.foo/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Native-only garbage collection” and other articles.",
       "summary": "For systems programmers, “Native-only garbage collection” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Profile-guided dead code elimination” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1148,6 +1290,7 @@
       "name": "Olivia A. Gallucci",
       "url": "https://oliviagallucci.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “iBoot stage (main bootloader) security on macOS” and other articles.",
       "summary": "For systems programmers, “iBoot stage (main bootloader) security on macOS” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Low-Level Bootloader (LLB) Security on macOS” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1156,6 +1299,7 @@
       "name": "Krister Walfridsson’s blog",
       "url": "https://kristerw.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “Part 6: Uninitialized memory” and other articles.",
       "summary": "For developers working on shared codebases, “Part 6: Uninitialized memory” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Part 5: Pointer alignment” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1164,6 +1308,7 @@
       "name": "fREW Schmidt's Foolish Manifesto",
       "url": "https://blog.afoolishmanifesto.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “AI in 2026 and Beyond” and other articles.",
       "summary": "Start with “AI in 2026 and Beyond” and separate the model’s behavior from the role of its input and tools. For developers evaluating AI tools, the archive also includes “Debian and Ubuntu Automatic Updates”. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1172,6 +1317,7 @@
       "name": "Md at debian.org",
       "url": "https://blog.bofh.it/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “systemd has not implemented age verification” and other articles.",
       "summary": "Start with “systemd has not implemented age verification” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Are the IXPs actually critical infrastructure?”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1180,6 +1326,7 @@
       "name": "Music Machinery",
       "url": "https://musicmachinery.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and web development through “Better runtime stats in SmarterPlaylists” and other articles.",
       "summary": "Read “Better runtime stats in SmarterPlaylists” alongside “Introducing Warp”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1188,6 +1335,7 @@
       "name": "0xv1n",
       "url": "https://0xv1n.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “Introducing MacNoise!” and other articles.",
       "summary": "For developers operating services, “Introducing MacNoise!” is a starting point to identify dependencies and possible points of failure. Follow it with “Remote Session Enumeration via Undocumented Windows APIs” and compare the two accounts. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1196,6 +1344,7 @@
       "name": "Matt Brunt",
       "url": "https://brunty.me/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “De-Googling My Email, Contacts, and Calendar” and other articles.",
       "summary": "Start with “De-Googling My Email, Contacts, and Calendar” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “Useful macOS Software”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1204,6 +1353,7 @@
       "name": "NTDEV",
       "url": "https://ntdotdev.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “State of the Windows: What is going on with Windows 11?” and other articles.",
       "summary": "In “State of the Windows: What is going on with Windows 11?”, systems programmers can look for the assumptions behind the author’s conclusions. Read “State of the Windows: How many layers of UI inconsistencies are in Windows 11?” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1212,6 +1362,7 @@
       "name": "Chris Titus Tech",
       "url": "https://christitus.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Windows is dying” and other articles.",
       "summary": "Read “Windows is dying” alongside “Play Fortnite on Fedora Linux with EAC v2”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1220,6 +1371,7 @@
       "name": "Adventures in Linux and KDE",
       "url": "https://pointieststick.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “Remote desktop on KDE… those madlads have finally done it” and other articles.",
       "summary": "In “Remote desktop on KDE… those madlads have finally done it”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Interview with Michael Tunnell about KDE’s 30th birthday” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1228,6 +1380,7 @@
       "name": "Der Flounder",
       "url": "https://derflounder.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Deploying Jamf App Catalog apps on macOS Golden Gate using Blueprints in Jamf Pro” and other articles.",
       "summary": "In “Deploying Jamf App Catalog apps on macOS Golden Gate using Blueprints in Jamf Pro”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Managing Local Network access settings on macOS Golden Gate using Blueprints in Jamf Pro” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1236,6 +1389,7 @@
       "name": "gingerBill",
       "url": "https://www.gingerbill.org/article/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore hardware and graphics and systems programming through “Virtual Memory in Practice” and other articles.",
       "summary": "Start with “Virtual Memory in Practice” and relate an implementation decision to the limits of a device. For developers exploring hardware or graphics, the archive also includes “Virtual Memory”. Which constraints come from the device and which come from the software?",
       "price": "free"
@@ -1244,6 +1398,7 @@
       "name": "Ittavern.com",
       "url": "https://ittavern.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Podman Quadlet Troubleshooting on Linux” and other articles.",
       "summary": "Start with “Podman Quadlet Troubleshooting on Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Fail-safe method to revert change in Linux”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1252,6 +1407,7 @@
       "name": "Dedoimedo",
       "url": "https://www.dedoimedo.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “CrossOver drives management peril in macOS (and Linux)” and other articles.",
       "summary": "Read “CrossOver drives management peril in macOS (and Linux)” alongside “Linux application stores, trust and utility”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1260,6 +1416,7 @@
       "name": "Martin-Éric Racine",
       "url": "https://q-funk.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “Transitioning OpenSSH to PQC” and other articles.",
       "summary": "Read “Transitioning OpenSSH to PQC” alongside “Refactoring Debian's dhcpcd packaging”. A useful exercise for developers operating services is to identify dependencies and possible points of failure. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1268,6 +1425,7 @@
       "name": "Andros Fenollosa Blog",
       "url": "https://en.andros.dev/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and developer tools through “Native desktop apps with Clojure, cljfx and GraalVM (macOS, Linux and Windows)” and other articles.",
       "summary": "For systems programmers, “Native desktop apps with Clojure, cljfx and GraalVM (macOS, Linux and Windows)” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Playing chess over IRC from Emacs, even against a bot” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1276,6 +1434,7 @@
       "name": "CubicleNate.com",
       "url": "https://cubiclenate.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Linux Saloon 229 | Application Potluck” and other articles.",
       "summary": "Read “Linux Saloon 229 | Application Potluck” alongside “Linux Saloon 228 | Open Mic Night, AI Tools Discussion”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1284,6 +1443,7 @@
       "name": "Ignorance is bliss...",
       "url": "https://cullmann.dev/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “KDE - End of Year Fundraiser 2026” and other articles.",
       "summary": "In “KDE - End of Year Fundraiser 2026”, developers operating services can look for the assumptions behind the author’s conclusions. Read “KDE Gear 25.12 with improved Wayland window activation for Kate & Konsole” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1292,6 +1452,7 @@
       "name": "Bit Stampede",
       "url": "https://bitstampede.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Sweet16 4.0 Public Beta for macOS released” and other articles.",
       "summary": "Read “Sweet16 4.0 Public Beta for macOS released” alongside “One path to better documentation”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1300,6 +1461,7 @@
       "name": "Jonathan Carter",
       "url": "https://jonathancarter.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “My SSH Hardening Config on Debian” and other articles.",
       "summary": "Start with “My SSH Hardening Config on Debian” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “DebConf26 – Santa Fe, Argentina”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1308,6 +1470,7 @@
       "name": "kenhys",
       "url": "https://kenhys.hatenablog.jp/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “dh-bazel has been accepted into the Debian archive” and other articles.",
       "summary": "For systems programmers, “dh-bazel has been accepted into the Debian archive” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Testing Japanese IMEs on virtual desktops with virt-japanese-desktop” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1316,6 +1479,7 @@
       "name": "Sergio Cipriano",
       "url": "https://sergiocipriano.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “Mixing Debian-packaged Neovim plugins with Lazy.nvim” and other articles.",
       "summary": "For developers refining their workflow, “Mixing Debian-packaged Neovim plugins with Lazy.nvim” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Using socat to create a TCP Proxy” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1324,6 +1488,7 @@
       "name": "Vasudev Kamath",
       "url": "https://copyninja.in/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “Adding BIOS and Other Architecture support for debian-cloud-mkosi” and other articles.",
       "summary": "In “Adding BIOS and Other Architecture support for debian-cloud-mkosi”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Experiment: Debian Cloud/VM Images using mkosi” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1332,6 +1497,7 @@
       "name": "The Changelog",
       "url": "https://changelog.complete.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “A Long-Time Debian Developer Tries Modern NetBSD on a 1998 Alpha” and other articles.",
       "summary": "For systems programmers, “A Long-Time Debian Developer Tries Modern NetBSD on a 1998 Alpha” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “What is this AI slop bug report trying to achieve?” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1340,6 +1506,7 @@
       "name": "Adrian Chadd's Ramblings",
       "url": "https://adrianchadd.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read personal accounts of systems programming and software engineering on Adrian Chadd's Ramblings.",
       "summary": "For systems programmers, “Seeing an uptick in FreeBSD wireless contributions, or \"yes you gotta make a community by making a community\"” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Code Challenge Interviews are Dead, or \"Why the fuck were companies doing these in the first place?\"” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1348,6 +1515,7 @@
       "name": "Maytham Alsudany",
       "url": "https://maytham.aezign.au/blog",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and web development through “Relicensing the entire Debian wiki (part 1)” and other articles.",
       "summary": "Read “Relicensing the entire Debian wiki (part 1)” alongside “Menus without JavaScript”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1356,6 +1524,7 @@
       "name": "Michel Lind",
       "url": "https://michel-slm.name/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Hello (again) Debian!” and other articles.",
       "summary": "In “Hello (again) Debian!”, systems programmers can look for the assumptions behind the author’s conclusions. Read “The D&D alignments of developers w.r.t. AI” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1364,6 +1533,7 @@
       "name": "Unixbhaskar's Blog",
       "url": "https://unixbhaskar.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and systems programming through “CGIT Fun With Git Web Interface” and other articles.",
       "summary": "For developers refining their workflow, “CGIT Fun With Git Web Interface” is a starting point to map out the work a tool handles and what remains manual. Follow it with “Linux Antipattern Flooding The Internet” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1372,6 +1542,7 @@
       "name": "Daniel Baumann",
       "url": "https://blog.daniel-baumann.ch/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Debian: Modernizing iperf/iperf3 and introducing fireperf” and other articles.",
       "summary": "For systems programmers, “Debian: Modernizing iperf/iperf3 and introducing fireperf” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Debian Fast Forward: An alternative backports repository” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1380,6 +1551,7 @@
       "name": "Don Marti",
       "url": "https://blog.zgp.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “open source as credential building?” and other articles.",
       "summary": "In “open source as credential building?”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Texas Linux Fest Q and A” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1388,6 +1560,7 @@
       "name": "Yoon's Blog",
       "url": "https://www.naut.ca/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “ARM64 VM on macOS with libvirt + QEMU (2026)” and other articles.",
       "summary": "For systems programmers, “ARM64 VM on macOS with libvirt + QEMU (2026)” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “The Hackintosh Reborn... with AI” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1396,6 +1569,7 @@
       "name": "feyor.sh (Blog)",
       "url": "https://feyor.sh/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “NixOS bring-up on an Alibaba RISC-V board” and other articles.",
       "summary": "Start with “NixOS bring-up on an Alibaba RISC-V board” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Infecting the Steam Link with NixOS”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1404,6 +1578,7 @@
       "name": "The Mythical Engineer",
       "url": "https://themythicalengineer.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and web development through “CUDA Tutorial for Beginners: Adding Two Arrays on a GPU” and other articles.",
       "summary": "Read “CUDA Tutorial for Beginners: Adding Two Arrays on a GPU” alongside “The Complete Guide to React Native Build Optimization”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1412,6 +1587,7 @@
       "name": "Wade Tregaskis",
       "url": "https://wadetregaskis.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “VMware Fusion crashing on VM launch on macOS 27 Golden Gate” and other articles.",
       "summary": "In “VMware Fusion crashing on VM launch on macOS 27 Golden Gate”, systems programmers can look for the assumptions behind the author’s conclusions. Read “macOS 27 Golden Gate does not actually support CoreStorage volumes” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1420,6 +1596,7 @@
       "name": "eerielinux",
       "url": "https://eerielinux.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and systems programming through “FreeBSD on the Laptop – for End Users (Part 1a: Updating from the CLI)” and other articles.",
       "summary": "For developers refining their workflow, “FreeBSD on the Laptop – for End Users (Part 1a: Updating from the CLI)” is a starting point to map out the work a tool handles and what remains manual. Follow it with “FreeBSD on the Laptop – for End Users (Part 0: Introduction)” and compare the two accounts. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1428,6 +1605,7 @@
       "name": "Major Hayden",
       "url": "https://major.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Texas Linux Fest is special” and other articles.",
       "summary": "Read “Texas Linux Fest is special” alongside “AI, engineering fears, and Dune”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1436,6 +1614,7 @@
       "name": "Carl Schwan",
       "url": "https://carlschwan.eu/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and web development through “Renovate for KDE” and other articles.",
       "summary": "Read “Renovate for KDE” alongside “Modern, Stable APIs for Your Nextcloud Application”. A useful exercise for developers refining their workflow is to map out the work a tool handles and what remains manual. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1444,6 +1623,7 @@
       "name": "Isoken Ibizugbe",
       "url": "https://isokenibizugbe.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and systems programming through “Seeing Accessibility in Debian” and other articles.",
       "summary": "Start with “Seeing Accessibility in Debian” and trace how an implementation choice affects a web application. For web developers, the archive also includes “Wrapping Up My Outreachy Internship at Debian”. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -1452,6 +1632,7 @@
       "name": "BitBank Software",
       "url": "https://bitbanksoftware.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “How to read codes from (many) IR remote controls with as little code as possible” and other articles.",
       "summary": "Read “How to read codes from (many) IR remote controls with as little code as possible” alongside “Really really fast GPIO on Linux”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1460,6 +1641,7 @@
       "name": "Juan Manuel Méndez Rey",
       "url": "https://vejeta.com/es/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and hardware and graphics through “Hello, Planet Debian” and other articles.",
       "summary": "Start with “Hello, Planet Debian” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “The Bub's Brothers: a 21 year old ITP comes back to play”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1468,6 +1650,7 @@
       "name": "Righteous IT",
       "url": "https://righteousit.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore developer tools and systems programming through “Dealing With Binary Data In The Linux Shell” and other articles.",
       "summary": "In “Dealing With Binary Data In The Linux Shell”, developers refining their workflow can look for the assumptions behind the author’s conclusions. Read “Linux Software RAID Superblocks” next. Which steps are specific to one environment and which could you reuse?",
       "price": "free"
@@ -1476,6 +1659,7 @@
       "name": "D-Mac's Stuff",
       "url": "https://blog.djmnet.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and infrastructure through “Programmer PROLOG a I’m” and other articles.",
       "summary": "Read “Programmer PROLOG a I’m” alongside “How a Nonstandard OS Led to Unix Standards”. A useful exercise for programmers familiar with basic syntax is to trace one programming decision back to the problem it solves. Which language features or library choices shape the result?",
       "price": "free"
@@ -1484,6 +1668,7 @@
       "name": "Thadeu Lima de Souza Cascardo",
       "url": "https://cascardo.eti.br/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Restricting device memory usage on Linux 7.3” and other articles.",
       "summary": "For systems programmers, “Restricting device memory usage on Linux 7.3” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Overriding ACPI tables on Debian” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1492,6 +1677,7 @@
       "name": "Zen and the art of Digicams",
       "url": "https://lambdacreate.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “Random Script: transcribe.sh” and other articles.",
       "summary": "Read “Random Script: transcribe.sh” alongside “Running in Memory”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1500,6 +1686,7 @@
       "name": "Georg's Log",
       "url": "https://gms.tf/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Synchronizing Clipboards across two Wayland Compositors” and other articles.",
       "summary": "In “Synchronizing Clipboards across two Wayland Compositors”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Better Datamash Build Story with Meson” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1508,6 +1695,7 @@
       "name": "Kami's Corner",
       "url": "https://kami.bearblog.dev/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “You aren't losing Linux” and other articles.",
       "summary": "Start with “You aren't losing Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “a quick blogpost about funny software licenses”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1516,6 +1704,7 @@
       "name": "Lennart Poettering – Pid Eins",
       "url": "https://0pointer.net/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Mastodon Stories for systemd v262” and other articles.",
       "summary": "For systems programmers, “Mastodon Stories for systemd v262” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Mastodon Stories for systemd v261” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1524,6 +1713,7 @@
       "name": "Veit's Blog",
       "url": "https://blog.veitheller.de/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Simple Sudoku Solvers SIII, EII: Assembly” and other articles.",
       "summary": "In “Simple Sudoku Solvers SIII, EII: Assembly”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Once the Cheat Code Is There” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1532,6 +1722,7 @@
       "name": "Das Bityard",
       "url": "https://blog.bityard.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “BARK: The Toll-Free BBS for 90's Teens” and other articles.",
       "summary": "Start with “BARK: The Toll-Free BBS for 90's Teens” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Filling in the Gaps: HTTPS/TLS Certificates”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1540,6 +1731,7 @@
       "name": "Scali’s OpenBlog",
       "url": "https://scalibq.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and hardware and graphics through “Windows 11 26H2: not for everyone?” and other articles.",
       "summary": "Start with “Windows 11 26H2: not for everyone?” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “On rendering and solved problems”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1548,6 +1740,7 @@
       "name": "peteronprogramming",
       "url": "https://peteronprogramming.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Post-mortem debuggable, minimal-size memory dumps on macOS” and other articles.",
       "summary": "For systems programmers, “Post-mortem debuggable, minimal-size memory dumps on macOS” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Diagnosing bugs preventing sleep on Windows” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1556,6 +1749,7 @@
       "name": "Ludovic Rousseau",
       "url": "https://blog.apdu.fr/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “macOS Golden Gate and smart cards status” and other articles.",
       "summary": "For systems programmers, “macOS Golden Gate and smart cards status” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Security issues reported by an AI tool in CCID driver” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1564,6 +1758,7 @@
       "name": "A journey into a wild pointer",
       "url": "https://carette.xyz/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “AI stance is not binary” and other articles.",
       "summary": "Read “AI stance is not binary” alongside “A minimal kernel in Swift, running in QEMU”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1572,6 +1767,7 @@
       "name": "Gunnar Wolf",
       "url": "https://gwolf.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “The Origins of GPU Computing” and other articles.",
       "summary": "Start with “The Origins of GPU Computing” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “As far as LLMs go in Debian, I think that 936241857”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1580,6 +1776,7 @@
       "name": "Armaan Gomes",
       "url": "https://armaangomes.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Building a GPU in 24 hours and winning HackMIT” and other articles.",
       "summary": "In “Building a GPU in 24 hours and winning HackMIT”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Running DOOM on our Custom CPU and Going Viral” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1588,6 +1785,7 @@
       "name": "datagirl.xyz",
       "url": "https://datagirl.xyz/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Bringing oneko to KDE on Wayland” and other articles.",
       "summary": "Start with “Bringing oneko to KDE on Wayland” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “New email address”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1596,6 +1794,7 @@
       "name": "mmagueta",
       "url": "https://marcosmagueta.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “A Roman name for software” and other articles.",
       "summary": "Read “A Roman name for software” alongside “The Great Passage, the NT Kernel, the Georgic Vine and the Sanctification of the Mundane”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1604,6 +1803,7 @@
       "name": "Andrew Cater",
       "url": "https://flosslinuxblog.blogspot.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Debian 11 is at end of life from Long Term Support” and other articles.",
       "summary": "In “Debian 11 is at end of life from Long Term Support”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Back in Cambridge - this time for media testing / media release 20261121” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1612,6 +1812,7 @@
       "name": "Wonderings of a SAT geek",
       "url": "https://www.msoos.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering through “CryptoMiniSat on XNF Benchmarks, Revisited” and other articles.",
       "summary": "In “CryptoMiniSat on XNF Benchmarks, Revisited”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Ganak: The Making of a Versatile, High Performance Model Counter” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1620,6 +1821,7 @@
       "name": "Native Guru",
       "url": "https://nativeguru.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Read personal accounts of systems programming and developer tools on Native Guru.",
       "summary": "Read “Seven years of bitwise: a weekend project, a Hackernews front page, and the long road into Debian” alongside “Bitwise – Terminal based bit manipulator”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1628,6 +1830,7 @@
       "name": "Daniel Lange's blog",
       "url": "https://daniel-lange.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and web development through “Getting AVIF thumbnails in XFCE4 thunar (Debian Trixie)” and other articles.",
       "summary": "Start with “Getting AVIF thumbnails in XFCE4 thunar (Debian Trixie)” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Getting scanning to work with Gimp on Trixie”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1636,6 +1839,7 @@
       "name": "sdz-mods.com",
       "url": "https://sdz-mods.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “SGI O2 RM7000C@800MHz – CPU upgrade and OC guide” and other articles.",
       "summary": "For systems programmers, “SGI O2 RM7000C@800MHz – CPU upgrade and OC guide” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “SGI O2 CPU PROM emulator” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1644,6 +1848,7 @@
       "name": "Emmanuel Kasper",
       "url": "https://00formicapunk00.wordpress.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Isolated VSCode/VSCodium development environment in a Virtual Machine” and other articles.",
       "summary": "In “Isolated VSCode/VSCodium development environment in a Virtual Machine”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Create a development VM using Debian cloud images” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1652,6 +1857,7 @@
       "name": "Andy Simpkins",
       "url": "https://blog.koipond.org.uk/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “A quick experiment with vibe coding” and other articles.",
       "summary": "Read “A quick experiment with vibe coding” alongside “My first go at tracking down a kernel bug…”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1660,6 +1866,7 @@
       "name": "Yotam's blog",
       "url": "https://yotam.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Rust Programmers Have Commitment Issues” and other articles.",
       "summary": "For systems programmers, “Rust Programmers Have Commitment Issues” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “How Can I Learn While Using AI?” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1668,6 +1875,7 @@
       "name": "Kernel Anxiety",
       "url": "https://blog.kernelanxiety.dev/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and developer tools through “λ - a minimal coding agent in Lisp (build log)” and other articles.",
       "summary": "Start with “λ - a minimal coding agent in Lisp (build log)” and trace one programming decision back to the problem it solves. For programmers familiar with basic syntax, the archive also includes “Things I love about Pi”. Which language features or library choices shape the result?",
       "price": "free"
@@ -1676,6 +1884,7 @@
       "name": "see shy jo",
       "url": "https://joeyh.name/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Debian and the sirens” and other articles.",
       "summary": "Read “Debian and the sirens” alongside “no LLM code in dependencies”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1684,6 +1893,7 @@
       "name": "HunterDavis.com",
       "url": "https://hunterdavis.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore programming and systems programming through “Steam on Android is Workable, Performant, and Brittle” and other articles.",
       "summary": "For programmers familiar with basic syntax, “Steam on Android is Workable, Performant, and Brittle” is a starting point to trace one programming decision back to the problem it solves. Follow it with “Full GPU Accelerated ARM64 Steam on Unrooted Termux, Because Why Not?” and compare the two accounts. Which language features or library choices shape the result?",
       "price": "free"
@@ -1692,6 +1902,7 @@
       "name": "A Caffeinated Blog",
       "url": "https://caffeinated.bearblog.dev/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “Full Migration to Linux” and other articles.",
       "summary": "Start with “Full Migration to Linux” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Finally, the Homelab”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1700,6 +1911,7 @@
       "name": "Iago's Blog",
       "url": "https://iagoleal.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “The Quantum Mechanics of Discrete Optimization I” and other articles.",
       "summary": "In “The Quantum Mechanics of Discrete Optimization I”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “Encrypted Void Linux Installation Booting From EFI Stub” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1708,6 +1920,7 @@
       "name": "Parallel Thoughts",
       "url": "https://parallelthoughts.xyz/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Learning Linux IO: Part 1” and other articles.",
       "summary": "Start with “Learning Linux IO: Part 1” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “On Patience, and the Joy of Programming”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1716,6 +1929,7 @@
       "name": "Enrico Zini",
       "url": "https://www.ezini.eu/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and infrastructure through “Gnome refusing to suspend” and other articles.",
       "summary": "For systems programmers, “Gnome refusing to suspend” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Sandboxing pre-commit” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1724,6 +1938,7 @@
       "name": "weinholt.se",
       "url": "https://weinholt.se/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and developer tools through “The State of Chez Scheme in Debian” and other articles.",
       "summary": "Start with “The State of Chez Scheme in Debian” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Akku.scm 1.2.0 released”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1732,6 +1947,7 @@
       "name": "Mitesh Shah",
       "url": "https://oxal.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “Testing my WD SN7100 4TB SSD” and other articles.",
       "summary": "For developers working on shared codebases, “Testing my WD SN7100 4TB SSD” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Discord Screen Share Broken on KDE Wayland? Here's the fix” and compare the two accounts. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1740,6 +1956,7 @@
       "name": "cakehonolulu's blog",
       "url": "https://cakehonolulu.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore hardware and graphics and systems programming through “Linux on the Sega 32X. Who needs hardware synchronization primitives anyway?” and other articles.",
       "summary": "In “Linux on the Sega 32X. Who needs hardware synchronization primitives anyway?”, developers exploring hardware or graphics can look for the assumptions behind the author’s conclusions. Read “Linux on the Atari Jaguar. No, really” next. Which constraints come from the device and which come from the software?",
       "price": "free"
@@ -1748,6 +1965,7 @@
       "name": "Ryan Chung",
       "url": "https://nekrozqliphort.github.io/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “Learner's Notes: Linux membarrier() System Call - Details of Asymmetric Fences” and other articles.",
       "summary": "Read “Learner's Notes: Linux membarrier() System Call - Details of Asymmetric Fences” alongside “Learner's Notes: Alignment and padding - What does [[no_unique_address]] do?”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1756,6 +1974,7 @@
       "name": "Algorithmic Assertions",
       "url": "https://algassert.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Unfathomable bugs #10: The Broken Windows Build” and other articles.",
       "summary": "In “Unfathomable bugs #10: The Broken Windows Build”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Who is John Quarmack?” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1764,6 +1983,7 @@
       "name": "Jonathan Wiltshire",
       "url": "https://www.jwiltshire.org.uk/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Streamlining Debian Updates with AI: The Stable Update Adviser” and other articles.",
       "summary": "Start with “Streamlining Debian Updates with AI: The Stable Update Adviser” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Debian stable updates explained: security, updates, and point releases”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1772,6 +1992,7 @@
       "name": "Sergio Durigan Junior",
       "url": "https://blog.sergiodj.net/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Fixing a 20+ year old bug in Debian curl” and other articles.",
       "summary": "Start with “Fixing a 20+ year old bug in Debian curl” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Debian Bug Squashing Party Brazil 2025”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1780,6 +2001,7 @@
       "name": "Tom's Blog",
       "url": "https://gagor.pro",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “How to run Terraform providers not meant for Apple Silicon with Rosetta” and other articles.",
       "summary": "Start with “How to run Terraform providers not meant for Apple Silicon with Rosetta” and identify dependencies and possible points of failure. For developers operating services, the archive also includes “Ubuntu variant optimized with x86-64-v3”. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1788,6 +2010,7 @@
       "name": "kiennt26's home",
       "url": "https://ntk148v.github.io/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and data storage through “Some Thoughts about AI and Software Development” and other articles.",
       "summary": "Read “Some Thoughts about AI and Software Development” alongside “Bloom Filter in Go”. A useful exercise for developers evaluating AI tools is to separate the model’s behavior from the role of its input and tools. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1796,6 +2019,7 @@
       "name": "Baltazar Studios",
       "url": "https://baltazarstudios.com/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “A Calculator (7): Writing Microcode for a CPU You Just Invented” and other articles.",
       "summary": "Read “A Calculator (7): Writing Microcode for a CPU You Just Invented” alongside “A Calculator (6): Designing the CPU”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1804,6 +2028,7 @@
       "name": "wingolog",
       "url": "https://wingolog.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and web development through “the value of a performance oracle” and other articles.",
       "summary": "In “the value of a performance oracle”, developers working on shared codebases can look for the assumptions behind the author’s conclusions. Read “nominal types in webassembly” next. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1812,6 +2037,7 @@
       "name": "Amit Prasad's Blog",
       "url": "https://amit.prasad.me/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “The only sane way to use Linux” and other articles.",
       "summary": "In “The only sane way to use Linux”, systems programmers can look for the assumptions behind the author’s conclusions. Read “The silent death of Good Code” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1820,6 +2046,7 @@
       "name": "Arhan's Homepage",
       "url": "https://arhan.sh/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Native Instant Space Switching on MacOS” and other articles.",
       "summary": "In “Native Instant Space Switching on MacOS”, systems programmers can look for the assumptions behind the author’s conclusions. Read “Bring Back the Paragraph” next. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1828,6 +2055,7 @@
       "name": "Mere Linux",
       "url": "https://merelinux.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and hardware and graphics through “A New Package Manager” and other articles.",
       "summary": "Read “A New Package Manager” alongside “The Road Ahead”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1836,6 +2064,7 @@
       "name": "Tomasz Dunia",
       "url": "https://blog.tomaszdunia.pl/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Desktop Linux for any Android [ENG 🇬🇧]” and other articles.",
       "summary": "Read “Desktop Linux for any Android [ENG 🇬🇧]” alongside “OpenClaw - Personal AI Assistant [ENG 🇬🇧]”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1844,6 +2073,7 @@
       "name": "Watch This Space",
       "url": "https://wts.dev/posts/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “How I \"hacked\" ChatGPT Atlas... and why it wasn't patched” and other articles.",
       "summary": "In “How I \"hacked\" ChatGPT Atlas... and why it wasn't patched”, developers evaluating AI tools can look for the assumptions behind the author’s conclusions. Read “DirtyDict: Escaping the macOS Sandbox and wrecking havoc” next. Which claims rest on observed results, and which would need a controlled test?",
       "price": "free"
@@ -1852,6 +2082,7 @@
       "name": "AdamW on Linux and more",
       "url": "https://happyassassin.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “CI and LLM review on Fedora Forge with Forgejo Actions” and other articles.",
       "summary": "Start with “CI and LLM review on Fedora Forge with Forgejo Actions” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “A half-assed assessment of open source AI code review tools”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1860,6 +2091,7 @@
       "name": "[bobulate]",
       "url": "https://euroquis.nl/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Debian SBuild for FreeBSD People” and other articles.",
       "summary": "Read “Debian SBuild for FreeBSD People” alongside “FreeBSD 14-to-15 Upgrade (Intel)”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1868,6 +2100,7 @@
       "name": "Simon Josefsson's blog",
       "url": "https://blog.josefsson.org/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming through “Debian Libre Live 13.3.0 is released!” and other articles.",
       "summary": "For systems programmers, “Debian Libre Live 13.3.0 is released!” is a starting point to connect a low-level design choice to its effect on a running program. Follow it with “Debian Taco – Towards a GitSecDevOps Debian” and compare the two accounts. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1876,6 +2109,7 @@
       "name": "Dima Kogan",
       "url": "https://notes.secretsauce.net/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “Meshroom packaged for Debian” and other articles.",
       "summary": "Read “Meshroom packaged for Debian” alongside “Using libpython3 without linking it in; and old Python, g++ compatibility patches”. A useful exercise for systems programmers is to connect a low-level design choice to its effect on a running program. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1884,6 +2118,7 @@
       "name": "rabbiticTranslator",
       "url": "https://rabbitictranslator.com/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “KDE developer onboarding is good now” and other articles.",
       "summary": "Read “KDE developer onboarding is good now” alongside “You can contribute to KDE with non-C++ code”. A useful exercise for developers working on shared codebases is to identify a trade-off and describe when a different choice could work. What assumptions would change on a larger team or in a different project?",
       "price": "free"
@@ -1892,6 +2127,7 @@
       "name": "Luca Lombardo",
       "url": "https://lukefleed.xyz/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore hardware and graphics and software engineering through “Who Owns the Memory? Part 3: How Big Is your Type?” and other articles.",
       "summary": "Read “Who Owns the Memory? Part 3: How Big Is your Type?” alongside “Who Owns the Memory? Part 2: Who Calls Free?”. A useful exercise for developers exploring hardware or graphics is to relate an implementation decision to the limits of a device. Which constraints come from the device and which come from the software?",
       "price": "free"
@@ -1900,6 +2136,7 @@
       "name": "Joseph Mingrone",
       "url": "https://ftfl.ca/blog/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore systems programming and developer tools through “Seamless login/logout with ZFS Encrypted Home Directories” and other articles.",
       "summary": "Start with “Seamless login/logout with ZFS Encrypted Home Directories” and connect a low-level design choice to its effect on a running program. For systems programmers, the archive also includes “Emacs as an X Clipboard Manager, take 2”. Which conclusions depend on hardware, the runtime or the operating system?",
       "price": "free"
@@ -1908,6 +2145,7 @@
       "name": "Craig Pardey",
       "url": "https://craigpardey.com",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore infrastructure and software engineering through “The Cost of CI/CD Performance” and other articles.",
       "summary": "In “The Cost of CI/CD Performance”, developers operating services can look for the assumptions behind the author’s conclusions. Read “Process Optimization” next. What depends on the deployment environment, and what would you check first if it changed?",
       "price": "free"
@@ -1916,6 +2154,7 @@
       "name": "mark shroyer, dot com",
       "url": "https://markshroyer.com/",
       "addedAt": "2026-12-12T23:12:53Z",
+      "addedBy": "csbuddy",
       "description": "Explore web development and programming through “My package management cheatsheet” and other articles.",
       "summary": "Read “My package management cheatsheet” alongside “Fast Interception of a Path of Geodesic Segments on the Earth Spheroid”. A useful exercise for web developers is to trace how an implementation choice affects a web application. What changes for a visitor when the implementation or browser changes?",
       "price": "free"
@@ -1924,6 +2163,7 @@
       "name": "Bryan Cantrill – The Observation Deck",
       "url": "https://bcantrill.dtrace.org/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study systems engineering decisions through first-person accounts of industry history.",
       "summary": "Bryan Cantrill revisits Sun Microsystems in “What Sun got wrong.” Systems engineers can follow his retrospective and distinguish decisions about technology from decisions about the organization building it.",
       "price": "free"
@@ -1932,6 +2172,7 @@
       "name": "Hal's (Im)Perfect Vision",
       "url": "https://hal2020.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “The Death of Windows Subsystem for Android (WSA)” and other articles on operating systems and performance.",
       "summary": "Systems programmers can use “The Death of Windows Subsystem for Android (WSA)” and “Windows XP’s Twentieth Anniversary” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -1940,6 +2181,7 @@
       "name": "Ritesh Oedayrajsingh Varma",
       "url": "https://rovarma.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “A tale about fixing eBPF spinlock issues in the Linux kernel” and related posts.",
       "summary": "Systems programmers can start with “A tale about fixing eBPF spinlock issues in the Linux kernel” and compare the approach with “From profiling to kernel patch: the journey to an eBPF performance fix”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -1948,6 +2190,7 @@
       "name": "ptrchm",
       "url": "https://ptrchm.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Switching to Linux After 19 Years on macOS” and other articles on operating systems and performance.",
       "summary": "In this archive, systems programmers can explore “Switching to Linux After 19 Years on macOS” alongside “Docker on macOS Without Performance Problems”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -1956,6 +2199,7 @@
       "name": "Chris Down",
       "url": "https://chrisdown.name",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Chris Down for practical perspectives on operating systems and performance.",
       "summary": "Start with “psi-notify: Alerting before CPU/memory/IO becomes oversaturated” and follow it with “Creating controllable D state (uninterruptible sleep) processes”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -1964,6 +2208,7 @@
       "name": "Adepts of 0xCC",
       "url": "https://adepts.of0x.cc/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Adepts of 0xCC.",
       "summary": "In this archive, systems programmers can explore “A story of wifi secrets, UART lockdowns and a damaged flash memory chip” alongside “VBA: overwriting R/W/X memory in a reliable way”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -1972,6 +2217,7 @@
       "name": "Adrian's Security Research",
       "url": "https://s4dbrd.github.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Adrian's Security Research for practical perspectives on operating systems and performance.",
       "summary": "Start with “Windows Runtime Attestation Reports: How the Secure Kernel Vouches for Your Drivers” and follow it with “Reversing BEDaisy.sys: Static Analysis of BattlEye's Kernel Anti-Cheat Driver”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -1980,6 +2226,7 @@
       "name": "Alan Pope",
       "url": "https://blog.popey.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Alan Pope for practical perspectives on operating systems and performance.",
       "summary": "In this archive, systems programmers can explore “Running RISC-V in a VM to test my snaps” alongside “The Threads Algorithm Loves Rage Bait”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -1988,6 +2235,7 @@
       "name": "Bits, Math and Performance(?)",
       "url": "https://bitmath.blogspot.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Bits, Math and Performance(?) for practical perspectives on operating systems and performance.",
       "summary": "In this archive, systems programmers can explore “From Boolean logic to bitmath and SIMD: transitive closure of tiny graphs” alongside “Integer promotion does not help performance”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -1996,6 +2244,7 @@
       "name": "Caius Theory",
       "url": "https://caiustheory.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Caius Theory for practical perspectives on operating systems and performance.",
       "summary": "For systems programmers, “iLO 4 Firmware Upgrade” offers a second perspective on the ideas in “Opening Streetka Boot without Key”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2004,6 +2253,7 @@
       "name": "Erik Schamper",
       "url": "https://schamper.dev/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Dissecting Apple's Sparse Image Format (ASIF)” and other articles on operating systems and performance.",
       "summary": "Systems programmers can use “Dissecting Apple's Sparse Image Format (ASIF)” and “Memory Scanning for the Masses” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2012,6 +2262,7 @@
       "name": "Johnny's Software Lab",
       "url": "https://johnnysswlab.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Performance Debugging with llvm-mca: Simulating the CPU!” and other articles on operating systems and performance.",
       "summary": "Start with “Performance Debugging with llvm-mca: Simulating the CPU!” and follow it with “9 Things Every Fresh Graduate Should Know About Software Performance”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2020,6 +2271,7 @@
       "name": "Mr. Macintosh",
       "url": "https://mrmacintosh.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “macOS Golden Gate 27.2 Update! Everything you need to know.” and other articles on operating systems and performance.",
       "summary": "Systems programmers can use “macOS Golden Gate 27.2 Update! Everything you need to know.” and “macOS Golden Gate 27.0.1 Update! Everything you need to know.” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2028,6 +2280,7 @@
       "name": "Nick Price",
       "url": "https://spun.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Changing Block Size to 512 bytes on SAS and SCSI disks under Ubuntu Linux” and other articles on operating systems and performance.",
       "summary": "Start with “Changing Block Size to 512 bytes on SAS and SCSI disks under Ubuntu Linux” and follow it with “Running Claude Code on FreeBSD via the Linuxulator”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2036,6 +2289,7 @@
       "name": "Raphaël Hertzog",
       "url": "https://raphaelhertzog.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “How to choose your SSH agent with Wayland and systemd” and related posts.",
       "summary": "Start with “How to choose your SSH agent with Wayland and systemd” and follow it with “Debian’s General Resolution on AI and LLM”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2044,6 +2298,7 @@
       "name": "semicomplete",
       "url": "https://www.semicomplete.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from semicomplete.",
       "summary": "Systems programmers can use “Debian 13 boot loop on qemu” and “newpsm framework - A new mouse driver framework for FreeBSD 7.x” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2052,6 +2307,7 @@
       "name": "Tinyhack.com",
       "url": "https://tinyhack.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Using U-Boot to extract Boot Image from Pritom P7” and related posts.",
       "summary": "Start with “Using U-Boot to extract Boot Image from Pritom P7” and follow it with “Reverse Engineering RG35XX Stock Firmware”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2060,6 +2316,7 @@
       "name": "vulns.xyz",
       "url": "https://vulns.xyz",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Writing a Linux executable from scratch with x86_64-unknown-none and Rust” and other articles on operating systems and performance.",
       "summary": "Start with “Writing a Linux executable from scratch with x86_64-unknown-none and Rust” and follow it with “Reproducible Builds: Debian and the case of the missing version string”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2068,6 +2325,7 @@
       "name": "The Eclectic Light Company",
       "url": "https://eclecticlight.co/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from The Eclectic Light Company.",
       "summary": "Start with “Last Week on My Mac: The metadata war is lost” and follow it with “How to get XProtect Remediator to scan your Mac”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2076,6 +2334,7 @@
       "name": "Anish Athalye",
       "url": "https://anishathalye.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Anish Athalye for practical perspectives on operating systems and performance.",
       "summary": "In this archive, systems programmers can explore “Running an Optimal Trace” alongside “Organizing Data Through the Lens of Deduplication”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2084,6 +2343,7 @@
       "name": "Solène Rapenne",
       "url": "https://dataswamp.org/~solene/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Get more memory with zram or zswap” and other articles on operating systems and performance.",
       "summary": "Start with “Get more memory with zram or zswap” and follow it with “Managing Ubuntu desktops \"as code”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2092,6 +2352,7 @@
       "name": "Hopefully Useful",
       "url": "https://blog.hopefullyuseful.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “macOS Needs Its Grid Back” and related posts.",
       "summary": "Systems programmers can start with “macOS Needs Its Grid Back” and compare the approach with “I Couldnt Wait for the New Mac Pro”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2100,6 +2361,7 @@
       "name": "Silent",
       "url": "https://silentsblog.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Silent.",
       "summary": "In this archive, systems programmers can explore “How a 20 year old bug in GTA San Andreas surfaced in Windows 11 24H2” alongside “Discovering BLACKWOOD: Ambitious game on a smaller scale”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2108,6 +2370,7 @@
       "name": "catskull.net",
       "url": "https://catskull.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Using a GameCube controller on macOS (with rumble!)” and related posts.",
       "summary": "Systems programmers can use “Using a GameCube controller on macOS (with rumble!)” and “Quantum Fiber with OpenWrt on a GMKtec NucBoxG9” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2116,6 +2379,7 @@
       "name": "The HFT Guy",
       "url": "https://thehftguy.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse The HFT Guy for practical perspectives on operating systems and performance.",
       "summary": "Systems programmers can start with “Buggy animation in Atlassian BitBucket is wasting half a CPU core at all times” and compare the approach with “The Linux kernel scheduler has been accidentally hardcoded to a maximum of 8 cores for the past 15 years and nobody noticed”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2124,6 +2388,7 @@
       "name": "Taylor's Notes",
       "url": "https://eth0fox.net/notes/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Apple, apparently, lets you write macOS ObjC code in JavaScript.” and other articles on operating systems and performance.",
       "summary": "For systems programmers, “How to fix \"Copying x has paused\"/greyed out folders on macOS Finder.” offers a second perspective on the ideas in “Apple, apparently, lets you write macOS ObjC code in JavaScript.”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2132,6 +2397,7 @@
       "name": "F/OSS Comics",
       "url": "https://fosscomics.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “13. BSD Unix, Part 3 - The Beginning of BSD Unix” and other articles on operating systems and performance.",
       "summary": "For systems programmers, “11. BSD Unix, Part 1 - Unix Code Goes to UC Berkeley” offers a second perspective on the ideas in “13. BSD Unix, Part 3 - The Beginning of BSD Unix”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2140,6 +2406,7 @@
       "name": "Talospace",
       "url": "https://www.talospace.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “CHRP support gone from Linux kernel” and other articles on operating systems and performance.",
       "summary": "Systems programmers can use “CHRP support gone from Linux kernel” and “FreeBSD considering end of ppc64 support” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2148,6 +2415,7 @@
       "name": "Aditya Ravi Shankar",
       "url": "https://www.adityaravishankar.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Guided Keys: A Gentle Piano Game for Listening, Memory, and Musical Discovery” and related posts.",
       "summary": "Start with “Guided Keys: A Gentle Piano Game for Listening, Memory, and Musical Discovery” and follow it with “Color of Sound: A Small Meditation on Hearing, Memory and Light”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2156,6 +2424,7 @@
       "name": "Adventures in PC Emulation",
       "url": "https://martypc.blogspot.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Adventures in PC Emulation for practical perspectives on operating systems and performance.",
       "summary": "For systems programmers, “Emulator Debugging: Halt During Boot” offers a second perspective on the ideas in “PC Floppy Copy Protection: Formaster Copy-Lock”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2164,6 +2433,7 @@
       "name": "Alexander Gromnitsky",
       "url": "https://sigwait.org/~alex/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Making Debian or Fedora persistent live images” and other articles on operating systems and performance.",
       "summary": "For systems programmers, “Emacs on Windows” offers a second perspective on the ideas in “Making Debian or Fedora persistent live images”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2172,6 +2442,7 @@
       "name": "Andrii",
       "url": "https://blog.andr2i.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Notes on how I was creating lvm cache volume” and related posts.",
       "summary": "Systems programmers can use “Notes on how I was creating lvm cache volume” and “Notes from Optimizing CPU-Bound Go Hot Paths” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2180,6 +2451,7 @@
       "name": "Aurélien Jarno",
       "url": "https://blog.aurel32.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “UEFI Unified Kernel Image for Debian Installer on riscv64” and other articles on operating systems and performance.",
       "summary": "Systems programmers can start with “UEFI Unified Kernel Image for Debian Installer on riscv64” and compare the approach with “Debian is switching (back) to GLIBC”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2188,6 +2460,7 @@
       "name": "BattlePenguin",
       "url": "https://battlepenguin.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Installing Gentoo on a 2019 T2 Mac Pro with ZFS” and related posts.",
       "summary": "For systems programmers, “When was the last time RAM was this expensive?” offers a second perspective on the ideas in “Installing Gentoo on a 2019 T2 Mac Pro with ZFS”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2196,6 +2469,7 @@
       "name": "bayindirh",
       "url": "https://blog.bayindirh.io",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “I decided to trust cloud storage” and other articles on operating systems and performance.",
       "summary": "In this archive, systems programmers can explore “I decided to trust cloud storage” alongside “Brain & Background Processes”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2204,6 +2478,7 @@
       "name": "blog.vrplumber.com",
       "url": "https://blog.vrplumber.com/b/categories/snaking/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Interesting Memory Leak with Python 3.12 for PyOpenGL-accelerate” and other articles on operating systems and performance.",
       "summary": "For systems programmers, “Ubuntu 22.04 Python 3.12 pip is broken” offers a second perspective on the ideas in “Interesting Memory Leak with Python 3.12 for PyOpenGL-accelerate”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2212,6 +2487,7 @@
       "name": "Break Into Program",
       "url": "https://www.breakintoprogram.co.uk/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Sega Megadrive Music Driver: Bytecode Processing” and other articles on operating systems and performance.",
       "summary": "Systems programmers can start with “Sega Megadrive Music Driver: Bytecode Processing” and compare the approach with “Sega Megadrive Music Driver: The Z80 Co-Processor”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2220,6 +2496,7 @@
       "name": "Brian Moses",
       "url": "https://blog.briancmoses.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Texas Linux Fest: After the Fact” and other articles on operating systems and performance.",
       "summary": "Systems programmers can use “Texas Linux Fest: After the Fact” and “DIY NAS: 2025 Texas Linux Fest Edition” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2228,6 +2505,7 @@
       "name": "Cadence's Weblog",
       "url": "https://cadence.moe/blog",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Cadence's Weblog for practical perspectives on operating systems and performance.",
       "summary": "Systems programmers can use “Linux kernel 6.9 didn't boot until I turned on SVM” and “Run Ren'py games on Switch Linux (ARM)” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2236,6 +2514,7 @@
       "name": "crescentrose",
       "url": "https://crescentro.se/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Writing a basic Linux device driver when you know nothing about Linux drivers or USB” and related posts.",
       "summary": "Systems programmers can use “Writing a basic Linux device driver when you know nothing about Linux drivers or USB” and “The least painful way to set up a Windows VM on NixOS” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2244,6 +2523,7 @@
       "name": "Csaba Fitzl",
       "url": "https://theevilbit.github.io/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “How a single PostScript file leaks your Mac's memory” and other articles on operating systems and performance.",
       "summary": "Systems programmers can start with “How a single PostScript file leaks your Mac's memory” and compare the approach with “macOS LPE via the .localized directory”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2252,6 +2532,7 @@
       "name": "Daniel P. Gross",
       "url": "https://dgross.ca/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Linux-based Time Machine backup server using Netatalk and ZFS” and related posts.",
       "summary": "For systems programmers, “Making a Linux home server sleep on idle and wake on demand — the simple way” offers a second perspective on the ideas in “Linux-based Time Machine backup server using Netatalk and ZFS”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2260,6 +2541,7 @@
       "name": "datalars",
       "url": "https://datalars.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Fixing macOS' defective sleep mode with a Hammer (...Spoon)” and other articles on operating systems and performance.",
       "summary": "Systems programmers can start with “Fixing macOS' defective sleep mode with a Hammer (...Spoon)” and compare the approach with “Using a Mac Mini as a bedroom PC for Kodi, Moonlight and YouTube”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2268,6 +2550,7 @@
       "name": "Eloy's website",
       "url": "https://eloydegen.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Using QEMU on x86_64 macOS” and other articles on operating systems and performance.",
       "summary": "Systems programmers can start with “Using QEMU on x86_64 macOS” and compare the approach with “The Apple TV and Crystal HD with Linux”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2276,6 +2559,7 @@
       "name": "Fox Ellison-Taylor",
       "url": "https://foxmoss.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Bedrock Linux Is Cool but You Probably Shouldn’t Use It” and other articles on operating systems and performance.",
       "summary": "Systems programmers can use “Bedrock Linux Is Cool but You Probably Shouldn’t Use It” and “Replacing My Linux Desktop With Google Chrome” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2284,6 +2568,7 @@
       "name": "Geek Blight",
       "url": "https://rg3.name",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Geek Blight.",
       "summary": "Start with “Grub no longer detected my Windows installation” and follow it with “Delay loading amdgpu to get to the LUKS prompt faster”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2292,6 +2577,7 @@
       "name": "Here be dragons",
       "url": "https://err.no/personal/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Here be dragons for practical perspectives on operating systems and performance.",
       "summary": "In this archive, systems programmers can explore “FOSDEM talk: systemd in Debian” alongside “Resigning as a Debian systemd maintainer”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2300,6 +2586,7 @@
       "name": "HisVirusness",
       "url": "https://hisvirusness.com",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from HisVirusness.",
       "summary": "Systems programmers can start with “Linux Now Has 10% Marketshare!?!” and compare the approach with “The Third Way of Using Linux”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2308,6 +2595,7 @@
       "name": "Ivan Molodetskikh’s Webpage",
       "url": "https://bxt.rs/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Using Fedora Silverblue for Compositor Development” and other articles on operating systems and performance.",
       "summary": "Start with “Using Fedora Silverblue for Compositor Development” and follow it with “Just How Much Faster Are the GNOME 46 Terminals?”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2316,6 +2604,7 @@
       "name": "Jan Bambas",
       "url": "https://www.janbambas.cz/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Jan Bambas.",
       "summary": "Systems programmers can start with “Intel Rapid Storage Technology disappears on Windows 10 and more” and compare the approach with “Automatically attaching child and test-spawned Firefox processes in Visual Studio IDE”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2324,6 +2613,7 @@
       "name": "Joshua Liu",
       "url": "https://pilledtexts.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Script for Instantly Adding Images to a Hugo Webpage (macOS)” and other articles on operating systems and performance.",
       "summary": "Systems programmers can use “Script for Instantly Adding Images to a Hugo Webpage (macOS)” and “Script to Automate Deploying Open WebUI on macOS” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2332,6 +2622,7 @@
       "name": "JT Olio",
       "url": "https://www.jtolio.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Python 3, Pygame, and Debian Bookworm on the Miyoo A30” and other articles on operating systems and performance.",
       "summary": "Start with “Python 3, Pygame, and Debian Bookworm on the Miyoo A30” and follow it with “A \"Pure Go\" Linux environment, ported by Claude, inspired by Fabrice Bellard”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2340,6 +2631,7 @@
       "name": "Kostya's Boring Codec World",
       "url": "https://codecs.multimedia.cx/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Kostya's Boring Codec World for practical perspectives on operating systems and performance.",
       "summary": "Systems programmers can start with “A bit about really ancient format” and compare the approach with “An unexpected distraction”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2348,6 +2640,7 @@
       "name": "Louis-Philippe Véronneau",
       "url": "https://veronneau.org/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Louis-Philippe Véronneau.",
       "summary": "Systems programmers can use “Reducing the size of initramfs kernel images” and “Montreal's Debian & Stuff - February 2024” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2356,6 +2649,7 @@
       "name": "Maestro",
       "url": "https://blog.lenot.re/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Page Cache: avoiding unnecessary disk I/O” and other articles on operating systems and performance.",
       "summary": "For systems programmers, “Optimisation: CPU profiling” offers a second perspective on the ideas in “Page Cache: avoiding unnecessary disk I/O”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2364,6 +2658,7 @@
       "name": "Matthew McPherrin",
       "url": "https://mcpherrin.ca/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Building mkosi images on macOS” and related posts.",
       "summary": "For systems programmers, “CT: Managing uptime as a CA” offers a second perspective on the ideas in “Building mkosi images on macOS”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2372,6 +2667,7 @@
       "name": "mejo roaming",
       "url": "https://blog.freesources.org/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “debian lts report 2019.10” and related posts.",
       "summary": "Systems programmers can start with “debian lts report 2019.10” and compare the approach with “debian lts report 2019.09”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2380,6 +2676,7 @@
       "name": "MJ Pooladkhay",
       "url": "https://pooladkhay.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from MJ Pooladkhay.",
       "summary": "In this archive, systems programmers can explore “my first patch to the linux kernel” alongside “it’s all about memory”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2388,6 +2685,7 @@
       "name": "Modestas Valauskas",
       "url": "https://modulovalue.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Modestas Valauskas for practical perspectives on operating systems and performance.",
       "summary": "Start with “Benchmarking my parser generator against LLVM: I have a new target” and follow it with “I failed to run Dart on the web (but FYI you can run Linux on the web)”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2396,6 +2694,7 @@
       "name": "Noodles' Emptiness",
       "url": "https://www.earth.li/~noodles/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “What do I want in a Linux distribution?” and other articles on operating systems and performance.",
       "summary": "Start with “What do I want in a Linux distribution?” and follow it with “My CPU died”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2404,6 +2703,7 @@
       "name": "Paperstack",
       "url": "https://paperstack.com/post/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Paperstack.",
       "summary": "Systems programmers can use “PXE Booting Debian with an NFS Root Filesystem” and “Getting a clean boot” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2412,6 +2712,7 @@
       "name": "Peter Cai",
       "url": "https://typeblog.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Read “Arch Linux ARM on ClockworkPi uConsole w/ RPi CM5 and SwayWM” and other articles on operating systems and performance.",
       "summary": "Systems programmers can use “Arch Linux ARM on ClockworkPi uConsole w/ RPi CM5 and SwayWM” and “pass-gocrypt: Yet Another Metadata Encryption Extension for Pass” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2420,6 +2721,7 @@
       "name": "pwning.systems",
       "url": "https://pwning.systems/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse pwning.systems for practical perspectives on operating systems and performance.",
       "summary": "For systems programmers, “Setting Up a Kernel Debugging Environment” offers a second perspective on the ideas in “A tale of a simple Apple kernel bug”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2428,6 +2730,7 @@
       "name": "segments: Yifei Zhan",
       "url": "https://segments.zhan.science/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse segments: Yifei Zhan for practical perspectives on operating systems and performance.",
       "summary": "Systems programmers can use “OpenBSD on PinePhone Pro: First Impression” and “Monitor Upstream Updates for OpenBSD Packages” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2436,6 +2739,7 @@
       "name": "Sleeping Robots",
       "url": "https://sleepingrobots.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Sleeping Robots for practical perspectives on operating systems and performance.",
       "summary": "Systems programmers can start with “Optimizing Echo-TTS: CPU Beats GPU” and compare the approach with “Benchmarking Echo-TTS on Strix Halo”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2444,6 +2748,7 @@
       "name": "SMYCK",
       "url": "https://smyck.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from SMYCK.",
       "summary": "Start with “How to burn 100 GB M-Disc Blu-rays on macOS” and follow it with “How to Add Caching to Your Website”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2452,6 +2757,7 @@
       "name": "sunweaver",
       "url": "https://sunweavers.net/blog/blog/1",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse sunweaver for practical perspectives on operating systems and performance.",
       "summary": "Start with “Debian Edu 13 - Call for Testing” and follow it with “Commenting on the recent Ubuntu Touch review done by @SwitchandClickOfficial on Youtube”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2460,6 +2766,7 @@
       "name": "supakeen's homepage weblog",
       "url": "https://supakeen.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Introducing TeamSBC Linux” and related posts.",
       "summary": "Systems programmers can use “Introducing TeamSBC Linux” and “Cohesive Linux” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2468,6 +2775,7 @@
       "name": "taricorp.net",
       "url": "https://www.taricorp.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “A few CPU hardware bugs” and related posts.",
       "summary": "Start with “A few CPU hardware bugs” and follow it with “Cross-compiling CMake projects for Windows”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2476,6 +2784,7 @@
       "name": "TenFourFox Development",
       "url": "https://tenfourfox.blogspot.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse TenFourFox Development for practical perspectives on operating systems and performance.",
       "summary": "Systems programmers can start with “Mac history echoes in current Mac operating systems” and compare the approach with “CHRP removal shouldn't affect Linux Power Macs”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2484,6 +2793,7 @@
       "name": "The Cool",
       "url": "https://lilysthings.org/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Daily Driving FreeBSD” and related posts.",
       "summary": "Systems programmers can start with “Daily Driving FreeBSD” and compare the approach with “Tiling Window Management on macOS”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2492,6 +2802,7 @@
       "name": "The Mech",
       "url": "https://themech.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse The Mech for practical perspectives on operating systems and performance.",
       "summary": "Start with “Struggling with MySQL performance problems under Linux” and follow it with “Eclipse eating the CPU”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2500,6 +2811,7 @@
       "name": "Thomas",
       "url": "https://thomasw.dev/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Dissecting killbutmakeitlooklikeanaccident.sh and porting it to ARM64” and related posts.",
       "summary": "For systems programmers, “KFENCE - Detecting memory bugs in production kernels” offers a second perspective on the ideas in “Dissecting killbutmakeitlooklikeanaccident.sh and porting it to ARM64”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2508,6 +2820,7 @@
       "name": "Tim Mastny",
       "url": "https://timmastny.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Browse Tim Mastny for practical perspectives on operating systems and performance.",
       "summary": "Start with “Tuning B+ Trees for Memory Performance” and follow it with “Debugging MIT 6.824: Distributed Systems”. For systems programmers, the two posts raise a practical question. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2516,6 +2829,7 @@
       "name": "TimDbg",
       "url": "https://www.timdbg.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from TimDbg.",
       "summary": "For systems programmers, “Weird things I learned while writing an x86 emulator” offers a second perspective on the ideas in “The faker's guide to reading (x86) assembly language”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2524,6 +2838,7 @@
       "name": "Unixism",
       "url": "https://unixism.net/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Windows NT vs. Unix: A design comparison” and related posts.",
       "summary": "Systems programmers can use “Windows NT vs. Unix: A design comparison” and “Real-time Linux is officially part of the kernel after decades of debate” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2532,6 +2847,7 @@
       "name": "Venam",
       "url": "https://venam.net/blog/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Venam.",
       "summary": "Systems programmers can start with “A Compendium of Access Control on Unix-Like OSes” and compare the approach with “The Input Stack on Linux An End-To-End Architecture Overview”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2540,6 +2856,7 @@
       "name": "Volker Krause",
       "url": "https://www.volkerkrause.eu/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Volker Krause.",
       "summary": "Systems programmers can use “KDE Akademy 2026” and “XDG Desktop Portal Location API for KDE applications” to compare the author’s decisions in two different settings. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2548,6 +2865,7 @@
       "name": "Will Warren",
       "url": "https://willwarren.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Building My Own CPU - Part 3: Just Like the Simulations (It Was Not Just Like The Simulations)” and related posts.",
       "summary": "Systems programmers can start with “Building My Own CPU - Part 3: Just Like the Simulations (It Was Not Just Like The Simulations)” and compare the approach with “Install and Use Multiple JDKs with jenv and Homebrew on macOS”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2556,6 +2874,7 @@
       "name": "Willy Tarreau",
       "url": "https://wtarreau.blogspot.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Study operating systems and performance with examples from Willy Tarreau.",
       "summary": "In this archive, systems programmers can explore “Performance comparison of EB trees and CEB trees” alongside “Real-world performance comparison of ebtree/cebtree/rbtree”. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
@@ -2564,6 +2883,7 @@
       "name": "Zack Bartel",
       "url": "https://zackbartel.com/",
       "addedAt": "2026-12-13T13:32:11Z",
+      "addedBy": "csbuddy",
       "description": "Explore operating systems and performance through “Tether: Linux + iPhone” and related posts.",
       "summary": "For systems programmers, “fenriz: A fast, stable tiling Wayland compositor” offers a second perspective on the ideas in “Tether: Linux + iPhone”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
