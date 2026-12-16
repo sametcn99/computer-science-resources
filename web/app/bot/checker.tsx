@@ -28,24 +28,32 @@ function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
       <div>
         <h3 className="font-semibold">
           {r.entry
-            ? r.feedMatch
-              ? 'Feed already in use'
-              : 'Already in the catalog'
+            ? r.siteMatch
+              ? 'Site already in the catalog'
+              : r.feedMatch
+                ? 'Feed already in use'
+                : 'Already in the catalog'
             : 'No exact catalog match'}
         </h3>
         <code>{r.url}</code>
         {r.entry && (
           <p>
             <a href={r.entry.path}>{r.entry.name}</a>
+            {r.siteMatch && (
+              <>
+                <br />
+                Listed URL · <code>{r.entry.url}</code>
+              </>
+            )}
             {r.mapped !== null &&
               (r.mapped ? ' · RSS & Atom source connected' : ' · No feed connected')}
           </p>
         )}
         {r.count > 0 && (
-          <details className="mt-2 text-sm">
-            <summary className="cursor-pointer">
+          <div className="mt-3 text-sm">
+            <p className="font-semibold">
               {r.count} other {r.count === 1 ? 'resource' : 'resources'} on {r.host}
-            </summary>
+            </p>
             <ul>
               {r.related.map((row) => (
                 <li key={row.path}>
@@ -56,7 +64,7 @@ function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
             {r.count > r.related.length && (
               <a href={'/resources?q=' + encodeURIComponent(r.host)}>Search this host</a>
             )}
-          </details>
+          </div>
         )}
       </div>
       {p ? (
@@ -106,7 +114,8 @@ function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Suggest this resource <ArrowUpRight aria-hidden="true" className="size-4!" />
+                {r.siteMatch ? 'Suggest this separate page' : 'Suggest this resource'}{' '}
+                <ArrowUpRight aria-hidden="true" className="size-4!" />
               </a>
               <p className="mt-2 text-sm">
                 Opens GitHub with the URL filled in. Review it before submitting a public issue.

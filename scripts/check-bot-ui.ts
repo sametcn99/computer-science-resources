@@ -71,7 +71,21 @@ try {
     const suggest = page.getByRole('link', { name: 'Suggest this resource' })
     await check('http://127.0.0.1', 'Enter a public HTTPS')
     await check('go.dev/blog?utm_source=test#top', 'Already in the catalog')
+    expect(await page.locator('#check li a').first().isVisible()).toBeTrue()
+    expect(await page.locator('#check details a[href^="/resource/"]').count()).toBe(0)
     expect(await suggest.count()).toBe(0)
+    const blog = '/resource/sametcc.me-blog-99ff08d1c8'
+    for (const address of ['sametcc.me', 'www.sametcc.me/', 'sametcc.me/blog/post']) {
+      await check(address, 'Site already in the catalog')
+      expect(await page.locator('#check a[href="' + blog + '"]').count()).toBe(1)
+      expect(await suggest.count()).toBe(0)
+    }
+    for (const address of ['sametcc.me/blog/', 'https://csbuddy.dev' + blog]) {
+      await check(address, 'Already in the catalog')
+      expect(await page.locator('#check code').first().textContent()).toBe(
+        'https://sametcc.me/blog' + (address.endsWith('/') ? '/' : '')
+      )
+    }
     await check('missing.example.org', 'Access unknown')
     expect(await suggest.count()).toBe(0)
     await check('publisher.example.org/private/test', 'Blocked')

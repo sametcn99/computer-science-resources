@@ -2,11 +2,15 @@
 import { inspectionUrl, type Inspection } from '../../../shared/inspection'
 import { runtime } from '../../../shared/runtime/database'
 import { all } from '../catalog'
-import { repo, resourcePath, type Entry } from '../shared'
+import { origin, repo, resourcePath, type Entry } from '../shared'
 
+const site = (url: URL) => url.hostname.replace(/^www\./, '')
+const details = new Map<string, Entry>()
 const index = new Map<string, Entry[]>()
 for (const entry of all) {
-  const host = new URL(entry.url).hostname
+  details.set(resourcePath(entry), entry)
+  details.set('/resource/' + entry.slug, entry)
+  const host = site(new URL(entry.url))
   const rows = index.get(host) ?? []
   rows.push(entry)
   index.set(host, rows)
@@ -15,23 +19,40 @@ function identity(url: URL) {
   return url.pathname.replace(/\/$/, '') + url.search
 }
 function link(row: Entry) {
-  return { name: row.name, path: resourcePath(row) }
+  return { name: row.name, url: row.url, path: resourcePath(row) }
 }
 export async function inspect(input: string) {
-  const url = inspectionUrl(input)
+  const submitted = inspectionUrl(input)
+  const detail =
+    submitted && (submitted.origin === origin || submitted.origin === 'https://csbuddy.dev')
+      ? details.get(submitted.pathname.replace(/\/$/, ''))
+      : undefined
+  const url = detail ? inspectionUrl(detail.url) : submitted
   if (!url)
     return {
       error: 'Enter a public HTTPS address without passwords, private tokens or custom ports.'
     }
-  const rows = index.get(url.hostname) ?? []
-  const direct = rows.find(
-    (row) => identity(inspectionUrl(row.url) ?? new URL(row.url)) === identity(url)
-  )
+  const rows = index.get(site(url)) ?? []
+  const direct =
+    detail ??
+    rows.find((row) => identity(inspectionUrl(row.url) ?? new URL(row.url)) === identity(url))
   const db = runtime()
   const source = db
     ?.query<{ url: string }, [string]>('SELECT url FROM sources WHERE feed=? LIMIT 1')
     .get(url.href)
-  const entry = direct ?? (source && all.find((row) => row.url === source.url))
+  const feed = source && all.find((row) => row.url === source.url)
+  // Distinguish a listed section from another page on the same site.
+  const parent = rows
+    .filter((row) => {
+      const page = new URL(row.url)
+      const path = page.pathname.replace(/\/$/, '')
+      return path && !page.search && (url.pathname === path || url.pathname.startsWith(path + '/'))
+    })
+    .sort((a, b) => b.url.length - a.url.length)[0]
+  const entry = direct ?? feed ?? parent ?? rows[0]
+  const siteMatch = !!entry && !direct && !feed
+  const covered = !!entry && (!siteMatch || !!parent || (url.pathname === '/' && !url.search))
+
   const mapped =
     entry &&
     db
@@ -58,16 +79,17 @@ export async function inspect(input: string) {
   }
   return {
     url: url.href,
-    host: url.hostname,
+    host: site(url),
+    siteMatch,
     entry: entry ? link(entry) : null,
-    feedMatch: !!entry && !direct,
+    feedMatch: !!feed && !direct,
     mapped: mapped ? !!mapped.feed : null,
     related: related.slice(0, 4).map(link),
     count: related.length,
     policy,
     busy,
     suggest:
-      !entry && policy?.rss
+      !covered && policy?.rss
         ? repo + '/issues/new?' + new URLSearchParams({ template: 'resource.yml', url: url.href })
         : null
   }
