@@ -54,7 +54,6 @@ USER bun
 CMD ["bun", "dist/main.js", "--container"]
 
 FROM catalog-inputs AS webhooks-build
-COPY worker/download.ts ./worker/download.ts
 COPY security ./security
 COPY webhooks ./webhooks
 COPY vault-sync ./vault-sync

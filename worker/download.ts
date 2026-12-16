@@ -2,19 +2,15 @@ import { HttpError, pacer } from './pacing'
 export { HttpError } from './pacing'
 import { checkRobots } from './robots'
 import { signedHeaders } from './signing'
-import { parse } from 'tldts'
-import ipaddr from 'ipaddr.js'
-export function publicAddress(address: string) {
-  return ipaddr.IPv4.isValid(address) && ipaddr.parse(address).range() === 'unicast'
-}
-
-export function domain(url: URL) {
-  const { domain, isIcann, isPrivate } = parse(url.hostname, { allowPrivateDomains: true })
-  return isIcann || isPrivate ? domain : null
-}
+import { domain, publicDestination } from '../shared/public-destination'
+export {
+  domain,
+  publicDestination,
+  publicAddress,
+  maxUrlLength
+} from '../shared/public-destination'
 
 export type Validators = { etag: string | null; modified: string | null }
-export const maxUrlLength = 4096
 
 // Resolve once and pin the TLS socket to that public address. Callers handle redirects.
 export async function publicFetch(
@@ -173,23 +169,4 @@ export async function download(
     linkHeader: response.headers.get('link')?.slice(0, 8192),
     bytes: new Uint8Array(Bun.concatArrayBuffers(chunks)).subarray(0, limit)
   }
-}
-
-export async function publicDestination(url: URL, signal: AbortSignal) {
-  if (
-    url.href.length > maxUrlLength ||
-    url.protocol !== 'https:' ||
-    url.username ||
-    url.password ||
-    url.port ||
-    !domain(url)
-  )
-    throw Error('Invalid destination')
-
-  signal.throwIfAborted()
-  const [resolved] = await Bun.dns.lookup(url.hostname, { family: 4, backend: 'system' })
-  if (!resolved || !publicAddress(resolved.address)) throw Error('Non-public address')
-  const address = new URL(url)
-  address.hostname = resolved.address
-  return address
 }

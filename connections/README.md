@@ -2,6 +2,8 @@
 
 [main.ts](main.ts) runs the local manager and delivery process. [ui.tsx](ui.tsx) provides the management interface, [public-feed.ts](public-feed.ts) reads public CSBuddy data and [vault.ts](vault.ts) handles encrypted snapshots.
 
+The private image includes the [shared destination validator](../shared/public-destination.ts) used by webhook configuration. It does not need crawler code or signing keys.
+
 The client must stay online for deliveries. It uses `~/.csbuddy-private` unless `PRIVATE_STORAGE` is set. The manager listens on loopback port 4325 and personal feeds use port 4326.
 
 ## Build and test

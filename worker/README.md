@@ -4,6 +4,8 @@
 
 [runtime.ts](runtime.ts) owns the SQLite schema and migrations. The worker writes to `CSBUDDY_STORAGE` (default `.storage`). Readers use [shared runtime helpers](../shared/runtime/database.ts). Use a separate directory for [test fixtures](tests/README.md). See [RSS settings](../data/rss/README.md) for live rule updates and Docker mounts.
 
+The worker and webhook clients share [destination validation](../shared/public-destination.ts). Signing, pacing and robots rules stay in the worker.
+
 [Public downloads](download.ts) use the [shared CSBuddyBot User-Agent](../shared/crawler.ts) for feed checks, discovery, previews, icons and rank downloads. See [crawler controls](https://csbuddy.dev/bot#controls).
 
 [Request signing](signing.ts) signs each outbound crawler GET after queueing, including each robots and redirect request. The signature uses the original URL before address pinning. See [key storage and rotation](../docs/maintenance.md) and [verification](../docs/publisher-requests.md#verify-csbuddybot-requests).

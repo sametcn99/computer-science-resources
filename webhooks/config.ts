@@ -2,7 +2,7 @@ import { forumFields, payloadProblem } from '../shared/payloads'
 import { telegramTarget } from '../shared/telegram'
 export { schema } from '../shared/connection-schema'
 import { createHmac } from 'node:crypto'
-import { publicDestination } from '../worker/download'
+import { publicDestination } from '../shared/public-destination'
 import { telegramChat, telegramToken, render, sample, type Config } from '../shared/connections'
 
 function headers(c: Config) {

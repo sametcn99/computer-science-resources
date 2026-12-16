@@ -3,9 +3,10 @@ WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY shared ./shared
+COPY data/rss-config.ts ./data/rss-config.ts
+COPY data/rss/views.json ./data/rss/views.json
 COPY web/app ./web/app
 COPY web/tailwind.css ./web/
-COPY worker/download.ts ./worker/download.ts
 COPY connections ./connections
 COPY webhooks ./webhooks
 COPY security ./security

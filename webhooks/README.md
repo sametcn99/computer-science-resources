@@ -2,6 +2,8 @@
 
 [auth.ts](auth.ts) handles management sessions and forwards signed requests to [main.ts](main.ts). The engine matches events, schedules jobs and sends signed requests to [delivery.ts](delivery.ts). [feeds.ts](feeds.ts) serves personal feeds. [store.ts](store.ts) manages connection state and the delivery queue separately from the worker’s read-only RSS publication.
 
+[Destination checks](config.ts) use the [shared HTTPS validator](../shared/public-destination.ts) independently of the crawler.
+
 Follow a delivery through [delivery.ts](delivery.ts) and [credential-store.ts](credential-store.ts). For connections that run on the subscriber’s computer, see the [Private client](../connections/README.md).
 
 ## Test a local delivery
