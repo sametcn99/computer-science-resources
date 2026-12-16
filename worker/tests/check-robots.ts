@@ -93,3 +93,40 @@ Disallow:
   pause.mockRestore()
 }
 console.log('Verified CSBuddyBot rules, cache, redirects and failed lookups.')
+
+const { inspector } = await import('../inspector')
+const { parseRobots } = await import('../robots')
+let reads = 0
+const handle = inspector(async (target) => {
+  reads++
+  expect(target.href).toBe('https://publisher.example.org/robots.txt')
+  return parseRobots(
+    'User-agent: *\nDisallow: /\nUser-agent: CSBuddyBot\nDisallow: /draft\nAllow: /draft/public$\nCSBuddy-Previews: no\nCSBuddy-Excerpts: no\nCrawl-delay: 4'
+  )
+})
+const check = (body: string) =>
+  handle(new Request('http://localhost/inspect', { method: 'POST', body }))
+for (const value of [
+  'http://example.org',
+  'localhost',
+  '127.0.0.1',
+  'https://[::1]/',
+  'file:///tmp',
+  'https://example.org:3000',
+  'https://a:b@example.org',
+  'https://example.org/?token=x'
+])
+  expect((await check(value)).status).toBe(400)
+expect(reads).toBe(0)
+expect(await (await check('publisher.example.org/draft/public')).json()).toMatchObject({
+  rss: true,
+  previews: false,
+  links: true,
+  delay: 4000,
+  match: 'Allow: /draft/public$'
+})
+expect(await (await check('publisher.example.org/draft/secret')).json()).toMatchObject({
+  rss: false,
+  match: 'Disallow: /draft'
+})
+expect(reads).toBe(1)

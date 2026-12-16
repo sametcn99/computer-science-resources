@@ -1,3 +1,4 @@
+import { Checker } from './checker'
 import { Verify } from './verify'
 import { Preferences } from './tools'
 import { botKeys, botStats, metrics } from './status'
@@ -13,6 +14,7 @@ export default function Bot() {
     <PolicyPage
       name="bot"
       sections={[
+        ['check', 'Check a URL', <Checker key="check" />],
         [
           'identity',
           'Recognize a request',

@@ -36,6 +36,7 @@ flowchart LR
     Agent["Crawler or AI agent"] --> Proxy
     Proxy --> Web
     Web --> Catalog["Compiled catalog and resource FTS5"]
+    Web -->|private URL policy checks| Worker
     Worker --> Publishers["Publishers, icon providers, Tranco and OpenPageScore"]
     Worker -->|writes| Runtime["Persistent runtime SQLite"]
     Runtime -->|read-only mount| Web

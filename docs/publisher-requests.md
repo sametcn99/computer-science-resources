@@ -4,6 +4,8 @@ Publishers can use [the private copyright contact](https://csbuddy.dev/copyright
 
 For [CSBuddyBot](https://csbuddy.dev/bot) traffic reports, check the public URL and timestamp with time zone. Distinguish RSS & Atom checks from catalog previews. Check [robots.txt rules](https://csbuddy.dev/bot#robots) on each affected host, including redirects. Allow up to one hour for cached rules to expire. Blocking future downloads does not remove published items. A User-Agent alone cannot establish the origin of a request.
 
+Use [Check a URL](https://csbuddy.dev/bot#check) for a public HTTPS page or feed. Compare the winning path rule with the RSS and preview preferences. Test each host and path separately. The checker reads robots.txt and the catalog. It does not test page availability, redirects of the submitted page or feed validity. A missing catalog entry with permitted feed discovery can open the resource suggestion form.
+
 ## Verify CSBuddyBot requests
 
 Use [the local browser verifier](https://csbuddy.dev/bot#verify) for a recent public GET. It never needs a cookie, authentication token or private URL. For server automation see the [fixed-profile verifier](../shared/bot-signature.ts) and [tests](../worker/tests/check-signatures.ts).

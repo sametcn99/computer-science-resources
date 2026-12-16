@@ -29,10 +29,11 @@ services:
       CSBUDDY_STORAGE: /storage
       CSBUDDY_OUTBOUND_DB: /outbound/outbound.sqlite
       CSBUDDY_CLIENT_IP_HEADER: ${CSBUDDY_CLIENT_IP_HEADER:-}
+      CRAWLER_INSPECTOR: http://worker:4323
       WEBHOOK_SERVICE: http://webhooks:4318
       CONNECTIONS_AUTH_SERVICE: http://connections-auth:4321
       VAULT_SERVICE: http://vault-sync:4322
-    networks: [default, public-api, feeds, sync]
+    networks: [default, public-api, feeds, sync, inspection]
     volumes:
       - storage:/storage:ro
       - outbound-data:/outbound
@@ -152,13 +153,14 @@ services:
       options:
         max-size: '10m'
         max-file: '3'
-    networks: [discovery]
+    networks: [discovery, inspection]
     init: true
     build:
       context: .
       target: worker
     environment:
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://csbuddy.dev}
+      CRAWLER_INSPECTOR_PORT: '4323'
       CSBUDDY_BOT_KEY_DIR: /bot-keys
       METADATA_CONCURRENCY: ${METADATA_CONCURRENCY:-6}
       RSS_REFRESH_CONCURRENCY: ${RSS_REFRESH_CONCURRENCY:-8}
@@ -299,6 +301,8 @@ networks:
   initialization:
     internal: true
   discovery:
+  inspection:
+    internal: true
   engine-auth:
     internal: true
   dispatch:

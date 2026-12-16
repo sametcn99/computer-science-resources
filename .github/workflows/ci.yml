@@ -76,6 +76,9 @@ jobs:
       - name: Install Chromium for result-window regression tests
         run: bun --bun x playwright install --with-deps chromium --only-shell
 
+      - name: Check bot URL inspection and publisher controls offline
+        run: bun run check:bot-ui
+
       - name: Compile and exercise the standalone Private client
         run: bun run build:connections && bun run check:private
 

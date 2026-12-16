@@ -10,6 +10,14 @@ if (Bun.argv.includes('--health')) {
   }
 } else {
   if (!Bun.argv.includes('--init')) startCrawler((await import('./runtime')).openRuntime())
+  if (Bun.argv.includes('--watch') && process.env.CRAWLER_INSPECTOR_PORT) {
+    const { inspector } = await import('./inspector')
+    Bun.serve({
+      port: Number(process.env.CRAWLER_INSPECTOR_PORT),
+      maxRequestBodySize: 4096,
+      fetch: inspector()
+    })
+  }
   const { runRSS } = await import('./rss/loop')
   const { runMetadata } = await import('./metadata/loop')
   const { runCatalogRanking } = await import('./catalog-ranking')

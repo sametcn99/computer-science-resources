@@ -16,6 +16,16 @@ export default function Privacy() {
           </p>
         ],
         [
+          'url-check',
+          'Checking a public URL',
+          <p key="url-check">
+            The <a href="/bot#check">URL checker</a> sends the address to CSBuddy for catalog and
+            access checks. We may request the host’s robots.txt and keep host-level timing and
+            rules. Use public addresses only. Opening the suggestion link shares the checked address
+            with GitHub.
+          </p>
+        ],
+        [
           'metrics',
           'Traffic and article activity',
           <>

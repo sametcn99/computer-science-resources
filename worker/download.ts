@@ -25,7 +25,7 @@ export async function publicFetch(
   return pinnedFetch(url, address, signal, mode, validators)
 }
 
-async function readRobots(target: URL, address: URL) {
+export async function readRobots(target: URL, address: URL, inspection = false) {
   // Shared by concurrent callers. Only this lookup skips the policy check.
   const signal = AbortSignal.timeout(20000)
   let url = new URL('/robots.txt', target)
@@ -48,6 +48,8 @@ async function readRobots(target: URL, address: URL) {
     const location = response.headers.get('location')
     if (location && redirects < 5 && [301, 302, 303, 307, 308].includes(response.status)) {
       url = new URL(location, url)
+      if (inspection && (url.pathname !== '/robots.txt' || url.search || url.hash))
+        throw Error('Unexpected robots redirect')
       pinned = await publicDestination(url, signal)
       continue
     }

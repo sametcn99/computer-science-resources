@@ -1,3 +1,5 @@
+import { inspector } from '../worker/inspector'
+import { parseRobots } from '../worker/robots'
 import { signedHeaders } from '../worker/signing'
 import { chromium } from 'playwright'
 import { expect } from 'bun:test'
@@ -11,10 +13,21 @@ const db = openRuntime(root)
 startCrawler(db)
 count('requests')
 const baseURL = 'http://127.0.0.1:34379'
+const fixture = Bun.serve({
+  hostname: '127.0.0.1',
+  port: 0,
+  fetch: inspector(async (url) => {
+    if (url.hostname === 'missing.example.org') throw Error('Timeout')
+    return parseRobots(
+      'User-agent: *\nDisallow: /private/\nAllow: /private/public$\nCrawl-delay: 5'
+    )
+  })
+})
 const server = Bun.spawn(['sh', 'web/run-next.sh', 'start', '-H', '127.0.0.1', '-p', '34379'], {
   env: {
     ...process.env,
     CSBUDDY_STORAGE: root,
+    CRAWLER_INSPECTOR: fixture.url.origin,
     NEXT_TELEMETRY_DISABLED: '1'
   },
   stdout: 'ignore',
@@ -50,6 +63,23 @@ try {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto('/bot', { waitUntil: 'networkidle' })
+    const check = async (address: string, text: string) => {
+      await page.getByLabel('Public resource URL').fill(address)
+      await page.getByRole('button', { name: 'Check URL' }).click()
+      await page.locator('#check').getByText(text, { exact: false }).first().waitFor()
+    }
+    const suggest = page.getByRole('link', { name: 'Suggest this resource' })
+    await check('http://127.0.0.1', 'Enter a public HTTPS')
+    await check('go.dev/blog?utm_source=test#top', 'Already in the catalog')
+    expect(await suggest.count()).toBe(0)
+    await check('missing.example.org', 'Access unknown')
+    expect(await suggest.count()).toBe(0)
+    await check('publisher.example.org/private/test', 'Blocked')
+    expect(await suggest.count()).toBe(0)
+    await check('publisher.example.org/private/public', 'Suggest this resource')
+    const issue = new URL((await suggest.getAttribute('href'))!)
+    expect(issue.searchParams.get('url')).toBe('https://publisher.example.org/private/public')
+    expect(issue.searchParams.get('template')).toBe('resource.yml')
     const url = new URL('https://publisher.example.org/blog?topic=web&lang=en')
     const h = signedHeaders(url)
     const field = (name: string) => page.locator('#verify input[name="' + name + '"]')
@@ -89,6 +119,7 @@ try {
     await browser.close()
   }
 } finally {
+  fixture.stop(true)
   server.kill()
   await server.exited
   db.close()

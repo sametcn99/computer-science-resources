@@ -168,6 +168,9 @@ type Mode = boolean | 'feed' | 'discovery' | 'ranks'
 export function allowed(url: URL, policy: Robots, mode: Mode) {
   if (typeof mode === 'boolean' && !policy.previews) return false
   if ((mode === 'feed' || mode === 'discovery') && !policy.rss) return false
+  return matchingRule(url, policy)?.allow ?? true
+}
+export function matchingRule(url: URL, policy: Robots) {
   const path = normalize(url.pathname + url.search)
   let best: Rule | undefined
   for (const rule of policy.rules) {
@@ -179,5 +182,5 @@ export function allowed(url: URL, policy: Robots, mode: Mode) {
       continue
     if (matches(path, rule.pattern)) best = rule
   }
-  return best?.allow ?? true
+  return best
 }
