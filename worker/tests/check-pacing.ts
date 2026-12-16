@@ -5,7 +5,7 @@ import { openRuntime } from '../runtime'
 import { startCrawler } from '../crawler-state'
 import { createPacer } from '../pacing'
 import { parseRobots, allowed, checkRobots } from '../robots'
-import { botStats } from '../../web/app/bot/status'
+import { botStats, sourceAccess } from '../../web/app/bot/status'
 import { publicationPolicy } from '../rss/rights'
 
 const root = mkdtempSync(tmpdir() + '/crawler-')
@@ -84,6 +84,38 @@ try {
     failed: 1,
     unchanged: 4
   })
+  const now = Date.now()
+  db.run("INSERT INTO feeds(url,posts,due) VALUES('https://sample.example.org/private/rss','[]',0)")
+  for (const name of ['one', 'two'])
+    db.run("INSERT INTO sources VALUES(?,'https://sample.example.org/private/rss',0)", [
+      'https://example.org/' + name
+    ])
+  for (const href of [
+    'sample.example.org/private',
+    'sample.example.org/private/open',
+    'sample.example.org/public',
+    'expired.example.org/page',
+    'unknown.example.org/page',
+    'norSS.example.org/page'
+  ])
+    db.run('INSERT INTO sources(url,discovery) VALUES(?,0)', ['https://' + href])
+  const save = (host: string, body: string, expires = now + 60000) =>
+    db.run('INSERT OR REPLACE INTO crawler_rules VALUES(?,?,?)', [
+      host,
+      JSON.stringify(parseRobots('User-agent: *\n' + body)),
+      expires
+    ])
+  save('sample.example.org', 'Disallow: /private\nAllow: /private/open\nCSBuddy-Previews: no')
+  save('expired.example.org', 'Disallow: /', now)
+  save('norss.example.org', 'CSBuddy-RSS: no')
+  expect(sourceAccess(db, now)).toEqual({ blocked: 4, evaluated: 6, total: 8 })
+  db.run(
+    "INSERT INTO crawler_daily VALUES(date('now'),'blocked',300) ON CONFLICT DO UPDATE SET n=300"
+  )
+  expect(sourceAccess(db, now + 15001)?.blocked).toBe(4)
+  save('sample.example.org', 'Allow: /')
+  expect(sourceAccess(db, now + 31000)?.blocked).toBe(1)
+  expect(sourceAccess(db, now + 61000)).toEqual({ blocked: 0, evaluated: 0, total: 8 })
   console.log('Verified pacing, shared cooldown, publisher preferences and public counters.')
 } finally {
   db.close()

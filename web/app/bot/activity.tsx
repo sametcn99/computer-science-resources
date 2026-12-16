@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import type { botStats, metrics } from './status'
+import type { botStats, metrics, sourceAccess } from './status'
 
 type Totals = ReturnType<typeof botStats>
 const number = new Intl.NumberFormat('en-US')
@@ -57,7 +57,16 @@ function Counter({ value }: { value: number }) {
   )
 }
 
-export function Activity({ initial, labels }: { initial: Totals; labels: typeof metrics }) {
+export function Activity({
+  initial,
+  labels,
+  coverage
+}: {
+  initial: Totals
+  labels: typeof metrics
+  coverage: ReturnType<typeof sourceAccess>
+}) {
+  const [sources, setSources] = useState(coverage)
   const [totals, setTotals] = useState(initial)
   const [updated, setUpdated] = useState('')
   const [failed, setFailed] = useState(false)
@@ -87,6 +96,16 @@ export function Activity({ initial, labels }: { initial: Totals; labels: typeof 
           )
         )
           throw Error()
+        const info = data.sourceAccess
+        if (
+          info !== null &&
+          (![info.blocked, info.evaluated, info.total].every(Number.isSafeInteger) ||
+            info.blocked < 0 ||
+            info.blocked > info.evaluated ||
+            info.evaluated > info.total)
+        )
+          throw Error()
+        setSources(info)
         setTotals(data.totals)
         setUpdated(new Date().toLocaleTimeString())
         setFailed(false)
@@ -125,6 +144,29 @@ export function Activity({ initial, labels }: { initial: Totals; labels: typeof 
           {paused ? 'Resume updates' : 'Pause updates'}
         </button>
       </div>
+      <div className="mt-4 rounded-xl border border-(--line) bg-(--slate-2) p-4">
+        <h3 className="font-semibold">Unique sources blocked by robots.txt</h3>
+        {sources?.evaluated ? (
+          <>
+            <div className="mt-1 flex flex-wrap items-baseline gap-2">
+              <span className="text-3xl font-semibold tabular-nums text-(--mint-11)">
+                <Counter value={sources.blocked} />
+              </span>
+              <span className="text-sm">
+                of {number.format(sources.evaluated)} sources with current rules
+              </span>
+            </div>
+            <p className="mt-2 text-sm">
+              Each source counts once, using its feed or, if unconnected, its discovery page.{' '}
+              {number.format(sources.total - sources.evaluated)} of {number.format(sources.total)}{' '}
+              sources have no current rules and are excluded.
+            </p>
+          </>
+        ) : (
+          <p className="text-sm">Waiting for current robots.txt rules.</p>
+        )}
+      </div>
+      <h3 className="mt-5 font-semibold">Requests · last 7 UTC days</h3>
       {totals ? (
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {Object.entries(labels).map(([key, label]) => (

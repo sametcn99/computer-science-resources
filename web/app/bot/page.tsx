@@ -2,7 +2,7 @@ import { Activity } from './activity'
 import { Checker } from './checker'
 import { Verify } from './verify'
 import { Preferences } from './tools'
-import { botKeys, botStats, metrics } from './status'
+import { botKeys, botStats, metrics, sourceAccess } from './status'
 export const dynamic = 'force-dynamic'
 import { crawlerName, crawlerUserAgent } from '../../../shared/crawler'
 import { Contact, PolicyPage, policyMetadata } from '../editorial/policy'
@@ -103,11 +103,11 @@ export default function Bot() {
           'Crawler activity',
           <div key="activity">
             <p>
-              Totals for today and the previous six UTC days across worker requests, including
-              ranking checks. Categories can overlap. Blocked downloads never reached the server. No
-              individual site or reader data is shown.
+              Request totals cover today and the previous six UTC days, including ranking checks.
+              Categories can overlap. Blocked downloads never reached the server. No individual site
+              or reader data is shown.
             </p>
-            <Activity labels={metrics} initial={totals} />
+            <Activity coverage={sourceAccess()} labels={metrics} initial={totals} />
           </div>
         ],
         [

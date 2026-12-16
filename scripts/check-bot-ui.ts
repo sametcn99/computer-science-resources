@@ -12,6 +12,12 @@ const root = mkdtempSync(tmpdir() + '/bot-ui-')
 const db = openRuntime(root)
 startCrawler(db)
 count('requests')
+db.run("INSERT INTO sources(url,discovery) VALUES('https://blocked.example.org/blog',0)")
+db.run('INSERT INTO crawler_rules VALUES(?,?,?)', [
+  'blocked.example.org',
+  JSON.stringify(parseRobots('User-agent: *\nDisallow: /')),
+  Date.now() + 3600000
+])
 const baseURL = 'http://127.0.0.1:34379'
 const fixture = Bun.serve({
   hostname: '127.0.0.1',
@@ -44,10 +50,17 @@ try {
   const response = await fetch(baseURL + '/bot/status.json')
   expect(response.status).toBe(200)
   const status = await response.json()
-  expect(Object.keys(status).sort()).toEqual(['daysUTC', 'totals', 'userAgent', 'verification'])
+  expect(Object.keys(status).sort()).toEqual([
+    'daysUTC',
+    'sourceAccess',
+    'totals',
+    'userAgent',
+    'verification'
+  ])
   const jwks = await (await fetch(baseURL + '/bot/keys.json')).json()
   expect(jwks.keys.length).toBe(1)
   expect(Object.keys(jwks.keys[0]).sort()).toEqual(['crv', 'kid', 'kty', 'use', 'x'])
+  expect(status.sourceAccess).toEqual({ blocked: 1, evaluated: 1, total: 1 })
   expect(status.totals.requests).toBe(1)
   const browser = await chromium.launch({ args: ['--disable-background-networking'] })
   try {
@@ -63,6 +76,7 @@ try {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto('/bot', { waitUntil: 'networkidle' })
+    await page.getByText('Unique sources blocked by robots.txt').waitFor()
     const check = async (address: string, text: string) => {
       await page.getByLabel('Public resource URL').fill(address)
       await page.getByRole('button', { name: 'Check URL' }).click()

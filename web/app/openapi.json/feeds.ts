@@ -440,6 +440,14 @@ export const dataPaths = {
         userAgent: text,
         verification: object({ algorithm: choice('Ed25519'), jwks: url }),
         daysUTC: { ...integer, const: 7 },
+        sourceAccess: {
+          description:
+            'Current source coverage using unexpired robots.txt rules for the mapped feed or discovery page. Each source counts once. Redirect targets and previews are excluded.',
+          oneOf: [
+            { type: 'null' },
+            object({ blocked: integer, evaluated: integer, total: integer })
+          ]
+        },
         totals: {
           oneOf: [
             { type: 'null' },
@@ -457,7 +465,7 @@ export const dataPaths = {
       [],
       {
         description:
-          'Aggregate counts for the current UTC day and six preceding days. Totals are null when there is no recorded activity.'
+          'Current source access and aggregate request counts for the current UTC day and six preceding days. Totals are null when there is no recorded activity.'
       }
     )
   },
