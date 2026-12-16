@@ -1,3 +1,4 @@
+import { Activity } from './activity'
 import { Checker } from './checker'
 import { Verify } from './verify'
 import { Preferences } from './tools'
@@ -106,20 +107,7 @@ export default function Bot() {
               ranking checks. Categories can overlap. Blocked downloads never reached the server. No
               individual site or reader data is shown.
             </p>
-            {totals ? (
-              <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {Object.entries(metrics).map(([key, label]) => (
-                  <div key={key} className="rounded-xl border border-(--line) p-4">
-                    <dt className="text-sm">{label}</dt>
-                    <dd className="text-2xl font-semibold tabular-nums text-(--mint-11)">
-                      {totals[key as keyof typeof metrics].toLocaleString('en-US')}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p>No activity has been recorded for this window.</p>
-            )}
+            <Activity labels={metrics} initial={totals} />
           </div>
         ],
         [

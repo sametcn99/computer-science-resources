@@ -86,6 +86,14 @@ try {
         'https://sametcc.me/blog' + (address.endsWith('/') ? '/' : '')
       )
     }
+    await page.getByRole('button', { name: 'Check feed', exact: true }).click()
+    await page.getByText('Feed already in use', { exact: true }).waitFor()
+    expect(await page.getByLabel('Public resource URL').inputValue()).toBe(
+      'https://sametcc.me/rss.xml'
+    )
+    await page.getByRole('button', { name: 'Check homepage' }).click()
+    await page.getByText('Site already in the catalog', { exact: true }).waitFor()
+    expect(await suggest.count()).toBe(0)
     await check('missing.example.org', 'Access unknown')
     expect(await suggest.count()).toBe(0)
     await check('publisher.example.org/private/test', 'Blocked')
@@ -125,6 +133,21 @@ try {
     )
     await page.getByLabel('Minimum seconds').fill('1')
     await page.locator('#preferences').getByRole('alert').waitFor()
+    const counter = page.locator('#activity dd [aria-hidden]').first()
+    await counter.scrollIntoViewIfNeeded()
+    await page.getByRole('button', { name: 'Pause updates' }).click()
+    db.run("UPDATE crawler_daily SET n=253 WHERE event='requests'")
+    await page.getByRole('button', { name: 'Resume updates' }).click()
+    await page.waitForFunction(
+      () => document.querySelector('#activity dd [aria-hidden]')?.textContent === '253'
+    )
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.getByRole('button', { name: 'Pause updates' }).click()
+    count('requests')
+    await page.getByRole('button', { name: 'Resume updates' }).click()
+    await page.waitForFunction(
+      () => document.querySelector('#activity dd [aria-hidden]')?.textContent === '254'
+    )
     expect(errors).toEqual([])
     console.log(
       'Verified /bot, aggregate API, Ed25519 verification, controls, clipboard and narrow layout.'

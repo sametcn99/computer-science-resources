@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Search, ArrowUpRight, CheckCircle2, CircleSlash } from 'lucide-react'
 import { inspect } from './check'
 
@@ -21,34 +21,108 @@ function Access({ label, allowed }: { label: string; allowed: boolean }) {
     </div>
   )
 }
-function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
+const stamp = (ms: number) =>
+  new Date(ms).toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZoneName: 'short'
+  })
+function Report({
+  result: r,
+  check
+}: {
+  check: (url: string) => void
+  result: Exclude<Result, { error: string }>
+}) {
   const p = r.policy
   return (
     <div className="mt-5 space-y-4 border-t border-(--line) pt-4">
       <div>
-        <h3 className="font-semibold">
-          {r.entry
-            ? r.siteMatch
-              ? 'Site already in the catalog'
-              : r.feedMatch
-                ? 'Feed already in use'
-                : 'Already in the catalog'
-            : 'No exact catalog match'}
-        </h3>
+        <div className="text-sm font-semibold">Checked URL</div>
         <code>{r.url}</code>
-        {r.entry && (
-          <p>
-            <a href={r.entry.path}>{r.entry.name}</a>
-            {r.siteMatch && (
-              <>
-                <br />
+        <div className="mt-4 rounded-xl bg-(--slate-3) p-4">
+          <h3 className="font-semibold text-lg">
+            {r.entry
+              ? r.siteMatch
+                ? 'Site already in the catalog'
+                : r.feedMatch
+                  ? 'Feed already in use'
+                  : 'Already in the catalog'
+              : 'No exact catalog match'}
+          </h3>
+          {r.entry ? (
+            <div className="space-y-2 text-sm">
+              <div>
+                {r.siteMatch
+                  ? 'This site is listed under a different URL. Access results below apply to the address you checked.'
+                  : r.feedMatch
+                    ? 'This feed supplies the following resource.'
+                    : 'This address matches a listed resource.'}
+              </div>
+              <div className="font-semibold text-base">
+                <a href={r.entry.path}>{r.entry.name} ↗</a>
+              </div>
+              <div>{r.entry.topic}</div>
+              <div>
                 Listed URL · <code>{r.entry.url}</code>
-              </>
-            )}
-            {r.mapped !== null &&
-              (r.mapped ? ' · RSS & Atom source connected' : ' · No feed connected')}
-          </p>
-        )}
+              </div>
+              <div className="mt-3 border-t border-(--line) pt-3 font-semibold">
+                {r.isIndex ? 'Article index' : 'RSS & Atom'} ·{' '}
+                {r.mapped === null
+                  ? r.feedUrl
+                    ? 'Configured'
+                    : 'Status unavailable'
+                  : r.mapped
+                    ? 'Connected'
+                    : 'No feed connected'}
+              </div>
+              {r.feedUrl && (
+                <div>
+                  <code>{r.feedUrl}</code>
+                </div>
+              )}
+              {r.feedStatus && (
+                <div>
+                  {r.feedStatus.success ? (
+                    <div>Last successful check · {stamp(r.feedStatus.success)}</div>
+                  ) : (
+                    <div>No successful check recorded yet.</div>
+                  )}
+                  {!!r.feedStatus.failures && (
+                    <div>
+                      Last attempt failed
+                      {r.feedStatus.checked ? ' · ' + stamp(r.feedStatus.checked) : ''}. The worker
+                      will retry.
+                    </div>
+                  )}
+                </div>
+              )}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  [r.entry.url, 'Check listed page'],
+                  [r.feedUrl, r.isIndex ? 'Check index' : 'Check feed'],
+                  [new URL(r.entry.url).origin + '/', 'Check homepage']
+                ].map(([url, label], i, items) =>
+                  url && url !== r.url && items.findIndex((item) => item[0] === url) === i ? (
+                    <button
+                      key={url}
+                      type="button"
+                      className="rounded-lg px-3 py-2 cursor-pointer bg-(--mint-3) text-(--mint-11) font-semibold hover:bg-(--mint-4)"
+                      onClick={() => check(url)}
+                    >
+                      {label}
+                    </button>
+                  ) : null
+                )}
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm">We found no resource or connected feed for this address.</p>
+          )}
+        </div>
         {r.count > 0 && (
           <div className="mt-3 text-sm">
             <p className="font-semibold">
@@ -58,6 +132,7 @@ function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
               {r.related.map((row) => (
                 <li key={row.path}>
                   <a href={row.path}>{row.name}</a>
+                  <div className="text-sm">{row.url}</div>
                 </li>
               ))}
             </ul>
@@ -67,15 +142,26 @@ function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
           </div>
         )}
       </div>
+      <h3 className="font-semibold">Can CSBuddyBot access this URL?</h3>
       {p ? (
         <>
+          <div className="text-sm">
+            {p.rss && p.previews
+              ? 'The rules allow feed discovery and previews here.'
+              : p.rss
+                ? 'The rules allow feed discovery here, but block previews.'
+                : p.previews
+                  ? 'Only page previews are allowed here.'
+                  : 'Both feed discovery and previews are blocked here.'}
+          </div>
           <dl className="grid gap-3 sm:grid-cols-2">
             <Access label="RSS & Atom discovery" allowed={p.rss} />
             <Access label="Page previews" allowed={p.previews} />
           </dl>
           <div className="space-y-1 text-sm">
             <div>
-              Winning path rule · <code>{p.match ?? 'No matching restriction'}</code>
+              Rule applied ·{' '}
+              <code>{p.match ?? 'No matching path rule. Access is allowed by default.'}</code>
             </div>
             {p.excluded && <div>CSBuddy excludes this address from feed discovery.</div>}
             {p.rssOptOut && <div>Publisher preference · CSBuddy-RSS: no</div>}
@@ -83,17 +169,15 @@ function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
             <div>Minimum delay · {p.delay / 1000} s between requests</div>
             {p.rss && <div>Excerpts · {p.links ? 'Links only' : 'Permitted by these rules'}</div>}
             <div>
-              Rules valid until {new Date(p.expires).toLocaleTimeString()} ·{' '}
-              <a href={'https://' + r.host + '/robots.txt'} target="_blank" rel="noreferrer">
+              Rules cached until {stamp(p.expires)} ·{' '}
+              <a href={new URL('/robots.txt', r.url).href} target="_blank" rel="noreferrer">
                 View robots.txt
               </a>
             </div>
           </div>
           {p.total > 0 && (
-            <details className="text-sm">
-              <summary className="cursor-pointer font-semibold">
-                Path rules for CSBuddyBot ({p.total})
-              </summary>
+            <div className="text-sm">
+              <h4 className="font-semibold">Path rules for CSBuddyBot ({p.total})</h4>
               <pre className="my-2 max-h-52 overflow-auto whitespace-pre-wrap rounded-lg bg-(--slate-3) p-3 break-all">
                 <code>{p.paths.join('\n')}</code>
               </pre>
@@ -104,7 +188,7 @@ function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
                 The longest matching path wins. Allow wins ties. Check another URL to test a
                 different path.
               </p>
-            </details>
+            </div>
           )}
           {r.suggest && (
             <div>
@@ -134,6 +218,7 @@ function Report({ result: r }: { result: Exclude<Result, { error: string }> }) {
   )
 }
 export function Checker() {
+  const field = useRef<HTMLInputElement>(null)
   const [result, setResult] = useState<Result>()
   const [pending, setPending] = useState(false)
   return (
@@ -161,6 +246,7 @@ export function Checker() {
         </label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input
+            ref={field}
             id="check-url"
             name="address"
             inputMode="url"
@@ -194,7 +280,16 @@ export function Checker() {
                 {result.error}
               </p>
             ) : (
-              <Report result={result} />
+              <Report
+                result={result}
+                check={(url) => {
+                  if (field.current) {
+                    field.current.value = url
+                    field.current.focus()
+                    field.current.form?.requestSubmit()
+                  }
+                }}
+              />
             ))}
         </div>
       </form>

@@ -1,6 +1,7 @@
 'use server'
 import { inspectionUrl, type Inspection } from '../../../shared/inspection'
 import { runtime } from '../../../shared/runtime/database'
+import { pins } from '../../../data/rss/sources.json'
 import { all } from '../catalog'
 import { origin, repo, resourcePath, type Entry } from '../shared'
 
@@ -19,7 +20,12 @@ function identity(url: URL) {
   return url.pathname.replace(/\/$/, '') + url.search
 }
 function link(row: Entry) {
-  return { name: row.name, url: row.url, path: resourcePath(row) }
+  return {
+    topic: [row.topic, row.subtopic].filter(Boolean).join(' / '),
+    name: row.name,
+    url: row.url,
+    path: resourcePath(row)
+  }
 }
 export async function inspect(input: string) {
   const submitted = inspectionUrl(input)
@@ -40,7 +46,8 @@ export async function inspect(input: string) {
   const source = db
     ?.query<{ url: string }, [string]>('SELECT url FROM sources WHERE feed=? LIMIT 1')
     .get(url.href)
-  const feed = source && all.find((row) => row.url === source.url)
+  const feedPage = source?.url ?? pins.find((pin) => pin.feedUrl === url.href)?.url
+  const feed = feedPage ? all.find((row) => row.url === feedPage) : undefined
   // Distinguish a listed section from another page on the same site.
   const parent = rows
     .filter((row) => {
@@ -56,8 +63,22 @@ export async function inspect(input: string) {
   const mapped =
     entry &&
     db
-      ?.query<{ feed: string | null }, [string]>('SELECT feed FROM sources WHERE url=?')
+      ?.query<
+        {
+          feed: string | null
+          checked: number | null
+          success: number | null
+          failures: number | null
+        },
+        [string]
+      >(
+        'SELECT s.feed,f.checked,f.success,f.failures FROM sources s LEFT JOIN feeds f ON f.url=s.feed WHERE s.url=?'
+      )
       .get(entry.url)
+  // Only expose feed URLs that are already in the public editorial configuration.
+  const pin = entry
+    ? pins.find((row) => row.url === entry.url && (!mapped || mapped.feed === row.feedUrl))
+    : undefined
   const related = rows.filter((row) => row !== entry)
   let policy: Inspection | undefined
   let busy = false
@@ -83,6 +104,11 @@ export async function inspect(input: string) {
     siteMatch,
     entry: entry ? link(entry) : null,
     feedMatch: !!feed && !direct,
+    feedStatus: mapped?.feed
+      ? { checked: mapped.checked, success: mapped.success, failures: mapped.failures }
+      : null,
+    feedUrl: pin ? inspectionUrl(pin.feedUrl)?.href : null,
+    isIndex: !!pin && ('datedIndex' in pin || 'sectionIndex' in pin),
     mapped: mapped ? !!mapped.feed : null,
     related: related.slice(0, 4).map(link),
     count: related.length,

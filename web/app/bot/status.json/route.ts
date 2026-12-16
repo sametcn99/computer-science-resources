@@ -10,6 +10,6 @@ export function GET() {
       daysUTC: 7,
       totals: botStats()
     },
-    { headers: { 'Cache-Control': 'public, max-age=60' } }
+    { headers: { 'Cache-Control': 'public, max-age=10' } }
   )
 }
