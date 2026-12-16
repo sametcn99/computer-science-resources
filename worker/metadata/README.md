@@ -2,6 +2,8 @@
 
 [loop.ts](loop.ts) seeds jobs from catalog sites and synchronizes page revisions. [schedule.ts](schedule.ts) tracks due work and outcomes. [store.ts](store.ts) persists enrichment results in the worker database.
 
+OpenPageScore signs each GET and shares rate limits as a separate bulk API client. Site previews, icons and Tranco requests follow the [worker robots policy](../README.md).
+
 - [sites.ts](sites.ts) refreshes sites using the preview and icon helpers in [preview.ts](preview.ts). Configure title checks in [preview.json](../../data/catalog-settings/preview.json).
 - [ranks.ts](ranks.ts) loads Tranco domain ranks. [openpagescore.ts](openpagescore.ts) handles OpenPageScore data.
 - [Catalog ranking](../catalog-ranking.ts) computes the ordering consumed by the web app.

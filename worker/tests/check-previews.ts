@@ -91,6 +91,8 @@ try {
       preview: JSON.stringify(head.preview)
     })
     // Simulate a compromised ranking service without making any network requests.
+    // Mocked transport has no wall-clock delay. check-pacing.ts exercises the real queue.
+    const pause = spyOn(Bun, 'sleep').mockResolvedValue(undefined)
     const dns = spyOn(Bun.dns, 'lookup').mockResolvedValue([
       { address: '8.8.8.8', family: 4, ttl: 60 }
     ])
@@ -98,20 +100,25 @@ try {
       new Response(null, { status: 302, headers: { Location: 'http://127.0.0.1/' } })
     )
     try {
+      request.mockResolvedValueOnce(new Response(null, { status: 404 }))
       expect(await refreshRanks(db)).toBeUndefined()
-      expect(request).toHaveBeenCalledTimes(1)
-      expect(request.mock.calls[0][1]?.redirect).toBe('manual')
-      expect(String(request.mock.calls[0][0])).toBe('https://8.8.8.8/top-1m-id')
+      expect(request).toHaveBeenCalledTimes(2)
+      expect(new Headers(request.mock.calls[1][1]?.headers).get('user-agent')).toBe(
+        'CSBuddyBot/1.0 (+https://csbuddy.dev/bot)'
+      )
+      expect(request.mock.calls[1][1]?.redirect).toBe('manual')
+      expect(String(request.mock.calls[1][0])).toBe('https://8.8.8.8/top-1m-id')
       dns.mockResolvedValue([{ address: '169.254.169.254', family: 4, ttl: 60 }])
       expect(await refreshRanks(db)).toBeUndefined()
-      expect(request).toHaveBeenCalledTimes(1)
+      expect(request).toHaveBeenCalledTimes(2)
       dns.mockResolvedValue([{ address: '8.8.8.8', family: 4, ttl: 60 }])
       request.mockResolvedValueOnce(new Response('A'.repeat(129)))
       expect(await refreshRanks(db)).toBeUndefined()
-      expect(request).toHaveBeenCalledTimes(2)
+      expect(request).toHaveBeenCalledTimes(3)
     } finally {
       request.mockRestore()
       dns.mockRestore()
+      pause.mockRestore()
     }
     expect(db.query('SELECT rank FROM ranks').get()).toEqual({ rank: 10 })
     expect(db.query('SELECT count(DISTINCT id) n FROM icons').get()).toEqual({ n: 1 })

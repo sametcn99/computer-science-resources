@@ -58,7 +58,12 @@ export function PolicyPage({
             {meta.description}
           </p>
           <p className="mt-4! text-sm text-(--soft)">
-            Updated <time dateTime="2026-12-13">13 December 2026</time>
+            Updated{' '}
+            {name === 'bot' || name === 'publishers' ? (
+              <time dateTime="2026-12-17">17 December 2026</time>
+            ) : (
+              <time dateTime="2026-12-13">13 December 2026</time>
+            )}
           </p>
         </header>
         <div className="grid gap-8 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-14">

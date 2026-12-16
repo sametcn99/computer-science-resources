@@ -8,6 +8,8 @@ Batch imports check that all listings of a URL agree on the original contributor
 | --- | --- | --- |
 | Validate editorial data, RSS settings and generated schemas | `bun run validate` | Local [catalog](../data/README.md) |
 | Regenerate RSS editor schemas | `bun run schemas:rss` | [RSS format definitions](../data/rss/README.md) |
+| Assess cached crawler rules offline | `bun run audit:crawler` | [Inventory](crawler-impact.ts) |
+| Test bot controls after a web build | `bun run check:bot-ui` | [Local browser checks](check-bot-ui.ts) |
 | Check feed processing and storage | `bun run check:rss` | [Worker checks](../worker/tests/README.md) |
 | Prepare the Search Console sample or read the verified property | `bun run seo:console` or `bun run seo:console --run` | [Search diagnostics](../docs/maintenance.md#search-diagnostics) |
 | Export review candidates | `bun scripts/validate.ts --review` | Local catalog |

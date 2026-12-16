@@ -1,3 +1,4 @@
+import { startCrawler } from './crawler-state'
 import { runtime } from '../shared/runtime/database'
 import { workerStatus } from '../shared/runtime/worker-status'
 
@@ -8,6 +9,7 @@ if (Bun.argv.includes('--health')) {
     process.exitCode = 1
   }
 } else {
+  if (!Bun.argv.includes('--init')) startCrawler((await import('./runtime')).openRuntime())
   const { runRSS } = await import('./rss/loop')
   const { runMetadata } = await import('./metadata/loop')
   const { runCatalogRanking } = await import('./catalog-ranking')

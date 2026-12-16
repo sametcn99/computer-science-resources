@@ -93,6 +93,12 @@ const runtimeV9 = `
   CREATE TABLE IF NOT EXISTS rss_removals(kind TEXT, target TEXT, PRIMARY KEY(kind,target)) WITHOUT ROWID;
   CREATE TABLE IF NOT EXISTS rss_policy(id INTEGER PRIMARY KEY CHECK(id=1), version TEXT NOT NULL, config TEXT NOT NULL);
 `
+const runtimeV10 = `
+CREATE TABLE IF NOT EXISTS crawler_daily(day TEXT,event TEXT,n INTEGER NOT NULL,PRIMARY KEY(day,event)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS crawler_wait(host TEXT PRIMARY KEY,until INTEGER NOT NULL, retry INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS crawler_rules(host TEXT PRIMARY KEY,policy TEXT NOT NULL,expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS crawler_links(host TEXT PRIMARY KEY);
+`
 const migrations = [
   runtimeV1,
   runtimeV2,
@@ -102,7 +108,9 @@ const migrations = [
   runtimeV6,
   runtimeV7,
   runtimeV8,
-  runtimeV9
+  runtimeV9,
+  runtimeV10,
+  'CREATE TABLE IF NOT EXISTS crawler_public_key(id INTEGER PRIMARY KEY CHECK(id=1),kid TEXT NOT NULL,x TEXT NOT NULL)'
 ]
 
 function migrate(db: Database) {

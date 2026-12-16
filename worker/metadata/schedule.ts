@@ -86,7 +86,7 @@ export function finish(db: Database, job: Job, now: number, error?: unknown) {
   db.query(
     'UPDATE jobs SET due=?,checked=?,failures=?,success=coalesce(?,success) WHERE kind=? AND target=?'
   ).run(
-    now + delay,
+    now + delay + (success ? Math.floor(Math.random() * 15000) : 0),
     now,
     success ? 0 : job.failures + 1,
     success ? now : null,

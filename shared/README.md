@@ -4,6 +4,8 @@ These modules define data formats and behavior used across CSBuddy services. Kee
 
 ## Find a shared contract
 
+[crawler.ts](crawler.ts) defines the User-Agent sent by the worker and displayed on the bot and publisher pages. [bot-signature.ts](bot-signature.ts) contains the RFC 9421 signature base and Web Crypto verifier. Private signing material stays in the worker.
+
 [Catalog settings](../data/catalog-settings/) and [resource moves](../data/resource-moves.json) supply the editorial rules for shared catalog helpers.
 
 [editorial-catalog.ts](editorial-catalog.ts) shares resource entries between a parent topic and its subtopics. The URL-keyed `detailMetadata` map keeps issue attribution and both product reviews (`productRelated` and `productRelatedFeed`) separate from search and card payloads. [catalog.ts](catalog.ts) creates separate paginated collections for each level. The [RSS topic helpers](rss/posts.ts) match either a parent label or a qualified subject such as `Personal Blogs / Databases`.

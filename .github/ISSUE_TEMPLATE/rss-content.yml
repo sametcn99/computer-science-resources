@@ -1,6 +1,6 @@
-name: Report unwanted or incorrectly filtered RSS posts
+name: RSS & Atom — report unwanted or incorrectly filtered posts
 description: Flag off-topic posts, promotions, language mismatches, suspected spam or overly broad filters.
-title: '[RSS content] '
+title: '[RSS & Atom content] '
 type: Task
 labels: ['rss', 'rss: content']
 body:

@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        For missing posts, incorrect publishers, unwanted articles or duplicates, [choose an RSS quality form](https://github.com/sametcn99/computer-science-resources/blob/main/docs/rss-quality.md#choose-a-report).
+        For missing posts, incorrect publishers, unwanted articles or duplicates, [choose an RSS & Atom quality form](https://github.com/sametcn99/computer-science-resources/blob/main/docs/rss-quality.md#choose-a-report).
         For catalog errors, [correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). For security vulnerabilities, use a [private report](https://github.com/sametcn99/computer-science-resources/security/advisories/new). For agent integrations, use the [AI agent form](https://github.com/sametcn99/computer-science-resources/issues/new?template=agent-integration.yml). Keep private feeds, webhook URLs, bot tokens and personal data out of reports.
   - type: dropdown
     id: area

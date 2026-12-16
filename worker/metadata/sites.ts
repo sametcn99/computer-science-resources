@@ -1,3 +1,5 @@
+import { RobotsDenied } from '../robots'
+import { startCrawler } from '../crawler-state'
 import type { Database } from 'bun:sqlite'
 import { sites } from '../catalog'
 import { discover } from '../rss/feeds'
@@ -29,7 +31,7 @@ export async function refreshSites(
     if (job.kind === 'favicon') group.icon = job
     else group.pages.push(job)
   }
-  const timeout = () => (signal ? AbortSignal.any([signal, AbortSignal.timeout(5500)]) : undefined)
+  const timeout = () => (signal ? AbortSignal.any([signal, AbortSignal.timeout(25000)]) : undefined)
   let attempts = 0,
     failures = 0,
     downloaded = 0
@@ -86,6 +88,12 @@ export async function refreshSites(
       return
     }
     if (!icon || signal?.aborted) return
+    if (pageError instanceof RobotsDenied && pageError.allPreviews) {
+      attempts++
+      failures++
+      finish(db, icon, now, pageError)
+      return
+    }
     links.push(new URL('/apple-touch-icon.png', url).href)
     for (const candidate of new Set([url.hostname, domain(url)])) {
       const fallback = candidate && fallbackIcon(candidate)
@@ -134,6 +142,7 @@ export async function refreshSites(
 }
 if (import.meta.main) {
   const db = openRuntime()
+  startCrawler(db)
   try {
     const catalog = seedJobs(db, await sites())
     if (Bun.argv.includes('--all'))

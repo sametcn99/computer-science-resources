@@ -1,3 +1,4 @@
+import { startCrawler } from '../crawler-state'
 import { publicFetch } from '../download'
 import { saveRanks } from './store'
 import { openRuntime } from '../runtime'
@@ -63,6 +64,7 @@ export async function refreshRanks(db: Database, signal?: AbortSignal) {
 }
 if (import.meta.main) {
   const db = openRuntime()
+  startCrawler(db)
   try {
     if (!(await refreshRanks(db))) process.exitCode = 1
   } finally {

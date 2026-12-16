@@ -414,7 +414,15 @@ export async function poll(
         }
         db.run(
           'UPDATE feeds SET etag=?,modified=?,checked=?,success=?,failures=0,error=NULL,due=?,interval=? WHERE url=?',
-          [validators.etag, validators.modified, now, now, now + interval, interval, feed.url]
+          [
+            validators.etag,
+            validators.modified,
+            now,
+            now,
+            now + interval + Math.floor(Math.random() * 15000),
+            interval,
+            feed.url
+          ]
         )
       })()
     })
@@ -483,7 +491,7 @@ export async function poll(
                 JSON.stringify(recentPosts(db, posts, now, link)),
                 validators.etag,
                 validators.modified,
-                now + interval,
+                now + interval + Math.floor(Math.random() * 15000),
                 interval,
                 now,
                 now

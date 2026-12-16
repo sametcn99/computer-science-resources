@@ -2,7 +2,7 @@
 
 Run from the repository root. The worker checks are standalone Bun scripts.
 
-- `bun run check:rss` runs [feed checks](check-rss.ts), [publisher and summary cases](check-rss-quality.ts), [JSON reload and cache tests](check-rss-config.ts), [store checks](check-rss-store.ts), [runtime checks](check-runtime.ts), [RSS link checks](../../scripts/check-rss-links.ts) and [publisher policy checks](check-rights.ts).
+- `bun run check:rss` runs [signature verification and key persistence](check-signatures.ts), [pacing and publisher preferences](check-pacing.ts), [robots checks](check-robots.ts), [feed checks](check-rss.ts), [publisher and summary cases](check-rss-quality.ts), [JSON reload and cache tests](check-rss-config.ts), [store checks](check-rss-store.ts), [runtime checks](check-runtime.ts), [RSS link checks](../../scripts/check-rss-links.ts) and [publisher policy checks](check-rights.ts).
 - `bun run check:previews` runs [preview and ranking checks](check-previews.ts) separately.
 
 ## Start an offline reader fixture

@@ -1,0 +1,96 @@
+import { signedHeaders } from '../worker/signing'
+import { chromium } from 'playwright'
+import { expect } from 'bun:test'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { openRuntime } from '../worker/runtime'
+import { count, startCrawler } from '../worker/crawler-state'
+
+const root = mkdtempSync(tmpdir() + '/bot-ui-')
+const db = openRuntime(root)
+startCrawler(db)
+count('requests')
+const baseURL = 'http://127.0.0.1:34379'
+const server = Bun.spawn(['sh', 'web/run-next.sh', 'start', '-H', '127.0.0.1', '-p', '34379'], {
+  env: {
+    ...process.env,
+    CSBUDDY_STORAGE: root,
+    NEXT_TELEMETRY_DISABLED: '1'
+  },
+  stdout: 'ignore',
+  stderr: 'inherit'
+})
+try {
+  for (let tries = 0; tries < 50; tries++) {
+    if (server.exitCode !== null) throw Error('Local server exited')
+    try {
+      if ((await fetch(baseURL + '/bot/status.json')).ok) break
+    } catch {}
+    await Bun.sleep(100)
+  }
+  const response = await fetch(baseURL + '/bot/status.json')
+  expect(response.status).toBe(200)
+  const status = await response.json()
+  expect(Object.keys(status).sort()).toEqual(['daysUTC', 'totals', 'userAgent', 'verification'])
+  const jwks = await (await fetch(baseURL + '/bot/keys.json')).json()
+  expect(jwks.keys.length).toBe(1)
+  expect(Object.keys(jwks.keys[0]).sort()).toEqual(['crv', 'kid', 'kty', 'use', 'x'])
+  expect(status.totals.requests).toBe(1)
+  const browser = await chromium.launch({ args: ['--disable-background-networking'] })
+  try {
+    const page = await browser.newPage({
+      baseURL,
+      permissions: ['clipboard-read', 'clipboard-write'],
+      serviceWorkers: 'block'
+    })
+    await page.route('**/*', (route) =>
+      new URL(route.request().url()).origin === baseURL ? route.continue() : route.abort()
+    )
+    page.setDefaultTimeout(5000)
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.goto('/bot', { waitUntil: 'networkidle' })
+    const url = new URL('https://publisher.example.org/blog?topic=web&lang=en')
+    const h = signedHeaders(url)
+    const field = (name: string) => page.locator('#verify input[name="' + name + '"]')
+    await field('uri').fill(url.href)
+    await field('agent').fill(h['user-agent'])
+    await field('input').fill(h['signature-input'])
+    await field('signature').fill(h.signature)
+    const verify = page.getByRole('button', { name: 'Verify signature' })
+    await verify.click()
+    await page.getByText('Valid CSBuddyBot signature.', { exact: true }).waitFor()
+    await verify.click()
+    await page.getByText('Already checked', { exact: false }).waitFor()
+    await field('uri').fill(url.origin + '/changed')
+    await verify.click()
+    await page.getByText('Unverified. Check', { exact: false }).waitFor()
+    for (const width of [1280, 360]) {
+      await page.setViewportSize({ width, height: 860 })
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+      ).toBeTrue()
+    }
+    for (const box of await page.locator('#preferences').getByRole('checkbox').all())
+      await box.uncheck()
+    await page.getByLabel('Minimum seconds').fill('10')
+    await page.getByRole('button', { name: 'Copy rules' }).click()
+    await page.getByText('Copied', { exact: true }).waitFor()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      'User-agent: CSBuddyBot\nDisallow: /\nCSBuddy-RSS: no\nCSBuddy-Previews: no\nCSBuddy-Excerpts: no\nCrawl-delay: 10'
+    )
+    await page.getByLabel('Minimum seconds').fill('1')
+    await page.locator('#preferences').getByRole('alert').waitFor()
+    expect(errors).toEqual([])
+    console.log(
+      'Verified /bot, aggregate API, Ed25519 verification, controls, clipboard and narrow layout.'
+    )
+  } finally {
+    await browser.close()
+  }
+} finally {
+  server.kill()
+  await server.exited
+  db.close()
+  rmSync(root, { recursive: true, force: true })
+}

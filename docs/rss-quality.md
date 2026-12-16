@@ -1,6 +1,6 @@
-# Reporting and reviewing RSS quality issues
+# Reporting and reviewing RSS & Atom quality issues
 
-Found a problem in the [public RSS reader](https://csbuddy.dev/rss)? Choose the closest form below. A publisher name and a concrete example are enough to start. You can leave the feed URL and proposed solution to the editor.
+Found a problem in the [public RSS & Atom reader](https://csbuddy.dev/rss)? Choose the closest form below. A publisher name and a concrete example are enough to start. You can leave the feed URL and proposed solution to the editor.
 
 For a change that also affects a course, lab, video, topic or saved resource, follow the [editorial workflow](editorial-workflow.md). It explains how catalog updates affect [announcements and feed discovery](editorial-workflow.md#follow-a-resource-into-rss).
 
@@ -15,7 +15,7 @@ For copyright, byline or distribution requests, [contact the maintainer privatel
 | Posts are off topic, promotional, repetitive or in another language, or a filter drops useful posts | [Content filtering](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-content.yml) |
 | An article appears twice, has a wrong date or link, or shows a broken title, summary, tag or discussion link | [Article details and duplicates](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-metadata.yml) |
 
-Use **Source or publisher** to request an RSS-only exclusion or restoration. The catalog listing can stay available. To [correct a listing](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) or [remove it from the catalog](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml), use the separate catalog forms.
+Use **Source or publisher** to request an RSS & Atom exclusion or restoration. The catalog listing can stay available. To [correct a listing](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) or [remove it from the catalog](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml), use the separate catalog forms.
 
 If a post is visible in the [reader](reader.md) but missing elsewhere, check the destination before changing the source.
 

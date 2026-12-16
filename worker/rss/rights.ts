@@ -8,7 +8,23 @@ export function publicationPolicy(db: Database) {
   const removals = db
     .query<Removal, []>('SELECT kind,target FROM rss_removals ORDER BY kind,target')
     .all()
-  const config = { ...rules.policy, removals }
+  const linksOnly = db
+    .query<{ host: string }, []>('SELECT host FROM crawler_links ORDER BY host')
+    .all()
+    .map((row) => row.host)
+  // Only tighten publisher permissions. Preserve explicit exclusions and the existing wire format.
+  const hosts = new Set(linksOnly)
+  const publishers = rules.policy.publishers
+    .map((rule) => {
+      if (rule.mode === 'excluded') {
+        for (const host of rule.hosts) hosts.delete(host)
+        return rule
+      }
+      return { ...rule, hosts: rule.hosts.filter((host) => !hosts.has(host)) }
+    })
+    .filter((rule) => rule.hosts.length)
+  if (hosts.size) publishers.push({ hosts: [...hosts], mode: 'links-only' })
+  const config = { ...rules.policy, removals, publishers }
   const policy = compilePolicy(config)
   const data = JSON.stringify(config)
   const version = Bun.SHA256.hash(data, 'hex')
@@ -26,7 +42,10 @@ export function publicationPolicy(db: Database) {
     const old = JSON.parse(previous.config)
     if (
       old.defaultMode !== config.defaultMode ||
-      JSON.stringify(old.publishers) !== JSON.stringify(config.publishers)
+      old.publishers.some(
+        (rule: (typeof publishers)[number]) =>
+          !publishers.some((next) => JSON.stringify(rule) === JSON.stringify(next))
+      )
     )
       db.run('UPDATE feeds SET etag=NULL,modified=NULL')
   }

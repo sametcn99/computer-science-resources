@@ -2,7 +2,7 @@
 
 You can suggest a link, ask to correct or remove a listing, or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-For worked examples, follow the [editorial workflow for resources and RSS](docs/editorial-workflow.md). It covers eligibility, catalog changes, feed selection, review, deployment and recovery.
+For worked examples, follow the [editorial workflow for resources and feeds](docs/editorial-workflow.md). It covers eligibility, catalog changes, feed selection, review, deployment and recovery.
 
 ## Choose a contribution
 
@@ -15,21 +15,21 @@ For worked examples, follow the [editorial workflow for resources and RSS](docs/
 | Suggest a new feature or improvement | [Request a feature](https://github.com/sametcn99/computer-science-resources/issues/new?template=feature.yml) |
 | Improve project documentation | [Report a documentation issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=documentation.yml) |
 | Report slowness or lag | [Report a performance issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=performance.yml) |
-| Report missing or stale RSS posts | [Missing or stale feed](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss.yml) |
-| Change a feed, correct its publisher or exclude a source from RSS only | [RSS source or publisher](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml) |
-| Flag off-topic posts, promotions, language issues or over-filtering | [RSS content filtering](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-content.yml) |
-| Fix duplicate articles, dates, titles, summaries or links | [RSS article details](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-metadata.yml) |
+| Report missing or stale RSS & Atom posts | [Missing or stale feed](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss.yml) |
+| Change a feed, correct its publisher or exclude a source from RSS & Atom only | [RSS & Atom source or publisher](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml) |
+| Flag off-topic posts, promotions, language issues or over-filtering | [RSS & Atom content filtering](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-content.yml) |
+| Fix duplicate articles, dates, titles, summaries or links | [RSS & Atom article details](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-metadata.yml) |
 | Report a problem with MCP or agent endpoints | [Report an AI agent integration issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=agent-integration.yml) |
 | Describe an accessibility barrier | [Accessibility guide](ACCESSIBILITY.md#report-a-barrier) |
 | Report a vulnerability or harmful destination | [Private security report](SECURITY.md) |
 
 For a suggestion, share the direct URL, format, a concrete learning example, pricing and account requirements. You can also include your connection to the publisher, a proposed topic and a public feed URL. A detailed summary is optional in the issue form. Every entry merged into the catalog needs one.
 
-## Report an RSS quality issue
+## Report an RSS & Atom quality issue
 
-Choose the closest RSS form above. No JSON or feed discovery work is required to report a problem. Include the displayed publisher, a public article link or title, when you checked and what you expected. If you are reporting a filter, a useful article from the same publisher helps us avoid excluding too much. For duplicates, identify both entries. Omit private feed links, tokens and webhook URLs.
+Choose the closest RSS & Atom form above. No JSON or feed discovery work is required to report a problem. Include the displayed publisher, a public article link or title, when you checked and what you expected. If you are reporting a filter, a useful article from the same publisher helps us avoid excluding too much. For duplicates, identify both entries. Omit private feed links, tokens and webhook URLs.
 
-For an RSS-only change, keep the catalog listing. Editors can follow the [RSS quality review](docs/rss-quality.md#review-a-report) to trace the source, choose the right [JSON settings](data/rss/README.md) and test the result. Include the issue link, affected examples and a preserved example in your pull request.
+For an RSS & Atom change, keep the catalog listing. Editors can follow the [RSS & Atom quality review](docs/rss-quality.md#review-a-report) to trace the source, choose the right [JSON settings](data/rss/README.md) and test the result. Include the issue link, affected examples and a preserved example in your pull request.
 
 ## Choose a resource
 
@@ -101,7 +101,7 @@ Use a direct playlist link such as `https://www.youtube.com/playlist?list=PLAYLI
 
 Keep the summary distinct from the description. Avoid marketing copy, unsupported claims and details you could not confirm. The [topic schema](data/schemas/topic.json) lists the accepted fields. The build handles icons, previews, recommendations, search, SEO and agent discovery. A typical addition changes one topic file. The [catalog analytics report](docs/catalog-analytics.md) is regenerated after catalog changes reach `main`.
 
-Keep the readable page in the resource’s `url`. The worker discovers feeds automatically. For a verified HTTPS feed with dated posts, add one mapping with `url` and `feedUrl` to [RSS source settings](data/rss/sources.json) under `pins`. It applies to every listing of that URL. Keep publisher exceptions, exclusions and filters in [the RSS settings directory](data/rss/README.md). Run `bun run validate` and `bun run check:rss` after a change.
+Keep the readable page in the resource’s `url`. The worker discovers RSS & Atom feeds automatically. For a verified HTTPS feed with dated posts, add one mapping with `url` and `feedUrl` to [RSS source settings](data/rss/sources.json) under `pins`. It applies to every listing of that URL. Keep publisher exceptions, exclusions and filters in [the RSS settings directory](data/rss/README.md). Run `bun run validate` and `bun run check:rss` after a change.
 
 Search titles are generated automatically. If a name is ambiguous, you can add an optional `searchTitle` on the resource, topic or category. Use a concise English title that describes the actual material. For a new topic, add a short `description` to explain what learners can practice.
 

@@ -1,5 +1,5 @@
 name: Suggest a resource
-description: Recommend an English-language learning resource or written computing publication.
+description: Suggest an English-language resource or publication. RSS & Atom feeds are welcome.
 title: '[Resource] '
 type: Task
 labels: ['catalog', 'resource: suggestion']
@@ -93,8 +93,8 @@ body:
   - type: input
     id: feed
     attributes:
-      label: Public RSS or Atom feed for this collection (optional)
-      description: Keep the readable archive in the main URL field. Omit private feeds and credentials.
+      label: RSS & Atom — public feed URL (optional)
+      description: One public feed URL is enough. Keep the readable archive in the main URL field. Omit private feeds and credentials.
       placeholder: https://example.org/blog/feed.xml
   - type: input
     id: affiliation

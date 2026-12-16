@@ -10,7 +10,7 @@ import { repo } from '../shared'
 
 const title = 'About CSBuddy'
 const description =
-  'How a personal search for technical blogs grew into CSBuddy, an open-source archive and RSS reader for people learning computer science.'
+  'How a personal search for technical blogs grew into CSBuddy, an open-source archive and RSS & Atom reader for people learning computer science.'
 export const metadata = metadataFor({ title, description, path: '/about', canonical: '/about' })
 
 export default function About() {
@@ -86,8 +86,8 @@ export default function About() {
           </p>
           <p className="mt-4! max-w-[57ch] leading-relaxed text-(--soft)">
             That’s why reading has become such a big part of <Wordmark />. You can browse personal
-            blogs by subject, catch up on new posts in the RSS reader and share a writer you think
-            more people should know about.
+            blogs by subject, catch up on new posts in the RSS &amp; Atom reader and share a writer
+            you think more people should know about.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <a
@@ -192,7 +192,7 @@ export default function About() {
           {[
             [
               'Suggest a resource',
-              'Share an English-language blog, course or exercise and tell us what you learned.',
+              'Share an English-language blog, course or exercise. We support RSS & Atom feeds.',
               repo + '/issues/new?template=resource.yml'
             ],
             [

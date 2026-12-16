@@ -34,7 +34,7 @@ const summaries = new Map([
   ],
   [
     'rss-quality',
-    'Report missing or unwanted posts and test changes to feed selection and article metadata.'
+    'Report missing or unwanted RSS & Atom posts and review feed selection and article metadata.'
   ],
   [
     'publisher-requests',

@@ -336,8 +336,8 @@ export async function discoverFeed(
   page.protocol = 'https:'
   page.hash = ''
   if (rules.blocked(page.href)) return
-  const deadline = AbortSignal.timeout(12000)
-  const signal = () => AbortSignal.any([deadline, AbortSignal.timeout(5500)])
+  const deadline = AbortSignal.timeout(45000)
+  const signal = () => AbortSignal.any([deadline, AbortSignal.timeout(25000)])
   const visited = new Set([page.href])
   let probes = 0
   let temporary: unknown

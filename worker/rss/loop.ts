@@ -1,3 +1,4 @@
+import { preferencesVersion, startCrawler } from '../crawler-state'
 import { storage } from '../../shared/runtime/database'
 import { record } from '../metadata/schedule'
 import { validateSources } from '../../data/rss-config'
@@ -13,6 +14,7 @@ export async function runRSS() {
   validateSources(rules, inventory)
   const open = () => openStore(storage, selectSources(inventory), Date.now(), inventory)
   let db = open()
+  let revision = preferencesVersion()
   try {
     if (!Bun.argv.includes('--init')) {
       const watch = Bun.argv.includes('--watch')
@@ -35,7 +37,10 @@ export async function runRSS() {
         }
         const result = await poll(db, concurrency)
         const finished = Date.now()
-        if (result.changed || db.expiresAt <= finished) publish(db, finished)
+        if (result.changed || db.expiresAt <= finished || revision !== preferencesVersion()) {
+          publish(db, finished)
+          revision = preferencesVersion()
+        }
         if (result.checked || result.discovery) console.log(result)
         record(db, 'rss', start, result.checked + result.discovery, result.failures, result)
         if (!watch) break
@@ -52,4 +57,6 @@ export async function runRSS() {
     db.close()
   }
 }
+if (import.meta.main && !Bun.argv.includes('--init'))
+  startCrawler((await import('../runtime')).openRuntime())
 if (import.meta.main) await runRSS()

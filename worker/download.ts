@@ -1,3 +1,7 @@
+import { HttpError, pacer } from './pacing'
+export { HttpError } from './pacing'
+import { checkRobots } from './robots'
+import { signedHeaders } from './signing'
 import { parse } from 'tldts'
 import ipaddr from 'ipaddr.js'
 export function publicAddress(address: string) {
@@ -10,15 +14,6 @@ export function domain(url: URL) {
 }
 
 export type Validators = { etag: string | null; modified: string | null }
-export class HttpError extends Error {
-  constructor(
-    public status: number,
-    public retryAfter: string | null
-  ) {
-    super('HTTP ' + status)
-  }
-}
-
 export const maxUrlLength = 4096
 
 // Resolve once and pin the TLS socket to that public address. Callers handle redirects.
@@ -28,38 +23,91 @@ export async function publicFetch(
   mode: boolean | 'discovery' | 'feed' | 'ranks',
   validators?: Validators
 ) {
+  const address = await publicDestination(url, signal)
+  await checkRobots(url, () => readRobots(url, address), mode)
+  signal.throwIfAborted()
+  return pinnedFetch(url, address, signal, mode, validators)
+}
+
+async function readRobots(target: URL, address: URL) {
+  // Shared by concurrent callers. Only this lookup skips the policy check.
+  const signal = AbortSignal.timeout(20000)
+  let url = new URL('/robots.txt', target)
+  let pinned = new URL('/robots.txt', address)
+  for (let redirects = 0; ; redirects++) {
+    const response = await pinnedFetch(url, pinned, signal, 'robots')
+    if (response.status === 200 && response.body) {
+      const decoder = new TextDecoder()
+      let text = ''
+      let bytes = 0
+      for await (const chunk of response.body) {
+        bytes += chunk.byteLength
+        if (bytes > 512 * 1024) throw Error('Large robots.txt')
+        text += decoder.decode(chunk, { stream: true })
+      }
+      return text + decoder.decode()
+    }
+    await response.body?.cancel()
+    if ([204, 404, 410].includes(response.status)) return ''
+    const location = response.headers.get('location')
+    if (location && redirects < 5 && [301, 302, 303, 307, 308].includes(response.status)) {
+      url = new URL(location, url)
+      pinned = await publicDestination(url, signal)
+      continue
+    }
+    throw new HttpError(response.status, response.headers.get('retry-after'))
+  }
+}
+
+function pinnedFetch(
+  url: URL,
+  address: URL,
+  signal: AbortSignal,
+  mode: boolean | 'discovery' | 'feed' | 'ranks' | 'robots',
+  validators?: Validators
+) {
   const feed = mode === 'feed'
   const image = mode === true
-  const address = await publicDestination(url, signal)
-  return fetch(address, {
+  return pacer.request(
+    url.hostname,
     signal,
-    redirect: 'manual',
-    proxy: false,
-    tls: { serverName: url.hostname },
-    headers: {
-      ...(validators?.etag ? { 'If-None-Match': validators.etag } : {}),
-      ...(validators?.modified ? { 'If-Modified-Since': validators.modified } : {}),
-      host: url.hostname,
-      'user-agent': 'CSBuddyPreview/1.0 (+https://csbuddy.dev/publishers)',
-      accept:
-        mode === 'ranks'
-          ? 'text/plain, text/csv'
-          : feed
-            ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
-            : image
-              ? 'image/*'
-              : mode === 'discovery'
-                ? 'text/html, application/rss+xml, application/atom+xml, application/xml, text/xml'
-                : 'text/html'
-    }
-  })
+    () =>
+      fetch(address, {
+        signal: AbortSignal.any([
+          signal,
+          AbortSignal.timeout(mode === 'robots' ? 4000 : mode === 'ranks' ? 20000 : 5500)
+        ]),
+        redirect: 'manual',
+        proxy: false,
+        tls: { serverName: url.hostname },
+        headers: {
+          ...(validators?.etag ? { 'If-None-Match': validators.etag } : {}),
+          ...(validators?.modified ? { 'If-Modified-Since': validators.modified } : {}),
+          host: url.hostname,
+          ...signedHeaders(url),
+          accept:
+            mode === 'robots'
+              ? 'text/plain'
+              : mode === 'ranks'
+                ? 'text/plain, text/csv'
+                : feed
+                  ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
+                  : image
+                    ? 'image/*'
+                    : mode === 'discovery'
+                      ? 'text/html, application/rss+xml, application/atom+xml, application/xml, text/xml'
+                      : 'text/html'
+        }
+      }),
+    mode === 'robots'
+  )
 }
 
 export async function download(
   url: URL,
   mode: boolean | 'discovery' | 'feed' = false,
   redirects = 3,
-  signal = AbortSignal.timeout(5500),
+  signal = AbortSignal.timeout(25000),
   validators?: Validators
 ): Promise<{
   url: URL

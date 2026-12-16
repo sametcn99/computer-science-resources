@@ -1,13 +1,13 @@
-name: Correct an RSS source or publisher
+name: RSS & Atom — correct a source or publisher
 description: Suggest a better feed, correct attribution or exclude a feed while keeping its catalog page.
-title: '[RSS source] '
+title: '[RSS & Atom source] '
 type: Task
 labels: ['rss', 'rss: source']
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form for an existing publisher. For a new listing, [suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). For a few unwanted posts, [report RSS content](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-content.yml).
+        Use this form for an existing publisher. For a new listing, [suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). For a few unwanted posts, [report RSS & Atom content](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-content.yml).
         Share public links only. Keep tokens, personal feeds and webhook URLs private. [Report harmful destinations privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
   - type: input
     id: source
@@ -24,7 +24,7 @@ body:
       options:
         - Use a different public feed or section
         - Correct the publisher name, link or topic shown on posts
-        - Keep the resource in the catalog and exclude it from RSS
+        - Keep the resource in the catalog and exclude it from RSS & Atom
         - Stop using a shared feed across unrelated resources
         - Restore a previously excluded source or resume discovery
         - Unsure which change would help
@@ -33,12 +33,12 @@ body:
   - type: input
     id: current-feed
     attributes:
-      label: Current public feed URL (if known)
+      label: RSS & Atom — current public feed URL (if known)
       description: Leave this blank if you only know the article or catalog page.
   - type: input
     id: proposed-feed
     attributes:
-      label: Suggested public feed or section URL (optional)
+      label: RSS & Atom — suggested public feed or section URL (optional)
       placeholder: https://example.org/engineering/feed.xml
   - type: textarea
     id: evidence

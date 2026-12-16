@@ -1,5 +1,9 @@
 # Security policy
 
+## Crawler identity
+
+The [crawler verification guide](docs/publisher-requests.md#verify-csbuddybot-requests) describes signed public GETs. The worker stores its Ed25519 private key in an isolated volume. Never include key files or private request data in reports. Report suspected signing key compromise privately and follow [rotation procedures](docs/maintenance.md).
+
 ## Report a vulnerability privately
 
 Use [GitHub’s private vulnerability report form](https://github.com/sametcn99/computer-science-resources/security/advisories/new) for vulnerabilities in CSBuddy. Keep security details out of public issues, pull requests and discussions.

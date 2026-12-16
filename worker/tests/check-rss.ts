@@ -148,10 +148,13 @@ expect(
   'https://example.org/api/stream'
 ])
 
+// Mocked transport has no wall-clock delay. check-pacing.ts exercises the real queue.
+const pause = spyOn(Bun, 'sleep').mockResolvedValue(undefined)
 const dns = spyOn(Bun.dns, 'lookup').mockResolvedValue([{ address: '8.8.8.8', family: 4, ttl: 60 }])
 const request = spyOn(globalThis, 'fetch')
 try {
   const page = 'https://example.org/'
+  request.mockResolvedValueOnce(new Response(null, { status: 404 }))
   request
     .mockResolvedValueOnce(new Response('<a href="/blog/">Blog</a>'))
     .mockResolvedValueOnce(
@@ -161,7 +164,7 @@ try {
     )
     .mockResolvedValueOnce(new Response(rss(item)))
   expect((await discoverFeed(page, true))?.link).toBe(page + 'blog/updates')
-  expect(request).toHaveBeenCalledTimes(3)
+  expect(request).toHaveBeenCalledTimes(4)
   request.mockClear()
   request
     .mockResolvedValueOnce(new Response(''))
@@ -184,6 +187,7 @@ try {
 } finally {
   request.mockRestore()
   dns.mockRestore()
+  pause.mockRestore()
 }
 
 console.log('Verified RSS and Atom parsing and feed URL validation.')

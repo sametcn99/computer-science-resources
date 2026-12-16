@@ -1,3 +1,5 @@
+import { signedHeaders } from '../signing'
+import { pacer } from '../pacing'
 import { z } from 'zod'
 
 const item = z.discriminatedUnion('status', [
@@ -20,9 +22,15 @@ export async function fetchAuthority(domains: string[], signal = AbortSignal.tim
   for (let index = 0; index < domains.length; index += batchSize) {
     const batch = domains.slice(index, index + batchSize)
     const params = new URLSearchParams({ domains: batch.join(',') })
-    const response = await fetch('https://openpagescore.com/api/v1/bulk?' + params, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(20000)])
-    })
+    const url = new URL('https://openpagescore.com/api/v1/bulk?' + params)
+    const response = await pacer.request('openpagescore.com', signal, () =>
+      fetch(url, {
+        headers: signedHeaders(url),
+        redirect: 'error',
+        signal: AbortSignal.any([signal, AbortSignal.timeout(20000)])
+      })
+    )
+    if (!response.ok) await response.body?.cancel()
     if (!response.ok) throw Error('OpenPageScore returned HTTP ' + response.status)
     const data = result.parse(await response.json())
     if (

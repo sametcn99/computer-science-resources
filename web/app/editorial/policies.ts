@@ -2,7 +2,12 @@ export const policies = {
   publishers: {
     title: 'For publishers',
     description:
-      'How CSBuddy discovers feeds, credits your work and shares excerpts. Choose how your publication appears or request removal.'
+      'How CSBuddy discovers RSS & Atom feeds, credits your work and shares excerpts. Choose how your publication appears or request removal.'
+  },
+  bot: {
+    title: 'CSBuddyBot',
+    description:
+      'CSBuddyBot checks public RSS & Atom feeds for new articles and updates catalog previews. Learn how to identify its requests and control access to your site.'
   },
   copyright: {
     title: 'Copyright and removal',

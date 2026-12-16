@@ -2,6 +2,27 @@
 
 Publishers can use [the private copyright contact](https://csbuddy.dev/copyright) without a GitHub account. Explain [discovery and distribution](https://csbuddy.dev/publishers) before recommending an exclusion. Keep correspondence, addresses, proofs, private feed URLs and tokens out of Git, public issues and screenshots.
 
+For [CSBuddyBot](https://csbuddy.dev/bot) traffic reports, check the public URL and timestamp with time zone. Distinguish RSS & Atom checks from catalog previews. Check [robots.txt rules](https://csbuddy.dev/bot#robots) on each affected host, including redirects. Allow up to one hour for cached rules to expire. Blocking future downloads does not remove published items. A User-Agent alone cannot establish the origin of a request.
+
+## Verify CSBuddyBot requests
+
+Use [the local browser verifier](https://csbuddy.dev/bot#verify) for a recent public GET. It never needs a cookie, authentication token or private URL. For server automation see the [fixed-profile verifier](../shared/bot-signature.ts) and [tests](../worker/tests/check-signatures.ts).
+
+1. Fetch only [the trusted JWKS](https://csbuddy.dev/bot/keys.json) over HTTPS. Reject missing keys or an unknown key ID. The key ID is the SHA-256 JWK thumbprint. Never dereference request-supplied key URLs.
+2. Require a bodyless HTTPS GET, the exact [User-Agent](../shared/crawler.ts) and the `csbuddy` label. Use the original public URL, including the exact encoded path and query before proxy rewrites. Validate [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421.html) with Ed25519 and covered components `"@method" "@target-uri" "user-agent"` in this order. The signed parameters are `created`, `expires`, `nonce`, `keyid` and `alg`. Retain the exact serialized signature parameters.
+3. Reject signatures more than five seconds in the future, expired signatures and lifetimes other than 120 seconds. After cryptographic verification atomically claim the key ID and nonce in a shared store through expiry. Reject duplicates. The browser only tracks repetitions in the current page. Never treat the signature as permission to access restricted content.
+
+## Self-service preferences
+
+The [rule builder](https://csbuddy.dev/bot#preferences) runs in the browser. Publishers publish the result themselves at the HTTPS root of each host they control. Preserve path restrictions, including any wildcard restrictions that still apply when creating a specific group. We do not accept unverified remote edits. Replacing a rule takes effect at the next successful rules fetch after cache expiry.
+
+- `CSBuddy-RSS: no` stops RSS & Atom discovery and feed downloads on that hostname.
+- `CSBuddy-Previews: no` stops previews and icon requests there.
+- `CSBuddy-Excerpts: no` adds an exact-host links-only restriction to the publication policy. Existing exclusions remain in force. Previously delivered copies are outside the worker’s control. Restoring excerpts requires a fresh feed response.
+- `Crawl-delay: 10` requests at least ten seconds between request starts. The longest delay in matching groups wins.
+
+These CSBuddy extensions only restrict access. They do not grant permissions, delete catalog entries or replace removal requests. Use the private contact for shared hosting, third-party feeds, attribution and removals.
+
 ## Triage a request
 
 1. Monitor the project mailbox for the `+csbuddy-copyright` tag and the publisher request subject. Check spam and ordinary mail too. Record receipt time and the requested scope privately. Review urgent notices on receipt. Escalate uncertain ownership, deadlines or disputed claims promptly.
@@ -13,7 +34,7 @@ Publishers can use [the private copyright contact](https://csbuddy.dev/copyright
 
 | Requested change | Action |
 | --- | --- |
-| Correct publisher or article metadata | Follow [RSS quality](rss-quality.md) and verify the next refresh. Check feed-supplied bylines separately. |
+| Correct publisher or article metadata | Follow [RSS & Atom quality](rss-quality.md) and verify the next refresh. Check feed-supplied bylines separately. |
 | Limit excerpts or keep them on the website | Set the exact publisher hosts in [rights.json](../data/rss/rights.json). See [modes and validation](../data/rss/README.md#publisher-rights). |
 | Stop a particular feed or catalog page | Use [source rules](../data/rss/README.md#change-one-source). Check for other pages sharing the feed. Remove affected historical posts separately. |
 | Suppress a public article or an entire publisher immediately | Run the worker command below against the correct volume. |

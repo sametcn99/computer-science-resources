@@ -8,10 +8,10 @@ Keep source-specific settings in [data/rss](../../data/rss/README.md). [rules.ts
 
 ## Trace a missing article
 
-1. Check [feeds.ts](feeds.ts) for feed discovery and parsing, then inspect [quality.ts](quality.ts) for section rules and summary cleanup. [indexes.ts](indexes.ts) reads dated article indexes and section links. [posts.ts](posts.ts) applies [publisher attribution](publishers.ts) and deduplicates entries before [permalinks.ts](permalinks.ts) assigns article IDs.
+1. Check the [robots policy](../robots.ts) on both the source and feed hosts. Check [feeds.ts](feeds.ts) for feed discovery and parsing, then inspect [quality.ts](quality.ts) for section rules and summary cleanup. [indexes.ts](indexes.ts) reads dated article indexes and section links. [posts.ts](posts.ts) applies [publisher attribution](publishers.ts) and deduplicates entries before [permalinks.ts](permalinks.ts) assigns article IDs.
 2. Check [store.ts](store.ts) for polling, retention and publication decisions. [announcements.ts](announcements.ts) handles CSBuddy catalog announcements.
 3. Compare the resulting [publication](../../shared/rss/publication.ts) with what the [web reader](../../web/app/rss/) displays.
 
 From the repository root, run `bun run check:rss` for regression checks. To poll one batch against live sources, run `bun run refresh:rss`. This writes to the configured worker store. Use the [fixture](../tests/README.md) for offline reader testing.
 
-[rights.ts](rights.ts) reconciles current and historical entries. [remove.ts](remove.ts) previews or applies persistent RSS suppressions. See [operator steps](../../docs/publisher-requests.md) before changing a live store.
+[rights.ts](rights.ts) merges host-specific excerpt opt-outs with editorial settings and reconciles current and historical entries. [remove.ts](remove.ts) previews or applies persistent RSS suppressions. See [operator steps](../../docs/publisher-requests.md) before changing a live store.

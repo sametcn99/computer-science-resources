@@ -1,6 +1,6 @@
-name: Correct RSS article details or duplicates
+name: RSS & Atom — correct article details or duplicates
 description: Report incorrect dates, broken article links, duplicates, summaries, tags or discussion links.
-title: '[RSS article] '
+title: '[RSS & Atom article] '
 type: Bug
 labels: ['bug', 'rss', 'rss: metadata']
 body:

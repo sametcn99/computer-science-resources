@@ -4,6 +4,16 @@
 
 [runtime.ts](runtime.ts) owns the SQLite schema and migrations. The worker writes to `CSBUDDY_STORAGE` (default `.storage`). Readers use [shared runtime helpers](../shared/runtime/database.ts). Use a separate directory for [test fixtures](tests/README.md). See [RSS settings](../data/rss/README.md) for live rule updates and Docker mounts.
 
+[Public downloads](download.ts) use the [shared CSBuddyBot User-Agent](../shared/crawler.ts) for feed checks, discovery, previews, icons and rank downloads. See [crawler controls](https://csbuddy.dev/bot#controls).
+
+[Request signing](signing.ts) signs each outbound crawler GET after queueing, including each robots and redirect request. The signature uses the original URL before address pinning. See [key storage and rotation](../docs/maintenance.md) and [verification](../docs/publisher-requests.md#verify-csbuddybot-requests).
+
+[Robots rules](robots.ts) apply to every public download and redirect target. The worker reads up to 512 KiB from each origin’s `/robots.txt` with a four-second per-request network timeout and a 20-second overall budget and up to five validated HTTPS redirects. A 204, 404 or 410 permits access. Other unsuccessful responses, timeouts and oversized files stop the download. The bounded in-memory cache shares concurrent lookups, keeps rules for one hour and caches errors for five minutes. The regular job schedule determines when a task retries.
+
+[Request pacing](pacing.ts) serializes requests per hostname across the worker through body completion or cancellation. Starts are spaced by at least two seconds or the longer Crawl-delay, plus 0–250 ms jitter. Successful feed and metadata schedules add up to 15 seconds. Long waits defer work. Retry-After accepts HTTP dates and seconds. A 429 without a usable delay pauses the host for 15 minutes. Only the combined worker owns the in-process queue. Do not overlap manual crawls with it.
+
+[State](crawler-state.ts) persists deadlines, parsed rules, publisher excerpt restrictions and daily totals. Rules are valid for an hour. Expired entries and totals older than 30 UTC days are swept on startup and periodically during use. [Publisher settings](../docs/publisher-requests.md) can only narrow rights. Run `bun run audit:crawler` to evaluate local coverage without network requests.
+
 ## Run from the repository root
 
 - `bun worker/main.ts --init` initializes storage and reconciles queues without polling publishers.

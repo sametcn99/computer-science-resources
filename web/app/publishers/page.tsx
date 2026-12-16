@@ -1,3 +1,4 @@
+import { crawlerUserAgent } from '../../../shared/crawler'
 import { Contact, PolicyPage, policyMetadata } from '../editorial/policy'
 export const metadata = policyMetadata('publishers')
 export default function Publishers() {
@@ -10,9 +11,11 @@ export default function Publishers() {
           'Choose how your work appears',
           <>
             <p>
-              Tell us the publication, the affected URLs and the change you want. You can keep a
-              catalog listing while opting out of RSS, request links without excerpts, limit
-              excerpts to the reader or correct a byline. We review requests privately.
+              You can <a href="/bot#preferences">manage crawler and excerpt preferences</a> on your
+              own host. For other requests, tell us the publication, the affected URLs and the
+              change you want. You can keep a catalog listing while opting out of RSS &amp; Atom,
+              request links without excerpts, limit excerpts to the reader or correct a byline. We
+              review requests privately.
             </p>
             <p>
               <Contact />
@@ -27,10 +30,10 @@ export default function Publishers() {
           'discovery',
           'How we find articles',
           <p key="discovery">
-            We start with public catalog pages, follow advertised RSS or Atom feeds and use selected
-            feed addresses. For some sections we read linked headlines and dates from public HTML
-            indexes. We do not fetch full article pages to populate RSS detail pages. Catalog
-            previews and icons are collected separately.
+            We start with public catalog pages, follow advertised RSS &amp; Atom feeds and use
+            selected feed addresses. For some sections we read linked headlines and dates from
+            public HTML indexes. We do not download full articles for the reader. Catalog previews
+            and icons are collected separately.
           </p>
         ],
         [
@@ -68,13 +71,12 @@ export default function Publishers() {
           'Recognize our crawler',
           <>
             <p>
-              <code>CSBuddyPreview/1.0 (+https://csbuddy.dev/publishers)</code>
+              <code>{crawlerUserAgent}</code>
             </p>
             <p>
-              Successful feed refreshes normally run every 10 minutes to 24 hours. We use
-              conditional requests where supported and back off on errors. If requests cause
-              problems, send us the public feed address and an approximate time. See our{' '}
-              <a href="/docs/rss-quality">RSS quality guide</a>.
+              See <a href="/bot">CSBuddyBot</a> for request frequency,{' '}
+              <a href="/bot#robots">robots.txt rules</a> and how to report unexpected traffic. For
+              feed issues, see our <a href="/docs/rss-quality">RSS &amp; Atom quality guide</a>.
             </p>
           </>
         ]

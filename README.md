@@ -129,7 +129,7 @@ Browse the [documentation homepage](https://csbuddy.dev/docs) or open `/docs` on
 | [Publisher requests](docs/publisher-requests.md) | Handle corrections, excerpt limits and removals across delivery channels |
 | [Contributing](CONTRIBUTING.md) | Add or correct a resource, topic or category on GitHub |
 | [Editorial workflow](docs/editorial-workflow.md) | Follow a resource or RSS report from submission and review to publication, verification and recovery |
-| [RSS quality](docs/rss-quality.md) | Choose a report form, review evidence and test an editorial rule |
+| [RSS & Atom quality](docs/rss-quality.md) | Choose a report form, review evidence and test an editorial rule |
 | [RSS Connections](docs/rss-connections.md) | Webhook setup, filters, payloads, delivery history, access recovery and expiry |
 | [Architecture](docs/architecture.md) | System boundaries, build and runtime data flows, public interfaces and deployment |
 | [Maintenance](docs/maintenance.md) | Next.js routes, SEO, previews, popularity rankings, checks and deployment |
@@ -148,7 +148,9 @@ Sponsorship helps cover hosting, archive maintenance and the RSS reader. Support
 
 ## Publisher and reader policies
 
-[For publishers](https://csbuddy.dev/publishers) · [Copyright and private removal requests](https://csbuddy.dev/copyright) · [Privacy](https://csbuddy.dev/privacy) · [Terms](https://csbuddy.dev/terms)
+CSBuddyBot checks [robots.txt rules](https://csbuddy.dev/bot#robots) before fetching RSS & Atom feeds, pages and icons. Publishers can [build their own rules](https://csbuddy.dev/bot#preferences), [verify Ed25519 request signatures](https://csbuddy.dev/bot#verify) and see [seven-day totals](https://csbuddy.dev/bot/status.json). Run `bun run audit:crawler` for an offline impact assessment using local mappings and cached rules.
+
+[For publishers](https://csbuddy.dev/publishers) · [CSBuddyBot](https://csbuddy.dev/bot) · [Copyright and private removal requests](https://csbuddy.dev/copyright) · [Privacy](https://csbuddy.dev/privacy) · [Terms](https://csbuddy.dev/terms)
 
 Operators can [review requests and suppress RSS entries](docs/publisher-requests.md). For a preview, run `bun run rss:remove --publisher blog.example.org --dry-run` against a configured worker store.
 

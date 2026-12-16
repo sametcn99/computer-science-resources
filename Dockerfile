@@ -23,7 +23,7 @@ COPY --from=worker-build /app/node_modules/sharp ./node_modules/sharp
 COPY --from=worker-build /app/node_modules/@img ./node_modules/@img
 COPY --from=worker-build /app/node_modules/detect-libc ./node_modules/detect-libc
 COPY --from=worker-build /app/node_modules/semver ./node_modules/semver
-RUN mkdir /storage && chown bun:bun /storage
+RUN mkdir /storage /bot-keys && chown bun:bun /storage /bot-keys && chmod 700 /bot-keys
 ENV CSBUDDY_STORAGE=/storage WORKER_CATALOG=/app/sites.input WORKER_RANK_CATALOG=/app/ranking.input WORKER_REVISIONS=/app/revisions.input
 USER bun
 CMD ["bun", "worker.js", "--watch"]

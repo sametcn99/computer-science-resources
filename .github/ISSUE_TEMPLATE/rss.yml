@@ -1,6 +1,6 @@
-name: Report a missing or stale RSS feed
+name: RSS & Atom — report a missing or stale feed
 description: A listed publisher has no feed in CSBuddy, updates have stopped or recent articles are missing.
-title: '[RSS] '
+title: '[RSS & Atom] '
 type: Bug
 labels: ['bug', 'rss', 'rss: freshness']
 body:
@@ -31,7 +31,7 @@ body:
   - type: input
     id: feed
     attributes:
-      label: Public RSS or Atom URL (if known)
+      label: RSS & Atom — public feed URL (if known)
       placeholder: https://example.org/engineering/feed.xml
   - type: textarea
     id: examples

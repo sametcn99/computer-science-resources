@@ -1,3 +1,4 @@
+import { crawlerUserAgent } from '../shared/crawler'
 import { groupedLength } from '../shared/source-runs'
 import { signed } from '../shared/rss/links'
 import { expect } from 'bun:test'
@@ -195,10 +196,12 @@ async function checkPage(url: URL) {
     expect(html).toContain('<article')
     return
   }
-  if (['/copyright', '/publishers', '/privacy', '/terms'].includes(url.pathname)) {
+  if (['/bot', '/copyright', '/publishers', '/privacy', '/terms'].includes(url.pathname)) {
     expect(schema['@type']).toBe('WebPage')
     expect(html).toContain('aria-label="Site policies"')
-    if (['/copyright', '/publishers'].includes(url.pathname))
+    if (url.pathname === '/bot') expect(html).toContain('User-agent: CSBuddyBot\nDisallow: /')
+    if (['/bot', '/publishers'].includes(url.pathname)) expect(html).toContain(crawlerUserAgent)
+    if (['/bot', '/copyright', '/publishers'].includes(url.pathname))
       expect(html).toContain('mailto:sametcn99+csbuddy-copyright@gmail.com?')
     return
   }
