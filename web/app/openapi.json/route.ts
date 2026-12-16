@@ -105,7 +105,10 @@ export function GET() {
           description:
             'Advanced ranking, grouped pagination and row selection used by the web interface.'
         },
-        { name: 'Project', description: 'Public sponsors, site icons and operational status.' },
+        {
+          name: 'Project',
+          description: 'Public sponsors, site icons, crawler identity and operational status.'
+        },
         {
           name: 'Discovery and exports',
           description:

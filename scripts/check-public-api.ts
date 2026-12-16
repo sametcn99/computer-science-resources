@@ -26,18 +26,26 @@ for (const item of Object.values(spec.paths) as Record<string, Operation>[]) {
     }
   }
 }
-async function read(template: string, url = template, status = 200, cors = true) {
+async function read(
+  template: string,
+  url = template,
+  status = 200,
+  cors = true,
+  media = 'application/json'
+) {
   const response = await fetch(new URL(url, base), { headers: { Origin: externalOrigin } })
   expect(response.status, url).toBe(status)
   if (cors) expect(response.headers.get('access-control-allow-origin'), url).toBe('*')
   const data = await response.json()
-  const schema: Schema =
-    spec.paths[template].get.responses[status].content['application/json'].schema
+  const schema: Schema = spec.paths[template].get.responses[status].content[media].schema
   const validate = ajv.compile({ components: spec.components, ...schema })
   const valid = validate(data)
   expect(valid, url + ' ' + ajv.errorsText(validate.errors)).toBeTruthy()
   return data
 }
+
+await read('/bot/keys.json', undefined, 200, false, 'application/jwk-set+json')
+await read('/bot/status.json', undefined, 200, false)
 
 for (const path of ['/api/v1/resources', '/api/v1/rss/posts', '/api/v1/rss/sources']) {
   const parameter = spec.paths[path].get.parameters.find(

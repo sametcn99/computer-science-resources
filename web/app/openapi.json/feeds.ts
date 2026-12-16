@@ -406,6 +406,61 @@ export const dataPaths = {
       ref('Sponsors')
     )
   },
+  '/bot/keys.json': {
+    get: operation(
+      'Project',
+      'getCrawlerKeys',
+      'Read CSBuddyBot public signing keys',
+      object({
+        keys: array({
+          ...object({
+            kty: choice('OKP'),
+            crv: choice('Ed25519'),
+            use: choice('sig'),
+            kid: { ...text, pattern: '^[A-Za-z0-9_-]{43}$' },
+            x: { ...text, pattern: '^[A-Za-z0-9_-]{43}$' }
+          }),
+          additionalProperties: false
+        })
+      }),
+      [],
+      {
+        media: 'application/jwk-set+json',
+        description:
+          'Public JSON Web Key Set for Ed25519 HTTP Message Signatures. An empty set means no signing key is available.'
+      }
+    )
+  },
+  '/bot/status.json': {
+    get: operation(
+      'Project',
+      'getCrawlerStatus',
+      'Read CSBuddyBot identity and seven-day activity',
+      object({
+        userAgent: text,
+        verification: object({ algorithm: choice('Ed25519'), jwks: url }),
+        daysUTC: { ...integer, const: 7 },
+        totals: {
+          oneOf: [
+            { type: 'null' },
+            object({
+              requests: integer,
+              robots: integer,
+              blocked: integer,
+              unchanged: integer,
+              throttled: integer,
+              failed: integer
+            })
+          ]
+        }
+      }),
+      [],
+      {
+        description:
+          'Aggregate counts for the current UTC day and six preceding days. Totals are null when there is no recorded activity.'
+      }
+    )
+  },
   '/worker.json': {
     get: operation(
       'Project',
