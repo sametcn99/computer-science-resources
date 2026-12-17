@@ -25,7 +25,13 @@ export async function fixture(root: string, now: number) {
         published: new Date(now - 60000 * (position + 1)).toISOString()
       }
     })
-    db.run('INSERT INTO feeds(url,posts,due) VALUES(?,?,?)', [url, JSON.stringify(rows), now])
+    db.run('INSERT INTO feeds(url,posts,due,checked,success) VALUES(?,?,?,?,?)', [
+      url,
+      JSON.stringify(rows),
+      now,
+      now,
+      now
+    ])
     db.run('UPDATE sources SET feed=? WHERE url=?', [url, row.url])
   }
   publish(db)

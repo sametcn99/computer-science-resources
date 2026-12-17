@@ -8,7 +8,7 @@ export function GET(request: Request) {
     new URL(request.url).searchParams.get('resources') === '1'
       ? resourcePublishers(version)
       : undefined
-  const followable = resources ? [...resourceFeeds().keys()] : undefined
+  const followable = resources ? [...resourceFeeds(undefined, 'followable').keys()] : undefined
   return Response.json(
     { count, updated, version, resources, followable },
     { headers: { 'Cache-Control': 'public, max-age=60', 'X-Robots-Tag': 'noindex' } }

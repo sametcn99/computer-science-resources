@@ -1,3 +1,4 @@
+import { feedBlocklist } from '../shared/rss/blocked-feeds'
 import { readFileSync } from 'node:fs'
 import { z } from 'zod'
 
@@ -214,20 +215,7 @@ export function readRules(root = 'data/rss', previousVersion?: string) {
   const filters = parse('filters', schemas.filters)
   const normalization = parse('normalization', schemas.normalization)
   const pins = index(sources.pins, (r) => [r.url], 'source pin')
-  const blockedFeeds = sources.blockedFeeds.map((r) => ({ ...r, url: new URL(r.url).href }))
-  const blocked = (href: string) => {
-    const endpoint = URL.parse(href)
-    return (
-      !!endpoint &&
-      blockedFeeds.some(
-        (r) =>
-          endpoint.origin + endpoint.pathname === r.url &&
-          Object.entries(r.query ?? {}).every(
-            ([key, value]) => endpoint.searchParams.get(key) === value
-          )
-      )
-    )
-  }
+  const blocked = feedBlocklist(sources.blockedFeeds)
   const catalogOnly = new Set(sources.catalogOnly)
   if (catalogOnly.size !== sources.catalogOnly.length)
     throw Error('Duplicate catalog-only resource')

@@ -134,13 +134,18 @@ export function subscriptions(xml: string, writers: Writer[]) {
   const doc = new DOMParser().parseFromString(xml, 'application/xml')
   if (doc.documentElement.nodeName !== 'opml' || doc.querySelector('parsererror')) throw Error()
   const byFeed = new Map(writers.filter((w) => w.feed).map((w) => [w.feed, w.url]))
-  const known = new Set(writers.map((w) => w.url))
+  const byPage = new Map(writers.map((w) => [w.url, w.feed]))
   const nodes = [...doc.querySelectorAll('opml > body outline[xmlUrl]')]
   if (nodes.length > 15000) throw Error()
   const matched = nodes
-    .map((n) => byFeed.get(n.getAttribute('xmlUrl')!) ?? n.getAttribute('htmlUrl') ?? '')
+    .map((n) => {
+      const feed = n.getAttribute('xmlUrl')!
+      const page = n.getAttribute('htmlUrl') ?? ''
+      // Several catalog pages can share a feed. Preserve the exact followed page.
+      return byPage.get(page) === feed ? page : (byFeed.get(feed) ?? page)
+    })
     .map(currentResource)
-    .filter((u) => known.has(u))
+    .filter((u) => byPage.has(u))
   const urls = [...new Set(matched)]
   return { urls, unknown: nodes.length - matched.length, duplicates: matched.length - urls.length }
 }

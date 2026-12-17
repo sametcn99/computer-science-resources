@@ -112,7 +112,7 @@ export function ResourceFeedInfo({ url, feed }: { url: string; feed?: string }) 
     <section
       id="rss-feed"
       aria-label="RSS feed"
-      className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-solid border-(--line) bg-(--slate-1) px-4 py-3 text-[13px] scroll-mt-[calc(var(--header-height)+16px)]"
+      className="mt-4 flex w-fit max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-solid border-(--line) bg-(--slate-1) px-4 py-3 text-[13px] scroll-mt-[calc(var(--header-height)+16px)]"
     >
       <span className="inline-flex items-center gap-2 font-semibold">
         <Rss className="size-4! text-(--accent)" aria-hidden="true" />
@@ -130,7 +130,7 @@ export function ResourceFeedInfo({ url, feed }: { url: string; feed?: string }) 
       ) : null}
       {feed && (
         <a
-          className="inline-flex items-center gap-1.5 font-medium text-(--accent)! hover:underline sm:ml-auto"
+          className="inline-flex items-center gap-1.5 font-medium text-(--accent)! hover:underline"
           href={feed}
           target="_blank"
           rel="noopener noreferrer"

@@ -34,10 +34,57 @@ let db = openStore(root, sources, now)
 try {
   // A discovered feed must have succeeded, even when it has no current posts.
   expect(resourceFeeds(db).has(url)).toBe(false)
-  db.run('UPDATE feeds SET success=?', [now])
+  expect(subscriptionFeed(url, db)).toBeUndefined()
+  db.run('UPDATE feeds SET success=?,checked=?', [now, now])
+  expect(subscriptionFeed(url, db)).toBe(url + 'feed')
+  expect(resourceFeeds(db).get(url)?.feed).toBe(url + 'feed')
+  expect(resourceFeeds(db, 'followable').get(url)?.feed).toBeUndefined()
+  db.run('SAVEPOINT subscriptions')
+  db.run('UPDATE feeds SET failures=1,checked=?', [now + 1])
   expect(resourceFeeds(db).has(url)).toBe(true)
-  expect(subscriptionFeed(url)).toBeUndefined()
   expect(resourceFeeds(db).get(url)?.feed).toBeUndefined()
+  expect(subscriptionFeed(url, db)).toBeUndefined()
+  const publicFeed = 'https://rss.example.org/feed?format=rss&author=12'
+  for (const endpoint of [
+    publicFeed,
+    'invalid',
+    'http://example.org/feed',
+    'https://localhost/feed',
+    'https://127.0.0.1/feed',
+    'https://example.org:444/feed',
+    'https://user:pass@example.org/rss',
+    'https://example.org/feed?access_token=sample',
+    'https://example.org/feed?api%5Fkey=sample',
+    'https://example.org/feed?X-Amz-Signature=sample',
+    'https://example.org/feed?id=0123456789abcdef0123456789abcdef',
+    'https://example.org/private/feed',
+    'https://example.org/rss/%74oken/test',
+    'https://example.org/rss/0123456789abcdef0123456789abcdef',
+    'https://en.wikibooks.org/w/index.php?title=Special%3ARecentChanges&feed=rss',
+    'https://iceberg.apache.org/blog/'
+  ]) {
+    db.run('INSERT INTO feeds(url,posts,due,checked,success) VALUES(?,?,?,?,?)', [
+      endpoint,
+      '[]',
+      now,
+      now,
+      now
+    ])
+    db.run('UPDATE sources SET feed=? WHERE url=?', [endpoint, url])
+    const expected = endpoint === publicFeed ? endpoint : undefined
+    expect(subscriptionFeed(url, db)).toBe(expected)
+    const entry = resourceFeeds(db).get(url)
+    expect(entry?.feed).toBe(expected)
+    expect(entry).not.toHaveProperty('endpoint')
+  }
+  db.run('UPDATE sources SET feed=? WHERE url=?', [publicFeed, url])
+  db.run("UPDATE rss_policy SET config=json_set(config,'$.publishers',json(?))", [
+    JSON.stringify([{ hosts: ['rss.example.org'], mode: 'excluded' }])
+  ])
+  expect(subscriptionFeed(url, db)).toBeUndefined()
+  expect(resourceFeeds(db).get(url)?.feed).toBeUndefined()
+  db.run('ROLLBACK TO subscriptions; RELEASE subscriptions')
+  expect(subscriptionFeed(url, db)).toBe(url + 'feed')
   const quiet = 'https://blog.codinghorror.com/'
   expect(subscriptionFeed(quiet)).toBe(quiet + 'rss/')
   expect(resourceFeeds(db).get(quiet)?.feed).toBe(quiet + 'rss/')

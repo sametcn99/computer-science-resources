@@ -498,7 +498,7 @@ try {
   await page.unroute('**/rss/search.json?*after=*')
   await page.goto('/rss?view=most-read&window=7d')
   await page.getByRole('combobox', { name: 'Most read period' }).selectOption('24h')
-  expect(new URL(page.url()).searchParams.get('window')).toBe('24h')
+  await page.waitForURL((url) => url.searchParams.get('window') === '24h')
   await page.goto('/rss')
   await first.waitFor()
   const path = await details.getAttribute('href')
@@ -608,6 +608,40 @@ try {
   await first.waitFor()
   expect(await first.locator('h2 a').getAttribute('href')).toBe(href)
   expect(bulk).toStrictEqual([])
+  // A worker-verified endpoint without a pin must be identical on the page and in OPML.
+  const reader = await browser.newPage({ baseURL })
+  reader.on('pageerror', (e) => errors.push(e.message))
+  const writers = await (await reader.request.get('/profile/index.json')).json()
+  const discovered = 'https://example.org/feed/0'
+  const writer = writers.find((r: { feed?: string }) => r.feed === discovered)
+  expect(writer).toBeDefined()
+  const directory = await (await reader.request.get('/profile/library.json')).json()
+  const resource = directory.find((r: { url: string }) => r.url === writer.url)
+  await reader.goto('/resource/' + resource.slug)
+  expect(await reader.getByRole('link', { name: 'Open original feed' }).getAttribute('href')).toBe(
+    discovered
+  )
+  await reader.locator('.detail-tools .follow-publisher').click()
+  await reader.locator('.detail-tools .follow-publisher[aria-pressed=true]').waitFor()
+  await reader.goto('/profile#transfer')
+  const download = reader.waitForEvent('download')
+  await reader.getByRole('button', { name: 'Export OPML (1 of 1)' }).click()
+  const xml = await Bun.file(await (await download).path()).text()
+  expect(xml).toContain('xmlUrl="' + discovered + '"')
+  // Simulate another catalog page sharing the same feed. Import must target the original.
+  const alias = writers.find((r: { url: string }) => r.url !== writer.url)
+  await reader.route('**/profile/index.json', (route) =>
+    route.fulfill({ json: [writer, { ...alias, feed: discovered }] })
+  )
+  await reader.reload()
+  await reader.getByRole('button', { name: 'Export OPML (1 of 1)' }).waitFor()
+  await reader.locator('.portable input[type=file]').setInputFiles({
+    name: 'subscriptions.opml',
+    mimeType: 'application/xml',
+    buffer: Buffer.from(xml)
+  })
+  await reader.getByText(/0 new subscriptions .*0 unsupported .*1 already followed/).waitFor()
+  await reader.close()
   expect(errors).toStrictEqual([])
   console.log(
     'Verified RSS reader navigation, filters, external links, persistence and responsive layouts.'

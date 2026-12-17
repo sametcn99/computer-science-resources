@@ -243,6 +243,19 @@ try {
   await page.locator('.detail-tools .follow-publisher').waitFor()
   await overflow()
   await shot('quiet-feed')
+  await page.setViewportSize({ width: 1380, height: 940 })
+  expect(
+    await info.evaluate((card) => {
+      const parent = card.parentElement!
+      const style = getComputedStyle(parent)
+      const available =
+        parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      return card.getBoundingClientRect().width < available
+    })
+  ).toBe(true)
+  await page.setViewportSize({ width: 320, height: 812 })
+  await overflow()
+  await page.setViewportSize({ width: 375, height: 812 })
   // A post published under an alias should open the correct reader filter.
   const canonical = 'https://publisher.example/'
   await page.route(metaRoute, (route) =>

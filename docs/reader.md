@@ -66,7 +66,7 @@ A saved view opens a filtered list when you return. For automatic updates, choos
 Open [Profile](/profile) in the sidebar. On mobile, choose **Open navigation** and then **Profile**. No account is required. Changes stay in this browser. Clearing site data removes them.
 
 - Select the bookmark on a resource card or detail page to add it to **Favorites**. Bookmarks on RSS cards and article pages appear in **Saved posts**. The original saved views in Resources and RSS use the same lists.
-- The RSS icon on a resource card opens recent posts, or the resource’s feed details when there are no posts in the 30-day window. You can still follow the publisher. **Open original feed** opens the curated feed URL in a new tab when available.
+- The RSS icon on a resource card opens recent posts, or the resource’s feed details when there are no posts in the 30-day window. You can still follow the publisher. **Open original feed** opens the publisher’s public feed in a new tab. CSBuddy uses a curated address when available or a feed that the worker discovered and successfully read. If the latest automatic check failed, the discovered link stays hidden until a successful refresh. Your follow is preserved.
 - Choose **Follow** on a resource with a known RSS feed, an article or the RSS source picker. **Following** lists publishers and authors. Sort publishers by name or latest post, check the most recent successful refresh or snooze a source for seven days. A successful check can find no new posts. Open a publisher to filter RSS by source.
 - **Latest posts** and **This week** apply your preferences to the loaded portion of the public feed. Choose **Load earlier posts** for more. Use **Unread only** or mark the loaded selection as read. **Saved posts** can also filter by publisher and publication date. Some publishers only permit a link.
 - **Overview** contains pinned searches and named RSS views. Open **Reading activity** for recent read marks. These timestamps reflect marks, including bulk actions. Older read marks without a timestamp do not count towards a day. **Recently viewed** stores up to 50 resource pages. Pause tracking or clear it at any time.
@@ -86,7 +86,7 @@ If current records cannot be read, choose a complete v3 or v4 file or a valid lo
 
 CSBuddy applies reviewed [catalog moves](../data/resource-moves.json) when opening a library or importing a backup. Favorites, resource notes and collections follow the new address. Separate notes at both addresses remain visible under **Personal notes**. Personal links and article URLs keep their original addresses.
 
-OPML exports followed publishers with known catalog feed URLs. Byline rules are local. Imported subscriptions merge by matching catalog feed or website URLs. The browser skips unknown feeds without fetching them. No automatic synchronization runs.
+OPML exports followed publishers with an **Open original feed** link, including automatically discovered feeds. Byline rules are local. Imported subscriptions merge by feed or website URL. When pages share a feed, CSBuddy uses the matching website URL to restore the original follow. The browser skips unknown feeds without fetching them. No automatic synchronization runs.
 
 ## Report a problem
 
