@@ -11,7 +11,8 @@ import { Shell } from '../../../library'
 import { Mark } from '../../../mark'
 import { all, sections } from '../../../catalog'
 import { catalogDatabase } from '../../../search-db/catalog'
-import { origin } from '../../../shared'
+import { origin, resourcePath } from '../../../shared'
+import moves from '../../../../../data/resource-moves.json'
 import { current } from '../../../../../shared/rss/publication'
 import { publicChannel } from '../../../../../shared/telegram-channel'
 import { normalize } from '../../../../../shared/search'
@@ -50,6 +51,14 @@ async function related(post: Post) {
   const match = '{title subject}:(' + terms.map((w) => '"' + w + '"').join(' OR ') + ')'
   return learningResources(db, match, post)
 }
+// Article links may outlive a catalog move. Match the credited source, never
+// another publisher or course sharing the same hostname.
+const resourceLinks = new Map(all.map((row) => [row.url, resourcePath(row)]))
+for (const { previous, current } of moves) {
+  const path = resourceLinks.get(current)
+  if (path && !resourceLinks.has(previous)) resourceLinks.set(previous, path)
+}
+
 export default async function Page({ params }: Props) {
   const post = article((await params).id)
   if (!post) notFound()
@@ -122,6 +131,7 @@ export default async function Page({ params }: Props) {
               <Actions
                 key={post.articleId}
                 post={post}
+                resourceHref={resourceLinks.get(post.source.url)}
                 initialActivity={articleActivity(post.articleId!)}
               />
             </div>
@@ -193,7 +203,7 @@ export default async function Page({ params }: Props) {
               {resources.map((item) => (
                 <a
                   key={item.url}
-                  href={'/resource/' + (item.canonicalSlug ?? item.slug)}
+                  href={resourcePath(item)}
                   className="gap-3 p-4 [border:1px_solid_var(--line)] rounded-xl hover:bg-(--slate-2) hover:text-(--accent)"
                 >
                   <Mark row={item} />

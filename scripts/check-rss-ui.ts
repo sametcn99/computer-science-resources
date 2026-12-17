@@ -522,6 +522,20 @@ try {
     .getByRole('link', { name: 'Read original article' })
     .getAttribute('href')
   expect(original).toBe('/go/' + path.split('/').at(-1) + '?via=detail')
+  const resourceLink = page.getByRole('link', { name: 'View resource', exact: true })
+  const resourceHref = await resourceLink.getAttribute('href')
+  if (!resourceHref?.startsWith('/resource/')) throw Error('Missing catalog resource link')
+  const sourceFilter = await page
+    .locator('article a[href^="/rss?source="]')
+    .first()
+    .getAttribute('href')
+  const sourceAddress = new URL(sourceFilter!, baseURL).searchParams.get('source')
+  const { all } = await import('../shared/catalog')
+  const entry = all.find((row) => row.url === sourceAddress)
+  if (!entry) throw Error('Missing fixture resource')
+  expect(resourceHref).toBe('/resource/' + (entry.canonicalSlug ?? entry.slug))
+  expect(await resourceLink.getAttribute('target')).toBeNull()
+  expect((await page.request.get(resourceHref)).status()).toBe(200)
   const activity = page.getByRole('status', { name: 'Article activity since publication' })
   const totals = () =>
     activity

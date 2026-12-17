@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Share2, Link2, Bookmark, ArrowUpRight } from 'lucide-react'
+import { Library, ArrowRight, Share2, Link2, Bookmark, ArrowUpRight } from 'lucide-react'
 import type { Post } from '../../../shared/rss/posts'
 import { origin } from '../shared'
 import { useReader } from './state'
@@ -69,8 +69,10 @@ export function Share({
 }
 export function Actions({
   post,
+  resourceHref,
   initialActivity
 }: {
+  resourceHref: string | undefined
   post: Post
   initialActivity: { saves: number; shares: number } | null
 }) {
@@ -126,6 +128,15 @@ export function Actions({
         >
           Read original article <ArrowUpRight size={16} />
         </a>
+        {resourceHref && (
+          <a
+            href={resourceHref}
+            title={'View ' + post.source.name + ' in the CSBuddy catalog'}
+            className="inline-flex items-center gap-2 rounded-lg bg-(--mint-3) [border:1px_solid_var(--mint-6)] px-4 py-3 min-h-[44px] font-semibold text-(--mint-11)! hover:bg-(--mint-4) hover:border-(--mint-8) motion-safe:transition-colors"
+          >
+            <Library size={16} aria-hidden="true" /> View resource
+          </a>
+        )}
         <button
           type="button"
           className="inline-flex gap-2 items-center min-h-9"
