@@ -6,11 +6,8 @@
   overflow-wrap: anywhere;
 }
 .my-profile .profile-banner {
-  position: relative;
-  isolation: isolate;
   overflow: hidden;
   border: 1px solid #34404a;
-  border-radius: 20px;
   background: linear-gradient(106deg, #152a29, #19252d 42%, #232642 78%, #1c253b);
   color: #f5f8fb;
 }
@@ -31,9 +28,6 @@
   width: auto;
   max-width: 60%;
   z-index: -1;
-}
-.profile-heading {
-  padding: 28px 34px;
 }
 .my-profile .local-badge {
   display: flex;
@@ -426,9 +420,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
-  .my-profile .profile-heading {
-    padding: 23px;
-  }
   .my-profile .desk {
     max-width: 54%;
     height: auto;
@@ -442,11 +433,8 @@
   }
 }
 @container profile (max-width: 555px) {
-  .my-profile .profile-heading {
-    padding: 20px 18px 16px;
-  }
   .my-profile .profile-actions {
-    margin-top: 28px;
+    margin-top: auto;
     gap: 8px;
   }
   .my-profile .profile-actions a {
@@ -457,12 +445,12 @@
     white-space: nowrap;
   }
   .my-profile .desk {
-    max-width: 56%;
-    bottom: 58px;
+    max-width: min(64%, 270px);
+    bottom: 68px;
   }
   .my-profile h1 {
     font-size: clamp(26px, 7.8cqw, 33px);
-    margin: 6px 0;
+    margin: 12px 0;
   }
   .my-profile .local-badge {
     font-size: 11px;

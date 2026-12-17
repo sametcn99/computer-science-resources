@@ -29,6 +29,7 @@ import { useNews, feedNote, Snooze } from './subscriptions'
 import { change, useProfile } from './state'
 import { Follow } from './follow'
 import { Controls } from './content-controls'
+import { featureBanner } from '../feature-banner'
 import { Studio } from './studio'
 import type { Writer, Material } from './model'
 import { Personal, personal, PersonalLinks } from './personal'
@@ -723,9 +724,9 @@ export default function Profile() {
   )
   return (
     <div className="my-profile">
-      <div className="profile-banner">
+      <div className={`profile-banner ${featureBanner}`}>
         <Studio />
-        <div className="profile-heading">
+        <div className="flex flex-1 flex-col justify-between">
           <div className="local-badge">
             <HardDrive />
             This browser only

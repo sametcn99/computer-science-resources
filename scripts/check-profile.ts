@@ -3,7 +3,11 @@ import { expect } from 'bun:test'
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 const browser = await chromium.launch()
 try {
-  const page = await browser.newPage({ baseURL, viewport: { width: 1380, height: 940 } })
+  const page = await browser.newPage({
+    baseURL,
+    reducedMotion: 'no-preference',
+    viewport: { width: 1380, height: 940 }
+  })
   const errors: string[] = []
   page.on('pageerror', (e) => {
     console.error(e.message)
@@ -35,19 +39,62 @@ try {
   expect((await page.request.get('/discover')).status()).toBe(404)
   await profile()
   await shot('profile-empty')
-  // Wide screens expose page-specific width caps hidden at laptop sizes.
-  await page.setViewportSize({ width: 1920, height: 940 })
-  const edges = (selector: string) =>
+  const deskStates = async () =>
+    new Set(
+      await page
+        .locator('.desk')
+        .evaluate((desk) => desk.getAnimations({ subtree: true }).map((track) => track.playState))
+    )
+  const pause = button('Pause desk animation')
+  expect(await deskStates()).toEqual(new Set(['running']))
+  await pause.press('Space')
+  const resume = button('Resume desk animation')
+  await resume.waitFor()
+  expect(await deskStates()).toEqual(new Set(['paused']))
+  await resume.press('Enter')
+  await pause.waitFor()
+  expect(await deskStates()).toEqual(new Set(['running']))
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await pause.waitFor({ state: 'hidden' })
+  expect((await deskStates()).size).toBe(0)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await pause.waitFor()
+
+  // Compare both sides of the sidebar breakpoint and a narrow phone.
+  const widths = [320, 375, 950, 951, 1920]
+  const bannerSize = (selector: string) =>
     page
       .locator(selector)
       .first()
-      .evaluate((node) => {
-        const { left, right } = node.getBoundingClientRect()
-        return [left, right]
+      .evaluate((card) => {
+        const { left, right, height } = card.getBoundingClientRect()
+        const { borderRadius, paddingLeft, minHeight } = getComputedStyle(card)
+        return { left, right, height, borderRadius, paddingLeft, minHeight }
       })
-  const profileEdges = await edges('.profile-banner')
+  const profiles = []
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 940 })
+    profiles.push(await bannerSize('.profile-banner'))
+  }
+  // Long course names in inactive slides must not stretch either card.
+  await page.goto('/resources/courses/video-courses')
+  await page.evaluate(() => document.fonts.ready)
+  await page.setViewportSize({ width: widths[0], height: 940 })
+  expect(await bannerSize('.spotlight')).toEqual(profiles[0])
+  expect(await bannerSize('.sponsor-card')).toEqual(profiles[0])
   await page.goto('/resources')
-  expect(profileEdges).toEqual(await edges('main .results'))
+  await page.evaluate(() => document.fonts.ready)
+  for (const [index, width] of widths.entries()) {
+    await page.setViewportSize({ width, height: 940 })
+    const sponsor = await bannerSize('.sponsor-card')
+    expect(await bannerSize('.spotlight')).toEqual(sponsor)
+    const profile = profiles[index]
+    expect(sponsor).toEqual(profile)
+    expect(profile.height).toBe(parseFloat(profile.minHeight))
+    const results = await bannerSize('main .results')
+    expect([profile.left, profile.right]).toEqual([results.left, results.right])
+    await overflow()
+  }
   await page.setViewportSize({ width: 1380, height: 940 })
   await page.locator('.card .bookmark').first().click()
   await page.locator('.card .bookmark[aria-pressed=true]').first().waitFor()

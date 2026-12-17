@@ -6,6 +6,7 @@ import { activity, type Post } from '../../../shared/rss/posts'
 import { report } from './events'
 import { ArticleDetails } from './article-actions'
 import { referralUrl } from '../shared'
+import { featureBanner } from '../feature-banner'
 import { Mark } from '../mark'
 
 type Period = '24h' | '7d'
@@ -136,7 +137,7 @@ export function MostRead() {
             >
               <li
                 key={lead.articleId}
-                className="isolate relative min-w-0 overflow-hidden rounded-[20px] [border:1px_solid_var(--mint-6)] [background:linear-gradient(135deg,var(--mint-2),var(--slate-2)_80%)] p-[clamp(20px,3cqw,38px)] flex flex-col items-start"
+                className={`${featureBanner} overflow-hidden items-start [border:1px_solid_var(--mint-6)] [background:linear-gradient(135deg,var(--mint-2),var(--slate-2)_80%)]`}
               >
                 <svg
                   className="absolute -z-1 top-0 right-0 w-[60%] max-w-[310px] h-auto text-(--mint-8) opacity-35"

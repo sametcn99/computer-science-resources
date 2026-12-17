@@ -152,6 +152,97 @@
     }
   }
 
+  /* The desk is drawn on a 242 × 90 grid. Move in whole SVG units. */
+  --animate-studio-star: studio-star 4s ease-in-out infinite;
+  --animate-studio-meteor: studio-meteor 12s linear infinite;
+  --animate-studio-clouds: studio-clouds 36s steps(80) infinite;
+  --animate-studio-light: studio-light 12s step-end infinite;
+  --animate-studio-steam: studio-steam 3s steps(22) infinite;
+  --animate-studio-type: studio-type 6s steps(4) infinite;
+  --animate-studio-caret: studio-caret 1s step-end infinite;
+
+  @keyframes studio-star {
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+    35% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 0.58;
+    }
+  }
+  @keyframes studio-meteor {
+    0%,
+    18% {
+      opacity: 0;
+      transform: translate(0, 0);
+      animation-timing-function: steps(4);
+    }
+    20% {
+      opacity: 1;
+      transform: translate(-8px, 4px);
+      animation-timing-function: steps(10);
+    }
+    25% {
+      opacity: 1;
+      transform: translate(-28px, 14px);
+      animation-timing-function: steps(6);
+    }
+    28%,
+    100% {
+      opacity: 0;
+      transform: translate(-40px, 20px);
+    }
+  }
+  @keyframes studio-clouds {
+    to {
+      transform: translateX(-80px);
+    }
+  }
+  @keyframes studio-light {
+    0%,
+    71% {
+      opacity: 1;
+    }
+    42% {
+      opacity: 0.12;
+    }
+  }
+  @keyframes studio-steam {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+  @keyframes studio-type {
+    0%,
+    10%,
+    92%,
+    100% {
+      transform: translateX(0);
+    }
+    26%,
+    34% {
+      transform: translateX(8px);
+    }
+    42%,
+    48% {
+      transform: translateX(12px);
+      animation-timing-function: steps(6);
+    }
+    64%,
+    80% {
+      transform: translateX(24px);
+      animation-timing-function: steps(12);
+    }
+  }
+  @keyframes studio-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
   --animate-pick-progress: pick-progress linear both;
 
   @keyframes pick-progress {

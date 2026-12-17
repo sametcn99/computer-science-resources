@@ -90,7 +90,7 @@ export default function Sponsor() {
           The one requirement is relevance to computer science. Share something useful with people
           learning, teaching or working in the field.
         </p>
-        <article id="resources-spot" className="mt-10">
+        <article id="resources-spot" className="@container mt-10">
           <div className={spotHeader}>
             <div>
               <h3 className={spotHeading}>Resources spotlight</h3>

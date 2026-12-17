@@ -56,6 +56,8 @@ GitHub issues are public. Omit sensitive information. If you cannot use the issu
 
 ## My profile
 
+Use **Pause desk animation** in the upper-right corner of the profile banner to stop the illustration. **Resume desk animation** continues from the same frame. When your device requests reduced motion, the illustration stays still and the control is hidden.
+
 Open Profile from the sidebar or the mobile navigation drawer. Use the Profile sections links to switch between the overview, favorites, saved posts, followed publishers and collections. Follow and bookmark controls announce their pressed state. Settings includes labeled layout and scrolling controls. Review the import summary before confirming a restore. Import status changes are announced. The preview focuses **Cancel**. The **Organize** dialog supports keyboard selection, named collection creation and note editing. Escape closes the dialog. Use the labeled up and down buttons to reorder items without dragging.
 
 Use Ctrl or Command + K to focus search. Outside text fields and dialogs, Alt + Down and Alt + Up focus adjacent mounted results. With a result focused, use Alt + S to toggle the bookmark, Alt + O to organize it and Alt + M to toggle an RSS read mark. The corresponding buttons remain available when a browser or operating system reserves a key combination.

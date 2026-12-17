@@ -445,10 +445,10 @@ export default function Archive({
   }, [waiting, version, focusResults])
   const filteredView = privateList || !!tags.length
   const promotion = (
-    <>
+    <div className="@container grid grid-cols-1 auto-rows-fr gap-3 mt-[22px] max-620:mt-[14px]">
       <ResourceSponsor />
       {!!picks?.length && <Carousel key={JSON.stringify(picks.map((p) => p.url))} picks={picks} />}
-    </>
+    </div>
   )
   return (
     <Shell
