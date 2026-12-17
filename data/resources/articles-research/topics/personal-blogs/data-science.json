@@ -780,6 +780,195 @@
       "description": "Browse Tom Palmer for practical perspectives on algorithms and data analysis.",
       "summary": "For programmers studying data, “Launch RStudio, Positron, and other Data Science apps from your Finder Toolbar” offers a second perspective on the ideas in “Investigating running R on RISC-V thanks to r-base on Ubuntu”. Read the two together with this question in mind. What assumptions about the data would you check before applying a similar method?",
       "price": "free"
+    },
+    {
+      "name": "Vinicius Fagundes",
+      "url": "https://dev.to/fagundesv",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data engineering and data science through code examples by Vinicius Fagundes.",
+      "summary": "Start with “RAG Retrieval Accuracy: 38%. After the Fix: 87%. The Model Was Never Touched.” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “12 Patterns Run Every Data Stack. Seniority Is Knowing When Each One Is a Mistake.”.",
+      "price": "free"
+    },
+    {
+      "name": "joni sar",
+      "url": "https://dev.to/jonisar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data engineering through code examples by joni sar.",
+      "summary": "Start with “AWS Glue Iceberg Optimizer Alternatives for a Data Lakehouse” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Managed Data Lake: A Guide for 2026”.",
+      "price": "free"
+    },
+    {
+      "name": "Berkan Sesen",
+      "url": "https://dev.to/berkan_sesen",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Statistics through code examples by Berkan Sesen.",
+      "summary": "Start with “AIC and BIC: Choosing the Right Model Without Overfitting” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Cox Proportional Hazards: The Workhorse of Survival Analysis”.",
+      "price": "free"
+    },
+    {
+      "name": "De' Clerke",
+      "url": "https://dev.to/de_clerke",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data engineering and data science through code examples by De' Clerke.",
+      "summary": "Start with “I Built a World Cup Prediction Model That Retrains Itself Daily and Can't Cheat Its Own Results ⚽” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “GitHub Actions for Data Pipelines: The Setup I Use Across All My Projects”.",
+      "price": "free"
+    },
+    {
+      "name": "dustin liang",
+      "url": "https://dev.to/dustinliang",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data science and Pandas through code examples by dustin liang.",
+      "summary": "Start with “pandas reduce memory usage: An 8-Item Checklist Tested on a 2-Million-Row Stock Mentions Table” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “pandas Anti Join: Finding Rows in One DataFrame That Are Not in Another (and the Key Bugs That Break It)”.",
+      "price": "free"
+    },
+    {
+      "name": "Karan P",
+      "url": "https://dev.to/karanpulyala",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data engineering through code examples by Karan P.",
+      "summary": "Start with “Delta Lake Change Data Feed on Azure Databricks: readChangeFeed, Incremental MERGE, and the Retention Traps” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Diagnosing and Fixing Data Skew in PySpark on Azure Databricks (2026 Edition)”.",
+      "price": "free"
+    },
+    {
+      "name": "Nagaraju Bondala",
+      "url": "https://dev.to/nagaraju_bondala",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data engineering through code examples by Nagaraju Bondala.",
+      "summary": "Start with “Declarative Automation Bundles: A Tested Guide to Jobs, Pipelines, Dashboards and Apps” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Databricks Token Scopes Explained: Least-Privilege Access”.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Nocito",
+      "url": "https://dev.to/michaelnocito",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data analysis through code examples by Michael Nocito.",
+      "summary": "Start with “Net Present Value (NPV): How to Discount Cash Flows and Read the Answer” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Absolute vs Relative References in Excel: What the Dollar Sign Locks”.",
+      "price": "free"
+    },
+    {
+      "name": "Avinash Tyagi",
+      "url": "https://dev.to/avinash_tyagi_98",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Leetcode and Algorithms through code examples by Avinash Tyagi.",
+      "summary": "Start with “I Couldn't Optimize Max Sum Min-Product Until I Flipped the Question” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Why I Stopped Trying to Count \"Exactly Right\" and Started Subtracting”.",
+      "price": "free"
+    },
+    {
+      "name": "howcani howcani",
+      "url": "https://dev.to/howcani_howcani_77e786a89",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Algorithms and data science through code examples by howcani howcani.",
+      "summary": "Start with “How much of a fairness constraint is free? Measure it, don't predict it” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Your fairness quota is probably free — and no cheap statistic will tell you where it stops being free”.",
+      "price": "free"
+    },
+    {
+      "name": "Suneel Kumar Kola",
+      "url": "https://dev.to/suneelkumarkola",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Pandas and data science through code examples by Suneel Kumar Kola.",
+      "summary": "Start with “How to make an Excel or CSV export Power BI ready with Python” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Clean a messy Indian sales CSV for Power BI in 5 minutes with Python”.",
+      "price": "free"
+    },
+    {
+      "name": "Vansh Aggarwal",
+      "url": "https://dev.to/vansh_aggarwal_5fb2fff667",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Leetcode through code examples by Vansh Aggarwal.",
+      "summary": "Start with “LeetCode Solution: 263. Ugly Number” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “LeetCode Solution: 2784. Check if Array is Good”.",
+      "price": "free"
+    },
+    {
+      "name": "Vijay Kumar",
+      "url": "https://dev.to/vijaykumar13",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data engineering through code examples by Vijay Kumar.",
+      "summary": "Start with “The instruction file is the onboarding doc nobody wrote” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Three months of sales vanished, and every dbt run was green”.",
+      "price": "free"
+    },
+    {
+      "name": "Gouranga Das Samrat",
+      "url": "https://dev.to/gouranga-das-khulna",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data structures and Algorithms through code examples by Gouranga Das Samrat.",
+      "summary": "Start with “Abstract Data Types (ADTs): The Blueprint Behind Every Data Structure” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Time Complexity and Big O Notation: How to Measure Algorithm Speed”.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Hunter",
+      "url": "https://dev.to/alex_hunter_44f4c9ed6671e",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Leetcode and data structures through code examples by Alex Hunter.",
+      "summary": "Start with “Build a LeetCode Notes System That Becomes Your Personal Knowledge Base” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Why Do I Keep Forgetting LeetCode Solutions After Solving Them? (And How to Actually Remember)”.",
+      "price": "free"
+    },
+    {
+      "name": "Shivappa",
+      "url": "https://dev.to/shivappa",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Pandas and data science through code examples by Shivappa.",
+      "summary": "Start with “(EDA Part-5) Multivariate Analysis — Wrapping Up EDA and What Comes Next” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “(EDA Part-2) First Look at the Titanic Dataset — Loading Data and Understanding Big 5”.",
+      "price": "free"
+    },
+    {
+      "name": "Karthikeyan Rajasekaran",
+      "url": "https://dev.to/karthikeyan_rajasekaran_c",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore data engineering through code examples by Karthikeyan Rajasekaran.",
+      "summary": "Start with “Building Bulletproof Data Pipelines: Orchestration, Testing, and Monitoring (Part 3 of 3)” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Modern Data Pipelines: Why Five Layers Changed Everything (Part 1 of 3)”.",
+      "price": "free"
+    },
+    {
+      "name": "Saptarshi Sarkar",
+      "url": "https://dev.to/saptarshisarkar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Algorithms through code examples by Saptarshi Sarkar.",
+      "summary": "Start with “Key Math Concepts in Data Structures and Algorithms” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “What is Recursion? A Comprehensive Overview”.",
+      "price": "free"
+    },
+    {
+      "name": "Jean-Sebastien Beaulieu",
+      "url": "https://dev.to/jsb-securedme",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Algorithms through code examples by Jean-Sebastien Beaulieu.",
+      "summary": "Start with “No Backend, No Frontend—Just Pure Algorithmic Joy: Engine Building & Rule-Space Search with Wolfram’s Ruliobiology” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Astro + Three.js Is Pure Joy: Why Putting Complex Numbers & Physics Inside Frontend Variables Feels Like Magic”.",
+      "price": "free"
+    },
+    {
+      "name": "Silver Kernel",
+      "url": "https://dev.to/silver_kernel",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore NumPy and Math through code examples by Silver Kernel.",
+      "summary": "Start with “Scanning Tread Wear Indicators: Two ONNX Detectors (Grid + Heatmap)” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “Spatial Qualimetry: Extracting 3D Depth Profiles in Pure NumPy”.",
+      "price": "free"
+    },
+    {
+      "name": "AussieCoder",
+      "url": "https://dev.to/aaradhyanegi009",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Leetcode through code examples by AussieCoder.",
+      "summary": "Start with “LeetCode Solution: 12. Integer to Roman” for a worked example in algorithms and data analysis. Work through a small dataset by hand and compare each intermediate result with the implementation. For a second example, read “LeetCode Solution: 146. LRU Cache”.",
+      "price": "free"
     }
   ]
 }

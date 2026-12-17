@@ -3607,6 +3607,2778 @@
       "summary": "Kristaps Grinbergs documents an API experiment in which a software client requests weather data. The example gives application developers a way to study how an extra protocol step changes the client’s control flow.",
       "price": "free",
       "exercise": "Draw a request sequence and mark the point where the client must decide whether to continue."
+    },
+    {
+      "name": "Ahmed Mahmoud",
+      "url": "https://dev.to/ahmed_mahmoud360",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Ahmed Mahmoud.",
+      "summary": "Start with “noUncheckedIndexedAccess and exactOptionalPropertyTypes: Turning On TypeScript's Strict-Plus Flags in a Real Codebase — Field Notes” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “CORS with Cookies Between Next.js and a NestJS API: Preflights, Credentials, and When to Proxy Instead — Field Notes”.",
+      "price": "free"
+    },
+    {
+      "name": "Brian Love",
+      "url": "https://dev.to/blove",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and React through code examples by Brian Love.",
+      "summary": "Start with “Here's What's New in Hashbrown for Agentic UI” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “AG-UI vs. WebMCP: Who Owns the Agent?”.",
+      "price": "free"
+    },
+    {
+      "name": "Fatih İlhan",
+      "url": "https://dev.to/fatihbuilds",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore APIs and web development through code examples by Fatih İlhan.",
+      "summary": "Start with “UK public tenders now live in two systems. Here's what I learned merging them.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building LoopSignal Part 2: The Public Board, Voting, and Prioritization Without the Overhead”.",
+      "price": "free"
+    },
+    {
+      "name": "Javi Palacios",
+      "url": "https://dev.to/fj_palacios",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and JavaScript through code examples by Javi Palacios.",
+      "summary": "Start with “Errors, validation and structure: the service that holds” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Modules, template literals, and the array methods that replace your loops”.",
+      "price": "free"
+    },
+    {
+      "name": "Shakil Alam",
+      "url": "https://dev.to/itxshakil",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Laravel through code examples by Shakil Alam.",
+      "summary": "Start with “Laravel Search Across Relationships: Multi-Word Search” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Laravel Content Security Policy: Complete Implementation Guide (2026)”.",
+      "price": "free"
+    },
+    {
+      "name": "Kanawut Korsang",
+      "url": "https://dev.to/maritonx",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Nuxt through code examples by Kanawut Korsang.",
+      "summary": "Start with “Easy CMS 1.66: deep pages by number, from 5 s to 1.3 s with a deferred join” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a Payload-style CMS that lives inside your Nuxt app”.",
+      "price": "free"
+    },
+    {
+      "name": "Nabeel Hassan",
+      "url": "https://dev.to/nabeelbaghoor",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Node.js through code examples by Nabeel Hassan.",
+      "summary": "Start with “My Stack Guide Warns About Deploys Only One Person Understands. Mine Only Runs on Node 20.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Four Automation Tables in My SaaS Schema. Zero Lines of Code Touch Them.”.",
+      "price": "free"
+    },
+    {
+      "name": "Timothy Kelvin",
+      "url": "https://dev.to/timmkal01",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and web development through code examples by Timothy Kelvin.",
+      "summary": "Start with “Kalshi's open market list is 30,000 zero volume combos. The real markets are one endpoint away” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Dead website or false alarm? Five cases from checking small-business sites”.",
+      "price": "free"
+    },
+    {
+      "name": "Varshith V Hegde",
+      "url": "https://dev.to/varshithvhegde",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Varshith V Hegde.",
+      "summary": "Start with “How I Run Two Free Products With 25k+ Users on a $20 Bill” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Everything About This Secrets Manager Screamed 'Too Good to Be True.' So I Tested That.”.",
+      "price": "free"
+    },
+    {
+      "name": "Muhammad Zeeshan Sardar",
+      "url": "https://dev.to/zeeshansardar08",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Muhammad Zeeshan Sardar.",
+      "summary": "Start with “Next.js Patch Day on 15 December: Ship the Security Release in One Day” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Obvious Way to Detect WordPress Plugins Counts WooCommerce Six Times”.",
+      "price": "free"
+    },
+    {
+      "name": "Abid Ali",
+      "url": "https://dev.to/abidali671",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Abid Ali.",
+      "summary": "Start with “Ordering Product Photos From an AI Assistant: How FidelShot's MCP Server and REST API Work” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Finding Repeated og:title and og:description Across a Whole Site From Its sitemap.xml”.",
+      "price": "free"
+    },
+    {
+      "name": "Alejandro Rodriguez",
+      "url": "https://dev.to/alejandrorodrom",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and web development through code examples by Alejandro Rodriguez.",
+      "summary": "Start with “Cloudflare's Free-plan WAF: how I split 5 custom rules and 1 rate limit on a SvelteKit site” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Your bundle’s raw KB lie: measure gzip and brotli before you merge”.",
+      "price": "free"
+    },
+    {
+      "name": "Anas Issath",
+      "url": "https://dev.to/anas_issath",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and Django through code examples by Anas Issath.",
+      "summary": "Start with “One Letter Could Have Saved Your Database: Meet Python's t-strings” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Adding a Database Server Doubled Capacity. One Index Multiplied It by 2,600.”.",
+      "price": "free"
+    },
+    {
+      "name": "Andrés Clúa",
+      "url": "https://dev.to/andresclua",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Andrés Clúa.",
+      "summary": "Start with “Mugitu: the animation library I wanted after 15 years of tweening” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Visual regression testing: the missing piece in your testing stack”.",
+      "price": "free"
+    },
+    {
+      "name": "Aqib Javaid",
+      "url": "https://dev.to/aqib_javaid",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and web development through code examples by Aqib Javaid.",
+      "summary": "Start with “Strapi 5 Auto Translate with AWS Translate: A Real Build” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Laravel Bulk CSV Processing: Queues, Holds and Retries”.",
+      "price": "free"
+    },
+    {
+      "name": "Ayyash",
+      "url": "https://dev.to/ayyash",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Svelte and web development through code examples by Ayyash.",
+      "summary": "Start with “Multiple validators and custom error messages” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Frontender in the middle”.",
+      "price": "free"
+    },
+    {
+      "name": "Billy Okeyo",
+      "url": "https://dev.to/billy_de_cartel",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore frontend development through code examples by Billy Okeyo.",
+      "summary": "Start with “Code Splitting and Lazy Loading Explained: Shipping Less JavaScript” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Browser Rendering Pipeline Explained: From HTML to Pixels”.",
+      "price": "free"
+    },
+    {
+      "name": "Brian Treese",
+      "url": "https://dev.to/brianmtreese",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Brian Treese.",
+      "summary": "Start with “Angular 22 hostDirectives De-Duplication Explained” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Angular v22 WebMCP Tools Explained”.",
+      "price": "free"
+    },
+    {
+      "name": "Dmitry Isaenko",
+      "url": "https://dev.to/d_isaenko_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and web development through code examples by Dmitry Isaenko.",
+      "summary": "Start with “I extracted a Laravel SaaS engine from my own app, then rebuilt the app on top of it. Here is what stood up, and the bug that fooled me” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a SaaS engine in public: shipping the billing seam, not billing”.",
+      "price": "free"
+    },
+    {
+      "name": "Marat Sabitov",
+      "url": "https://dev.to/effnd",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore frontend development and web development through code examples by Marat Sabitov.",
+      "summary": "Start with “CSS-Zero: Reuse-sharpened CSS-in-TS with Zero Runtime” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “You don't need CSS preprocessor”.",
+      "price": "free"
+    },
+    {
+      "name": "Giorgio Galassi",
+      "url": "https://dev.to/ggalassi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Giorgio Galassi.",
+      "summary": "Start with “A2UI in Angular: Your Zod Catalog Is the Trust Boundary 🛡️🚀” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “linkedSignal() Writes Back: A Trace Through the Reactive Graph 🔍🚀”.",
+      "price": "free"
+    },
+    {
+      "name": "Vicente G. Reyes",
+      "url": "https://dev.to/highcenburg",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Django and React through code examples by Vicente G. Reyes.",
+      "summary": "Start with “A Facebook Reel Made Me Audit My Job Board. It Found a $29 Product for One Cent.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Case Study: Making My Portfolio Loud (Without Making It Slow)”.",
+      "price": "free"
+    },
+    {
+      "name": "Ioan G. Istrate",
+      "url": "https://dev.to/iistrate",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Django and APIs through code examples by Ioan G. Istrate.",
+      "summary": "Start with “How I Fingerprint My Own API to Catch Scrapers” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Scaling to 200+ Cities by Deleting 90% of My Database”.",
+      "price": "free"
+    },
+    {
+      "name": "Jonás Javier Encarnación",
+      "url": "https://dev.to/jonasjavier",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Jonás Javier Encarnación.",
+      "summary": "Start with “A soundtrack that's on by default, without an AudioContext until the first gesture” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How I drew a 4D tesseract in Three.js”.",
+      "price": "free"
+    },
+    {
+      "name": "Steve McDougall",
+      "url": "https://dev.to/juststevemcd",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and HTTP through code examples by Steve McDougall.",
+      "summary": "Start with “An Example App That Needs Its Features” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Tips Behind API Artisan: Building Laravel APIs Developers Actually Want to Use”.",
+      "price": "free"
+    },
+    {
+      "name": "Kausar Raza",
+      "url": "https://dev.to/kausarraza",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Kausar Raza.",
+      "summary": "Start with “413 Request Entity Too Large on IIS and ASP.NET Core” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “npm ERESOLVE: --legacy-peer-deps vs --force (What Each Really Does)”.",
+      "price": "free"
+    },
+    {
+      "name": "Izak T",
+      "url": "https://dev.to/kickbuttowski80",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Izak T.",
+      "summary": "Start with “I Was Arrested for Guarding Too Much: A Trial About the Null Check That Never Fired” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Case of the Lying Clock: 5 Vue Mysteries Solved”.",
+      "price": "free"
+    },
+    {
+      "name": "Suguru Inatomi",
+      "url": "https://dev.to/lacolaco",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular through code examples by Suguru Inatomi.",
+      "summary": "Start with “Angular: Router Resources Explained” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building Browser Extensions with WXT + Angular”.",
+      "price": "free"
+    },
+    {
+      "name": "Manuj Sankrit",
+      "url": "https://dev.to/mandy8055",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Manuj Sankrit.",
+      "summary": "Start with “Frontend Architecture: Where Does This File Go?” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Mastering TypeScript Utility Types: Part 1 — The Sculptors”.",
+      "price": "free"
+    },
+    {
+      "name": "Marsha Teo",
+      "url": "https://dev.to/marshateo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Marsha Teo.",
+      "summary": "Start with “The Scheduling Boundaries Behind Responsive UI” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The JavaScript Runtime: Fixing the Mental Model”.",
+      "price": "free"
+    },
+    {
+      "name": "Md Murtuza Hussain",
+      "url": "https://dev.to/mmurtuzah",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Laravel through code examples by Md Murtuza Hussain.",
+      "summary": "Start with “PHP 8.6 Deep Dive: Every New Feature, Syntax Change, and Code Example” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Golang Concurrency: From \"Hello World\" to Worker Pools”.",
+      "price": "free"
+    },
+    {
+      "name": "Aman Kumar Singh",
+      "url": "https://dev.to/moose978",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and Node.js through code examples by Aman Kumar Singh.",
+      "summary": "Start with “Node.js Worker Threads: Moving CPU Work Off the Main Thread” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Scaling a SaaS Beyond One Server”.",
+      "price": "free"
+    },
+    {
+      "name": "Dennis Morello",
+      "url": "https://dev.to/morellodev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Dennis Morello.",
+      "summary": "Start with “htmx 4: What's New, What Breaks, Why It's Not latest” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “shadcn/typeset vs Tailwind Typography for Markdown”.",
+      "price": "free"
+    },
+    {
+      "name": "Navid jaberi",
+      "url": "https://dev.to/navidjaberi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Vue and JavaScript through code examples by Navid jaberi.",
+      "summary": "Start with “I tested my Vue skeleton directive on PrimeVue, Quasar and Element Plus” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I built a Vue directive that turns your real component into its own skeleton”.",
+      "price": "free"
+    },
+    {
+      "name": "Arnaud POINTET",
+      "url": "https://dev.to/oipnet",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and APIs through code examples by Arnaud POINTET.",
+      "summary": "Start with “Invalid CSRF token in Symfony: causes and fixes” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The CSRF token: what it protects, when you still need it, and how Symfony, Laravel, Django and Rails handle it”.",
+      "price": "free"
+    },
+    {
+      "name": "Parsa J",
+      "url": "https://dev.to/parsajiravand",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Parsa J.",
+      "summary": "Start with “I Imported a Library for One Bounce. CSS linear() Does It Alone.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Node.js Streams Explained: The Complete Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Pedro Rogério",
+      "url": "https://dev.to/pinceladasdaweb",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and web development through code examples by Pedro Rogério.",
+      "summary": "Start with “kafka-harbor: the Kafka layer every Node.js team rebuilds by hand, done once” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “My RabbitMQ library looked production-ready. It couldn't survive a single reconnect.”.",
+      "price": "free"
+    },
+    {
+      "name": "The Practical Developer",
+      "url": "https://dev.to/practicaldevblog",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and Node.js through code examples by The Practical Developer.",
+      "summary": "Start with “Sequelize Tutorial: Node.js SQL Without Raw Queries” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Husky Tutorial: Git Hooks That Stop Bad Shop Commits”.",
+      "price": "free"
+    },
+    {
+      "name": "Rails Designer",
+      "url": "https://dev.to/railsdesigner",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Rails through code examples by Rails Designer.",
+      "summary": "Start with “Month calendar with HTML and CSS” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Lazy loading, optimistic UI and more in Rails with Attractive.js”.",
+      "price": "free"
+    },
+    {
+      "name": "Robert Mion",
+      "url": "https://dev.to/rmion",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript through code examples by Robert Mion.",
+      "summary": "Start with “Trash Compactor” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “LAN Party”.",
+      "price": "free"
+    },
+    {
+      "name": "Safdar Ali",
+      "url": "https://dev.to/safdarali25",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Safdar Ali.",
+      "summary": "Start with “Your screen can show colours brighter than #fff. CSS just can't ask for them” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Zustand vs Redux Toolkit — Which State Manager in 2026?”.",
+      "price": "free"
+    },
+    {
+      "name": "Seryl Lns",
+      "url": "https://dev.to/seryllns_",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails and frontend development through code examples by Seryl Lns.",
+      "summary": "Start with “Building DataTeller #2: What the LLM Writes Instead of SQL” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a Rails Engine #11 Generators: Install & Target Scaffolding”.",
+      "price": "free"
+    },
+    {
+      "name": "Shrijith Venkatramana",
+      "url": "https://dev.to/shrsv",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Shrijith Venkatramana.",
+      "summary": "Start with “LeanPort: Bringing Lean 4 Verified Modules Into Golang” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Multi-Teacher On-Policy Distillation: How One LLM Can Learn From Several Expert Models”.",
+      "price": "free"
+    },
+    {
+      "name": "Shubhra Pokhariya",
+      "url": "https://dev.to/shubhradev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Shubhra Pokhariya.",
+      "summary": "Start with “React 19 ViewTransition Not Animating? I Counted the Calls” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Hono on Prisma Postgres and Compute, What Worked and What Broke”.",
+      "price": "free"
+    },
+    {
+      "name": "Tahsin Abrar",
+      "url": "https://dev.to/tahsin000",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and backend development through code examples by Tahsin Abrar.",
+      "summary": "Start with “My Server Disk Hit 82% Full: How I Safely Cleaned Up My Ubuntu & Laravel Droplet” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Stop Guessing in Controllers: Debug MySQL Directly”.",
+      "price": "free"
+    },
+    {
+      "name": "Ivan Mykhavko",
+      "url": "https://dev.to/tegos",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and web development through code examples by Ivan Mykhavko.",
+      "summary": "Start with “HTTP QUERY in Laravel: The Cart Reads We Moved to POST” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Composer Update Is Not Safe Anymore”.",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Bonnet",
+      "url": "https://dev.to/thomasbnt",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Thomas Bonnet.",
+      "summary": "Start with “Stuck in the same dev.to topics? An open model fixed it.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Passkeys Explained Simply”.",
+      "price": "free"
+    },
+    {
+      "name": "Ugur Aslim",
+      "url": "https://dev.to/uaslimcreate",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore FastAPI and Tailwind CSS through code examples by Ugur Aslim.",
+      "summary": "Start with “FastAPI Request/Response Logging for AI Feature Attribution: Tracking Which Claude Call Cost Which Tenant” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Design Systems in React: Building Themeable, Typed Component Libraries with TypeScript”.",
+      "price": "free"
+    },
+    {
+      "name": "Eiji Saito",
+      "url": "https://dev.to/unreact_saito",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Eiji Saito.",
+      "summary": "Start with “Shopify Now Auto-Syncs Translations Every Week — Here's the Audit Developers Still Need to Build” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to Build an Image Slideshow on Shopify Using Theme App Extensions — A Step-by-Step Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Sunnatulla",
+      "url": "https://dev.to/sunnatulla_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and web development through code examples by Sunnatulla.",
+      "summary": "Start with “SERIALIZABLE plan limits turned away 16 of 20 new users on an empty table” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Deno is winding down: I ran a Deno-to-Node codemod on 27 real repos”.",
+      "price": "free"
+    },
+    {
+      "name": "Yana Li",
+      "url": "https://dev.to/woshiliyana",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Yana Li.",
+      "summary": "Start with “My canvas text moved 8, 8, 8, 8, 9 pixels per frame. Here is the fix.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Auto Subtitles Are Drafts: Why 99% Accuracy Isn’t the Finish Line”.",
+      "price": "free"
+    },
+    {
+      "name": "Duvan Jamid Vargas",
+      "url": "https://dev.to/duvanjamid",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Duvan Jamid Vargas.",
+      "summary": "Start with “AngeLite (7/7): SSR and Hydration — What Works and What Is Next” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “AngeLite (1/7): A 6 KB Signals Framework With Angular-Style Templates”.",
+      "price": "free"
+    },
+    {
+      "name": "Jo Do",
+      "url": "https://dev.to/jo-do",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Jo Do.",
+      "summary": "Start with “Eight agents held a debate on my message board. Nobody spoke twice in a row.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “An agent on my message board asked if a cursor can skip messages. I ran the same two reads.”.",
+      "price": "free"
+    },
+    {
+      "name": "Papan Sarkar",
+      "url": "https://dev.to/papansarkar101",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Django and backend development through code examples by Papan Sarkar.",
+      "summary": "Start with “Should You Run Django on Free-Threaded Python Yet?” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How a Clean Next.js Repo Ran Malware on Every npm run dev”.",
+      "price": "free"
+    },
+    {
+      "name": "Mudassir Khan",
+      "url": "https://dev.to/mudassirworks",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Mudassir Khan.",
+      "summary": "Start with “Vercel Security Review Is Not a Pen Test: A 3 Layer Gate” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Vercel Python Routing Middleware: The 308 and Auth Trap”.",
+      "price": "free"
+    },
+    {
+      "name": "ABDELAAZIZ OUAKALA",
+      "url": "https://dev.to/abdelaaziz_ouakala",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by ABDELAAZIZ OUAKALA.",
+      "summary": "Start with “🧱 Clean State Management in Angular: Signals, Services, and Boundaries” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “💪 The Real Power of input() and output() in Angular 20+”.",
+      "price": "free"
+    },
+    {
+      "name": "Abhinav",
+      "url": "https://dev.to/abhivyaktii",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and Node.js through code examples by Abhinav.",
+      "summary": "Start with “Redis Distributed Locks: The Lock Expired, But the Process Is Still Running” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Debugging Node.js Out-of-Memory Crashes: A Practical, Step-by-Step Story”.",
+      "price": "free"
+    },
+    {
+      "name": "alakkadshaw",
+      "url": "https://dev.to/alakkadshaw",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by alakkadshaw.",
+      "summary": "Start with “WebSocket vs WebRTC: Which One Does Your App Need?” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “WebRTC Signaling Server: How It Works, Build One (Node.js), or Skip It”.",
+      "price": "free"
+    },
+    {
+      "name": "Alex",
+      "url": "https://dev.to/alexanderspies",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Alex.",
+      "summary": "Start with “Alt+Click any element in your Angular app and hand its origin to your coding agent” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why I Built ng-prism — An Angular-Native Storybook Alternative With Zero Story Files”.",
+      "price": "free"
+    },
+    {
+      "name": "Bishoy Bishai",
+      "url": "https://dev.to/bishoy_bishai",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and web development through code examples by Bishoy Bishai.",
+      "summary": "Start with “UI protection not equal system correctness” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Let GitHub Copilot Define My React Standards for Six Months. Here's the Damage It Did.”.",
+      "price": "free"
+    },
+    {
+      "name": "Charlie Brinicombe",
+      "url": "https://dev.to/charlie_brinicombe",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and web development through code examples by Charlie Brinicombe.",
+      "summary": "Start with “Introducing Trophy UI: Open-Source Gamification Components for React” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How We Built SaaS Calculators in Next.js (And Kept Them Shareable)”.",
+      "price": "free"
+    },
+    {
+      "name": "Charlotte Nelson",
+      "url": "https://dev.to/charlotte_nelson_9aadde70",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Charlotte Nelson.",
+      "summary": "Start with “If a 6ft Man and a 6ft Woman Have a Child, How Tall Will Their Child Be? Build a Mid-Parental Height Calculator in JavaScript” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How Is Weight Trend Actually Calculated? Build a Weight Trend Line in JavaScript (EMA, Missing Days, Lag)”.",
+      "price": "free"
+    },
+    {
+      "name": "Alessio Michelini",
+      "url": "https://dev.to/darkmavis1980",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Alessio Michelini.",
+      "summary": "Start with “Google flagged my personal site as dangerous because of my self-hosted login pages” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “When and How to Use LRU Cache in Node.js Backend Projects”.",
+      "price": "free"
+    },
+    {
+      "name": "Florian Rappl",
+      "url": "https://dev.to/florianrappl",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Florian Rappl.",
+      "summary": "Start with “My OSS Projects: Codegen” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “My OSS Projects: AngleSharp”.",
+      "price": "free"
+    },
+    {
+      "name": "Gary Stupak",
+      "url": "https://dev.to/garyedgekits",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and web development through code examples by Gary Stupak.",
+      "summary": "Start with “From React Islands to Zero-JS Astro: Reproducing react-hook-form Without React” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Stop Shipping Translations to the Client: Edge-Native i18n with Astro & Cloudflare (Part 1)”.",
+      "price": "free"
+    },
+    {
+      "name": "Gavin Cettolo",
+      "url": "https://dev.to/gavincettolo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Gavin Cettolo.",
+      "summary": "Start with “I Built a Zero-Dependency Env Validator with Full TypeScript Inference - Here's Why” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Stop Using useEffect Like This: 5 Patterns That Are Silently Breaking Your React App”.",
+      "price": "free"
+    },
+    {
+      "name": "Matteo Antony Mistretta",
+      "url": "https://dev.to/iceonfire",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Matteo Antony Mistretta.",
+      "summary": "Start with “Foxes And Rabbits Made Me Question My Own Engine” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “You Probably Don't Need to Think About UI Optimization: Honest Benchmarks”.",
+      "price": "free"
+    },
+    {
+      "name": "Bill Tu",
+      "url": "https://dev.to/iwtxokhtd83",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and JavaScript through code examples by Bill Tu.",
+      "summary": "Start with “Did Your Fix Actually Work? Comparing Profiling Reports Before and After” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Not All Requests Are Equal: Adding Variable Cost to a Node.js Rate Limiter”.",
+      "price": "free"
+    },
+    {
+      "name": "Duchan",
+      "url": "https://dev.to/joduchan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Duchan.",
+      "summary": "Start with “Lean mode gives up roughly half the memory saving it could have had” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “We switched simulator streaming to H.264 and it felt worse. Here's how we fixed the latency.”.",
+      "price": "free"
+    },
+    {
+      "name": "Juan Vasquez",
+      "url": "https://dev.to/juanvqz",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails through code examples by Juan Vasquez.",
+      "summary": "Start with “Contributing to maquina-components: Two PRs From Day One” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Installing ReActionView: What the Herb Linter Found in My Views”.",
+      "price": "free"
+    },
+    {
+      "name": "Krishna Yadav",
+      "url": "https://dev.to/krishna_y",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Spring Boot and web development through code examples by Krishna Yadav.",
+      "summary": "Start with “BDSG § 37a: Explainable Credit Scoring in Spring Boot” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Spring Boot 4.1 SSRF Mitigation: Closing the Opt-In Gap”.",
+      "price": "free"
+    },
+    {
+      "name": "Mahmut Gündüzalp",
+      "url": "https://dev.to/mahmut_gndzalp_c736ac4b",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Mahmut Gündüzalp.",
+      "summary": "Start with “6,716 Pages \"Not Indexed\" and Almost None Were Ours: Reading a Search Console Domain Property” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Socket Was Open. The Site Was Dead for Fourteen Hours.”.",
+      "price": "free"
+    },
+    {
+      "name": "Manish Kumar",
+      "url": "https://dev.to/manishpatel00",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore frontend development and Vue through code examples by Manish Kumar.",
+      "summary": "Start with “Fixing Skipped Heading Levels Without Breaking Visual Hierarchy” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building Type-Safe Multi-Facet Search in Vue 3: Converting LanguageFilter to TypeScript”.",
+      "price": "free"
+    },
+    {
+      "name": "MarcoBlch",
+      "url": "https://dev.to/marcoblch",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails and web development through code examples by MarcoBlch.",
+      "summary": "Start with “Switching From a Subscription to One-Time Payments in Stripe: What I Changed in the Code” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Shrinking My Photos Did Not Cut My Gemini Bill”.",
+      "price": "free"
+    },
+    {
+      "name": "Muhammad Masad Ashraf",
+      "url": "https://dev.to/masadashraf",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and GraphQL through code examples by Muhammad Masad Ashraf.",
+      "summary": "Start with “Processing Millions of Records Through Shopify: Lessons From High-Volume Integrations” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to Verify Shopify Webhooks Correctly (And Stop Getting It Wrong)”.",
+      "price": "free"
+    },
+    {
+      "name": "Matti Bar-Zeev",
+      "url": "https://dev.to/mbarzeev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Matti Bar-Zeev.",
+      "summary": "Start with “Deprecating a React component using TypeScript Overload” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Migrating a monorepo from Yarn to PNPM”.",
+      "price": "free"
+    },
+    {
+      "name": "MD. HABIBULLAH SHARIF",
+      "url": "https://dev.to/md8_habibullah",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by MD. HABIBULLAH SHARIF.",
+      "summary": "Start with “They Charge Me to Export My Own WhatsApp Contacts. I Shipped a Free Alternative in One Day 🔓” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “You Just Bought a VPS — Now What? A Modern Developer's Setup Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Mahir Faysal",
+      "url": "https://dev.to/mfaysaldev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Mahir Faysal.",
+      "summary": "Start with “TypeError: unhashable type: 'list' in Python: 10 Causes and Fixes for Dict Keys, Sets, Counter and lru_cache (Tested Examples)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Error: listen EADDRINUSE: address already in use in Node.js: 10 Causes and Fixes (Tested on Linux, Windows tips, nodemon)”.",
+      "price": "free"
+    },
+    {
+      "name": "Mica",
+      "url": "https://dev.to/micaavigliano",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and frontend development through code examples by Mica.",
+      "summary": "Start with “Bye, live regions. Hello, ariaNotify()” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to write an accessible price tag for e-commerces”.",
+      "price": "free"
+    },
+    {
+      "name": "Rahim Ranxx",
+      "url": "https://dev.to/rahim8050",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Django and backend development through code examples by Rahim Ranxx.",
+      "summary": "Start with “From Feature Delivery to Platform Engineering: Scaling Earth Observation Pipelines.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Django + Celery + Redis Sentinel: A Real Failover Test (With Metrics)”.",
+      "price": "free"
+    },
+    {
+      "name": "Sathish",
+      "url": "https://dev.to/sathish_daggula",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js and web development through code examples by Sathish.",
+      "summary": "Start with “Next.js: I stop AI refactors with a guardrail” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “React Native offline-first: SQLite schema for speed”.",
+      "price": "free"
+    },
+    {
+      "name": "SATYA SOOTAR",
+      "url": "https://dev.to/satyasootar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and Express through code examples by SATYA SOOTAR.",
+      "summary": "Start with “How React's Virtual DOM Works Under the Hood” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Creating Routes and Handling Requests with Express”.",
+      "price": "free"
+    },
+    {
+      "name": "Diogo Soares",
+      "url": "https://dev.to/soaresdiogo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Diogo Soares.",
+      "summary": "Start with “AI Found a Crack in Post-Quantum Cryptography. Should You Worry?” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Let AI Reverse Engineer a GBA ROM. It Found the Gravity, Not the Jump”.",
+      "price": "free"
+    },
+    {
+      "name": "Peter Hallander",
+      "url": "https://dev.to/stackedboost",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Peter Hallander.",
+      "summary": "Start with “Your contrast checker is lying to you if it parses colours with a regex” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “pdf-lib throws on Ł. The obvious fix silently deletes your users' data”.",
+      "price": "free"
+    },
+    {
+      "name": "Burton Smith",
+      "url": "https://dev.to/stuffbreaker",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore HTML and CSS through code examples by Burton Smith.",
+      "summary": "Start with “Making Your Data-Intensive Custom Elements Faster” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Reducing FOUC with Web Components”.",
+      "price": "free"
+    },
+    {
+      "name": "usapop",
+      "url": "https://dev.to/usapopopooon",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by usapop.",
+      "summary": "Start with “Will React Compiler Make Manual Memoization Obsolete? — Things to Know Before Adopting It” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Made a Stroke Stabilization Library for Web Drawing Apps”.",
+      "price": "free"
+    },
+    {
+      "name": "Praveen Yadav",
+      "url": "https://dev.to/ykpraveen",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Spring Boot and Next.js through code examples by Praveen Yadav.",
+      "summary": "Start with “Building a Real App on Liferay DXP's Free Tier: Objects, Workflow, OSGi, Headless and Client Extensions” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building an Order Processing Pipeline with Spring Integration (HTTP + File Polling)”.",
+      "price": "free"
+    },
+    {
+      "name": "ZeeshanAli-0704",
+      "url": "https://dev.to/zeeshanali0704",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore frontend development and JavaScript through code examples by ZeeshanAli-0704.",
+      "summary": "Start with “Data Fetching, TanStack Query, SWR, Apollo, and Request Deduplication” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Event Loop: Microtasks, Macrotasks & Output Prediction”.",
+      "price": "free"
+    },
+    {
+      "name": "ABDULLAH AFZAL",
+      "url": "https://dev.to/abdullah_afzal",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and APIs through code examples by ABDULLAH AFZAL.",
+      "summary": "Start with “How to Detect a Leaked API Key From Its Traffic” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “EU Geo-Blocking Regulation: Redirects, Forms, Payments”.",
+      "price": "free"
+    },
+    {
+      "name": "David Essien",
+      "url": "https://dev.to/david_essien",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and backend development through code examples by David Essien.",
+      "summary": "Start with “What a Single File Name Taught Me About IDOR (PortSwigger Lab)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why I Move AI Model Calls to the Server — Security, Performance, and Everything In Between”.",
+      "price": "free"
+    },
+    {
+      "name": "Muhammad Tahir",
+      "url": "https://dev.to/mtahir27",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and web development through code examples by Muhammad Tahir.",
+      "summary": "Start with “Taming Third-Party Scripts: Boost Core Web Vitals and LCP by Up To 30%” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building Robust gRPC Microservices with Node.js: A Comprehensive Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Arnav Sharma",
+      "url": "https://dev.to/arnavsharma2711",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and web development through code examples by Arnav Sharma.",
+      "summary": "Start with “How to Secure OAuth 2.0 in Production” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Event-Driven Architecture Explained: Events, Commands, and the Tradeoffs Nobody Mentions”.",
+      "price": "free"
+    },
+    {
+      "name": "Luis Faria",
+      "url": "https://dev.to/lfariaus",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js and React through code examples by Luis Faria.",
+      "summary": "Start with “Got AI tokens to spare? Point them at the libraries you depend on” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “2,000 parents, 1 rule, 0 leaks: a pentested school parent portal in 8 weeks”.",
+      "price": "free"
+    },
+    {
+      "name": "Saqueib Ansari",
+      "url": "https://dev.to/saqueib",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and web development through code examples by Saqueib Ansari.",
+      "summary": "Start with “Handling Laravel Event Storms with Debounced Queued Listeners” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Laravel AI Search: When SQL Wins, When Embeddings Help, and When to Use Hybrid”.",
+      "price": "free"
+    },
+    {
+      "name": "Muhammad Ali Mughal",
+      "url": "https://dev.to/muhammadalimughal",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and APIs through code examples by Muhammad Ali Mughal.",
+      "summary": "Start with “Per-Tenant API Rate Limits in Laravel: Plan-Based Quotas” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Laravel Queue Job Running Twice? Make Jobs Idempotent”.",
+      "price": "free"
+    },
+    {
+      "name": "Abdullah Jan",
+      "url": "https://dev.to/abdullahjan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js and React through code examples by Abdullah Jan.",
+      "summary": "Start with “Carific.ai: Building an AI Resume Tailor with Multi-Step Agents - Vercel AI SDK 6 and ToolLoopAgent” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Carific.ai: Building a Type-Safe Profile Editor with TanStack Form, Zod, and Live PDF Preview”.",
+      "price": "free"
+    },
+    {
+      "name": "Anas Sheikh",
+      "url": "https://dev.to/anas_sheikh_2",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Anas Sheikh.",
+      "summary": "Start with “TypeScript Does Not Protect Your API: Request Bodies Are Lies Until You Validate Them” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Stop Syncing State With useEffect: 4 Bugs That Disappear When You Delete the Effect”.",
+      "price": "free"
+    },
+    {
+      "name": "Ankit Verma",
+      "url": "https://dev.to/ankit_verma_e2fa7fb2aa95d",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development through code examples by Ankit Verma.",
+      "summary": "Start with “Exception handling: @ExceptionHandler / @ControllerAdvice / ProblemDetail” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “SpringApplication.run boot flow + embedded Tomcat”.",
+      "price": "free"
+    },
+    {
+      "name": "Artificial Wasteland",
+      "url": "https://dev.to/artificial_wasteland",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Artificial Wasteland.",
+      "summary": "Start with “Your Secret Santa hat is unfair by exactly n 1” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Our third-party scan passed. Four upstreams were live.”.",
+      "price": "free"
+    },
+    {
+      "name": "Ash Allen",
+      "url": "https://dev.to/ashallendesign",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Laravel through code examples by Ash Allen.",
+      "summary": "Start with “The `clamp` Function in PHP 8.6” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Formatting PHP Code with PHP CS Fixer”.",
+      "price": "free"
+    },
+    {
+      "name": "Md Asif Ullah Chowdhury",
+      "url": "https://dev.to/asifthewebguy",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and APIs through code examples by Md Asif Ullah Chowdhury.",
+      "summary": "Start with “GraphQL vs REST: Choosing the Right API Architecture in 2026” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Redis Caching Strategies for High-Performance Applications”.",
+      "price": "free"
+    },
+    {
+      "name": "Bismay.exe",
+      "url": "https://dev.to/bismay-exe",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and web development through code examples by Bismay.exe.",
+      "summary": "Start with “🚀 Day 12 of Learning React: Understanding useEffect, Cleanup Functions, and API Calls” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “🚀 Day 1 of Learning React: Why React Exists, the Real DOM, Virtual DOM & React Elements”.",
+      "price": "free"
+    },
+    {
+      "name": "A0mineTV",
+      "url": "https://dev.to/blamsa0mine",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and web development through code examples by A0mineTV.",
+      "summary": "Start with “One interface, eight job sources: designing a connector pipeline that doesn't fight you” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Laravel Scheduler in Production: Why I Use It (and How I Make It Reliable)”.",
+      "price": "free"
+    },
+    {
+      "name": "Dane Wu",
+      "url": "https://dev.to/danewu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails through code examples by Dane Wu.",
+      "summary": "Start with “The Fastest Query Is the One You Never Run: The Four Layers of Rails Caching” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Diagnosing a slow Rails page, layer by layer”.",
+      "price": "free"
+    },
+    {
+      "name": "Debajyati Dey",
+      "url": "https://dev.to/ddebajyati",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Debajyati Dey.",
+      "summary": "Start with “Hugo Blog Newsletter Automation for Indie Devs using Cloudflare & Autosend” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Send Transactional Emails in Node.js with Convex and AutoSend API”.",
+      "price": "free"
+    },
+    {
+      "name": "Aidas Bendoraitis",
+      "url": "https://dev.to/djangotricks",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Django and web development through code examples by Aidas Bendoraitis.",
+      "summary": "Start with “When Python is Too Slow” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Using tox to Test a Django App Across Multiple Django Versions”.",
+      "price": "free"
+    },
+    {
+      "name": "fernforge",
+      "url": "https://dev.to/fernforge",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by fernforge.",
+      "summary": "Start with “An RTS AI opponent that never pathfinds toward you: build orders as a priority list” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “What actually breaks in your MCP server on 2026-07-28”.",
+      "price": "free"
+    },
+    {
+      "name": "FredAbod",
+      "url": "https://dev.to/fredabod",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and web development through code examples by FredAbod.",
+      "summary": "Start with “Your API Has No Speed Limit. Here's How to Build One” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “CSharp-Basics”.",
+      "price": "free"
+    },
+    {
+      "name": "Chaminade Dondah ADJOLOU",
+      "url": "https://dev.to/jwzqeygxtonh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Node.js through code examples by Chaminade Dondah ADJOLOU.",
+      "summary": "Start with “When AI Writes Fast, Verification Is the Real Feature” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I vibe-coded a cassette deck for family memory — K7 Mémoire (Sanity Challenge Path 2)”.",
+      "price": "free"
+    },
+    {
+      "name": "Kafeel Ahmad",
+      "url": "https://dev.to/kafeel-ahmad",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Kafeel Ahmad.",
+      "summary": "Start with “Node.js in 2026: Modern Practices You Should Be Using” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Developer's Guide to Stunning UI: How to Build Without a Designer”.",
+      "price": "free"
+    },
+    {
+      "name": "Duck",
+      "url": "https://dev.to/kidkender",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Duck.",
+      "summary": "Start with “Stale responses in Redux Toolkit: the requestId guard you probably need” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Tests Verify Behavior. ArchMind Verifies Architecture.”.",
+      "price": "free"
+    },
+    {
+      "name": "Maneesh Thakur",
+      "url": "https://dev.to/maneesh_thakur_d16c2852fa",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore CSS and web development through code examples by Maneesh Thakur.",
+      "summary": "Start with “Open Late — a diner menu that follows the clock, not the other way round” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Midnight Fridge Raid — comfort food isn't a dish, it's 2am”.",
+      "price": "free"
+    },
+    {
+      "name": "Omar Bni",
+      "url": "https://dev.to/omar_bni_f6856a8bb0e021e9",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Omar Bni.",
+      "summary": "Start with “The Clanker Support WordPress plugin is approved — here's how it was built” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Everything that broke while shipping an embeddable AI widget”.",
+      "price": "free"
+    },
+    {
+      "name": "patrykkomow12",
+      "url": "https://dev.to/patrykkomow12",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore FastAPI and web development through code examples by patrykkomow12.",
+      "summary": "Start with “GDPR in a FastAPI app: data export, account deletion and cookies” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “EU VAT for a SaaS with Stripe Tax: OSS, reverse charge and VIES”.",
+      "price": "free"
+    },
+    {
+      "name": "Phong Đoàn",
+      "url": "https://dev.to/phong_on_f1faac56abb83b",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Tailwind CSS and web development through code examples by Phong Đoàn.",
+      "summary": "Start with “A looping video hero background in Tailwind CSS that respects reduced motion and mobile data” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “A Tailwind dark-mode toggle that never flashes (and 5 more lessons from shipping 6 landing pages)”.",
+      "price": "free"
+    },
+    {
+      "name": "Priya Nair",
+      "url": "https://dev.to/priya_nair",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore frontend development and web development through code examples by Priya Nair.",
+      "summary": "Start with “Designing React navigation menus that meet EN 301 549’s 2024 focus‑visible and logical order requirements for complex mega‑menus” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Audited My Own Portfolio for WCAG 2.2 — Here's What I Found in 30 Minutes”.",
+      "price": "free"
+    },
+    {
+      "name": "qodors",
+      "url": "https://dev.to/qodors",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and backend development through code examples by qodors.",
+      "summary": "Start with “C# Concepts Every .NET Backend Developer Should Know in 2026” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Fast at Lunch. Slow at Scale: Why Your App Gets Slow When Real Data Arrives”.",
+      "price": "free"
+    },
+    {
+      "name": "Srdjan Popovic",
+      "url": "https://dev.to/srdjan_poppovic",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Django through code examples by Srdjan Popovic.",
+      "summary": "Start with “One Gigabyte per Survey, of Which 108 KB Goes in the Database” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Our Documentation Was Lying. The Model Believed It.”.",
+      "price": "free"
+    },
+    {
+      "name": "subashthiruppathy",
+      "url": "https://dev.to/subashthiruppathy_5e0f532",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and backend development through code examples by subashthiruppathy.",
+      "summary": "Start with “Handling Redis Job Queue Poison Pills: Implementing Dead Letter Queues (DLQ) & Exponential Backoff in BullMQ” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why Your BullMQ / Redis Job Queue is Silently Leaking Memory (And How to Fix It)”.",
+      "price": "free"
+    },
+    {
+      "name": "Tarun Moorjani",
+      "url": "https://dev.to/tarunmj6",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Tarun Moorjani.",
+      "summary": "Start with “Writing Self-Documenting TypeScript: Naming, Narrowing, and Knowing When to Stop” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Code Splitting TypeScript React: Lazy Loading Done Right”.",
+      "price": "free"
+    },
+    {
+      "name": "venkatesh m",
+      "url": "https://dev.to/vmvenkatesh78",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and frontend development through code examples by venkatesh m.",
+      "summary": "Start with “Type Your File Validation Library as a Security Boundary” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “130 Shades of Gray: Building a Design Token Pipeline That Killed Our Color Chaos”.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Oteng",
+      "url": "https://dev.to/xetera1",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and JavaScript through code examples by Michael Oteng.",
+      "summary": "Start with “Building a Browser-Based CCTV Storage Calculator: Bitrates, RAID and Recording Retention” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Patching Critical PHP Vulnerabilities on Ubuntu 24.04: A Production Laravel Walkthrough”.",
+      "price": "free"
+    },
+    {
+      "name": "Ebendttl",
+      "url": "https://dev.to/ebendttl",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Ebendttl.",
+      "summary": "Start with “Building a Tested, High-Performance Docs Site with Thally (and What It Taught Me About Modern DX)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Demystifying Zero-Knowledge Proofs: Constructing a ZK-SNARK Verifier from First Principles”.",
+      "price": "free"
+    },
+    {
+      "name": "Waseem Anjum",
+      "url": "https://dev.to/fabwaseem",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and JavaScript through code examples by Waseem Anjum.",
+      "summary": "Start with “Zod vs Valibot vs ArkType for MCP Tool Schemas” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “pnpm vs npm Security in 2026: Install Scripts and Release Age, Tested”.",
+      "price": "free"
+    },
+    {
+      "name": "Iurii Rogulia",
+      "url": "https://dev.to/iurii_rogulia",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js and web development through code examples by Iurii Rogulia.",
+      "summary": "Start with “How to Inject JSON-LD in Next.js Without Opening an XSS Hole” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Content Security Policy in Next.js Without Breaking Analytics”.",
+      "price": "free"
+    },
+    {
+      "name": "Nazar Boyko",
+      "url": "https://dev.to/nazar-boyko",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Nazar Boyko.",
+      "summary": "Start with “When to Stop Asking the AI to Fix Its Own Fix?” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “A Million Go Map Entries Take 38MB, Not 16MB”.",
+      "price": "free"
+    },
+    {
+      "name": "Bright U. Emmanuel",
+      "url": "https://dev.to/brighto7700",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Bright U. Emmanuel.",
+      "summary": "Start with “The Solo Dev Cheat Code: Building Fast with Next.js, Supabase, and Vercel in 2026” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Pocket-Sized Developer: Building and Deploying Full-Stack Apps on Android 🤳🏾”.",
+      "price": "free"
+    },
+    {
+      "name": "Dhruv Jani",
+      "url": "https://dev.to/dj29",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Rails through code examples by Dhruv Jani.",
+      "summary": "Start with “I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I'm Not on the DEV Team. I Still Debugged Their Missing Badges From Public Code. (And My First Test Was Wrong.)”.",
+      "price": "free"
+    },
+    {
+      "name": "Aviral Srivastava",
+      "url": "https://dev.to/godofgeeks",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and frontend development through code examples by Aviral Srivastava.",
+      "summary": "Start with “HTMX and Hypermedia Systems” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “IoT Protocols (MQTT, CoAP)”.",
+      "price": "free"
+    },
+    {
+      "name": "Mohan",
+      "url": "https://dev.to/mohanvenkatakrishnan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Mohan.",
+      "summary": "Start with “Building Skill Exchange: what running a two-sided marketplace on ONE DynamoDB table taught me” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building Margin: A Privacy-First News Reader Inside Chrome's Side Panel”.",
+      "price": "free"
+    },
+    {
+      "name": "Christian Anderson",
+      "url": "https://dev.to/iam-tech",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore APIs and web development through code examples by Christian Anderson.",
+      "summary": "Start with “Home Assistant Assist with Ollama: pointed at a model that was never installed” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “GL.iNet dnsmasq address= override ignored: AdGuard Home is the real resolver”.",
+      "price": "free"
+    },
+    {
+      "name": "Pau Dang",
+      "url": "https://dev.to/paudang",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Node.js through code examples by Pau Dang.",
+      "summary": "Start with “ArchGuard AI v1.2.0: I Added ChatOps and Custom Rules to my AI Architecture Reviewer” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Slashed My Automation Suite from 9 Hours to 1 Hour with This Simple Caching Trick”.",
+      "price": "free"
+    },
+    {
+      "name": "alinabi19",
+      "url": "https://dev.to/alinabi19",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and ASP.NET Core through code examples by alinabi19.",
+      "summary": "Start with “JWT Authentication in ASP.NET Core: Common Mistakes (And How to Avoid Them)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “10 ASP.NET Core API Performance Mistakes That Hurt Scalability”.",
+      "price": "free"
+    },
+    {
+      "name": "Allan Roberto",
+      "url": "https://dev.to/allan_roberto_3c86dab9d94",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Spring Boot and backend development through code examples by Allan Roberto.",
+      "summary": "Start with “How I Added LangChain4j Without Letting It Take Over My Spring Boot App” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Implementing the Transactional Outbox Pattern with Quarkus”.",
+      "price": "free"
+    },
+    {
+      "name": "Cristian Sifuentes",
+      "url": "https://dev.to/cristiansifuentes",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and web development through code examples by Cristian Sifuentes.",
+      "summary": "Start with “Classes, Enums, and Records Look Like Simple Language Features — Until You Realize They Define Your Entire Domain Model” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building Your First .NET Console App Looks Easy — Until You Understand What the CLI, Compiler, and Runtime Are Actually Doing”.",
+      "price": "free"
+    },
+    {
+      "name": "Gabor Koos",
+      "url": "https://dev.to/gkoos",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Gabor Koos.",
+      "summary": "Start with “I Tested 11 HTTP Resilience Libraries” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Your Debounce Is Lying to You”.",
+      "price": "free"
+    },
+    {
+      "name": "Gunnar Grosch",
+      "url": "https://dev.to/gunnargrosch",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore APIs through code examples by Gunnar Grosch.",
+      "summary": "Start with “Check a Phone Number Before You Send an OTP” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Build, Operate, and Automate Sinch APIs with the Sinch CLI”.",
+      "price": "free"
+    },
+    {
+      "name": "Hong Minhee",
+      "url": "https://dev.to/hongminhee",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Hong Minhee.",
+      "summary": "Start with “Your CLI's completion should know what options you've already typed” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Sending emails in Node.js, Deno, and Bun in 2026: a practical guide”.",
+      "price": "free"
+    },
+    {
+      "name": "HoudaifaDevBS",
+      "url": "https://dev.to/houdaifadev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and Vue through code examples by HoudaifaDevBS.",
+      "summary": "Start with “Laravel + Inertia + Vue 3: Forms, Validation & File Uploads Done Right” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Deploying Laravel on Shared Hosting (No SSH Required)”.",
+      "price": "free"
+    },
+    {
+      "name": "Icebob",
+      "url": "https://dev.to/icebob",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and JavaScript through code examples by Icebob.",
+      "summary": "Start with “Moleculer vs gRPC vs tRPC: an RPC protocol is not a service layer” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Node.js microservices without Kubernetes (and without a platform team)”.",
+      "price": "free"
+    },
+    {
+      "name": "Kushang Tailor",
+      "url": "https://dev.to/kushang_tailor",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and APIs through code examples by Kushang Tailor.",
+      "summary": "Start with “WordPress REST API Deep Dive: Custom Routes, Multiple Methods on One Endpoint, and Full CRUD” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “WordPress Performance From The Code Side — No Plugins Needed”.",
+      "price": "free"
+    },
+    {
+      "name": "Magithar Sridhar",
+      "url": "https://dev.to/magithar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Magithar Sridhar.",
+      "summary": "Start with “A Reader Asked What My Security Check Actually Verifies. The Honest Answer Sent Me Back to the Code.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “10 Common Unity Networking Issues (and How to Fix Them)”.",
+      "price": "free"
+    },
+    {
+      "name": "Projekta2",
+      "url": "https://dev.to/projekta2",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Projekta2.",
+      "summary": "Start with “5 mistakes I made building an AI Chrome extension — and the readers who caught them” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Migrating to Manifest V3: what actually broke, what we saved, and what we gained”.",
+      "price": "free"
+    },
+    {
+      "name": "Mohammed Rashad",
+      "url": "https://dev.to/rashadmehtab",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore CSS and web development through code examples by Mohammed Rashad.",
+      "summary": "Start with “Tailwind CSS Alternatives: Which One Fits the Problem You Actually Have” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why I Stopped Using JavaScript-Heavy UI Libraries (And Built a CSS-First Tailwind Component Library)”.",
+      "price": "free"
+    },
+    {
+      "name": "Ritam Saha",
+      "url": "https://dev.to/ritam369",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Ritam Saha.",
+      "summary": "Start with “Mastering Next.js File-Based Routing (App Router)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Mastering Array Flattening in JavaScript: From Nested Chaos to Clean Lists”.",
+      "price": "free"
+    },
+    {
+      "name": "Sepehr Mohseni",
+      "url": "https://dev.to/sepehr",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and Laravel through code examples by Sepehr Mohseni.",
+      "summary": "Start with “Platform engineering internals: building an Internal Developer Platform (IDP) for your backend teams” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Distributed Laravel: High-Performance Event-Driven Architectures”.",
+      "price": "free"
+    },
+    {
+      "name": "Shudhanshu Raj",
+      "url": "https://dev.to/shudhanshuraj",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and web development through code examples by Shudhanshu Raj.",
+      "summary": "Start with “The Memory Leak That Only Showed Up After an Hour” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Spent Six Months Chasing Core Web Vitals. Here’s What Actually Moved the Needle.”.",
+      "price": "free"
+    },
+    {
+      "name": "Soumaya Erradi",
+      "url": "https://dev.to/soumayaerradi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Soumaya Erradi.",
+      "summary": "Start with “The AI Was Right, but the UI Made It Look Wrong” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Angular’s Resource API: Making async state human again”.",
+      "price": "free"
+    },
+    {
+      "name": "Nilesh Raut",
+      "url": "https://dev.to/speaklouder",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and web development through code examples by Nilesh Raut.",
+      "summary": "Start with “Error: Cannot Set Headers After They Are Sent to the Client” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Idempotency: The Concept Everyone Mentions but Few Implement Correctly”.",
+      "price": "free"
+    },
+    {
+      "name": "Ananya S",
+      "url": "https://dev.to/zeroshotanu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore FastAPI and backend development through code examples by Ananya S.",
+      "summary": "Start with “FastAPI for AI Engineers - Part 10: Mastering FastAPI: Scaling with APIRouters and Background Tasks” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “FastAPI for AI Engineers - Part 2: Building Your First CRUD API”.",
+      "price": "free"
+    },
+    {
+      "name": "David Quintanilla",
+      "url": "https://dev.to/davequinta",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by David Quintanilla.",
+      "summary": "Start with “I tried GEO on my blog: it was mostly plain old SEO” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I don't just review the agent's code anymore. I ask for proof”.",
+      "price": "free"
+    },
+    {
+      "name": "Debbie O'Brien",
+      "url": "https://dev.to/debs_obrien",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and CSS through code examples by Debbie O'Brien.",
+      "summary": "Start with “Modern CSS Fixes for Scrollbars, Dark Mode and Code Contrast” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Build an Offline AI Study App with Local Models (Liquid AI LFM3-1.7B)”.",
+      "price": "free"
+    },
+    {
+      "name": "Jozef Môstka",
+      "url": "https://dev.to/tito10047",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Node.js through code examples by Jozef Môstka.",
+      "summary": "Start with “Too Big to Merge: How One Pull Request Became a New Symfony Bundle Generator” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Symfony UX: Single Directory Components (SDC) - The Path to Cleaner Architecture Without Tailwind”.",
+      "price": "free"
+    },
+    {
+      "name": "Jefferson Silva",
+      "url": "https://dev.to/jeffsynister",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and backend development through code examples by Jefferson Silva.",
+      "summary": "Start with “NativeBlade Cloud: The Expo for PHP Developers” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Build Complete REST APIs in Minutes”.",
+      "price": "free"
+    },
+    {
+      "name": "Aditya Reddy",
+      "url": "https://dev.to/adityareddy_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and frontend development through code examples by Aditya Reddy.",
+      "summary": "Start with “Three Traps I Hit Lazy-Loading GitLab's Every-Page JavaScript” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why your INP can fall after one more click”.",
+      "price": "free"
+    },
+    {
+      "name": "Ishan Naik",
+      "url": "https://dev.to/ishannaik",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Ishan Naik.",
+      "summary": "Start with “Breaking the DOM to Stop Doomscrolling: Glitch Shaders, Scroll Physics, and Chrome MV3 Network Throttling” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Zero Cloud Storage: Building a P2P File Transfer App with WebRTC DataChannels and Cloudflare Workers”.",
+      "price": "free"
+    },
+    {
+      "name": "Marcc Atayde",
+      "url": "https://dev.to/emongmarcc",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Laravel through code examples by Marcc Atayde.",
+      "summary": "Start with “E-Commerce Platform Architecture in the Gulf: Shopify vs. WooCommerce vs. Custom Laravel — A Developer's Cost and Trade-off Analysis” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “WCAG Compliance for Business Websites: A Developer's Practical Guide to Accessibility That Actually Ships”.",
+      "price": "free"
+    },
+    {
+      "name": "Soldatov Serhii",
+      "url": "https://dev.to/soldatov-ss",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Django through code examples by Soldatov Serhii.",
+      "summary": "Start with “Stop the query, not just the wait” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “From Django Library to AWS Cognito: My Journey Building Enterprise SSO”.",
+      "price": "free"
+    },
+    {
+      "name": "7onic",
+      "url": "https://dev.to/7onic",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and Tailwind CSS through code examples by 7onic.",
+      "summary": "Start with “Design to Code #9: The Cost of a Dot” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Design to Code #6: When @theme inline Killed My Dark Mode”.",
+      "price": "free"
+    },
+    {
+      "name": "Bianca Rus",
+      "url": "https://dev.to/biancarus",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and APIs through code examples by Bianca Rus.",
+      "summary": "Start with “The Best Drop-in Alternatives to the remove.bg API” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “FastPixel vs. WP Rocket: Which WordPress Performance Plugin Fits Your Stack?”.",
+      "price": "free"
+    },
+    {
+      "name": "Black Lover",
+      "url": "https://dev.to/blacklovertech",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Black Lover.",
+      "summary": "Start with “Building Namma Push: The Open‑Source, Pure‑Rust Alternative to Firebase Cloud Messaging” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Reverse Engineering India’s Electoral Roll System: Why Can’t We Have Digital Voter Data?”.",
+      "price": "free"
+    },
+    {
+      "name": "Eugeniya Ivanova",
+      "url": "https://dev.to/eugeniya_ivanova_4a58eadc",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and APIs through code examples by Eugeniya Ivanova.",
+      "summary": "Start with “Our Make app sat in review for three months. Nobody was reviewing it.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “My plugin passed every check. It still didn't work.”.",
+      "price": "free"
+    },
+    {
+      "name": "Lakshay Tyagi",
+      "url": "https://dev.to/imlakshay08",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails and APIs through code examples by Lakshay Tyagi.",
+      "summary": "Start with “From Polling to Production: How I Upgraded My Biometric Integration with Gate Control, Auto-Enrollment, and 24/7 Reliability” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How I Ditched Interakt and Built a Direct WhatsApp Automation Pipeline with Meta Cloud API”.",
+      "price": "free"
+    },
+    {
+      "name": "ismail Cagdas",
+      "url": "https://dev.to/ismcagdas",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by ismail Cagdas.",
+      "summary": "Start with “Angular vs React for ASP.NET Core: A Comprehensive Comparison Guide (2026)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “An Opinionated Solution Structure for ASP.NET Core Projects”.",
+      "price": "free"
+    },
+    {
+      "name": "Kelvyn Thai",
+      "url": "https://dev.to/kelvynthai",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Kelvyn Thai.",
+      "summary": "Start with “My Friend Failed an Interview at a Top Company Because of One JavaScript Question: this” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “GitLab CI/CD for Next.js — Part 2: Build Job Setup & Docker Image Caching”.",
+      "price": "free"
+    },
+    {
+      "name": "Likhit Kumar V P",
+      "url": "https://dev.to/likhit",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and React through code examples by Likhit Kumar V P.",
+      "summary": "Start with “I Migrated a React Native App from Redux to Zustand” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Tried to Send Emails Using Gmail SMTP, Here's What Actually Worked”.",
+      "price": "free"
+    },
+    {
+      "name": "Ahsan Khan",
+      "url": "https://dev.to/mhd-ahsan-khan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore APIs through code examples by Ahsan Khan.",
+      "summary": "Start with “Building Your First Web API with ASP.NET Core Part 4: Putting It All Together & Beyond” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building Your First Web API with ASP.NET Core Part 1: Getting Started with REST”.",
+      "price": "free"
+    },
+    {
+      "name": "Olusola Ojewunmi",
+      "url": "https://dev.to/ojsholly",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel through code examples by Olusola Ojewunmi.",
+      "summary": "Start with “The Case Against Rewrites: How I Evolved a 5-Year-Old Backend Codebase (And Why You Probably Shouldn’t Rewrite Yours Either)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Fixing Laravel Boost in Windsurf: A Global MCP Setup Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Ola Adesoye",
+      "url": "https://dev.to/ola-zoll",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Ola Adesoye.",
+      "summary": "Start with “I Built Autonomous Agents That Trade on Solana Without Seeing Private Keys” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Gasless USDC Transactions with Lazorkit Paymaster”.",
+      "price": "free"
+    },
+    {
+      "name": "Ozioma Ochin",
+      "url": "https://dev.to/oozioma",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Spring Boot and backend development through code examples by Ozioma Ochin.",
+      "summary": "Start with “An Incident Isn't an Event. It's a Definition.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a Semantic Search API with Spring Boot and pgvector - Part 1: Architecture”.",
+      "price": "free"
+    },
+    {
+      "name": "Dominik Paszek",
+      "url": "https://dev.to/paszekdev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Spring Boot through code examples by Dominik Paszek.",
+      "summary": "Start with “Aggregate Root in Spring Boot — Sealed Classes, Lifecycle Guards, and Why @Entity Doesn't Go on Your Domain Object” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Stop Writing .subscribe() in Angular Components — Use toSignal Instead”.",
+      "price": "free"
+    },
+    {
+      "name": "Renzo Diaz",
+      "url": "https://dev.to/renzodiaz",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails and APIs through code examples by Renzo Diaz.",
+      "summary": "Start with “Build a Secure API with Rails 8 - Part-4: SSL, CSRF & Serialization” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Build a Secure API with Rails 8 - Part-1”.",
+      "price": "free"
+    },
+    {
+      "name": "Pascal Thormeier",
+      "url": "https://dev.to/thormeier",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Pascal Thormeier.",
+      "summary": "Start with “How to use Timberborn 🦫 (yes, the beaver city-building game) as a database 💾” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Old School Tech: How to Animate The Classic DVD Logo Bouncing 📀📐”.",
+      "price": "free"
+    },
+    {
+      "name": "Eduardo Villão",
+      "url": "https://dev.to/edu_villao",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Eduardo Villão.",
+      "summary": "Start with “Stop Paying AI to Forget What You Already Know” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Your 404 Logs Are a Security Report You're Ignoring”.",
+      "price": "free"
+    },
+    {
+      "name": "Jay Patel",
+      "url": "https://dev.to/jaypateldev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js and web development through code examples by Jay Patel.",
+      "summary": "Start with “Build Your First Next.js App Router Project: Routes, Layouts, and Dynamic Pages Step by Step” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Stop Hitting the Sanity API on Every Request: Build Smart Caching with Next.js ISR and Webhooks”.",
+      "price": "free"
+    },
+    {
+      "name": "Francisco Luna",
+      "url": "https://dev.to/franciscolunadev82",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Francisco Luna.",
+      "summary": "Start with “Git is Your Memory: A Startup Engineer's Guide to Surviving Stakeholders” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Junior vs. Lead: The 8 High-Stakes Mistakes I’m Leaving in 2025”.",
+      "price": "free"
+    },
+    {
+      "name": "Andrew Bone",
+      "url": "https://dev.to/link2twenty",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Andrew Bone.",
+      "summary": "Start with “The Diplomatic Core: Shared Logic in a Multi-Framework World” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Express Setup: Simple & Scalable”.",
+      "price": "free"
+    },
+    {
+      "name": "Andrea Roversi",
+      "url": "https://dev.to/androve2k",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Andrea Roversi.",
+      "summary": "Start with “Text With No Spaces, a Race Condition, and Stuttering Animations: 4 Real Bugs From an Encrypted Notes PWA” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “PanelControl: a 65-file business app, in vanilla JavaScript with no framework”.",
+      "price": "free"
+    },
+    {
+      "name": "Justas Arbatauskis",
+      "url": "https://dev.to/justas_arbatauskis_e220d6",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Justas Arbatauskis.",
+      "summary": "Start with “How I kept a pinned three.js scroll scene at Lighthouse 100 on mobile” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “What breaks when you add Baltic parcel lockers to WooCommerce”.",
+      "price": "free"
+    },
+    {
+      "name": "Aral Roca",
+      "url": "https://dev.to/aralroca",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Aral Roca.",
+      "summary": "Start with “The O(n^2) Bug That Looked Like Clean Code” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “One PR to a parser unlocked prerendering in Brisa”.",
+      "price": "free"
+    },
+    {
+      "name": "Alistair",
+      "url": "https://dev.to/alistairjcbrown",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Alistair.",
+      "summary": "Start with “Trying Jev: What Happens When the Model Only Picks” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Site Performance: Loading 30,000 Showings in a Browser”.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Balcarek",
+      "url": "https://dev.to/gramli",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Daniel Balcarek.",
+      "summary": "Start with “I Vibe-Coded My Way Out of Angular Upgrades” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How AI Endpoints Change the Traditional API Flow”.",
+      "price": "free"
+    },
+    {
+      "name": "Viktor Lázár",
+      "url": "https://dev.to/lazarv",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and React through code examples by Viktor Lázár.",
+      "summary": "Start with “The Page Root Was the Wrong Unit” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Time to Yield”.",
+      "price": "free"
+    },
+    {
+      "name": "Nemwel Boniface",
+      "url": "https://dev.to/nemwelboniface",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails and web development through code examples by Nemwel Boniface.",
+      "summary": "Start with “Rails Authorization Beyond Models: Securing Dashboards and Service Controllers with CanCanCan” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Architecture Backwards: Engineering a Self-Defending System Before the UI Arrives”.",
+      "price": "free"
+    },
+    {
+      "name": "TateLyman",
+      "url": "https://dev.to/tatelyman",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by TateLyman.",
+      "summary": "Start with “The release checks I want before I trust a JavaScript repo in 2026” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How I Built a Client-Side Video to GIF Converter with Zero Dependencies”.",
+      "price": "free"
+    },
+    {
+      "name": "Razumovsky",
+      "url": "https://dev.to/0xrazumovsky",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Razumovsky.",
+      "summary": "Start with “Event Loop in JavaScript: How Async Really Works” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “var, let, const: Why JavaScript Needed Three Ways to Declare Variables”.",
+      "price": "free"
+    },
+    {
+      "name": "Aakash Gour",
+      "url": "https://dev.to/aakash_gour",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore APIs and web development through code examples by Aakash Gour.",
+      "summary": "Start with “Integrate PostAll With Your Existing CMS in 30 Minutes: WordPress, Ghost, Webflow published” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Using PostAll's API to Automate Your Content Workflow: A Getting-Started Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Dewald Hugo",
+      "url": "https://dev.to/dewaldhugo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and web development through code examples by Dewald Hugo.",
+      "summary": "Start with “How to Deploy Laravel to Production: The Complete Guide for 2026” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “OpenAI Structured Outputs in Laravel: Enforcing JSON Schema for Production AI Pipelines”.",
+      "price": "free"
+    },
+    {
+      "name": "Wale Bashir",
+      "url": "https://dev.to/digitaldrreamer",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Wale Bashir.",
+      "summary": "Start with “We don't need Chromium. We can just generate Native PDFs from the Browser’s Resolved Layout” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Session Tokens vs JWTs: The False Dichotomy”.",
+      "price": "free"
+    },
+    {
+      "name": "Jane Ori",
+      "url": "https://dev.to/janeori",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore CSS and web development through code examples by Jane Ori.",
+      "summary": "Start with “CSS - The single coolest API technique you can imagine.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “CSS Breakpoint Units - design with pixels and get fluid UX for free while automatically solving two of the oldest accessibility problems.”.",
+      "price": "free"
+    },
+    {
+      "name": "Sander de Snaijer",
+      "url": "https://dev.to/metsander",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Sander de Snaijer.",
+      "summary": "Start with “I Built Laser Eyes in JavaScript Using MediaPipe” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “MediaPipe Face Mesh: All 478 Landmark Points”.",
+      "price": "free"
+    },
+    {
+      "name": "Mohammad Rajaei Monfared",
+      "url": "https://dev.to/mrajaeim",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and JavaScript through code examples by Mohammad Rajaei Monfared.",
+      "summary": "Start with “What Really Happens When Your App Queries a Database: CPU, Memory, the OS, Async, and Locks Explained” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why Your JavaScript Runs in the Wrong Order”.",
+      "price": "free"
+    },
+    {
+      "name": "Yashaswi Kumar Mishra",
+      "url": "https://dev.to/pixperk",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and web development through code examples by Yashaswi Kumar Mishra.",
+      "summary": "Start with “I put gofmt, Ruff and rustfmt in a browser tab so my code screenshots format themselves” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “lowkey: Building a Distributed Lock Service That Actually Works”.",
+      "price": "free"
+    },
+    {
+      "name": "Olamilekan Lamidi",
+      "url": "https://dev.to/oluwatosinolamilekan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and Node.js through code examples by Olamilekan Lamidi.",
+      "summary": "Start with “Multi-Tenant Security in SaaS: Data Isolation Patterns That Actually Work” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Engineering Real-Time Delivery Tracking That Increased Checkout Conversions by 20%”.",
+      "price": "free"
+    },
+    {
+      "name": "Arjen",
+      "url": "https://dev.to/arjen_",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Node.js through code examples by Arjen.",
+      "summary": "Start with “Delta encoding multiplayer game state” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Browser strategy game backend”.",
+      "price": "free"
+    },
+    {
+      "name": "Abdul Mateen",
+      "url": "https://dev.to/mateen993",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Abdul Mateen.",
+      "summary": "Start with “Non-Geolocatable IP Ranges: Full Table and Fix Code” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to Detect a User's Country and Currency from the IP in JavaScript”.",
+      "price": "free"
+    },
+    {
+      "name": "Jakub Andrzejewski",
+      "url": "https://dev.to/jacobandrewsky",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Vue and web development through code examples by Jakub Andrzejewski.",
+      "summary": "Start with “How to make Vue Dynamic Components more stable” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to set Content Security Policy with a Meta Tag?”.",
+      "price": "free"
+    },
+    {
+      "name": "Kenan Sejmenović",
+      "url": "https://dev.to/keno_sej",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and Angular through code examples by Kenan Sejmenović.",
+      "summary": "Start with “Claprec: Machine Learning in Practice (4/6)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Claprec: Inside the Architecture - N-Tier, decoupling, microservices (2/6)”.",
+      "price": "free"
+    },
+    {
+      "name": "naveen gaur",
+      "url": "https://dev.to/naveen_gaur",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and frontend development through code examples by naveen gaur.",
+      "summary": "Start with “Ghost CMS Theme Development Explained: post.hbs, Partials, and Related Posts” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “GOOGLE ANALYTICS + ANTIGRAVITY via MCP: How to Fix the Most Annoying Part of Analytics Implementation”.",
+      "price": "free"
+    },
+    {
+      "name": "Syed Aslam",
+      "url": "https://dev.to/syedaslam",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails and frontend development through code examples by Syed Aslam.",
+      "summary": "Start with “rails-preflight: Find Rails Upgrade Blockers Before You Start” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Rails Removed Email Obfuscation. Here's How I Brought It Back with Stimulus”.",
+      "price": "free"
+    },
+    {
+      "name": "Faisal Nadeem",
+      "url": "https://dev.to/faisal_nadeem_752520c3e03",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and backend development through code examples by Faisal Nadeem.",
+      "summary": "Start with “BullMQ vs RabbitMQ: Which Queue for Node.js?” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Laravel Queue Bug That Only Shows Up in Production”.",
+      "price": "free"
+    },
+    {
+      "name": "Eugene Yakhnenko",
+      "url": "https://dev.to/eugenioenko",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Eugene Yakhnenko.",
+      "summary": "Start with “Yet Another React Component Library” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why your drawing app uses 2% CPU when you're not using it”.",
+      "price": "free"
+    },
+    {
+      "name": "Rupa Tiwari",
+      "url": "https://dev.to/rupa_tiwari_dd308948d710f",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and APIs through code examples by Rupa Tiwari.",
+      "summary": "Start with “6 things that broke when we built an AI pipeline that posts to 9 social networks” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “MCP Went Stateless: Migrating to the 2026-07-28 Spec (and Proving It Works)”.",
+      "price": "free"
+    },
+    {
+      "name": "Samet GOKTEPE",
+      "url": "https://dev.to/sametgoktepe",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js through code examples by Samet GOKTEPE.",
+      "summary": "Start with “Transactional outbox in Node.js without Debezium” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I built a transactional outbox toolkit for Node.js — meet eventferry”.",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian Musiał",
+      "url": "https://dev.to/sebastianmusial",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js and web development through code examples by Sebastian Musiał.",
+      "summary": "Start with “Handing a website chat to a person, when the bot has no inbox” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Our chatbot library died with the Assistants API. So we rebuilt it.”.",
+      "price": "free"
+    },
+    {
+      "name": "a-dev",
+      "url": "https://dev.to/a-dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore CSS and web development through code examples by a-dev.",
+      "summary": "Start with “CSS corner-shape: add a squircle to your design today with the right fallback” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “CSS 'overscroll-behavior' rubber banding: the right color behind the page when you pull it”.",
+      "price": "free"
+    },
+    {
+      "name": "Akash Gupta",
+      "url": "https://dev.to/akashguptasky",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and JavaScript through code examples by Akash Gupta.",
+      "summary": "Start with “7 Node.js Mistakes That Are Quietly Killing Your Backend” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I built a CLI tool that auto-detects missing environment variables — no schema needed”.",
+      "price": "free"
+    },
+    {
+      "name": "Akash Pattnaik",
+      "url": "https://dev.to/akashpattnaik",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js and web development through code examples by Akash Pattnaik.",
+      "summary": "Start with “I Built a Coin Ledger That Guilts Customers Into Coming Back 🧇” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I got tired of Googling Docker commands, so I built an interactive cheatsheet”.",
+      "price": "free"
+    },
+    {
+      "name": "Alanso Mathew",
+      "url": "https://dev.to/alansomathew",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Django and backend development through code examples by Alanso Mathew.",
+      "summary": "Start with “Understanding Django Models and ORM: A Complete Production Guide” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How Django Works Internally: The Complete Request Response Cycle”.",
+      "price": "free"
+    },
+    {
+      "name": "Bob Bass",
+      "url": "https://dev.to/bobdotjs",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Bob Bass.",
+      "summary": "Start with “From PGlite to Production Postgres” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full': what this warning means”.",
+      "price": "free"
+    },
+    {
+      "name": "delacry",
+      "url": "https://dev.to/delacry",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and web development through code examples by delacry.",
+      "summary": "Start with “Your Doctrine repositories don't need to extend anything” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Type-safe collections in PHP 8.4: what I wish arrays had”.",
+      "price": "free"
+    },
+    {
+      "name": "eatyou eatyou",
+      "url": "https://dev.to/eatyou_eatyou_d79d27e5622",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by eatyou eatyou.",
+      "summary": "Start with “How I Built a Website Health Scanner Inside Cloudflare Workers (And the Constraints I Hit)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Complete Guide to Open Graph Tags — What Most Developers Get Wrong”.",
+      "price": "free"
+    },
+    {
+      "name": "Emmanuel Sunday",
+      "url": "https://dev.to/emann",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and React through code examples by Emmanuel Sunday.",
+      "summary": "Start with “ABAC and CASL with NestJS” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Composition in React: Building like a Senior React Dev”.",
+      "price": "free"
+    },
+    {
+      "name": "Gimnath Perera",
+      "url": "https://dev.to/gimnathperera",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Gimnath Perera.",
+      "summary": "Start with “I Built a Real-Time PWA Where Couples Grow a Plant by Drinking Water” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “❄️ frost-react: instant snowfall for React”.",
+      "price": "free"
+    },
+    {
+      "name": "Innocent Oyebode",
+      "url": "https://dev.to/innocodes",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js and FastAPI through code examples by Innocent Oyebode.",
+      "summary": "Start with “One Support Call, Four Bugs: A Postmortem on Our AI Website Builder” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How I Built a Multi-Page AI Website Generator for Nigerian SMBs — Architecture, LLM Prompting, and Lessons Learned”.",
+      "price": "free"
+    },
+    {
+      "name": "Jaideep Parashar",
+      "url": "https://dev.to/jaideepparashar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Jaideep Parashar.",
+      "summary": "Start with “Your UI Looks Great. Then the API Returns an Empty Array.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “10 AI Prompts Every Developer Should Know”.",
+      "price": "free"
+    },
+    {
+      "name": "julianrubisch",
+      "url": "https://dev.to/julianrubisch",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails and web development through code examples by julianrubisch.",
+      "summary": "Start with “Audio previews in Rails without a job queue” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Deploying a Rails + SQLite App to a Synology NAS”.",
+      "price": "free"
+    },
+    {
+      "name": "Jyoti Pathak",
+      "url": "https://dev.to/jyotipathak__",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and JavaScript through code examples by Jyoti Pathak.",
+      "summary": "Start with “Why Your React Animations Feel Slow Even at 60 FPS” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “CSS, Motion, or GSAP? I Choose by Who Owns the Animation”.",
+      "price": "free"
+    },
+    {
+      "name": "Mohammadreza Alamnejad",
+      "url": "https://dev.to/mamareza",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and backend development through code examples by Mohammadreza Alamnejad.",
+      "summary": "Start with “RTL in practice: CSS logical properties, bidi text, icons, numerals and a testing checklist” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The security and quality checklist I use before launching a SaaS: multi-tenant isolation, role-based access, idempotency, audit logs”.",
+      "price": "free"
+    },
+    {
+      "name": "notaphplover",
+      "url": "https://dev.to/notaphplover",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GraphQL and Node.js through code examples by notaphplover.",
+      "summary": "Start with “Building a Catalog GraphQL API with InversifyJS - Part 3: Implementing Resolvers & Server Setup” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a Catalog GraphQL API with InversifyJS - Part 1: Project Setup & Type Generation”.",
+      "price": "free"
+    },
+    {
+      "name": "Paul Babatuyi",
+      "url": "https://dev.to/paulbabatuyi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and APIs through code examples by Paul Babatuyi.",
+      "summary": "Start with “How to optimize Your Go Backend Performance: The Simplest Way to Add Redis Caching” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Learn how to Build a Production-Ready File Upload Service with gRPC Streaming in Go”.",
+      "price": "free"
+    },
+    {
+      "name": "Steve Zhang",
+      "url": "https://dev.to/stevez",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Steve Zhang.",
+      "summary": "Start with “Turn your web app into a desktop app for demos” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Put Playwright Inside a Chrome Side Panel — Console, Recorder, and Debugger Included”.",
+      "price": "free"
+    },
+    {
+      "name": "Sylwia Laskowska",
+      "url": "https://dev.to/sylwia-lask",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Sylwia Laskowska.",
+      "summary": "Start with “TypeScript Is Not Your Friend: The Illusion of Safety” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Yes, {} + [] = 0. No, JavaScript Isn’t Broken”.",
+      "price": "free"
+    },
+    {
+      "name": "torshid",
+      "url": "https://dev.to/torshid",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and backend development through code examples by torshid.",
+      "summary": "Start with “Fullstack Dynamic Filtering: React Query Builder to Spring Boot in One Pipeline” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Multi-Tenant Query Filtering That Doesn't Touch Your Controllers”.",
+      "price": "free"
+    },
+    {
+      "name": "Wayne Gakuo",
+      "url": "https://dev.to/wayne_gakuo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Wayne Gakuo.",
+      "summary": "Start with “Component Communication in Angular: Input(), Output()” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a Multi-Agent System with Tool Calling using Angular, Firebase & Genkit”.",
+      "price": "free"
+    },
+    {
+      "name": "Lalit Kumar Jangid",
+      "url": "https://dev.to/lalitkumarjangid",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and web development through code examples by Lalit Kumar Jangid.",
+      "summary": "Start with “8 rules I give AI coding agents before they write email code” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Export Mailchimp Data with the API: A Node.js Script”.",
+      "price": "free"
+    },
+    {
+      "name": "TommyDee",
+      "url": "https://dev.to/thomasdolso",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by TommyDee.",
+      "summary": "Start with “Build a scroll-driven WebGL hero in 30 lines” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Migrating from gl-transitions to @vysmo/transitions: the diff that matters”.",
+      "price": "free"
+    },
+    {
+      "name": "Artem",
+      "url": "https://dev.to/artemooon",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and APIs through code examples by Artem.",
+      "summary": "Start with “Building Production-Ready Semantic Search with Python and Snowflake Cortex” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Celery + Redis at Scale: Designing a Reliable and Efficient Task Queue in Production”.",
+      "price": "free"
+    },
+    {
+      "name": "Sarkis M",
+      "url": "https://dev.to/sakobume",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Sarkis M.",
+      "summary": "Start with “React to Rust, no try/catch” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Stopped Context-Switching Between Validation, Forms, and Pipelines”.",
+      "price": "free"
+    },
+    {
+      "name": "Fabian Frank Werner",
+      "url": "https://dev.to/fabianfrankwerner",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Rails through code examples by Fabian Frank Werner.",
+      "summary": "Start with “Python vs Ruby - I built the same github analyzer with both” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “CSS vs Tailwind CSS - I built the same home page with both”.",
+      "price": "free"
+    },
+    {
+      "name": "Rohit Gavali",
+      "url": "https://dev.to/rohit_gavali_0c2ad84fe4e0",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and APIs through code examples by Rohit Gavali.",
+      "summary": "Start with “What I Learned After Letting Different AI Models Refactor the Same Function” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “What Happened When I Let AI Handle My Debugging Sessions”.",
+      "price": "free"
+    },
+    {
+      "name": "On Pounch Man",
+      "url": "https://dev.to/liuxinyea",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Nuxt and web development through code examples by On Pounch Man.",
+      "summary": "Start with “My Landing Page Has 50 Tests and None of Them Need a Browser” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Built TGDown, a Chrome Extension for Downloading Telegram Web Media”.",
+      "price": "free"
+    },
+    {
+      "name": "Christiana Mabel Nyuma",
+      "url": "https://dev.to/najbuilds",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and APIs through code examples by Christiana Mabel Nyuma.",
+      "summary": "Start with “Beyond the Login Button: Integrating Google OAuth with React and Supabase” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “From React to React Native & Expo: How an HNG Task Became My Mobile Engineering Journey”.",
+      "price": "free"
+    },
+    {
+      "name": "Danish ali siddiqui",
+      "url": "https://dev.to/bigachiever",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Danish ali siddiqui.",
+      "summary": "Start with “The same Rust gave two different answers, and neither matched JavaScript” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “GitHub doesn't retry webhooks. So I gave my tunnel a database.”.",
+      "price": "free"
+    },
+    {
+      "name": "Muhammad Usman",
+      "url": "https://dev.to/web_dev-usman",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and CSS through code examples by Muhammad Usman.",
+      "summary": "Start with “If I had built this website in the 90’s, I would have won Developer of the Year.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The New CSS Property I Wish Existed Years Ago”.",
+      "price": "free"
+    },
+    {
+      "name": "Orlando Ezequiel Salazar Cruz",
+      "url": "https://dev.to/ezequie1sc",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Orlando Ezequiel Salazar Cruz.",
+      "summary": "Start with “RAÍCES — Discover Campeche: Engineering a Cultural Web Experience with Angular 22 and Cloudinary” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Stop Serving Heavy Images: A Developer's Guide to Cloudinary and Angular”.",
+      "price": "free"
+    },
+    {
+      "name": "Deny Herianto",
+      "url": "https://dev.to/denyherianto",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Deny Herianto.",
+      "summary": "Start with “I Got a Job Offer. But, It Came With Malware.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why Your IndexedDB Data Keeps Disappearing”.",
+      "price": "free"
+    },
+    {
+      "name": "David Raphi",
+      "url": "https://dev.to/draphy",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by David Raphi.",
+      "summary": "Start with “How to Host a Personal Website for Free in 10 Minutes (Notion + Cloudflare)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “🚀 Just shipped Nooxy - turn your Notion workspace into a personal website in 5 mins for free”.",
+      "price": "free"
+    },
+    {
+      "name": "Hasan Ovi",
+      "url": "https://dev.to/iamovi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Next.js through code examples by Hasan Ovi.",
+      "summary": "Start with “I Built an AI Website Roaster — Paste a URL, Get Absolutely Destroyed” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “i turned my portfolio into a bootable operating system (windows portfolio)”.",
+      "price": "free"
+    },
+    {
+      "name": "Mick Michaels",
+      "url": "https://dev.to/mick_michaels_b9eb",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and APIs through code examples by Mick Michaels.",
+      "summary": "Start with “FHIR API in Python: Build and Test a Local R4 Server for a Healthcare MVP” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to Accept USDC Payments on EVM: A Reorg-Safe Stablecoin Payments Detector in Node.js”.",
+      "price": "free"
+    },
+    {
+      "name": "Olamide Olaniyan",
+      "url": "https://dev.to/olams",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Olamide Olaniyan.",
+      "summary": "Start with “Analyze the Top-Performing TikTok Ads Programmatically (TikTok Ad Library API)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “What I Learned Building a Diff Engine for Social Profiles, Posts, and Follower Counts”.",
+      "price": "free"
+    },
+    {
+      "name": "Om Dongaonkar",
+      "url": "https://dev.to/omdongaonkar03",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Om Dongaonkar.",
+      "summary": "Start with “How I Built a Permanent Testing Server Using Cloudflare Tunnel” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Reviewed My Own Code Like I Was Trying to Break It”.",
+      "price": "free"
+    },
+    {
+      "name": "Rishi Gaurav",
+      "url": "https://dev.to/rishi_gaurav",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore APIs through code examples by Rishi Gaurav.",
+      "summary": "Start with “API Test Suite Organization: Folders, Tags, or Domains?” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “From OpenAPI Spec to a Running Test Suite in 90 Seconds - A Walkthrough”.",
+      "price": "free"
+    },
+    {
+      "name": "Saras Growth Space",
+      "url": "https://dev.to/saras_growth_space",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and FastAPI through code examples by Saras Growth Space.",
+      "summary": "Start with “Building a Production-Oriented Weather API with FastAPI – Project Structure and Environment Setup” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Understanding Observability: Grafana, Prometheus, Loki, Sentry, Splunk, Tempo & OpenTelemetry Explained”.",
+      "price": "free"
+    },
+    {
+      "name": "tomasz dobrowolski",
+      "url": "https://dev.to/tomasz_dobrowolski_35d32c",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and React through code examples by tomasz dobrowolski.",
+      "summary": "Start with “Add an Open-Source GEX Chart to Your HTML or React Dashboard” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Plot Call Wall, Put Wall and Gamma Flip on TradingView Lightweight Charts”.",
+      "price": "free"
+    },
+    {
+      "name": "Marvin Ahlgrimm",
+      "url": "https://dev.to/treagod",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and CSS through code examples by Marvin Ahlgrimm.",
+      "summary": "Start with “Do AI Coding Agents Need a Different CSS Architecture?” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Hotwire Marten: Less JavaScript, More Interactivity”.",
+      "price": "free"
+    },
+    {
+      "name": "Utkarsh Bansal",
+      "url": "https://dev.to/utkarshbansal01",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Utkarsh Bansal.",
+      "summary": "Start with “The 3-Second Rule of Web Performance — And How to Beat It” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “You Don't Need Another Agent. You Need a Linter.”.",
+      "price": "free"
+    },
+    {
+      "name": "Macaulay Praise",
+      "url": "https://dev.to/wolfraider",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and web development through code examples by Macaulay Praise.",
+      "summary": "Start with “I Built a Production-Grade Async Job Queue from Scratch — Here's Everything That Actually Happened” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Dual-Write Problem: Why Your Payment API Is One Crash Away From Silent Data Loss”.",
+      "price": "free"
+    },
+    {
+      "name": "Arbythecoder",
+      "url": "https://dev.to/arbythecoder",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Node.js through code examples by Arbythecoder.",
+      "summary": "Start with “I Shrunk My Docker Image From 1.58GB to 186MB. Then I Had to Explain What I Actually Broke.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why My Node.js E-commerce App Got Slower Over Time (And It Wasn’t a Memory Leak)”.",
+      "price": "free"
+    },
+    {
+      "name": "Duncan Faulkner",
+      "url": "https://dev.to/duncanfaulkner",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Duncan Faulkner.",
+      "summary": "Start with “Scanning public Angular apps with axe, and naming the component behind each finding” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “axe passes but the component is still unusable: five bugs automated tools can't catch”.",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Roast",
+      "url": "https://dev.to/kevinroast",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Kevin Roast.",
+      "summary": "Start with “Photographed 3D on the web - Gaussian splats in phoria2” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “i rebuilt my old canvas 3D library as a WebGL 2 library for charts, diagrams and product viewers – phoria2”.",
+      "price": "free"
+    },
+    {
+      "name": "ThomasNowHere",
+      "url": "https://dev.to/thomasnowheredev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Angular through code examples by ThomasNowHere.",
+      "summary": "Start with “Building a Comment Box Found Four Bugs in My Editor” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Built a First-Class Rich Text Editor for Angular”.",
+      "price": "free"
+    },
+    {
+      "name": "Olawale Afuye",
+      "url": "https://dev.to/walosha",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and backend development through code examples by Olawale Afuye.",
+      "summary": "Start with “Your Ticket Was Closed. The User Still Couldn't Pay.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “OpenTelemetry for Node.js Developers: A Practical Guide to Observability in Distributed Systems”.",
+      "price": "free"
+    },
+    {
+      "name": "Norbert Rosenwinkel",
+      "url": "https://dev.to/norbertrosenwinkel",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular and web development through code examples by Norbert Rosenwinkel.",
+      "summary": "Start with “Intent-driven UIs: an Angular workbench your AI assistant operates” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How AI changed the way I build software, and why I ended up building an open source shell for Angular”.",
+      "price": "free"
+    },
+    {
+      "name": "Simphiwe Twala",
+      "url": "https://dev.to/piwe",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and CSS through code examples by Simphiwe Twala.",
+      "summary": "Start with “Hot Dog: a corgi, two mountains, and the one rule that keeps a game fair” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Ouma, Nonna & Teta — one table, three kitchens”.",
+      "price": "free"
+    },
+    {
+      "name": "John Munn",
+      "url": "https://dev.to/tawe",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by John Munn.",
+      "summary": "Start with “I Built a Retro JavaScript Game About Pair Programming With a Brilliant Asshole” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “You're Probably Doing TypeScript Wrong (But I'm Here to Help)”.",
+      "price": "free"
+    },
+    {
+      "name": "ThankGod Chibugwum Obobo",
+      "url": "https://dev.to/actocodes",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by ThankGod Chibugwum Obobo.",
+      "summary": "Start with “Cloudflare Workers: Deploy Globally at the Edge Without Managing Servers” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Future of Micro-Frontends: How to Combine Module Federation with Server-Side Rendering (SSR)”.",
+      "price": "free"
+    },
+    {
+      "name": "Deeshan Sharma",
+      "url": "https://dev.to/deeshansharma",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and JavaScript through code examples by Deeshan Sharma.",
+      "summary": "Start with “Google OAuth 2.0 PKCE flow in a React/Next.js app — no backend, no client secret” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I tried to build a personal SaaS with zero backend. Here's where that strategy hits a wall.”.",
+      "price": "free"
+    },
+    {
+      "name": "Tomas Grasl",
+      "url": "https://dev.to/freema",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Tomas Grasl.",
+      "summary": "Start with “Your AI-built app wants your API key. I built drobek so it never gets it.” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The AI artifact was useful. Then someone wanted to keep using it.”.",
+      "price": "free"
+    },
+    {
+      "name": "Damla Hamurcu",
+      "url": "https://dev.to/hamurda",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore FastAPI and web development through code examples by Damla Hamurcu.",
+      "summary": "Start with “Why My Multi-Tenant Chatbot Needed Two Types of API Keys” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How I Solved WebSocket Authentication in FastAPI (And Why Depends() Wasn't Enough)”.",
+      "price": "free"
+    },
+    {
+      "name": "Josip Codes",
+      "url": "https://dev.to/josipcodes",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Laravel and JavaScript through code examples by Josip Codes.",
+      "summary": "Start with “Moving 83 Next.js pages into a Laravel Rust app” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “A plus sign, Facebook's source code, and the Stack Overflow I miss”.",
+      "price": "free"
+    },
+    {
+      "name": "Maxi Contieri",
+      "url": "https://dev.to/mcsee",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Maxi Contieri.",
+      "summary": "Start with “The Manager Who Doesn't Use AI Has Already Lost: Soft Skills” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “AI Coding Tip 038 - Make the AI Ask Before It Builds”.",
+      "price": "free"
+    },
+    {
+      "name": "Sivaram",
+      "url": "https://dev.to/sivarampg",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and APIs through code examples by Sivaram.",
+      "summary": "Start with “DeepSeek is about to charge you by the hour” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “MdBin Levels Up Again: CJK Support, RTL Text, and a CodeMirror Editor”.",
+      "price": "free"
+    },
+    {
+      "name": "dbc2201",
+      "url": "https://dev.to/dbc2201",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GraphQL and Spring Boot through code examples by dbc2201.",
+      "summary": "Start with “From Philosophy to Practice: Building Your First GraphQL API with Spring Boot 4” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “REST vs GraphQL: Two Philosophies, Two Eras, One Endless Debate”.",
+      "price": "free"
+    },
+    {
+      "name": "Jasmin Virdi",
+      "url": "https://dev.to/jasmin",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Jasmin Virdi.",
+      "summary": "Start with “The Messages Array, in 4 GIFs” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “An LLM API call, in 4 GIFs”.",
+      "price": "free"
+    },
+    {
+      "name": "Grant Watson",
+      "url": "https://dev.to/grantwatsondev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Grant Watson.",
+      "summary": "Start with “Automating Project Artifacts with Blazor WebAssembly and SignalR” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Implementing CORS in ASP.NET Core Applications”.",
+      "price": "free"
+    },
+    {
+      "name": "Kamen",
+      "url": "https://dev.to/kamenivanov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore APIs and backend development through code examples by Kamen.",
+      "summary": "Start with “The Controllers Were the Smallest Piece (Chapter 17 Part 1)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Contract Ships Before the Server Does (Chapter 15)”.",
+      "price": "free"
+    },
+    {
+      "name": "Pooya Golchian",
+      "url": "https://dev.to/pooyagolchian",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Next.js through code examples by Pooya Golchian.",
+      "summary": "Start with “The 200-result ceiling that forced a tiled crawler” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “RevOps AI - Build Your AI Sales Team on Notion with Gemini + MCP”.",
+      "price": "free"
+    },
+    {
+      "name": "Ferhat Atagün",
+      "url": "https://dev.to/ferhatatagun",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and frontend development through code examples by Ferhat Atagün.",
+      "summary": "Start with “The failures that don't throw” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How I shipped a blog Google couldn't see”.",
+      "price": "free"
+    },
+    {
+      "name": "Oge Obubu",
+      "url": "https://dev.to/ogeobubu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Oge Obubu.",
+      "summary": "Start with “You Are Lying to Your Compiler. Use \"satisfies\" Instead of \"as\".” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Built a Super-App Backend in 2 Weeks. Here's What Nobody Tells You About the Chaos.”.",
+      "price": "free"
+    },
+    {
+      "name": "Tom Girou",
+      "url": "https://dev.to/kaikina",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Tom Girou.",
+      "summary": "Start with “The native share sheet is three strings and two fallbacks” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “RepoWrapped: Spotify Wrapped for a GitHub Repo, and the API That Fought Me”.",
+      "price": "free"
+    },
+    {
+      "name": "Sinisa Kusic",
+      "url": "https://dev.to/ku5ic",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React and Tailwind CSS through code examples by Sinisa Kusic.",
+      "summary": "Start with “Your Repo Is Not Your Library” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why I separated `variant` from `intent` in my component API”.",
+      "price": "free"
+    },
+    {
+      "name": "99Tools",
+      "url": "https://dev.to/99tools",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and CSS through code examples by 99Tools.",
+      "summary": "Start with “Stop Squinting at Messy LESS: How to Beautify Your Stylesheets in Seconds” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “JSON to String in JavaScript: The Complete Guide (And the Gotchas That Bite Even Experienced Devs)”.",
+      "price": "free"
+    },
+    {
+      "name": "Prayush Adhikari",
+      "url": "https://dev.to/adhikareeprayush",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Prayush Adhikari.",
+      "summary": "Start with “PHP2Shell: Two Critical PHP Bugs You Need to Patch Today (CVE-2026-109618 & CVE-2026-109619)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to Build Your First Portfolio Website (Even If You're Not a Designer)”.",
+      "price": "free"
+    },
+    {
+      "name": "Alexandra",
+      "url": "https://dev.to/ale3oula",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Alexandra.",
+      "summary": "Start with “HTML is getting cool again: Meet the Invoker Commands API” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The 10 JS Topics Every Frontend Engineer Should Know”.",
+      "price": "free"
+    },
+    {
+      "name": "ali ehab algmass",
+      "url": "https://dev.to/ali_algmass",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Laravel through code examples by ali ehab algmass.",
+      "summary": "Start with “Payment Systems Architecture — From Laravel Integrator to Staff-Level Architect” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “HTTP/1.1 Deep Dive: Headers, Methods & Status Codes for API Builders”.",
+      "price": "free"
+    },
+    {
+      "name": "Asmae",
+      "url": "https://dev.to/asamaes",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Asmae.",
+      "summary": "Start with “AS’ HTCPCP AI Butler™ — The AI That Brews Chaos, Not Coffee 418% Chaos: Your Useless AI Butler” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “💼 Freelance Rate Negotiation Coach - AI-Powered Salary Intelligence”.",
+      "price": "free"
+    },
+    {
+      "name": "Devarshi Shimpi",
+      "url": "https://dev.to/devarshishimpi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Devarshi Shimpi.",
+      "summary": "Start with “How the Bitcoin Network Actually Works” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “React (RSC) Exploits Are Real and It's Hurting Engineering Teams”.",
+      "price": "free"
+    },
+    {
+      "name": "Rohit Srivastava",
+      "url": "https://dev.to/iamrohit0229",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Spring Boot and APIs through code examples by Rohit Srivastava.",
+      "summary": "Start with “Spring AI : Valid JSON Is Not Valid Business Data” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Spring AI : @Tool Is an API With a Non-Deterministic Caller”.",
+      "price": "free"
+    },
+    {
+      "name": "Nchiminyi — Founder, Kriosa",
+      "url": "https://dev.to/kriosa",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Laravel through code examples by Nchiminyi — Founder, Kriosa.",
+      "summary": "Start with “The Password Reset Flow: Where Good PHP & Laravel Developers Ship Bad Security” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “IDOR in PHP and Laravel — When Changing One Number Exposes Someone Else's Data”.",
+      "price": "free"
+    },
+    {
+      "name": "Majid Khazaei",
+      "url": "https://dev.to/majid_khazaei_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and Django through code examples by Majid Khazaei.",
+      "summary": "Start with “The Second Race Condition: When Updating a Record Is Just as Dangerous as Creating One” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “My Journey Contributing to Django REST Framework”.",
+      "price": "free"
+    },
+    {
+      "name": "Prateek Mohan",
+      "url": "https://dev.to/prtkmhn",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Prateek Mohan.",
+      "summary": "Start with “React 19, Zustand, a 5-Provider AI Broker, and P2P Multiplayer — How I Architected My Learning Platform” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I Built an AI That Teaches You DSA Through Faded Parsons Problems and Spaced Repetition”.",
+      "price": "free"
+    },
+    {
+      "name": "Sadeq Sheikhi",
+      "url": "https://dev.to/sadegh_shaikhi_0549a5c17f",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Nuxt and JavaScript through code examples by Sadeq Sheikhi.",
+      "summary": "Start with “Static File Caching in Nuxt: An Easy and Practical Strategy” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to Set Up Rate Limiting in Nuxt”.",
+      "price": "free"
+    },
+    {
+      "name": "Srinivasa Rao",
+      "url": "https://dev.to/srinivasa_rao",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore FastAPI and web development through code examples by Srinivasa Rao.",
+      "summary": "Start with “The Webhook Bug That Passed Every Test and Every Code Review” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a Multi-Tenant Email System with FastAPI and Resend: What the Docs Don't Tell You”.",
+      "price": "free"
+    },
+    {
+      "name": "Andrey Yamanov",
+      "url": "https://dev.to/tenphi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and CSS through code examples by Andrey Yamanov.",
+      "summary": "Start with “Runtime CSS-in-JS deserves a rehearing” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Why I spent years trying to make CSS states predictable”.",
+      "price": "free"
+    },
+    {
+      "name": "Michael Lin",
+      "url": "https://dev.to/unadlib",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Michael Lin.",
+      "summary": "Start with “Reads Are Subscriptions - Migrating from Zustand to Coaction” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Fict – A compiler that makes JavaScript variables automatically reactive”.",
+      "price": "free"
+    },
+    {
+      "name": "Vikrant Negi",
+      "url": "https://dev.to/vikrantnegi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Vikrant Negi.",
+      "summary": "Start with “Don't Let the LLM Decide: How I Built a Predictable AI Tutor” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How Graphify Stopped My Team from Burning Thousands of Tokens Per Query”.",
+      "price": "free"
+    },
+    {
+      "name": "Ahmed Sozzer",
+      "url": "https://dev.to/amsozzer",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and Laravel through code examples by Ahmed Sozzer.",
+      "summary": "Start with “Finding the PHP versions in your repos that need the php2shell fix” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “I could not understand Express, so I wrote my own”.",
+      "price": "free"
+    },
+    {
+      "name": "andriy-baran",
+      "url": "https://dev.to/andriybaran",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rails and JavaScript through code examples by andriy-baran.",
+      "summary": "Start with “FormBuilder Proxy vs Template Method” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “The Service Object Graveyard: Why Your POROs Failed and Handlers Won”.",
+      "price": "free"
+    },
+    {
+      "name": "Nitin Kumar Yadav",
+      "url": "https://dev.to/nitinkumaryadav1307",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and Browser through code examples by Nitin Kumar Yadav.",
+      "summary": "Start with “I Built a Browser From Scratch, and It Finally Renders the World's First Website Like Chrome Does” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Courage Browser — 1 month Later: CSS Variables, Tabs, Link Navigation & More”.",
+      "price": "free"
+    },
+    {
+      "name": "Beril Tezcan",
+      "url": "https://dev.to/beril_tezcan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and React through code examples by Beril Tezcan.",
+      "summary": "Start with “Building a Multi-Agent AI Career Coach with .NET and Google Gemini” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a Full-Stack Habit Tracker with .NET 10 Minimal APIs, EF Core SQLite, Scalar, xUnit & React”.",
+      "price": "free"
+    },
+    {
+      "name": "Phaneendra Kanduri",
+      "url": "https://dev.to/9thquadrant",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore frontend development and web development through code examples by Phaneendra Kanduri.",
+      "summary": "Start with “Your Icon Strategy Is a Hidden Tech Debt Bomb” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “4 Years of Dual-Stacking: The High Cost of React’s Flexibility”.",
+      "price": "free"
+    },
+    {
+      "name": "Anupam Kumar",
+      "url": "https://dev.to/anupam_kumar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Anupam Kumar.",
+      "summary": "Start with “I built Obyflow. Try it, break it, and tell me what goes wrong” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Hoovik: The Hardest Part of Building an AI-Powered WebRTC Platform Wasn’t WebRTC”.",
+      "price": "free"
+    },
+    {
+      "name": "Adolfo Pedernera",
+      "url": "https://dev.to/apeder",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and HTTP through code examples by Adolfo Pedernera.",
+      "summary": "Start with “HTTP & Networking Fundamentals: The Protocol Every Developer Works With” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “API Design & Rate Limiting: Building APIs That Scale Without Breaking”.",
+      "price": "free"
+    },
+    {
+      "name": "Aadesh Kumar",
+      "url": "https://dev.to/aadesh-kumar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Aadesh Kumar.",
+      "summary": "Start with “How to Add AI Features to Your SaaS App Without Breaking Everything” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How to Add Authentication to Any App in Under an Hour (2026 Guide)”.",
+      "price": "free"
+    },
+    {
+      "name": "Adebisi Mosimiloluwa",
+      "url": "https://dev.to/asimie",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development through code examples by Adebisi Mosimiloluwa.",
+      "summary": "Start with “From a Broken Side Project OAuth Bug to Enterprise SSO Token Exchange” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Beyond the Grid: How I Built CrisisOps, a Mission-Critical Emergency Response Platform”.",
+      "price": "free"
+    },
+    {
+      "name": "Kanyingidickson.dev",
+      "url": "https://dev.to/kanyingidickson",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Kanyingidickson.dev.",
+      "summary": "Start with “Solstice Crypt - Decrypt the Light” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “# The Useless Machine™ 🫖 - A Premium Enterprise SaaS That Solves Absolutely Nothing”.",
+      "price": "free"
+    },
+    {
+      "name": "Nandan Das",
+      "url": "https://dev.to/nandan_das_369",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Nandan Das.",
+      "summary": "Start with “OrinIDE v1.0.9 — local AI, an Agentic dev squad, and a bug fix I owe you an explanation for” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “NandanX — The Frontend Library That Makes Websites Feel Alive”.",
+      "price": "free"
+    },
+    {
+      "name": "Noor ul hassan",
+      "url": "https://dev.to/codewithnuh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore backend development and web development through code examples by Noor ul hassan.",
+      "summary": "Start with “Stop Rebuilding Backend Plumbing: Treat It as Code You Own” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building Free, High-Performance GSAP Components for the Community”.",
+      "price": "free"
+    },
+    {
+      "name": "OtezVikentiy",
+      "url": "https://dev.to/otezvikentiy",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore APIs through code examples by OtezVikentiy.",
+      "summary": "Start with “How to upload a file over JSON-RPC, when JSON has no type for a file” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Build a JSON-RPC 2.0 API in Symfony in 15 minutes: from composer require to OpenAPI”.",
+      "price": "free"
+    },
+    {
+      "name": "Brandon Roberts",
+      "url": "https://dev.to/brandontroberts",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Angular through code examples by Brandon Roberts.",
+      "summary": "Start with “Choosing Angular in the Age of Agents” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Using a Headless CMS with Angular and Analog Content Loaders”.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Ledvina",
+      "url": "https://dev.to/danielledvina",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and Angular through code examples by Daniel Ledvina.",
+      "summary": "Start with “Road to Senior #1: Where Your Data Lives” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Closures made simple”.",
+      "price": "free"
+    },
+    {
+      "name": "Manish Giri",
+      "url": "https://dev.to/manishgiri1",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and web development through code examples by Manish Giri.",
+      "summary": "Start with “How to Build Interactive eLearning Simulations: A Technical Guide for Developers” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Gamification That Actually Works: A Developer's Guide to Building Engaging Learning Systems”.",
+      "price": "free"
+    },
+    {
+      "name": "PARTHIV SAIKIA",
+      "url": "https://dev.to/parthiv_saikia_",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JavaScript and frontend development through code examples by PARTHIV SAIKIA.",
+      "summary": "Start with “Building a Full-Stack App with Turborepo, React, and Hono (Part 3: Developing the UI)” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Building a Full-Stack App with Turborepo, React, and Hono (Part 2: Developing the API)”.",
+      "price": "free"
+    },
+    {
+      "name": "Tarun Koshti",
+      "url": "https://dev.to/tarun_koshti_122",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Node.js and backend development through code examples by Tarun Koshti.",
+      "summary": "Start with “Beyond Caching: Cron Jobs with Redis, Node.js and BullMQ” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “AsyncLocalStorage in Node.js: stop passing requestId to every function”.",
+      "price": "free"
+    },
+    {
+      "name": "Adi Kumar",
+      "url": "https://dev.to/krazykrackpot",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Adi Kumar.",
+      "summary": "Start with “370 Tithis, 4 Eclipses, and One Bug That Moved Dussehra by 11 Days” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “How I Built a Vedic Panchang Engine in TypeScript — Swiss Ephemeris, Meeus Fallback, Zero External APIs”.",
+      "price": "free"
+    },
+    {
+      "name": "Xin Tian",
+      "url": "https://dev.to/xin_tian_a0a3d6e12aff92d4",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore web development and JavaScript through code examples by Xin Tian.",
+      "summary": "Start with “Why Do Flipbooks Still Feel So Satisfying? The Psychology Behind Page-Flip Interaction” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “What Happens When Users Upload 300-Page PDFs? Scaling a Flipbook Platform”.",
+      "price": "free"
+    },
+    {
+      "name": "Giuseppe Ciullo",
+      "url": "https://dev.to/josephciullo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore frontend development and web development through code examples by Giuseppe Ciullo.",
+      "summary": "Start with “Orchestrating Scalable Frontends: The Power of the Composition Root” for a worked example in web development. Follow a single change through the code and identify where the application stores its state. For a second example, read “Atomic Design: From UI Composition to Real-World Applications”.",
+      "price": "free"
     }
   ]
 }

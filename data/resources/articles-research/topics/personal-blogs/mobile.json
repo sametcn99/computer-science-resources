@@ -1243,6 +1243,447 @@
       "description": "Browse Keith Harrison for practical perspectives on mobile app development.",
       "summary": "Start with “Format Swift with a Git Commit Hook” and follow it with “SwiftUI Custom URL Schemes”. For mobile developers, the two posts raise a practical question. Which parts of the implementation depend on a specific device or platform?",
       "price": "free"
+    },
+    {
+      "name": "Mike Salari",
+      "url": "https://dev.to/salari_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore iOS and Mobile through code examples by Mike Salari.",
+      "summary": "Start with “Image loading system design interview: a scrolling feed, answered from the hiring side” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Swift 6 rejected the race. ARC stayed atomic.”.",
+      "price": "free"
+    },
+    {
+      "name": "Anurag Dubey",
+      "url": "https://dev.to/anurag_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Dart and Flutter through code examples by Anurag Dubey.",
+      "summary": "Start with “Flutter’s Hidden Gem for Session Persistence with Block Store” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Flutter Interview Questions Part 5: Architecture & Design Patterns”.",
+      "price": "free"
+    },
+    {
+      "name": "Amanda Gama",
+      "url": "https://dev.to/aoligama",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Mobile and React Native through code examples by Amanda Gama.",
+      "summary": "Start with “Loupe: a debug overlay that lives inside your React Native app” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Push notifications, the iceberg under one feature”.",
+      "price": "free"
+    },
+    {
+      "name": "K M Shahriar Hossain",
+      "url": "https://dev.to/devshakib",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by K M Shahriar Hossain.",
+      "summary": "Start with “The Same Seed Picked Minute 13 on the Phone and 18 on the Web” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Saving a Real File From Flutter Web, Instead of Downloading Another Copy”.",
+      "price": "free"
+    },
+    {
+      "name": "Hoang Son",
+      "url": "https://dev.to/hoangshawn",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Kotlin through code examples by Hoang Son.",
+      "summary": "Start with “Day 10/100: Looper, Handler, MessageQueue — The Machinery Android Runs On” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Day 2/100: The 4 Android Components — What Senior Engineer Get Wrong”.",
+      "price": "free"
+    },
+    {
+      "name": "Praveen Singh",
+      "url": "https://dev.to/praveensingh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React Native and Mobile through code examples by Praveen Singh.",
+      "summary": "Start with “Photo uploads that survive airplane mode: offline uploads in React Native” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “On-device AI in React Native, late 2026: one AI SDK call, two engines, measured”.",
+      "price": "free"
+    },
+    {
+      "name": "Shiva Thapa",
+      "url": "https://dev.to/shivathapaa",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Kotlin and Jetpack Compose through code examples by Shiva Thapa.",
+      "summary": "Start with “Showing Too Few Ads Is Recoverable. An Account Strike Is Not.” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “From Data to UI with RequestState in Kotlin Multiplatform”.",
+      "price": "free"
+    },
+    {
+      "name": "Thomas Künneth",
+      "url": "https://dev.to/tkuenneth",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and SwiftUI through code examples by Thomas Künneth.",
+      "summary": "Start with “AppFunctions, revisited” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “F-Droid on ChromeOS: trying to get behind the road blocks”.",
+      "price": "free"
+    },
+    {
+      "name": "WolfOf420Stret",
+      "url": "https://dev.to/wolfof420street",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Kotlin and Mobile through code examples by WolfOf420Stret.",
+      "summary": "Start with “I Took Affirmi to the Web with Kotlin/Wasm. Then Production Found the Bugs.” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Building Home Screen Widgets for a Kotlin Multiplatform App: Android, iOS, and the Privacy Problem”.",
+      "price": "free"
+    },
+    {
+      "name": "Yevhen Beshkarov",
+      "url": "https://dev.to/ybeshkarov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by Yevhen Beshkarov.",
+      "summary": "Start with “Fix the google_mobile_ads release build crash on Android” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Fix the flutterfire upload-crashlytics-symbols error”.",
+      "price": "free"
+    },
+    {
+      "name": "Yonto Player",
+      "url": "https://dev.to/yonto",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Kotlin through code examples by Yonto Player.",
+      "summary": "Start with “What a plugin may do: one global, a few hard limits, and results that are checked” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Testing a TV UI: what a unit test can see and what needs a device”.",
+      "price": "free"
+    },
+    {
+      "name": "Ayesha Iftikhar",
+      "url": "https://dev.to/ayeshaiftikhar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Mobile through code examples by Ayesha Iftikhar.",
+      "summary": "Start with “A Flutter App Startup That Never Waits on the Network” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “How I Built a Local-First Journaling App with Flutter, Drift and Firebase”.",
+      "price": "free"
+    },
+    {
+      "name": "Padmakar Garg",
+      "url": "https://dev.to/gargpadmakar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Kotlin through code examples by Padmakar Garg.",
+      "summary": "Start with “Senior Android Engineer Guide: 6 Topics, Diagrams and Interview Questions” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “One Codebase, Two Attack Surfaces: A Practical Guide to Securing Kotlin Multiplatform Apps”.",
+      "price": "free"
+    },
+    {
+      "name": "Aalaa Fahiem",
+      "url": "https://dev.to/itsaalaa7",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Kotlin through code examples by Aalaa Fahiem.",
+      "summary": "Start with “I Didn't Memorize the Android ViewModel, I Derived It From 8 Problems( Interview Prep)” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “I Thought Passing Data Between Screens Would Be Easy. It Was Not.”.",
+      "price": "free"
+    },
+    {
+      "name": "Stephen Color",
+      "url": "https://dev.to/stephencolor",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore iOS and Flutter through code examples by Stephen Color.",
+      "summary": "Start with “Why the turn stopped: a UIKit transaction budget that counts items” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “A Flutter command palette where the search is the hard part”.",
+      "price": "free"
+    },
+    {
+      "name": "Trent Linden",
+      "url": "https://dev.to/tl77",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by Trent Linden.",
+      "summary": "Start with “More Flutter Widgets That Save Time” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Flutter vs React Native vs Kotlin Multiplatform in 2026”.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel S",
+      "url": "https://dev.to/nerd_snipe_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SwiftUI and iOS through code examples by Daniel S.",
+      "summary": "Start with “Building for iPhone Duo without burning your AI coding budget” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Part 6 — Nudges, prompts, and knowing when to buy”.",
+      "price": "free"
+    },
+    {
+      "name": "Muhittin Çamdalı",
+      "url": "https://dev.to/muhittin_camdali",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore iOS and Mobile through code examples by Muhittin Çamdalı.",
+      "summary": "Start with “UIDesignRequiresCompatibility ends with the iOS 27 SDK: finding the code that paints over Liquid Glass” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Swift 6.3 Migration: Actor Isolation Warnings and Escape Hatches”.",
+      "price": "free"
+    },
+    {
+      "name": "Om Narayan",
+      "url": "https://dev.to/omnarayan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Mobile and iOS through code examples by Om Narayan.",
+      "summary": "Start with “Binary Sovereignty: Stop Uploading Your Unreleased App to Strangers” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Maestro on Real iOS Devices: Working Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Ishaq Hassan",
+      "url": "https://dev.to/ishaquehassan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by Ishaq Hassan.",
+      "summary": "Start with “Once Was Easy to Miss: Flutter's Intel Mac Warning Now Prints on Every Command” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Flutter Three-Tree Architecture Explained: Widgets, Elements, RenderObjects”.",
+      "price": "free"
+    },
+    {
+      "name": "Arqam Waheed",
+      "url": "https://dev.to/arqamwd",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Kotlin and Android through code examples by Arqam Waheed.",
+      "summary": "Start with “My performance optimization silently disabled the feature the app exists for” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Eleven tables, zero indices, and the observability I added afterwards found three more bugs”.",
+      "price": "free"
+    },
+    {
+      "name": "Vadim Toptunov",
+      "url": "https://dev.to/vadimtoptunov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore iOS and Android through code examples by Vadim Toptunov.",
+      "summary": "Start with “The simulator has no camera: how I UI-test a KYC flow” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “ChaosBank app — 131 switchable bugs to practice mobile testing on”.",
+      "price": "free"
+    },
+    {
+      "name": "Harshit Agarwal",
+      "url": "https://dev.to/aharshit123456",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and iOS through code examples by Harshit Agarwal.",
+      "summary": "Start with “Turning an iPhone into a LiDAR, IMU and GPS Sensor” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Turning a Real Map into a Pixel World”.",
+      "price": "free"
+    },
+    {
+      "name": "Eevis",
+      "url": "https://dev.to/eevajonnapanula",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Mobile through code examples by Eevis.",
+      "summary": "Start with “Autofilling in the Blanks” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “The Problem of Rows Breaking with Large Text”.",
+      "price": "free"
+    },
+    {
+      "name": "rahul patwa",
+      "url": "https://dev.to/rahul_patwa_f99f19cd1519b",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Android through code examples by rahul patwa.",
+      "summary": "Start with “How to Sync Design Tokens Between React and Flutter (Without Losing Your Mind)” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “How I Built CareLog: A Flutter App for Home-Visit Healthcare Providers”.",
+      "price": "free"
+    },
+    {
+      "name": "Souvik Biswas",
+      "url": "https://dev.to/sbis04",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore iOS and Mobile through code examples by Souvik Biswas.",
+      "summary": "Start with “Breathe as One: a two-phone co-op game you win by breathing together” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “StoreScribe: an open model writes your App Store listing, inside every limit”.",
+      "price": "free"
+    },
+    {
+      "name": "Jahanzaib Ramzan",
+      "url": "https://dev.to/jahanzaibramzan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React Native and Mobile through code examples by Jahanzaib Ramzan.",
+      "summary": "Start with “AI Added Analytics to Our App. It Couldn't Tell Us Why Users Were Leaving.” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “10 Tips to Improve Performance in React Native Apps”.",
+      "price": "free"
+    },
+    {
+      "name": "Felix Helleckes",
+      "url": "https://dev.to/felix-helleckes",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by Felix Helleckes.",
+      "summary": "Start with “My room generator passed every test and still locked players in” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “I generated every sprite and sound of my mobile game in code. Here's how.”.",
+      "price": "free"
+    },
+    {
+      "name": "Kim Brandwijk",
+      "url": "https://dev.to/kbrandwijk",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React Native and iOS through code examples by Kim Brandwijk.",
+      "summary": "Start with “React Native Exports 2,826 Symbols. Your App Needs 45.” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Zero-Copy GPU Compute on Camera Frames in React Native — What Actually Worked”.",
+      "price": "free"
+    },
+    {
+      "name": "Tal Aizikov",
+      "url": "https://dev.to/talaizikov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Kotlin through code examples by Tal Aizikov.",
+      "summary": "Start with “Blocking websites on Android by reading only the address bar” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Building a minimal Android launcher in Kotlin: lessons from ReClaim”.",
+      "price": "free"
+    },
+    {
+      "name": "Pranta Dutta",
+      "url": "https://dev.to/pranta",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by Pranta Dutta.",
+      "summary": "Start with “How You Should Display Ads in Your Game (Lessons from Snake Classic)” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “I Built a Privacy-First Note-Taking App with Flutter — Here's What I Learned”.",
+      "price": "free"
+    },
+    {
+      "name": "Omar Afifi",
+      "url": "https://dev.to/omarafifi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Flutter through code examples by Omar Afifi.",
+      "summary": "Start with “My Phone Broke, and Gemini Fixed It” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Reviving Daphq: How I Built an Open-Source, Bare-Metal File Transfer Engine Solo with GitHub Copilot”.",
+      "price": "free"
+    },
+    {
+      "name": "Mahmoud Alatrash",
+      "url": "https://dev.to/devmatrash",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Mobile through code examples by Mahmoud Alatrash.",
+      "summary": "Start with “Deep-Dive: Building a Production-Ready Navigation Observability System in Flutter” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “When SharedPreferences Fails: Architecting Resilient Cache Infrastructure for Production Flutter Apps”.",
+      "price": "free"
+    },
+    {
+      "name": "Emad Beyrami",
+      "url": "https://dev.to/emadbeyrami",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore iOS and SwiftUI through code examples by Emad Beyrami.",
+      "summary": "Start with “Breaking Up Big SwiftUI Views the Right Way” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “The Silent iOS 17 Crash Hiding in `@Dependency` and `withTaskGroup`”.",
+      "price": "free"
+    },
+    {
+      "name": "Kingkor Roy Tirtho",
+      "url": "https://dev.to/krtirtho",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by Kingkor Roy Tirtho.",
+      "summary": "Start with “Flutter Desktop Mastery 3: Windows Inno Installer, Packaging, and Publishing to Chocolatey” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Flutter Desktop Mastery 1: Window Management”.",
+      "price": "free"
+    },
+    {
+      "name": "FARINU TAIWO",
+      "url": "https://dev.to/petprog",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by FARINU TAIWO.",
+      "summary": "Start with “Designing Fault-Tolerant Onboarding: How to Resume User Progress After Reinstall” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Why String.fromEnvironment() Might Return an Empty String in Dart”.",
+      "price": "free"
+    },
+    {
+      "name": "Saad Alkentar",
+      "url": "https://dev.to/saad4software",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Kotlin and iOS through code examples by Saad Alkentar.",
+      "summary": "Start with “KMP Native UI Login and Profile screens, DataStore, navigation, and more” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “KMP Native UI view model injection for iOS and Android”.",
+      "price": "free"
+    },
+    {
+      "name": "Vadym Yaroshchuk",
+      "url": "https://dev.to/y9vad9",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Kotlin and Android through code examples by Vadym Yaroshchuk.",
+      "summary": "Start with “UI shouldn't think about validation” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Semantic Typing We Ignore”.",
+      "price": "free"
+    },
+    {
+      "name": "Stoyan Minchev",
+      "url": "https://dev.to/stoyan_minchev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Kotlin through code examples by Stoyan Minchev.",
+      "summary": "Start with “Honor's isIgnoringBatteryOptimizations() returns true in foreground and false in background — for the same app, at the same time” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “What Android OEMs do to background apps, and the 11 layers I built to survive it”.",
+      "price": "free"
+    },
+    {
+      "name": "Iñaki Villar",
+      "url": "https://dev.to/cdsap",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Kotlin and Android through code examples by Iñaki Villar.",
+      "summary": "Start with “The Extra Kotlin Daemon. Again” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “What Happens When You Kill the Kotlin Daemon Before R8?”.",
+      "price": "free"
+    },
+    {
+      "name": "mt-laid",
+      "url": "https://dev.to/mtlaid",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by mt-laid.",
+      "summary": "Start with “Be Pragmatic, Not Dogmatic: What I Skip in Clean Architecture (and What I Keep)” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “38 Dart & Flutter Tips That Actually Make a Difference in Writing Clean Code”.",
+      "price": "free"
+    },
+    {
+      "name": "Alfino Hatta",
+      "url": "https://dev.to/alfinohatta",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android and Kotlin through code examples by Alfino Hatta.",
+      "summary": "Start with “Neuro Focus: AI-Powered Android Camera Sensing for Healthier Work Habits with Presage SmartSpectra SDK” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Building Redoubt Analytics: A Counter-UAS Risk Intelligence Platform”.",
+      "price": "free"
+    },
+    {
+      "name": "Anietimfon Effiong",
+      "url": "https://dev.to/anietimfon_effiong_f0529f",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by Anietimfon Effiong.",
+      "summary": "Start with “The Contours That Refused to Exist: A Three-Bug Pileup in a Flutter Noise Map” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “How I Prevented Duplicate API Requests on Slow Mobile Networks in Flutter”.",
+      "price": "free"
+    },
+    {
+      "name": "Frank Milvus",
+      "url": "https://dev.to/frankmilvus",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter through code examples by Frank Milvus.",
+      "summary": "Start with “A keyboard focus ring that travels between Flutter chat bubbles” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Live call subtitles that stop changing language”.",
+      "price": "free"
+    },
+    {
+      "name": "Amit Kumar",
+      "url": "https://dev.to/amitkumar13",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React Native and Android through code examples by Amit Kumar.",
+      "summary": "Start with “React Native Background Sync That Survives App Kill (Plus Local Reminders)” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Automating Firebase App Distribution for Android and iOS”.",
+      "price": "free"
+    },
+    {
+      "name": "Kumar Harsh",
+      "url": "https://dev.to/kumarharsh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Mobile and Flutter through code examples by Kumar Harsh.",
+      "summary": "Start with “Flutter Over-the-Air Updates: A Complete Technical Guide to Code Push” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Flutter for Beginners: Your First App in 30 Minutes”.",
+      "price": "free"
+    },
+    {
+      "name": "marwaMejri",
+      "url": "https://dev.to/marwamejri",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Flutter and Dart through code examples by marwaMejri.",
+      "summary": "Start with “# Your packages haven't migrated to `material_ui`. Can you?” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Where Dart stops and Freezed starts”.",
+      "price": "free"
+    },
+    {
+      "name": "DEVANSHU PATIL",
+      "url": "https://dev.to/devanshu_patil",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Android through code examples by DEVANSHU PATIL.",
+      "summary": "Start with “I Fixed Google Sign-In Error 10 by Throwing Away the Google Sign-In SDK” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “What Happens to Your Shared Group Data When You Restore an Encrypted Backup?”.",
+      "price": "free"
+    },
+    {
+      "name": "Suman Bhattarai",
+      "url": "https://dev.to/ersuman",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore React Native and Android through code examples by Suman Bhattarai.",
+      "summary": "Start with “App Signing Explained 📱: Keystores, Certificates, and Provisioning Profiles” for a worked example in mobile development. Trace a state change through the example and check what the user sees when the view is recreated. For a second example, read “Zustand in React Native: A Modern State Management Solution”.",
+      "price": "free"
     }
   ]
 }

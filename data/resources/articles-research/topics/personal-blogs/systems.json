@@ -2888,6 +2888,168 @@
       "description": "Explore operating systems and performance through “Tether: Linux + iPhone” and related posts.",
       "summary": "For systems programmers, “fenriz: A fast, stable tiling Wayland compositor” offers a second perspective on the ideas in “Tether: Linux + iPhone”. Read the two together with this question in mind. What would you measure to distinguish a software bottleneck from a hardware limit?",
       "price": "free"
+    },
+    {
+      "name": "Confessions of a Code Addict",
+      "url": "https://blog.codingconfessions.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Abhinav Upadhyay on Linux memory management and processor architecture.",
+      "summary": "Abhinav Upadhyay traces page faults through the Linux kernel and explains when memory mappings share physical pages. His examples connect copy-on-write behavior in fork() to changes in resident memory.",
+      "price": "freemium"
+    },
+    {
+      "name": "Bhushitha Hashan",
+      "url": "https://dev.to/bhushitha_hashan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux and Assembly through code examples by Bhushitha Hashan.",
+      "summary": "Start with “TCP and UDP: A Short Argument About Trust” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “Wild Ride from Raw Syscalls to Figuring Out NSS and libc”.",
+      "price": "free"
+    },
+    {
+      "name": "Haruki Niwa",
+      "url": "https://dev.to/nha6ki",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux and Performance through code examples by Haruki Niwa.",
+      "summary": "Start with “How I Tuned Memory and GPU Vision for DeepSeek V4.1 Flash on a 192 GB Mini PC” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “Writing HTCondor DAG Files: Job Dependencies, Variables, and Concurrency Limits”.",
+      "price": "free"
+    },
+    {
+      "name": "Rafa Calderon",
+      "url": "https://dev.to/rafacalderon",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore WebAssembly and Performance through code examples by Rafa Calderon.",
+      "summary": "Start with “How I Built a CRDT Engine for a Collaborative Whiteboard in Rust” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “Beyond FFI: Zero-Copy IPC with Rust and Lock-Free Ring-Buffers”.",
+      "price": "free"
+    },
+    {
+      "name": "Rodion Kazennov",
+      "url": "https://dev.to/nefayran",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Performance through code examples by Rodion Kazennov.",
+      "summary": "Start with “We measured our Android app first: 18 pictures were half of its 58.6 MB base APK” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “My Godot level load fell from 34.5 s to 2.7 s, and the best fix removed work nobody needed”.",
+      "price": "free"
+    },
+    {
+      "name": "moonlitpath1",
+      "url": "https://dev.to/moonlitpath1",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Kernel and Linux through code examples by moonlitpath1.",
+      "summary": "Start with “Submitting a DT Schema Patch for Rockchip RK3399-GRU Sound — A Dev Journal” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “Submitting My First Linux Kernel Patch While Applying for GSoC 2026 — The Real, Messy Process”.",
+      "price": "free"
+    },
+    {
+      "name": "Raghu Bharadwaj",
+      "url": "https://dev.to/raghu_bharadwaj_404e60eb0c",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux and Kernel through code examples by Raghu Bharadwaj.",
+      "summary": "Start with “Shrinker Debugfs Shows Which Kernel Cache Holds Memory” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “What PREEMPT_RT Changes: Sleeping Spinlocks (Part 1)”.",
+      "price": "free"
+    },
+    {
+      "name": "Sergei Solod",
+      "url": "https://dev.to/sergeisolod",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Performance and Linux through code examples by Sergei Solod.",
+      "summary": "Start with “My FDCServers VPS Was Online. Disk Reads Were Taking 18.7 Seconds” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “I Raised My WebP AVIF SSIMULACRA2 Target to 65. The Encoder Still Passed at 60”.",
+      "price": "free"
+    },
+    {
+      "name": "Thuangf45",
+      "url": "https://dev.to/thuangf45",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Performance through code examples by Thuangf45.",
+      "summary": "Start with “Stop Thinking of HTTP as Request/Response. It's a Universal Data Layout — and It's Faster Than Binary Protocol.” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “Breaking the Memory Wall in .NET: The Buffer–Model Architecture”.",
+      "price": "free"
+    },
+    {
+      "name": "Kaushikcoderpy",
+      "url": "https://dev.to/kaushikcoderpy",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Performance and Linux through code examples by Kaushikcoderpy.",
+      "summary": "Start with “Cut Idle RAM on Fedora Linux: A Complete Service Controller, ZRAM Tuning & x86-64-v4 Compilation Guide” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “Why Your AI App Breaks at 1,000 Users — And How to Fix It (Full Series)”.",
+      "price": "free"
+    },
+    {
+      "name": "v. Splicer",
+      "url": "https://dev.to/numbpill3d",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux through code examples by v. Splicer.",
+      "summary": "Start with “Plug It In, I Dare You: Build a BadUSB Tripwire for Your Linux Laptop in 20 Minutes” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “Your Linux Rice Is a Screensaver With Extra Steps”.",
+      "price": "free"
+    },
+    {
+      "name": "Archer Allstars",
+      "url": "https://dev.to/archerallstars",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux through code examples by Archer Allstars.",
+      "summary": "Start with “Install Windscribe VPN Client in a Distrobox Container on Any Linux Distro!” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “My Opinionated Fedora Silverblue Setup”.",
+      "price": "free"
+    },
+    {
+      "name": "Md Shaifur Rahman",
+      "url": "https://dev.to/shaifurcodes",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux and Kernel through code examples by Md Shaifur Rahman.",
+      "summary": "Start with “Fleet-Scale Robotics: Reliable USB Device Binding on NVIDIA Jetson Orin” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “50 Low-Level Primitives to Master Linux Systems & Kernel Engineering”.",
+      "price": "free"
+    },
+    {
+      "name": "CodeWithRomi",
+      "url": "https://dev.to/theeromi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux through code examples by CodeWithRomi.",
+      "summary": "Start with “MicroSD Cards for Raspberry Pi Homelab: What Actually Matters for Reliability” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “How Signal Made the Phone Number Optional, and What the Zero-Knowledge Proof Actually Protects”.",
+      "price": "free"
+    },
+    {
+      "name": "Kamal Namdeo",
+      "url": "https://dev.to/kamal_namdeo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux and Concurrency through code examples by Kamal Namdeo.",
+      "summary": "Start with “Nginx Event Loop — Complete Lifecycle Reference” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “False Sharing: The Silent Performance Killer in Concurrent Go”.",
+      "price": "free"
+    },
+    {
+      "name": "Piotrek Karasinski",
+      "url": "https://dev.to/piotrek1372",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Linux and Performance through code examples by Piotrek Karasinski.",
+      "summary": "Start with “Signals in Linux — SIGKILL, SIGTERM, SIGCHLD and the Anatomy of a Handler” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “cgroups v2 as a Native Runtime Isolation Primitive — No Docker Required”.",
+      "price": "free"
+    },
+    {
+      "name": "Istiak Ahamed",
+      "url": "https://dev.to/istiakahamed",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Performance through code examples by Istiak Ahamed.",
+      "summary": "Start with “WordPress Dark Mode: Prevent White Flash (FOUC Fix)” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “CSS backdrop-filter Performance in WordPress & Safari”.",
+      "price": "free"
+    },
+    {
+      "name": "Aleksandar Milenkovic",
+      "url": "https://dev.to/alex01",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Assembly and Performance through code examples by Aleksandar Milenkovic.",
+      "summary": "Start with “C++ | Optimizing Move Until We Cannot” for a worked example in systems programming. Trace the operations in order and identify which resource limits the example under load. For a second example, read “Switch Case: Peak Performance”.",
+      "price": "free"
     }
   ]
 }

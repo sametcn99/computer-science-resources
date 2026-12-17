@@ -39,6 +39,21 @@ try {
       )
       .get(ready.url)!
   expect((await poll(db, 2, now)).checked).toBe(0)
+  const insert = db.query("INSERT INTO feeds(url,posts,due) VALUES(?,'[]',?)")
+  for (let i = 0; i < 101; i++) insert.run('https://batch.example/' + i, now - 1)
+  insert.run('https://independent.example/rss', now)
+  const visited: string[] = []
+  const mixed = await poll(db, 2, now, async (url) => {
+    visited.push(url)
+    return { posts: [], validators }
+  })
+  expect(mixed.backlog).toBeTrue()
+  expect(visited).toHaveLength(9)
+  expect(visited).toContain('https://independent.example/rss')
+  expect((await poll(db, 2, now, async () => ({ posts: [], validators }))).checked).toBe(8)
+  db.run(
+    "DELETE FROM feeds WHERE url LIKE 'https://batch.example/%' OR url='https://independent.example/rss'"
+  )
   due()
   const latest = [{ ...items[0], published: new Date(now).toISOString(), title: 'Worker update' }]
   const result = await poll(db, 2, now, async () => ({ posts: latest, validators }))

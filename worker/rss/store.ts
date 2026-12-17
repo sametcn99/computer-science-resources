@@ -346,11 +346,27 @@ export async function poll(
   fetcher = fetchFeed,
   discover = discoverFeed
 ) {
-  const feeds = db
-    .query<Feed, [number]>(
-      'SELECT url,etag,modified,failures,interval FROM feeds WHERE due<=? ORDER BY due LIMIT 100'
-    )
-    .all(now)
+  // A long run of new pins on one platform must not stall other publishers.
+  const feeds: Feed[] = []
+  const perHost = new Map<string, number>()
+  let backlog = false
+  const due = db.query<Feed, [number]>(
+    'SELECT url,etag,modified,failures,interval FROM feeds WHERE due<=? ORDER BY due'
+  )
+  for (const feed of due.iterate(now)) {
+    const host = new URL(feed.url).hostname
+    const count = perHost.get(host) ?? 0
+    if (count >= 8) {
+      backlog = true
+      continue
+    }
+    feeds.push(feed)
+    perHost.set(host, count + 1)
+    if (feeds.length === 100) {
+      backlog = true
+      break
+    }
+  }
   // Distribute each batch across publishers even when hundreds of their URLs are adjacent.
   const limit = Math.min(32, concurrency * 2)
   const sources: Candidate[] = []
@@ -360,7 +376,6 @@ export async function poll(
     FROM sources s LEFT JOIN feeds f ON s.feed=f.url LEFT JOIN rss_discovery d ON d.source=s.url
     WHERE s.discovery<=? AND (s.feed IS NULL OR f.failures>=6)
     ORDER BY s.discovery`)
-  let backlog = feeds.length === 100
   for (const source of pending.iterate(now)) {
     if (sources.length === limit) {
       backlog = true

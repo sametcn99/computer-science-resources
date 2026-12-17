@@ -3615,6 +3615,1644 @@
       "description": "Explore programming languages and libraries through “Overcoming Go's memory constraints with Rust FFI” and related posts.",
       "summary": "In this archive, programmers comparing implementations can explore “Overcoming Go's memory constraints with Rust FFI” alongside “Building minimal docker images using multi-stage builds”. How does the language influence the way a programmer expresses the solution?",
       "price": "free"
+    },
+    {
+      "name": "Eagle Blog",
+      "url": "https://eagleblog.hashnode.dev/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Rust compiler features, native interfaces and runtime debugging.",
+      "summary": "Start with Eagle’s account of a rustls panic to see how dependency features interact. Trace the two providers through a Cargo feature tree and identify which dependency enables each one.",
+      "price": "free"
+    },
+    {
+      "name": "Mostly Python",
+      "url": "https://www.mostlypython.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Python experiments and project walkthroughs by Eric Matthes.",
+      "summary": "Eric Matthes compares membership tests on Python tuples and sets, then revisits his methodology to make the comparison fairer. A separate series walks through building a custom harness and sending messages from it.",
+      "price": "freemium"
+    },
+    {
+      "name": "Anton Martyniuk",
+      "url": "https://dev.to/antonmartyniuk",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Anton Martyniuk.",
+      "summary": "Start with “Getting Started with Microsoft.Extensions.AI: Build an AI-Powered App in .NET” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Claude Skills for .NET: Teach AI to Build Features Your Way”.",
+      "price": "free"
+    },
+    {
+      "name": "Aniket Hingane",
+      "url": "https://dev.to/exploredataaiml",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Aniket Hingane.",
+      "summary": "Start with “One Ontology for a Stadium's Gate HOLD Calls” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Resilient Guest-Policy Retrieval: A Self-Healing Semantic Loop for Hotel Context”.",
+      "price": "free"
+    },
+    {
+      "name": "Firat Celik",
+      "url": "https://dev.to/firfircelik",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and Go through code examples by Firat Celik.",
+      "summary": "Start with “Polars 2.2.0 out-of-core on a Raspberry Pi 5: an explicit memory budget beats auto, and our harness was wrong 19 times first” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Two PySpark contracts Staff DEs learn on a bad Tuesday: foreachBatch restarts and applyInPandas skew”.",
+      "price": "free"
+    },
+    {
+      "name": "Giorgi Kobaidze",
+      "url": "https://dev.to/georgekobaidze",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Giorgi Kobaidze.",
+      "summary": "Start with “C# 15 Unpacked: Popping the Hood on Extension Indexers and Finding a Static Method” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “.NET 11 Unpacked: Why I'm Recommending STS This Time”.",
+      "price": "free"
+    },
+    {
+      "name": "Ismile Hossain",
+      "url": "https://dev.to/iamismile",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Ismile Hossain.",
+      "summary": "Start with “Data Preprocessing for Machine Learning with Python” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Introduction to Pandas”.",
+      "price": "free"
+    },
+    {
+      "name": "Ilia Alshanetsky",
+      "url": "https://dev.to/iliaa",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP through code examples by Ilia Alshanetsky.",
+      "summary": "Start with “What Threads Broke in Ten PHP Extensions” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Lowering the Floor: What Shipped Across Five PHP Extensions”.",
+      "price": "free"
+    },
+    {
+      "name": "Todd Tanner",
+      "url": "https://dev.to/lostbeard",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and .NET through code examples by Todd Tanner.",
+      "summary": "Start with “BlazorJS or SpawnJS? Which to use, and how to move” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “A Neural Network Engine in C# That Runs in Your Browser - No ONNX Runtime, No JavaScript Bridge, No Native Binaries”.",
+      "price": "free"
+    },
+    {
+      "name": "Lou Creemers",
+      "url": "https://dev.to/lovelacecoding",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Lou Creemers.",
+      "summary": "Start with “European Law for .NET Developers: Your Apps with the European Accessibility Act” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Vue Composition API: Computed and Ref Properties Explained”.",
+      "price": "free"
+    },
+    {
+      "name": "Lukas Walter",
+      "url": "https://dev.to/lukaswalter",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Lukas Walter.",
+      "summary": "Start with “Deploy an Azure OpenAI Model in Microsoft Foundry and Call It from .NET” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Chunking for Qdrant in .NET Before It Becomes a Quality Problem”.",
+      "price": "free"
+    },
+    {
+      "name": "Matt Mochalkin",
+      "url": "https://dev.to/mattleads",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP through code examples by Matt Mochalkin.",
+      "summary": "Start with “One Queue Table per Tenant: Symfony 8.2 Messenger Without a Redis Stream on a Database-per-Tenant Deployment” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Passkeys in 17 Files: Hybrid Login, Recovery Codes and Revocation in Symfony 8.1”.",
+      "price": "free"
+    },
+    {
+      "name": "Paul J. Lucas",
+      "url": "https://dev.to/pauljlucas",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C and C++ through code examples by Paul J. Lucas.",
+      "summary": "Start with “Pointers to Member in C” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Clifford’s (aka, Claire’s) Device in C and C++”.",
+      "price": "free"
+    },
+    {
+      "name": "Pavel Kazantsev 💎",
+      "url": "https://dev.to/pavel_kkkkazantsev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and Rust through code examples by Pavel Kazantsev 💎.",
+      "summary": "Start with “I Went Looking for a Crypto Shortcut. I Ended Up Building a 54 Bitcoin Lottery Miner on an M5.” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Let an LLM Agent Search for Trading Strategies. A Simple Heuristic Beat It.”.",
+      "price": "free"
+    },
+    {
+      "name": "Darkø Tasevski",
+      "url": "https://dev.to/puritanic",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Swift and Rust through code examples by Darkø Tasevski.",
+      "summary": "Start with “Making a Core Data check-then-delete safe against another context's save” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Core Data fetch requests include unsaved inserts”.",
+      "price": "free"
+    },
+    {
+      "name": "Razi Syed",
+      "url": "https://dev.to/razisyed",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Razi Syed.",
+      "summary": "Start with “Build vs buy for embedded reporting in a SaaS product: an honest engineering cost model” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Add self-service ad hoc reporting to an ASP.NET Core app (without writing every report yourself)”.",
+      "price": "free"
+    },
+    {
+      "name": "Rodrigo de Oliveira",
+      "url": "https://dev.to/rodri-oliveira-dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET through code examples by Rodrigo de Oliveira.",
+      "summary": "Start with “Domain Events in Practice: Writing Code That Speaks the Language of the Business” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “What Happens After the Commit?”.",
+      "price": "free"
+    },
+    {
+      "name": "Sukhpinder Singh",
+      "url": "https://dev.to/ssukhpinder",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and .NET through code examples by Sukhpinder Singh.",
+      "summary": "Start with “A Trim That Ran Everywhere Except the Constructor” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The Null-Conditional Assignment That Swallowed My Side Effect”.",
+      "price": "free"
+    },
+    {
+      "name": "Hirohisa Tanaka",
+      "url": "https://dev.to/tanahiro2010",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript and Rust through code examples by Hirohisa Tanaka.",
+      "summary": "Start with “My Own CLI Made Me Wait Five Minutes” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Tried Hono v5 RC: What Changed from v4, and What Breaks?”.",
+      "price": "free"
+    },
+    {
+      "name": "Anders Kessler",
+      "url": "https://dev.to/truedraftcad",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript through code examples by Anders Kessler.",
+      "summary": "Start with “Compiling 2D Floor Plans to Watertight Binary STL Scale Models in TypeScript (No CSG, No WASM)” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Parsing AutoCAD ASCII .DXF Floor Plans in Pure TypeScript (Double-Line Walls, AIA Layers & Zero WASM)”.",
+      "price": "free"
+    },
+    {
+      "name": "Umer Farooq",
+      "url": "https://dev.to/umerfarooqofficial",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and .NET through code examples by Umer Farooq.",
+      "summary": "Start with “5 C# Compiler Warnings Worth Treating as Errors” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Took Over a .NET Visitor System with Face Recognition”.",
+      "price": "free"
+    },
+    {
+      "name": "Alkin Veysal",
+      "url": "https://dev.to/alkin",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Python through code examples by Alkin Veysal.",
+      "summary": "Start with “How many times have you built the same Users page in Symfony?” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Catching Risky Doctrine Migrations Before Production”.",
+      "price": "free"
+    },
+    {
+      "name": "Arkadiusz Przychocki",
+      "url": "https://dev.to/arkstack",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Arkadiusz Przychocki.",
+      "summary": "Start with “What I Knew, and What I Built” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Why I Banned ThreadLocal from the Exeris Kernel (And What Replaced It)”.",
+      "price": "free"
+    },
+    {
+      "name": "David Au Yeung",
+      "url": "https://dev.to/auyeungdavid_2847435260",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by David Au Yeung.",
+      "summary": "Start with “I Love .NET Blazor. Now It Can Build Agentic UI, Not Just Chat Boxes” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Forget Your RAG: Build Your Own LLM Wiki in C# with Ollama + Kimi (Step‑by‑Step Guide)”.",
+      "price": "free"
+    },
+    {
+      "name": "Aymen Jamaaoui",
+      "url": "https://dev.to/aymenjamaaoui",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Aymen Jamaaoui.",
+      "summary": "Start with “Hexagonal architecture: ports and adapters, step by step” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Java OutOfMemoryError: every message, reproduced”.",
+      "price": "free"
+    },
+    {
+      "name": "Dheerendra Chaturvedi",
+      "url": "https://dev.to/dhee161286",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Swift through code examples by Dheerendra Chaturvedi.",
+      "summary": "Start with “Inside Swift Concurrency: one async function from source to machine code” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Inside swiftc: How Swift Turns Source into SIL, LLVM IR and Machine Code”.",
+      "price": "free"
+    },
+    {
+      "name": "freerave",
+      "url": "https://dev.to/freerave",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and Rust through code examples by freerave.",
+      "summary": "Start with “DotShare 3.8.3: safe retries, a saved footer, and three fixes that came from your comments” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building DotShredzilla (Part 7): Logging From the Lock Screen, 36 Free Badges, and the Backup That Signed Everyone Out”.",
+      "price": "free"
+    },
+    {
+      "name": "jsakamoto",
+      "url": "https://dev.to/j_sakamoto",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by jsakamoto.",
+      "summary": "Start with “Syntax Highlighting in Blazor with No JavaScript. The Story Behind Prismizor” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Tired of Accidentally Zipping Build Artifacts? Try \"dnx zipsrc\"!”.",
+      "price": "free"
+    },
+    {
+      "name": "Jeremiah Say",
+      "url": "https://dev.to/jeremiah_say",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and PHP through code examples by Jeremiah Say.",
+      "summary": "Start with “EIA says 19.8¢ a kWh, the tariff says 36¢: lessons from building an open dataset of US utility electricity prices” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How much is a pack of cigarettes? A data job that won't publish a false sentence”.",
+      "price": "free"
+    },
+    {
+      "name": "Lluis Estape",
+      "url": "https://dev.to/lluisestape",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C++ and Python through code examples by Lluis Estape.",
+      "summary": "Start with “Your LFO runs at the buffer size: auditing the control rate of my own synth” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How I built AirStems: remixing a song's stems with your bare hands”.",
+      "price": "free"
+    },
+    {
+      "name": "Dusan Malusev",
+      "url": "https://dev.to/malusev998",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Swift through code examples by Dusan Malusev.",
+      "summary": "Start with “Why I Built an SSH Config and Tunnel Manager for macOS” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “laravel-crypto: libsodium, no compromises, and per-user encryption”.",
+      "price": "free"
+    },
+    {
+      "name": "Manohari Jayachandran",
+      "url": "https://dev.to/manoharij",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and .NET through code examples by Manohari Jayachandran.",
+      "summary": "Start with “C# Advanced Day 5 (Part 2): Parallel Processing, Async Streams, Channels and Async Pitfalls, With Four Practice Projects” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Entity Framework Core and DbContext Explained: What It Is, How It Tracks Changes, and the Mistakes That Slow Every App Down”.",
+      "price": "free"
+    },
+    {
+      "name": "Manuel Doncel Martos",
+      "url": "https://dev.to/manuelarte",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Manuel Doncel Martos.",
+      "summary": "Start with “Build a query language in Go: from PEG grammar to SQL” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Elegant Domain-Driven Design objects in Go”.",
+      "price": "free"
+    },
+    {
+      "name": "MICHAEL-MAURICE",
+      "url": "https://dev.to/michael_maurice",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by MICHAEL-MAURICE.",
+      "summary": "Start with “Amr Is Not Amira: 4 Name Traps in a .NET Duplicate-Customer Pipeline” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Your Stop Button Only Stops the Screen: 5 Places a .NET SignalR Chat Drops the CancellationToken”.",
+      "price": "free"
+    },
+    {
+      "name": "mihir mohapatra",
+      "url": "https://dev.to/mihirmohapatra",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go and Rust through code examples by mihir mohapatra.",
+      "summary": "Start with “How an EV Charger Talks to Your Car: Building an EVSE State Machine in Rust” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Error Handling — Learning to Love `if err != nil`”.",
+      "price": "free"
+    },
+    {
+      "name": "Vasyl",
+      "url": "https://dev.to/mrviduus",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Vasyl.",
+      "summary": "Start with “How Does a Background Job Know the Database Is Busy?” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “AI Wrote a Thread-Safe Counter. The CPU Made It 5x Slower.”.",
+      "price": "free"
+    },
+    {
+      "name": "Norbert Sobala",
+      "url": "https://dev.to/norbertso",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Norbert Sobala.",
+      "summary": "Start with “How to scrape Greenhouse, Lever and Ashby job postings with salaries in Python” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How to scrape 1688.com wholesale prices, MOQ and suppliers with Python”.",
+      "price": "free"
+    },
+    {
+      "name": "krishnadaspc",
+      "url": "https://dev.to/pckrishnadas88",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Elixir and Go through code examples by krishnadaspc.",
+      "summary": "Start with “Building MiniTask: From a Basic Task Queue to Safe Database Connection Management” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “1Million DB Updates, 3 Days, 200 Lines of Go: A Legacy Rescue Story”.",
+      "price": "free"
+    },
+    {
+      "name": "Ramanjaneyulu Boya",
+      "url": "https://dev.to/ramthearchitect",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Ramanjaneyulu Boya.",
+      "summary": "Start with “Saga Pattern vs Two-Phase Commit: Managing Distributed Transactions in Microservices” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Java Concurrency: synchronized vs Lock vs Atomic Classes – Choosing the Right Synchronization Mechanism”.",
+      "price": "free"
+    },
+    {
+      "name": "Leonid Svyatov",
+      "url": "https://dev.to/svyatov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Ruby and TypeScript through code examples by Leonid Svyatov.",
+      "summary": "Start with “Five ways to build a save panel, three of them correct” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The four places a hand-rolled Ruby facade gives out”.",
+      "price": "free"
+    },
+    {
+      "name": "Tania Alwan",
+      "url": "https://dev.to/taniaalwan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Tania Alwan.",
+      "summary": "Start with “Vocal Techniques You Can Measure: Scoops, Straight Tone and Vibrato in Python With NumPy” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “AI Song Lyric Generator Under the Hood: Syllables, Rhymes and a Tiny Markov Chain in Python”.",
+      "price": "free"
+    },
+    {
+      "name": "Veaceslav",
+      "url": "https://dev.to/veaceslav",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and TypeScript through code examples by Veaceslav.",
+      "summary": "Start with “Stop trusting verdicts your policy no longer supports” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Stop prompting for valid JSON: an LLM output layer that does not break”.",
+      "price": "free"
+    },
+    {
+      "name": "Vishnu B",
+      "url": "https://dev.to/vishnub33527201",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Vishnu B.",
+      "summary": "Start with “Java Tricky Question: Why Does the Second Request See the First User's Name?” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Java Tricky Question: Why a HashSet Loses Your Object After You Change One Field”.",
+      "price": "free"
+    },
+    {
+      "name": "Your Evenings",
+      "url": "https://dev.to/yourevenings",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Your Evenings.",
+      "summary": "Start with “Federal Register API in Python: final rules taking effect in the next 30 days, by CFR title, in a CSV” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “SEC EDGAR API in Python: a company's 10-K, 10-Q and 8-K filings by ticker into a CSV (no API key)”.",
+      "price": "free"
+    },
+    {
+      "name": "Happy Endpoint",
+      "url": "https://dev.to/happyendpoint",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Happy Endpoint.",
+      "summary": "Start with “PrizePicks API in Python: Only 15% of the Lines on 11 Boards Are Standard Lines” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “99.co API in Python: Singapore Condo Rental Yields by District, From 972 Live Listings”.",
+      "price": "free"
+    },
+    {
+      "name": "Rupam Golui",
+      "url": "https://dev.to/agasta",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Go through code examples by Rupam Golui.",
+      "summary": "Start with “My laptop has 8 GB of RAM, so I made it borrow my VPS's” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I needed cross-platform screen capture in Rust, so I built pinray”.",
+      "price": "free"
+    },
+    {
+      "name": "ahmet gedik",
+      "url": "https://dev.to/ahmet_gedik778845",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Go through code examples by ahmet gedik.",
+      "summary": "Start with “Using a Bloom Filter to Skip 92 Percent of Duplicate Video Lookups” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Using etcd for Distributed Configuration of Video Region Routers”.",
+      "price": "free"
+    },
+    {
+      "name": "Alexey Spinov",
+      "url": "https://dev.to/alex_spinov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Alexey Spinov.",
+      "summary": "Start with “Amazon S3 Vectors Query Cost: $25 Budget Check in Python” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “OpenAI Batch API: Retry Expired Requests | 58 Synthetic Tests”.",
+      "price": "free"
+    },
+    {
+      "name": "Aman Sachan",
+      "url": "https://dev.to/aman_sachan_126d19c4a2773",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Aman Sachan.",
+      "summary": "Start with “loramesh” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How I Pack Eleven Tool Domains into One PySide6 Window Without Spaghetti Wiring”.",
+      "price": "free"
+    },
+    {
+      "name": "Christian Vasquez",
+      "url": "https://dev.to/chrisvasqm",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript through code examples by Christian Vasquez.",
+      "summary": "Start with “How I finally understood the Dependency Inversion Principle” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How I finally undestood what loosely coupled modules are”.",
+      "price": "free"
+    },
+    {
+      "name": "Developer Service",
+      "url": "https://dev.to/devasservice",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Developer Service.",
+      "summary": "Start with “I Installed Free-Threaded Python - The GIL Came Back Anyway” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Why Architecture Reviews Need Contracts, Not Chat”.",
+      "price": "free"
+    },
+    {
+      "name": "Gamya",
+      "url": "https://dev.to/gamya_m",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Swift through code examples by Gamya.",
+      "summary": "Start with “Swift Protocols — Opaque Return Types and the Mystery of `some` 🔮” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Swift Classes — Inheritance, Override, and the final Keyword 🧬”.",
+      "price": "free"
+    },
+    {
+      "name": "Marcin Firmuga",
+      "url": "https://dev.to/huckler",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Marcin Firmuga.",
+      "summary": "Start with “Why Unit Tests Give You False Security About Integration” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Built an AI-Powered PC Monitor in Python. 28 Strangers Shaped Its Brain. PC Workman 1.7.6”.",
+      "price": "free"
+    },
+    {
+      "name": "Jérôme LELEU",
+      "url": "https://dev.to/jleleu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Jérôme LELEU.",
+      "summary": "Start with “OpenID Federation with pac4j and CAS” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How to secure a Spring WebFlux client application with OIDC (using pac4j)”.",
+      "price": "free"
+    },
+    {
+      "name": "Masahiro Morino",
+      "url": "https://dev.to/masamori",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust through code examples by Masahiro Morino.",
+      "summary": "Start with “Trying My Hand at Writing WGSL Shaders” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Reading Rust's MIR: Following Control Flow and Values”.",
+      "price": "free"
+    },
+    {
+      "name": "Matías Denda",
+      "url": "https://dev.to/mdenda",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Go through code examples by Matías Denda.",
+      "summary": "Start with “When to Break and When to Bend: Post-Quantum Migration Tradeoffs in Rust” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Plausible Deniability in Cryptography: Building a Duress Password in Rust”.",
+      "price": "free"
+    },
+    {
+      "name": "Eric Mollenthiel",
+      "url": "https://dev.to/mollenthiel",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Java through code examples by Eric Mollenthiel.",
+      "summary": "Start with “Postgres RLS in Symfony: the login role owned no table, read both tenants' invoices, and my setup check said nothing” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “A week is seven nights, not 168 hours: dates in a shared-custody calendar”.",
+      "price": "free"
+    },
+    {
+      "name": "Akeem O. Salau",
+      "url": "https://dev.to/obrainwave",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Akeem O. Salau.",
+      "summary": "Start with “SwiftPY 0.4.7 and 0.4.8: Calling APIs and Handling Images Without the Usual Foot Guns” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Why I'm Building SwiftPY: A Decade of Laravel Meets Async Python”.",
+      "price": "free"
+    },
+    {
+      "name": "Patience Mpofu",
+      "url": "https://dev.to/pgmpofu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and Java through code examples by Patience Mpofu.",
+      "summary": "Start with “Securing a RAG Pipeline — The Threats I Designed Against and the Ones I Didn't” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Ran My ML Secrets Detector Against My Own Repositories — Here's What It Found”.",
+      "price": "free"
+    },
+    {
+      "name": "Simone Ellery",
+      "url": "https://dev.to/plumbdraft",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript through code examples by Simone Ellery.",
+      "summary": "Start with “Exact Feet-and-Inches Arithmetic in TypeScript: Avoiding Floating-Point Drift in Browser CAD” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Zero-Dependency Vector 1/4\"=1'-0\" Architectural PDF Generation in Pure TypeScript (Byte-Exact xref Tables on Cloudflare Workers)”.",
+      "price": "free"
+    },
+    {
+      "name": "Dmitry Protsenko",
+      "url": "https://dev.to/protsenko",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java and Kotlin through code examples by Dmitry Protsenko.",
+      "summary": "Start with “IntelliJ IDEA Plugin Development: What Have I Learned” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Spring Boot Best Practices That Should Fail Your Build”.",
+      "price": "free"
+    },
+    {
+      "name": "Roberto B.",
+      "url": "https://dev.to/robertobutti",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Rust through code examples by Roberto B..",
+      "summary": "Start with “When Is Enough Data Actually Enough?” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Exploring Olympic Downhill Results with PHP Statistics”.",
+      "price": "free"
+    },
+    {
+      "name": "Rosen Hristov",
+      "url": "https://dev.to/rosen_hristov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Python through code examples by Rosen Hristov.",
+      "summary": "Start with “Building a Chat Plugin for Shopware 6: Message Queues, Sales Channels, and Service Decoration” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Built Vector-Only Search First. Here's Why I Had to Rewrite It.”.",
+      "price": "free"
+    },
+    {
+      "name": "Thiago Carvalho",
+      "url": "https://dev.to/thiagooak",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Clojure through code examples by Thiago Carvalho.",
+      "summary": "Start with “Build a blog in Clojure” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Learn Clojure from zero: build a tiny website in 15 minutes”.",
+      "price": "free"
+    },
+    {
+      "name": "Antonio Tripodi",
+      "url": "https://dev.to/tony133",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript through code examples by Antonio Tripodi.",
+      "summary": "Start with “Fastify plugins and encapsulation, explained from scratch” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Plugins and encapsulation — Fastify with TypeScript (part 8/18)”.",
+      "price": "free"
+    },
+    {
+      "name": "Tawanda Nyahuye",
+      "url": "https://dev.to/towernter",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and Java through code examples by Tawanda Nyahuye.",
+      "summary": "Start with “Building APIs: Backend API Concepts And When To Use Them” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Automate Spotify and YouTube Playlists - Chapter 3: Setting Up YouTube”.",
+      "price": "free"
+    },
+    {
+      "name": "Palash Kanti Kundu",
+      "url": "https://dev.to/palash90",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Python through code examples by Palash Kanti Kundu.",
+      "summary": "Start with “Private AI on a Budget: Multi-Functional LLM on a 4GB RTX 3050” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Writing a very Simple Terminal Plotter in Rust”.",
+      "price": "free"
+    },
+    {
+      "name": "Adrián Bailador",
+      "url": "https://dev.to/adrianbailador",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Adrián Bailador.",
+      "summary": "Start with “Software Architecture Fundamentals — Lesson 3: Domain-Centric (Onion) Architecture” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “CQRS with MediatR, Revisited for .NET 10”.",
+      "price": "free"
+    },
+    {
+      "name": "Susumu Takahashi",
+      "url": "https://dev.to/susumun",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Python through code examples by Susumu Takahashi.",
+      "summary": "Start with “Cross-machine credential backup: a security-vs-portability trade-off we navigated” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Hash Functions and Checksums: How Do We Detect a Corrupted or Altered File?”.",
+      "price": "free"
+    },
+    {
+      "name": "Taqin",
+      "url": "https://dev.to/abdulm",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and PHP through code examples by Taqin.",
+      "summary": "Start with “Waxum: The Fastest WhatsApp REST API Gateway — 500 Sessions in 20MB RAM, Written in Rust” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Built a WhatsApp Gateway in Rust Because Node.js Wasn't Cutting It”.",
+      "price": "free"
+    },
+    {
+      "name": "amir",
+      "url": "https://dev.to/amirsefati",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go and Rust through code examples by amir.",
+      "summary": "Start with “The Rust Performance Trap I Hit While Sorting Small Network Datasets” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The Silent Killers of Go Concurrency: Mutexes, Semaphores, and Goroutine Leaks”.",
+      "price": "free"
+    },
+    {
+      "name": "Douxx",
+      "url": "https://dev.to/douxxtech",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C and Python through code examples by Douxx.",
+      "summary": "Start with “My Nintendo DS Broadcasts Radio (kinda)” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How I Built a Random Number Generator (Sort Of)”.",
+      "price": "free"
+    },
+    {
+      "name": "Iseoluwa Olowogoke",
+      "url": "https://dev.to/g00ds0ul",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and .NET through code examples by Iseoluwa Olowogoke.",
+      "summary": "Start with “From a Terminal Disk Script to a 20-Module Windows Desktop Utility (ASP.NET Core + Flutter)” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Was Overwhelmed, So I Turned My GitHub Profile Into a Roguelike Dungeon”.",
+      "price": "free"
+    },
+    {
+      "name": "Gabriele Mastrapasqua",
+      "url": "https://dev.to/gabrielemastrapasqua",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C through code examples by Gabriele Mastrapasqua.",
+      "summary": "Start with “Emotions on a cloned voice: a 25 MB graft, a steering vector, and a lot of dead ends” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building a Text-to-Speech Engine in Pure C”.",
+      "price": "free"
+    },
+    {
+      "name": "Haji Rufai",
+      "url": "https://dev.to/hajirufai",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Haji Rufai.",
+      "summary": "Start with “I Built a Mini Message Broker in Pure Python and Finally Understood How Kafka Moves Millions of Events” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I built a data-contract validator in pure Python (no pandas, no PyYAML) and it caught a 30% revenue ghost”.",
+      "price": "free"
+    },
+    {
+      "name": "Hamed Yousefi",
+      "url": "https://dev.to/hamed_yousefi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go and Elixir through code examples by Hamed Yousefi.",
+      "summary": "Start with “Actors in Go: How lockstep Runs One Actor in Your Program and in Tests” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Why your topological sort gives a different answer on every run”.",
+      "price": "free"
+    },
+    {
+      "name": "Odumosu Matthew",
+      "url": "https://dev.to/iamcymentho",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and .NET through code examples by Odumosu Matthew.",
+      "summary": "Start with “Message queues and asynchronous processing, explained through a trip to the dry cleaner” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Mastering the Senior Java/Spring Boot Engineer Interview”.",
+      "price": "free"
+    },
+    {
+      "name": "Jones Charles",
+      "url": "https://dev.to/jones_charles_ad50858dbc0",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Jones Charles.",
+      "summary": "Start with “SQLx: Your Go-To Database Toolkit for Go Developers” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Mastering Network Timeouts and Retries in Go: A Practical Guide for Dev.to”.",
+      "price": "free"
+    },
+    {
+      "name": "kent-tokyo",
+      "url": "https://dev.to/kent-tokyo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Python through code examples by kent-tokyo.",
+      "summary": "Start with “Why I Started Building elixcee for Excel Workbooks and VBA” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building chematic: A Pure-Rust Cheminformatics Library for WebAssembly”.",
+      "price": "free"
+    },
+    {
+      "name": "Ken W Alger",
+      "url": "https://dev.to/kenwalger",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Ken W Alger.",
+      "summary": "Start with “Revisiting MicroPython: Remembering What It Read” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Non Liquet: Building an Auditor That Admits What It Can't See”.",
+      "price": "free"
+    },
+    {
+      "name": "P.R.Decker",
+      "url": "https://dev.to/kg7hf",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C++ through code examples by P.R.Decker.",
+      "summary": "Start with “The equalizer” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The rules I build by”.",
+      "price": "free"
+    },
+    {
+      "name": "Wang - C++ Developer",
+      "url": "https://dev.to/legacycpp",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C++ through code examples by Wang - C++ Developer.",
+      "summary": "Start with “C++ Crash Pattern S5 — Race‑Condition Crashes: How to Diagnose and Fix Them” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Beyond new and delete: A Practical Guide to Refactoring Raw Pointers to Smart Pointers”.",
+      "price": "free"
+    },
+    {
+      "name": "ZhengZhiCong",
+      "url": "https://dev.to/mickey_zzc",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go and Rust through code examples by ZhengZhiCong.",
+      "summary": "Start with “How My NVR Cuts Recording Storage by 75% — Without AI, and Without Dropped Frames” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “MiBee Eye Notebook: turn a spare laptop into a network camera, microphone included”.",
+      "price": "free"
+    },
+    {
+      "name": "Nicolas DUMINIL",
+      "url": "https://dev.to/nicolasduminil",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Nicolas DUMINIL.",
+      "summary": "Start with “Putting HTTP/3 in Quarkus 4 to the Test” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Distributed Transactions in Enterprise Applications: From X/Open to MicroProfile LRA”.",
+      "price": "free"
+    },
+    {
+      "name": "Sanjeet Singh Jagdev",
+      "url": "https://dev.to/ssj256x",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java and Python through code examples by Sanjeet Singh Jagdev.",
+      "summary": "Start with “Understanding Parsers by Building One” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Re-implemented Java Streams to Understand Lazy Evaluation”.",
+      "price": "free"
+    },
+    {
+      "name": "Teruo Kunihiro",
+      "url": "https://dev.to/trknhr",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and TypeScript through code examples by Teruo Kunihiro.",
+      "summary": "Start with “What It Means to Use a Fly’s Neural Wiring” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Built EnvVault to Keep API Keys Out of .env Files”.",
+      "price": "free"
+    },
+    {
+      "name": "Tyler Tan",
+      "url": "https://dev.to/tyler_tan_13b1f742020d35a",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C++ through code examples by Tyler Tan.",
+      "summary": "Start with “From 178ms to 1ms: When Store-to-Load Forwarding Stalls Your For Loop” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building BitTorrent from Scratch: What 2500 Lines of Modern C++ Can Do”.",
+      "price": "free"
+    },
+    {
+      "name": "Wilhelm Murdoch",
+      "url": "https://dev.to/wilhelm-codes",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Wilhelm Murdoch.",
+      "summary": "Start with “Glazier Release: v0.2.4” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Why I Built Glazier”.",
+      "price": "free"
+    },
+    {
+      "name": "Zernonia",
+      "url": "https://dev.to/zernonia",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Swift through code examples by Zernonia.",
+      "summary": "Start with “Which app made that beep? Tracing system sounds on macOS” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Reading Apple Silicon temperatures, watts and clocks without sudo”.",
+      "price": "free"
+    },
+    {
+      "name": "James M. Vu",
+      "url": "https://dev.to/jamesmvu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Swift and PHP through code examples by James M. Vu.",
+      "summary": "Start with “PHP2Shell (CVE-2026-109618/109619): check your version, patch, mitigate” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Endpoint Security on macOS without the entitlement: eslogger and Swift”.",
+      "price": "free"
+    },
+    {
+      "name": "pm25coder",
+      "url": "https://dev.to/pm25coder",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by pm25coder.",
+      "summary": "Start with “Both URLs followed main, so my residual could mix two dates” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The MCP header check is silently off for a tool your caller can't see”.",
+      "price": "free"
+    },
+    {
+      "name": "Rahad Bhuiya",
+      "url": "https://dev.to/rahadbhuiya",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and C through code examples by Rahad Bhuiya.",
+      "summary": "Start with “Why I Built a Sub-Millisecond Settlement Engine in Rust From Scratch” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Why Fail2ban Isn't Enough: Building CNSL, a Self-Hosted SIEM for Linux & Kubernetes”.",
+      "price": "free"
+    },
+    {
+      "name": "Bob Oner",
+      "url": "https://dev.to/bob_oner",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Bob Oner.",
+      "summary": "Start with “From Text-Based PDFs to Clean Data: A Practical Workflow Case Study” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Build a CSV Data Quality API with FastAPI, Pandas, Pytest, and Docker”.",
+      "price": "free"
+    },
+    {
+      "name": "SHIBATA Hiroshi",
+      "url": "https://dev.to/hsbt",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Ruby through code examples by SHIBATA Hiroshi.",
+      "summary": "Start with “What's New in RubyGems/Bundler 4.1, Part 3: Unifying RubyGems and Bundler, and What gem install No Longer Does” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Should RubyGems/Bundler Have a Cooldown Feature?”.",
+      "price": "free"
+    },
+    {
+      "name": "Jeff Tsai",
+      "url": "https://dev.to/jeff377",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and Swift through code examples by Jeff Tsai.",
+      "summary": "Start with “List Query Conditions: Does Every Table Really Need Its Own Query DTO?” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Polhem.Markdown: A Markdown Viewer and Editor for Avalonia and Blazor”.",
+      "price": "free"
+    },
+    {
+      "name": "Jean-Luc Martel",
+      "url": "https://dev.to/jlmartel",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java and C# through code examples by Jean-Luc Martel.",
+      "summary": "Start with “Java: When Life Gives You Problems, Build a ProblemFactory” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Python: while...else and Other Crimes Against Intuition”.",
+      "price": "free"
+    },
+    {
+      "name": "Mashrul Haque",
+      "url": "https://dev.to/mashrulhaque",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Mashrul Haque.",
+      "summary": "Start with “SQL Server Indexes Explained: Column Order, INCLUDE, and the Mistakes That Taught Me” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Stop Paying OpenAI: Free Local AI in .NET with Ollama”.",
+      "price": "free"
+    },
+    {
+      "name": "Yoshihiro Hasegawa",
+      "url": "https://dev.to/p_pumulo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Scala through code examples by Yoshihiro Hasegawa.",
+      "summary": "Start with “One Name, Two Languages: Giving Siunertaq a Canonical Namespace.” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Dhall-to-Effect: Provably Safe Task Orchestration via Total Functional Configuration and Purely Functional Runtimes”.",
+      "price": "free"
+    },
+    {
+      "name": "Rajat Parihar",
+      "url": "https://dev.to/rajat128",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript and Java through code examples by Rajat Parihar.",
+      "summary": "Start with “I'm a 3rd Year Student Who Just Learned CI/CD - Here's My Complete Journey 🚀” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “From Beginner to Pro: Setting Up a TypeScript NestJS Backend with Prisma”.",
+      "price": "free"
+    },
+    {
+      "name": "Robert N. Gutierrez",
+      "url": "https://dev.to/withatte",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Robert N. Gutierrez.",
+      "summary": "Start with “Building a Crate & Barrel Price Monitor Dashboard with Python & Playwright” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building a Costco Price Tracker with Python, Playwright, and Streamlit”.",
+      "price": "free"
+    },
+    {
+      "name": "Felipe Maschio",
+      "url": "https://dev.to/maschiojv",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Felipe Maschio.",
+      "summary": "Start with “Spring Boot slow but not down: reading HikariCP in a thread dump” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Your Loom App Quietly Became a Thread Pool Again: A Field Guide to Virtual Thread Pinning”.",
+      "price": "free"
+    },
+    {
+      "name": "mote",
+      "url": "https://dev.to/motedb",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Python through code examples by mote.",
+      "summary": "Start with “One SQL predicate, eleven implementations: unifying them and what our differential harness caught” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building a Multimodal Memory Store in Rust: What We Actually Learned”.",
+      "price": "free"
+    },
+    {
+      "name": "Oscar Rieken",
+      "url": "https://dev.to/orieken",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Oscar Rieken.",
+      "summary": "Start with “60 hand-crafted math problems: what I learned writing seed data for an adaptive tutor” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Bayesian Knowledge Tracing in 37 lines of Python — how NumPath models what a student knows”.",
+      "price": "free"
+    },
+    {
+      "name": "Akhouri Anmol Kumar",
+      "url": "https://dev.to/akhourianmolkumar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and C++ through code examples by Akhouri Anmol Kumar.",
+      "summary": "Start with “9 Small Desktop Tools to Build That Will Teach You Real Programming 🛠️” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “APIC v2: A Free Offline Photoshop & Lightroom Alternative with 16-bit ICC Color, RAW, GPU Acceleration and a Privacy Inspector”.",
+      "price": "free"
+    },
+    {
+      "name": "Dwayne Crooks",
+      "url": "https://dev.to/dwayne",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Haskell through code examples by Dwayne Crooks.",
+      "summary": "Start with “Decode and encode JSON in Haskell like an Elm developer” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Announcing dwayne/elm2nix”.",
+      "price": "free"
+    },
+    {
+      "name": "Aroso Emmanuel",
+      "url": "https://dev.to/emarc99",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript and Python through code examples by Aroso Emmanuel.",
+      "summary": "Start with “No Receipt, No Haunting: Testing 1990s USSD Banking with Kiro Property Tests and AI Callers” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Owe: Gemma 4 drafts the reply I kept avoiding, then a local check decides if I can send it”.",
+      "price": "free"
+    },
+    {
+      "name": "Francis Awuor",
+      "url": "https://dev.to/francis_cidney_awuor",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Francis Awuor.",
+      "summary": "Start with “Go Idioms I Wish I Knew Earlier” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “A Beginner’s Guide to Testing in Go”.",
+      "price": "free"
+    },
+    {
+      "name": "Enrico Testori",
+      "url": "https://dev.to/hypertesto",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java and Kotlin through code examples by Enrico Testori.",
+      "summary": "Start with “From 30GB of garbage to 3GB: JVM optimization with an AI assistant on a leash” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Balancing flexibility and strictness with lenient Duration deserialization in Kotlin”.",
+      "price": "free"
+    },
+    {
+      "name": "Nacho Colomina Torregrosa",
+      "url": "https://dev.to/icolomina",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Rust through code examples by Nacho Colomina Torregrosa.",
+      "summary": "Start with “Tokenizing Investments with NFTs on Equillar” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How Equillar Implements AEAD Encryption”.",
+      "price": "free"
+    },
+    {
+      "name": "JackChen",
+      "url": "https://dev.to/jackchenme",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript through code examples by JackChen.",
+      "summary": "Start with “A 100% Local Multi-Agent Team in TypeScript (Ollama + Gemma)” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Adding Multi-Agent Orchestration to a Vercel AI SDK App”.",
+      "price": "free"
+    },
+    {
+      "name": "Krishan",
+      "url": "https://dev.to/krishankumar01",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Krishan.",
+      "summary": "Start with “Goravel deploy: Docker, Caddy and GitHub Actions” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Goravel validation and form requests”.",
+      "price": "free"
+    },
+    {
+      "name": "Ólafur Aron Jóhannsson",
+      "url": "https://dev.to/olafur_aron",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and .NET through code examples by Ólafur Aron Jóhannsson.",
+      "summary": "Start with “Image Search in C#: Find Photos by Description with CLIP, Offline” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Sentiment Analysis in C# - Without Python or External APIs”.",
+      "price": "free"
+    },
+    {
+      "name": "Prachi Jha",
+      "url": "https://dev.to/prachi_awesome_jha",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C++ and Go through code examples by Prachi Jha.",
+      "summary": "Start with “Why Copy Something That's About to Die?” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “My Logs Lied: How I Used eBPF to Find the Truth”.",
+      "price": "free"
+    },
+    {
+      "name": "Unicorn Developer",
+      "url": "https://dev.to/pvsdev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C++ and Java through code examples by Unicorn Developer.",
+      "summary": "Start with “Terrible tips for a C++ developer: 2026 edition, Part 2” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Terrible tips for a C++ developer: 2026 edition, Part 1”.",
+      "price": "free"
+    },
+    {
+      "name": "Paula Gearon",
+      "url": "https://dev.to/quoll",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Clojure through code examples by Paula Gearon.",
+      "summary": "Start with “Macro Macros” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Clojure Inheritance… Sort Of”.",
+      "price": "free"
+    },
+    {
+      "name": "Rajat Arora",
+      "url": "https://dev.to/rajatarora",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Rajat Arora.",
+      "summary": "Start with “Breaking the interface barrier: CGLIB and ByteBuddy” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The Dependency Injection Dilemma: Why I’m Finally Ghosting @Autowired on Fields”.",
+      "price": "free"
+    },
+    {
+      "name": "Amandeep Singh",
+      "url": "https://dev.to/singhamandeep007",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript and Go through code examples by Amandeep Singh.",
+      "summary": "Start with “I Built a Jury for Pull Requests: What Fly.io Sprites Taught Me About \"Tests Pass\"” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Rewrote a OneNote MCP Server in TypeScript - Here's What I Learned About Microsoft Graph Auth”.",
+      "price": "free"
+    },
+    {
+      "name": "Solon Framework",
+      "url": "https://dev.to/solonjava",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Solon Framework.",
+      "summary": "Start with “One Interface, Seven Formats: How Solon AI Turns Files, Web Pages, and Even Database Schemas into RAG Documents” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “One Expression, Many Databases: A Tour of Solon's SnEL Engine (Java)”.",
+      "price": "free"
+    },
+    {
+      "name": "ThinkerQAQ",
+      "url": "https://dev.to/thinkerqaq",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java and Go through code examples by ThinkerQAQ.",
+      "summary": "Start with “Concurrency Programming (11): Shared Memory and Message Passing — How They Work Together” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Concurrency Programming (2): Language Memory Models — Rules Programmers Can Rely On”.",
+      "price": "free"
+    },
+    {
+      "name": "Zelenya",
+      "url": "https://dev.to/zelenya",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Haskell and Rust through code examples by Zelenya.",
+      "summary": "Start with “What makes functional programming functional programming” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Functional takes on GoF design patterns”.",
+      "price": "free"
+    },
+    {
+      "name": "Douglas Carmo",
+      "url": "https://dev.to/douglas_carmo_cd84c5548f2",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Douglas Carmo.",
+      "summary": "Start with “Two-Layer Idempotency: Why Not Every Settlement System Needs an Outbox” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “When NASDAQ Freezes: Chaos Engineering a Stock Quotes API with Java and ToxiProxy”.",
+      "price": "free"
+    },
+    {
+      "name": "Denis",
+      "url": "https://dev.to/nuculabs_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Ruby and Python through code examples by Denis.",
+      "summary": "Start with “Introduction to Huffman Trees” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “An introduction to static type annotations in Ruby”.",
+      "price": "free"
+    },
+    {
+      "name": "Daniel Romitelli",
+      "url": "https://dev.to/romiteld",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Daniel Romitelli.",
+      "summary": "Start with “The Approval Machine That Refuses Before It Drafts” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Confidence Procedures Are Production Code”.",
+      "price": "free"
+    },
+    {
+      "name": "Aman Prasad",
+      "url": "https://dev.to/amanprasad",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C through code examples by Aman Prasad.",
+      "summary": "Start with “The Inline Myth: Why the inline Keyword is Just a Suggestion” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Why Arrays Start at Index 0: A Memory-Level Explanation”.",
+      "price": "free"
+    },
+    {
+      "name": "Chethan Ramaswamy",
+      "url": "https://dev.to/chethanramaswamy",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Chethan Ramaswamy.",
+      "summary": "Start with “ASP.NET Core Authentication & Authorization Explained: What to Use, When, and How to Ship It Safely” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Designing a Scalable Notification System using .NET, Azure Service Bus, MediatR, and SignalR”.",
+      "price": "free"
+    },
+    {
+      "name": "Emmimal P Alexander",
+      "url": "https://dev.to/emmimal_alexander_3be8cc7",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Emmimal P Alexander.",
+      "summary": "Start with “Master Monotonic Sequences in Python: 7 Methods, Edge Cases & Interview Tips” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Python Tuples: Not Just Immutable Lists – They're Design Contracts”.",
+      "price": "free"
+    },
+    {
+      "name": "Filip Egeric",
+      "url": "https://dev.to/filipegeric",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Kotlin and Java through code examples by Filip Egeric.",
+      "summary": "Start with “Structured Concurrency in Practice: CoroutineScope vs StructuredTaskScope [Part 4]” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Structured Concurrency in Practice: CoroutineScope vs StructuredTaskScope [Part 1]”.",
+      "price": "free"
+    },
+    {
+      "name": "Orinda Felix Ochieng",
+      "url": "https://dev.to/forinda",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript through code examples by Orinda Felix Ochieng.",
+      "summary": "Start with “Faster, quieter API tests with KickJS 9 and kickjs-testing 8.1” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Dependency Injection in KickJS — Tokens, Scopes, and the Per-Request Factory”.",
+      "price": "free"
+    },
+    {
+      "name": "Yongho Hwang",
+      "url": "https://dev.to/jogakdal",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java and Kotlin through code examples by Yongho Hwang.",
+      "summary": "Start with “Java Virtual Threads vs Kotlin Coroutines: Suspension Models and the Shifting Bottleneck” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Stop writing Excel reports cell by cell - bind data to templates instead (Kotlin/Java)”.",
+      "price": "free"
+    },
+    {
+      "name": "Andrey Kolkov",
+      "url": "https://dev.to/kolkov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Andrey Kolkov.",
+      "summary": "Start with “Go regexp too slow? I built coregex, a drop-in replacement. An audit found 16 bugs — here's what broke” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Google Says Go Is Ideal for AI-Assisted Engineering. We've Been Proving It for a Year.”.",
+      "price": "free"
+    },
+    {
+      "name": "Chirag Aggarwal",
+      "url": "https://dev.to/chiragagg5k",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP and Python through code examples by Chirag Aggarwal.",
+      "summary": "Start with “MCP 2.0: the release that deleted the handshake” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How we solved logging at Appwrite”.",
+      "price": "free"
+    },
+    {
+      "name": "Don Johnson",
+      "url": "https://dev.to/copyleftdev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust through code examples by Don Johnson.",
+      "summary": "Start with “Your browser agent needs the password. Your LLM doesn’t.” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Before You Trust the Canary, Plant a Bug”.",
+      "price": "free"
+    },
+    {
+      "name": "Grant Totinov, M. Eng.",
+      "url": "https://dev.to/granttotinov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Grant Totinov, M. Eng..",
+      "summary": "Start with “JPEG header, PHP payload: why I built UploadGuard for ASP.NET Core uploads” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Measure twice, render once: why Align.Width didn't shrink a Spectre.Console panel”.",
+      "price": "free"
+    },
+    {
+      "name": "Asaduzzaman Pavel",
+      "url": "https://dev.to/iampavel",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go and PHP through code examples by Asaduzzaman Pavel.",
+      "summary": "Start with “Twenty Years Since My First PHP Script” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Notes on Testing: Why I Prefer Testcontainers Over Mocks”.",
+      "price": "free"
+    },
+    {
+      "name": "frank chu",
+      "url": "https://dev.to/frankchu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and Go through code examples by frank chu.",
+      "summary": "Start with “19.9x faster at 4,096 bits: Newton inverse, measured” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “61.8MB vs 4.6MB: Go LLM SDKs, measured”.",
+      "price": "free"
+    },
+    {
+      "name": "Said Olano",
+      "url": "https://dev.to/said_olano",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Said Olano.",
+      "summary": "Start with “Running the RFP Process for Your Customer Accounts: An Engineering Approach” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “📊 Data Analytics with Power BI: From Raw Data to Decisions for Java Teams”.",
+      "price": "free"
+    },
+    {
+      "name": "Kristijan Pajtasev",
+      "url": "https://dev.to/hi_iam_chris",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go and TypeScript through code examples by Kristijan Pajtasev.",
+      "summary": "Start with “Building a Pantry Tracker, Part 4: From Empty Folder to a Running Go Server” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building a Pantry Tracker, Part 3: Planning the Go Backend”.",
+      "price": "free"
+    },
+    {
+      "name": "Adilet Akmatov",
+      "url": "https://dev.to/adiletakmatov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Adilet Akmatov.",
+      "summary": "Start with “Building an AI for hard conversations: five agents, one safety regex, and a supervisor who graded us blind” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Python Internals I Wish I Knew”.",
+      "price": "free"
+    },
+    {
+      "name": "Benoit Travers",
+      "url": "https://dev.to/btravers",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript through code examples by Benoit Travers.",
+      "summary": "Start with “The Result pattern has a hole, and it's where your bugs hide” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Introducing amqp-contract - Type-Safe RabbitMQ/AMQP Messaging for TypeScript”.",
+      "price": "free"
+    },
+    {
+      "name": "Fortune Ndlovu",
+      "url": "https://dev.to/fortune-ndlovu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and Rust through code examples by Fortune Ndlovu.",
+      "summary": "Start with “Build Your Own MCP Server: A Repo-Agnostic File Search Tool for AI Assistants” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Build an AI Chatbot Backend in Rust: Step-by-Step Tutorial”.",
+      "price": "free"
+    },
+    {
+      "name": "ivan.gavlik",
+      "url": "https://dev.to/ivangavlik",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Clojure through code examples by ivan.gavlik.",
+      "summary": "Start with “Clojure vars - notes” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Clojure core.async: A Question & Answer Journey on Channels”.",
+      "price": "free"
+    },
+    {
+      "name": "Kevin De Notariis",
+      "url": "https://dev.to/kevin_denotariis",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust through code examples by Kevin De Notariis.",
+      "summary": "Start with “Swap your datastore behind one interface: a Rust store trait, a copier, and filtered pages that are never short” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I built code search from scratch in Rust: half Zoekt’s index, 60x faster at p95”.",
+      "price": "free"
+    },
+    {
+      "name": "Mayuresh Smita Suresh",
+      "url": "https://dev.to/mayu2008",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust through code examples by Mayuresh Smita Suresh.",
+      "summary": "Start with “Mastering True Parallelism in Rust” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “MILP From Scratch in Pure Rust — No Dependencies, Full Branch and Bound”.",
+      "price": "free"
+    },
+    {
+      "name": "Pierre Bouillon",
+      "url": "https://dev.to/pbouillon",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Pierre Bouillon.",
+      "summary": "Start with “White Labeling in Angular: One Codebase, Multiple Clients” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Deserializing Polymorphic JSON in .NET Without Losing Type Safety”.",
+      "price": "free"
+    },
+    {
+      "name": "Pradeep Kumar",
+      "url": "https://dev.to/pradeep_kumar_bc4e7e9f7ec",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python and C through code examples by Pradeep Kumar.",
+      "summary": "Start with “Python's str.lower() got a CVE: how to compare strings safely” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Intro to C++ and Rust: Just Enough to Read the Fast Code Under AI”.",
+      "price": "free"
+    },
+    {
+      "name": "Pranav Jain",
+      "url": "https://dev.to/pranavhj1998",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C through code examples by Pranav Jain.",
+      "summary": "Start with “I Reviewed 5 Open-Source HALs — What They Got Right and Wrong” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Designing a HAL That Doesn't Lock You In”.",
+      "price": "free"
+    },
+    {
+      "name": "Javier Eguiluz",
+      "url": "https://dev.to/javiereguiluz",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP through code examples by Javier Eguiluz.",
+      "summary": "Start with “EasyAdmin Is Getting a Brand New Design” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Introducing EasyAdmin Pro”.",
+      "price": "free"
+    },
+    {
+      "name": "Mario Mastrodicasa",
+      "url": "https://dev.to/mario_mastrodicasa",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Mario Mastrodicasa.",
+      "summary": "Start with “Entity Framework Core provider for Apache Kafka - Performance” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Java and .NET In-Process Bridges in 2026: Architectural Approaches Compared”.",
+      "price": "free"
+    },
+    {
+      "name": "Sergiy Lutsak",
+      "url": "https://dev.to/sergiy_lutsak_hft",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and .NET through code examples by Sergiy Lutsak.",
+      "summary": "Start with “Inside a Trade Copier: From a MetaTrader Fill to a FIX Order in C#” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “FIX 4.4 in C# From Scratch: Build, Checksum and Parse Orders Without a Library”.",
+      "price": "free"
+    },
+    {
+      "name": "Valentyn Kit",
+      "url": "https://dev.to/valentynkit",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and C through code examples by Valentyn Kit.",
+      "summary": "Start with “io_uring is two queues you share with the kernel” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “From one blocking accept() to epoll: a C TCP server up the I/O ladder, measured”.",
+      "price": "free"
+    },
+    {
+      "name": "Dev TNG",
+      "url": "https://dev.to/dev-tngsh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Ruby through code examples by Dev TNG.",
+      "summary": "Start with “So You're a Ruby/Python Dev Learning Rust's Option Type” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Build a World Time Display in Rust with egui: Complete Tutorial”.",
+      "price": "free"
+    },
+    {
+      "name": "Douglas Makey Mendez Molero",
+      "url": "https://dev.to/douglasmakey",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Zig through code examples by Douglas Makey Mendez Molero.",
+      "summary": "Start with “MU Online in Rust: Hardening the Foundation, runtime, Timeouts, and Packet Size Limits” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “OSDev Bare Bones with Rust - Cross-Compilation and Freestanding”.",
+      "price": "free"
+    },
+    {
+      "name": "Glen Baker",
+      "url": "https://dev.to/entropicdrift",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and TypeScript through code examples by Glen Baker.",
+      "summary": "Start with “Pure Core, Imperative Shell in Rust with Stillwater” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Stillwater 1.0: Pragmatic Effect Composition and Validation for Rust”.",
+      "price": "free"
+    },
+    {
+      "name": "Feroz",
+      "url": "https://dev.to/phero20",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Feroz.",
+      "summary": "Start with “Concurrent Resource Scheduler v1.2.3: Sharded Priority Heaps Under Concurrent Load” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Built a Concurrent Resource Scheduler in Go Using Sharded Priority Heaps”.",
+      "price": "free"
+    },
+    {
+      "name": "NickM",
+      "url": "https://dev.to/svs-nickm",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript and .NET through code examples by NickM.",
+      "summary": "Start with “The Scope DI: How Two .NET Developers Ended Up Building a TypeScript DI Library” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “TypeScript Infers the Last Overload... So I Changed the Order”.",
+      "price": "free"
+    },
+    {
+      "name": "tapadyuti chatterjee",
+      "url": "https://dev.to/tapadyutichatterjee",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by tapadyuti chatterjee.",
+      "summary": "Start with “Making HTTP Fail on Purpose: Building a Small Chaos Library for Java - Flaky HTTP” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “A Date Is Never Just a Date: From West Bengal's Panjika to a Bengali Calendar Library for Java 21”.",
+      "price": "free"
+    },
+    {
+      "name": "oleg-kukharenko",
+      "url": "https://dev.to/olegkukharenko",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go and Rust through code examples by oleg-kukharenko.",
+      "summary": "Start with “Grading an on-call agent with code, not with another model” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “FleetPulse: driver-behaviour and vehicle telemetry for a small fleet, from the CAN bus to the dashboard”.",
+      "price": "free"
+    },
+    {
+      "name": "Harut Petrosyan",
+      "url": "https://dev.to/harut_petrosyan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Harut Petrosyan.",
+      "summary": "Start with “Don't Hold a Database Transaction While the LLM Thinks” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building a Double-Entry Wallet & Idempotent Ledger in .NET and PostgreSQL”.",
+      "price": "free"
+    },
+    {
+      "name": "Sameer Ahmed",
+      "url": "https://dev.to/sameer_ahmed_",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go and Java through code examples by Sameer Ahmed.",
+      "summary": "Start with “I Built a Vector Search Engine from Scratch — Here's What I Learned” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How I Built a Real-Time Fraud Detection System That Handles 71,000 RPS at p95 <6ms”.",
+      "price": "free"
+    },
+    {
+      "name": "Senthil Kumar MS",
+      "url": "https://dev.to/senthil_kr",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PHP through code examples by Senthil Kumar MS.",
+      "summary": "Start with “Every Symfony CVE of 2026: All 83 Fixes, Including CVE-2026-133757 and the 24 November Release” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “PHP CVE-2026-129481 and 16 More Flaws Fixed in 8.5.13, 8.4.28, 8.3.37 and 8.2.36: What to Patch Now”.",
+      "price": "free"
+    },
+    {
+      "name": "subhansh",
+      "url": "https://dev.to/subhansh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Python through code examples by subhansh.",
+      "summary": "Start with “I Built a Judge My AI Couldn't Influence. In 51 Runs, It Never Gave a B.” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I built a programming language because C++ almost killed my drone”.",
+      "price": "free"
+    },
+    {
+      "name": "Rahmat Afridi",
+      "url": "https://dev.to/rahmatafridi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Rahmat Afridi.",
+      "summary": "Start with “Migrating Semantic Kernel Agents to Microsoft Agent Framework in ASP.NET Core” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Adding RAG to an Existing ASP.NET Core App: SQL Server Chunks, Embeddings and Hybrid Ranking”.",
+      "price": "free"
+    },
+    {
+      "name": "Moremi Vannak",
+      "url": "https://dev.to/rinn7e",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Haskell and TypeScript through code examples by Moremi Vannak.",
+      "summary": "Start with “Command Sourcing vs Event Sourcing” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “How to use fp-ts-routing to parse url and format it back”.",
+      "price": "free"
+    },
+    {
+      "name": "Brian Spann",
+      "url": "https://dev.to/spanntechwizard",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Brian Spann.",
+      "summary": "Start with “Clean Architecture in .NET 10: The Domain Layer — Entities That Actually Have Behavior” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Clean Architecture in .NET 10: Why Your Code Turns Into Spaghetti (And How to Prevent It)”.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Rosito",
+      "url": "https://dev.to/alexrosito67",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C++ and C through code examples by Alex Rosito.",
+      "summary": "Start with “I Put a Neural Network in a Thermometer — Then I Found Out It Never Ran.” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Put a Neural Network in a Thermometer — Then It Got Out of Hand”.",
+      "price": "free"
+    },
+    {
+      "name": "David Horvat",
+      "url": "https://dev.to/david_horvat_18feaa13a9a8",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by David Horvat.",
+      "summary": "Start with “Go Internals for Interviews: Context” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Microsoft Entra SAML SSO in Go: Everything You Need and Don't Need To Know”.",
+      "price": "free"
+    },
+    {
+      "name": "Joao Oliveira",
+      "url": "https://dev.to/joaooliveiratech",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and Go through code examples by Joao Oliveira.",
+      "summary": "Start with “Building a Resilient RAG System with .NET 10 and AWS Bedrock” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Redis Implementing Pub Sub and Streams in NET 10”.",
+      "price": "free"
+    },
+    {
+      "name": "michal puzanov",
+      "url": "https://dev.to/michal_puzanov_1a085094b3",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by michal puzanov.",
+      "summary": "Start with “Python Asyncio Library” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Python Dotenv Library Introduction”.",
+      "price": "free"
+    },
+    {
+      "name": "Mohammad Arbab Azmi",
+      "url": "https://dev.to/mohammad_arbabazmi_c389b",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by Mohammad Arbab Azmi.",
+      "summary": "Start with “C# 15 Unions in ASP.NET Core: Make a Forgotten Case Fail the Build” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Does Native AOT Pay Off on .NET 11? I Measured 120 Cold Starts”.",
+      "price": "free"
+    },
+    {
+      "name": "JF Meyers",
+      "url": "https://dev.to/jfmeyers",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore .NET and C# through code examples by JF Meyers.",
+      "summary": "Start with “We migrated a .NET app from ABP Framework to Granit without downtime - here's the playbook” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Your Enterprise Customer Just Asked for a SOC 2 Type 2 Report. Now What?”.",
+      "price": "free"
+    },
+    {
+      "name": "Kevin Alemán",
+      "url": "https://dev.to/kaleman15",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore TypeScript and Rust through code examples by Kevin Alemán.",
+      "summary": "Start with “ts7-oxc-lsp, one plugin for TypeScript 7 and Oxlint” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Proof Driven Development: can the agent prove it works?”.",
+      "price": "free"
+    },
+    {
+      "name": "Roshan Singh",
+      "url": "https://dev.to/lopster568",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Roshan Singh.",
+      "summary": "Start with “The Bloom filter that never existed, and the two ceilings it was hiding” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Building Jaeger's MCP server: connecting LLMs to distributed traces”.",
+      "price": "free"
+    },
+    {
+      "name": "Ritesh Gupta",
+      "url": "https://dev.to/riteshgupta_09",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by Ritesh Gupta.",
+      "summary": "Start with “Caching Is Easy. Cache Invalidation Is the Hard Part.” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The Celebrity Problem: From Brute Force to O(n)”.",
+      "price": "free"
+    },
+    {
+      "name": "Anna Sbrodova",
+      "url": "https://dev.to/asbrodova",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Go through code examples by Anna Sbrodova.",
+      "summary": "Start with “Two-Plane Observability on Google Cloud: Signal Contracts, Alert Policies and a Hexagonal Dispatcher” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The Dual-Write Problem: Building a Scalable Transactional Outbox for Google Pub/Sub”.",
+      "price": "free"
+    },
+    {
+      "name": "Omer Cihangiroglu",
+      "url": "https://dev.to/devel0mer",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust and Python through code examples by Omer Cihangiroglu.",
+      "summary": "Start with “git bisect doesn't work on lockfiles — so I built whichdep” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “513 Tokens in a 512-Token Chunk: Why I Recount Every Chunk”.",
+      "price": "free"
+    },
+    {
+      "name": "Sam T",
+      "url": "https://dev.to/sam_th",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Java through code examples by Sam T.",
+      "summary": "Start with “How to Reduce Java Docker Image Size by 90% (Multi-Stage & Distroless)” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Convert JSON to Java Record with Jackson (Practical Guide + Online Tool)”.",
+      "price": "free"
+    },
+    {
+      "name": "Aaron LaBeau",
+      "url": "https://dev.to/biozal",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Swift and C# through code examples by Aaron LaBeau.",
+      "summary": "Start with “Migrating a Real App to Swift 6: Data Races, a Dependency I Had to Evict, and the Compiler That Wouldn't Let Me Lie” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Porting a SwiftUI App to Avalonia: How does Cross-Platform .NET hold up”.",
+      "price": "free"
+    },
+    {
+      "name": "Hitesh",
+      "url": "https://dev.to/hiteshk97",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C# and .NET through code examples by Hitesh.",
+      "summary": "Start with “Delete the Event Switch: Runtime Dispatch with dynamic in C#” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Ambient Context in .NET”.",
+      "price": "free"
+    },
+    {
+      "name": "Regis Wilson",
+      "url": "https://dev.to/regis-ud",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C and TypeScript through code examples by Regis Wilson.",
+      "summary": "Start with “A Journey of Mind Free From Fan Noise” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “The Wilson Else: A Linter for Branches That Pretend Nothing Happened”.",
+      "price": "free"
+    },
+    {
+      "name": "Lymah",
+      "url": "https://dev.to/lymah",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Rust through code examples by Lymah.",
+      "summary": "Start with “100 Days of Solana: What I Actually Learned (Not What I Expected to Learn)” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “My Solana Program Launch Checklist (Written the Day After I Actually Did It)”.",
+      "price": "free"
+    },
+    {
+      "name": "Prasanna Gautam",
+      "url": "https://dev.to/prasincs",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore C++ and Rust through code examples by Prasanna Gautam.",
+      "summary": "Start with “MiniLisp C++: A Compile-Time Lisp Interpreter in C++20” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “Don't Unwrap in Production: A Formal Verification Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "sanjay mehta",
+      "url": "https://dev.to/sanjay_mehta_7618b5db60df",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Python through code examples by sanjay mehta.",
+      "summary": "Start with “I Built a Sector Rotation Map in Python. A Shuffle Test Humbled It.” for a worked example in programming languages. Predict the output of a small example, then change one input and explain the result using the language rules. For a second example, read “I Backtested Every FII Selling Streak Since 2014 in 58 Lines of Python”.",
+      "price": "free"
     }
   ]
 }

@@ -7125,6 +7125,393 @@
       "description": "Explore AI and machine learning through “LLMs as catalysts” and related posts.",
       "summary": "Developers evaluating AI tools can start with “LLMs as catalysts” and compare the approach with “AI as a Manhattan project”. Which inputs shape the output, and how could you check its quality?",
       "price": "free"
+    },
+    {
+      "name": "Interconnects AI",
+      "url": "https://www.interconnects.ai/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Nathan Lambert on open model releases, training and evaluation.",
+      "summary": "Nathan Lambert analyzes how researchers train and distribute open models. His discussion of Hugging Face download counts examines what those numbers can tell readers about adoption and where the measurement falls short.",
+      "price": "freemium"
+    },
+    {
+      "name": "Exploring Language Models",
+      "url": "https://newsletter.maartengrootendorst.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Visual explanations of language model architectures by Maarten Grootendorst.",
+      "summary": "Maarten Grootendorst uses diagrams to explain how multimodal models generate outputs. His guides to Gemma and DiffusionGemma let readers compare different approaches to generating tokens within one model family.",
+      "price": "freemium"
+    },
+    {
+      "name": "SwirlAI Newsletter",
+      "url": "https://www.newsletter.swirlai.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Aurimas Griciūnas on retrieval pipelines and agent monitoring.",
+      "summary": "Aurimas Griciūnas examines where decision models fit into retrieval pipelines and how an agent selects context. His monitoring essays explain why web service metrics alone can miss failures in multi-step tasks.",
+      "price": "free"
+    },
+    {
+      "name": "Deep (Learning) Focus",
+      "url": "https://cameronrwolfe.substack.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Cameron R. Wolfe explains research on reinforcement learning and model evaluation.",
+      "summary": "Start with the analysis of score centering. Identify the source of instability in the training signal and compare the proposed correction with the original update.",
+      "price": "freemium"
+    },
+    {
+      "name": "AI: A Guide for Thinking Humans",
+      "url": "https://aiguide.substack.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Melanie Mitchell examines how researchers describe and evaluate machine intelligence.",
+      "summary": "Read the essay on uneven model capabilities. Pick two apparently similar tasks and explain why a strong score on one might tell us little about performance on the other.",
+      "price": "free"
+    },
+    {
+      "name": "shakti tiwari",
+      "url": "https://dev.to/shaktitiwari",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning through code examples by shakti tiwari.",
+      "summary": "Start with “Qwen4 in 2026: A Closed Flagship, an Open 35B, and the Ecosystem That Actually Matters” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Time-Series Foundation Models for Trading: Chronos, TimesFM and Moirai Tested Zero-Shot”.",
+      "price": "free"
+    },
+    {
+      "name": "Viswaretas Kotra",
+      "url": "https://dev.to/viswaretas_kotra",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and LLMs through code examples by Viswaretas Kotra.",
+      "summary": "Start with “H100 SXM vs PCIe: which is better for training and inference?” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “How much does an NVIDIA A100 cost to buy or rent per hour?”.",
+      "price": "free"
+    },
+    {
+      "name": "Ali Afana",
+      "url": "https://dev.to/alimafana",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs through code examples by Ali Afana.",
+      "summary": "Start with “I Told the AI \"A Scanner Flagged This\" — and It Agreed With Everything” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “I Was About to Rewrite My Chat Router. The Bug Was Two Lines in a Prompt.”.",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian",
+      "url": "https://dev.to/admantium",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs through code examples by Sebastian.",
+      "summary": "Start with “LiteLLM: Observability and Metrics” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “LLM Agent Tools: Setup & Installation of OpenWeb UI”.",
+      "price": "free"
+    },
+    {
+      "name": "Ahmad Dogar",
+      "url": "https://dev.to/ahmad_dogar_7d098f5e48f72",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and machine learning through code examples by Ahmad Dogar.",
+      "summary": "Start with “A GGUF file can attack your agent: how to check one before you load it” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Will this LLM run on my laptop? The memory math to do before you download”.",
+      "price": "free"
+    },
+    {
+      "name": "Nishikanta Ray",
+      "url": "https://dev.to/nishikantaray",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and LLMs through code examples by Nishikanta Ray.",
+      "summary": "Start with “Beyond LLM-Generated Code: Hard Rule Checking with Quint and Lean” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “8 LLMs, 480 Questions, 1 Kaggle Benchmark: Who Can Explain a Traffic Drop?”.",
+      "price": "free"
+    },
+    {
+      "name": "Vahana",
+      "url": "https://dev.to/vahana",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and LLMs through code examples by Vahana.",
+      "summary": "Start with “Does your thread count change your model's output? I tested torch.set_num_threads on 11 operations” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Introducing Vahana: run MoE models bigger than your GPU, with the same bits on every device”.",
+      "price": "free"
+    },
+    {
+      "name": "Huang Stephen",
+      "url": "https://dev.to/huang_stephen",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and machine learning through code examples by Huang Stephen.",
+      "summary": "Start with “Running Qwen4-35B-A3B Locally: 24 GB Is Enough for One User, Concurrency Changes the Math” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Did Claude Prove the Riemann Hypothesis? What Has Actually Been Confirmed”.",
+      "price": "free"
+    },
+    {
+      "name": "Nariaki Wada",
+      "url": "https://dev.to/kiarina",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and PyTorch through code examples by Nariaki Wada.",
+      "summary": "Start with “Running Qwen3.8-Flash-Next on a 128 GB Mac: The Expert-Pruning Trap, and a Memory-Mapped n-gram Table That Gets You to 240K Tokens” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Running the Lightweight ZipDepth Model on Apple Silicon”.",
+      "price": "free"
+    },
+    {
+      "name": "Rodrigo Diego",
+      "url": "https://dev.to/rdiegoss",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and retrieval-augmented generation through code examples by Rodrigo Diego.",
+      "summary": "Start with “Bedrock and LangChain disagree on what input_tokens means — never price it without knowing who counted” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Building a multi-agent document-search copilot — Part 1: muddy results, and one strategy per query”.",
+      "price": "free"
+    },
+    {
+      "name": "Tsubasa Kanno",
+      "url": "https://dev.to/tsubasa_tech",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and retrieval-augmented generation through code examples by Tsubasa Kanno.",
+      "summary": "Start with “I Asked Snowflake to Analyze Data by Voice from My Even G2 Smart Glasses” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Revolutionize Your Search with Snowflake Cortex Search Multi-Index and Index-Specific Boosts”.",
+      "price": "free"
+    },
+    {
+      "name": "Wlad Radchenko",
+      "url": "https://dev.to/wladradchenko",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and deep learning through code examples by Wlad Radchenko.",
+      "summary": "Start with “From a click to a mask: how point prompts drive SAM for object selection” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “LivePortrait without the puppet look: stitching and retargeting in a 126-number MLP”.",
+      "price": "free"
+    },
+    {
+      "name": "Rickesh T N",
+      "url": "https://dev.to/rickeshtn",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and machine learning through code examples by Rickesh T N.",
+      "summary": "Start with “I told the model to separate fields with <TAB>. It did exactly that, and I lost 79 percent of my data.” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Can a Cheap Model Beat a Frontier Model? Rebuilding Recursive Language Models with Codex”.",
+      "price": "free"
+    },
+    {
+      "name": "Boopathi",
+      "url": "https://dev.to/programmerraja",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs through code examples by Boopathi.",
+      "summary": "Start with “Prompt Engineering From First Principles: The Mechanics They Don't Teach You - Part 4” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Prompt Engineering From First Principles: The Mechanics They Don't Teach You part-1”.",
+      "price": "free"
+    },
+    {
+      "name": "Royal Simpson Pinto",
+      "url": "https://dev.to/royalpinto007",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and Embeddings through code examples by Royal Simpson Pinto.",
+      "summary": "Start with “Stop Building Agents as While-Loops. Model Them as State Machines.” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Making LLM-as-Judge Scoring Reproducible and Trustworthy”.",
+      "price": "free"
+    },
+    {
+      "name": "Ahmed Nafies",
+      "url": "https://dev.to/ahmed_nafies_3a55c907115c",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and retrieval-augmented generation through code examples by Ahmed Nafies.",
+      "summary": "Start with “How to use LanceDB for RAG: hybrid search, one table per workspace, and the single-writer catch” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Building a 100% Local RAG System on Kubernetes — No API Keys Required”.",
+      "price": "free"
+    },
+    {
+      "name": "Backpropolis",
+      "url": "https://dev.to/backpropolis",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and deep learning through code examples by Backpropolis.",
+      "summary": "Start with “Positional Encoding: How Transformers Learn Where Tokens Sit” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Neural Network From Scratch: From One Neuron to a Tiny MLP in NumPy”.",
+      "price": "free"
+    },
+    {
+      "name": "Amit chakraborty",
+      "url": "https://dev.to/techamit95ch",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs through code examples by Amit chakraborty.",
+      "summary": "Start with “The Regulatory Threat to Open Weights: Architecting for the TRACE Act” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Securing Local Codebase Access for Cloud LLMs via Model Context Protocol (MCP)”.",
+      "price": "free"
+    },
+    {
+      "name": "Servin Osmanov",
+      "url": "https://dev.to/servin_osmanov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and deep learning through code examples by Servin Osmanov.",
+      "summary": "Start with “Your Turkish detector will flag your own dialects: three verdicts instead of two” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Fine-tuning was the easy part: what shipping ASR for a low-resource language taught me”.",
+      "price": "free"
+    },
+    {
+      "name": "Siddharth Singh Bhadauria",
+      "url": "https://dev.to/siddharthsbhadauria",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and deep learning through code examples by Siddharth Singh Bhadauria.",
+      "summary": "Start with “Visual Agents That Improve Themselves: Design, Verification Loops and the Cost of Recursion” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “My anomaly detector picked the same model 94 days in a row. It was grading its own homework.”.",
+      "price": "free"
+    },
+    {
+      "name": "Rahul Kumar",
+      "url": "https://dev.to/pctablet505",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and PyTorch through code examples by Rahul Kumar.",
+      "summary": "Start with “Keras to TFLite on Android: wrong normalization and a backwards top-5” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “A hot-expert cache made a 181 GiB model faster on one 96 GiB GPU”.",
+      "price": "free"
+    },
+    {
+      "name": "Rohan R",
+      "url": "https://dev.to/rotsl",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and retrieval-augmented generation through code examples by Rohan R.",
+      "summary": "Start with “Bypassing the OS to Run LLMs: What I Learned Building a Firmware-Centric Runtime” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Your LLM prompts are probably wasting 90% of tokens. Here’s how I fixed mine.”.",
+      "price": "free"
+    },
+    {
+      "name": "KL3FT3Z",
+      "url": "https://dev.to/toxy4ny",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and natural language processing through code examples by KL3FT3Z.",
+      "summary": "Start with “BRADBURY: a smart-home LLM agent eval where every number comes with a receipt” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “How to Read Benchmark Tables: A Case Study of GigaChat 3.5 \"Ultra Reasoning\" vs DeepSeek V4 Flash”.",
+      "price": "free"
+    },
+    {
+      "name": "Abeera Lodhi",
+      "url": "https://dev.to/abeera_lodhi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning through code examples by Abeera Lodhi.",
+      "summary": "Start with “I froze my hypothesis before I touched the data. The model scored 0.89, then told me picocolors was dying.” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “I Turned the Reasoning Dial to 'High' on 4 Models. It Fixed One Thing and Billed Me for Everything.”.",
+      "price": "free"
+    },
+    {
+      "name": "Biki Kalita",
+      "url": "https://dev.to/bikidev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and deep learning through code examples by Biki Kalita.",
+      "summary": "Start with “The Auto-DJ Case Files: Building a Self-Learning Music Brain From Your YouTube Habit” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Building Your Own Deep Learning Framework: A 3–5 Month Journey From Zero to Tiny Transformer”.",
+      "price": "free"
+    },
+    {
+      "name": "vigneshwar",
+      "url": "https://dev.to/vignesh_one",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and retrieval-augmented generation through code examples by vigneshwar.",
+      "summary": "Start with “12 of 13 AI models knew the new name and still wrote the old one” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “I Spent 4 Months Building a RAG System That Actually Understands Causality — Here's What I Learned (and the Math Behind It)”.",
+      "price": "free"
+    },
+    {
+      "name": "Ashwin Ugale",
+      "url": "https://dev.to/ashwin_ugale_102f2abc9cec",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and machine learning through code examples by Ashwin Ugale.",
+      "summary": "Start with “What agent traces can tell you without an LLM judge” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “The reranker I added to improve RAG was causing most of my remaining misses”.",
+      "price": "free"
+    },
+    {
+      "name": "Juan David Gómez",
+      "url": "https://dev.to/juandastic",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and retrieval-augmented generation through code examples by Juan David Gómez.",
+      "summary": "Start with “Scaling AI Memory: How I Tamed a 120k-Token Prompt with Deterministic GraphRAG” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Beyond RAG: Building an AI Companion with \"Deep Memory\" using Knowledge Graphs”.",
+      "price": "free"
+    },
+    {
+      "name": "Gautam Vhavle",
+      "url": "https://dev.to/gautamvhavle",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and machine learning through code examples by Gautam Vhavle.",
+      "summary": "Start with “I Ran a 2-Billion Parameter AI Model in a Browser Tab. No Server.” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Building RAG Systems: From Zero to Hero”.",
+      "price": "free"
+    },
+    {
+      "name": "James Lee",
+      "url": "https://dev.to/jamesli",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore retrieval-augmented generation and LLMs through code examples by James Lee.",
+      "summary": "Start with “Part 5 — Installing a Black Box Recorder in Your RAG System: 4-Layer Metadata + 3-Level Verification, Root Cause in 5 Minutes” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “How We Replaced Gut Feeling with Data: A Production Evaluation Framework for LLM Systems (Text2SQL Case Study)”.",
+      "price": "free"
+    },
+    {
+      "name": "Shinsuke KAGAWA",
+      "url": "https://dev.to/shinpr",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs through code examples by Shinsuke KAGAWA.",
+      "summary": "Start with “Two Prompt Changes to Keep Review Findings From Growing the Code” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Codex Was Judging Files It Never Finished Reading”.",
+      "price": "free"
+    },
+    {
+      "name": "Ravi Patel",
+      "url": "https://dev.to/rikuq",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs through code examples by Ravi Patel.",
+      "summary": "Start with “The hop-loss gap we shipped in 24 hours” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “LLM token budgeting for startups: the playbook before you have a finance function”.",
+      "price": "free"
+    },
+    {
+      "name": "Stefan Vitoria",
+      "url": "https://dev.to/steravy",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore retrieval-augmented generation through code examples by Stefan Vitoria.",
+      "summary": "Start with “Building Vroom AI: A Multi-Agent Architecture for Intelligent Driving Education” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Building a Page-Level PDF Processing Pipeline for Smarter RAG Systems”.",
+      "price": "free"
+    },
+    {
+      "name": "Timilehin Olusegun",
+      "url": "https://dev.to/timilehin-olusegun",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs and retrieval-augmented generation through code examples by Timilehin Olusegun.",
+      "summary": "Start with “Building My First RAG System: Designing the Knowledge Storage Layer” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Building My First RAG System: From Components to Knowledge and Query Pipelines”.",
+      "price": "free"
+    },
+    {
+      "name": "Herender Kumar",
+      "url": "https://dev.to/herender_kumar_7ad8994f22",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and PyTorch through code examples by Herender Kumar.",
+      "summary": "Start with “Reading the Bahdanau Attention Paper (2014) and Building It in PyTorch on a CPU” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Deconstructing 'Attention Is All You Need': A Complete Paper Breakdown & Phase-Wise PyTorch Implementation.”.",
+      "price": "free"
+    },
+    {
+      "name": "Mitansh Gor",
+      "url": "https://dev.to/mitanshgor",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore machine learning and deep learning through code examples by Mitansh Gor.",
+      "summary": "Start with “RL 7: How Machines Learned to Guess Better — Sutton, Barto & Temporal Difference Learning” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “RL 3: Bellman Equations and Markov Decision Processes (1950s–1960s)”.",
+      "price": "free"
+    },
+    {
+      "name": "Alexis Roberson",
+      "url": "https://dev.to/alexiskroberson",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs through code examples by Alexis Roberson.",
+      "summary": "Start with “Building the Agent Flinch with Jev and LaunchDarkly” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “OpenTelemetry for LLM Applications: A Practical Guide with LaunchDarkly and Langfuse”.",
+      "price": "free"
+    },
+    {
+      "name": "GermanGerken",
+      "url": "https://dev.to/germangerken",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore LLMs through code examples by GermanGerken.",
+      "summary": "Start with “I checked my Gemini traces against the API's own token counts. Four things were off.” for a worked example in machine learning. Choose a sample input and define a check for the quality of the output before changing the implementation. For a second example, read “Your agent's success rate barely moved. One tool's error rate tripled.”.",
+      "price": "free"
     }
   ]
 }

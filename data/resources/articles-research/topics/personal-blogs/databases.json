@@ -889,6 +889,564 @@
       "description": "Browse Techgoeasy for practical perspectives on databases and storage.",
       "summary": "For database developers, “How to check RMAN backup status in sql” offers a second perspective on the ideas in “how to check timezone in oracle database: DST level, TSTZ & TSLTZ columns”. Read the two together with this question in mind. How would changes in data volume or access patterns affect the design?",
       "price": "free"
+    },
+    {
+      "name": "NULL BITMAP by Justin Jaffray",
+      "url": "https://buttondown.com/jaffray",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Justin Jaffray on database internals and algorithms.",
+      "summary": "Justin Jaffray looks for database structures in everyday computing problems. His essays on hash consing, divergent histories and binary tricks connect data representation to the algorithms that operate on it.",
+      "price": "free"
+    },
+    {
+      "name": "Franck Pachot",
+      "url": "https://dev.to/franckpachot",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SQL and databases through code examples by Franck Pachot.",
+      "summary": "Start with “Oracle unindexed foreign keys: from a TM queue to a TX wait” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “JSONB performance: declare access patterns to PostgreSQL query planner”.",
+      "price": "free"
+    },
+    {
+      "name": "Davide Mauri",
+      "url": "https://dev.to/yorek",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SQL through code examples by Davide Mauri.",
+      "summary": "Start with “AOC 2026 - Day 11: Sprawling Warehouse” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Advent of Code 2026 — Day 1, with Snowflake”.",
+      "price": "free"
+    },
+    {
+      "name": "Amar Abaz",
+      "url": "https://dev.to/abeamar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Amar Abaz.",
+      "summary": "Start with “MSSQL LEDGER TABLES Bulletproof Data Integrity and Authenticity” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Linked Server vs OPENQUERY vs OPENROWSET vs OPENDATASOURCE”.",
+      "price": "free"
+    },
+    {
+      "name": "Gagandeep Singh Ahuja",
+      "url": "https://dev.to/gagandeepahuja09",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Gagandeep Singh Ahuja.",
+      "summary": "Start with “Building SaarDB, Part 8: Secondary Indexes” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Building SaarDB, Part 1: Write-Ahead Log (WAL)”.",
+      "price": "free"
+    },
+    {
+      "name": "Sangwoo Lee",
+      "url": "https://dev.to/sangwoo_rhie",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Sangwoo Lee.",
+      "summary": "Start with “My Diagnosis Was Wrong: What Profiling a 60-Million-Row Leaderboard Actually Taught Me” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “From Slow Aggregations to Instant Queries: Optimizing Push Notification History with Summary Tables”.",
+      "price": "free"
+    },
+    {
+      "name": "Son Tran",
+      "url": "https://dev.to/tbson87",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SQL and databases through code examples by Son Tran.",
+      "summary": "Start with “Which Tables Reference This Table? Finding Incoming Foreign Keys in PostgreSQL, MySQL, SQL Server and SQLite” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “PostgreSQL Schema on CockroachDB: What It Refuses, What It Changes, and How to Check Yours”.",
+      "price": "free"
+    },
+    {
+      "name": "Uptime Architect",
+      "url": "https://dev.to/uptimearchitect",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Uptime Architect.",
+      "summary": "Start with “How to Compare Two AWR Reports: The Slow Day Had the Same DB Time” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Oracle 26ai Priority Transactions: The Database Rolls Back the Blocker for You. Read the Fine Print First.”.",
+      "price": "free"
+    },
+    {
+      "name": "Arvind Toorpu",
+      "url": "https://dev.to/arvind_toorpu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by Arvind Toorpu.",
+      "summary": "Start with “Aurora PostgreSQL Limitless Database: Sharding Without Building Your Own Sharding Layer” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Your AG Secondaries Aren't Load Balancing Because You Skipped One Step”.",
+      "price": "free"
+    },
+    {
+      "name": "Igor Nosatov",
+      "url": "https://dev.to/igornosatov_15",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore MySQL and databases through code examples by Igor Nosatov.",
+      "summary": "Start with “Haunted House: A MySQL Normalization Story” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “The Day I Chose VARCHAR(255) and Regretted It: A PostgreSQL String Story”.",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian Cabarcas",
+      "url": "https://dev.to/scabarcas",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Redis through code examples by Sebastian Cabarcas.",
+      "summary": "Start with “Migrating from spatie/laravel-permission to Redis: A Production Playbook” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Why I Built a Redis-Backed Alternative to Spatie Permissions”.",
+      "price": "free"
+    },
+    {
+      "name": "Shubham Baldava",
+      "url": "https://dev.to/shubham_olake",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases through code examples by Shubham Baldava.",
+      "summary": "Start with “S3 to Redshift Without COPY or a Manifest: A Hands-On Incremental File Sync” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Oracle to BigQuery With Only a Read-Only User: A Hands-On BigLake Tutorial”.",
+      "price": "free"
+    },
+    {
+      "name": "Tomo",
+      "url": "https://dev.to/tomozilla",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and databases through code examples by Tomo.",
+      "summary": "Start with “Answer a Security Questionnaire for Your Supabase App, With Evidence” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Supabase Organizations vs Projects: Structure, Move, and Audit”.",
+      "price": "free"
+    },
+    {
+      "name": "Bigland Network",
+      "url": "https://dev.to/biglandnetwork",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SQL and databases through code examples by Bigland Network.",
+      "summary": "Start with “Msg 208 Invalid Object Name in SQL Server: Causes and Fix” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “SQL Server JOINs Explained: INNER, LEFT, RIGHT, FULL, CROSS and Self Join”.",
+      "price": "free"
+    },
+    {
+      "name": "Fritz Larco",
+      "url": "https://dev.to/flarco",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore MySQL and PostgreSQL through code examples by Fritz Larco.",
+      "summary": "Start with “CDC with Sling: When Log-Based Works and When Query-Based Is Enough” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Effortless Data Migration: How to Export from PostgreSQL and Load into S3 as Parquet with Sling”.",
+      "price": "free"
+    },
+    {
+      "name": "Rohith Gilla",
+      "url": "https://dev.to/gillarohith",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by Rohith Gilla.",
+      "summary": "Start with “Generating Realistic Seed Data That Respects Foreign Keys, in 20 Seconds” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Supporting 3 Databases with One Codebase: The Adapter Pattern”.",
+      "price": "free"
+    },
+    {
+      "name": "Polliog",
+      "url": "https://dev.to/polliog",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and databases through code examples by Polliog.",
+      "summary": "Start with “PostgreSQL 19 Is Out: The Changes That Matter for Data Work, Measured Against 18” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “The Modular Monolith Is What You Actually Want”.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Hicks",
+      "url": "https://dev.to/martinhicks",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore DynamoDB through code examples by Martin Hicks.",
+      "summary": "Start with “Start Dynoxide from PHP, Laravel and Node tests” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “DynamoDB vector search without embeddings”.",
+      "price": "free"
+    },
+    {
+      "name": "aasawari sahasrabuddhe",
+      "url": "https://dev.to/aasawari_sahasrabuddhe_3c",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore MongoDB and databases through code examples by aasawari sahasrabuddhe.",
+      "summary": "Start with “Exploring the Advanced Search Capabilities With MongoDB Atlas Search-Part 3” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “MongoDB Orchestration With Spring & Atlas Kubernetes Operator”.",
+      "price": "free"
+    },
+    {
+      "name": "Damaso Sanoja",
+      "url": "https://dev.to/damasosanoja",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Damaso Sanoja.",
+      "summary": "Start with “Database Maintenance: Tracing Production Incidents to Their Root Cause” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Database Observability: An Engineer's Guide to Full-Stack Monitoring Across SQL, NoSQL, and Cloud Databases”.",
+      "price": "free"
+    },
+    {
+      "name": "Kingsley Onoh",
+      "url": "https://dev.to/kingsleyonoh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and Redis through code examples by Kingsley Onoh.",
+      "summary": "Start with “The timestamp that broke a fresh evidence chain” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “JSONB Was Fine. The Side Effects Needed a State Boundary.”.",
+      "price": "free"
+    },
+    {
+      "name": "Dusty Mumphrey",
+      "url": "https://dev.to/dusttoo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and databases through code examples by Dusty Mumphrey.",
+      "summary": "Start with “Building a Multi-Generation Pedigree Tree in PostgreSQL” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “I built a phenotype generator for crested gecko genetics. Here's how I modeled a hobby that can't agree on its own rules.”.",
+      "price": "free"
+    },
+    {
+      "name": "Rabinarayan Patra",
+      "url": "https://dev.to/rabinarayanpatra",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by Rabinarayan Patra.",
+      "summary": "Start with “How to Set Up an SSH Tunnel for Local Database Access” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “PostgreSQL 18 Temporal Foreign Keys with Spring Boot JPA”.",
+      "price": "free"
+    },
+    {
+      "name": "Sidharth Bangera",
+      "url": "https://dev.to/sidharth_bangera",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore DynamoDB and databases through code examples by Sidharth Bangera.",
+      "summary": "Start with “Monitoring DynamoDB with Tables: CloudWatch Alarms, IAM Denials, and Global Tables” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Running, Saving, and Reopening a Parameterized DynamoDB PartiQL SELECT in Tables”.",
+      "price": "free"
+    },
+    {
+      "name": "Remdore",
+      "url": "https://dev.to/remdore",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by Remdore.",
+      "summary": "Start with “What SQLite does when two processes write at once” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “A DigitalOcean volume next to the Droplet's own disk”.",
+      "price": "free"
+    },
+    {
+      "name": "Pascal CESCATO",
+      "url": "https://dev.to/pascal_cescato_692b7a8a20",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by Pascal CESCATO.",
+      "summary": "Start with “DBench86 — A Style Exercise in PHP 8.6” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Eighty Percent Done Is Not a Real Number”.",
+      "price": "free"
+    },
+    {
+      "name": "Aaron Wiegel",
+      "url": "https://dev.to/aawiegel",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Aaron Wiegel.",
+      "summary": "Start with “From Bronze to Silver: Staging, Intermediate, and the Art of the Trustworthy Join” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Medallion Architecture 101: Building Data Pipelines That Don't Fall Apart”.",
+      "price": "free"
+    },
+    {
+      "name": "Ankit Sood",
+      "url": "https://dev.to/ankit_sood_66861d56d8e42a",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by Ankit Sood.",
+      "summary": "Start with “Postgres Observability in Spring Boot: Pool, Query and Server Metrics” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “How to Process Azure Cosmos DB Change Streams in Parallel with Java (and Stop Leaving Throughput on the Table)”.",
+      "price": "free"
+    },
+    {
+      "name": "Artur Garcia Costa",
+      "url": "https://dev.to/arturgc",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore MongoDB and databases through code examples by Artur Garcia Costa.",
+      "summary": "Start with “The Cost of Not Knowing MongoDB - Part 3: appV6R0 to appV6R4” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Unique Indexes Quirks and Unique Documents In an Array of Documents”.",
+      "price": "free"
+    },
+    {
+      "name": "Tudor Stanila",
+      "url": "https://dev.to/tudor96stani",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases through code examples by Tudor Stanila.",
+      "summary": "Start with “Binary rows and AI” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Paging the data”.",
+      "price": "free"
+    },
+    {
+      "name": "Hécate R.",
+      "url": "https://dev.to/hecate-regnier",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and MariaDB through code examples by Hécate R..",
+      "summary": "Start with “Inside database data files (7/3+4): Couchbase” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “SQL Server IDENTITY and sequences: SCOPE_IDENTITY, IDENTITY_CACHE and the gap of 1000”.",
+      "price": "free"
+    },
+    {
+      "name": "Priyanshu Verma",
+      "url": "https://dev.to/priyanshuverma",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases through code examples by Priyanshu Verma.",
+      "summary": "Start with “Storing Documents: From a JSON String to Bytes on Disk” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “The File Format: Pages, Headers, and Magic Bytes”.",
+      "price": "free"
+    },
+    {
+      "name": "Aniket Abhishek Soni",
+      "url": "https://dev.to/aniketsoni",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by Aniket Abhishek Soni.",
+      "summary": "Start with “Automate RDS and Aurora Credential Rotation with AWS Secrets Manager” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Analyzing Slow Queries in Amazon Aurora PostgreSQL with pg_stat_statements”.",
+      "price": "free"
+    },
+    {
+      "name": "Isaac Tonyloi -Storage Stuff",
+      "url": "https://dev.to/isaactony",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Isaac Tonyloi -Storage Stuff.",
+      "summary": "Start with “I Migrated 10 Million Rows From MySQL to PostgreSQL With Zero Downtime” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Your incremental load is quietly losing rows, and the IDENTITY column is why”.",
+      "price": "free"
+    },
+    {
+      "name": "Alex Zhdankov",
+      "url": "https://dev.to/alex_zhdankov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and SQLite through code examples by Alex Zhdankov.",
+      "summary": "Start with “The Hidden Complexity of PostgreSQL Logical Replication” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “We built a real psql terminal in the browser. Here’s what made it unexpectedly hard.”.",
+      "price": "free"
+    },
+    {
+      "name": "Emre Baykal",
+      "url": "https://dev.to/emre_baykal_a4a7a479d48c5",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore MySQL and databases through code examples by Emre Baykal.",
+      "summary": "Start with “Setting Up Disaster Recovery for HPE Morpheus Enterprise with MySQL InnoDB ClusterSet Step by Step” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Automating MySQL InnoDB Cluster Deployment for HPE Morpheus Enterprise HA”.",
+      "price": "free"
+    },
+    {
+      "name": "Yussuf Ajao",
+      "url": "https://dev.to/justadev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Redis and databases through code examples by Yussuf Ajao.",
+      "summary": "Start with “I Built a Tiny Database in Go to Understand How Real Ones Work” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Building a Production-Ready Rate Limiter with Redis & Lua in NestJS (Part 1)”.",
+      "price": "free"
+    },
+    {
+      "name": "Alfat Dev",
+      "url": "https://dev.to/alfat_dev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Alfat Dev.",
+      "summary": "Start with “2 Database Mistakes in AI-Generated Code, Measured in SSMS” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Getting Started with SQL Server Management Studio (SSMS): A Practical Guide for Developers”.",
+      "price": "free"
+    },
+    {
+      "name": "Nishant Gaurav",
+      "url": "https://dev.to/im_nishant",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SQL and databases through code examples by Nishant Gaurav.",
+      "summary": "Start with “GROUP BY In PostgreSQL” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Where Clause In PostgreSQL”.",
+      "price": "free"
+    },
+    {
+      "name": "Server Scripts",
+      "url": "https://dev.to/srvscripts",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases through code examples by Server Scripts.",
+      "summary": "Start with “MariaDB Not Starting After Upgrade: 5 Recovery Fixes” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “MariaDB 12.3 LTS: what changed and what breaks (reserved words, removed variables, Galera packages)”.",
+      "price": "free"
+    },
+    {
+      "name": "Jangwook Kim",
+      "url": "https://dev.to/jangwook_kim_e31e7291ad98",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SQLite and Redis through code examples by Jangwook Kim.",
+      "summary": "Start with “Email Retries: How One Outbox Job Got Accepted Twice” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “n8n Queue Mode: Worker Scaling, Concurrency Controls, and Test Setup”.",
+      "price": "free"
+    },
+    {
+      "name": "Usman Khan",
+      "url": "https://dev.to/usman_khan_io",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and databases through code examples by Usman Khan.",
+      "summary": "Start with “PostgreSQL JSONB Write Amplification: TOAST Chunk Fragmentation and Unseen I/O Thrashing” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Zero-Downtime Database Migrations: Shadow Tables, Dual-Writing, and Schema Expansion”.",
+      "price": "free"
+    },
+    {
+      "name": "Aniketh Deshpande",
+      "url": "https://dev.to/anikethsdeshpande",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and databases through code examples by Aniketh Deshpande.",
+      "summary": "Start with “The Database Playground: Everything You Can Plug In and Tune in PostgreSQL and MySQL (Including AI Workloads)” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Database Engines 101: How They Work, the Main Types, and How to Swap Them in PostgreSQL”.",
+      "price": "free"
+    },
+    {
+      "name": "Reza Brianca",
+      "url": "https://dev.to/reza_brianca",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL through code examples by Reza Brianca.",
+      "summary": "Start with “Building a True Lakehouse via Snowflake Postgres and pg_lake” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “How to Ingest Your Legacy Database to Snowflake”.",
+      "price": "free"
+    },
+    {
+      "name": "Saami abbas Khan",
+      "url": "https://dev.to/saamiabbaskhan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SQL and databases through code examples by Saami abbas Khan.",
+      "summary": "Start with “How an Employee Hierarchy Helped Me Understand Recursive CTEs” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Correlated Subqueries Explained: From Confusing to Intuitive”.",
+      "price": "free"
+    },
+    {
+      "name": "Michelle Wiginton",
+      "url": "https://dev.to/mwiginton",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and databases through code examples by Michelle Wiginton.",
+      "summary": "Start with “Supabase Queues in Production: Dead-Letter Queues, Retries, and Poison Messages with pgmq” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “I Moved My Next.js Dashboard Logic Into Postgres. My Frontend Got Boring (And That's the Point).”.",
+      "price": "free"
+    },
+    {
+      "name": "Rimaz Saththar",
+      "url": "https://dev.to/rimaz17",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and MySQL through code examples by Rimaz Saththar.",
+      "summary": "Start with “Two Users Bought the Last Item. Your Database Allowed It.” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “1,200 Requests Through a Limit of 100: Building a Distributed Rate Limiter in Go”.",
+      "price": "free"
+    },
+    {
+      "name": "juanpeyrot",
+      "url": "https://dev.to/juanpeyrot",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Redis through code examples by juanpeyrot.",
+      "summary": "Start with “Building Secure Session-Based Authentication in NestJS - Part 3” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Building Secure Session-Based Authentication in NestJS - Part 1”.",
+      "price": "free"
+    },
+    {
+      "name": "Nikhil raman K",
+      "url": "https://dev.to/nikhil_ramank_152ca48266",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Nikhil raman K.",
+      "summary": "Start with “Integrating LLMs with Databases: Beyond Text-to-SQL” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “The Semantic Compression Problem: Engineering AI-Ready Views for Complex SQL”.",
+      "price": "free"
+    },
+    {
+      "name": "Ricky512227",
+      "url": "https://dev.to/ricky512227",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Redis and databases through code examples by Ricky512227.",
+      "summary": "Start with “Redis Threading Model: Why “Single-Threaded” Is Misunderstood” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Common Challenges in Integrating Redis and Kafka for Real-Time Microservices Monitoring”.",
+      "price": "free"
+    },
+    {
+      "name": "David Bartalos",
+      "url": "https://dev.to/dbartalos",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore PostgreSQL and databases through code examples by David Bartalos.",
+      "summary": "Start with “Replace the Heuristic With a Boundary: Rebuilding a Leave Table as an Append-Only Ledger” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Nine of Thirteen Corrections Were Wrong: The Fix That Came With a Proof It Couldn't Work”.",
+      "price": "free"
+    },
+    {
+      "name": "Anthony Gicheru",
+      "url": "https://dev.to/anthony-gicheru",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore SQL through code examples by Anthony Gicheru.",
+      "summary": "Start with “5 Habits That Keep a dbt Project From Turning Into a Mess” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Slowly Changing Dimensions Explained: How Data Warehouses Keep History Accurate”.",
+      "price": "free"
+    },
+    {
+      "name": "catatsuy",
+      "url": "https://dev.to/catatsuy",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore MySQL and PostgreSQL through code examples by catatsuy.",
+      "summary": "Start with “Track MySQL LTS Updates with Renovate” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Why I, as Someone Who Likes MySQL, Now Want to Recommend PostgreSQL”.",
+      "price": "free"
+    },
+    {
+      "name": "Manuel Weiss",
+      "url": "https://dev.to/manualwise",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases through code examples by Manuel Weiss.",
+      "summary": "Start with “Automating Database Branches: PR-Triggered Provisioning, Scheduled Refreshes, and TTL Cleanup in Practice” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Database Branch Testing: How Isolated Environments Improve QA Confidence”.",
+      "price": "free"
+    },
+    {
+      "name": "priteshsurana",
+      "url": "https://dev.to/priteshsurana",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by priteshsurana.",
+      "summary": "Start with “Cassandra Internals: LSM Tree, SSTables, and Compaction” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “B+Tree vs LSM Tree: Why Your Database's Data Structure Is Everything”.",
+      "price": "free"
+    },
+    {
+      "name": "Rick Houlihan",
+      "url": "https://dev.to/rick_houlihan_cf110dba340",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and MongoDB through code examples by Rick Houlihan.",
+      "summary": "Start with “Count the Sidecars: MongoDB's \"Converged Datastore\" Is Not a Converged Database” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Oracle SQL/JSON: The Developer's Guide to Querying JSON Like a Pro”.",
+      "price": "free"
+    },
+    {
+      "name": "Sharon M.",
+      "url": "https://dev.to/sharon_m",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and PostgreSQL through code examples by Sharon M..",
+      "summary": "Start with “Window Functions in PostgreSQL using DBeaver” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Joins in PostgreSQL Using DBeaver”.",
+      "price": "free"
+    },
+    {
+      "name": "Smyekh David-West",
+      "url": "https://dev.to/smyekh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases through code examples by Smyekh David-West.",
+      "summary": "Start with “How to Resolve the Unstyled Page Error in Oracle APEX on Autonomous Database” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Oracle 23ai's Phantom Vector Memory: A Troubleshooting Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Dilip V P",
+      "url": "https://dev.to/dilip_v_p",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and MySQL through code examples by Dilip V P.",
+      "summary": "Start with “MVCC Explained: How a Database Reads Without Waiting” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Database Transactions Explained: How a Payment Is All or Nothing”.",
+      "price": "free"
+    },
+    {
+      "name": "Kalio Princewill",
+      "url": "https://dev.to/kalio",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Redis and PostgreSQL through code examples by Kalio Princewill.",
+      "summary": "Start with “Cache-Aside and the Null Sentinel Pattern” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “PostgreSQL Read Replicas with Docker: A Step-by-Step Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Subham",
+      "url": "https://dev.to/codexam",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases through code examples by Subham.",
+      "summary": "Start with “How to Back Up PostgreSQL and MongoDB with Encryption and Offsite S3 (3-2-1 Rule) Using a Free Rust Tool” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “I Built a Free Open Source Tool That Saved Me From Deleting My Production Database (Again)”.",
+      "price": "free"
+    },
+    {
+      "name": "Amir Golmoradi",
+      "url": "https://dev.to/amir-golmoradi",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore databases and SQL through code examples by Amir Golmoradi.",
+      "summary": "Start with “SQL as Architecture: The Irreconcilable Philosophies of jOOQ and LINQ” for a worked example in database engineering. Identify the query or storage operation at the center of the example. Predict how its cost changes as the dataset grows. For a second example, read “Stop Hiding SQL Behind Your ORM: jOOQ, JPA, and JDBC Under Production Load”.",
+      "price": "free"
     }
   ]
 }

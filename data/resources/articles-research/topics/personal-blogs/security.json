@@ -816,6 +816,294 @@
       "summary": "Wietze Beukema writes about the behavior of Windows applications and command-line conventions. His discussion of program names offers developers a starting point for comparing how different runtimes describe a process.",
       "price": "free",
       "exercise": "Compare how two language manuals describe the name of a running program."
+    },
+    {
+      "name": "Milan Nikic – SecurityDepth",
+      "url": "https://securitydepth.hashnode.dev/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Defensive application design for Java and React developers.",
+      "summary": "Milan Nikic traces browser requests and server responses across a web application. Start with his CSRF guide and map each server-side check to the request property it verifies.",
+      "price": "free"
+    },
+    {
+      "name": "Kim Dohyeon",
+      "url": "https://dev.to/dohyeontech",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by Kim Dohyeon.",
+      "summary": "Start with “Dirty Wrap: The kTLS Copy Cursor That Writes Into Read-Only Page Cache (CVE-2026-145930)” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “One Request Was Compiled as Code: NemesIIS Turns a URL Path Into ASP.NET Source”.",
+      "price": "free"
+    },
+    {
+      "name": "Jules Robineau",
+      "url": "https://dev.to/julesrobineau",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Cybersecurity through code examples by Jules Robineau.",
+      "summary": "Start with “In Go, “Role” matched “role”. json/v2 ends that: test your handlers” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Go 1.27.4 fixed 12 flaws. Dependabot never bumped my golang:1.25 image”.",
+      "price": "free"
+    },
+    {
+      "name": "Ravi Gupta",
+      "url": "https://dev.to/ravigupta97",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and OAuth through code examples by Ravi Gupta.",
+      "summary": "Start with “A Deactivated Admin Could Still Use Their Token. That's When Dual-Mode JWT Stopped Being About Speed.” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “The Faster We Build with AI, the More Dangerous Bad Auth Becomes - And the Rarer Good Auth Becomes”.",
+      "price": "free"
+    },
+    {
+      "name": "Oyinlola Lawal",
+      "url": "https://dev.to/lawaloyinlola",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and application security through code examples by Oyinlola Lawal.",
+      "summary": "Start with “The webhook nobody signs” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “A security checklist my coding agent has to run”.",
+      "price": "free"
+    },
+    {
+      "name": "fosres",
+      "url": "https://dev.to/fosres",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and application security through code examples by fosres.",
+      "summary": "Start with “Secure System Design -- 14 Challenges” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Week 9: Audit 70 FullStack Snippets for XSS”.",
+      "price": "free"
+    },
+    {
+      "name": "Mustafa ERBAY",
+      "url": "https://dev.to/merbayerp",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by Mustafa ERBAY.",
+      "summary": "Start with “The Rule That Unlocks My Screen Has Two Branches, and One Is Enough” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “My Files' Permissions Do Not End at the Mode Bits”.",
+      "price": "free"
+    },
+    {
+      "name": "404Saint",
+      "url": "https://dev.to/null_saint",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Cybersecurity through code examples by 404Saint.",
+      "summary": "Start with “Testing Unauthorized Process Manipulation in OpenPLC” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “IEC 104 Before the Wire: Understanding Its Architecture, Framing, and Security Boundaries”.",
+      "price": "free"
+    },
+    {
+      "name": "Tarek CHEIKH",
+      "url": "https://dev.to/tarekcheikh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Cybersecurity and Security through code examples by Tarek CHEIKH.",
+      "summary": "Start with “The Agent’s AWS Footprint” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Custom Security Requirements”.",
+      "price": "free"
+    },
+    {
+      "name": "zerox80",
+      "url": "https://dev.to/zerox80",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Cybersecurity through code examples by zerox80.",
+      "summary": "Start with “It Was a PDF Viewer. So Why Was It Running My HTML? (CVE-2026-146406)” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Internxt Drive audit: reproducing 13 vulnerabilities without touching production”.",
+      "price": "free"
+    },
+    {
+      "name": "Mike Anderson",
+      "url": "https://dev.to/mike_anderson_d01f52129fb",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Cryptography through code examples by Mike Anderson.",
+      "summary": "Start with “Inside an HTTPS Connection: RSA, ECC, Shor’s Algorithm and the Post-Quantum Future” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Your GitHub Actions Pipeline Is Part of Your Supply Chain — Why Full Commit SHA Pinning Matters”.",
+      "price": "free"
+    },
+    {
+      "name": "Nathan Sportsman",
+      "url": "https://dev.to/praetorian_guard",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Cybersecurity and Security through code examples by Nathan Sportsman.",
+      "summary": "Start with “When Proxies Become the Attack Vectors in Web Architectures” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Shadow AI Is Everywhere: Meet Julius, the Open-Source LLM Fingerprinting Tool”.",
+      "price": "free"
+    },
+    {
+      "name": "Santosh Kumar Puppala",
+      "url": "https://dev.to/santosh_kumarpuppala_96e",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and application security through code examples by Santosh Kumar Puppala.",
+      "summary": "Start with “PUT checked the project space, DELETE didn't: cross-tenant deletes in the CommCare HQ API (GHSA-hq38-78vf-f4cj)” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Allowed to view the Location, handed the Device: a GraphQL permission gap in Nautobot (GHSA-mfwj-pjgx-22v2)”.",
+      "price": "free"
+    },
+    {
+      "name": "Mohamed Zrouga",
+      "url": "https://dev.to/zrouga",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by Mohamed Zrouga.",
+      "summary": "Start with “Orion Belt v1.0 — from Alpha bastion to a stable self-hosted SSH PAM” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Building a Security Test Lab with QEMU: From Zero to Network Monitoring”.",
+      "price": "free"
+    },
+    {
+      "name": "Nimesh Thakur",
+      "url": "https://dev.to/toklas495",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Cybersecurity through code examples by Nimesh Thakur.",
+      "summary": "Start with “PwnLog: Write It Down in 3 Seconds” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “The Magic Behind “Login with Google”: How OAuth 2.0 Actually Works”.",
+      "price": "free"
+    },
+    {
+      "name": "Bobby Hall Jr",
+      "url": "https://dev.to/bobbyhalljr",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by Bobby Hall Jr.",
+      "summary": "Start with “A web page told my coding agent what to do. It never asked me.” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Your RAG Cache Can Resurrect a Deleted Document”.",
+      "price": "free"
+    },
+    {
+      "name": "Oleg Usoltsev",
+      "url": "https://dev.to/cynepmyx",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Cybersecurity through code examples by Oleg Usoltsev.",
+      "summary": "Start with “It refused to run a dangerous option. I wrote it one character shorter, and it ran” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “\"Private\" wasn't private: a fresh Gitea auth bypass, reproduced on a live lab”.",
+      "price": "free"
+    },
+    {
+      "name": "Bruno Verachten",
+      "url": "https://dev.to/gounthar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by Bruno Verachten.",
+      "summary": "Start with “No :latest for firmware: five verbs for Monday morning” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Above this line: a lift ride under your hypervisor”.",
+      "price": "free"
+    },
+    {
+      "name": "Takayuki Kawazoe",
+      "url": "https://dev.to/zoetaka38",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore authentication and OAuth through code examples by Takayuki Kawazoe.",
+      "summary": "Start with “\"How a headless CLI logs in: implementing OAuth Device Code Flow for an MCP client\"” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “\"One JWT, five services, and the python-jose audience list trap\"”.",
+      "price": "free"
+    },
+    {
+      "name": "Mathieu Kerjouan",
+      "url": "https://dev.to/niamtokik",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by Mathieu Kerjouan.",
+      "summary": "Start with “rdomain, wireguard, packet filter and OpenBSD” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Isolated Network for Tor-like Services”.",
+      "price": "free"
+    },
+    {
+      "name": "Martin Kambla",
+      "url": "https://dev.to/xmkx",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Cryptography and Security through code examples by Martin Kambla.",
+      "summary": "Start with “Delivering E2EE media without blowing up Postgres” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “My road to ML-KEM-768 over X25519 for my messaging app”.",
+      "price": "free"
+    },
+    {
+      "name": "christine",
+      "url": "https://dev.to/cseeman",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by christine.",
+      "summary": "Start with “When to Skip Your Gem Cooldown” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Not Letting PHP Have All the Fun: Ruby’s Regexp Fixes for GitLab’s CVEs”.",
+      "price": "free"
+    },
+    {
+      "name": "Dmitrii Zatona",
+      "url": "https://dev.to/dzatona",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Cryptography and Security through code examples by Dmitrii Zatona.",
+      "summary": "Start with “The Super-Tree: How One Merkle Tree Proves Another” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “I Shipped a Broken Consistency Proof Verifier. Here's How I Found Out.”.",
+      "price": "free"
+    },
+    {
+      "name": "Kornel Maraz",
+      "url": "https://dev.to/kornel_maraz_5e66a3e4e27d",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Authentication through code examples by Kornel Maraz.",
+      "summary": "Start with “Part 12: SSO Without Giving the Server Your Keys” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Part 10: What Maintaining React Dependencies Costs”.",
+      "price": "free"
+    },
+    {
+      "name": "Niraj Khetre",
+      "url": "https://dev.to/nirajkhetre",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by Niraj Khetre.",
+      "summary": "Start with “Re-reading the token contract I deployed in 2022” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Black October hit PHP, npm and PyPI. So I built a system that catches it in my app before I ship, with the fix ready”.",
+      "price": "free"
+    },
+    {
+      "name": "Blue Hills",
+      "url": "https://dev.to/bluehills",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore JWT and Security through code examples by Blue Hills.",
+      "summary": "Start with “JWT verification in production: an 8-check field guide” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Three JWT bugs that ship to prod silently — and the 5-line CI test that catches them”.",
+      "price": "free"
+    },
+    {
+      "name": "Stanley A.",
+      "url": "https://dev.to/stanleya",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Cryptography through code examples by Stanley A..",
+      "summary": "Start with “The NSA's PQC Advisory: Six Actions, One Footnote, and the Config Trap Nobody Mentions” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Node.js Brotli RCE (CVE-2026-111497): Your fetch() Decodes Brotli by Default”.",
+      "price": "free"
+    },
+    {
+      "name": "Grumpy Sage",
+      "url": "https://dev.to/grumpysage",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security through code examples by Grumpy Sage.",
+      "summary": "Start with “Every CISO Needs an AIBOM in 2026 — Most Vendors Ship Theater” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “Why Every CISO Needs an AIBOM in 2026 — And What Vendors Miss”.",
+      "price": "free"
+    },
+    {
+      "name": "oleg-vdv",
+      "url": "https://dev.to/olegvdv",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Cryptography through code examples by oleg-vdv.",
+      "summary": "Start with “\"Nobody is watching the n8n instance on your developer's laptop\"” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “The post-quantum deadlines are closer than your roadmap thinks — so I built a CBOM scanner”.",
+      "price": "free"
+    },
+    {
+      "name": "Ekene Ejike",
+      "url": "https://dev.to/kenzman",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and application security through code examples by Ekene Ejike.",
+      "summary": "Start with “Beyond free-roaming Agents: Architecting a Deterministic 4-node Graph pipeline for near zero false-positive Autonomous VAPT” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “39 CVEs in WebGoat. Only 36 Were Reachable.”.",
+      "price": "free"
+    },
+    {
+      "name": "Aliaksei Zelianouski",
+      "url": "https://dev.to/hiper2d",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Security and Cybersecurity through code examples by Aliaksei Zelianouski.",
+      "summary": "Start with “What to do when users use your AI for sex stuff” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “The swarm that kept coming back”.",
+      "price": "free"
+    },
+    {
+      "name": "Nithurshan Suthakaran",
+      "url": "https://dev.to/nithurshan_suthakara",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Cybersecurity and Security through code examples by Nithurshan Suthakaran.",
+      "summary": "Start with “Critical WordPress Security Vulnerability 2026: How to Check and Protect Your Website” for a worked example in application security. Identify the trust boundary in the example and list the checks that protect data as it crosses that boundary. For a second example, read “How to Find and Fix WordPress Redirect Vulnerabilities | Complete Security Guide - BY NithuDev”.",
+      "price": "free"
     }
   ]
 }

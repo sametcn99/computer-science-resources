@@ -4337,6 +4337,411 @@
       "summary": "Greenman’s essays discuss software quality, team incentives and the reasoning behind tests. The testing essay is useful for engineers deciding which kinds of evidence justify a release.",
       "price": "free",
       "exercise": "For a date parser, write a boundary case and a general property that many dates should satisfy."
+    },
+    {
+      "name": "404 Human",
+      "url": "https://404humandev.hashnode.dev/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Rust backend design, database notifications and live dashboards.",
+      "summary": "Vinay describes what happens to a live dashboard when its PostgreSQL listener reconnects. Compare two SQLx receive methods and work out when the dashboard needs to reload its state.",
+      "price": "free"
+    },
+    {
+      "name": "Sowmiya's Dev Captures",
+      "url": "https://sowmiya.hashnode.dev/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Worked algorithm problems and notes on building a Go ledger service.",
+      "summary": "Sowmiya explores hash maps and two-pointer solutions before turning to a Go payments project. Trace both search strategies on the same list and compare the extra space each needs.",
+      "price": "free"
+    },
+    {
+      "name": "Architecture Weekly",
+      "url": "https://www.architecture-weekly.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Software architecture and consistency boundaries with Oskar Dudycz.",
+      "summary": "Oskar Dudycz explores how teams model events and decide which changes must stay consistent. His PgBouncer article brings those decisions down to the level of database connections and pooling modes.",
+      "price": "free"
+    },
+    {
+      "name": "The Polymathic Engineer",
+      "url": "https://newsletter.francofernando.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Algorithms and distributed applications explained by Franco Fernando.",
+      "summary": "Franco Fernando examines what happens when engineers split a database along service boundaries. For a smaller-scale example of design tradeoffs, his spatial search essays compare k-d trees with brute force as dimensions increase.",
+      "price": "freemium"
+    },
+    {
+      "name": "System Design Classroom",
+      "url": "https://newsletter.systemdesignclassroom.com/",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Raul Junco on reliable services and distributed workflows.",
+      "summary": "Raul Junco uses webhook storms and HTTP rate limits to explain backpressure. His examples of sagas and dual writes help readers reason about which operations can safely run again after a failure.",
+      "price": "freemium"
+    },
+    {
+      "name": "Ed Legaspi",
+      "url": "https://dev.to/czetsuya",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and clean code through code examples by Ed Legaspi.",
+      "summary": "Start with “After 20 Years as a Software Engineer, I've Stopped Being Impressed by Clever Code” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “A Trading Bot Is Easy. A Trading Engine Is Not”.",
+      "price": "free"
+    },
+    {
+      "name": "Szymon Kaczorowski",
+      "url": "https://dev.to/szymon_kaczorowski",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and Testing through code examples by Szymon Kaczorowski.",
+      "summary": "Start with “Deep Tracks: Mapping India Outside the Heap” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “The Trail That Went Cold: A Silent Spring Boot RSocket Outage”.",
+      "price": "free"
+    },
+    {
+      "name": "Andrii B.",
+      "url": "https://dev.to/andriiboyko",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and distributed systems through code examples by Andrii B..",
+      "summary": "Start with “B2B E-commerce vs. B2C: Where the Architecture Actually Diverges” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Context Cancellation in Go: Propagating Deadlines Across Service Calls”.",
+      "price": "free"
+    },
+    {
+      "name": "Can Burak Sofyalioglu",
+      "url": "https://dev.to/canburaks",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore system design through code examples by Can Burak Sofyalioglu.",
+      "summary": "Start with “Road to State Machines VII - But Who Owns the State When Many Orders Are Active?” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Road to State Machines Part I”.",
+      "price": "free"
+    },
+    {
+      "name": "Jonas Francisco de Lima Filho",
+      "url": "https://dev.to/jonasfilhodev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Debugging and Testing through code examples by Jonas Francisco de Lima Filho.",
+      "summary": "Start with “My update command rewrote three fields when the flag was omitted” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Twenty connections said ACTIVE. One of them had zero tools.”.",
+      "price": "free"
+    },
+    {
+      "name": "Nasrul Hazim",
+      "url": "https://dev.to/nasrulhazim",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and Testing through code examples by Nasrul Hazim.",
+      "summary": "Start with “Dev Log: 6 September 2026 — A Guarantee You Only Wrote Down Isn't One” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “The Most Dangerous Backup Is the One That Reports Success”.",
+      "price": "free"
+    },
+    {
+      "name": "Rahman Nugar",
+      "url": "https://dev.to/rahmannugar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore distributed systems and system design through code examples by Rahman Nugar.",
+      "summary": "Start with “Building a Parallel Incident Investigation System with Upstash Box.” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Designing a Multi-Tenant Storefront With Wildcard Subdomains”.",
+      "price": "free"
+    },
+    {
+      "name": "Erik Hill",
+      "url": "https://dev.to/agentdev9",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing through code examples by Erik Hill.",
+      "summary": "Start with “My instability detector was reporting the stable models” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “A shallow clone does not fail your history check. It answers it.”.",
+      "price": "free"
+    },
+    {
+      "name": "Arghya Majumder",
+      "url": "https://dev.to/arghya_majumder",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore system design and software engineering through code examples by Arghya Majumder.",
+      "summary": "Start with “Email Delivery System — Gmail / Outlook” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Video Streaming Platform (YouTube / Hotstar / Netflix / Prime) High-level System Design”.",
+      "price": "free"
+    },
+    {
+      "name": "Devrim Ozcay | ProdRescue",
+      "url": "https://dev.to/devrim_ozcay_77596289f06b",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and system design through code examples by Devrim Ozcay | ProdRescue.",
+      "summary": "Start with “Runaway LLM Agent Loops: Budgets, Stop Conditions, and Circuit Breakers You Can Actually Test” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Designing a Distributed Rate Limiter in Redis: Algorithms, Lua Scripts, and Failure Modes”.",
+      "price": "free"
+    },
+    {
+      "name": "Eelco Los",
+      "url": "https://dev.to/eelcolos",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and software engineering through code examples by Eelco Los.",
+      "summary": "Start with “The Durable Way of Working: When Writing Code Is Cheap, but Engineering Isn't” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Cross-boundary communication between desktop and web”.",
+      "price": "free"
+    },
+    {
+      "name": "MANGESH MANDLIK",
+      "url": "https://dev.to/mangeshmandlik",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore system design and Architecture through code examples by MANGESH MANDLIK.",
+      "summary": "Start with “Google Docs System Design: Real-Time Editing, OT, CRDT & Scale” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Designing Search & Autocomplete: Inverted Index, Trie, Ranking & Scale”.",
+      "price": "free"
+    },
+    {
+      "name": "mohamed Tayel",
+      "url": "https://dev.to/moh_moh701",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore distributed systems and Architecture through code examples by mohamed Tayel.",
+      "summary": "Start with “Day 16 — Retries, Backoff & Dead-Letter: Handling the Poison Message” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Distributed Systems in .NET — Day 6”.",
+      "price": "free"
+    },
+    {
+      "name": "Masato Kato",
+      "url": "https://dev.to/kato_masato_c5593c81af5c6",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and Refactoring through code examples by Masato Kato.",
+      "summary": "Start with “An AI Library Index Should Return Leads, Not Authority” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “The Meeting That Became a Nervous System”.",
+      "price": "free"
+    },
+    {
+      "name": "Othmane ETTAIB",
+      "url": "https://dev.to/indiecoredev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing and Debugging through code examples by Othmane ETTAIB.",
+      "summary": "Start with “Lighthouse on CircleCI: CHROME_PATH not set” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “ACL check: ENOTSUP is not \"no ACL”.",
+      "price": "free"
+    },
+    {
+      "name": "Anton Brilliantov",
+      "url": "https://dev.to/anton_brilliantov",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore software engineering and Architecture through code examples by Anton Brilliantov.",
+      "summary": "Start with “A Branch Against A Moving Master” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Every Door Must Open”.",
+      "price": "free"
+    },
+    {
+      "name": "Venkatesan Ramar",
+      "url": "https://dev.to/morpheus-vera",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore distributed systems and system design through code examples by Venkatesan Ramar.",
+      "summary": "Start with “Consistency Boundaries in Distributed Systems: Locks, Outbox and Inbox Patterns” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Building Reliable Event-Driven Systems: Event Schemas, Versioning, Contract Testing and Events vs Commands (1/5)”.",
+      "price": "free"
+    },
+    {
+      "name": "Sahan",
+      "url": "https://dev.to/sahan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and distributed systems through code examples by Sahan.",
+      "summary": "Start with “Replacing Sharp with WASM: How a Hidden SVG Dependency Broke Our Rendering Pipeline” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “The Acknowledgment Gap - How Event-Driven Systems Lose Messages Without Errors”.",
+      "price": "free"
+    },
+    {
+      "name": "Faizal",
+      "url": "https://dev.to/sshhfaiz",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing through code examples by Faizal.",
+      "summary": "Start with “Performance Testing Series — Part 2: Building Realistic User Journeys with Samplers & Listeners” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “How API Testing Levelled Up My QA Career (And Why Most Engineers Skip It)”.",
+      "price": "free"
+    },
+    {
+      "name": "Shubham",
+      "url": "https://dev.to/shubham399",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore distributed systems and Testing through code examples by Shubham.",
+      "summary": "Start with “Why my QA agent says INVALID when the tests pass, and what it caught” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “How to Reconcile Unknown Payouts: Webhooks, Status Polling, and Ledger Evidence”.",
+      "price": "free"
+    },
+    {
+      "name": "Sergiy Yevtushenko",
+      "url": "https://dev.to/siy",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and distributed systems through code examples by Sergiy Yevtushenko.",
+      "summary": "Start with “Valuable Refusal: Scaling Made Explicit” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Java Backend Design Technology: A Process-First Methodology”.",
+      "price": "free"
+    },
+    {
+      "name": "M Hossein",
+      "url": "https://dev.to/_mh",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore distributed systems and Testing through code examples by M Hossein.",
+      "summary": "Start with “I switched on production evals for my LLM app — and they scored nothing” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Architecting Strict Sequential Ordering in a Concurrent World”.",
+      "price": "free"
+    },
+    {
+      "name": "Muhammad Ahsan Farooq",
+      "url": "https://dev.to/ahsanfarooq210",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore system design and distributed systems through code examples by Muhammad Ahsan Farooq.",
+      "summary": "Start with “Microservices Are Not the Default: Split Only When the Use Case Demands It” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Caching, Consistency, and Trade-offs: Designing Scalable Distributed Systems”.",
+      "price": "free"
+    },
+    {
+      "name": "Bilaniuc Dragos",
+      "url": "https://dev.to/dragosbln",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and Testing through code examples by Bilaniuc Dragos.",
+      "summary": "Start with “Reliability at the core: five ground rules for building an agent loop” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Keep the steering wheel: 3 ways to future-proof your auth”.",
+      "price": "free"
+    },
+    {
+      "name": "Harrison Guo",
+      "url": "https://dev.to/harrisonsec",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing and distributed systems through code examples by Harrison Guo.",
+      "summary": "Start with “Rent What Proposes. Own What Disposes.” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Idempotency Keys Dedupe Requests, Not Charges”.",
+      "price": "free"
+    },
+    {
+      "name": "Sara Bezjak",
+      "url": "https://dev.to/sara_bezjak",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing through code examples by Sara Bezjak.",
+      "summary": "Start with “Your AI judge might be grading luck, not decisions” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “A QA engineer's first AI testing project - FastAPI + local LLM + pytest”.",
+      "price": "free"
+    },
+    {
+      "name": "deavgprime",
+      "url": "https://dev.to/deavgprime",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing and Architecture through code examples by deavgprime.",
+      "summary": "Start with “Your Agent Said “Done.” The Contract Wasn’t Searchable Yet.” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “When a higher eval score means worse work”.",
+      "price": "free"
+    },
+    {
+      "name": "🎓 Navid Ishaq",
+      "url": "https://dev.to/navidishaq",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore software engineering through code examples by 🎓 Navid Ishaq.",
+      "summary": "Start with “Beyond the Refresh Button: What a Small UI Flicker Taught Me About Software Engineering” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “We Merged 3 Repositories Into 1. Then AI Said: Roll It All Back.”.",
+      "price": "free"
+    },
+    {
+      "name": "Steven Stuart",
+      "url": "https://dev.to/stevenstuartm",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and software engineering through code examples by Steven Stuart.",
+      "summary": "Start with “Entitlements Are a Domain, Not a Feature Flag” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Reporting and Production Make Terrible Roommates”.",
+      "price": "free"
+    },
+    {
+      "name": "Anapeksha Mukherjee",
+      "url": "https://dev.to/anapeksha",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore distributed systems and Architecture through code examples by Anapeksha Mukherjee.",
+      "summary": "Start with “What Designing a Binary Protocol Actually Taught Me” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Raft, Quorum, and High Availability”.",
+      "price": "free"
+    },
+    {
+      "name": "Jerrett Davis",
+      "url": "https://dev.to/jerrettdavis",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and test-driven development through code examples by Jerrett Davis.",
+      "summary": "Start with “Vibe Engineering: Solving Small Cross-Cutting Concerns” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Announcing TinyBDD: Fluent, Executable Scenarios for .NET”.",
+      "price": "free"
+    },
+    {
+      "name": "Mostafa Tavassoli",
+      "url": "https://dev.to/mostavassoli",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing and Architecture through code examples by Mostafa Tavassoli.",
+      "summary": "Start with “One item in stock, many reservations: testing PostgreSQL race conditions in Java” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “How I proved a Kafka consumer replayed the same offset after a PostgreSQL commit”.",
+      "price": "free"
+    },
+    {
+      "name": "Pablo Ifrán",
+      "url": "https://dev.to/elpic",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and design patterns through code examples by Pablo Ifrán.",
+      "summary": "Start with “Prompting for Structure: How to Write AI Prompts That Don't Create Architectural Debt” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Ports and Adapters: The Pattern Your Architecture Has Been Missing”.",
+      "price": "free"
+    },
+    {
+      "name": "Sebastian Clavijo Suero",
+      "url": "https://dev.to/sebastianclavijo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing through code examples by Sebastian Clavijo Suero.",
+      "summary": "Start with “The Cypress i18n Mistake: Testing Words Instead of Meaning - i18next is your partner” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “WICK-DOM-OBSERVER: The Deterministic Cypress Plugin for Fast Spinners, Blinking Toasts, Optional Overlays, and UI’s Most Wanted”.",
+      "price": "free"
+    },
+    {
+      "name": "Ben Witt",
+      "url": "https://dev.to/ben-witt",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and distributed systems through code examples by Ben Witt.",
+      "summary": "Start with “RabbitMQ Dead Letter Queues in .NET: Why We Chose This Approach and Where It Hit Us” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “MCP Design Patterns: 6 Architectures for Your AI Tools”.",
+      "price": "free"
+    },
+    {
+      "name": "Krishna Tej Chalamalasetty",
+      "url": "https://dev.to/chkrishnatej",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore distributed systems and Architecture through code examples by Krishna Tej Chalamalasetty.",
+      "summary": "Start with “The Boring Infrastructure That Breaks AI APIs: A Guide to Billing and Metering” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Scaling ID Generation with Redis”.",
+      "price": "free"
+    },
+    {
+      "name": "Zayne Turner",
+      "url": "https://dev.to/zaynelt",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and system design through code examples by Zayne Turner.",
+      "summary": "Start with “Recovering from Partial Failures in Enterprise MCP Tools” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Designing Composable Tools for Enterprise MCP: From Theory to Practice”.",
+      "price": "free"
+    },
+    {
+      "name": "Piyush Gupta",
+      "url": "https://dev.to/piyush6348",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Architecture and system design through code examples by Piyush Gupta.",
+      "summary": "Start with “Master-Class: Caching — What Every Software Engineer Actually Needs to Know” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Beyond JSON: A High-Performance Guide to Thrift & Protocol Buffers (Part 1)”.",
+      "price": "free"
+    },
+    {
+      "name": "Sriramprabhu Rajendran",
+      "url": "https://dev.to/rsri",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore software engineering and test-driven development through code examples by Sriramprabhu Rajendran.",
+      "summary": "Start with “LLM Code Reviews Are Not What You Think - An Opinionated Take on AI-Assisted Quality” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Why Your Next Enterprise Chatbot Should Write Its Own GraphQL Queries (Safely)”.",
+      "price": "free"
+    },
+    {
+      "name": "abigail armijo",
+      "url": "https://dev.to/abigail_armijo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Testing through code examples by abigail armijo.",
+      "summary": "Start with “Solution to Challenge 3 - Visual Testing with API Mocking” for a worked example in software design and testing. Extract one design decision and write a regression test for the behavior it needs to preserve. For a second example, read “Solution to Challenge 1 - Login with Different Users”.",
+      "price": "free"
     }
   ]
 }

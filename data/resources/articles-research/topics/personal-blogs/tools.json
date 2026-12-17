@@ -1962,6 +1962,384 @@
       "summary": "Gunwant Jain writes about configuring workstations and keeping development environments reproducible. The Git example shows why the location of an ignore rule matters in a repository with nested directories.",
       "price": "free",
       "exercise": "Create root and nested build folders in a scratch project. Compare the files Git lists before and after anchoring the rule."
+    },
+    {
+      "name": "Kwansub Yun",
+      "url": "https://dev.to/flamehaven01",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Kwansub Yun.",
+      "summary": "Start with “AI-SLOP Detector 3.23.1: We Cut Symbol Parsing by 98%. Why Couldn't We Measure a Speedup?” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “When the Memory Gate Met a Real Archive: What 90 Experiments Taught Us About Cheap LLM Slop”.",
+      "price": "free"
+    },
+    {
+      "name": "Jesse Houwing",
+      "url": "https://dev.to/jessehouwing",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitHub through code examples by Jesse Houwing.",
+      "summary": "Start with “What should @v1 mean? A versioning guide for GitHub Actions authors” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Ground your GitHub Copilot agent in a local clone instead of letting it guess”.",
+      "price": "free"
+    },
+    {
+      "name": "Aliaksandr Liapin",
+      "url": "https://dev.to/aliaksandrliapin",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Aliaksandr Liapin.",
+      "summary": "Start with “Making AI architecture advice specific to the app: CloudArchitect Lite 0.5” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “How I Built a Portable Battery SDK That Runs on 3 MCU Platforms”.",
+      "price": "free"
+    },
+    {
+      "name": "Hector Flores",
+      "url": "https://dev.to/htekdev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitHub and open source through code examples by Hector Flores.",
+      "summary": "Start with “Copilot CLI Weekly: The Permission Model Grows Up” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Copilot CLI Weekly: The Sandbox Grows Up and the Model Picker Opens Up”.",
+      "price": "free"
+    },
+    {
+      "name": "Fedya Serafiev",
+      "url": "https://dev.to/fedya_serafiev",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and command-line tools through code examples by Fedya Serafiev.",
+      "summary": "Start with “I built my own GitHub Gists alternative — self-hosted, bilingual, and it has an Insights dashboard” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Why Use Ripgrep Over grep in 2026: The Complete Guide”.",
+      "price": "free"
+    },
+    {
+      "name": "Sumit Singh",
+      "url": "https://dev.to/sumitsinghpatel2027",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitLab and open source through code examples by Sumit Singh.",
+      "summary": "Start with “The Architecture of Denial: Engineering Precision in GitLab’s Project Sharing API” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “The Art of Software Precision: Improving Security and Code Quality Through GitLab Open Source”.",
+      "price": "free"
+    },
+    {
+      "name": "Christo",
+      "url": "https://dev.to/booyaka101",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and GitHub through code examples by Christo.",
+      "summary": "Start with “I crawled 7,526 HACS repos for upcoming Home Assistant removals. Half the hits land in one release.” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Google's Custom Search image API dies in 2027. Two traps in replacing it.”.",
+      "price": "free"
+    },
+    {
+      "name": "Efe Genc",
+      "url": "https://dev.to/efe_genc",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and Bash through code examples by Efe Genc.",
+      "summary": "Start with “Twelve Checks That Could Not Fail” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Who really owns this code? A git blame sampler you can run in one command”.",
+      "price": "free"
+    },
+    {
+      "name": "Pengly",
+      "url": "https://dev.to/notaflightrisk",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and GitHub through code examples by Pengly.",
+      "summary": "Start with “I put penguins in my font to see which terminals use it” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Why is 2024-01-15T10:30:00Z in 138,000 GitHub files?”.",
+      "price": "free"
+    },
+    {
+      "name": "Priyanshu Jha",
+      "url": "https://dev.to/priyanshu_jha_eee132b17e5",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitLab and open source through code examples by Priyanshu Jha.",
+      "summary": "Start with “The GLQL panel that never reached Duo: parsing all three forms in Analyze with Duo” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “A refresh you cannot keep: re-authorizing Bitbucket Cloud import”.",
+      "price": "free"
+    },
+    {
+      "name": "Satyajit Roy",
+      "url": "https://dev.to/deadlock",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Git and command-line tools through code examples by Satyajit Roy.",
+      "summary": "Start with “Git Selective Ignore: Because Sometimes You Need to Keep Secrets from Git (But Not From Yourself)” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Git Selective Ignore: Because Sometimes You Need to Keep Secrets from Git (But Not From Yourself)”.",
+      "price": "free"
+    },
+    {
+      "name": "HideyukiMORI",
+      "url": "https://dev.to/hideyukimori",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Vim through code examples by HideyukiMORI.",
+      "summary": "Start with “Primes, a Calendar and a Fractal From an Empty File: 5 Vim Spells” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “A Caret That Glides in 120 ms Without Slowing Your Typing”.",
+      "price": "free"
+    },
+    {
+      "name": "Ve Sharma",
+      "url": "https://dev.to/vevarunsharma",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitHub through code examples by Ve Sharma.",
+      "summary": "Start with “Make Every Token Count: Why Agent Quality Is the Better Way to Optimize Spend” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “What If Your CI Pipeline Could catch regulatory compliance violations of your code?”.",
+      "price": "free"
+    },
+    {
+      "name": "divyanshu_Kumar",
+      "url": "https://dev.to/d1vyanshukumar",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by divyanshu_Kumar.",
+      "summary": "Start with “From SSH Config to Running CDC Pipelines: Host-Based Deployment for Debezium Platform” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “How I Finally Understood SSH Before Building a Real Open-Source Feature?”.",
+      "price": "free"
+    },
+    {
+      "name": "James Joyner",
+      "url": "https://dev.to/jjoyneriv",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Git and GitHub through code examples by James Joyner.",
+      "summary": "Start with “Undo a Git Commit: Two Questions Before You Type Anything” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “gh api --paginate --slurp --jq 'length' Counts Pages, Not Issues”.",
+      "price": "free"
+    },
+    {
+      "name": "Kanak Waradkar",
+      "url": "https://dev.to/kakeroth",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Kanak Waradkar.",
+      "summary": "Start with “I held a séance for 31 dead websites. The most honest ghost said \"that never made it into my HTML.\"” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Never Stranded Again: How I Built an Edge AI Bus Guardian for My Friend Tejas Using TabPFN & SerpApi”.",
+      "price": "free"
+    },
+    {
+      "name": "Ola Prøis",
+      "url": "https://dev.to/olaproeis",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and command-line tools through code examples by Ola Prøis.",
+      "summary": "Start with “I Built a Quantum Circuit Simulator Without Understanding Quantum Physics” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “I Built a Full Project Management App in 2 days Using Claude 4.6”.",
+      "price": "free"
+    },
+    {
+      "name": "Changsu Seong",
+      "url": "https://dev.to/scs0209",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Changsu Seong.",
+      "summary": "Start with “I never clean my Downloads folder, so I built a robot that does it, and undoes it when it’s wrong” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Should I Go Out? A Local Gemma Agent That Picks One Outdoor Plan, Then Tells You to Put Your Phone Away”.",
+      "price": "free"
+    },
+    {
+      "name": "Aryan Rajput",
+      "url": "https://dev.to/aryan_rajput_81602becc3f6",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitLab and open source through code examples by Aryan Rajput.",
+      "summary": "Start with “More Than a Type Annotation: Migrating a Vue Page to TypeScript and Catching a Hidden Dependency Collision” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “The Art of Handling Encoded Data: Fixing Percent-Encoded File URIs in GitLab's JetBrains Plugin”.",
+      "price": "free"
+    },
+    {
+      "name": "Abhishek Khanra",
+      "url": "https://dev.to/nonebut_ak",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Abhishek Khanra.",
+      "summary": "Start with “Inside BitRun v0.2: How I Engineered a Terminal Cockpit for 1-Bit LLMs with Live Power Telemetry” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “PotatoClaw: my friend's 8GB laptop kept freezing during lab submissions, so I built him a zero-dollar copilot”.",
+      "price": "free"
+    },
+    {
+      "name": "Evgeny Khramov",
+      "url": "https://dev.to/hram",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Git and GitLab through code examples by Evgeny Khramov.",
+      "summary": "Start with “I Extended FreeCAD MCP After 1.5 Hours of Assembling Through Chat. Then the Agents Built It Alone” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “GitFlow as cement between planning and development”.",
+      "price": "free"
+    },
+    {
+      "name": "yongrean",
+      "url": "https://dev.to/k08200",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and command-line tools through code examples by yongrean.",
+      "summary": "Start with “My cost cap over-billed by 100x. That cost uptime, not money.” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “tools/list is not a readiness check for MCP servers”.",
+      "price": "free"
+    },
+    {
+      "name": "Maverick Y",
+      "url": "https://dev.to/maverickyadav",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Maverick Y.",
+      "summary": "Start with “How LLMLingua compresses prompts: perplexity, deletion, and trust” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Cut LLM prompt tokens on structured data — losslessly”.",
+      "price": "free"
+    },
+    {
+      "name": "Dave Cross",
+      "url": "https://dev.to/davorg",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitHub and Git through code examples by Dave Cross.",
+      "summary": "Start with “Summarising a Month of Git Activity with Perl (and a Little Help from AI)” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Treating GitHub Copilot as a Contributor”.",
+      "price": "free"
+    },
+    {
+      "name": "Renan Franca",
+      "url": "https://dev.to/renanfranca",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Tooling and open source through code examples by Renan Franca.",
+      "summary": "Start with “Following Seed4J's Main Branch with Seed4J CLI Experimental” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “When Skill Evolution Means Removing Instructions”.",
+      "price": "free"
+    },
+    {
+      "name": "Vineet J Karni",
+      "url": "https://dev.to/vineetjk",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitHub and open source through code examples by Vineet J Karni.",
+      "summary": "Start with “I built a city on my GitHub profile. It grows every time I commit.” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “A Food Companion I Built for My Friend Living in a PG”.",
+      "price": "free"
+    },
+    {
+      "name": "Shingirayi Innocent Mandebvu",
+      "url": "https://dev.to/simandebvu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore command-line tools through code examples by Shingirayi Innocent Mandebvu.",
+      "summary": "Start with “🔮 Nostradiffmus: Predict Your Next Bug Before It Manifests” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Heimdall 🛡️: The All-Seeing Code Guardian That Actually Fixes Your Problems”.",
+      "price": "free"
+    },
+    {
+      "name": "Anirudha Basu Thakur",
+      "url": "https://dev.to/ani0811",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Anirudha Basu Thakur.",
+      "summary": "Start with “Hogwarts After Dark: An Arcane Investigation Engine Powered by Local Open-Weight AI” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Unsaid: A 100% Local-First AI Reflection Room I Built for a Friend”.",
+      "price": "free"
+    },
+    {
+      "name": "Sergei Parfenov",
+      "url": "https://dev.to/p0rt",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Sergei Parfenov.",
+      "summary": "Start with “Last Witness: an AI detective for a dead 1999 website, graded on its ghosts” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “34.8k Stars Won't Put GTA VI on Your PC. Here's What AnyPS5 Is Actually Doing”.",
+      "price": "free"
+    },
+    {
+      "name": "Wiktor Małyska",
+      "url": "https://dev.to/wiktormalyska",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore VS Code and open source through code examples by Wiktor Małyska.",
+      "summary": "Start with “Running VS Code end-to-end tests on a Windows desktop nobody can see” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Virga: run anonymous Apex and SOQL from a VS Code tab with Ctrl+S”.",
+      "price": "free"
+    },
+    {
+      "name": "Ionut-Cristian Florescu",
+      "url": "https://dev.to/icflorescu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitHub and open source through code examples by Ionut-Cristian Florescu.",
+      "summary": "Start with “If the Shai-Hulud worm reached your GitHub repos, please read this” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “The Bot That Never Was”.",
+      "price": "free"
+    },
+    {
+      "name": "Muhammad Ikramullah Khan",
+      "url": "https://dev.to/ikram_khan",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Git and GitHub through code examples by Muhammad Ikramullah Khan.",
+      "summary": "Start with “Branches: How to Break Things Without Breaking Things” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Git Basics: You Don't Need to Understand Git to Use Git”.",
+      "price": "free"
+    },
+    {
+      "name": "Genix",
+      "url": "https://dev.to/m__mdy__m",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and Vim through code examples by Genix.",
+      "summary": "Start with “FTX: Asynchronous File Tree Explorer for Vim and Neovim” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “PSX: The Project Structure Checker”.",
+      "price": "free"
+    },
+    {
+      "name": "ElshadHu",
+      "url": "https://dev.to/elshadhu",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and GitHub through code examples by ElshadHu.",
+      "summary": "Start with “How I Use AST Diffing and LLMs to Keep Docs in Sync with Code” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “I Built a Tool to Stop Wasting Time on Toxic Open Source Projects”.",
+      "price": "free"
+    },
+    {
+      "name": "Ikegbo Ogochukwu",
+      "url": "https://dev.to/kenryikegbo",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore VS Code and Terminal through code examples by Ikegbo Ogochukwu.",
+      "summary": "Start with “Setting Up PostgreSQL in VS Code — From Download to Your First Query (Plus Password Rescue)” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Recovering Wi-Fi Access on a Headless Raspberry Pi with `nmcli`”.",
+      "price": "free"
+    },
+    {
+      "name": "Macphalen Oduor",
+      "url": "https://dev.to/macphalen_oduor",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore Vim and Git through code examples by Macphalen Oduor.",
+      "summary": "Start with “Linux Essentials for Data Engineers: A Beginner's Guide” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Git & GitHub Mastery: From Zero to Version Control Hero”.",
+      "price": "free"
+    },
+    {
+      "name": "Janz",
+      "url": "https://dev.to/janzong",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and GitHub through code examples by Janz.",
+      "summary": "Start with “Your agent run passed. Can you prove it was allowed?” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “I labeled 558 AGENTS.md files. Here's what they say — and what almost nobody writes down”.",
+      "price": "free"
+    },
+    {
+      "name": "Marcel.Lupo",
+      "url": "https://dev.to/pwd9000",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore GitHub through code examples by Marcel.Lupo.",
+      "summary": "Start with “From Markdown to Guarded Automation: Build Your First GitHub Agentic Workflow” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Can Copilot Fix Its Own Security Findings? Testing GitHub Agentic Autofix”.",
+      "price": "free"
+    },
+    {
+      "name": "Thisal Dilmith",
+      "url": "https://dev.to/thisald",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source and VS Code through code examples by Thisal Dilmith.",
+      "summary": "Start with “.vscode ? This is not safe” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Why GridSearchCV Wastes Most of Its Time — And What I Did About It”.",
+      "price": "free"
+    },
+    {
+      "name": "Talha Tahir",
+      "url": "https://dev.to/talha666tahir",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Talha Tahir.",
+      "summary": "Start with “NecroVault, The Ghosts will keep your clients' names off the internet” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Ledger: I built a local invoice sorter, then measured exactly what the privacy costs”.",
+      "price": "free"
+    },
+    {
+      "name": "Aliza Ali",
+      "url": "https://dev.to/stackmasteraliza",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore command-line tools through code examples by Aliza Ali.",
+      "summary": "Start with “FixForward: One Command to Go from Broken Build to Ready-to-Merge PR” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “I built Spotify Wrapped for Git using GitHub Copilot CLI”.",
+      "price": "free"
+    },
+    {
+      "name": "Jirawat Boonkumnerd",
+      "url": "https://dev.to/ntsd",
+      "addedAt": "2026-12-17T02:18:12Z",
+      "addedBy": "csbuddy",
+      "description": "Explore open source through code examples by Jirawat Boonkumnerd.",
+      "summary": "Start with “ZeroVisual: I Was Too Lazy to Do Manual UI Testing, So I Made Open-Source AI Do It” for a worked example in developer tools. Write down the steps the tool automates and compare its output with a manual run on a small local project. For a second example, read “Chadodoro: The Stoic GigaChad Pomodoro Coach That Forces You to Touch Physical Grass”.",
+      "price": "free"
     }
   ]
 }
