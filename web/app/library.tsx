@@ -105,6 +105,43 @@ function useResourceFeed(url: string) {
   return { publisher, followUrl: publisher ?? (feeds?.followable.has(url) ? url : undefined) }
 }
 
+export function ResourceFeedInfo({ url, feed }: { url: string; feed?: string }) {
+  const { publisher, followUrl } = useResourceFeed(url)
+  if (!feed && !followUrl) return null
+  return (
+    <section
+      id="rss-feed"
+      aria-label="RSS feed"
+      className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-solid border-(--line) bg-(--slate-1) px-4 py-3 text-[13px] scroll-mt-[calc(var(--header-height)+16px)]"
+    >
+      <span className="inline-flex items-center gap-2 font-semibold">
+        <Rss className="size-4! text-(--accent)" aria-hidden="true" />
+        RSS feed
+      </span>
+      {publisher ? (
+        <SiteLink
+          className="text-(--accent)! hover:underline"
+          href={'/rss?' + new URLSearchParams({ source: publisher })}
+        >
+          View posts in CSBuddy <ChevronRight aria-hidden="true" className="size-4!" />
+        </SiteLink>
+      ) : followUrl ? (
+        <span className="text-(--soft)">No posts in CSBuddy from the last 30 days.</span>
+      ) : null}
+      {feed && (
+        <a
+          className="inline-flex items-center gap-1.5 font-medium text-(--accent)! hover:underline sm:ml-auto"
+          href={feed}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open original feed <ArrowUpRight aria-hidden="true" className="size-4!" />
+        </a>
+      )}
+    </section>
+  )
+}
+
 const metadata = new Map<boolean, { until: number; value: Promise<FeedMetadata | null> }>()
 
 function feedMetadata(resources: boolean) {
@@ -290,13 +327,13 @@ export function Card({
   const { saved, toggle } = usePreferences()
   const marked = saved.includes(r.url)
   const { publisher, followUrl } = useResourceFeed(r.url)
+  const feedLabel = (publisher ? 'View RSS posts from ' : 'View RSS details for ') + r.name
   const Icon = icons[r.category] ?? FolderCode
   const Heading = related ? 'h3' : 'h2'
   return (
     <li
-      data-has-rss={publisher ? true : undefined}
       data-followable={followUrl ? true : undefined}
-      className="card min-[951px]:[.list_&]:data-[followable]:pr-[96px] min-[951px]:[.list_&]:data-has-rss:pr-[132px] data-[returned=true]:border-(--mint-8) flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
+      className="card min-[951px]:[.list_&]:data-[followable]:pr-[132px] data-[returned=true]:border-(--mint-8) flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
         [transition:background_0.15s,border-color_0.15s] [&:hover]:border-(--slate-7)
         [&:hover]:[background:color-mix(in_srgb,var(--slate-2)_75%,var(--slate-3))] [&_:is(h2,h3)]:text-[16px]
         [&_:is(h2,h3)]:leading-[1.35] [&_:is(h2,h3)]:font-[620] [&_:is(h2,h3)]:tracking-[-0.35px] [&_:is(h2,h3)]:wrap-anywhere
@@ -322,7 +359,7 @@ export function Card({
       aria-setsize={size}
     >
       <div
-        className="resource [[data-followable]_&]:pr-[40px] [[data-has-rss]_&]:pr-[76px] min-[951px]:[.list_[data-followable]_&]:pr-0 flex items-center gap-[12px] mr-[31px] min-h-[34px] [.list_&]:m-0 max-950:[.list_&]:mr-[30px]
+        className="resource [[data-followable]_&]:pr-[76px] min-[951px]:[.list_[data-followable]_&]:pr-0 flex items-center gap-[12px] mr-[31px] min-h-[34px] [.list_&]:m-0 max-950:[.list_&]:mr-[30px]
           [.skeleton-results[data-skeleton-feed=grid]_&]:mbe-[16px]
           [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-area:source]
           [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:min-h-[24px]
@@ -359,11 +396,15 @@ export function Card({
           max-950:[.list_&]:top-[16px] max-700:[.list_&]:top-[9px]"
       >
         {followUrl && <Follow compact url={followUrl} name={r.name} />}
-        {publisher && (
+        {followUrl && (
           <SiteLink
-            href={'/rss?' + new URLSearchParams({ source: publisher })}
-            aria-label={'View RSS posts from ' + r.name}
-            title={'View RSS posts from ' + r.name}
+            href={
+              publisher
+                ? '/rss?' + new URLSearchParams({ source: publisher })
+                : resourcePath(r) + '#rss-feed'
+            }
+            aria-label={feedLabel}
+            title={feedLabel}
             className="justify-center"
           >
             <Rss aria-hidden="true" />

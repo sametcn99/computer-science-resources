@@ -4,10 +4,17 @@ import { runtime } from '../../../shared/runtime/database'
 type FeedStatus = { checked: number; success: number; failures: number }
 type ResourceFeed = Partial<FeedStatus> & { feed?: string }
 
-const pinned = new Map(config.pins.map(({ url, feedUrl }) => [url, { feed: feedUrl }]))
+// A dated HTML index can be followed in CSBuddy but is not a subscription URL.
+const pinned = new Map<string, ResourceFeed>(
+  config.pins.map((pin) => [pin.url, 'datedIndex' in pin ? {} : { feed: pin.feedUrl }])
+)
+
+export function subscriptionFeed(url: string) {
+  return pinned.get(url)?.feed
+}
 
 // Publishing a post and having a feed are separate. A quiet feed can still
-// be followed. Only expose curated endpoints for subscription exports.
+// be followed. Only expose curated endpoints for external subscriptions.
 export function resourceFeeds(db = runtime()) {
   const feeds = new Map<string, ResourceFeed>(pinned)
   const rows = db?.query<FeedStatus & { url: string }, []>(`

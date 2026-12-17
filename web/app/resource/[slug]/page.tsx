@@ -16,11 +16,12 @@ import {
   type ResourceCredit
 } from '../../shared'
 import { Mark } from '../../mark'
+import { subscriptionFeed } from '../../rss/resource-feeds'
 import { resourcePosts } from '../../rss/resource-posts'
 import { Related } from '../../related'
 import { dimension } from '../../../../shared/resource-facets'
 import { ResourceTools } from '../../profile/resource-tools'
-import { Shell, DetailActions, PriceBadge } from '../../library'
+import { Shell, DetailActions, PriceBadge, ResourceFeedInfo } from '../../library'
 import { SiteLink } from '../../navigation'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -189,6 +190,7 @@ export default async function Detail(props: Props) {
           <DetailActions row={row} />
         </div>
         <p>{summary}</p>
+        <ResourceFeedInfo url={row.url} feed={subscriptionFeed(row.url)} />
         <ResourceTools row={row} labels={resource.labels} />
         <details className="mt-3 text-[13px] text-(--soft)">
           <summary className="cursor-pointer py-2 hover:text-(--accent)">

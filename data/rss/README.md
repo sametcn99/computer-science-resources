@@ -29,6 +29,8 @@ Keep the readable page in [the catalog](../resources/). To bypass discovery, add
 }
 ```
 
+The resource page and OPML export use curated feed URLs. A `datedIndex` points to HTML and stays followable in CSBuddy without an external subscription link.
+
 Remove the pin to resume discovery. To keep the listing out of RSS, remove its pin and add the readable URL to `catalogOnly`. Use `blockedFeeds` for a shared feed that should never be attached to another listing. Supply the base URL and an optional `query` object of required parameter values. Additional parameters do not bypass the block.
 
 - `pinnedOnlyTopics` restricts a topic to explicitly mapped URLs. Direct publications take precedence over duplicates from `aggregatorTopics`.

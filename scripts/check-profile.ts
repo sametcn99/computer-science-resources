@@ -223,6 +223,39 @@ try {
   await page.waitForLoadState('networkidle')
   expect(await page.locator('.detail-tools .follow-publisher').count()).toBe(0)
   await page.unroute(metaRoute)
+  // Feeds with no current articles link to the resource instead of an empty reader.
+  const quiet = 'https://blog.codinghorror.com/'
+  const detail = '/resource/blog.codinghorror.com'
+  await page.goto('/resources?' + new URLSearchParams({ q: quiet }))
+  const quietLink = page.getByRole('link', { name: 'View RSS details for Coding Horror' })
+  await quietLink.waitFor({ state: 'attached' })
+  if (!(await quietLink.isVisible()))
+    await page.locator('.source-stack').filter({ has: quietLink }).locator('summary').click()
+  expect(await quietLink.getAttribute('href')).toBe(detail + '#rss-feed')
+  await quietLink.click()
+  await page.waitForURL('**' + detail + '#rss-feed')
+  const info = page.getByRole('region', { name: 'RSS feed' })
+  await info.getByText('No posts in CSBuddy from the last 30 days.').waitFor()
+  expect(await info.getByRole('link', { name: 'Open original feed' }).getAttribute('href')).toBe(
+    quiet + 'rss/'
+  )
+  expect(await info.locator('a[href^="/rss?"]').count()).toBe(0)
+  await page.locator('.detail-tools .follow-publisher').waitFor()
+  await overflow()
+  await shot('quiet-feed')
+  // A post published under an alias should open the correct reader filter.
+  const canonical = 'https://publisher.example/'
+  await page.route(metaRoute, (route) =>
+    route.fulfill({ json: { count: 1, resources: [[canonical, quiet]], followable: [quiet] } })
+  )
+  await page.reload()
+  const viewPosts = info.getByRole('link', { name: 'View posts in CSBuddy' })
+  await viewPosts.waitFor()
+  expect(await viewPosts.getAttribute('href')).toBe(
+    '/rss?' + new URLSearchParams({ source: canonical })
+  )
+  expect(await info.getByText(/No posts/).count()).toBe(0)
+  await page.unroute(metaRoute)
   // A pinned feed outside personal blogs remains followable between publications.
   const directory = await (await page.request.get('/profile/library.json')).json()
   const discord = directory.find((r: { url: string }) => r.url === 'https://discord.com/blog/')
@@ -246,6 +279,7 @@ try {
   await page.locator('.detail-tools').waitFor()
   await page.waitForLoadState('networkidle')
   expect(await detailFollow.count()).toBe(0)
+  expect(await info.count()).toBe(0)
   await page.goto('/resources/interactive/sql-practice')
   await page.locator('ol a[href*="/resource/"]').first().waitFor()
   expect(await page.locator('ol input[type=checkbox]').count()).toBe(0)

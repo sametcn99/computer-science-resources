@@ -14,7 +14,7 @@ process.env.CSBUDDY_STORAGE = root
 process.env.CSBUDDY_OUTBOUND_DB = root + '/outbound.sqlite'
 const { openStore, publish } = await import('../worker/rss/store')
 const { relatedPosts, publisherPosts, learningResources } = await import('../web/app/rss/article')
-const { resourceFeeds } = await import('../web/app/rss/resource-feeds')
+const { resourceFeeds, subscriptionFeed } = await import('../web/app/rss/resource-feeds')
 const { resourcePosts, resourcePublishers } = await import('../web/app/rss/resource-posts')
 const { buildFeed } = await import('../worker/rss/search-index')
 const { identify } = await import('../worker/rss/permalinks')
@@ -36,6 +36,15 @@ try {
   expect(resourceFeeds(db).has(url)).toBe(false)
   db.run('UPDATE feeds SET success=?', [now])
   expect(resourceFeeds(db).has(url)).toBe(true)
+  expect(subscriptionFeed(url)).toBeUndefined()
+  expect(resourceFeeds(db).get(url)?.feed).toBeUndefined()
+  const quiet = 'https://blog.codinghorror.com/'
+  expect(subscriptionFeed(quiet)).toBe(quiet + 'rss/')
+  expect(resourceFeeds(db).get(quiet)?.feed).toBe(quiet + 'rss/')
+  const index = 'https://iceberg.apache.org/blog/'
+  expect(resourceFeeds(db).has(index)).toBe(true)
+  expect(subscriptionFeed(index)).toBeUndefined()
+  expect(resourceFeeds(db).get(index)?.feed).toBeUndefined()
   db.run('UPDATE feeds SET success=0')
   queue.ingest(db)
   const post = {
