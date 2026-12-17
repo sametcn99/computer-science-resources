@@ -6,7 +6,7 @@ These modules define data formats and behavior used across CSBuddy services. Kee
 
 [public-destination.ts](public-destination.ts) validates HTTPS destinations and pins public IPv4 addresses for the crawler and webhook clients. It has no worker dependencies.
 
-[inspection.ts](inspection.ts) validates public URLs and defines the worker response for the bot checker. [robots.ts](robots.ts) shares the robots.txt parser and path matching between the worker and the current source coverage counter. [crawler.ts](crawler.ts) defines the User-Agent sent by the worker and displayed on the bot and publisher pages. [bot-signature.ts](bot-signature.ts) contains the RFC 9421 signature base and Web Crypto verifier. Private signing material stays in the worker.
+[inspection.ts](inspection.ts) validates public URLs and defines the worker response for the bot checker, including discovery status, individual feed permissions and XML verification. [robots.ts](robots.ts) shares the robots.txt parser and path matching between the worker and the current source coverage counter. [crawler.ts](crawler.ts) defines the User-Agent sent by the worker and displayed on the bot and publisher pages. [bot-signature.ts](bot-signature.ts) contains the RFC 9421 signature base and Web Crypto verifier. Private signing material stays in the worker.
 
 [Catalog settings](../data/catalog-settings/) and [resource moves](../data/resource-moves.json) supply the editorial rules for shared catalog helpers.
 

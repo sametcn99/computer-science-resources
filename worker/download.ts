@@ -1,5 +1,6 @@
 import { HttpError, pacer } from './pacing'
 export { HttpError } from './pacing'
+import type { Inspection } from '../shared/inspection'
 import { checkRobots } from './robots'
 import { signedHeaders } from './signing'
 import { domain, publicDestination } from '../shared/public-destination'
@@ -10,6 +11,9 @@ export {
   maxUrlLength
 } from '../shared/public-destination'
 
+// Interactive discovery checks the inspector's fresh rules at every hop,
+// including hosts that must not be added to the persistent crawler cache.
+export type InspectionGuard = (url: URL) => Promise<Inspection>
 export type Validators = { etag: string | null; modified: string | null }
 
 // Resolve once and pin the TLS socket to that public address. Callers handle redirects.
@@ -17,10 +21,16 @@ export async function publicFetch(
   url: URL,
   signal: AbortSignal,
   mode: boolean | 'discovery' | 'feed' | 'ranks',
-  validators?: Validators
+  validators?: Validators,
+  guard?: InspectionGuard
 ) {
+  if (guard) {
+    const policy = await guard(url)
+    if (!policy.rss) throw Error('Restricted by publisher policy')
+    pacer.delay(url.hostname, policy.delay)
+  }
   const address = await publicDestination(url, signal)
-  await checkRobots(url, () => readRobots(url, address), mode)
+  if (!guard) await checkRobots(url, () => readRobots(url, address), mode)
   signal.throwIfAborted()
   return pinnedFetch(url, address, signal, mode, validators)
 }
@@ -106,7 +116,8 @@ export async function download(
   mode: boolean | 'discovery' | 'feed' = false,
   redirects = 3,
   signal = AbortSignal.timeout(25000),
-  validators?: Validators
+  validators?: Validators,
+  guard?: InspectionGuard
 ): Promise<{
   url: URL
   bytes: Uint8Array
@@ -115,7 +126,7 @@ export async function download(
   linkHeader?: string
 }> {
   const image = mode === true
-  const response = await publicFetch(url, signal, mode, validators)
+  const response = await publicFetch(url, signal, mode, validators, guard)
   const received = {
     etag: response.headers.get('etag'),
     modified: response.headers.get('last-modified')
@@ -136,7 +147,8 @@ export async function download(
     await response.body?.cancel()
     if (redirects && [301, 302, 303, 307, 308].includes(response.status) && location) {
       const next = new URL(location, url)
-      if (image || domain(next) === domain(url)) return download(next, mode, redirects - 1, signal)
+      if (image || domain(next) === domain(url))
+        return download(next, mode, redirects - 1, signal, undefined, guard)
     }
     throw new HttpError(response.status, response.headers.get('retry-after'))
   }

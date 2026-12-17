@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { Search, ArrowUpRight, CheckCircle2, CircleSlash } from 'lucide-react'
+import { FeedResults } from './discovery'
 import { inspect } from './check'
 
 type Result = Awaited<ReturnType<typeof inspect>>
@@ -38,6 +39,13 @@ function Report({
   result: Exclude<Result, { error: string }>
 }) {
   const p = r.policy
+  const [selected, setSelected] = useState('')
+  const choices =
+    p?.discovery?.feeds.filter(
+      (f) => f.status === 'verified' && f.access === 'allowed' && f.url !== r.url
+    ) ?? []
+  const suggest =
+    r.suggest && selected ? r.suggest + '&feed=' + encodeURIComponent(selected) : r.suggest
   return (
     <div className="mt-5 space-y-4 border-t border-(--line) pt-4">
       <div>
@@ -151,6 +159,7 @@ function Report({
           </div>
         )}
       </div>
+      {p?.discovery && <FeedResults result={p.discovery} check={check} />}
       <h3 className="font-semibold">Can CSBuddyBot access this URL?</h3>
       {p ? (
         <>
@@ -202,11 +211,28 @@ function Report({
               </p>
             </div>
           )}
-          {r.suggest && (
+          {suggest && (
             <div>
+              {choices.length > 0 && (
+                <label className="mb-3 block text-sm">
+                  Feed to include in the suggestion
+                  <select
+                    className="mt-1 block w-full min-w-0 rounded-lg border border-(--line) bg-(--slate-2) p-2"
+                    value={selected}
+                    onChange={(e) => setSelected(e.target.value)}
+                  >
+                    <option value="">Leave feed blank</option>
+                    {choices.map((f) => (
+                      <option key={f.url} value={f.url}>
+                        {f.format} · {f.url}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <a
                 className="inline-flex! items-center gap-2 rounded-xl bg-(--mint-3) px-4 py-2 font-semibold hover:bg-(--mint-4)"
-                href={r.suggest}
+                href={suggest}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -214,7 +240,8 @@ function Report({
                 <ArrowUpRight aria-hidden="true" className="size-4!" />
               </a>
               <p className="mt-2 text-sm">
-                Opens GitHub with the URL filled in. Review it before submitting a public issue.
+                Opens GitHub with the URL and any selected feed filled in. Review it before
+                submitting a public issue.
               </p>
             </div>
           )}
@@ -282,10 +309,9 @@ export function Checker() {
           </button>
         </div>
         <p id="check-help" className="mt-3 text-sm">
-          Use public URLs only. Checking a listed source refreshes the worker’s robots.txt rules for
-          its host and connected feed. Checks on the same host share results for one minute. We
-          don’t download the page or feed here. Permission does not guarantee a working page or
-          feed.
+          Use public URLs only. We refresh robots.txt and look for RSS &amp; Atom feeds on the page
+          and common paths on the same site. Checks can take about 20 seconds. Results are reused
+          for up to a minute. No feed is added automatically.
         </p>
         <div aria-live="polite" aria-busy={pending}>
           {result &&

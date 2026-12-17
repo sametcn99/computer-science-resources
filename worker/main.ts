@@ -14,6 +14,7 @@ if (Bun.argv.includes('--health')) {
     const { inspector } = await import('./inspector')
     Bun.serve({
       port: Number(process.env.CRAWLER_INSPECTOR_PORT),
+      idleTimeout: 35,
       maxRequestBodySize: 4096,
       fetch: inspector()
     })

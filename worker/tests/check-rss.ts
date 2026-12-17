@@ -1,3 +1,5 @@
+import { inspector } from '../inspector'
+import { parseRobots } from '../robots'
 import './check-rss-quality'
 import { expect, spyOn } from 'bun:test'
 import { catalogSources, sites } from '../catalog'
@@ -184,6 +186,66 @@ try {
     .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '7200' } }))
   await expect(discoverFeed(page, true)).rejects.toThrow('HTTP 429')
   expect(request).toHaveBeenCalledTimes(2)
+
+  const paths: string[] = []
+  request.mockImplementation(
+    Object.assign(
+      async (address: Parameters<typeof fetch>[0]) => {
+        const path = new URL(String(address)).pathname
+        paths.push(path)
+        if (path === '/collection')
+          return new Response(
+            `
+      <link rel="alternate" type="application/rss+xml" href="/rss.xml">
+      <link rel="alternate" type="application/rss+xml" href="/rss.xml#same">
+      <link rel="alternate" type="application/rss+xml" href="/private.xml">
+      <link rel="alternate" type="application/rss+xml" href="/bad">
+      <link rel="alternate" type="application/rss+xml" href="/redirect">
+      <link rel="alternate" type="application/rss+xml" href="/hidden?password=secret">
+      `,
+            { headers: { Link: '</atom.xml>; rel="alternate"; type="application/atom+xml"' } }
+          )
+        if (path === '/atom.xml') return new Response(atom)
+        if (path === '/rss.xml') return new Response(rss(item))
+        if (path === '/redirect')
+          return new Response(null, { status: 302, headers: { Location: '/private.xml' } })
+        if (path === '/limit')
+          return new Response('<a href="/limit.xml">RSS</a><a href="/later.xml">RSS</a>')
+        if (path === '/limit.xml') return new Response(null, { status: 429 })
+        return new Response('<html></html>')
+      },
+      { preconnect: fetch.preconnect }
+    )
+  )
+  const handler = inspector(async () => parseRobots('User-agent: *\nDisallow: /private'))
+  async function inspect(path: string, discover = true) {
+    const response = await handler(
+      new Request('http://worker/inspect', {
+        method: 'POST',
+        headers: discover ? { 'x-discover-feeds': '1' } : {},
+        body: 'https://discover.example.org' + path
+      })
+    )
+    return ((await response.json()) as import('../../shared/inspection').Inspection).discovery
+  }
+  expect(await inspect('/collection', false)).toBeUndefined()
+  expect((await inspect('/private.xml'))?.state).toBe('blocked')
+  expect(paths).toEqual([])
+  const found = await inspect('/collection')
+  expect(found?.feeds.map((f) => [new URL(f.url).pathname, f.format, f.access, f.status])).toEqual([
+    ['/atom.xml', 'Atom', 'allowed', 'verified'],
+    ['/rss.xml', 'RSS', 'allowed', 'verified'],
+    ['/private.xml', 'RSS', 'blocked', 'linked'],
+    ['/bad', 'RSS', 'allowed', 'invalid'],
+    ['/redirect', 'RSS', 'blocked', 'linked']
+  ])
+  expect(await inspect('/collection')).toEqual(found)
+  expect(paths).toEqual(['/collection', '/atom.xml', '/rss.xml', '/bad', '/redirect'])
+  expect((await inspect('/atom.xml'))?.feeds[0]?.format).toBe('Atom')
+  expect(await inspect('/empty')).toEqual({ state: 'complete', feeds: [] })
+  expect((await inspect('/'))?.feeds.map((f) => f.format)).toEqual(['RSS', 'Atom'])
+  expect((await inspect('/limit'))?.state).toBe('partial')
+  expect(paths.at(-1)).toBe('/limit.xml')
 } finally {
   request.mockRestore()
   dns.mockRestore()

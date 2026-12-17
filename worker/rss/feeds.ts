@@ -38,7 +38,8 @@ const feedPath =
   /(?:\/(?:(?:feed|rss2?|atom)(?:\.xml)?|index\.xml)\/?|\.(?:atom|rss)|[.-](?:rss|atom|feed)\.xml)$/i
 const label = /^\s*(?:(?:subscribe(?: to)?|follow|full text|news)\s+)?(?:rss2?|atom)(?:\s|$|[-:])/i
 
-export function scanPage(html: string, page: URL, header = '') {
+export function scanPage(html: string, page: URL, header = '', inspection = false) {
+  const formats = new Map<string, 'RSS' | 'Atom'>()
   const pageDomain = domain(page)
   const advertised = new Set<string>()
   const linked = new Set<string>()
@@ -46,13 +47,15 @@ export function scanPage(html: string, page: URL, header = '') {
   let archive: string | undefined
   let anchor: { href: string; text: string } | undefined
 
-  function consider(href: string | undefined, title: string, typed: boolean, alternate: boolean) {
+  function consider(href: string | undefined, title: string, type: string, alternate: boolean) {
+    const typed = feedType.test(type)
     if (!href || /\bcomments?\b/i.test(title)) return
     const link = articleUrl(href, base)
     if (!link || domain(link) !== pageDomain || /\bcomments?\b/i.test(link.pathname + link.search))
       return
     link.hash = ''
-    if (link.href === page.href || rules.blocked(link.href)) return
+    if (link.href === page.href || (!inspection && rules.blocked(link.href))) return
+    if (typed && inspection) formats.set(link.href, /atom/i.test(type) ? 'Atom' : 'RSS')
     if (alternate && typed) advertised.add(link.href)
     else if (
       typed ||
@@ -75,7 +78,7 @@ export function scanPage(html: string, page: URL, header = '') {
     const href = part.match(/^\s*<([^>]+)>/)?.[1]
     if (!href || !/;\s*rel\s*=\s*"?alternate\b/i.test(part)) continue
     const type = part.match(/;\s*type\s*=\s*"?([^";\s]+)/i)?.[1] ?? ''
-    consider(href, part.match(/;\s*title\s*=\s*"([^"]*)"/i)?.[1] ?? '', feedType.test(type), true)
+    consider(href, part.match(/;\s*title\s*=\s*"([^"]*)"/i)?.[1] ?? '', type, true)
   }
 
   const parser = new Parser({
@@ -88,7 +91,7 @@ export function scanPage(html: string, page: URL, header = '') {
       const title = [attrs.title, attrs['aria-label'], ''].join(' ')
       if (tag === 'a' && !typed) {
         anchor = { href: attrs.href, text: title }
-      } else consider(attrs.href, title, typed, alternate)
+      } else consider(attrs.href, title, attrs.type ?? '', alternate)
     },
     ontext(text) {
       if (anchor && anchor.text.length < 128) anchor.text += text.slice(0, 128)
@@ -102,11 +105,15 @@ export function scanPage(html: string, page: URL, header = '') {
         label.test(text) ||
         /(?:feed|rss|atom|index\.xml|blog|news|articles|posts|engineering)/i.test(href)
       )
-        consider(href, text, false, false)
+        consider(href, text, '', false)
     }
   })
   parser.end(html)
-  return { links: [...new Set([...advertised, ...linked])].slice(0, 3), archive }
+  return {
+    links: [...new Set([...advertised, ...linked])].slice(0, inspection ? 9 : 3),
+    archive,
+    formats
+  }
 }
 
 export function discover(html: string, page: URL, header?: string) {
@@ -135,6 +142,13 @@ function plain(value: string | undefined, limit: number) {
 export type FeedPosts = Omit<Post, 'source'>[]
 
 export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPosts {
+  const result = feedDocument(xml, base, section)
+  if (!result.usable) throw Error('No usable entries')
+  return result.posts
+}
+
+export function feedDocument(xml: string, base: URL, section?: Set<string>) {
+  let format: 'RSS' | 'Atom' = 'RSS'
   const elements = rules.summaries.get(base.hostname)?.literalElements
   const literal = elements && new RegExp('<(?=(?:' + elements.join('|') + ')>)', 'gi')
   let categories: string[] = []
@@ -151,6 +165,7 @@ export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPo
   parser.on('opentag', ({ name, attributes }) => {
     name = name.toLowerCase()
     if (!stack.length) {
+      if (name === 'feed') format = 'Atom'
       if (!['rss', 'feed', 'rdf:rdf'].includes(name)) throw Error('Unknown feed')
     }
     if (stack.length > 64) throw Error('Too deeply nested')
@@ -276,10 +291,13 @@ export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPo
     if (!previous || (previous.published ?? '') < (published ?? '')) posts.set(record.url, record)
   })
   parser.write(xml).close()
-  if (!usable) throw Error('No usable entries')
-  return [...posts.values()]
-    .sort((a, b) => (b.published ?? '').localeCompare(a.published ?? ''))
-    .slice(0, 20)
+  return {
+    format: format as 'RSS' | 'Atom',
+    usable,
+    posts: [...posts.values()]
+      .sort((a, b) => (b.published ?? '').localeCompare(a.published ?? ''))
+      .slice(0, 20)
+  }
 }
 
 export async function fetchFeed(href: string, previous?: Validators, signal?: AbortSignal) {
@@ -312,7 +330,7 @@ type DiscoveryOptions = {
 
 type Match = { link: string; posts: FeedPosts; validators: Validators } | { link: string }
 
-const commonPaths = [
+export const commonPaths = [
   'feed',
   'rss.xml',
   'atom.xml',

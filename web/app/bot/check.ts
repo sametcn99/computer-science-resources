@@ -86,7 +86,7 @@ export async function inspect(input: string) {
   const connected = !!mapped?.feed && matched
   const endpoint = connected ? inspectionUrl(mapped?.feed) : undefined
   const listed = matched && entry ? inspectionUrl(entry.url) : undefined
-  const check = lookup(url)
+  const check = lookup(url, true)
   const [page, feedCheck] = await Promise.all([
     check,
     endpoint ? (endpoint.href === url.href ? check : lookup(endpoint)) : undefined,
@@ -125,16 +125,17 @@ export async function inspect(input: string) {
   }
 }
 
-async function lookup(url: URL): Promise<{ policy?: Inspection; busy: boolean }> {
+async function lookup(url: URL, discover = false): Promise<{ policy?: Inspection; busy: boolean }> {
   const service = process.env.CRAWLER_INSPECTOR
   if (service)
     try {
       const response = await fetch(service + '/inspect', {
         method: 'POST',
+        headers: discover ? { 'x-discover-feeds': '1' } : undefined,
         body: url.href,
         cache: 'no-store',
         redirect: 'error',
-        signal: AbortSignal.timeout(22000)
+        signal: AbortSignal.timeout(27000)
       })
       return {
         busy: response.status === 429,

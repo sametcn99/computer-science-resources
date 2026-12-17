@@ -30,7 +30,19 @@ export function inspectionUrl(input: unknown) {
     if (/^(utm_|gclid$|fbclid$)/i.test(k)) url.searchParams.delete(k)
   if (url.href.length <= 2048) return url
 }
+export type FeedCandidate = {
+  url: string
+  format?: 'Atom' | 'RSS'
+  access: 'allowed' | 'blocked' | 'unknown'
+  status: 'verified' | 'linked' | 'invalid' | 'unavailable'
+  reason?: string
+}
+export type Discovery = {
+  feeds: FeedCandidate[]
+  state: 'complete' | 'partial' | 'unavailable' | 'blocked' | 'busy'
+}
 export type Inspection = {
+  discovery?: Discovery
   synced: boolean
   checked: number
   rss: boolean

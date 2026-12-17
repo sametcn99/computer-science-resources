@@ -22,12 +22,22 @@ const baseURL = 'http://127.0.0.1:34379'
 const fixture = Bun.serve({
   hostname: '127.0.0.1',
   port: 0,
-  fetch: inspector(async (url) => {
-    if (url.hostname === 'missing.example.org') throw Error('Timeout')
-    return parseRobots(
-      'User-agent: *\nDisallow: /private/\nAllow: /private/public$\nCrawl-delay: 5'
-    )
-  })
+  fetch: inspector(
+    async (url) => {
+      if (url.hostname === 'missing.example.org') throw Error('Timeout')
+      return parseRobots(
+        'User-agent: *\nDisallow: /private/\nAllow: /private/public$\nCrawl-delay: 5'
+      )
+    },
+    async (url, mode, _signal, guard) => {
+      await guard(url)
+      const content =
+        mode === 'discovery'
+          ? '<link rel="alternate" type="application/rss+xml" href="/posts.xml"><link rel="alternate" type="application/atom+xml" href="/private/hidden.xml">'
+          : '<rss version="2.0"><channel><item><title>Example</title><link>https://publisher.example.org/story</link></item></channel></rss>'
+      return { url, bytes: new TextEncoder().encode(content) }
+    }
+  )
 })
 const server = Bun.spawn(['sh', 'web/run-next.sh', 'start', '-H', '127.0.0.1', '-p', '34379'], {
   env: {
@@ -127,8 +137,14 @@ try {
     await check('publisher.example.org/private/test', 'Blocked')
     expect(await suggest.count()).toBe(0)
     await check('publisher.example.org/private/public', 'Suggest this resource')
+    await page.getByText('Verified XML', { exact: false }).first().waitFor()
+    await page.getByText('Advertised · not downloaded', { exact: false }).first().waitFor()
+    await page
+      .getByLabel('Feed to include in the suggestion')
+      .selectOption('https://publisher.example.org/posts.xml')
     const issue = new URL((await suggest.getAttribute('href'))!)
     expect(issue.searchParams.get('url')).toBe('https://publisher.example.org/private/public')
+    expect(issue.searchParams.get('feed')).toBe('https://publisher.example.org/posts.xml')
     expect(issue.searchParams.get('template')).toBe('resource.yml')
     const url = new URL('https://publisher.example.org/blog?topic=web&lang=en')
     const h = signedHeaders(url)
